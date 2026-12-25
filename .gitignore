@@ -1,20 +1,31 @@
-# Lake build artefacts
-.lake/
-*.olean
-*.trace
+# Preserve every Collatz source, proof document and check artifact.
+!Collatz/**
 
-# Scratch, swarm and Python local artefacts
+# Lake, scratch, swarm and Python artifacts (also inside Collatz).
+.lake/
 .scratch/
 .ultramath/
 __pycache__/
+*.olean
+*.trace
 
-# Local agent, TeX and discarded-file artefacts
-.skill/
-.tex/
-.trash/
+# Non-Collatz project trees.
+/Archives/
+/DeltaLog/
+/Monographs/
+/Papers/
+/Roadmaps/
+/Standalone/
+/results/
+/attachments/
 
-# Logs are release evidence only under checks/; keep the two root audit logs.
-*.log
-!**/checks/**
-!/certificate_audit.coordinator.log
-!/independent-checks.log
+# Local agent, TeX and discarded-file artifacts.
+/.skill/
+/.tex/
+/.trash/
+
+# Loose root logs and audit data are not part of the release.
+/*.log
+/*.json
+/*.csv
+!lake-manifest.json

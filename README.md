@@ -1,118 +1,108 @@
-# $\Delta$-Dynamical Set Theory & $\Delta$-Quantum Logic (Lean 4)
+# Collatz-Lean4-25-Levels
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25245847.svg)](https://doi.org/10.5281/zenodo.25245847)
+- **Autore:** Luca Di Mauro
+- **Linguaggio:** Lean 4 / Mathlib
+- **Ambito:** formalizzazione machine-checked, nella disciplina ZFC adottata dal progetto, di una torre di riduzioni della congettura di Collatz articolata in 25 livelli.
 
-**DOI:** [10.5281/zenodo.25245847](https://doi.org/10.5281/zenodo.25245847)  
-**Repository:** [https://github.com/LucaDiMauro96/Delta-Logic-Lean4](https://github.com/LucaDiMauro96/Delta-Logic-Lean4)
+## Stato del progetto
 
-This repository contains the Lean 4 formalization and the publication series for the $\Delta$-Logic programme: a unified development connecting classical forcing and continuum-hypothesis fragility, dynamic modal logic, asymptotic and spectral analysis, and finite- and infinite-dimensional quantum-chiral structures. The formalization is checked against a pinned Mathlib under Lean 4 and has no unfinished proofs.
+Il repository contiene esclusivamente la formalizzazione Collatz: i sorgenti Lean dei Livelli 1–25, i documenti di dimostrazione, gli script di lavoro e le evidenze di verifica. I moduli sono distribuiti senza `sorry`; gli audit inclusi nei singoli livelli riportano soltanto gli assiomi standard `propext`, `Classical.choice` e `Quot.sound`, senza assiomi specifici del progetto.
 
-## Staged Publication Roadmap
+L'etichetta **[P]** indica un risultato dimostrato nel codice. Le frontiere ancora aperte sono indicate come **OPEN** e non vengono trasformate implicitamente in teoremi.
 
-The theoretical programme is structured as a four-part paper series, together with two standalone papers (Propositional Dynamic Logic and the modal logic of forcing) and the three-volume monograph. The papers and monograph are available in the repository; the Lean 4 sources are compiled in `DeltaLog/` and `Standalone/`.
+> **Limite matematico essenziale:** la torre produce una riduzione condizionata della congettura di Collatz. Non contiene né dichiara una dimostrazione incondizionata della congettura.
 
-- **Paper I (Available):** `Papers/CH_PDF/Delta_Logic_CH_Lean4_revised.pdf` — *Formalizing $\Delta$-Dynamical Set Theory and $\Delta$-Quantum Logic in Lean 4: From Classical Fragility to Chiral Selection of the Continuum Hypothesis* (December 2026); LaTeX source in `Papers/CH_TeX/Delta_Logic_CH_Lean4_revised.tex`.
-- **Paper II (Available):** `Papers/CH_PDF/Paper2_DeltaMLD.pdf` — *Dynamic Modal Logic of Iterated Forcing ($\Delta\mathrm{ML\text{-}D}$): Quantitative Asymptotic Modalities, Transitive $\mathrm{ZFC}$ Models, and Internal Lévy Collapse in Lean 4*; LaTeX source in `Papers/CH_TeX/Paper2_DeltaMLD.tex`.
-- **Paper III (Available):** `Papers/CH_PDF/Paper3_DeltaALM.pdf` — *Analytic Layer of $\Delta$-Logic ($\Delta\text{-ALM}$): Spectral Decomposition, Metric Entropy, Non-Reconstructibility, and Two-State Markov Chains in Lean 4*; LaTeX source in `Papers/CH_TeX/Paper3_DeltaALM.tex`.
-- **Paper IV (Available):** `Papers/CH_PDF/Paper4_DeltaQL.pdf` — *Finite- and Infinite-Dimensional $\Delta$-Quantum Logic: Chiral Hierarchy ($3 \times 3$ to $n \times n$), Unitary Weyl Forcing Systems, and Lindblad Decoherence in Lean 4*; LaTeX source in `Papers/CH_TeX/Paper4_DeltaQL.tex`.
-- **Standalone PDL Paper (Available):** `Papers/Standalone/PDL-Finite-Completeness/Paper_PDL_FiniteCompleteness.pdf` — *Constructive Finite-Closure Canonical Completeness for Propositional Dynamic Logic with a Global Invariance Modality in Lean 4* (December 2026); LaTeX source in `Papers/Standalone/PDL-Finite-Completeness/Paper_PDL_FiniteCompleteness.tex`. The corresponding standalone Lean 4 artifact is `Standalone/PDLFiniteCompleteness.lean`.
-- **Standalone Hamkins–Löwe S4.2 Paper (Available):** `Papers/Standalone/Hamkins-Lowe-S42/Paper_HamkinsLowe_S42.pdf` — *Constructive Finite-Model Completeness for $\mathrm{S4.2}$ and Modal Button–Switch Combinatorics in Lean 4* (December 2026); LaTeX source in `Papers/Standalone/Hamkins-Lowe-S42/Paper_HamkinsLowe_S42.tex`. The corresponding standalone Lean 4 artifact is `Standalone/HamkinsLoweModal.lean`.
-- **Monograph:** `Monographs/Monografia_DeltaLogica/` — three-volume Italian monograph (Volumes I--III) with LaTeX sources, appendices, and compiled volumes. The English mirror is `Monographs/Monograph_DeltaLogic_EN/`.
-- **Collatz Level 1 (ZFC):** `Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean` — finite parity encoding, Euler–Lyapunov estimates, Bernoulli frequencies and the finite-prefix Terras density theorem, with the open pointwise and Diophantine hypotheses explicitly separated.
-- **Collatz Level 2 (ZFC):** `Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean` — binary Shannon entropy, exact binomial tails, dyadic parity counts, the requested sublinear Lyapunov estimate, exponential Korec decay with an explicit entropy gap, and asymptotic dyadic modal operators.
-- **Collatz Level 3 (ZFC):** `Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean` — exact accelerated-cycle equations, sharp correction bounds, the two single-odd-step cycles, logarithmic reduction, witness-specific effective rigidity and conditional global convergence, with explicit [P]/[C]/[H] separation.
-- **Tau Ceti Roadmap:** `Roadmaps/TauCeti_Roadmap_PDL_Forcing_Modal_Logic.md` — roadmap connecting finite-closure PDL completeness to the modal logic of forcing and quantitative measure invariance; Tau Ceti PR companion files in `Roadmaps/PDLForcingModalLogic/`.
-- **Hamkins–Löwe S4.2 Roadmap:** `Roadmaps/TauCeti_Roadmap_Hamkins_Lowe_S42.md` — dedicated roadmap for S4.2 modal logic, rooted finite filtration, button–switch–ratchet combinatorics, ZFC forcing instantiation, and ergodic trajectory invariance; Tau Ceti PR companion files in `Roadmaps/HamkinsLoweForcingModalLogic/`.
+## Risultati formalizzati [P]: panoramica dei 25 livelli
 
-## Core Mathematical Architecture
-
-### Classical Threshold Fragility and the Non-Trivial Bernoulli Inhabitant
-
-The classical layer formalizes trajectory monotonicity and threshold fragility for the continuum hypothesis along generic-extension trajectories. Its central threshold statement is the vanishing of the fragility parameter, $\ell_{\mathrm{CH}} = 0$, together with the measure-theoretic statement `ch_deltaFalse_ae`. Non-stabilizing parity oscillations are isolated by `DeltaLogic.ParityCounterexample`, showing that monotonicity alone does not force convergence. The non-degenerate cardinal-tower Bernoulli-shift realization is constructed in `DLNonTrivialModel.lean`; it supplies a concrete non-trivial model and proves the fragility theorem `tower_ch_fragile_ae`.
-
-### Dynamic Modal and Forcing Layer ($\Delta\mathrm{ML\text{-}D}$)
-
-The forcing layer internalizes iterated forcing as a dynamic modal logic with forcing programs, an asymptotic box modality $\Box_{\mathrm{as}}$, and internal names. The forcing-name calculus realizes internal $\mathbb{P}$-names $M[G]$ and internal Lévy collapse, including the carrier theorem `levy_collapse_mgCarrier` and the refutation `levy_collapse_refutes_ch_internal`. This connects the modal semantics directly to transitive $\mathrm{ZFC}$ models and to the fragility phenomena of the classical layer.
-
-### Analytic and Entropic Layer ($\Delta\text{-ALM}$)
-
-The analytic layer develops Lebesgue decomposition, spectrum–atom equivalence, binary Shannon entropy, non-reconstructibility, and the exact analysis of two-state Markov chains. These results provide the measure-theoretic and information-theoretic bridge between the forcing dynamics and the operator-theoretic quantum layer.
-
-### Non-Commutative Chirality and Quantum Layer ($\Delta\text{-QL}$)
-
-The quantum layer begins with vector irreversibility, expressed by the implication $\mathrm{VectorAIR} \to \mathrm{AOT}$, and proceeds to the Pauli/chiral algebra with energy gap $\Delta E = 2\varepsilon > 0$ and ground-state trace $\mathrm{Tr}(\rho_{\infty^+} \hat{A}_{\mathrm{CH}}) = 1$. The finite-dimensional hierarchy is constructed explicitly on $M_3(\mathbb{C})$, $M_4(\mathbb{C})$, and arbitrary matrix sizes; for every $n$ the chiral operator satisfies
-$$
-\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n},
-$$
-with the complementary sector decoupled from the active two-dimensional block.
-
-On arbitrary complex Hilbert spaces, the theory of unitary Weyl forcing systems studies bounded unitary operators satisfying $U_C U_L = e^{i\theta} U_L U_C$ with $\sin\theta \neq 0$. The Weyl product and normalized chirality are
-$$
-W = U_C U_L, \qquad \hat{\chi} = \frac{1}{2i}(W - W^\dagger).
-$$
-The finite-dimensional obstruction theorem `no_finite_dim_weyl_realization` proves, via determinants, that invertible finite-dimensional Weyl pairs require $(e^{i\theta})^d = 1$; the concrete clock-and-shift realization supplies an inhabitant of `WeylForcingSystem` for $\theta = 2\pi/d$. Finally, the open-system layer proves the full $2 \times 2$ Lindblad matrix master equation `lindblad_master_ode`, together with its dephasing semigroup, trace preservation, positivity preservation, and exponential decay of off-diagonal coherences.
-
-## Lean 4 Formalization: DeltaLog Package and Standalone Modules
-
-The `DeltaLog/` directory contains eight compiling Lean 4 modules, the `Standalone/` directory provides independent modules with only standard Mathlib imports, and the three level directories under `Collatz/` contain the standalone Collatz developments. All modules compile with **0 errors, 0 warnings, and 0 sorrys**; every exported theorem depends only on the three standard axioms of Lean's dependent type theory with quotients and classical choice: `propext`, `Classical.choice`, and `Quot.sound`.
-
-| Module | Scope and representative declarations |
+| Livello | Risultati [P] e contenuto verificato |
 |---|---|
-| `DeltaLog/DeltaLogicBase.lean` | Set-model semantics, trajectories, CH fragility (`ch_deltaFalse_ae`), parity counterexample (`DeltaLogic.ParityCounterexample`), and vector irreversibility (`Step1_VectorAIR_To_AOT`). |
-| `DeltaLog/ImproveModel.lean` | Finite-dimensional chiral hierarchy ($3 \times 3$, $4 \times 4$, and $n \times n$): Gell-Mann and Pauli generators, chiral operators, projectors, Hamiltonians, ground states, alignment lemmas, and the finite-state interface. All relevant declarations are publicly exported. |
-| `DeltaLog/DLNonTrivialModel.lean` | Non-degenerate cardinal-tower Bernoulli-shift realization and the fragility theorem `tower_ch_fragile_ae`. |
-| `DeltaLog/DLModalDynamic.lean` | Dynamic modal logic $\Delta\mathrm{ML\text{-}D}$: forcing programs, asymptotic box modality, quantitative modalities, and transitive $\mathrm{ZFC}$ models. |
-| `DeltaLog/DLForcingNames.lean` | Internal forcing names, internal $\mathbb{P}$-names $M[G]$, `levy_collapse_mgCarrier`, and `levy_collapse_refutes_ch_internal`. |
-| `DeltaLog/DLSpectralALM.lean` | Analytic layer: Lebesgue decomposition, spectrum–atom equivalence, Shannon entropy, non-reconstructibility, and two-state Markov chains. |
-| `DeltaLog/DLHilbertian.lean` | Infinite-dimensional Weyl forcing systems, `weyl_chi_selfAdjoint`, bounded spectral projectors, Baire-space Koopman lifting, dephasing, Lindblad generator, and HoTT transport. |
-| `DeltaLog/DLQuantumComplete.lean` | Finite-dimensional Weyl obstruction, concrete clock-and-shift `WeylForcingSystem`, full $2 \times 2$ Lindblad evolution/master equation, and the strict unitary category `UnitaryHilbertCat` with its functor to type equivalences. |
-| `Standalone/PDLFiniteCompleteness.lean` | Pure Mathlib4 propositional dynamic logic with Kleene star and a global invariance modality: syntax, relational Kripke semantics, Segerberg soundness, finite Fischer–Ladner closure, finite-support Lindenbaum extension, canonical truth lemma, and finite canonical completeness (`flClosure_complete`). |
-| `Standalone/HamkinsLoweModal.lean` | Pure Mathlib4 modal logic of forcing: S4.2 syntax, Kripke semantics, Hilbert calculus and soundness, global maximal-consistent-set canonical model, rooted finite truth-code filtration, finite-model completeness (`s42_finite_completeness`), buttons, switches, sequence-form ratchets, and the two-world CH switch frame (`switch_realization_two_world`). |
-| `Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean` | Pure Mathlib4 accelerated Collatz dynamics: parity-prefix equivalences modulo `2^k`, exact Euler products, Cesàro frequencies of the classical and accelerated cycles, fair Bernoulli cylinders and `terras_density`; open pointwise descent and Diophantine rigidity are explicit hypotheses, not asserted theorems. |
-| `Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean` | Pure Mathlib4 binary entropy and binomial tails, exact dyadic `Nat.choose` counts, sublinear logarithmic estimates, exponential Korec contraction with an explicit entropy gap, an independent Chernoff proof, and fixed/family asymptotic dyadic modal operators. |
-| `Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean` | Pure Mathlib4 exact cycle correction in `ℕ` and `ℤ`, both single-odd-step trivial cycles, sharp correction bounds, logarithmic reduction, witness-specific effective Diophantine hypotheses, conditional global convergence, and forward-only pointwise-to-dyadic modal transfer. |
+| 1 — Terras Density | Prefissi di parità, classi modulo $2^k$, misure di Bernoulli e riduzioni di densità di Terras. |
+| 2 — Sublinear Entropy | Entropia binaria, code binomiali, stime sublineari e decadimento di Korec. |
+| 3 — Diophantine Rigidity | Equazioni dei cicli, correzioni affine e rigidità diofantea condizionata. |
+| 4 — 2-adic Finitary Bridge | Stati 2-adici e ponti finitari fra dinamica e rappresentazioni diadiche. |
+| 5 — Frontier Architecture | Architettura costruttiva delle riduzioni e separazione esplicita delle frontiere. |
+| 6 — Continued Fractions | Correzione di ciclo, frazioni continue e analisi dei piccoli periodi. |
+| 7 — Penultimate Bridge | Limitazioni di periodo e ponte penultimo verso le condizioni globali. |
+| 8 — Master / Bit-Run Sieve | Architettura maestra, corse di bit e setacci finiti certificati. |
+| 9 — Residue Sieve 256 | Analisi delle classi eccezionali su 256 stati e certificati di setaccio. |
+| 10 — Survivor Tree 16 | Albero dei sopravvissuti a 16 passi e certificati di discesa. |
+| 11 — Adaptive Sieve | Setacci adattivi, bilanciamento dei bit e confutazione della finestra lineare storicamente considerata. |
+| 12 — Bit Entropy Potential | Potenziale binario, stime entropiche e drift formulato condizionatamente. |
+| 13 — Cycle Exclusion | Equazioni di ciclo, vincoli aritmetici ed esclusione di casi finiti. |
+| 14 — Carry Barrier Isolation | Isolamento delle barriere di riporto e analisi delle isole dinamiche. |
+| 15 — Multi-Step Barrier Dynamics | Dinamiche multi-passo, barriere e certificati finiti di contrazione. |
+| 16 — Island / Zero Compensation | Compensazione fra isole e zeri e relativi invarianti formali. |
+| 17 — Non-Descent Rigidity | Identità affine, parole di parità modulo $2^k$ e rigidità della prima discesa. |
+| 18 — Transfer Operator | Preimmagini, dualità e proprietà di mixing per i casi $K=4,6$. |
+| 19 — Weighted Transfer | Funzione generatrice, stime di Chernoff, approssimazione di rango uno e contrazione. |
+| 20 — Finite Support Truncation | Troncamento a supporto finito, anelli, parole quasi-ribelli e controesempio minimale. |
+| 21 — Minimal Counterexample Bridge | Ricostruzione di Gauss, divergenza dei conteggi dispari e implicazioni NonTrapping. |
+| 22 — Contradiction Closure | Dicotomia del controesempio minimale, doppia eliminazione e chiusura condizionata. |
+| 23 — Eliminate Oscillating Branch | Formula di Eulero, code pari, soglie critiche e motore ciclotomico. |
+| 24 — Cyclotomic Gauss–Euler Assault | Ordine massimo, leggi Gauss-snoc, suffissi all-true e fuga uniforme dalle fasce. |
+| 25 — Gauss Finite Support Closure | Coerenza dei prefissi, fuga dei suffissi, rigidità periodica ed equivalenza FSNT dinamica. |
 
-### Local Build Instructions
+Ogni riga riassume il contenuto effettivamente documentato nel rispettivo livello; eventuali refutazioni e condizioni residue restano parte del risultato formale e sono descritte nei README locali.
 
-The project uses Lean 4 with a pinned Mathlib manifest.
+## Chiusura condizionata del Livello 25
+
+Il teorema `collatz_master_theorem_25` nel namespace `CollatzGaussClosure` ha la forma:
+
+$$
+\text{FiniteSupportNonTrappingDynamic}\to
+\text{NoCompensatedDropWindow}\to
+\forall n\ge 1,\ \operatorname{ReachesOne}(n).
+$$
+
+Anche `no_minimalCounterexample_25` utilizza le stesse due premesse esplicite.
+
+### Ipotesi residue
+
+1. **`FiniteSupportNonTrappingDynamic`** — frontiera dinamica di non-intrappolamento a supporto finito. Il Livello 25 dimostra `[P]` la sua equivalenza con la formulazione FSNT del Livello 24, ma non dimostra incondizionatamente nessuna delle due formulazioni.
+2. **`NoCompensatedDropWindow`** — frontiera che esclude la compensazione della finestra di discesa richiesta dal ponte finale. Resta una premessa aperta del teorema maestro.
+
+Di conseguenza, l'implicazione e l'assenza condizionata di un controesempio minimale sono risultati `[P]`; la verità incondizionata delle due premesse resta **OPEN**.
+
+## Struttura del repository
+
+```text
+Collatz/
+├── Level1_TerrasDensity/
+├── Level2_SublinearEntropy/
+├── ...
+└── Level25_GaussFiniteSupportClosure/
+    ├── CollatzGaussClosure.lean
+    ├── README.md
+    ├── VERIFICATION.md
+    ├── proof.md
+    ├── checks/
+    └── work/
+```
+
+In generale, ogni livello conserva il modulo Lean principale, la documentazione matematica, le verifiche e i file di lavoro necessari alla riproduzione. Le cartelle `checks/` contengono, secondo il livello, log di build, enunciati chiave, rapporti `#print axioms`, audit, certificati finiti e manifest SHA-256.
+
+## Build
+
+Prerequisiti: il toolchain indicato in `lean-toolchain` e una distribuzione Mathlib compatibile con `lake-manifest.json`.
 
 ```bash
-# Build the complete DeltaLog Lake package
-lake build
-
-# Type-check an individual module
-lake env lean DeltaLog/DLQuantumComplete.lean
-
-# Build and verify the Collatz development
 lake build Collatz
-lake env lean Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean
-lake env lean Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean
-python3 Collatz/Level1_TerrasDensity/verify.py
-python3 Collatz/Level2_SublinearEntropy/verify.py
-python3 Collatz/Level3_DiophantineRigidity/verify.py
 ```
 
-## Preliminary Notes and Citation
+Per elaborare direttamente il modulo conclusivo:
 
-The Italian PDFs in `Archives/Drafts_Italian/` are early conceptual drafts of the programme. They are retained for provenance and historical context, but they are superseded by the Lean 4 formalization and the publication series.
-
-### BibTeX
-
-```bibtex
-@misc{DiMauro2026DeltaLogicLean4,
-  author       = {Luca Di Mauro},
-  title        = {Delta Logic: Formalizing Delta-Dynamical Set Theory, Modal Dynamic Logic of Forcing, and Delta-Quantum Logic in Lean 4},
-  year         = {2026},
-  howpublished = {GitHub repository},
-  url          = {https://github.com/LucaDiMauro96/Delta-Logic-Lean4},
-  doi          = {10.5281/zenodo.25245847}
-}
+```bash
+lake env lean Collatz/Level25_GaussFiniteSupportClosure/CollatzGaussClosure.lean
 ```
 
-## License & Citation
+Il `lakefile.toml` pubblicato usa il percorso Mathlib `/opt/mathlib` dell'ambiente di sviluppo originale. Su un'altra installazione è necessario adattare la voce `[[require]]` al percorso Mathlib locale, senza modificare le radici dei moduli.
 
-- **Lean 4 source code** (`DeltaLog/`, `Standalone/`, `Collatz/Level1_TerrasDensity/Standalone/`, `Collatz/Level2_SublinearEntropy/`, `Collatz/Level3_DiophantineRigidity/`): **Apache-2.0** — see [`LICENSE`](LICENSE).
-- **Papers, monographs, and roadmaps** (`.pdf`, `.tex`, `Roadmaps/`): **CC BY 4.0** — see [`LICENSE-DOCS`](LICENSE-DOCS).
-- **Official citation:** use [`CITATION.cff`](CITATION.cff) or cite the Zenodo archive at DOI [10.5281/zenodo.25245847](https://doi.org/10.5281/zenodo.25245847).
+## Verifica e riproducibilità
 
-The repository contains the $\Delta$-Logic series (Papers I--IV, the three-volume `Monographs/Monografia_DeltaLogica/`, and the eight `DeltaLog/` Lean 4 modules) together with the standalone Propositional Dynamic Logic paper (`Papers/Standalone/PDL-Finite-Completeness/Paper_PDL_FiniteCompleteness.pdf`) with its Lean 4 module (`Standalone/PDLFiniteCompleteness.lean`) and the standalone Hamkins–Löwe S4.2 paper (`Papers/Standalone/Hamkins-Lowe-S42/Paper_HamkinsLowe_S42.pdf`) with its Lean 4 module (`Standalone/HamkinsLoweModal.lean`).
+Le evidenze non sono concentrate in file temporanei nella root: restano accanto al livello che le ha prodotte. I punti di ingresso sono `VERIFICATION.md`, `proof.md` e `checks/` di ciascuna directory. I log e i manifest inclusi costituiscono lo storico delle verifiche effettuate; una nuova verifica deve essere eseguita sul toolchain e sulla dipendenza Mathlib indicati.
+
+## Licenza e citazione
+
+Il codice è distribuito secondo i termini di [`LICENSE`](LICENSE). Per citare il progetto si può usare [`CITATION.cff`](CITATION.cff) oppure il seguente riferimento:
+
+> Luca Di Mauro, *Collatz-Lean4-25-Levels: A Machine-Checked Reduction of the Collatz Conjecture in Lean 4*, https://github.com/LucaDiMauro96/Collatz-Lean4-25-Levels.

@@ -1,27 +1,10 @@
-name = "DeltaLog"
+name = "Collatz"
 version = "0.1.0"
-defaultTargets = ["DeltaLog", "Standalone", "Collatz"]
+defaultTargets = ["Collatz"]
 
 [[require]]
 name = "mathlib"
 path = "/opt/mathlib"
-
-[[lean_lib]]
-name = "DeltaLog"
-roots = [
-  "DeltaLog.DeltaLogicBase",
-  "DeltaLog.ImproveModel",
-  "DeltaLog.DLHilbertian",
-  "DeltaLog.DLModalDynamic",
-  "DeltaLog.DLSpectralALM",
-  "DeltaLog.DLForcingNames",
-  "DeltaLog.DLNonTrivialModel",
-  "DeltaLog.DLQuantumComplete"
-]
-
-[[lean_lib]]
-name = "Standalone"
-roots = ["Standalone.PDLFiniteCompleteness", "Standalone.HamkinsLoweModal"]
 
 [[lean_lib]]
 name = "Collatz"
