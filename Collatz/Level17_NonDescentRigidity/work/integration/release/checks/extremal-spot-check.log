@@ -1,0 +1,11 @@
+n=27 firstDrop=59 value=23 size=5 window=60 affine/bound prefixes=60 PASS
+n=703 firstDrop=81 value=628 size=10 window=120 affine/bound prefixes=82 PASS
+n=1407 firstDrop=81 value=1256 size=11 window=132 affine/bound prefixes=82 PASS
+n=1055 firstDrop=80 value=628 size=11 window=132 affine/bound prefixes=81 PASS
+n=2111 firstDrop=80 value=1256 size=12 window=144 affine/bound prefixes=81 PASS
+n27 earliest 59: PASS
+n27 maximum on 3<=n<4096: REFUTED by n=703 with firstDrop 81
+total exact affine/additive-bound/subtractive-bound/positivity rows: 386
+data=checks/extremal-prefixes.json
+sha256=16af3d94ca6c27c268745676306952a08c29814a50885971c76f0f2a8ecc8763
+scope=named spot checks only; no full finite maximum proof and no Lean invocation

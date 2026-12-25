@@ -1,0 +1,1456 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CAPITOLO 3 --- Complessità ordinale, irreversibilità e soglie dinamiche
+% ============================================================
+\chapter{Complessità Ordinale, Irreversibilità e Soglie Dinamiche}
+\label{ch:complessita}
+
+\begin{intuizione}[Il righello ordinale e la freccia del tempo]
+Immagina di dover misurare la ``ricchezza'' di un universo insiemistico: quanti reali contiene, quanto è avanzata la costruzione del continuo, quanti stadi di forcing ha attraversato. Un numero reale non basta: la ricchezza cresce in modo transfinita, e può superare ogni cardinale finito, ogni $\aleph_n$, ogni limite numerabile. Serve un righello che arrivi oltre l'infinito: un \emph{ordinale}. La scelta dell'ordinale non è un capriccio tecnico. Gli ordinali sono ben ordinati: non esistono catene infinite strettamente decrescenti. Questo significa che, se la complessità cresce a ogni passo che aggiunge un reale, allora non può mai tornare indietro: il tempo del multiverso ha una freccia. Il Capitolo~3 costruisce questo righello, ne enuncia i tre assiomi (monotonia, crescita stretta, invarianza per forcing banali), ne deduce l'irreversibilità e definisce le \emph{soglie} che separano i modelli in cui un enunciato è vero da quelli in cui è falso.
+\end{intuizione}
+
+\noindent
+Il Capitolo~2 ha costruito l'architettura del multiverso: modelli, estensioni, transitività, spazio di Baire, codifica simbolica. Il Capitolo~3 aggiunge il \emph{quarto piano}: una funzione di complessità che assegna a ogni modello un ordinale e rispetta l'ordine delle estensioni. Esso risponde a queste domande:
+\begin{enumerate}
+  \item che cos'è una funzione di $\Delta$-complessità scalare ammissibile, e perché i suoi valori sono ordinali e non cardinali o reali (\S\ref{sec:admissible-complexity})?
+  \item che cosa dicono i tre assiomi di monotonia, crescita stretta e invarianza per forcing banali, e perché sono tutti e tre necessari (\S\ref{sec:assiomi-complessita})?
+  \item quali teoremi strutturali seguono immediatamente: irreversibilità, caratterizzazione dei passi che aggiungono reali, monotonia lungo traiettorie (\S\ref{sec:teoremi-strutturali})?
+  \item che cosa significa che un enunciato è $\Delta$-indipendente o $\Delta$-dipendente dalla complessità (\S\ref{sec:delta-dipendenza})?
+  \item che cosa sono le soglie fragili e le soglie emergenti, e come si comportano (\S\ref{sec:soglie})?
+  \item come si deduce la stabilizzazione definitiva di un enunciato oltre una soglia raggiunta, e come questo si collega alla $\Delta$-falsità (\S\ref{sec:stabilizzazione})?
+  \item che cos'è la complessità vettoriale, e perché l'ordine lessicografico è il ponte verso il Volume~III (\S\ref{sec:vector})?
+\end{enumerate}
+
+Il capitolo è autocontenuto per quanto riguarda la teoria degli ordinali: chi ha letto il Capitolo~1 ha già visto le definizioni di ordinale, somma ordinale e $\aleph_\alpha$; qui le useremo per costruire l'esempio principale, la complessità canonica della torre cardinale. I riquadri \textsf{Lean~4} citano dichiarazioni di \leanfile{DeltaLog/DeltaLogicBase.lean} e \leanfile{DeltaLog/DLNonTrivialModel.lean}; come sempre, i nomi sono quelli esatti del progetto.
+
+% ------------------------------------------------------------
+\section{La funzione di \texorpdfstring{$\Delta$}{Delta}-complessità scalare ammissibile}
+\label{sec:admissible-complexity}
+
+\subsection{Perché una funzione a valori ordinali}
+
+Cominciamo con una domanda ingenua: perché non misurare la ricchezza di un modello con un numero reale, o con un cardinale? La risposta è che vogliamo una nozione che rispetti l'ordine delle estensioni e che non possa ``tornare indietro''. I numeri reali sono un ordine totale denso, ma non sono ben ordinati: una successione decrescente di reali può essere infinita (per esempio $1,1/2,1/3,\dots$). I cardinali sono ben ordinati, ma sono troppo ``grossolani'': due modelli che differiscono per un solo reale possono avere lo stesso cardinale del continuo, e la crescita stretta all'aggiunta di un reale richiederebbe una cardinalità diversa a ogni passo, cosa impossibile se i cardinali disponibili sono limitati. Gli ordinali invece sono ben ordinati e hanno una granularità fine: c'è sempre un ordinale immediatamente successivo, e possiamo scrivere $\alpha+1$, $\alpha+n$, $\alpha+\omega$, ecc.
+
+\begin{intuizione}[Perché gli ordinali danno una freccia del tempo]
+\label{int:ordinali-freccia}
+Un ordinale è un insieme ben ordinato: ogni sottoinsieme non vuoto ha un minimo. In particolare non esistono successioni infinite $\alpha_0>\alpha_1>\alpha_2>\cdots$. Se una funzione di complessità $C$ assegna a ogni modello un ordinale e cresce strettamente a ogni passo che aggiunge un reale, allora lungo una traiettoria la successione $C(T_0),C(T_1),C(T_2),\dots$ è non decrescente e cresce strettamente a ogni passo che aggiunge un reale. Non può quindi scendere: il passaggio da un modello a un'estensione che aggiunge reali è irreversibile. È la stessa proprietà che in termodinamica si chiama ``freccia del tempo'': l'entropia cresce, e non torna indietro. Qui l'entropia è un ordinale.
+\end{intuizione}
+
+\begin{definizione}[Funzione di $\Delta$-complessità scalare ammissibile]
+\label{def:admissible-complexity}
+Sia $M$ un tipo dotato di una struttura di \leanid{SymbolicMultiverse}. Una \emph{funzione di $\Delta$-complessità scalare ammissibile} su $M$ è una struttura con:
+\begin{enumerate}[label=(\roman*)]
+  \item una funzione $C:M\to\mathrm{Ord}$ (in Lean, $C:\leanid{Model}\to\leanid{Ordinal.\{u\}}$);
+  \item \emph{monotonia}: per ogni $M,N$, se $M\sqsubseteq N$ allora $C(M)\le C(N)$;
+  \item \emph{crescita stretta all'aggiunta di reali}: per ogni $M,N$, se $\leanid{AddsReal}\ M\ N$ allora $C(M)<C(N)$;
+  \item \emph{invarianza per forcing banali}: per ogni $M,N$, se $M\sqsubseteq N$ e $\neg\,\leanid{AddsReal}\ M\ N$, allora $C(M)=C(N)$.
+\end{enumerate}
+In Lean i campi si chiamano \leanid{val}, \leanid{mono}, \leanid{strict_of_addsReal} e \leanid{inv_of_trivial}.
+\end{definizione}
+
+Spieghiamo i quattro campi.
+
+\medskip
+\noindent\textbf{\leanid{val}.} È il valore della complessità: una funzione che a ogni modello associa un ordinale. Il codominio è \leanid{Ordinal.{u}}, l'ordinale di Mathlib nell'universo \leanid{u}. La scelta dell'universo è importante: se i modelli vivono in \leanid{Type u}, i loro ordinali vivono in un universo che può essere più alto; nel codice, \leanid{AdmissibleComplexity Model} ha valore in \leanid{Ordinal.{u}} con lo stesso \leanid{u} del modello. Per il Volume~I questo dettaglio tecnico non cambia l'intuizione; chi vuole leggere il codice Lean deve però sapere che \leanid{Ordinal.{u}} è un tipo di ordinali nell'universo \leanid{u}, e che la funzione \leanid{val} è una funzione ordinaria tra tipi.
+
+\medskip
+\noindent\textbf{\leanid{mono}.} La monotonia dice che un'estensione generica non diminuisce la complessità:
+\[
+  M\sqsubseteq N \implies C(M)\le C(N).
+\]
+È l'analogo ordinale della monotonia di una misura esterna: il modello grande contiene il modello piccolo, quindi ``pesa'' almeno quanto lui. La monotonia da sola permette $C(M)=C(N)$ anche quando si aggiungono reali; per questo serve il campo successivo.
+
+\medskip
+\noindent\textbf{\leanid{strict_of_addsReal}.} Se l'estensione aggiunge almeno un reale, la complessità cresce strettamente:
+\[
+  \leanid{AddsReal}\ M\ N \implies C(M)<C(N).
+\]
+Questo è il campo che codifica la ``freccia del tempo'': ogni nuovo reale costa almeno un gradino ordinale. Senza questo campo, una funzione costante sarebbe ammissibile, e la complessità non direbbe nulla sull'aggiunta di reali.
+
+\medskip
+\noindent\textbf{\leanid{inv_of_trivial}.} Se l'estensione non aggiunge reali, la complessità resta uguale:
+\[
+  M\sqsubseteq N\ \land\ \neg\,\leanid{AddsReal}\ M\ N \implies C(M)=C(N).
+\]
+Questo è il campo che distingue i ``passi banali'' (dal punto di vista dei reali) dai passi che aggiungono reali. Senza di esso, la complessità potrebbe aumentare anche quando non succede nulla sul fronte del continuo; la caratterizzazione ``$C(M)<C(N)$ se e solo se $M$ aggiunge un reale a $N$'' fallirebbe.
+
+\begin{leanbox}[\leanid{AdmissibleComplexity}]
+\label{lean:admissible-complexity}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public structure AdmissibleComplexity (Model : Type u) [SymbolicMultiverse Model] where
+  val : Model → Ordinal.{u}
+  mono : ∀ {M N}, IsGenericExtension M N → val M ≤ val N
+  strict_of_addsReal : ∀ {M N}, AddsReal M N → val M < val N
+  inv_of_trivial : ∀ {M N}, IsGenericExtension M N → ¬ AddsReal M N → val M = val N
+\end{lstlisting}
+Il codice usa la notazione $\forall$ e $\to$ di Lean~4; i nomi dei campi sono esattamente quelli della Definizione~\ref{def:admissible-complexity}. La struttura è parametrizzata da \leanid{[SymbolicMultiverse Model]}: per parlare di complessità bisogna già avere una relazione di aggiunta di reali, cioè un multiverso simbolico. Questo è un esempio concreto del principio di stratificazione: la complessità abita sopra il livello simbolico.
+\end{leanbox}
+
+\begin{leanbox}[\leanid{CoeFun}: usare $C$ come funzione]
+\label{lean:coefun}
+Subito dopo la definizione, il codice dichiara:
+\begin{lstlisting}
+public instance : CoeFun (AdmissibleComplexity Model) (fun _ => Model → Ordinal.{u}) where
+  coe C := C.val
+\end{lstlisting}
+Questo permette di scrivere $C(M)$ invece di \leanid{C.val M} quando $C$ è un'istanza di \leanid{AdmissibleComplexity}. È una comodità sintattica, non un assioma: la funzione sottostante è sempre \leanid{C.val}.
+\end{leanbox}
+
+\begin{intuizione}[Perché ``ammissibile'']
+\label{int:ammissibile}
+L'aggettivo \emph{ammissibile} non significa ``arbitrario'': significa che la funzione soddisfa i tre assiomi che la rendono compatibile con la dinamica del multiverso. Una funzione arbitraria $C:M\to\mathrm{Ord}$ non è ammissibile; per esempio, una funzione che oscilla lungo un'estensione non rispetta la monotonia. Il termine ``ammissibile'' è lo stesso che si usa in teoria della computabilità per le funzioni che rispettano certe condizioni di chiusura; qui indica che $C$ è un buon righello per il multiverso.
+\end{intuizione}
+
+\subsection{Le prime conseguenze: irreversibilità e irriflessività}
+
+Prima ancora di costruire esempi, vediamo che cosa i tre assiomi implicano immediatamente.
+
+\begin{teorema}[Irreversibilità]
+\label{thm:irreversible}
+Sia $C$ una funzione di $\Delta$-complessità ammissibile. Per ogni $M,N$ con $M\sqsubseteq N$,
+\[
+  \neg\bigl(C(N)<C(M)\bigr).
+\]
+In parole: nessuna estensione generica riduce la complessità.
+\end{teorema}
+
+\begin{proof}
+Per la monotonia (\leanid{mono}), $M\sqsubseteq N$ implica $C(M)\le C(N)$. Per definizione di $\le$ in un ordine lineare, questo significa $C(N)\not<C(M)$. In Lean la prova è \leanid{not_lt_of_ge (C.mono hExt)}.
+\end{proof}
+
+\begin{teorema}[Aggiungere reali rende i modelli distinti]
+\label{thm:ne-addsreal}
+Sia $C$ una funzione di $\Delta$-complessità ammissibile. Se $\leanid{AddsReal}\ M\ N$, allora $M\neq N$.
+\end{teorema}
+
+\begin{proof}
+Supponiamo per assurdo $M=N$. Allora $\leanid{AddsReal}\ M\ M$. Per \leanid{strict_of_addsReal} si avrebbe $C(M)<C(M)$, contro l'irriflessività di $<$. Quindi $M\neq N$.
+\end{proof}
+
+\begin{intuizione}[Che cosa significa ``i modelli sono distinti'']
+\label{int:modelli-distinti}
+Il teorema~\ref{thm:ne-addsreal} è apparentemente banale, ma ha un contenuto importante: garantisce che la relazione $\leanid{AddsReal}$ non possa essere riflessiva in nessun modello che ammetta una funzione di complessità ammissibile. In altre parole, l'esistenza di una complessità ordinale \emph{forza} la relazione di aggiunta di reali a essere irriflessiva. È un esempio di come gli assiomi di una struttura interagiscano tra loro: non li possiamo scegliere tutti indipendentemente. Nel modello $\N$, \leanid{AddsReal} è $<$, che è irriflessiva; nel modello di Bernoulli, è l'aggiunta di un reale, anch'essa irriflessiva.
+\end{intuizione}
+
+\begin{leanbox}[\leanid{irreversible} e \leanid{ne_of_addsReal}]
+\label{lean:irreversible}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{AdmissibleComplexity}:
+\begin{lstlisting}
+theorem irreversible (C : AdmissibleComplexity Model) {M N : Model}
+    (hExt : IsGenericExtension M N) : ¬ (C N < C M) :=
+  not_lt_of_ge (C.mono hExt)
+
+theorem ne_of_addsReal (C : AdmissibleComplexity Model) {M N : Model}
+    (h : AddsReal M N) : M ≠ N := by
+  intro heq
+  subst heq
+  exact (lt_irrefl _) (C.strict_of_addsReal h)
+\end{lstlisting}
+Le due prove sono di una riga o poco più; il loro interesse è che traducono i tre assiomi in conseguenze dinamiche immediate.
+\end{leanbox}
+
+\subsection{Due esempi concreti}
+
+\begin{esempio}[La complessità dei naturali: $C(n)=n$]
+\label{es:complessita-nat}
+Riprendiamo il modello $\N$ con $\mathrm{IsGenericExtension}(m,n)\iff m\le n$ e $\leanid{AddsReal}(m,n)\iff m<n$. Definiamo
+\[
+  C:\N\to\mathrm{Ord},\qquad C(n)=n,
+\]
+dove $n$ è visto come ordinale finito. Verifichiamo i tre assiomi:
+\begin{itemize}
+  \item \textbf{monotonia}: se $m\le n$, allora $C(m)=m\le n=C(n)$;
+  \item \textbf{crescita stretta}: se $\leanid{AddsReal}\ m\ n$, cioè $m<n$, allora $C(m)=m<n=C(n)$;
+  \item \textbf{invarianza}: se $m\le n$ e $\neg(m<n)$, allora $m=n$, dunque $C(m)=C(n)$.
+\end{itemize}
+Dunque $C$ è una funzione di $\Delta$-complessità ammissibile sul modello giocattolo. Il teorema~\ref{thm:irreversible} dice che lungo una traiettoria non decrescente $T_0\le T_1\le\cdots$, la successione $C(T_n)=T_n$ non decresce; il teorema~\ref{thm:ne-addsreal} dice che un passo che aggiunge un'unità di reale cambia modello.
+\end{esempio}
+
+\begin{leanbox}[La complessità dei naturali, come esercizio]
+\label{lean:complessita-nat}
+Il modulo \leanfile{DeltaLogicBase.lean} non dichiara questa istanza, ma si può scrivere in poche righe:
+\begin{lstlisting}
+noncomputable def natComplexity : AdmissibleComplexity Nat where
+  val := fun n => (n : Ordinal)
+  mono := by intro m n h; exact_mod_cast h
+  strict_of_addsReal := by intro m n h; exact_mod_cast h
+  inv_of_trivial := by intro m n hExt hNot; omega
+\end{lstlisting}
+È un buon esercizio di formalizzazione: le tre prove sono applicazioni di \leanid{exact_mod_cast} e \leanid{omega}. Questo esempio mostra che la definizione di \leanid{AdmissibleComplexity} non è vuota e che il modello giocattolo del Capitolo~1 si estende naturalmente con una complessità ordinale.
+\end{leanbox}
+
+\begin{intuizione}[Perché $C(n)=n$ è il modello più semplice]
+\label{int:complessita-nat-semplicita}
+Nel modello $\N$, la complessità $C(n)=n$ è letteralmente il contatore dei passi. Ogni passo che aggiunge un'unità di reale incrementa il contatore di uno; i passi che non aggiungono nulla lo lasciano fermo. Non c'è modo di ``superare'' un ordinale limite, perché i naturali sono già tutti finiti; ma il modello serve a verificare che gli assiomi siano coerenti e che le definizioni funzionino. Per vedere una crescita transfinita, dobbiamo passare alla torre cardinale.
+\end{intuizione}
+
+\begin{esempio}[La complessità canonica della torre cardinale]
+\label{es:tower-complexity}
+Nel modello \leanid{CardinalTowerModel} di \leanfile{DLNonTrivialModel.lean}, i modelli sono gli ordinali $\alpha$ (i livelli della torre), l'estensione è $\alpha\le\beta$, l'aggiunta di reali è $\alpha<\beta$. La funzione di complessità canonica è
+\[
+  C_{\mathrm{canon}}(\alpha)=\bigl(\aleph_{1+\alpha+1}\bigr).\mathrm{ord},
+\]
+dove $\aleph_\gamma$ è il $\gamma$-esimo cardinale e $(\kappa).\mathrm{ord}$ è l'ordinale iniziale di cardinalità $\kappa$. In Lean:
+{\small\[
+  \leanid{towerCcanon}\ \alpha=\bigl(\mathrm{Order.succ}(\leanid{towerContinuum}\ \alpha)\bigr).\mathrm{ord},
+  \qquad
+  \leanid{towerContinuum}\ \alpha=\aleph_{1+\alpha}.
+\]}
+Vediamo perché i tre assiomi valgono.
+\begin{itemize}
+  \item \textbf{monotonia}: se $\alpha\le\beta$, allora $1+\alpha\le1+\beta$ (l'addizione ordinale è monotona), dunque $\aleph_{1+\alpha}\le\aleph_{1+\beta}$; passando ai successori e agli ordinali iniziali si ottiene $C_{\mathrm{canon}}(\alpha)\le C_{\mathrm{canon}}(\beta)$.
+  \item \textbf{crescita stretta}: se $\alpha<\beta$, allora $1+\alpha<1+\beta$; la funzione $\gamma\mapsto\aleph_\gamma$ è strettamente crescente, dunque $\aleph_{1+\alpha}<\aleph_{1+\beta}$; passando ai successori e agli ordinali iniziali si ottiene $C_{\mathrm{canon}}(\alpha)<C_{\mathrm{canon}}(\beta)$.
+  \item \textbf{invarianza}: se $\alpha\le\beta$ e $\neg(\alpha<\beta)$, allora $\alpha=\beta$, dunque $C_{\mathrm{canon}}(\alpha)=C_{\mathrm{canon}}(\beta)$.
+\end{itemize}
+La prova formale è \leanid{towerAdmissibleComplexity}; le uguaglianze chiave sono \leanid{towerCcanon_eq} e i lemmi \leanid{Cardinal.ord_le_ord}, \leanid{Cardinal.aleph_le_aleph}, \leanid{Ordinal.lift_le}. Il dettaglio tecnico del \leanid{lift} tra universi è nel codice; l'idea matematica è quella appena esposta.
+\end{esempio}
+
+\begin{leanboxlong}[\leanid{towerAdmissibleComplexity}]
+\label{lean:tower-complexity}
+In \leanfile{DLNonTrivialModel.lean}, namespace \leanid{DeltaLogic.NonTrivial}:
+\begin{lstlisting}
+public noncomputable def towerCcanon (alpha : Ordinal.{u}) : Ordinal.{u + 1} :=
+  (Order.succ (towerContinuum alpha)).ord
+
+@[expose] public noncomputable def towerAdmissibleComplexity :
+    AdmissibleComplexity CardinalTowerModel.{u} where
+  val := towerCcanon
+  mono := by
+    intro M N h
+    rw [towerCcanon_eq, towerCcanon_eq, Cardinal.ord_le_ord, Cardinal.aleph_le_aleph]
+    ...
+  strict_of_addsReal := by
+    intro M N h
+    rw [towerCcanon_eq, towerCcanon_eq, Cardinal.ord_lt_ord, Cardinal.aleph_lt_aleph]
+    ...
+  inv_of_trivial := by
+    intro M N hExt hno
+    have hle : M ≤ N := hExt
+    have hge : N ≤ M := not_lt.mp hno
+    rw [le_antisymm hle hge]
+\end{lstlisting}
+La funzione \leanid{towerCcanon} è l'ordinale iniziale del successore del continuo al livello $\alpha$: $\aleph_{1+\alpha}$ è il continuo, il suo successore è $\aleph_{(1+\alpha)+1}=\aleph_{1+\alpha+1}$, e $(\aleph_{1+\alpha+1}).\mathrm{ord}$ è l'ordinale iniziale corrispondente. Se $\alpha=0$, il continuo è $\aleph_1$ e la complessità è $(\aleph_2).\mathrm{ord}$; se $\alpha=1$, il continuo è $\aleph_2$ e la complessità è $(\aleph_3).\mathrm{ord}$; e così via.
+\end{leanboxlong}
+
+\begin{intuizione}[Nota di coerenza: $1+\alpha+1$ contro $2+\alpha$]
+\label{int:nota-coerenza-tower}
+Il commento introduttivo di \leanfile{DLNonTrivialModel.lean} scrive la complessità canonica come $(\aleph_{2+\alpha}).\mathrm{ord}$. Per $\alpha$ finito le due scritture coincidono, ma per $\alpha$ infinito no: per esempio, per $\alpha=\omega$, si ha $2+\omega=\omega$ mentre $1+\omega+1=\omega+1$. La forma esatta usata nelle dimostrazioni è quella del lemma \leanid{towerCcanon_eq}, cioè $1+\alpha+1$. Abbiamo preferito questa forma nel testo per coerenza con il codice; il lettore che confronta con il commento del modulo tenga presente la differenza.
+\end{intuizione}
+
+\begin{intuizione}[Perché la torre è il modello giusto]
+\label{int:tower-giusto}
+La torre cardinale è il modello in cui l'idea di ``aggiungere reali'' diventa una crescita ordinale pura: il livello $\alpha$ rappresenta il numero di stadi di forcing già compiuti, e il continuo al livello $\alpha$ è $\aleph_{1+\alpha}$. La complessità canonica $C_{\mathrm{canon}}(\alpha)=(\aleph_{1+\alpha+1}).\mathrm{ord}$ è il ``prossimo cardinale'' dopo il continuo: cresce strettamente a ogni passo $\alpha\mapsto\alpha+1$, e resta uguale se il livello non cambia. Questo modello sarà il protagonista del Capitolo~8, dove la misura di Bernoulli sullo spazio dei codici $\{0,1\}^{\N}$ renderà la crescita ``quasi certa''.
+\end{intuizione}
+
+\begin{intuizione}[Una complessità banale]\label{int:complessita-banale}
+Non tutte le funzioni di complessità sono interessanti. Se $\leanid{AddsReal}$ è la relazione vuota (nessun passo aggiunge reali), allora la funzione costante $C(M)=0$ è ammissibile: la monotonia vale ($0\le0$), la crescita stretta vale per vacuità (non ci sono passi di \leanid{AddsReal}), e l'invarianza vale perché tutte le complessità sono $0$. Questo mostra che l'ammissibilità da sola non garantisce che la complessità misuri qualcosa di non banale; la non banalità dipende dal modello e dalla relazione \leanid{AddsReal}. Nei modelli concreti (come la torre) la relazione è ricca, e la complessità cresce davvero.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{I tre assiomi della complessità}
+\label{sec:assiomi-complessita}
+
+\subsection{Che cosa chiediamo a un righello}
+
+La Definizione~\ref{def:admissible-complexity} raccoglie tre richieste naturali. Vale la pena enunciarle come assiomi separati, perché ognuna ha un significato dinamico preciso e perché la loro indipendenza (o dipendenza) è un fatto matematico interessante.
+
+\begin{definizione}[Gli assiomi A1, A2, A3]
+\label{def:assiomi}
+Sia $C:M\to\mathrm{Ord}$ una funzione su un multiverso simbolico.
+\begin{enumerate}[label=\textbf{A\arabic*.},leftmargin=2.2em]
+  \item \textbf{Monotonia} (\leanid{mono}): per ogni $M,N$,
+  \[
+    M\sqsubseteq N\implies C(M)\le C(N).
+  \]
+  \item \textbf{Crescita stretta all'aggiunta di reali} (\leanid{strict_of_addsReal}): per ogni $M,N$,
+  \[
+    \leanid{AddsReal}\ M\ N\implies C(M)<C(N).
+  \]
+  \item \textbf{Invarianza per forcing banali} (\leanid{inv_of_trivial}): per ogni $M,N$,
+  \[
+    M\sqsubseteq N\ \land\ \neg\,\leanid{AddsReal}\ M\ N\implies C(M)=C(N).
+  \]
+\end{enumerate}
+\end{definizione}
+
+\begin{intuizione}[Che coisa vuol dire ``forzante banale'']
+\label{int:forzante-banale}
+Attenzione alla parola ``banale'' in A3. Non significa ``identità'': un forzante può essere non banale (cioè aggiungere nuovi insiemi) e tuttavia non aggiungere nuovi \emph{reali}. Per esempio, un forzante countably closed che aggiunge un sottoinsieme di $\omega_1$ con condizioni numerabili non aggiunge nuovi sottoinsiemi di $\omega$: dal punto di vista del continuo è ``banale'', anche se ha cambiato il modello. A3 dice che la complessità $C$ misura solo la ricchezza del continuo, non ogni cambiamento del modello: se non si aggiungono reali, il livello ordinale non cambia. È una scelta di progetto: una complessità che misurasse anche l'aggiunta di sottoinsiemi di $\omega_1$ sarebbe una funzione diversa, con assiomi diversi.
+\end{intuizione}
+
+\subsection{La monotonia è conseguenza degli altri due assiomi}
+
+C'è un fatto semplice ma importante: dei tre assiomi, A1 è conseguenza di A2 e A3. Vale a dire che se $C$ cresce strettamente quando si aggiungono reali e resta uguale quando non se ne aggiungono, allora è automaticamente monotona lungo le estensioni generiche.
+
+\begin{proposizione}[La monotonia segue da A2 e A3]
+\label{prop:mono-redundante}
+Sia $C:M\to\mathrm{Ord}$ una funzione su un multiverso simbolico. Se $C$ soddisfa A2 e A3, allora $C$ soddisfa A1.
+\end{proposizione}
+
+\begin{proof}
+Sia $M\sqsubseteq N$. Per la legge del terzo escluso (in logica classica), o $\leanid{AddsReal}\ M\ N$ oppure $\neg\,\leanid{AddsReal}\ M\ N$.
+\begin{itemize}
+  \item Se $\leanid{AddsReal}\ M\ N$, per A2 si ha $C(M)<C(N)$, dunque in particolare $C(M)\le C(N)$.
+  \item Se $\neg\,\leanid{AddsReal}\ M\ N$, per A3 si ha $C(M)=C(N)$, dunque $C(M)\le C(N)$.
+\end{itemize}
+In entrambi i casi $C(M)\le C(N)$.
+\end{proof}
+
+\begin{intuizione}[Perché il codice include comunque \leanid{mono}]
+\label{int:perche-mono}
+Se A1 è ridondante, perché la struttura \leanid{AdmissibleComplexity} lo include come campo? Per due ragioni. Primo: la monotonia è la proprietà che si usa più spesso, e averla come campo permette di scrivere \leanid{C.mono h} senza dover ogni volta fare una distinzione di casi. Secondo: la definizione è più leggibile se i tre assiomi sono elencati esplicitamente; il lettore vede subito che cosa significa ``complessità ammissibile'', senza dover dedurre A1 dagli altri due. È un esempio di come il codice Lean privilegi l'ergonomia delle prove rispetto alla minimalità logica. Il matematico può comunque osservare che, dal punto di vista logico, bastano A2 e A3.
+\end{intuizione}
+
+\begin{leanbox}[I campi di \leanid{AdmissibleComplexity}]
+\label{lean:assiomi}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public structure AdmissibleComplexity (Model : Type u) [SymbolicMultiverse Model] where
+  val : Model → Ordinal.{u}
+  mono : ∀ {M N}, IsGenericExtension M N → val M ≤ val N
+  strict_of_addsReal : ∀ {M N}, AddsReal M N → val M < val N
+  inv_of_trivial : ∀ {M N}, IsGenericExtension M N → ¬ AddsReal M N → val M = val N
+\end{lstlisting}
+I tre campi \leanid{mono}, \leanid{strict_of_addsReal} e \leanid{inv_of_trivial} sono esattamente A1, A2 e A3. Il campo \leanid{val} è la funzione $C$. Il codice non include la proposizione~\ref{prop:mono-redundante} come lemma separato, ma la dimostrazione è immediata per casi ed è un buon esercizio di formalizzazione.
+\end{leanbox}
+
+\subsection{Perché i tre assiomi sono necessari (e quale non lo è)}
+
+Abbiamo visto che A1 è ridondante. Che cosa succede se togliamo A2 o A3? Vediamo che entrambi sono necessari: senza di essi, la teoria ammette modelli degeneri che non corrispondono all'idea di ``complessità che misura l'aggiunta di reali''.
+
+\begin{esempio}[Senza A2: una complessità che non cresce sui reali]
+\label{es:senza-a2}
+Sia $M=\{0,1\}$ con l'estensione banale $x\sqsubseteq y$ sempre vera, e sia $\leanid{AddsReal}(0,1)$ vera (e falsa altrove). Definiamo $C(x)=0$ per ogni $x\in M$. Allora:
+\begin{itemize}
+  \item A1 (monotonia) vale: $0\le0$;
+  \item A3 (invarianza) vale: per le coppie con $x\sqsubseteq y$ e $\neg\leanid{AddsReal}\ x\ y$, si ha $C(x)=0=C(y)$;
+  \item A2 (crescita stretta) fallisce: $\leanid{AddsReal}(0,1)$ è vera, ma $C(0)=0\not<0=C(1)$.
+\end{itemize}
+Dunque senza A2 la complessità costante sarebbe ammissibile, e la relazione di aggiunta di reali non avrebbe alcun effetto sul righello ordinale.
+\end{esempio}
+
+\begin{esempio}[Senza A3: una complessità che cresce anche quando non si aggiungono reali]
+\label{es:senza-a3}
+Sia $M=\N$ con l'estensione $m\sqsubseteq n\iff m\le n$ e con $\leanid{AddsReal}$ vuota (nessun passo aggiunge reali). Definiamo $C(n)=n$. Allora:
+\begin{itemize}
+  \item A1 (monotonia) vale: $m\le n\implies C(m)\le C(n)$;
+  \item A2 (crescita stretta) vale per vacuità: non ci sono coppie con $\leanid{AddsReal}$;
+  \item A3 (invarianza) fallisce: $0\le1$ e $\neg\leanid{AddsReal}(0,1)$, ma $C(0)=0\neq1=C(1)$.
+\end{itemize}
+Dunque senza A3 la complessità potrebbe aumentare lungo un'estensione che non aggiunge reali; la caratterizzazione ``$C(M)<C(N)$ se e solo se si aggiunge un reale'' fallirebbe.
+\end{esempio}
+
+\begin{esempio}[Senza A1: perché A1 è ridondante]
+\label{es:senza-a1}
+Non serve un controesempio: la Proposizione~\ref{prop:mono-redundante} dimostra che A1 segue da A2 e A3. Se si vuole un ``modello'' che soddisfa A2 e A3 ma non A1, non esiste, e il tentativo di costruirlo fallisce proprio per la distinzione di casi della dimostrazione. Questo è un esempio di assioma ridondante: la struttura di Lean lo include per comodità, ma la logica non lo richiede.
+\end{esempio}
+
+\begin{intuizione}[Il bilancio degli assiomi]
+\label{int:bilancio-assiomi}
+Riassumendo:
+\begin{itemize}
+  \item A2 e A3 insieme implicano A1;
+  \item A2 da solo non basta (Esempio~\ref{es:senza-a2});
+  \item A3 da solo non basta (Esempio~\ref{es:senza-a3});
+  \item A1 e A3 senza A2 permettono complessità costanti (Esempio~\ref{es:senza-a2});
+  \item A1 e A2 senza A3 permettono complessità che crescono su estensioni senza reali (Esempio~\ref{es:senza-a3}).
+\end{itemize}
+Il contenuto matematico della definizione è dunque tutto in A2 e A3: A2 dice che i reali ``costano'' almeno un gradino ordinale; A3 dice che null'altro costa. A1 è la conseguenza immediata che rende il righello monotono.
+\end{intuizione}
+
+\subsection{La caratterizzazione dei passi che aggiungono reali}
+
+Il primo teorema strutturale che segue dagli assiomi è la caratterizzazione dei passi stretti. Esso dice che, lungo un'estensione generica, la complessità cresce strettamente \emph{esattamente} quando si aggiunge un reale.
+
+\begin{teorema}[Caratterizzazione dei passi che aggiungono reali]
+\label{thm:strict-iff-addsreal}
+Sia $C$ una funzione di $\Delta$-complessità ammissibile. Per ogni $M,N$ con $M\sqsubseteq N$,
+\[
+  C(M)<C(N)\quad\Longleftrightarrow\quad \leanid{AddsReal}\ M\ N.
+\]
+\end{teorema}
+
+\begin{proof}
+\emph{($\Leftarrow$)} È esattamente A2: se $\leanid{AddsReal}\ M\ N$, allora $C(M)<C(N)$.
+
+\emph{($\Rightarrow$)} Supponiamo $C(M)<C(N)$ e dimostriamo $\leanid{AddsReal}\ M\ N$. Procediamo per contraddizione: supponiamo $\neg\,\leanid{AddsReal}\ M\ N$. Poiché $M\sqsubseteq N$, per A3 si ha $C(M)=C(N)$. Ma allora $C(M)<C(N)$ e $C(M)=C(N)$ sono in contraddizione. Dunque $\leanid{AddsReal}\ M\ N$.
+\end{proof}
+
+\begin{leanbox}[\leanid{strict_iff_addsReal}]
+\label{lean:strict-iff}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{AdmissibleComplexity}:
+\begin{lstlisting}
+theorem strict_iff_addsReal (C : AdmissibleComplexity Model) {M N : Model}
+    (hExt : IsGenericExtension M N) : C M < C N ↔ AddsReal M N := by
+  constructor
+  · intro hLt
+    by_cases hReal : AddsReal M N
+    · exact hReal
+    · have hEq := C.inv_of_trivial hExt hReal
+      exact absurd hEq hLt.ne
+  · exact C.strict_of_addsReal
+\end{lstlisting}
+La direzione ($\Leftarrow$) è una riga: \leanid{exact C.strict_of_addsReal}. La direzione ($\Rightarrow$) usa \leanid{by_cases} sulla proposizione \leanid{AddsReal M N}: se è vera, abbiamo finito; se è falsa, \leanid{inv_of_trivial} dà l'uguaglianza, che contraddice \leanid{hLt.ne}.
+\end{leanbox}
+
+\begin{intuizione}[Perché questo teorema è importante]
+\label{int:importanza-strict-iff}
+Il Teorema~\ref{thm:strict-iff-addsreal} dice che la funzione $C$ è un \emph{indicatore ordinale} dell'aggiunta di reali: lungo un'estensione generica, il segno di $C(N)-C(M)$ è positivo se e solo se l'estensione aggiunge reali. In altre parole, il comportamento qualitativo di $C$ (crescere o restare fermo) coincide con il comportamento qualitativo del continuo. Questo è ciò che permette di tradurre enunciati sul continuo in enunciati sulla complessità: per esempio, ``$\CH$ è vero'' può diventare una condizione sul valore di $C$, e ``$\CH$ è falso'' può diventare una condizione sul superamento di una soglia. Ne parleremo nelle Sezioni~\ref{sec:soglie} e~\ref{sec:stabilizzazione}.
+\end{intuizione}
+
+\begin{intuizione}[Una conseguenza: i passi stretti sono esattamente i passi di \leanid{AddsReal}]
+\label{int:passi-stretti}
+Il teorema~\ref{thm:strict-iff-addsreal} ha una conseguenza immediata lungo una traiettoria $T$: per ogni $n$,
+\[
+  C(T_n)<C(T_{n+1})\quad\Longleftrightarrow\quad \leanid{AddsReal}\ T_n\ T_{n+1}.
+\]
+Quindi la successione ordinale $C(T_0),C(T_1),\dots$ è una sorta di ``contatore'' dei passi che aggiungono reali: cresce di almeno un gradino a ogni passo di \leanid{AddsReal}, e resta ferma negli altri passi. Se la traiettoria aggiunge reali infinite volte, la successione cresce infinite volte; se a un certo punto smette di aggiungere reali, la successione si stabilizza definitivamente.
+\end{intuizione}
+
+\subsection{Un modello di complessità non banale: la torre cardinale}
+
+Abbiamo già visto nell'Esempio~\ref{es:tower-complexity} la funzione $C_{\mathrm{canon}}(\alpha)=(\aleph_{1+\alpha+1}).\mathrm{ord}$. Verifichiamo ora che essa soddisfa anche la caratterizzazione dei passi stretti e deduciamo un fatto di ``dominanza'' che sarà utile nel Capitolo~8.
+
+\begin{proposizione}[La complessità della torre è strettamente crescente]
+\label{prop:tower-strict}
+Nel modello \leanid{CardinalTowerModel}, con estensione $\alpha\le\beta$ e aggiunta di reali $\alpha<\beta$, la funzione $C_{\mathrm{canon}}(\alpha)=(\aleph_{1+\alpha+1}).\mathrm{ord}$ soddisfa
+\[
+  C_{\mathrm{canon}}(\alpha)<C_{\mathrm{canon}}(\beta)\quad\Longleftrightarrow\quad \alpha<\beta.
+\]
+\end{proposizione}
+
+\begin{proof}
+Se $\alpha<\beta$, allora $1+\alpha<1+\beta$: per ogni ordinale fisso $\alpha$, la mappa $\beta\mapsto\alpha+\beta$ è strettamente crescente e continua nel secondo argomento (mentre l'addizione a destra non è strettamente crescente: $1+\omega=\omega$, ma $\omega+1>\omega$). Quindi $1+\alpha<1+\beta$. Dunque $\aleph_{1+\alpha}<\aleph_{1+\beta}$, e passando ai successori e agli ordinali iniziali si ha $C_{\mathrm{canon}}(\alpha)<C_{\mathrm{canon}}(\beta)$. Il viceversa segue dal Teorema~\ref{thm:strict-iff-addsreal} applicato a $C_{\mathrm{canon}}$ e $\leanid{AddsReal}(\alpha,\beta)\iff\alpha<\beta$.
+\end{proof}
+
+\begin{intuizione}[Controllo dei simboli]
+\label{int:controllo-simboli}
+Nel modello della torre, il ``continuo al livello $\alpha$'' è $\aleph_{1+\alpha}$: al livello $0$ è $\aleph_1$ (CH vero), al livello $1$ è $\aleph_2$ (CH falso), al livello $2$ è $\aleph_3$, e così via. La complessità canonica è il successore del continuo, $(\aleph_{1+\alpha+1}).\mathrm{ord}$: al livello $0$ è $(\aleph_2).\mathrm{ord}$, al livello $1$ è $(\aleph_3).\mathrm{ord}$, ecc. La proposizione~\ref{prop:tower-strict} dice che questa funzione cresce strettamente a ogni aumento di livello, come deve.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Teoremi strutturali: irreversibilità e monotonia lungo traiettorie}
+\label{sec:teoremi-strutturali}
+
+\subsection{Rileggere l'irreversibilità}
+
+Il Teorema~\ref{thm:irreversible} ha una formulazione negativa: nessuna estensione generica può far diminuire $C$. Possiamo leggerlo anche in positivo, come una proprietà di monotonia globale: lungo una traiettoria, la complessità è una successione non decrescente di ordinali. È il primo esempio di come gli assiomi locali (su singole coppie $M\sqsubseteq N$) producano un comportamento globale (su tutta la traiettoria).
+
+\begin{teorema}[Monotonia lungo una traiettoria]
+\label{thm:mono-trajectory}
+Sia $C$ una funzione di $\Delta$-complessità ammissibile e sia $T$ una traiettoria. Per ogni $m,n\in\N$ con $m\le n$,
+\[
+  C(T_m)\le C(T_n).
+\]
+\end{teorema}
+
+\begin{proof}
+Dimostriamo per induzione su $n$ l'affermazione: per ogni $m\le n$, $C(T_m)\le C(T_n)$.
+
+\emph{Base $n=0$.} Se $m\le0$, allora $m=0$; dunque $C(T_m)=C(T_0)\le C(T_0)$.
+
+\emph{Passo $n\to n+1$.} Sia $m\le n+1$. Due casi:
+\begin{itemize}
+  \item se $m\le n$, per ipotesi induttiva $C(T_m)\le C(T_n)$; inoltre $T_n\sqsubseteq T_{n+1}$ per \leanid{step_valid}, dunque $C(T_n)\le C(T_{n+1})$ per \leanid{mono}; per transitività di $\le$ si conclude $C(T_m)\le C(T_{n+1})$;
+  \item se $m=n+1$, allora $C(T_m)=C(T_{n+1})\le C(T_{n+1})$.
+\end{itemize}
+In entrambi i casi l'affermazione vale per $n+1$. Per induzione, vale per ogni $n$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{AdmissibleComplexity.mono_trajectory}]
+\label{lean:mono-trajectory}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{AdmissibleComplexity}:
+\begin{lstlisting}
+theorem mono_trajectory (C : AdmissibleComplexity Model) (T : Trajectory Model)
+    {m n : Nat} (h : m <= n) : C (T m) <= C (T n) := by
+  induction n with
+  | zero =>
+    have hm : m = 0 := by omega
+    subst hm
+    exact le_rfl
+  | succ k ih =>
+    by_cases hmk : m <= k
+    · exact le_trans (ih hmk) (C.mono (T.step_valid k))
+    · have h_eq : m = k + 1 := by omega
+      subst h_eq
+      exact le_rfl
+\end{lstlisting}
+La prova è un'induzione diretta sulla lunghezza della traiettoria; non usa la transitività globale di $\sqsubseteq$, ma solo la monotonia locale \leanid{C.mono} e il fatto che ogni passo è generico (\leanid{step_valid}). Questo è un esempio di come una proprietà globale possa essere dimostrata senza assumere che la relazione sia transitiva.
+\end{leanboxlong}
+
+\begin{intuizione}[Perché esistono due versioni]
+\label{int:due-versioni}
+Nel codice ci sono due dimostrazioni della monotonia lungo traiettorie: \leanid{AdmissibleComplexity.mono_trajectory}, diretta per induzione, e \leanid{Trajectory.mono_trajectory_of_ext}, che passa attraverso \leanid{Trajectory.ext_of_le} e quindi richiede \leanid{[SymbolicMultiverseTrans Model]}. A prima vista sembra una ridondanza. In realtà le due versioni hanno ipotesi diverse: la prima vale in ogni \leanid{SymbolicMultiverse} (non serve transitività), la seconda vale in un multiverso simbolico transitivo e mostra che la monotonia è una conseguenza strutturale di \leanid{ext_trans}. La versione diretta è più generale; la versione via transitività è più concettuale e sarà utile quando vorremo comporre estensioni in modo globale. Avere entrambe è una scelta di comodità: il teorema che usa meno ipotesi è quello da preferire quando possibile.
+\end{intuizione}
+
+\begin{leanbox}[\leanid{mono_trajectory_of_ext}]
+\label{lean:mono-trajectory-ext}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Trajectory}:
+\begin{lstlisting}
+theorem mono_trajectory_of_ext
+    (C : AdmissibleComplexity Model) (T : Trajectory Model)
+    {m n : Nat} (h : m <= n) : C (T m) <= C (T n) :=
+  C.mono (ext_of_le T h)
+\end{lstlisting}
+Qui \leanid{ext_of_le T h} è il teorema~\ref{thm:ext-of-le-cap2} del Capitolo~2: in un multiverso simbolico transitivo, $m\le n$ implica direttamente $T_m\sqsubseteq T_n$. Applicando \leanid{C.mono} si ottiene la monotonia. La prova è di una riga, ma usa un'ipotesi in più (\leanid{MetaMultiverseTrans}) che la versione diretta non richiede.
+\end{leanbox}
+
+\subsection{La forma delle successioni di complessità}
+
+Fissiamo una traiettoria $T$ e consideriamo la successione di ordinali
+\[
+  c_n := C(T_n)\qquad(n\in\N).
+\]
+Per il Teorema~\ref{thm:mono-trajectory}, $(c_n)$ è non decrescente: $c_0\le c_1\le c_2\le\cdots$. Che cosa può fare una successione non decrescente di ordinali? Due cose: può stabilizzarsi definitivamente, oppure può crescere verso un limite. Il Teorema~\ref{thm:strict-iff-addsreal} ci dice esattamente quando cresce.
+
+\begin{proposizione}[Il segno del passo]
+\label{prop:segno-passo}
+Sia $C$ una funzione di $\Delta$-complessità ammissibile e sia $T$ una traiettoria. Per ogni $n\in\N$:
+\[
+  C(T_{n+1})=C(T_n)\quad\Longleftrightarrow\quad \neg\,\leanid{AddsReal}\ T_n\ T_{n+1}.
+\]
+Equivalentemente,
+\[
+  C(T_n)<C(T_{n+1})\quad\Longleftrightarrow\quad \leanid{AddsReal}\ T_n\ T_{n+1}.
+\]
+\end{proposizione}
+
+\begin{proof}
+Per il Teorema~\ref{thm:strict-iff-addsreal} applicato all'estensione $T_n\sqsubseteq T_{n+1}$,
+\[
+  C(T_n)<C(T_{n+1})\iff \leanid{AddsReal}\ T_n\ T_{n+1}.
+\]
+Per il Teorema~\ref{thm:mono-trajectory}, $C(T_n)\le C(T_{n+1})$. In un ordine lineare, se $a\le b$ allora $a=b$ oppure $a<b$; dunque $C(T_{n+1})=C(T_n)$ se e solo se non si ha $C(T_n)<C(T_{n+1})$, cioè se e solo se $\neg\,\leanid{AddsReal}\ T_n\ T_{n+1}$.
+\end{proof}
+
+\begin{intuizione}[Il contatore dei reali]
+\label{int:contatore-reali}
+La Proposizione~\ref{prop:segno-passo} dice che la successione $(c_n)$ è un contatore ordinale dei passi che aggiungono reali: cresce a ogni passo di \leanid{AddsReal}, resta ferma negli altri. Se la traiettoria aggiunge reali solo per un numero finito di passi, allora $(c_n)$ è definitivamente costante. Se li aggiunge infinite volte, allora $(c_n)$ ha infiniti aumenti stretti. In questo secondo caso, il sup della successione è un ordinale limite: non c'è un ``ultimo'' valore raggiunto.
+\end{intuizione}
+
+\begin{teorema}[Crescita infinita e limiti ordinali]
+\label{thm:limite-ordinale}
+Sia $(c_n)_{n\in\N}$ una successione non decrescente di ordinali. Se $(c_n)$ ha infiniti aumenti stretti (cioè $c_n<c_{n+1}$ per infiniti $n$), allora
+\[
+  \lambda:=\sup_{n\in\N}c_n
+\]
+è un ordinale limite, e per ogni $\beta<\lambda$ esiste $n$ con $\beta<c_n$. In particolare, $\lambda$ non è un successore.
+\end{teorema}
+
+\begin{proof}
+Per ogni $n$, $c_n\le\lambda$ per definizione di supremum. Mostriamo che per ogni $\beta<\lambda$ esiste $n$ con $\beta<c_n$: se così non fosse, $\beta$ sarebbe un limite superiore di $\{c_n\}$, e quindi $\lambda\le\beta$, contraddizione.
+
+Dimostriamo che $\lambda$ non è un successore. Supponiamo per assurdo $\lambda=\gamma+1$. Poiché $\gamma<\lambda$, per quanto appena dimostrato esiste $n$ con $\gamma<c_n$. Allora $c_n\ge\gamma+1=\lambda$, e poiché $c_n\le\lambda$, si ha $c_n=\lambda$. Per monotonia, $c_m=\lambda$ per ogni $m\ge n$, contro l'ipotesi che ci siano infiniti aumenti stretti. Dunque $\lambda$ non è un successore. Poiché ci sono infiniti aumenti stretti, la successione non è costantemente nulla, dunque $\lambda\neq0$; avendo escluso che sia un successore, $\lambda$ è un ordinale limite.
+\end{proof}
+
+\begin{esempio}[La torre lungo la traiettoria identità]
+\label{es:tower-identita}
+Nel modello della torre, consideriamo la traiettoria identità $T_n=n$. Allora
+\[
+  C_{\mathrm{canon}}(T_n)=C_{\mathrm{canon}}(n)=(\aleph_{n+2}).\mathrm{ord}.
+\]
+La successione è strettamente crescente: a ogni passo $n\mapsto n+1$ si aggiunge un reale, e la complessità sale da $(\aleph_{n+2}).\mathrm{ord}$ a $(\aleph_{n+3}).\mathrm{ord}$. Il supremo è
+\[
+  \sup_{n\in\N}(\aleph_{n+2}).\mathrm{ord}=(\aleph_\omega).\mathrm{ord},
+\]
+un ordinale limite di cofinalità $\omega$. Il Teorema~\ref{thm:limite-ordinale} si applica: ci sono infiniti aumenti stretti, e il sup è un limite, non un successore.
+\end{esempio}
+
+\begin{intuizione}[Perché l'ordinale limite è il posto giusto]
+\label{int:limite-giusto}
+In una successione che cresce infinite volte, non c'è un ``ultimo'' gradino: dopo ogni gradino ce n'è un altro. L'ordinale limite è il modo corretto di rappresentare questo ``tendere all'infinito'' senza aggiungere un massimo che non esiste. È la stessa differenza che c'è tra una successione convergente a un limite che non raggiunge e una che si ferma: la prima ha bisogno di un ordinale limite, la seconda di un successore. La teoria degli ordinali distingue questi due fenomeni con precisione.
+\end{intuizione}
+
+\subsection{Confronto con la versione del Capitolo 2}
+
+Nel Capitolo~2 abbiamo dimostrato che, in un multiverso simbolico transitivo, $m\le n$ implica $T_m\sqsubseteq T_n$ (\leanid{Trajectory.ext_of_le}). Il Teorema~\ref{thm:mono-trajectory} è la versione ``con complessità'' di quel fatto: la funzione $C$ trasporta la catena di estensioni in una catena di ordinali. Possiamo visualizzare la situazione con un diagramma:
+\[
+\begin{array}{ccccccc}
+  T_0 & \sqsubseteq & T_1 & \sqsubseteq & T_2 & \sqsubseteq & \cdots\\
+  \downarrow C & & \downarrow C & & \downarrow C & & \\
+  C(T_0) & \le & C(T_1) & \le & C(T_2) & \le & \cdots
+\end{array}
+\]
+Le frecce verticali sono la funzione $C$; le disuguaglianze orizzontali sono la monotonia. Dove la freccia orizzontale di sopra è un passo di \leanid{AddsReal}, quella di sotto è stretta; dove non lo è, quella di sotto è un'uguaglianza.
+
+\begin{leanbox}[Le due monotonie]
+\label{lean:due-monotonie}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{itemize}
+  \item \leanid{AdmissibleComplexity.mono_trajectory} usa solo \leanid{[SymbolicMultiverse Model]};
+  \item \leanid{Trajectory.mono_trajectory_of_ext} usa \leanid{[SymbolicMultiverseTrans Model]} e passa per \leanid{ext_of_le}.
+\end{itemize}
+La seconda è quella che compare nel Capitolo~2 come esempio di uso della transitività; la prima è quella che useremo nel Capitolo~6 per le soglie, perché non richiede ipotesi di transitività globale.
+\end{leanbox}
+% ------------------------------------------------------------
+\section{$\Delta$-dipendenza e $\Delta$-indipendenza}
+\label{sec:delta-dipendenza}
+
+\subsection{Che cosa significa dipendere dalla complessità}
+
+Abbiamo una funzione di complessità $C:M\to\mathrm{Ord}$, che assegna a ogni modello un livello ordinale. La domanda naturale è: quali enunciati $\varphi$ dipendono \emph{solo} dal livello di complessità? In altri termini, se due modelli hanno lo stesso valore $C(M)=C(N)$, possiamo concludere che $\varphi$ ha lo stesso valore di verità in $M$ e in $N$? Se sì, $\varphi$ è una funzione di $C$; se no, $\varphi$ dipende da qualche dettaglio del modello che la complessità non cattura.
+
+\begin{definizione}[$\Delta$-indipendenza e $\Delta$-dipendenza]
+\label{def:delta-independent}
+Sia $C$ una funzione di $\Delta$-complessità ammissibile e sia $\varphi$ un enunciato su $M$. Diciamo che:
+\begin{itemize}
+  \item $\varphi$ è \emph{$\Delta$-indipendente} da $C$, scritto $\mathrm{DeltaIndependentOn}\ C\ \varphi$, se esiste una funzione $f:\mathrm{Ord}\to\mathrm{Prop}$ tale che
+  \[
+    \forall M,\qquad \varphi(M)\iff f(C(M)).
+  \]
+  In parole: $\varphi$ è determinata dal valore di $C$; non dipende da altro.
+  \item $\varphi$ è \emph{$\Delta$-dipendente} da $C$, scritto $\mathrm{DeltaDependsOn}\ C\ \varphi$, se esistono due modelli $M,N$ con
+  \[
+    C(M)=C(N)\quad\land\quad \varphi(M)\quad\land\quad \neg\varphi(N).
+  \]
+  In parole: ci sono due modelli allo stesso livello di complessità su cui $\varphi$ ha valori diversi; dunque $\varphi$ non è determinata da $C$.
+\end{itemize}
+\end{definizione}
+
+\begin{intuizione}[Attenzione al nome: ``indipendente'' significa ``determinato'']
+\label{int:nome-strano}
+Il nome \leanid{DeltaIndependentOn} può trarre in inganno. In italiano ``indipendente da $C$'' suggerirebbe che $\varphi$ non dipende da $C$; in realtà la definizione dice che $\varphi$ è \emph{indipendente da tutto ciò che non è $C$}, cioè è una funzione di $C$. Il nome viene dalla teoria della dipendenza funzionale: un enunciato è ``indipendente'' rispetto a un insieme di parametri se è determinato da essi. Il complemento \leanid{DeltaDependsOn} dice invece che $\varphi$ ha una dipendenza residua: ci sono due modelli con lo stesso $C$ ma valori diversi di $\varphi$. Per evitare confusione, nel testo useremo spesso la frase ``$\varphi$ è determinata da $C$'' per \leanid{DeltaIndependentOn}, e ``$\varphi$ non è determinata da $C$'' per \leanid{DeltaDependsOn}. La proposizione seguente mostra che le due nozioni sono complementari.
+\end{intuizione}
+
+\begin{proposizione}[Complementarità]
+\label{prop:delta-complementare}
+Per ogni funzione di complessità $C$ e ogni enunciato $\varphi$,
+\[
+  \neg\,\leanid{DeltaIndependentOn}\ C\ \varphi
+  \quad\Longleftrightarrow\quad
+  \leanid{DeltaDependsOn}\ C\ \varphi.
+\]
+\end{proposizione}
+
+\begin{proof}
+\emph{($\Leftarrow$)} Supponiamo $\leanid{DeltaDependsOn}\ C\ \varphi$: esistono $M,N$ con $C(M)=C(N)$, $\varphi(M)$ e $\neg\varphi(N)$. Se esistesse $f:\mathrm{Ord}\to\mathrm{Prop}$ con $\varphi(X)\iff f(C(X))$ per ogni $X$, allora
+\[
+  \varphi(M)\iff f(C(M))=f(C(N))\iff \varphi(N),
+\]
+contro $\varphi(M)$ e $\neg\varphi(N)$. Dunque $\varphi$ non è $\Delta$-indipendente.
+
+\emph{($\Rightarrow$)} Supponiamo che $\varphi$ non sia $\Delta$-indipendente. Vogliamo trovare $M,N$ con $C(M)=C(N)$, $\varphi(M)$ e $\neg\varphi(N)$. Supponiamo per assurdo che non esistano. Allora per ogni $M,N$ con $C(M)=C(N)$ si ha $\varphi(M)\iff\varphi(N)$; in altre parole, $\varphi$ è costante sulle fibre di $C$. Definiamo una funzione $f:\mathrm{Ord}\to\mathrm{Prop}$ nel modo seguente: per $x$ nell'immagine di $C$, scegliamo un $M$ con $C(M)=x$ e poniamo $f(x)=\varphi(M)$; per $x$ fuori dall'immagine, poniamo $f(x)=\mathrm{False}$. La scelta è ben definita perché $\varphi$ è costante sulla fibra. Allora per ogni $M$, $f(C(M))=\varphi(M)$, dunque $\varphi$ è $\Delta$-indipendente, contraddizione. Quindi esistono $M,N$ con $C(M)=C(N)$ e valori opposti. Se $\varphi(M)$ e $\neg\varphi(N)$, abbiamo $\leanid{DeltaDependsOn}$; se invece $\neg\varphi(M)$ e $\varphi(N)$, scambiamo i ruoli di $M$ e $N$.
+\end{proof}
+
+\begin{leanbox}[\leanid{DeltaIndependentOn} e \leanid{DeltaDependsOn}]
+\label{lean:delta-independent}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{AdmissibleComplexity}:
+\begin{lstlisting}
+def DeltaIndependentOn (C : AdmissibleComplexity Model) (φ : Sentence Model) : Prop :=
+  ∃ f : Ordinal.{u} → Prop, ∀ M, φ M ↔ f (C M)
+
+def DeltaDependsOn (C : AdmissibleComplexity Model) (φ : Sentence Model) : Prop :=
+  ∃ M N : Model, C M = C N ∧ φ M ∧ ¬ φ N
+\end{lstlisting}
+La proposizione~\ref{prop:delta-complementare} non è dichiarata come teorema nel modulo, ma è una conseguenza immediata delle definizioni e della logica classica; è un buon esercizio di formalizzazione.
+\end{leanbox}
+
+\begin{intuizione}[La dicotomia dipendenza/indipendenza]
+\label{int:dicotomia}
+Per ogni enunciato $\varphi$ e ogni complessità $C$, ci sono solo due possibilità: o $\varphi$ è determinata da $C$ (tutti i modelli con lo stesso livello hanno lo stesso valore di verità), oppure esistono due modelli allo stesso livello con valori diversi. Non c'è una terza possibilità. Questa dicotomia è utile perché ci dice quando possiamo ``leggere'' la verità di $\varphi$ direttamente dal valore di $C$: in tal caso basta conoscere l'ordinale $C(M)$ per sapere se $\varphi$ è vera in $M$.
+\end{intuizione}
+
+\subsection{Le soglie sono un caso particolare di $\Delta$-indipendenza}
+
+Le soglie che studieremo nella Sezione~\ref{sec:soglie} sono un modo molto semplice di essere $\Delta$-indipendenti: $\varphi$ è vera esattamente quando $C(M)$ sta sotto (o sopra) una certa soglia $\alpha$. Vediamo subito che ogni soglia è $\Delta$-indipendente.
+
+\begin{proposizione}[Ogni soglia è $\Delta$-indipendente]
+\label{prop:soglia-independent}
+Siano $C$ una complessità ammissibile, $\varphi$ un enunciato e $\alpha$ un ordinale.
+\begin{enumerate}[label=(\alph*)]
+  \item Se $\forall M,\ \varphi(M)\iff C(M)<\alpha$ (\leanid{HasThreshold}), allora $\leanid{DeltaIndependentOn}\ C\ \varphi$.
+  \item Se $\forall M,\ \varphi(M)\iff \alpha\le C(M)$ (\leanid{HasThresholdAbove}), allora $\leanid{DeltaIndependentOn}\ C\ \varphi$.
+\end{enumerate}
+\end{proposizione}
+
+\begin{proof}
+(a) Scegliamo $f:\mathrm{Ord}\to\mathrm{Prop}$ definita da $f(x)\iff x<\alpha$. Allora per ogni $M$, $\varphi(M)\iff C(M)<\alpha\iff f(C(M))$. Dunque $\varphi$ è $\Delta$-indipendente.
+
+(b) Scegliamo $f(x)\iff \alpha\le x$. Allora per ogni $M$, $\varphi(M)\iff\alpha\le C(M)\iff f(C(M))$. Dunque $\varphi$ è $\Delta$-indipendente.
+\end{proof}
+
+\begin{leanbox}[\leanid{HasThreshold.deltaIndependentOn}]
+\label{lean:soglia-independent}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+theorem HasThreshold.deltaIndependentOn
+    {C : AdmissibleComplexity Model} {φ : Sentence Model} {α : Ordinal.{u}}
+    (h : C.HasThreshold φ α) : C.DeltaIndependentOn φ :=
+  ⟨fun x => x < α, h⟩
+
+theorem HasThresholdAbove.deltaIndependentOn
+    {C : AdmissibleComplexity Model} {φ : Sentence Model} {α : Ordinal.{u}}
+    (h : C.HasThresholdAbove φ α) : C.DeltaIndependentOn φ :=
+  ⟨fun x => α <= x, h⟩
+\end{lstlisting}
+Le due prove sono immediate: la funzione $f$ è rispettivamente $x\mapsto x<\alpha$ e $x\mapsto\alpha\le x$. Il teorema mostra che la $\Delta$-indipendenza è una nozione più debole della soglia: ci sono molti modi di essere una funzione di $C$, e la soglia è solo il più semplice (un taglio iniziale o finale dell'ordine).
+\end{leanbox}
+
+\begin{intuizione}[La gerarchia delle dipendenze]
+\label{int:gerarchia-dipendenze}
+Abbiamo tre nozioni in ordine di forza decrescente:
+\[
+  \text{soglia} \;\subsetneq\; \Delta\text{-indipendenza} \;\subsetneq\; \text{tutti gli enunciati}.
+\]
+\begin{itemize}
+  \item Ogni soglia è $\Delta$-indipendente (Proposizione~\ref{prop:soglia-independent}).
+  \item Non ogni enunciato $\Delta$-indipendente è una soglia: per esempio, se $C(n)=n$ su $\N$, l'enunciato ``$n$ è pari'' è $\Delta$-indipendente (perché $C$ è iniettiva), ma non è una soglia: gli ordinali pari non formano un segmento iniziale.
+  \item Non ogni enunciato è $\Delta$-indipendente: se $C$ è costante su due modelli e $\varphi$ li distingue, allora $\varphi$ è $\Delta$-dipendente.
+\end{itemize}
+Questa gerarchia sarà utile nel Capitolo~6: $\CH$ sarà collegato a una soglia fragile, che è il caso più forte e più maneggevole di dipendenza da una complessità canonica.
+\end{intuizione}
+
+\subsection{Esempi e controesempi}
+
+\begin{esempio}[Complessità iniettiva $\Rightarrow$ tutto è $\Delta$-indipendente]
+\label{es:C-iniettiva}
+Sia $C:M\to\mathrm{Ord}$ una funzione iniettiva. Allora ogni enunciato $\varphi:M\to\mathrm{Prop}$ è $\Delta$-indipendente da $C$. Infatti, per definire $f:\mathrm{Ord}\to\mathrm{Prop}$ basta porre, per $x$ nell'immagine di $C$, $f(x)=\varphi(M)$ dove $M$ è l'unico modello con $C(M)=x$ (l'unicità segue dall'iniettività); per $x$ fuori dall'immagine poniamo $f(x)=\mathrm{False}$. Allora $f(C(M))=\varphi(M)$ per ogni $M$. In questo caso la complessità $C$ codifica completamente il modello, e quindi ogni enunciato è una funzione di $C$.
+\end{esempio}
+
+\begin{esempio}[La parità è $\Delta$-indipendente ma non è una soglia]
+\label{es:parita-non-soglia}
+Sul modello $\N$ con $C(n)=n$, l'enunciato di parità $\varphi(n)\iff n$ è dispari è $\Delta$-indipendente per l'Esempio~\ref{es:C-iniettiva}. Non è una soglia fragile: se lo fosse, esisterebbe $\alpha$ con
+\[
+  n\text{ dispari}\iff n<\alpha\qquad\text{per ogni }n\in\N.
+\]
+Prendiamo $n=1$ (dispari): allora $1<\alpha$. Prendiamo $n=2$ (pari): allora $2\ge\alpha$. Dunque $1<\alpha\le2$. L'unico ordinale in questo intervallo è $\alpha=2$; ma allora $0<2$ e $0$ dovrebbe essere dispari, mentre $0$ è pari, contraddizione. Dunque la parità non è una soglia. Lo stesso argomento esclude una soglia emergente.
+\end{esempio}
+
+\begin{esempio}[Una complessità costante rende tutto $\Delta$-dipendente]
+\label{es:C-costante}
+Sia $M=\{0,1\}$ e sia $C$ la funzione costante $C(0)=C(1)=0$. L'enunciato $\varphi(x)\iff x=1$ non è $\Delta$-indipendente: $C(0)=C(1)$ ma $\varphi(0)$ è falsa e $\varphi(1)$ è vera. Per la Proposizione~\ref{prop:delta-complementare}, $\varphi$ è $\Delta$-dipendente. Questo esempio mostra che la $\Delta$-indipendenza non è una proprietà di tutti gli enunciati: dipende dalla ricchezza della complessità.
+\end{esempio}
+
+\begin{esempio}[Un enunciato definito da un valore di $C$]
+\label{es:CH-from-hartogs}
+Nel codice, l'enunciato \leanid{CH_from_Hartogs} per una complessità $C_0$ è definito da
+\[
+  \leanid{CH_from_Hartogs}\ C_0\ M\quad:\Longleftrightarrow\quad C_0(M)=(\aleph_2).\mathrm{ord}.
+\]
+È chiaramente $\Delta$-indipendente da $C_0$: la funzione $f(x)$ è $x=(\aleph_2).\mathrm{ord}$. Non è una soglia in generale, perché l'uguaglianza a un valore non è un taglio iniziale o finale; ma è un esempio naturale di enunciato che dipende solo dal livello di complessità. Nel Capitolo~6 vedremo che, sotto un'ipotesi di soglia, $\CH$ può essere espresso come un taglio.
+\end{esempio}
+
+\begin{intuizione}[Perché la $\Delta$-indipendenza non basta per la dinamica]
+\label{int:indip-non-basta}
+Sapere che $\varphi$ è funzione di $C$ non dice ancora che cosa succede lungo una traiettoria: bisogna sapere come si muove $C$ e come è fatta la funzione $f$. Se $f$ è un taglio (una soglia), allora la crescita di $C$ produce una stabilizzazione definitiva di $\varphi$; se $f$ è più complicata (per esempio la parità), allora $\varphi$ può oscillare anche se $C$ cresce. È per questo che nel Capitolo~6 introdurremo le soglie: sono il caso in cui la dinamica di $C$ si traduce direttamente in una dinamica semplice di $\varphi$.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Soglie fragili e soglie emergenti}
+\label{sec:soglie}
+
+\subsection{La definizione di soglia}
+
+La $\Delta$-indipendenza ci dice che un enunciato $\varphi$ può essere una funzione della complessità $C$. Il caso più semplice di funzione è un \emph{taglio} dell'ordine: $\varphi$ è vera per i livelli sotto una certa soglia $\alpha$ e falsa per quelli sopra, oppure viceversa. Queste sono le soglie.
+
+\begin{definizione}[Soglia fragile]
+\label{def:hasthreshold}
+Sia $C$ una funzione di $\Delta$-complessità ammissibile, $\varphi$ un enunciato e $\alpha$ un ordinale. Diciamo che $\varphi$ ha una \emph{soglia fragile} $\alpha$ rispetto a $C$, e scriviamo $\mathrm{HasThreshold}\ C\ \varphi\ \alpha$, se
+\[
+  \forall M,\qquad \varphi(M)\iff C(M)<\alpha.
+\]
+In parole: $\varphi$ è vera esattamente nei modelli di complessità strettamente minore di $\alpha$; è falsa in quelli di complessità maggiore o uguale. Il nome ``fragile'' suggerisce che la verità di $\varphi$ si rompe quando la complessità raggiunge la soglia: sotto la soglia è vera, sopra è falsa.
+\end{definizione}
+
+\begin{definizione}[Soglia emergente]
+\label{def:hasthresholdabove}
+Nelle stesse ipotesi, diciamo che $\varphi$ ha una \emph{soglia emergente} $\alpha$ rispetto a $C$, e scriviamo $\mathrm{HasThresholdAbove}\ C\ \varphi\ \alpha$, se
+\[
+  \forall M,\qquad \varphi(M)\iff \alpha\le C(M).
+\]
+In parole: $\varphi$ è falsa sotto la soglia ed è vera da $\alpha$ in poi. Il nome ``emergente'' suggerisce che la verità di $\varphi$ emerge quando la complessità raggiunge la soglia.
+\end{definizione}
+
+\begin{intuizione}[Fragile ed emergente sono duali]
+\label{int:duale}
+Le due nozioni sono l'una la negazione dell'altra: se $\varphi$ è fragile alla soglia $\alpha$, allora $\neg\varphi$ è emergente alla stessa soglia, e viceversa. La ragione è che, per ogni $M$,
+\[
+  \neg\bigl(C(M)<\alpha\bigr)\iff \alpha\le C(M)
+\]
+per la linearità dell'ordine degli ordinali. Questo significa che studiare le soglie fragili o le soglie emergenti è essenzialmente la stessa cosa: basta passare al complemento dell'enunciato. Tuttavia, nella pratica, la distinzione è utile perché $\CH$ si presenterà come soglia fragile (vero sotto la soglia, falso sopra), mentre altre proprietà potrebbero presentarsi come soglie emergenti.
+\end{intuizione}
+
+\begin{proposizione}[Dualità delle soglie]
+\label{prop:duale-soglie}
+Per ogni $C$, $\varphi$ e $\alpha$,
+\[
+  \leanid{HasThreshold}\ C\ \varphi\ \alpha
+  \quad\Longleftrightarrow\quad
+  \leanid{HasThresholdAbove}\ C\ (\neg\varphi)\ \alpha.
+\]
+Analogamente,
+\[
+  \leanid{HasThresholdAbove}\ C\ \varphi\ \alpha
+  \quad\Longleftrightarrow\quad
+  \leanid{HasThreshold}\ C\ (\neg\varphi)\ \alpha.
+\]
+\end{proposizione}
+
+\begin{proof}
+Per la prima equivalenza: $\leanid{HasThreshold}\ C\ \varphi\ \alpha$ significa $\forall M,\ \varphi(M)\iff C(M)<\alpha$. Negando entrambi i membri e usando la linearità dell'ordine, questo equivale a $\forall M,\ \neg\varphi(M)\iff \alpha\le C(M)$, cioè a $\leanid{HasThresholdAbove}\ C\ (\neg\varphi)\ \alpha$. La seconda equivalenza è identica, scambiando i ruoli di $\varphi$ e $\neg\varphi$.
+\end{proof}
+
+\subsection{Le conseguenze immediate}
+
+\begin{teorema}[Sotto e sopra la soglia]
+\label{thm:below-above}
+Sia $C$ una complessità ammissibile e supponiamo che $\varphi$ abbia soglia fragile $\alpha$. Allora per ogni $M,N$ con $C(M)<\alpha$ e $\alpha\le C(N)$,
+\[
+  \varphi(M)\quad\land\quad\neg\varphi(N).
+\]
+\end{teorema}
+
+\begin{proof}
+Da $C(M)<\alpha$ e dalla definizione di soglia fragile, $\varphi(M)$ è vera. Da $\alpha\le C(N)$, la condizione $C(N)<\alpha$ è falsa; dunque, per definizione di soglia, $\varphi(N)$ è falsa.
+\end{proof}
+
+\begin{leanbox}[\leanid{HasThreshold.below_above}]
+\label{lean:below-above}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{AdmissibleComplexity}:
+\begin{lstlisting}
+theorem HasThreshold.below_above
+    {C : AdmissibleComplexity Model} {φ : Sentence Model} {α : Ordinal.{u}}
+    (hTh : C.HasThreshold φ α) {M N : Model}
+    (hM : C M < α) (hN : α <= C N) : φ M ∧ ¬ φ N :=
+  ⟨(hTh M).mpr hM, (hTh N).not.mpr (not_lt.mpr hN)⟩
+\end{lstlisting}
+La prova usa \leanid{hTh M} e \leanid{hTh N} per tradurre le disuguaglianze in valori di verità, e \leanid{not_lt.mpr} per negare $C(N)<\alpha$.
+\end{leanbox}
+
+\begin{teorema}[Le soglie sono $\Delta$-indipendenti]
+\label{thm:soglie-independent}
+Sia $C$ una complessità ammissibile.
+\begin{enumerate}[label=(\alph*)]
+  \item Se $\varphi$ ha soglia fragile $\alpha$, allora $\leanid{DeltaIndependentOn}\ C\ \varphi$.
+  \item Se $\varphi$ ha soglia emergente $\alpha$, allora $\leanid{DeltaIndependentOn}\ C\ \varphi$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) La funzione $f(x)\iff x<\alpha$ soddisfa $\varphi(M)\iff C(M)<\alpha\iff f(C(M))$ per ogni $M$. (b) La funzione $f(x)\iff\alpha\le x$ soddisfa $\varphi(M)\iff\alpha\le C(M)\iff f(C(M))$.
+\end{proof}
+
+\begin{intuizione}[La soglia è un taglio, non una funzione qualsiasi]
+\label{int:taglio}
+La differenza tra una soglia e un enunciato $\Delta$-indipendente qualsiasi è che la soglia è un \emph{taglio} dell'ordine: la verità di $\varphi$ cambia una sola volta, passando da vera a falsa (o viceversa) quando $C$ attraversa $\alpha$. Una funzione $f:\mathrm{Ord}\to\mathrm{Prop}$ può invece oscillare: per esempio, $f(x)\iff x$ è un ordinale pari non è un taglio, ma è pur sempre una funzione di $x$. In termini di dinamica, una soglia produce una stabilizzazione definitiva non appena $C$ supera $\alpha$; una funzione oscillante può produrre un comportamento oscillatorio anche se $C$ cresce. Questo è il motivo per cui le soglie sono così importanti nel Capitolo~6: trasformano la crescita della complessità in una stabilizzazione definitiva.
+\end{intuizione}
+
+\subsection{La nozione unificata di soglia}
+
+Le soglie fragili e quelle emergenti condividono una conseguenza importante: sopra la soglia, tutti i modelli concordano su $\varphi$. Questa conseguenza è catturata dalla nozione di \emph{soglia unificata}.
+
+\begin{definizione}[Soglia unificata]
+\label{def:hasthresholdunified}
+Diciamo che $C$ \emph{unifica} $\varphi$ alla soglia $\alpha$, e scriviamo $\mathrm{HasThresholdUnified}\ C\ \varphi\ \alpha$, se
+\[
+  \forall M,N,\qquad \alpha\le C(M)\ \land\ \alpha\le C(N)\implies \bigl(\varphi(M)\iff\varphi(N)\bigr).
+\]
+In parole: tutti i modelli al di sopra della soglia danno lo stesso valore di verità a $\varphi$; non importa quale sia questo valore, purché sia lo stesso per tutti.
+\end{definizione}
+
+\begin{teorema}[Fragile ed emergente implicano l'unificazione]
+\label{thm:unified}
+Sia $C$ una complessità ammissibile e $\alpha$ un ordinale.
+\begin{enumerate}[label=(\alph*)]
+  \item Se $\varphi$ ha soglia fragile $\alpha$, allora $C$ unifica $\varphi$ alla soglia $\alpha$.
+  \item Se $\varphi$ ha soglia emergente $\alpha$, allora $C$ unifica $\varphi$ alla soglia $\alpha$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) Siano $M,N$ con $\alpha\le C(M)$ e $\alpha\le C(N)$. Per la soglia fragile, $\varphi(M)$ è falsa perché $C(M)\not<\alpha$, e $\varphi(N)$ è falsa perché $C(N)\not<\alpha$. Dunque $\varphi(M)\iff\varphi(N)$ (entrambi falsi).
+
+(b) Siano $M,N$ con $\alpha\le C(M)$ e $\alpha\le C(N)$. Per la soglia emergente, $\varphi(M)$ è vera e $\varphi(N)$ è vera. Dunque $\varphi(M)\iff\varphi(N)$ (entrambi veri).
+\end{proof}
+
+\begin{leanboxlong}[\leanid{HasThresholdUnified}]
+\label{lean:unified}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+def HasThresholdUnified (C : AdmissibleComplexity Model) (φ : Sentence Model)
+    (α : Ordinal.{u}) : Prop :=
+  ∀ M N : Model, α ≤ C M → α ≤ C N → (φ M ↔ φ N)
+
+lemma hasThresholdUnified_of_fragile
+    {C : AdmissibleComplexity Model} {φ : Sentence Model} {α : Ordinal.{u}}
+    (hTh : C.HasThreshold φ α) : C.HasThresholdUnified φ α := by
+  intro M N hM hN
+  have hFalseM : ¬ φ M := (hTh M).not.mpr (not_lt.mpr hM)
+  have hFalseN : ¬ φ N := (hTh N).not.mpr (not_lt.mpr hN)
+  exact ⟨fun h => False.elim (hFalseM h), fun h => False.elim (hFalseN h)⟩
+
+lemma hasThresholdUnified_of_emergent
+    {C : AdmissibleComplexity Model} {φ : Sentence Model} {α : Ordinal.{u}}
+    (hTh : C.HasThresholdAbove φ α) : C.HasThresholdUnified φ α := by
+  intro M N hM hN
+  exact ⟨fun _ => (hTh N).mpr hN, fun _ => (hTh M).mpr hM⟩
+\end{lstlisting}
+Nel caso fragile, la prova costruisce l'equivalenza tra due proposizioni entrambe false; nel caso emergente, tra due proposizioni entrambe vere. In entrambi i casi l'equivalenza è banale una volta stabilito il valore di verità.
+\end{leanboxlong}
+
+\begin{intuizione}[Perché serve la versione unificata]
+\label{int:unified-perche}
+La nozione di soglia unificata è più debole di quella di soglia fragile o emergente, ma è più flessibile. In alcuni teoremi (per esempio nel Capitolo~6) non sappiamo se $\CH$ è vero o falso sopra la soglia; sappiamo solo che, una volta superata la soglia, il valore di verità si stabilizza. La nozione unificata cattura esattamente questa idea: non ci interessa quale sia il valore stabile, ma il fatto che ci sia. Inoltre, le soglie fragili e quelle emergenti sono due modi concreti di realizzare l'unificazione; la teoria può enunciare i teoremi in modo uniforme usando \leanid{HasThresholdUnified} e poi specializzarli ai due casi.
+\end{intuizione}
+
+\subsection{Unicità e casi limite}
+
+\begin{proposizione}[Unicità della soglia sul range]
+\label{prop:unicita-soglia}
+Siano $C$ una complessità ammissibile e $\varphi$ un enunciato. Supponiamo che $\varphi$ abbia soglia fragile $\alpha$ e anche soglia fragile $\beta$. Allora non esiste alcun modello $M$ con
+\[
+  \min(\alpha,\beta)\le C(M)<\max(\alpha,\beta).
+\]
+In particolare, se la funzione $C$ è suriettiva su $\mathrm{Ord}$, allora $\alpha=\beta$.
+\end{proposizione}
+
+\begin{proof}
+Supponiamo $\alpha<\beta$ (il caso $\beta<\alpha$ è simmetrico). Se esistesse $M$ con $\alpha\le C(M)<\beta$, allora:
+\begin{itemize}
+  \item dalla soglia $\beta$, $C(M)<\beta$ implicherebbe $\varphi(M)$ vera;
+  \item dalla soglia $\alpha$, $C(M)\ge\alpha$ implicherebbe $\neg\varphi(M)$ (perché $\varphi(M)\iff C(M)<\alpha$ e $C(M)\not<\alpha$).
+\end{itemize}
+Contraddizione. Dunque nessun modello ha complessità nell'intervallo $[\alpha,\beta)$. Se $C$ è suriettiva, per ogni ordinale $\gamma\in[\alpha,\beta)$ esiste $M$ con $C(M)=\gamma$, dunque l'intervallo deve essere vuoto, cioè $\alpha=\beta$.
+\end{proof}
+
+\begin{proposizione}[Casi limite $\alpha=0$]
+\label{prop:soglia-zero}
+Per ogni $C$ e $\varphi$:
+\begin{enumerate}[label=(\alph*)]
+  \item $\leanid{HasThreshold}\ C\ \varphi\ 0$ se e solo se $\forall M,\ \neg\varphi(M)$ (l'enunciato è sempre falso);
+  \item $\leanid{HasThresholdAbove}\ C\ \varphi\ 0$ se e solo se $\forall M,\ \varphi(M)$ (l'enunciato è sempre vero).
+\end{enumerate}
+\end{proposizione}
+
+\begin{proof}
+(a) $C(M)<0$ è impossibile per ogni ordinale $C(M)$; dunque $\varphi(M)\iff C(M)<0$ significa $\varphi(M)\iff\mathrm{False}$, cioè $\neg\varphi(M)$ per ogni $M$.
+
+(b) $0\le C(M)$ è sempre vero; dunque $\varphi(M)\iff0\le C(M)$ significa $\varphi(M)\iff\mathrm{True}$, cioè $\varphi(M)$ per ogni $M$.
+\end{proof}
+
+\begin{intuizione}[Soglia zero e verità banali]
+\label{int:soglia-zero}
+I casi limite $\alpha=0$ sono utili per capire la definizione: una soglia fragile $0$ corrisponde a un enunciato sempre falso, una soglia emergente $0$ a un enunciato sempre vero. In generale, più $\alpha$ è grande, più alto è il livello che l'enunciato deve superare per diventare falso (o vero). La soglia $\alpha=(\aleph_2).\mathrm{ord}$ che incontreremo nel Capitolo~6 è un ordinale molto più grande di $0$: rappresenta il livello di complessità al quale $\CH$ smette di valere.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Stabilizzazione definitiva oltre una soglia}
+\label{sec:stabilizzazione}
+
+\subsection{La crescita illimitata}
+
+La nozione di soglia da sola dice che cosa succede \emph{se} la complessità raggiunge $\alpha$. Per ottenere una conclusione dinamica, bisogna sapere che la complessità raggiunge davvero la soglia lungo la traiettoria. La nozione di crescita illimitata è esattamente questa: per ogni ordinale $\alpha$, prima o poi la traiettoria supera $\alpha$.
+
+\begin{definizione}[Crescita illimitata]
+\label{def:unbounded-complexity}
+Sia $C$ una complessità ammissibile e $T$ una traiettoria. Diciamo che $C$ è \emph{illimitata} lungo $T$, e scriviamo \leanid{UnboundedComplexity C T}, se
+\[
+  \forall \alpha\in\mathrm{Ord},\ \exists n\in\N,\quad \alpha\le C(T_n).
+\]
+In parole: per ogni livello ordinale $\alpha$, la traiettoria visita prima o poi un modello di complessità almeno $\alpha$.
+\end{definizione}
+
+\begin{definizione}[Crescita illimitata fino a $\kappa$]
+\label{def:bounded-unbounded}
+Sia $\kappa$ un ordinale. Diciamo che $C$ è \emph{illimitata fino a $\kappa$} lungo $T$, e scriviamo $\mathrm{BoundedUnboundedComplexity}\ C\ T\ \kappa$, se
+\[
+  \forall \alpha<\kappa,\ \exists n\in\N,\quad \alpha\le C(T_n).
+\]
+In parole: la traiettoria supera ogni soglia $\alpha$ strettamente minore di $\kappa$. Questo è il caso che servirà nel Capitolo~6, dove $\kappa$ è la ``soglia di illimitatezza'' del modello ergodico e la soglia fragile di $\CH$ è $\alpha<\kappa$.
+\end{definizione}
+
+\begin{intuizione}[Differenza tra illimitato e limitato]
+\label{int:unbounded-vs-bounded}
+\leanid{UnboundedComplexity C T} chiede che la complessità non abbia alcun tetto: per ogni $\alpha$, la supera. $\mathrm{BoundedUnboundedComplexity}\ C\ T\ \kappa$ chiede solo che superi tutte le soglie sotto $\kappa$; potrà poi fermarsi a $\kappa$ o superarlo. Nel Capitolo~6 il ruolo di $\kappa$ è quello di una ``soglia di sicurezza'': il teorema principale assumerà che la traiettoria superi tutte le soglie sotto $\kappa$, e che la soglia fragile di $\CH$ sia sotto $\kappa$. In questo modo la traiettoria supera anche la soglia di $\CH$, e l'enunciato si stabilizza su falso.
+\end{intuizione}
+
+\subsection{Il lemma di persistenza sopra la soglia}
+
+Il primo passo è un lemma di monotonia: una volta che la complessità ha superato $\alpha$, non torna più sotto $\alpha$. Questo è vero perché la successione delle complessità è non decrescente.
+
+\begin{lemma}[Persistenza sopra la soglia]
+\label{lem:threshold-ge}
+Sia $[ \SymbolicMultiverseTrans\ M ]$, sia $C$ una complessità ammissibile, $T$ una traiettoria, $\alpha$ un ordinale e $N,n\in\N$. Se
+\[
+  \alpha\le C(T_N)\quad\text{e}\quad N\le n,
+\]
+allora
+\[
+  \alpha\le C(T_n).
+\]
+\end{lemma}
+
+\begin{proof}
+Per il Teorema~\ref{thm:ext-of-le-cap2}, $N\le n$ implica $C(T_N)\le C(T_n)$. Per transitività di $\le$, da $\alpha\le C(T_N)\le C(T_n)$ segue $\alpha\le C(T_n)$. (La stessa conclusione si ottiene direttamente dalla monotonia \leanid{mono_trajectory_of_ext}. )
+\end{proof}
+
+\begin{leanbox}[\leanid{threshold_ge_of_le}]
+\label{lean:threshold-ge}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+lemma threshold_ge_of_le {Model : Type u} [SymbolicMultiverseTrans Model]
+    (C : AdmissibleComplexity Model) (T : Trajectory Model)
+    {α : Ordinal.{u}} {N n : Nat} (hN : α <= C (T N)) (hn : N <= n) :
+    α <= C (T n) :=
+  le_trans hN (Trajectory.mono_trajectory_of_ext C T hn)
+\end{lstlisting}
+La prova è la composizione di \leanid{hN} con la monotonia \leanid{mono_trajectory_of_ext}. L'ipotesi \leanid{SymbolicMultiverseTrans} è quella del Capitolo~2: serve la transitività per ottenere $C(T_N)\le C(T_n)$ da $N\le n$.
+\end{leanbox}
+
+\begin{intuizione}[Perché serve la transitività]
+\label{int:trans-perche}
+Senza l'ipotesi di transitività, il lemma~\ref{lem:threshold-ge} non sarebbe immediato: avremmo solo una catena di disuguaglianze locali, non una disuguaglianza globale. La versione diretta \leanid{AdmissibleComplexity.mono_trajectory} funziona anche senza transitività, ma quella che passa per \leanid{Trajectory.mono_trajectory_of_ext} richiede \leanid{SymbolicMultiverseTrans}. Nel codice, il lemma \leanid{threshold_ge_of_le} usa la versione transitiva; è un esempio di come le ipotesi del Capitolo~2 ritornino nei capitoli successivi.
+\end{intuizione}
+
+\subsection{Stabilizzazione definitiva}
+
+\begin{teorema}[Soglia fragile e crescita illimitata implicano la stabilizzazione su falso]
+\label{thm:eventually-false-unbounded}
+Sia $C$ una complessità ammissibile, $\varphi$ un enunciato e $\alpha$ un ordinale. Supponiamo che $\varphi$ abbia soglia fragile $\alpha$:
+\[
+  \forall M,\qquad \varphi(M)\iff C(M)<\alpha.
+\]
+Se $C$ è illimitata lungo una traiettoria $T$ (\leanid{UnboundedComplexity C T}), allora esiste $N\in\N$ tale che
+\[
+  \forall n\ge N,\qquad \truthValue(\varphi,T_n)=0.
+\]
+In altre parole, $\varphi$ è definitivamente falsa lungo $T$.
+\end{teorema}
+
+\begin{proof}
+Poiché $C$ è illimitata, esiste $N$ con $\alpha\le C(T_N)$. Sia $n\ge N$. Per il Teorema~\ref{thm:mono-trajectory} (o per il lemma~\ref{lem:threshold-ge} se si assume la transitività),
+\[
+  C(T_N)\le C(T_n),
+\]
+dunque $\alpha\le C(T_n)$. Per la definizione di soglia fragile, $\varphi(T_n)$ è falsa: se fosse vera, avremmo $C(T_n)<\alpha$, contro $\alpha\le C(T_n)$. Dunque $\neg\varphi(T_n)$ per ogni $n\ge N$. Per definizione di \leanid{truthValue}, $\truthValue(\varphi,T_n)=0$ per ogni $n\ge N$.
+\end{proof}
+
+\begin{intuizione}[Il ruolo della soglia]
+\label{int:ruolo-soglia}
+Il teorema~\ref{thm:eventually-false-unbounded} è il primo esempio di un teorema di ``stabilizzazione''. La soglia fragile dice: appena $C$ supera $\alpha$, $\varphi$ diventa falsa. La crescita illimitata dice: prima o poi $C$ supera $\alpha$. Insieme: prima o poi $\varphi$ diventa falsa, e non torna più vera perché $C$ non torna indietro. Il punto chiave è che la conclusione è \emph{definitiva}: non solo $\varphi$ è falsa in un punto, ma lo è per tutti i punti successivi. Questo è possibile grazie alla monotonia di $C$ e all'ordinalità del tempo.
+\end{intuizione}
+
+\begin{teorema}[Soglia emergente e crescita illimitata implicano la stabilizzazione su vero]
+\label{thm:eventually-true-unbounded}
+Nelle stesse ipotesi, se $\varphi$ ha soglia emergente $\alpha$:
+\[
+  \forall M,\qquad \varphi(M)\iff \alpha\le C(M),
+\]
+e $C$ è illimitata lungo $T$, allora esiste $N\in\N$ tale che
+\[
+  \forall n\ge N,\qquad \truthValue(\varphi,T_n)=1.
+\]
+In altre parole, $\varphi$ è definitivamente vera lungo $T$.
+\end{teorema}
+
+\begin{proof}
+Scegliamo $N$ con $\alpha\le C(T_N)$. Per $n\ge N$, la monotonia dà $C(T_n)\ge C(T_N)\ge\alpha$; per la soglia emergente, $\varphi(T_n)$ è vera; dunque $\truthValue(\varphi,T_n)=1$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{HasThreshold.eventuallyFalse_of_unbounded}]
+\label{lean:eventually-false}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{AdmissibleComplexity}:
+\begin{lstlisting}
+theorem HasThreshold.eventuallyFalse_of_unbounded
+    {C : AdmissibleComplexity Model} {φ : Sentence Model} {α : Ordinal.{u}}
+    (hTh : C.HasThreshold φ α) (T : Trajectory Model)
+    (hUnb : C.UnboundedComplexity T) :
+    T.EventuallyStable φ false := by
+  obtain ⟨N, hN⟩ := hUnb α
+  refine ⟨N, fun n hn => ?_⟩
+  have hmono : C (T N) ≤ C (T n) := C.mono_trajectory T hn
+  have hα : α ≤ C (T n) := le_trans hN hmono
+  have hfalse : ¬ φ (T n) := (hTh (T n)).not.mpr (not_lt.mpr hα)
+  simp [truthValue, hfalse]
+\end{lstlisting}
+Il codice usa \leanid{C.mono_trajectory} (la versione diretta, senza transitività) e conclude $T.\mathrm{EventuallyStable}\ \varphi\ \mathrm{false}$. La definizione di \leanid{EventuallyStable} chiede esattamente che per tutti gli $n\ge N$ il valore di verità sia $0$.
+\end{leanboxlong}
+
+\begin{teorema}[Da soglia raggiunta a stabilizzazione]
+\label{thm:eventually-false-reached}
+Sia $[ \SymbolicMultiverseTrans\ M ]$, sia $C$ una complessità ammissibile, $\varphi$ un enunciato e $\alpha$ un ordinale. Supponiamo che
+\[
+  \forall M,\qquad \varphi(M)\iff C(M)<\alpha.
+\]
+Se esiste $N\in\N$ con $\alpha\le C(T_N)$, allora
+\[
+  \forall n\ge N,\qquad \truthValue(\varphi,T_n)=0.
+\]
+\end{teorema}
+
+\begin{proof}
+Sia $n\ge N$. Per il lemma~\ref{lem:threshold-ge}, $\alpha\le C(T_n)$. Per la soglia fragile, $\neg\varphi(T_n)$. Dunque $\truthValue(\varphi,T_n)=0$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{eventuallyFalse_of_threshold_reached}]
+\label{lean:eventually-false-reached}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+theorem eventuallyFalse_of_threshold_reached
+    {Model : Type u} [SymbolicMultiverseTrans Model]
+    {C : AdmissibleComplexity Model} {φ : Sentence Model} {α : Ordinal.{u}}
+    (hTh : forall M : Model, φ M ↔ C M < α)
+    (T : Trajectory Model) {N : Nat} (hN : α <= C (T N)) :
+    Trajectory.EventuallyStable T φ false := by
+  refine ⟨N, fun n hn => ?_⟩
+  have hmono : C (T N) <= C (T n) := Trajectory.mono_trajectory_of_ext C T hn
+  have hα : α <= C (T n) := le_trans hN hmono
+  have hfalse : ¬ φ (T n) := by
+    rw [hTh (T n)]
+    exact not_lt.mpr hα
+  simp [truthValue, hfalse]
+\end{lstlisting}
+Rispetto al teorema~\ref{thm:eventually-false-unbounded}, qui non serve l'illimitatezza: basta sapere che la soglia è raggiunta a un passo $N$. In compenso serve l'ipotesi \leanid{SymbolicMultiverseTrans}, perché si usa \leanid{mono_trajectory_of_ext}. È un esempio di come le ipotesi si spostino da un teorema all'altro: più informazione sulla traiettoria (la soglia raggiunta) compensa meno struttura globale.
+\end{leanboxlong}
+
+\subsection{Da stabilizzazione definitiva a $\Delta$-falsità}
+
+La stabilizzazione definitiva è più forte della $\Delta$-falsità: se un enunciato è definitivamente falso, la sua frequenza di Cesàro è $0$. Il passaggio è il Teorema~\ref{thm:eventually-stable} del Capitolo~1.
+
+\begin{teorema}[Soglia fragile e crescita illimitata implicano la $\Delta$-falsità]
+\label{thm:deltafalse-unbounded}
+Sia $C$ una complessità ammissibile, $\varphi$ un enunciato e $\alpha$ un ordinale. Se $\varphi$ ha soglia fragile $\alpha$ e $C$ è illimitata lungo $T$, allora
+\[
+  T.\Delta\mathrm{False}(\varphi).
+\]
+\end{teorema}
+
+\begin{proof}
+Per il Teorema~\ref{thm:eventually-false-unbounded}, $T$ è definitivamente stabile con valore falso; per il Teorema~\ref{thm:eventually-stable}, la frequenza di Cesàro è $0$; per definizione di $\Delta$-falsità, $T.\Delta\mathrm{False}(\varphi)$.
+\end{proof}
+
+\begin{leanbox}[\leanid{HasThreshold.deltaFalse_of_unbounded}]
+\label{lean:deltafalse-unbounded}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+theorem HasThreshold.deltaFalse_of_unbounded
+    {C : AdmissibleComplexity Model} {φ : Sentence Model} {α : Ordinal.{u}}
+    (hTh : C.HasThreshold φ α) (T : Trajectory Model)
+    (hUnb : C.UnboundedComplexity T) :
+    T.DeltaFalse φ :=
+  (hTh.eventuallyFalse_of_unbounded T hUnb).deltaFalse
+\end{lstlisting}
+La prova è una composizione: \leanid{eventuallyFalse_of_unbounded} dà $T.\mathrm{EventuallyStable}\ \varphi\ \mathrm{false}$, e il lemma \leanid{EventuallyStable.deltaFalse} del Capitolo~1 converte la stabilità definitiva in frequenza $0$.
+\end{leanbox}
+
+\begin{teorema}[Versione fino a $\kappa$]
+\label{thm:deltafalse-kappa}
+Sia $[ \SymbolicMultiverseTrans\ M ]$, sia $C$ una complessità ammissibile, $\varphi$ un enunciato e $\alpha,\kappa$ ordinali con $\alpha<\kappa$. Supponiamo che $\varphi$ abbia soglia fragile $\alpha$ e che $C$ sia illimitata fino a $\kappa$ lungo $T$. Allora
+\[
+  T.\Delta\mathrm{False}(\varphi).
+\]
+\end{teorema}
+
+\begin{proof}
+Poiché $\alpha<\kappa$, per definizione di $\mathrm{BoundedUnboundedComplexity}\ C\ T\ \kappa$ esiste $N$ con $\alpha\le C(T_N)$. Per il Teorema~\ref{thm:eventually-false-reached}, $\varphi$ è definitivamente falsa da $N$ in poi; per il Teorema~\ref{thm:eventually-stable} (Capitolo~1), la frequenza è $0$.
+\end{proof}
+
+\begin{leanbox}[\leanid{deltaFalse_of_boundedUnbounded}]
+\label{lean:deltafalse-bounded}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+theorem deltaFalse_of_boundedUnbounded
+    {Model : Type u} [SymbolicMultiverseTrans Model]
+    {C : AdmissibleComplexity Model} {φ : Sentence Model}
+    {α κ : Ordinal.{u}} (hTh : forall M : Model, φ M ↔ C M < α) (hακ : α < κ)
+    (T : Trajectory Model) (hBound : BoundedUnboundedComplexity C T κ) :
+    Trajectory.DeltaFalse T φ := by
+  obtain ⟨N, hN⟩ := hBound α hακ
+  exact (eventuallyFalse_of_threshold_reached hTh T hN).deltaFalse
+\end{lstlisting}
+Questo è il ponte tecnico verso il Capitolo~6: nel teorema principale, $\alpha$ sarà la soglia di $\CH$, $\kappa$ la soglia di illimitatezza del multiverso ergodico, e l'ipotesi \leanid{BoundedUnboundedComplexity} sarà fornita quasi ovunque dalla misura. Qui la struttura logica è già completa: soglia + crescita fino a $\kappa$ + $\alpha<\kappa$ danno $\Delta$-falsità.
+\end{leanbox}
+
+\begin{intuizione}[Perché la conclusione è ``quasi ovunque'' nel Capitolo 6]
+\label{int:quasi-ovunque}
+Nel teorema~\ref{thm:deltafalse-kappa} l'ipotesi di illimitatezza è puntuale: vale per una singola traiettoria $T$. Nel Capitolo~6, il campo di classe \leanid{ForcingDirectionMultiverseV2} fornirà l'illimitatezza \emph{quasi ovunque} rispetto alla misura $\mu$, e il teorema principale trasferirà la conclusione a quasi ogni traiettoria. Il Capitolo~3 costruisce dunque il ``motore'' deterministico; il Capitolo~5 aggiungerà la misura, e il Capitolo~6 combinerà i due pezzi. È un esempio della divisione del lavoro del palazzo a strati: qui costruiamo il motore, là costruiamo l'ambiente in cui il motore funziona quasi ovunque.
+\end{intuizione}
+
+\begin{esempio}[Una soglia raggiunta e una non raggiunta]
+\label{es:soglia-raggiunta}
+Sul modello $\N$ con $C(n)=n$, consideriamo la traiettoria identità $T_n=n$ e l'enunciato $\varphi(n)\iff n<5$. Allora $\varphi$ ha soglia fragile $5$. Lungo $T$, la soglia è raggiunta al passo $N=5$: $C(T_5)=5\ge5$. Per il Teorema~\ref{thm:eventually-false-reached}, $\varphi$ è definitivamente falsa da $5$ in poi: infatti per $n\ge5$, $n<5$ è falso. La frequenza è $0$, dunque $\varphi$ è $\Delta$-falsa.
+
+Consideriamo ora la traiettoria costante $T_n=0$. La successione $C(T_n)=0$ non è illimitata: non supera mai la soglia $5$. E infatti $\varphi(T_n)\iff0<5$ è vera per ogni $n$: $\varphi$ non è né definitivamente falsa né $\Delta$-falsa. Questo esempio mostra che l'ipotesi di illimitatezza è essenziale: senza di essa, una soglia fragile può restare ``al di sopra'' della traiettoria e l'enunciato può restare vero per sempre.
+\end{esempio}
+
+\begin{intuizione}[Il teorema è una macchina]
+\label{int:macchina}
+Il Teorema~\ref{thm:deltafalse-kappa} è una macchina a tre ingressi:
+\begin{enumerate}[label=(\roman*)]
+  \item una soglia fragile $\alpha$ per $\varphi$;
+  \item una traiettoria $T$ che supera tutte le soglie sotto $\kappa$;
+  \item la disuguaglianza $\alpha<\kappa$.
+\end{enumerate}
+L'uscita è $\Delta\mathrm{False}_T(\varphi)$. La macchina non sa nulla di $\CH$, di misure o di ergodicità: è pura logica ordinale. Nel Capitolo~6 le forniremo gli ingressi giusti: $\alpha$ sarà una soglia di $\CH$, $\kappa$ la soglia di illimitatezza, e l'ipotesi di superamento sarà quasi ovunque. Il resto sarà misura.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Complessità vettoriale e ordine lessicografico}
+\label{sec:vector}
+
+\subsection{Perché una complessità vettoriale}
+
+Fino a qui abbiamo misurato la ricchezza di un modello con un unico ordinale $C(M)$. Ma il multiverso può avere più dimensioni di crescita: aggiungere reali, aggiungere sottoinsiemi di $\omega_1$, cambiare la struttura dei cardinali, ecc. In alcuni fenomeni (per esempio nella selezione chirale del Volume~III) serve una \emph{complessità vettoriale}: un vettore di ordinali, una componente per ogni tipo di risorsa.
+
+\begin{definizione}[VectorComplexity]
+\label{def:vectorcomplexity}
+Sia $I$ un tipo di indici. Una \emph{complessità vettoriale} su $M$ con indice $I$ è una struttura
+\[
+  C_{\mathrm{vec}} = (C_i)_{i\in I},\qquad C_i:\mathrm{AdmissibleComplexity}(M),
+\]
+cioè una famiglia di funzioni di $\Delta$-complessità ammissibili, una per ogni $i\in I$. In Lean:
+In Lean, \leanid{VectorComplexity Model I} ha un campo
+$\leanid{comp} : I \to \leanid{AdmissibleComplexity Model}$.
+Scriviamo $C_i(M)$ per $(\leanid{Cvec.comp}\ i)(M)$.
+\end{definizione}
+
+\begin{intuizione}[Un vettore di righelli]
+\label{int:vettore-righelli}
+Una complessità scalare è un unico righello. Una complessità vettoriale è una cassetta di righelli: uno per i reali, uno per i sottoinsiemi di $\omega_1$, uno per la struttura dei cardinali, ecc. Ogni righello soddisfa gli assiomi di ammissibilità, ma possono essere correlati tra loro. La domanda che si pone è: possiamo far crescere un righello senza muovere gli altri? La risposta è catturata dalla nozione di indipendenza.
+\end{intuizione}
+
+\begin{definizione}[Indipendenza delle componenti]
+\label{def:isindependent}
+Una complessità vettoriale $C_{\mathrm{vec}}$ è \emph{indipendente} se, per ogni componente $i\in I$, ogni modello $M$ e ogni ordinale $\alpha$ con $C_i(M)<\alpha$, esiste un modello $N$ tale che
+\[
+  M\sqsubseteq N,\qquad \alpha\le C_i(N),\qquad \forall j\in I,\ j\neq i\implies C_j(N)=C_j(M).
+\]
+In parole: possiamo far crescere la componente $i$ quanto vogliamo (fino a superare $\alpha$) senza cambiare le altre componenti. In Lean: \leanid{VectorComplexity.IsIndependent}.
+\end{definizione}
+
+\begin{definizione}[Estensione ortogonale alla componente $i$]
+\label{def:orthogonal}
+Un'estensione $M\sqsubseteq N$ è \emph{ortogonale alla componente $i$} se tutte le altre componenti restano invariate:
+\[
+  \leanid{IsOrthogonalExtension}\ C_{\mathrm{vec}}\ i\ M\ N
+  \quad:\Longleftrightarrow\quad
+  M\sqsubseteq N\ \land\ \forall j\neq i,\ C_j(N)=C_j(M).
+\]
+\end{definizione}
+
+\begin{proposizione}[L'estensione banale è ortogonale]
+\label{prop:orthogonal-refl}
+Per ogni $C_{\mathrm{vec}}$, $i$ e $M$, l'estensione $M\sqsubseteq M$ è ortogonale alla componente $i$.
+\end{proposizione}
+
+\begin{proof}
+Per riflessività di $\sqsubseteq$ (campo \leanid{ext_refl}) e per la banale uguaglianza $C_j(M)=C_j(M)$ per $j\neq i$.
+\end{proof}
+
+\begin{proposizione}[Dall'indipendenza alle estensioni ortogonali]
+\label{prop:independent-orthogonal}
+Se $C_{\mathrm{vec}}$ è indipendente, allora per ogni $i$, $M$ e $\alpha$ con $C_i(M)<\alpha$ esiste $N$ con
+\[
+  \leanid{IsOrthogonalExtension}\ C_{\mathrm{vec}}\ i\ M\ N
+  \quad\land\quad
+  \alpha\le C_i(N).
+\]
+\end{proposizione}
+
+\begin{proof}
+È la definizione di indipendenza riscritta con la nozione di estensione ortogonale: l'ipotesi $C_j(N)=C_j(M)$ per $j\neq i$ è esattamente la seconda parte di \leanid{IsOrthogonalExtension}; l'ipotesi $M\sqsubseteq N$ è la prima.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{VectorComplexity}, \leanid{IsIndependent}, \leanid{IsOrthogonalExtension}]
+\label{lean:vectorcomplexity}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+structure VectorComplexity (Model : Type u) [SymbolicMultiverse Model] (I : Type*) where
+  comp : I → AdmissibleComplexity Model
+
+def VectorComplexity.IsIndependent {Model : Type u} [SymbolicMultiverse Model] {I : Type*}
+    (Cvec : VectorComplexity Model I) : Prop :=
+  ∀ (i : I) (M : Model) (α : Ordinal.{u}),
+    Cvec.comp i M < α →
+    ∃ N : Model,
+      IsGenericExtension M N ∧
+      α ≤ Cvec.comp i N ∧
+      ∀ j : I, j ≠ i → Cvec.comp j N = Cvec.comp j M
+
+def IsOrthogonalExtension {Model : Type u} [SymbolicMultiverse Model] {I : Type*}
+    (Cvec : VectorComplexity Model I) (i : I) (M N : Model) : Prop :=
+  IsGenericExtension M N ∧ ∀ j : I, j ≠ i → Cvec.comp j N = Cvec.comp j M
+
+theorem IsIndependent.has_orthogonal_extension
+    {Cvec : VectorComplexity Model I} (hInd : Cvec.IsIndependent)
+    (i : I) (M : Model) {α : Ordinal.{u}} (hα : Cvec.comp i M < α) :
+    ∃ N, IsOrthogonalExtension Cvec i M N ∧ α ≤ Cvec.comp i N := by
+  obtain ⟨N, hExt, hGe, hInv⟩ := hInd i M α hα
+  exact ⟨N, ⟨hExt, hInv⟩, hGe⟩
+\end{lstlisting}
+La definizione di \leanid{IsIndependent} è molto forte: chiede di poter superare qualsiasi soglia $\alpha$ nella componente $i$ mantenendo \emph{esattamente} uguali tutte le altre. La proposizione~\ref{prop:independent-orthogonal} mostra che questa nozione è equivalente a esistenza di estensioni ortogonali con crescita arbitraria.
+\end{leanboxlong}
+
+\subsection{Un'osservazione critica: l'indipendenza con un solo \texorpdfstring{\leanid{AddsReal}}{AddsReal}}
+
+A questo punto dobbiamo fare una verifica di coerenza, come si fa sempre quando si introduce un assioma forte. Nel codice, tutte le componenti $C_i$ sono istanze di \leanid{AdmissibleComplexity} per lo \emph{stesso} multiverso simbolico, quindi condividono la stessa relazione \leanid{AddsReal}. Questo ha una conseguenza che vale la pena dichiarare esplicitamente.
+
+\begin{proposizione}[L'indipendenza con due componenti è impossibile]
+\label{prop:independent-impossible}
+Supponiamo che l'indice $I$ abbia almeno due elementi distinti $i\neq j$. Allora non esiste alcuna complessità vettoriale $C_{\mathrm{vec}}$ che sia indipendente.
+\end{proposizione}
+
+\begin{proof}
+Supponiamo per assurdo che $C_{\mathrm{vec}}$ sia indipendente. Scegliamo $i\in I$, un modello $M$ e $\alpha=C_i(M)+1$ (il successore dell'ordinale $C_i(M)$). Allora $C_i(M)<\alpha$; per indipendenza esiste $N$ con
+\[
+  M\sqsubseteq N,\qquad \alpha\le C_i(N),\qquad \forall j\neq i,\ C_j(N)=C_j(M).
+\]
+Dalla catena $C_i(M)<\alpha\le C_i(N)$ otteniamo $C_i(M)<C_i(N)$. Per il Teorema~\ref{thm:strict-iff-addsreal} applicato alla componente $C_i$, questo implica $\leanid{AddsReal}\ M\ N$. Ma allora, per la componente $C_j$ con $j\neq i$, il campo \leanid{strict_of_addsReal} dà
+\[
+  C_j(M)<C_j(N),
+\]
+mentre l'indipendenza dà $C_j(N)=C_j(M)$, contraddizione.
+\end{proof}
+
+\begin{intuizione}[Che cosa significa questa critica]
+\label{int:critica-vector}
+La Proposizione~\ref{prop:independent-impossible} non dice che l'idea di complessità vettoriale sia sbagliata: dice che, nella versione attuale del codice, l'indipendenza è un'ipotesi troppo forte se le componenti condividono la stessa nozione di ``aggiunta di reali''. Tutte le componenti devono crescere insieme a ogni passo di \leanid{AddsReal}, quindi non possono restare ferme mentre una cresce. Per avere un'indipendenza sensata con più componenti bisognerebbe o dare a ogni componente la propria relazione di aggiunta di reali (una nozione di ``realtà'' diversa per ogni tipo di risorsa), oppure indebolire la condizione di indipendenza (per esempio richiedendo solo che le altre componenti siano limitate anziché costanti). La definizione attuale resta utile come specifica di un'ipotesi forte e come punto di partenza per il Volume~III; ma chi la usa deve sapere che, con un solo \leanid{AddsReal}, il caso $|I|\ge2$ è vuoto. È un esempio di come la verifica di coerenza dei leanbox faccia parte del lavoro matematico, non un dettaglio burocratico.
+\end{intuizione}
+
+\subsection{L'ordine lessicografico: il ponte verso il Volume III}
+
+Nel modulo \leanfile{ImproveModel.lean} la complessità vettoriale viene raffinata in una versione a tre componenti con \emph{ordine lessicografico}. L'idea è che, quando non si può far crescere una componente senza diminuirne un'altra, si può comunque parlare di ``non diminuzione'' lessicografica: la prima componente che cambia deve aumentare.
+
+\begin{definizione}[Ordine lessicografico su tre ordinali]
+\label{def:lexlt3}
+Per due triple $p=(a,b,c)$ e $q=(a',b',c')$ di ordinali, definiamo
+\[
+  p<_{\mathrm{lex}}q
+  \quad:\Longleftrightarrow\quad
+  a<a'\ \lor\ \bigl(a=a'\land b<b'\bigr)\ \lor\ \bigl(a=a'\land b=b'\land c<c'\bigr).
+\]
+In Lean: \leanid{LexLt3}. È l'ordine del dizionario: si confronta prima la prima componente; solo se sono uguali si passa alla seconda; solo se sono uguali si passa alla terza.
+\end{definizione}
+
+\begin{definizione}[VectorComplexity3 e VectorAIR3]
+\label{def:vectorcomplexity3}
+Una \emph{complessità vettoriale a tre componenti} è una struttura con tre funzioni
+\[
+  c_A,c_B,c_C:\mathrm{SetModel}\to\mathrm{Ord},
+\]
+scritta \leanid{VectorComplexity3}. Il suo valore su $M$ è la tripla
+{\small\[
+  \leanid{vecVal3}\ V\ M=(c_A(M),c_B(M),c_C(M)).
+\]}
+Un'ipotesi di \emph{non diminuzione lessicografica} (\leanid{VectorAIR3}) è una struttura con un campo
+{\small\[
+  \leanid{no_lex_decrease}:\quad
+  \forall \{M,N\},\ M\sqsubseteq N\implies \neg\,\leanid{LexLt3}\ (\leanid{vecVal3}\ V\ N)\ (\leanid{vecVal3}\ V\ M).
+\]}
+In parole: lungo un'estensione generica, la tripla delle complessità non può diminuire nell'ordine lessicografico.
+\end{definizione}
+
+\begin{intuizione}[Perché l'ordine lessicografico è più flessibile]
+\label{int:lex-flessibile}
+L'ordine prodotto (componente per componente) richiede che tutte le componenti non diminuiscano. L'ordine lessicografico invece permette a una componente di diminuire, purché una componente precedente sia aumentata. È come un bilancio a priorità: la prima voce ha la priorità assoluta; se aumenta, le voci successive possono anche scendere. Questo è utile quando ci sono trade-off tra risorse diverse. Nel Volume~III, l'ordine lessicografico sarà lo strumento per definire i passi di Tipo B e di Tipo C e per dimostrare che, sotto l'ipotesi \leanid{VectorAIR3}, non possono verificarsi.
+\end{intuizione}
+
+\begin{definizione}[Passi di Tipo B e di Tipo C]
+\label{def:typebc}
+Sia $V$ una complessità a tre componenti. Un passaggio $M\mapsto M_B$ è di \emph{Tipo B} se
+\[
+  c_A(M_B)=c_A(M),\qquad c_B(M_B)<c_B(M),\qquad c_C(M_B)=c_C(M).
+\]
+È di \emph{Tipo C} se
+\[
+  c_A(M_C)=c_A(M),\qquad c_B(M_C)=c_B(M),\qquad c_C(M_C)<c_C(M).
+\]
+In Lean: \leanid{IsTypeBStep3} e \leanid{IsTypeCStep3}.
+\end{definizione}
+
+\begin{proposizione}[I passi di Tipo B e C sono vietati da \leanid{VectorAIR3}]
+\label{prop:typebc-impossible}
+Sia $A$ un'ipotesi di \leanid{VectorAIR3} con complessità $V$.
+\begin{enumerate}[label=(\alph*)]
+  \item Se $M\sqsubseteq M_B$ e $M\mapsto M_B$ è di Tipo B, allora $\leanid{LexLt3}\ (\leanid{vecVal3}\ V\ M_B)\ (\leanid{vecVal3}\ V\ M)$.
+  \item Se $M\sqsubseteq M_C$ e $M\mapsto M_C$ è di Tipo C, allora $\leanid{LexLt3}\ (\leanid{vecVal3}\ V\ M_C)\ (\leanid{vecVal3}\ V\ M)$.
+\end{enumerate}
+In entrambi i casi si contraddice \leanid{no_lex_decrease}. Dunque, sotto \leanid{VectorAIR3}, nessun passo di Tipo B o di Tipo C è possibile.
+\end{proposizione}
+
+\begin{proof}
+(a) Il passo di Tipo B ha $c_A(M_B)=c_A(M)$ e $c_B(M_B)<c_B(M)$. Per la definizione di \leanid{LexLt3}, la tripla di $M_B$ è strettamente minore di quella di $M$ nella seconda componente, con la prima uguale. Dunque \leanid{LexLt3} vale. Ma $M\sqsubseteq M_B$ e \leanid{no_lex_decrease} dicono che \leanid{LexLt3} non può valere: contraddizione.
+
+(b) Analogamente, il passo di Tipo C ha le prime due componenti uguali e la terza strettamente minore; ancora una volta \leanid{LexLt3} vale, contraddicendo \leanid{no_lex_decrease}.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{LexLt3}, \leanid{VectorComplexity3}, \leanid{typeB_and_typeC_impossible_under_air3}]
+\label{lean:lex}
+In \leanfile{ImproveModel.lean}:
+\begin{lstlisting}
+def LexLt3 (p q : Ordinal.{u} × Ordinal.{u} × Ordinal.{u}) : Prop :=
+  p.1 < q.1 ∨
+  (p.1 = q.1 ∧ p.2.1 < q.2.1) ∨
+  (p.1 = q.1 ∧ p.2.1 = q.2.1 ∧ p.2.2 < q.2.2)
+
+structure VectorComplexity3 : Type (u + 1) where
+  cA : SetModel.{u} → Ordinal.{u}
+  cB : SetModel.{u} → Ordinal.{u}
+  cC : SetModel.{u} → Ordinal.{u}
+
+def vecVal3 (V : VectorComplexity3.{u}) (M : SetModel.{u}) :
+    Ordinal.{u} × Ordinal.{u} × Ordinal.{u} :=
+  (V.cA M, V.cB M, V.cC M)
+
+structure VectorAIR3 : Type (u + 1) where
+  V : VectorComplexity3.{u}
+  no_lex_decrease : ∀ {M N : SetModel.{u}}, M ↪ₑ N → ¬ LexLt3 (vecVal3 V N) (vecVal3 V M)
+\end{lstlisting}
+e il teorema:
+\begin{lstlisting}
+theorem typeB_and_typeC_impossible_under_air3 (A : VectorAIR3.{u})
+    {M M_B M_C : SetModel.{u}}
+    (hExtB : M ↪ₑ M_B) (hB : IsTypeBStep3 A.V M M_B)
+    (hExtC : M ↪ₑ M_C) (hC : IsTypeCStep3 A.V M M_C) : False ∧ False :=
+  ⟨A.no_lex_decrease hExtB (lexLt3_of_typeB A.V hB),
+   A.no_lex_decrease hExtC (lexLt3_of_typeC A.V hC)⟩
+\end{lstlisting}
+La struttura \leanid{VectorAIR3} non è un \leanid{AdmissibleComplexity}: le sue componenti sono funzioni arbitrarie su \leanid{SetModel}, e l'ipotesi di non diminuzione è un campo esplicito. Questo evita la contraddizione della Proposizione~\ref{prop:independent-impossible}: qui non c'è un unico \leanid{AddsReal} che costringe tutte le componenti a crescere insieme. L'ordine lessicografico è dunque il linguaggio giusto per i trade-off tra componenti, e sarà sviluppato nel Volume~III.
+\end{leanboxlong}
+
+\begin{intuizione}[Il ponte verso il Volume III]
+\label{int:ponte-volume3}
+La complessità vettoriale e l'ordine lessicografico sono il ponte naturale verso il Volume~III, dove si studieranno:
+\begin{itemize}
+  \item la selezione chirale dell'Ipotesi del Continuo, con il parametro $s\in\{+1,-1\}$ e il proiettore $P_{\mathrm{CH}}$;
+  \item la struttura di \leanid{VectorAIR3} e i passi di Tipo B e C;
+  \item la connessione con la logica quantistica, i sistemi di Weyl e le categorie hilbertiane.
+\end{itemize}
+In questo volume ci bastano le definizioni e il primo teorema di impossibilità (\leanid{typeB_and_typeC_impossible_under_air3}), che mostra come l'ordine lessicografico interagisca con le estensioni generiche. Il lettore che vuole proseguire può leggere il Volume~III dopo aver assimilato i Capitoli~1--3.
+\end{intuizione}
+
+\subsection{Esercizi}
+
+\begin{enumerate}[label=\textbf{Esercizio 3.\arabic*.},leftmargin=2.2em]
+  \item Dimostrare la Proposizione~\ref{prop:mono-redundante}: A2 e A3 implicano A1. Dove si usa la logica classica (legge del terzo escluso)?
+  \emph{Suggerimento}: distinzione di casi su \leanid{AddsReal M N}; se vera, A2 dà $<$, dunque $\le$; se falsa, A3 dà $=$.
+
+  \item Dimostrare che se $C$ è una complessità ammissibile e $C(M)<C(N)$, allora $M\sqsubseteq N$ non è necessario, ma se $M\sqsubseteq N$ allora $M\sqsubseteq N$ e $\leanid{AddsReal}\ M\ N$. È vero che $C(M)<C(N)$ implica $M\sqsubseteq N$? Dare un controesempio o una dimostrazione.
+  \emph{Suggerimento}: la caratterizzazione vale solo \emph{lungo un'estensione generica}; senza l'ipotesi $M\sqsubseteq N$ non c'è motivo per cui $C(M)<C(N)$ debba implicare l'estensione.
+
+  \item Dimostrare la Proposizione~\ref{prop:delta-complementare}: $\neg\,\leanid{DeltaIndependentOn}\ C\ \varphi\leftrightarrow\leanid{DeltaDependsOn}\ C\ \varphi$. Discutere il ruolo della scelta classica nella costruzione di $f$.
+  \emph{Suggerimento}: costruire $f$ sull'immagine di $C$ scegliendo un rappresentante per ogni fibra; usare \leanid{Classical.choice}.
+
+  \item Sia $C(n)=n$ su $\N$. Dimostrare che l'enunciato ``$n$ è un quadrato perfetto'' è $\Delta$-indipendente ma non è una soglia (né fragile né emergente).
+  \emph{Suggerimento}: i quadrati non formano un segmento iniziale né finale; usare $0,1,2$ per la contraddizione.
+
+  \item Dimostrare la Proposizione~\ref{prop:unicita-soglia}: se $\varphi$ ha soglie fragili $\alpha$ e $\beta$, allora nessun modello ha complessità nell'intervallo tra $\alpha$ e $\beta$. Dare un esempio in cui $\alpha\neq\beta$ ma la funzione $C$ non è suriettiva.
+  \emph{Suggerimento}: prendere un modello con due punti e $C$ constante su un punto; le soglie possono differire senza che ci siano modelli nell'intervallo.
+
+  \item Dimostrare che se $C$ è illimitata lungo $T$ e $\varphi$ ha soglia fragile $\alpha$, allora esiste $N$ con $\truthValue(\varphi,T_n)=0$ per ogni $n\ge N$. Poi mostrare che l'ipotesi di illimitatezza non può essere indebolita a ``$C$ è limitata ma non ha massimo''.
+  \emph{Suggerimento}: per la seconda parte, considerare una traiettoria con $C(T_n)=n$ e soglia $\alpha=\omega$: $C$ è limitata da $\omega$ ma non supera mai $\alpha$.
+
+  \item Dimostrare la Proposizione~\ref{prop:independent-impossible}. Poi proporre una modifica della definizione di \leanid{VectorComplexity} che eviti la contraddizione (per esempio, una relazione di aggiunta di reali per componente).
+  \emph{Suggerimento}: basta sostituire \leanid{IsIndependent} con una condizione che non richieda $C_j(N)=C_j(M)$ per $j\neq i$, ma solo $C_j(N)\le C_j(M)+1$ o simili; oppure parametrizzare ogni componente con il proprio \leanid{AddsReal}.
+
+  \item Nel modello \leanid{VectorComplexity3}, verificare che \leanid{lexLt3_of_typeB} e \leanid{lexLt3_of_typeC} siano conseguenze immediate della definizione di \leanid{LexLt3}. Poi mostrare che un passo di Tipo B e uno di Tipo C non possono verificarsi simultaneamente lungo la stessa estensione se vale \leanid{no_lex_decrease}.
+  \emph{Suggerimento}: scrivere esplicitamente \leanid{vecVal3 V M_B} e \leanid{vecVal3 V M_C}; usare la definizione di \leanid{LexLt3}.
+\end{enumerate}
+
+\subsection{Soluzioni di due esercizi scelti}
+
+\noindent\textbf{Soluzione dell'Esercizio 3.1.} Siano $M\sqsubseteq N$. Per la legge del terzo escluso, $\leanid{AddsReal}\ M\ N$ oppure $\neg\,\leanid{AddsReal}\ M\ N$. Nel primo caso A2 dà $C(M)<C(N)$, dunque $C(M)\le C(N)$. Nel secondo caso A3 dà $C(M)=C(N)$, dunque $C(M)\le C(N)$. In entrambi i casi $C(M)\le C(N)$. La logica classica è usata nella legge del terzo escluso, che permette di distinguere i due casi senza avere un algoritmo per decidere $\leanid{AddsReal}\ M\ N$. In Lean la prova è \leanid{by_cases h : AddsReal M N <;> ...}.
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 3.7.} Supponiamo che $I$ abbia due elementi distinti $i,j$ e che $C_{\mathrm{vec}}$ sia indipendente. Scegliamo $M$ e $\alpha=C_i(M)+1$. Allora $C_i(M)<\alpha$; per indipendenza esiste $N$ con $M\sqsubseteq N$, $\alpha\le C_i(N)$ e $C_j(N)=C_j(M)$. Allora $C_i(M)<C_i(N)$; per il Teorema~\ref{thm:strict-iff-addsreal} applicato a $C_i$, $\leanid{AddsReal}\ M\ N$. Per la componente $C_j$, il campo \leanid{strict_of_addsReal} dà $C_j(M)<C_j(N)$, contrastando $C_j(N)=C_j(M)$. Dunque l'indipendenza è impossibile. Una modifica possibile è definire una struttura \leanid{VectorComplexity'} in cui ogni componente $C_i$ sia una \leanid{AdmissibleComplexity} per un multiverso simbolico con la propria relazione \leanid{AddsReal_i}; in questo modo l'aumento di una componente non costringe le altre a crescere. Un'altra modifica è indebolire \leanid{IsIndependent} richiedendo che le altre componenti restino \emph{limitate} (per esempio $C_j(N)\le C_j(M)+1$) anziché costanti.
+
+\begin{intuizione}[Verso il Capitolo 4]
+\label{int:verso-cap4}
+Il Capitolo~3 ha costruito il righello ordinale e ha mostrato come una soglia fragile, insieme a una crescita illimitata, produca una stabilizzazione definitiva. Il prossimo capitolo, il Capitolo~4, aggiunge il piano dell'analisi reale: le medie di Cesàro, le frequenze asintotiche, gli attrattori logici e le forme del segnale (robusto, inibito, fragile, emergente, oscillante). La nozione di stabilizzazione definitiva che abbiamo incontrato qui sarà un caso particolare di convergenza della frequenza; la $\Delta$-falsità sarà il caso limite $\ell=0$; la soglia fragile sarà il modello più semplice di ``formula fragile''. Il lettore che ha seguito il filo ordinale può ora passare al filo reale: i due si incontreranno nel Capitolo~6, dove la crescita ordinale quasi ovunque produrrà la $\Delta$-falsità di $\CH$.
+\end{intuizione}

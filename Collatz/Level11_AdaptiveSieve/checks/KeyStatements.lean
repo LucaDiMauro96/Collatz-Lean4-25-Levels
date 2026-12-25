@@ -1,0 +1,18 @@
+import Collatz.Level11_AdaptiveSieve.CollatzAdaptiveSieve
+
+#print CollatzAdaptiveSieve.Survives24
+#print CollatzAdaptiveSieve.TreeSurvives24
+#print CollatzAdaptiveSieve.LinearBitWindowCollatzConjecture
+#check @CollatzAdaptiveSieve.treeSurvives24_of_not_descent_3019
+#check @CollatzAdaptiveSieve.treeSurvives24_of_not_descent
+#check @CollatzAdaptiveSieve.treeN24_exact
+#check @CollatzAdaptiveSieve.treeN24_not_below_three_percent
+#check @CollatzAdaptiveSieve.small_value_descent
+#check @CollatzAdaptiveSieve.exists_even_orbit_le_size
+#check @CollatzAdaptiveSieve.exists_maximalOddRun
+#check @CollatzAdaptiveSieve.size_orbit_add_k_le
+#check @CollatzAdaptiveSieve.orbitBitBalance
+#check @CollatzAdaptiveSieve.two_mul_cycleOdds_27_ge
+#check @CollatzAdaptiveSieve.not_linearBitWindowCollatzConjecture
+#print axioms CollatzAdaptiveSieve.treeN24_exact
+#print axioms CollatzAdaptiveSieve.not_linearBitWindowCollatzConjecture

@@ -1,0 +1,138 @@
+{
+  "source": "audits/SemanticsObstructions.lean",
+  "module": "SemanticsObstructions",
+  "declarations": [
+    {
+      "name": "CollatzCarryBarrierAudit.Nat.popCount",
+      "kind": "def",
+      "line": 8,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.bitIslands",
+      "kind": "def",
+      "line": 11,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.acceleratedStep",
+      "kind": "def",
+      "line": 14,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.acceleratedOrbit",
+      "kind": "def",
+      "line": 17,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.true_mem_bits",
+      "kind": "theorem",
+      "line": 20,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.popCount_pos",
+      "kind": "theorem",
+      "line": 37,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.bitIslands_pos",
+      "kind": "theorem",
+      "line": 42,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.acceleratedStep_pos",
+      "kind": "theorem",
+      "line": 53,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.acceleratedOrbit_pos",
+      "kind": "theorem",
+      "line": 62,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.no_popCount_drop_of_eq_one",
+      "kind": "theorem",
+      "line": 71,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.no_bitIslands_drop_of_eq_one",
+      "kind": "theorem",
+      "line": 79,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.pure_bitIslands_fails_at_three",
+      "kind": "theorem",
+      "line": 87,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.pure_popCount_fails_at_four",
+      "kind": "theorem",
+      "line": 94,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.bitIslands_three_eq_one",
+      "kind": "theorem",
+      "line": 101,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.bitIslands_four_eq_two",
+      "kind": "theorem",
+      "line": 102,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.bitIslands_850_eq_eight",
+      "kind": "theorem",
+      "line": 103,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    }
+  ],
+  "private_count": 0,
+  "standalone_attributes": [],
+  "apostrophe_declarations": [],
+  "attributed_declarations": []
+}

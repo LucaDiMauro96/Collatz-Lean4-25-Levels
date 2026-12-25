@@ -1,0 +1,4 @@
+PROVED #33. The argument was checked by: lean, model.
+  lean: PASS: assemblato e build completa 8731 job, 187/187 assiomi standard, componente LinearToDrift ripulito
+  compute: PASS: ricalcolo indipendente completo e test fail-closed; equivalenza algebrica verificata
+  model: PASS: revisione indipendente e replay 187/187; nessun gap

@@ -1,0 +1,3 @@
+8313560d35a335a2580866cf52078509e93eea73de8864592af07829c6473e0d  components/50_FiniteRegCertificate.inc.lean
+7124223440a03f4050601ce972a5d3b7470f64d5470f0869f5d963f5349397bf  ../m8/Collatz/Level16_IslandZeroCompensation/CollatzIslandCompensation.lean
+38d22de24de5a72f5a09ad1d8d9931badc62ec7898a378601d7d3305aeefa4b7  data/reg_audit/first_drops.csv

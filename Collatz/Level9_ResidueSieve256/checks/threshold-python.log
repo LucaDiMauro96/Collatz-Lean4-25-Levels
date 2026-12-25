@@ -1,0 +1,7 @@
+survivors=37 good=219
+survivor_residues= [27, 31, 41, 47, 54, 55, 62, 63, 71, 82, 83, 91, 103, 111, 121, 126, 127, 137, 155, 159, 167, 169, 191, 206, 207, 222, 223, 225, 231, 233, 235, 239, 251, 252, 253, 254, 255]
+max_good_correction_ratio=1688/13 at residue 248
+uniform_ratio_threshold=130
+all_good_nondescent_inputs= [0, 1, 2, 7, 9, 18, 19, 25]
+sharp_threshold=26; T8(25)=26
+sampled_affine_classes=1280; direct_n_range=26..4999

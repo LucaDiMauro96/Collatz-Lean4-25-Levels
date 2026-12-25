@@ -1,0 +1,16 @@
+{
+  "declarations": 548,
+  "reports": 548,
+  "coverage": "548/548",
+  "allowed_axioms_seen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unexpected_axioms": [],
+  "apostrophe_declarations_checked": [
+    "CollatzSurvivorTree16.acceleratedOrbit_succ'",
+    "Collatz.Level10.SurvivorTree16.Audit.hierarchy_counterexample'"
+  ],
+  "private_declarations_checked_by_module_build": 0
+}

@@ -1,0 +1,44 @@
+{
+  "affine_cast_cases": 3505,
+  "cap_cast_cases": 441,
+  "counterexamples": {
+    "drop_1_le_L": {
+      "L": 0,
+      "n": 0,
+      "shell": false,
+      "size_eq": true
+    },
+    "drop_positive_dividend": {
+      "d": 2,
+      "d_le_x": false,
+      "dvd": true,
+      "x": 0
+    },
+    "drop_shell_lower": {
+      "L": 2,
+      "n": 0,
+      "size_eq": false,
+      "upper": true
+    },
+    "drop_shell_upper": {
+      "L": 2,
+      "lower": true,
+      "n": 4,
+      "size_eq": false
+    },
+    "relax_strict_power_bound": {
+      "dvd": true,
+      "m": 3,
+      "x": 7,
+      "x_add_1_le_pow": true
+    }
+  },
+  "gap_cast_cases": 1022,
+  "general_dvd_cases": 16705,
+  "power_dvd_cases": 24604,
+  "power_split_cases": 1650,
+  "sealed_affine_cases": 6400,
+  "shell_converse_nonempty_cases": 16400,
+  "shell_forward_back_cases": 262416,
+  "status": "all exact assertions passed"
+}

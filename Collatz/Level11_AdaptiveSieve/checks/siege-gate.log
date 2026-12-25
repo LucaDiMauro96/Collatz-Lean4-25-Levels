@@ -1,0 +1,4 @@
+PROVED #17. The argument was checked by: lean, model.
+  lean: PASS: build diretta e completa 8731 job, audit reale e replay 501/501 solo assiomi standard
+  compute: PASS: ricalcolo completo dell'albero e verifica del prefisso/ciclo di 27 che confuta la finestra
+  model: PASS: revisione indipendente e replay della confutazione; helper validi conservati, nessun gap

@@ -1,0 +1,12 @@
+'CollatzEliminateOscillating.cycleCorrection_eq_weighted_odd_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_le_geometric_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_odd_last_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_freeze_on_even_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.three_pow_two_pow_sub_two_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.wordCorrection_snoc' depends on axioms: [propext, Quot.sound]

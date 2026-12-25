@@ -1,0 +1,52 @@
+{
+  "claims": {
+    "collatz_conjecture": false,
+    "global_descent": false,
+    "global_drift": false,
+    "numeric_certificate": false
+  },
+  "finite_D_relation": "Complements Finite.descentSearch with generic uniqueness, completeness, bounded existence, and exact none characterization; namespaces and declaration names are disjoint.",
+  "format": 1,
+  "header": {
+    "imports": [
+      "Mathlib"
+    ],
+    "options": [
+      "warningAsError true",
+      "autoImplicit false"
+    ]
+  },
+  "namespace": "CollatzNonDescentRigidity.FirstDescent",
+  "ordered_fragments": [
+    {
+      "path": "FirstDescentSearch.fragment.lean",
+      "role": "abstract predicate, uniqueness, least witness, sound and complete ascending search"
+    },
+    {
+      "path": "FirstDescentAccelerated.fragment.lean",
+      "requires": [
+        "canonical acceleratedOrbit",
+        "FirstDescentSearch.fragment.lean"
+      ],
+      "role": "acceleratedOrbit instantiation"
+    }
+  ],
+  "sha256": {
+    "FirstDescentAccelerated.fragment.lean": "a10675e07e3779114142926164753b2ac3553137d7b0c227f977b8805e205d70",
+    "FirstDescentSearch.fragment.lean": "0e07769af9e37fbc7ef56d5642f89ebecf6ed30e6cffbd30cdf5a52e47afcdad",
+    "FirstDescentSearch.lean": "58da9938412bd0d68cdb28ba04f9d463ac4cadc409d1ad612b9f7f5f1a224d9f",
+    "audit_first_descent.json": "3e206cf320cac65f1755a349d3220958a9670218daacc8a21b9fb6bd59fe5a23",
+    "audit_first_descent.log": "969fc2b1eadbc4b7001ddcbca851b1e51224072019bce3527977bf5411bfd846",
+    "audit_first_descent.py": "5f76dd6401bcbfb3d940d472b78c922c08e15a18c71c60e0dc155e3c0167b00a",
+    "package_first_descent.py": "0b4bb1b5e081497819e2fb486e911712a302932cffd8ab202d9ba9997ab1a761"
+  },
+  "verification": {
+    "commands": [
+      "python3 audit_first_descent.py",
+      "python3 package_first_descent.py"
+    ],
+    "kernel_elaboration": "pending coordinator",
+    "lean_or_lake_invoked": false,
+    "resource_measurement": "not performed; no RSS claim"
+  }
+}

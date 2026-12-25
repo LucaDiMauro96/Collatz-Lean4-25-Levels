@@ -1,0 +1,9 @@
+'CollatzPenultimateFinite.cycle_le_582_of_period_le_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPenultimateFinite.smallPeriod19_fin_certificate' does not depend on any axioms
+'CollatzPenultimateFinite.no_cycle_of_three_le_of_period_le_19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzPenultimateFinite.eq_one_or_two_of_cycle_of_period_le_19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzPenultimateFinite.trivial_cycle_witnesses_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+PROVED #11. The argument was checked by: lean, model.
+  self: PASS: lettura della copia pulita, quantificatori, zero/overflow/bound stretto, testimone condiviso e confini aperti; nessun gap trovato
+  compute: PASS: 256 step, 2560 finestre, 2560 stabilizzazioni, 16 collisioni con i+p≤2^L e 9 controlli successor
+  lean: PASS: build diretta zero warning, Collatz 8711 job, completa 8723 job, 345/345 report standard piu' tre private
+  model: PASS: otto direzioni Ultramath accettate dopo ricompilazione personale; componenti, audit e fonti verificati

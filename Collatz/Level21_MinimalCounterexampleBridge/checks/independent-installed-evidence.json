@@ -1,0 +1,22 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axiom_reports": 298,
+  "declarations": 298,
+  "empty_certificates": 30,
+  "failures": [],
+  "key_statement_checks": 36,
+  "lake_jobs": 8728,
+  "lean_or_lake_invoked_by_this_tool": false,
+  "nat_certificates": 78,
+  "nontrapping": "OPEN",
+  "peak_rss_bytes": 8832933888,
+  "scope": "static and coordinator-evidence audit; no new Lean invocation",
+  "source": "Collatz/Level21_MinimalCounterexampleBridge/CollatzMinimalBridge.lean",
+  "source_sha256": "675986d3e3faf5a6dcfb13c79b92f816b2d99b7143151b05a83d23b35f492885",
+  "status": "PASS",
+  "word_certificates": 78
+}

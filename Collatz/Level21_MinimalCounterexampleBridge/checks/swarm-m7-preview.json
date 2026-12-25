@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 8829313024,
+  "elapsed_seconds": 21.34817229694454,
+  "exit_code": 1,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 11500000000,
+  "sampled_peak_rss_bytes": 8829390848,
+  "source": ".ultramath/smy1hbslf/m7/build/D_Preview.lean"
+}

@@ -1,0 +1,31 @@
+{
+  "basis_action_entry_checks": 27305,
+  "dense_sparse_action_entry_checks": 1270,
+  "exhaustive_fibre_elements_checked": 254,
+  "forbidden_source_occurrences": {},
+  "k_range": [
+    0,
+    6
+  ],
+  "k_zero_reduced_predecessors": "eK = oK on Fin 1",
+  "lambdas": [
+    "0",
+    "1",
+    "3/2",
+    "2",
+    "-1"
+  ],
+  "lean_or_lake_invoked": false,
+  "matrix_row_sum_checks": 635,
+  "ones_iterate_and_mass_checks": 140,
+  "output_identity_counterexamples": {
+    "eK_K1_r1": 0,
+    "oK_K1_r0": 1
+  },
+  "positive_depth_parity_separation_checks": 126,
+  "preimage_spec_checks": 127,
+  "schema": "collatz-weighted-transfer.sparse-api.audit.v1",
+  "sole_import": "import Mathlib",
+  "source_sha256": "32c5eebd3d1ee544e1e9aae362bd4e258beee9bbb9e334551a824e37156ec6b4",
+  "status": "pass"
+}

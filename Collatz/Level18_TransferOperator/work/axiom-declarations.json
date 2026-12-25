@@ -1,0 +1,850 @@
+[
+  {
+    "kind": "def",
+    "name": "acceleratedStep"
+  },
+  {
+    "kind": "def",
+    "name": "acceleratedOrbit"
+  },
+  {
+    "kind": "def",
+    "name": "cycleOdds"
+  },
+  {
+    "kind": "abbrev",
+    "name": "Obs"
+  },
+  {
+    "kind": "def",
+    "name": "residue"
+  },
+  {
+    "kind": "def",
+    "name": "stepResidue"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_succ"
+  },
+  {
+    "kind": "lemma",
+    "name": "acceleratedStep_of_even"
+  },
+  {
+    "kind": "lemma",
+    "name": "acceleratedStep_of_odd"
+  },
+  {
+    "kind": "lemma",
+    "name": "coprime_three_two_pow_succ"
+  },
+  {
+    "kind": "def",
+    "name": "coprimeMulMod"
+  },
+  {
+    "kind": "lemma",
+    "name": "coprimeMulMod_spec"
+  },
+  {
+    "kind": "lemma",
+    "name": "coprimeMulMod_lt"
+  },
+  {
+    "kind": "lemma",
+    "name": "coprimeMulMod_unique"
+  },
+  {
+    "kind": "def",
+    "name": "evenPreimage"
+  },
+  {
+    "kind": "def",
+    "name": "oddPreimage"
+  },
+  {
+    "kind": "lemma",
+    "name": "evenPreimage_even"
+  },
+  {
+    "kind": "lemma",
+    "name": "acceleratedStep_evenPreimage"
+  },
+  {
+    "kind": "lemma",
+    "name": "evenPreimage_mod"
+  },
+  {
+    "kind": "lemma",
+    "name": "oddPreimage_numerator_modEq"
+  },
+  {
+    "kind": "lemma",
+    "name": "oddPreimage_unique_modEq"
+  },
+  {
+    "kind": "lemma",
+    "name": "oddPreimage_odd"
+  },
+  {
+    "kind": "lemma",
+    "name": "oddPreimage_mod"
+  },
+  {
+    "kind": "lemma",
+    "name": "evenPreimage_ne_oddPreimage"
+  },
+  {
+    "kind": "lemma",
+    "name": "acceleratedStep_modEq_of_modEq_two_mul"
+  },
+  {
+    "kind": "lemma",
+    "name": "modEq_two_pow_succ_of_acceleratedStep_modEq"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_mod_of_modEq"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_mod_reduce"
+  },
+  {
+    "kind": "lemma",
+    "name": "preimage_unique_of_even"
+  },
+  {
+    "kind": "lemma",
+    "name": "preimage_unique_of_odd"
+  },
+  {
+    "kind": "theorem",
+    "name": "exists_unique_even_preimage"
+  },
+  {
+    "kind": "theorem",
+    "name": "exists_unique_odd_preimage"
+  },
+  {
+    "kind": "theorem",
+    "name": "preimage_eq_even_or_odd"
+  },
+  {
+    "kind": "theorem",
+    "name": "preimage_iff"
+  },
+  {
+    "kind": "def",
+    "name": "twoPreimagePair"
+  },
+  {
+    "kind": "def",
+    "name": "koopmanOf"
+  },
+  {
+    "kind": "def",
+    "name": "transferOfPreimages"
+  },
+  {
+    "kind": "theorem",
+    "name": "twoPreimagePair_bijective"
+  },
+  {
+    "kind": "theorem",
+    "name": "sum_duality_of_twoPreimages"
+  },
+  {
+    "kind": "theorem",
+    "name": "transferOfPreimages_koopmanOf"
+  },
+  {
+    "kind": "theorem",
+    "name": "transferOfPreimages_uniform_measure_invariant"
+  },
+  {
+    "kind": "def",
+    "name": "koopmanOp"
+  },
+  {
+    "kind": "def",
+    "name": "transferOp"
+  },
+  {
+    "kind": "lemma",
+    "name": "stepResidue_evenPreimage"
+  },
+  {
+    "kind": "lemma",
+    "name": "stepResidue_oddPreimage"
+  },
+  {
+    "kind": "theorem",
+    "name": "koopman_transfer_duality_of_preimages"
+  },
+  {
+    "kind": "theorem",
+    "name": "koopman_transfer_duality"
+  },
+  {
+    "kind": "theorem",
+    "name": "uniform_measure_invariant"
+  },
+  {
+    "kind": "theorem",
+    "name": "transferOp_koopmanOp"
+  },
+  {
+    "kind": "def",
+    "name": "periodicExtend"
+  },
+  {
+    "kind": "def",
+    "name": "truncMatrix"
+  },
+  {
+    "kind": "def",
+    "name": "truncTransfer"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_eq_transfer_periodic"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_iterate"
+  },
+  {
+    "kind": "def",
+    "name": "uniformMatrix"
+  },
+  {
+    "kind": "def",
+    "name": "mass"
+  },
+  {
+    "kind": "def",
+    "name": "uniformProb"
+  },
+  {
+    "kind": "theorem",
+    "name": "uniformMatrix_mulVec"
+  },
+  {
+    "kind": "theorem",
+    "name": "iterate_stationary"
+  },
+  {
+    "kind": "def",
+    "name": "truncNatMatrix"
+  },
+  {
+    "kind": "def",
+    "name": "natOnesMatrix"
+  },
+  {
+    "kind": "def",
+    "name": "natTruncTransfer"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_eq_mulVec"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_iterate"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_four"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncNatMatrix_pow_of_basis"
+  },
+  {
+    "kind": "def",
+    "name": "ratNatMatrix"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncMatrix_eq_smul_ratNat"
+  },
+  {
+    "kind": "theorem",
+    "name": "matrix_smul_pow"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncNatMatrix_pow_four"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncMatrix_pow_four"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_0"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_1"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_2"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_3"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_4"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_5"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_6"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_13"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_14"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_15"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_16"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_17"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_18"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_19"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_20"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_21"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_22"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_23"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_24"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_25"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_26"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_27"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_28"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_29"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_30"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_31"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_32"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_33"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_34"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_35"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_36"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_37"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_38"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_39"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_40"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_41"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_42"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_43"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_44"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_45"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_46"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_47"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_48"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_49"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_50"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_51"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_52"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_53"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_54"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_55"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_56"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_57"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_58"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_59"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_60"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_61"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_62"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six_row_63"
+  },
+  {
+    "kind": "theorem",
+    "name": "natTruncTransfer_basis_six"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncNatMatrix_pow_six"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncMatrix_pow_six"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_basis_three_at_two"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncMatrix_pow_three_ne_uniform_four"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_basis_five_at_two"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncMatrix_pow_five_ne_uniform_six"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_pow_uniform_four"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_pow_uniform_six"
+  },
+  {
+    "kind": "theorem",
+    "name": "stationary_uniform_four"
+  },
+  {
+    "kind": "theorem",
+    "name": "stationary_uniform_six"
+  },
+  {
+    "kind": "theorem",
+    "name": "meanZero_vanishes_four"
+  },
+  {
+    "kind": "theorem",
+    "name": "meanZero_vanishes_six"
+  },
+  {
+    "kind": "def",
+    "name": "uniform"
+  },
+  {
+    "kind": "def",
+    "name": "extendedEquiv"
+  },
+  {
+    "kind": "theorem",
+    "name": "mass_periodicExtend"
+  },
+  {
+    "kind": "theorem",
+    "name": "mass_transferOp"
+  },
+  {
+    "kind": "theorem",
+    "name": "mass_truncTransfer"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_nonneg"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_pos"
+  },
+  {
+    "kind": "theorem",
+    "name": "uniform_stationary_truncTransfer"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_norm_le"
+  },
+  {
+    "kind": "theorem",
+    "name": "ne_id_of_not_stationary"
+  },
+  {
+    "kind": "lemma",
+    "name": "evenPreimage_one_zero"
+  },
+  {
+    "kind": "lemma",
+    "name": "oddPreimage_one_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_one_delta_at_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_one_delta_not_stationary"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_one_ne_id"
+  },
+  {
+    "kind": "def",
+    "name": "fourSign"
+  },
+  {
+    "kind": "theorem",
+    "name": "mass_fourSign"
+  },
+  {
+    "kind": "theorem",
+    "name": "fourSign_norm_eq_one"
+  },
+  {
+    "kind": "def",
+    "name": "contractionWitness4"
+  },
+  {
+    "kind": "def",
+    "name": "contractionWitness6"
+  },
+  {
+    "kind": "theorem",
+    "name": "mass_contractionWitness4"
+  },
+  {
+    "kind": "theorem",
+    "name": "mass_contractionWitness6"
+  },
+  {
+    "kind": "theorem",
+    "name": "contractionWitness4_norm"
+  },
+  {
+    "kind": "theorem",
+    "name": "contractionWitness6_norm"
+  },
+  {
+    "kind": "theorem",
+    "name": "contractionWitness4_ne_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "contractionWitness6_ne_zero"
+  },
+  {
+    "kind": "lemma",
+    "name": "evenPreimage_four_two"
+  },
+  {
+    "kind": "lemma",
+    "name": "oddPreimage_four_two"
+  },
+  {
+    "kind": "lemma",
+    "name": "evenPreimage_six_two"
+  },
+  {
+    "kind": "lemma",
+    "name": "oddPreimage_six_two"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_contractionWitness4_at_two"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_contractionWitness6_at_two"
+  },
+  {
+    "kind": "theorem",
+    "name": "contractionWitness4_not_stationary"
+  },
+  {
+    "kind": "theorem",
+    "name": "contractionWitness6_not_stationary"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer4_ne_id"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer6_ne_id"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_contractionWitness4_norm"
+  },
+  {
+    "kind": "theorem",
+    "name": "truncTransfer_contractionWitness6_norm"
+  },
+  {
+    "kind": "theorem",
+    "name": "no_meanZero_one_step_contraction_4"
+  },
+  {
+    "kind": "theorem",
+    "name": "no_meanZero_one_step_contraction_6"
+  },
+  {
+    "kind": "def",
+    "name": "cycleCorrection"
+  },
+  {
+    "kind": "theorem",
+    "name": "expectedOrbit_succ"
+  },
+  {
+    "kind": "theorem",
+    "name": "expectedOrbit_succ_apply"
+  },
+  {
+    "kind": "theorem",
+    "name": "expected_two_mul_step_of_even"
+  },
+  {
+    "kind": "theorem",
+    "name": "expected_two_mul_step_of_odd"
+  },
+  {
+    "kind": "theorem",
+    "name": "expected_affine_orbit"
+  },
+  {
+    "kind": "theorem",
+    "name": "expected_step_modEq"
+  },
+  {
+    "kind": "theorem",
+    "name": "expected_orbit_modEq_two"
+  },
+  {
+    "kind": "theorem",
+    "name": "expected_affine_data_eq_of_modEq"
+  },
+  {
+    "kind": "theorem",
+    "name": "expected_orbit_add_pow_two"
+  },
+  {
+    "kind": "theorem",
+    "name": "expected_cycleOdds_pair"
+  },
+  {
+    "kind": "def",
+    "name": "expectedTotalOdds"
+  },
+  {
+    "kind": "theorem",
+    "name": "expectedTotalOdds_succ"
+  },
+  {
+    "kind": "theorem",
+    "name": "expected_two_mul_totalOdds"
+  },
+  {
+    "kind": "theorem",
+    "name": "expected_two_mul_sum_cycleOdds"
+  },
+  {
+    "kind": "theorem",
+    "name": "expected_cycleOdds_eq_half"
+  },
+  {
+    "kind": "theorem",
+    "name": "expected_cycleOdds_eq_half_mul"
+  },
+  {
+    "kind": "def",
+    "name": "finiteSupport"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupport_bound"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupport_val_eq_mod"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupport_testBit"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupport_unique"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupport_exists_unique"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupport_eq_residue"
+  }
+]

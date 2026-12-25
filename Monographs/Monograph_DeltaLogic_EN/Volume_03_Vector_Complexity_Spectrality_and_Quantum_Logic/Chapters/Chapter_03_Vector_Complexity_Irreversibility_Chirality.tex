@@ -1,0 +1,1193 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CAPITOLO 3 — Complessità vettoriale, irreversibilità causale e chiralità 2×2
+% ============================================================
+\chapter{Vector Complexity, Causal Irreversibility and \texorpdfstring{$2\times 2$}{2x2} Chirality}
+\label{ch:complessita-vettoriale}
+
+\begin{intuizione}[From a scalar to a vector, from commutative to non-commutative]
+Volume~I measured the complexity of a model with a single ordinal $C_{\mathrm{canon}}(M)$: a scalar quantity that grows along generic extensions. This chapter shows why one scalar is not enough. Forcing has different directions: Cohen's extension adds reals, Lévy's collapse changes cardinals; a single ordinal confuses the two directions. The vector $\Delta$-complexity replaces the ordinal with a vector of ordinals and the usual order with the lexicographic order. On this background sits the vector axiom \leanid{VectorAIR}, which forbids every step of decreasing complexity and hence the inversion of the causal order between Cohen and Lévy. The second movement of the chapter is the passage to the non-commutative: the Pauli matrices $\sigma_X, \sigma_Y, \sigma_Z$ do not commute, the anticommutation $U_C U_L = - U_L U_C$ defines the chirality operator $\chi_{\mathrm{CL}} = -\sigma_Y$, and the chiral Hamiltonian $H(s) = (-\varepsilon s)\chi_{\mathrm{CL}}$ opens a gap of $2\varepsilon$ that selects the continuum hypothesis in the ground state.
+\end{intuizione}
+
+\noindent
+Volume~I closed the asymptotic theory of truth with the ordinal $\Delta$-complexity and its irreversibility: along a generic extension the value of $C_{\mathrm{canon}}$ does not decrease, and increases strictly when at least one real is added. Volume~III added, with Chapters~1--2, the analytic and the entropic layer: the limit frequency, the spectral decomposition, Shannon's entropy, Markov chains. This chapter takes the next step: complexity becomes \emph{vectorial}, irreversibility becomes an explicit assumption (\leanid{VectorAIR}), and the order of extensions translates into a chiral orientation $s \in \{+1,-1\}$ that two-level quantum mechanics encodes in a $2\times 2$ matrix.
+
+The chapter answers five questions.
+\begin{enumerate}
+  \item Why a single ordinal is not enough to describe the complexity of a model, and how vector complexity is built with its lexicographic order (\S\ref{sec:cap3-vettoriale})?
+  \item What the vector axiom \leanid{VectorAIR} says, and why it makes the inverse steps of Type~B impossible, forcing the Cohen $\to$ Lévy order (\S\ref{sec:cap3-air})?
+  \item How the Pauli matrices and the chirality operator $\chi_{\mathrm{CL}} = -\sigma_Y$ arise from the anticommutation of $U_C$ and $U_L$ (\S\ref{sec:cap3-pauli})?
+  \item Which spectral properties $\chi_{\mathrm{CL}}$ has: hermiticity, involutivity, antisymmetry and uniqueness of the positive chiral parameter (\S\ref{sec:cap3-spettro})?
+  \item How the chiral Hamiltonian $H(s) = (-\varepsilon s)\chi_{\mathrm{CL}}$ behaves, opening a gap $\Delta E = 2\varepsilon$ and selecting $CH$ in the ground state (\S\ref{sec:cap3-ch})?
+\end{enumerate}
+
+\noindent
+The chapter is the third of Volume~III. It uses the module \leanfile{DeltaLog/DeltaLogicBase.lean}: the namespaces \leanid{VectorComplexity} (for general vector complexity), \leanid{Step1_VectorAIR_To_AOT} (for the lexicographic order and the impossibility of Type~B), \leanid{Step2_WeylChirality} (for the Pauli matrices and chirality), \leanid{Step3_UniquenessACH} (for the uniqueness of the chiral parameter), \leanid{Step4_ChiralGroundStateCH} and \leanid{Step5_ChiralBridge} (for the Hamiltonian, the gap and the selection of $CH$). The typographic conventions are those of the preceding chapters.
+
+% ------------------------------------------------------------
+\section{Why a scalar is no longer enough}
+\label{sec:cap3-vettoriale}
+
+\subsection{Scalar complexity and its limits}
+
+In Volume~I the complexity of a model is an ordinal. The formal definition is the structure \leanid{AdmissibleComplexity}: a function $\mathrm{val} : \mathrm{Model} \to \mathrm{Ordinal}$ monotone along generic extensions, strictly increasing when at least one real is added, and invariant under trivial extensions.
+
+\begin{definizione}[Scalar admissible complexity]
+\label{def:cap3-admissible}
+An \leanid{AdmissibleComplexity} on a model $\mathrm{Model}$ is a structure with the fields
+\[
+  \begin{aligned}
+    &\mathrm{val} : \mathrm{Model} \to \mathrm{Ordinal},\\
+    &\mathrm{mono} : \mathrm{IsGenericExtension}\ M\ N \to \mathrm{val}\ M \le \mathrm{val}\ N,\\
+    &\mathrm{strict\_of\_addsReal} : \mathrm{AddsReal}\ M\ N \to \mathrm{val}\ M < \mathrm{val}\ N,\\
+    &\mathrm{inv\_of\_trivial} : \mathrm{IsGenericExtension}\ M\ N \to \neg\,\mathrm{AddsReal}\ M\ N \to \mathrm{val}\ M = \mathrm{val}\ N.
+  \end{aligned}
+\]
+\end{definizione}
+
+\medskip
+\noindent
+Scalar complexity has a structural defect: it does not distinguish the directions of forcing. An extension that adds a Cohen real and a Lévy collapse that makes a cardinal countable can both increase the single available ordinal; but they are conceptually different operations, with different effects on the structure of the model. If the model needs two independent parameters --- how many reals have been added, and how much has been collapsed --- a single ordinal cannot represent both. The solution is to pass to a family of complexities, indexed by a type of directions.
+
+\begin{definizione}[Vector complexity]
+\label{def:cap3-vectorcomplexity}
+Let $\mathrm{Model}$ be a type of models with a \leanid{SymbolicMultiverse} structure and let $I$ be a type of indices. A \leanid{VectorComplexity}\ $\mathrm{Model}\ I$ is a structure with one field
+\[
+  \mathrm{comp} : I \to \mathrm{AdmissibleComplexity}\ \mathrm{Model}.
+\]
+The complexity vector of the model $M$ is the family $(C_i(M))_{i \in I}$, where $C_i := \mathrm{comp}\ i$.
+\end{definizione}
+
+\begin{leanbox}[\leanid{VectorComplexity}]
+\label{lean:vectorcomplexity}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic}:
+\begin{lstlisting}
+structure VectorComplexity (Model : Type u) [SymbolicMultiverse Model] (I : Type*) where
+  /-- La `i`-esima componente. -/
+  comp : I → AdmissibleComplexity Model
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+The structure alone is not enough: one must say that the components are \emph{independent}, that is, that each can grow without touching the others. This is the definition of \leanidb{VectorComplexity.IsIndependent}.
+
+\begin{definizione}[Independence of the components]
+\label{def:cap3-independent}
+A vector complexity $C_{\mathrm{vec}}$ is \emph{independent} if for every component $i$, every model $M$ and every ordinal $\alpha$ with $C_i(M) < \alpha$, there exists a model $N$ such that
+\[
+  \mathrm{IsGenericExtension}\ M\ N, \qquad
+  \alpha \le C_i(N), \qquad
+  \forall j \ne i,\ C_j(N) = C_j(M).
+\]
+In Lean: \leanid{VectorComplexity.IsIndependent}.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{VectorComplexity.IsIndependent} and \leanid{IsOrthogonalExtension}]
+\label{lean:independent}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic}:
+\begin{lstlisting}
+def VectorComplexity.IsIndependent {Model : Type u} [SymbolicMultiverse Model] {I : Type*}
+    (Cvec : VectorComplexity Model I) : Prop :=
+  ∀ (i : I) (M : Model) (α : Ordinal.{u}),
+    Cvec.comp i M < α →
+    ∃ N : Model,
+      IsGenericExtension M N ∧
+      α ≤ Cvec.comp i N ∧
+      ∀ j : I, j ≠ i → Cvec.comp j N = Cvec.comp j M
+
+def IsOrthogonalExtension {Model : Type u} [SymbolicMultiverse Model] {I : Type*}
+    (Cvec : VectorComplexity Model I) (i : I) (M N : Model) : Prop :=
+  IsGenericExtension M N ∧ ∀ j : I, j ≠ i → Cvec.comp j N = Cvec.comp j M
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{proposizione}[Orthogonal extensions]
+\label{prop:cap3-orthogonal}
+For every vector complexity $C_{\mathrm{vec}}$, every index $i$ and every model $M$:
+\begin{enumerate}
+  \item the trivial extension is orthogonal to every component: $\mathrm{IsOrthogonalExtension}\ C_{\mathrm{vec}}\ i\ M\ M$;
+  \item if $C_{\mathrm{vec}}$ is independent and $C_i(M) < \alpha$, there exists $N$ with $\mathrm{IsOrthogonalExtension}\ C_{\mathrm{vec}}\ i\ M\ N$ and $\alpha \le C_i(N)$.
+\end{enumerate}
+In Lean: \leanid{VectorComplexity.IsOrthogonalExtension.refl} and \leanid{VectorComplexity.IsIndependent.has_orthogonal_extension}.
+\end{proposizione}
+
+\begin{proof}
+(1) The trivial extension is generic by reflexivity and leaves all components unchanged. (2) This is the definition of independence: the witness $N$ has $C_j(N) = C_j(M)$ for $j \ne i$, which is exactly orthogonality.
+\end{proof}
+
+\subsection{The lexicographic order}
+
+To compare two vectors of ordinals one uses the lexicographic order: the first component counts first; on a tie, the second counts; and so on. In the case of two components, which is the one that interests the chapter, the definition is particularly simple.
+
+\begin{definizione}[Lexicographic order on pairs of ordinals]
+\label{def:cap3-lexlt}
+For $p, q : \mathrm{Ordinal} \times \mathrm{Ordinal}$ one sets
+\[
+  \mathrm{LexLt}\ p\ q \;:=\; p.1 < q.1 \;\vee\; \bigl(p.1 = q.1 \wedge p.2 < q.2\bigr).
+\]
+\end{definizione}
+
+\begin{definizione}[Two-component vector complexity]
+\label{def:cap3-pair}
+A \leanid{VectorComplexityPair}\ $\mathrm{Model}$ is a structure with two functions
+\[
+  c_A : \mathrm{Model} \to \mathrm{Ordinal}, \qquad
+  c_B : \mathrm{Model} \to \mathrm{Ordinal},
+\]
+and its vector value is
+\[
+  \mathrm{vecVal}\ V\ M := (V.c_A\ M,\ V.c_B\ M).
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{LexLt}, \leanid{VectorComplexityPair}, \leanid{vecVal}]
+\label{lean:lexlt}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step1_VectorAIR_To_AOT}:
+\begin{lstlisting}
+public def LexLt (p q : Ordinal.{u} × Ordinal.{u}) : Prop :=
+  p.1 < q.1 ∨ (p.1 = q.1 ∧ p.2 < q.2)
+
+public structure VectorComplexityPair (Model : Type u) where
+  cA : Model → Ordinal.{u}
+  cB : Model → Ordinal.{u}
+
+public def vecVal {Model : Type u} (V : VectorComplexityPair Model) (M : Model) :
+    Ordinal.{u} × Ordinal.{u} :=
+  (V.cA M, V.cB M)
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+The lexicographic order is a well-order on the product of two ordinals; in particular it has no infinite descending chains. This is what will make a certain class of forcing steps impossible: once a complexity vector is fixed, one cannot descend forever.
+
+\begin{intuizione}[Why two components]
+In what follows the first component $c_A$ represents the \emph{Cohen} direction (the addition of reals), the second $c_B$ the \emph{Lévy} direction (the collapse of cardinals). A step of Type~A increases $c_A$ leaving $c_B$ unchanged; a step of Type~B leaves $c_A$ unchanged and decreases $c_B$. The lexicographic order gives priority to the first component: an increase of $c_A$ is always progress, whereas a decrease of $c_B$ at constant $c_A$ is a regression. It is this asymmetry that encodes the causal arrow Cohen $\to$ Lévy.
+\end{intuizione}
+
+% ------------------------------------------------------------
+\section{The vector axiom and the impossibility of Type B}
+\label{sec:cap3-air}
+
+\subsection{The \leanid{VectorAIR} axiom}
+
+\begin{definizione}[Vector axiom of irreversibility]
+\label{def:cap3-vectorair}
+A structure \leanid{VectorAIR}\ $\mathrm{Model}$ consists of:
+\begin{itemize}
+  \item an extension relation $\mathrm{IsExt} : \mathrm{Model} \to \mathrm{Model} \to \mathrm{Prop}$;
+  \item a two-component vector complexity $V : \leanid{VectorComplexityPair}\ \mathrm{Model}$;
+  \item the lexicographic non-decrease condition: for every $M, N$,
+  \[
+    \mathrm{IsExt}\ M\ N \;\Longrightarrow\; \neg\,\mathrm{LexLt}\ (\mathrm{vecVal}\ V\ N)\ (\mathrm{vecVal}\ V\ M).
+  \]
+\end{itemize}
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{VectorAIR}]
+\label{lean:vectorair}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step1_VectorAIR_To_AOT}:
+\begin{lstlisting}
+public structure VectorAIR (Model : Type u) where
+  IsExt : Model → Model → Prop
+  V : VectorComplexityPair Model
+  no_lex_decrease : ∀ {M N : Model}, IsExt M N → ¬ LexLt (vecVal V N) (vecVal V M)
+\end{lstlisting}
+The axiom says that along an admissible extension the complexity vector cannot decrease in the lexicographic order. It does not say that it must increase: an extension that leaves the vector unchanged is allowed. What is forbidden is regression.
+\end{leanboxlong}
+
+\subsection{Steps of Type A and Type B}
+
+\begin{definizione}[Steps of Type A and Type B]
+\label{def:cap3-typesteps}
+For a two-component vector complexity $V$ and two models $M, M'$:
+\[
+  \begin{aligned}
+    \mathrm{IsTypeAStep}\ V\ M\ M' &\;:=\; V.c_A\ M < V.c_A\ M' \;\wedge\; V.c_B\ M' = V.c_B\ M,\\
+    \mathrm{IsTypeBStep}\ V\ M\ M' &\;:=\; V.c_A\ M' = V.c_A\ M \;\wedge\; V.c_B\ M' < V.c_B\ M.
+  \end{aligned}
+\]
+A step of Type~A increases the first component and leaves the second unchanged; a step of Type~B leaves the first unchanged and decreases the second.
+\end{definizione}
+
+\begin{leanbox}[\leanid{IsTypeAStep} and \leanid{IsTypeBStep}]
+\label{lean:typesteps}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step1_VectorAIR_To_AOT}:
+\begin{lstlisting}
+public def IsTypeAStep {Model : Type u} (V : VectorComplexityPair Model) (M M_A : Model) : Prop :=
+  V.cA M < V.cA M_A ∧ V.cB M_A = V.cB M
+
+public def IsTypeBStep {Model : Type u} (V : VectorComplexityPair Model) (M M_B : Model) : Prop :=
+  V.cA M_B = V.cA M ∧ V.cB M_B < V.cB M
+\end{lstlisting}
+\end{leanbox}
+
+\begin{lemma}[A step of Type B is a lexicographic decrease]
+\label{lem:cap3-typeB-lex}
+For every $V$, $M$, $M_B$: if $\mathrm{IsTypeBStep}\ V\ M\ M_B$, then $\mathrm{LexLt}\ (\mathrm{vecVal}\ V\ M_B)\ (\mathrm{vecVal}\ V\ M)$.
+In Lean: \leanid{lexLt_of_typeB}.
+\end{lemma}
+
+\begin{proof}
+The definition of $\mathrm{IsTypeBStep}$ gives $V.c_A\ M_B = V.c_A\ M$ and $V.c_B\ M_B < V.c_B\ M$. It is the second disjunct of $\mathrm{LexLt}$.
+\end{proof}
+
+\begin{leanbox}[\leanid{lexLt_of_typeB}]
+\label{lean:typeB-lex}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step1_VectorAIR_To_AOT}:
+\begin{lstlisting}
+public lemma lexLt_of_typeB {Model : Type u} (V : VectorComplexityPair Model)
+    {M M_B : Model} (hB : IsTypeBStep V M M_B) :
+    LexLt (vecVal V M_B) (vecVal V M) := by
+  unfold LexLt vecVal
+  exact Or.inr ⟨hB.1, hB.2⟩
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Impossibility of Type B steps]
+\label{thm:cap3-typeB-impossible}
+Let $A : \leanid{VectorAIR}\ \mathrm{Model}$. For every pair of models $M, M_B$, if $\mathrm{IsExt}\ M\ M_B$ and $\mathrm{IsTypeBStep}\ A.V\ M\ M_B$, then $\mathrm{False}$.
+In Lean: \leanid{typeB_impossible_under_air}.
+\end{teorema}
+
+\begin{proof}
+By Lemma~\ref{lem:cap3-typeB-lex}, the Type~B step gives $\mathrm{LexLt}\ (\mathrm{vecVal}\ A.V\ M_B)\allowbreak\ (\mathrm{vecVal}\ A.V\ M)$, which contradicts the field \leanid{no_lex_decrease} of $A$ applied to $\mathrm{IsExt}\ M\ M_B$.
+\end{proof}
+
+\begin{leanbox}[\leanid{typeB_impossible_under_air}]
+\label{lean:typeB-impossible}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step1_VectorAIR_To_AOT}:
+\begin{lstlisting}
+public theorem typeB_impossible_under_air {Model : Type u} (A : VectorAIR Model)
+    {M M_B : Model} (hExt : A.IsExt M M_B) (hB : IsTypeBStep A.V M M_B) :
+    False :=
+  A.no_lex_decrease hExt (lexLt_of_typeB A.V hB)
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{The AOT causal arrow}
+
+The theorem \leanid{typeB_impossible_under_air} is the syntactic half of the argument. The other half is the bridge between the orientation $s \in \{+1,-1\}$ of the operations and the steps of Type~B: reversing the order (Lévy before Cohen, that is $s=-1$) requires a step of Type~B.
+
+\begin{definizione}[Orientation of the operations]
+\label{def:cap3-orientamento}
+One defines
+\[
+  \mathrm{IsOrientation}\ s \;:=\; s = 1 \;\vee\; s = -1.
+\]
+The value $s = +1$ corresponds to the Cohen $\to$ Lévy order (AOT), the value $s = -1$ to the reverse Lévy $\to$ Cohen order.
+\end{definizione}
+
+\begin{definizione}[The reverse order forces a Type B step]
+\label{def:cap3-reversed}
+For $A : \leanid{VectorAIR}\ \mathrm{Model}$ and $s : \mathbb{R}$ one sets
+\[
+  \begin{aligned}
+    \mathrm{ReversedOrderForcesTypeB}\ A\ s \;:=\;
+    &\; s = -1 \;\to\; \exists M\ M_B,\ A.\mathrm{IsExt}\ M\ M_B\\
+    &\;\wedge\; \mathrm{IsTypeBStep}\ A.V\ M\ M_B .
+  \end{aligned}
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{IsOrientation} and \leanid{ReversedOrderForcesTypeB}]
+\label{lean:orientation}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step5_ChiralBridge}:
+\begin{lstlisting}
+public def IsOrientation (s : ℝ) : Prop := s = 1 ∨ s = -1
+
+public def ReversedOrderForcesTypeB {Model : Type u} (A : VectorAIR Model) (s : ℝ) : Prop :=
+  s = -1 → ∃ M M_B : Model, A.IsExt M M_B ∧ IsTypeBStep A.V M M_B
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[AIR implies the positive orientation]
+\label{thm:cap3-air-pos}
+Let $A : \leanid{VectorAIR}\ \mathrm{Model}$. If $s$ is an orientation and $\mathrm{ReversedOrderForcesTypeB}\ A\ s$, then $s = 1$.
+In Lean: \leanid{air_imp_pos_orient}.
+\end{teorema}
+
+\begin{proof}
+If $s = 1$ the conclusion follows. If $s = -1$, the hypothesis \leanid{ReversedOrderForcesTypeB} provides $M, M_B$ with $\mathrm{IsExt}\ M\ M_B$ and $\mathrm{IsTypeBStep}\ A.V\ M\ M_B$; Theorem~\ref{thm:cap3-typeB-impossible} gives $\mathrm{False}$, and from $\mathrm{False}$ the conclusion follows.
+\end{proof}
+
+\begin{leanbox}[\leanid{air_imp_pos_orient}]
+\label{lean:air-pos}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step5_ChiralBridge}:
+\begin{lstlisting}
+public theorem air_imp_pos_orient {Model : Type u} (A : VectorAIR Model) {s : ℝ}
+    (hs : IsOrientation s) (hrev : ReversedOrderForcesTypeB A s) : s = 1 := by
+  rcases hs with h1 | hneg
+  · exact h1
+  · obtain ⟨M, M_B, hExt, hB⟩ := hrev hneg
+    exact (typeB_impossible_under_air A hExt hB).elim
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent\textbf{Remark (What is assumed and what is proved).}\label{oss:cap3-assunto}
+The definition \leanid{ReversedOrderForcesTypeB} is the only modelling hypothesis of the bridge: it says that reversing the order of the operations requires a step of Type~B. The theorem \leanid{air_imp_pos_orient} proves that, under the axiom \leanid{VectorAIR}, that requirement is impossible and hence the orientation is necessarily $+1$. In other words: the irreversibility of vector complexity (AIR) implies the AOT causal orientation. The hypothesis is declared as a definition, not hidden in an axiom: anyone who wants to challenge the conclusion must challenge \leanid{ReversedOrderForcesTypeB}.
+% ------------------------------------------------------------
+\section{The algebra of Pauli matrices and chirality}
+\label{sec:cap3-pauli}
+
+\begin{intuizione}[The passage to the non-commutative]
+Up to here complexity is a vector of ordinals: commutative objects, lexicographically ordered. The second movement of the chapter is the passage to the non-commutative. The two forcing operations --- Cohen and Lévy --- do not commute: the order in which they are performed matters. The most economical representation of this non-commutativity is the algebra of complex $2\times 2$ matrices: two matrices $U_C, U_L$ that anticommute, $U_C U_L = - U_L U_C$. From them one builds the chirality operator $\chi_{\mathrm{CL}} = -\sigma_Y$, which is the observable of the orientation.
+\end{intuizione}
+
+\subsection{The Pauli matrices}
+
+Let $M_2 := M_2(\mathbb{C})$ be the algebra of $2\times 2$ matrices with complex entries. The Pauli matrices are
+\[
+  \sigma_X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+  \sigma_Y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \qquad
+  \sigma_Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+They are Hermitian matrices of zero trace, with $\sigma_X^2 = \sigma_Y^2 = \sigma_Z^2 = I$.
+
+\begin{definizione}[The Pauli matrices]
+\label{def:cap3-pauli}
+One sets
+\[
+  \mathrm{sigmaX} := \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+  \mathrm{sigmaY} := \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \qquad
+  \mathrm{sigmaZ} := \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+The two forcing operations are represented by
+\[
+  U_C := \mathrm{sigmaX}, \qquad U_L := \mathrm{sigmaZ}.
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{M2}, \leanid{sigmaX}, \leanid{sigmaY}, \leanid{sigmaZ}, \leanid{U_C}, \leanid{U_L}]
+\label{lean:pauli}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step2_WeylChirality}:
+\begin{lstlisting}
+public abbrev M2 := Matrix (Fin 2) (Fin 2) ℂ
+
+public def sigmaX : M2 :=
+  !![(0 : ℂ), 1; 1, 0]
+
+public def sigmaY : M2 :=
+  !![(0 : ℂ), -Complex.I; Complex.I, 0]
+
+public def sigmaZ : M2 :=
+  !![(1 : ℂ), 0; 0, -1]
+
+def U_C : M2 := sigmaX
+def U_L : M2 := sigmaZ
+\end{lstlisting}
+The notation \leanid{!![...]} is Mathlib's matrix notation: rows are separated by semicolons.
+\end{leanboxlong}
+
+\subsection{The anticommutation}
+
+The first algebraic fact is that $\sigma_X$ and $\sigma_Z$ anticommute.
+
+\begin{proposizione}[Anticommutation of $\sigma_X$ and $\sigma_Z$]
+\label{prop:cap3-anticomm}
+One has
+\[
+  \sigma_X \sigma_Z = - (\sigma_Z \sigma_X).
+\]
+In particular $U_C U_L = - U_L U_C$.
+In Lean: \leanid{sigmaX_mul_sigmaZ_eq_neg}.
+\end{proposizione}
+
+\begin{proof}
+A direct computation: $\sigma_X\sigma_Z = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ and $\sigma_Z\sigma_X = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = -\sigma_X\sigma_Z$.
+\end{proof}
+
+\begin{leanbox}[\leanid{sigmaX_mul_sigmaZ_eq_neg}]
+\label{lean:anticomm}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step2_WeylChirality}:
+\begin{lstlisting}
+lemma sigmaX_mul_sigmaZ_eq_neg :
+    sigmaX * sigmaZ = - (sigmaZ * sigmaX) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [sigmaX, sigmaZ, Matrix.mul_apply]
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+The anticommutation is the mark of the quantum structure: two operators that anticommute cannot be diagonalised simultaneously and generate a non-commutative algebra. It is the finite-dimensional analogue of the Weyl relation $U_C U_L = e^{i\theta} U_L U_C$ that Chapter~5 will study on infinite-dimensional Hilbert spaces; for $\theta = \pi$ the phase is $e^{i\pi} = -1$ and the relation becomes the anticommutation.
+
+\subsection{The chirality operator}
+
+From the anticommutation one builds the chirality operator as a normalised commutator.
+
+\begin{definizione}[Chirality operator]
+\label{def:cap3-chi}
+One sets
+\[
+  \chi_{\mathrm{CL}} := \frac{1}{2i}\,(U_C U_L - U_L U_C) = \frac{1}{2i}\,[U_C, U_L],
+  \qquad
+  \chi_{\mathrm{LC}} := - \chi_{\mathrm{CL}}.
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{chiCL} and \leanid{chiLC}]
+\label{lean:chi}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step2_WeylChirality}:
+\begin{lstlisting}
+noncomputable def chiCL : M2 :=
+  ((1 : ℂ) / (2 * Complex.I)) • (U_C * U_L - U_L * U_C)
+
+noncomputable def chiLC : M2 := - chiCL
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[Chirality coincides with $-\sigma_Y$]
+\label{prop:cap3-chi-sigmaY}
+One has
+\[
+  \chi_{\mathrm{CL}} = - \sigma_Y.
+\]
+In Lean: \leanid{chiCL_eq_neg_sigmaY}.
+\end{proposizione}
+
+\begin{proof}
+One has $\sigma_X \sigma_Z = -i \sigma_Y$ (one checks it on the matrices: $\sigma_X\sigma_Z = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ and $-i\sigma_Y = -i\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$). Hence the commutator is
+\[
+  U_C U_L - U_L U_C = 2\,\sigma_X\sigma_Z = -2i\,\sigma_Y,
+\]
+and multiplying by $1/(2i)$ one obtains $(1/(2i))(-2i)\sigma_Y = -\sigma_Y$.
+\end{proof}
+
+\begin{leanbox}[\leanid{chiCL_eq_neg_sigmaY}]
+\label{lean:chi-sigmaY}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step2_WeylChirality}:
+\begin{lstlisting}
+lemma chiCL_eq_neg_sigmaY :
+    chiCL = - sigmaY := by
+  have h2 : (1 / 2 : ℂ) * 2 = 1 := by norm_num
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [chiCL, U_C, U_L, sigmaX, sigmaY, sigmaZ, Matrix.smul_apply] <;>
+    (norm_num) <;>
+    rw [mul_assoc, h2, mul_one]
+\end{lstlisting}
+\end{leanbox}
+
+\begin{intuizione}[Why $-\sigma_Y$ and not $\sigma_Y$]
+The minus sign is a convention: the operator $\chi_{\mathrm{CL}} = -\sigma_Y$ has eigenvalue $+1$ on the state that Chapter~5 will call ``positive orientation''. Changing sign amounts to swapping the two orientations. What matters is not the sign itself, but the fact that $\chi_{\mathrm{CL}}$ is a Hermitian observable with two distinct eigenvalues $\pm 1$: this is the structure that makes it possible to distinguish the Cohen $\to$ Lévy order from the reverse order.
+\end{intuizione}
+
+% ------------------------------------------------------------
+\section{Spectral properties of \texorpdfstring{$\chi_{\mathrm{CL}}$}{chiCL}}
+\label{sec:cap3-spettro}
+
+\subsection{Hermiticity and involutivity}
+
+\begin{teorema}[Hermiticity of $\chi_{\mathrm{CL}}$]
+\label{thm:cap3-hermitian}
+One has $\chi_{\mathrm{CL}}^\dagger = \chi_{\mathrm{CL}}$.
+In Lean: \leanid{chiCL_isHermitian}.
+\end{teorema}
+
+\begin{proof}
+Since $\chi_{\mathrm{CL}} = -\sigma_Y$ and $\sigma_Y^\dagger = \sigma_Y$ (the matrix $\sigma_Y$ is Hermitian: $\overline{(-i)} = i$ and $\overline{i} = -i$), the conclusion follows.
+\end{proof}
+
+\begin{leanbox}[\leanid{chiCL_isHermitian}]
+\label{lean:hermitian}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step2_WeylChirality}:
+\begin{lstlisting}
+lemma chiCL_isHermitian : chiCLᴴ = chiCL := by
+  rw [chiCL_eq_neg_sigmaY]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [sigmaY, Matrix.conjTranspose_apply]
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Involutivity of $\chi_{\mathrm{CL}}$]
+\label{thm:cap3-involutive}
+One has $\chi_{\mathrm{CL}}^2 = I$.
+In Lean: \leanid{chiCL_sq}.
+\end{teorema}
+
+\begin{proof}
+Since $\chi_{\mathrm{CL}} = -\sigma_Y$ and $\sigma_Y^2 = I$, one has $(-\sigma_Y)^2 = \sigma_Y^2 = I$.
+\end{proof}
+
+\begin{leanbox}[\leanid{chiCL_sq}]
+\label{lean:involution}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step2_WeylChirality}:
+\begin{lstlisting}
+lemma chiCL_sq : chiCL * chiCL = 1 := by
+  rw [chiCL_eq_neg_sigmaY]
+  have hI2 : Complex.I * Complex.I = -1 := Complex.I_mul_I
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [sigmaY, Matrix.mul_apply, hI2]
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[Antisymmetry under order reversal]
+\label{prop:cap3-antisym}
+One has $\chi_{\mathrm{LC}} = -\chi_{\mathrm{CL}}$.
+In Lean: \leanid{chiLC_eq_neg_chiCL}.
+\end{proposizione}
+
+\begin{proof}
+It is the definition of $\chi_{\mathrm{LC}}$.
+\end{proof}
+
+\begin{leanbox}[\leanid{chiLC_eq_neg_chiCL}]
+\label{lean:antisym}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step2_WeylChirality}:
+\begin{lstlisting}
+lemma chiLC_eq_neg_chiCL : chiLC = - chiCL :=
+  by unfold chiLC; rfl
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[Zero trace]
+\label{prop:cap3-trace}
+One has $\mathrm{Tr}(\chi_{\mathrm{CL}}) = 0$.
+In Lean: \leanid{chiCL_trace}.
+\end{proposizione}
+
+\begin{proof}
+$\mathrm{Tr}(-\sigma_Y) = -(i - i) = 0$.
+\end{proof}
+
+\begin{leanbox}[\leanid{chiCL_trace}]
+\label{lean:trace}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step5_ChiralBridge}:
+\begin{lstlisting}
+public lemma chiCL_trace : Matrix.trace chiCL = 0 := by
+  rw [chiCL_eq_neg_sigmaY]
+  simp [sigmaY, Matrix.trace, Fin.sum_univ_two]
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{The eigenvalues of \texorpdfstring{$\chi_{\mathrm{CL}}$}{chiCL}}
+
+Putting together Hermiticity, involutivity and zero trace one obtains the spectrum of $\chi_{\mathrm{CL}}$.
+
+\begin{teorema}[Spectrum of $\chi_{\mathrm{CL}}$]
+\label{thm:cap3-spettro}
+The matrix $\chi_{\mathrm{CL}}$ is Hermitian, satisfies $\chi_{\mathrm{CL}}^2 = I$ and has zero trace. Its eigenvalues are $+1$ and $-1$, each with multiplicity $1$.
+\end{teorema}
+
+\begin{proof}
+The equation $\chi^2 = I$ gives the minimal polynomial $t^2 - 1 = (t-1)(t+1)$: the eigenvalues are roots of $t^2-1$, hence belong to $\{+1,-1\}$. Since $\chi$ is Hermitian, it is diagonalisable (spectral theorem for Hermitian matrices); the trace is the sum of the eigenvalues and is $0$. The only possibility is one eigenvalue $+1$ and one eigenvalue $-1$.
+\end{proof}
+
+\subsection{The uniqueness of the positive chiral parameter}
+
+The formalism of the project contains two uniqueness lemmas that fix the chiral parameter.
+
+\begin{lemma}[Uniqueness of the positive chiral parameter]
+\label{lem:cap3-param}
+For every $\lambda \in \mathbb{R}$, if $\lambda^2 = 1$ and $0 < \lambda$, then $\lambda = 1$.
+In Lean: \leanid{real_eq_one_of_sq_eq_one_and_pos}.
+\end{lemma}
+
+\begin{proof}
+$(\lambda - 1)(\lambda + 1) = \lambda^2 - 1 = 0$; hence $\lambda = 1$ or $\lambda = -1$. The second possibility is excluded by $0 < \lambda$.
+\end{proof}
+
+\begin{leanbox}[\leanid{real_eq_one_of_sq_eq_one_and_pos}]
+\label{lean:param}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step3_UniquenessACH}:
+\begin{lstlisting}
+lemma real_eq_one_of_sq_eq_one_and_pos {lam : ℝ} (hSq : lam ^ 2 = 1) (hPos : 0 < lam) :
+    lam = 1 := by
+  have hProd : (lam - 1) * (lam + 1) = 0 := by
+    nlinarith
+  rcases mul_eq_zero.mp hProd with h1 | h2
+  · linarith
+  · linarith
+\end{lstlisting}
+\end{leanbox}
+
+\begin{lemma}[Form of the matrices that anticommute with the Paulis]
+\label{lem:cap3-entries}
+Let $Q : M_2$. If $Q$ anticommutes with $\sigma_X$, $\sigma_Y$, $\sigma_Z$ and $Q_{10} = -Q_{01}$, then
+\[
+  Q_{00} = 0, \qquad Q_{11} = 0, \qquad Q_{10} = -Q_{01}.
+\]
+In Lean: \leanid{entries_of_anticomm_pauli}.
+\end{lemma}
+
+\begin{proof}
+The anticommutation conditions with $\sigma_Z$ and $\sigma_Y$ read on the diagonal entries give $2Q_{00} = 0$ and $-2Q_{11} = 0$; antisymmetry gives the last identity. The conclusion follows because $2 \ne 0$ in $\mathbb{C}$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{entries_of_anticomm_pauli}]
+\label{lean:entries}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step3_UniquenessACH}:
+\begin{lstlisting}
+lemma entries_of_anticomm_pauli (Q : M2)
+    (_hX : sigmaX * Q = - (Q * sigmaX))
+    (hY : sigmaY * Q = - (Q * sigmaY))
+    (hZ : sigmaZ * Q = - (Q * sigmaZ))
+    (hAnti : Q 1 0 = - Q 0 1) :
+    Q 0 0 = 0 ∧ Q 1 1 = 0 ∧ Q 1 0 = - Q 0 1 := by
+  have hZ00 : (sigmaZ * Q) 0 0 = (- (Q * sigmaZ)) 0 0 := congrArg (fun M => M 0 0) hZ
+  have hZ11 : (sigmaZ * Q) 1 1 = (- (Q * sigmaZ)) 1 1 := congrArg (fun M => M 1 1) hZ
+  have hY00 : (sigmaY * Q) 0 0 = (- (Q * sigmaY)) 0 0 := congrArg (fun M => M 0 0) hY
+  simp [sigmaY, sigmaZ, Matrix.mul_apply, Matrix.neg_apply, Fin.sum_univ_two] at hZ00 hZ11 hY00
+  have h00 : Q 0 0 = 0 := by
+    have h2 : (2 : ℂ) ≠ 0 := by norm_num
+    have hsum : Q 0 0 + Q 0 0 = 0 := by
+      calc
+        Q 0 0 + Q 0 0 = Q 0 0 + (- Q 0 0) := by rw [← hZ00]
+        _ = 0 := add_neg_cancel (Q 0 0)
+    have hmul : (2 : ℂ) * Q 0 0 = 0 := by
+      calc
+        (2 : ℂ) * Q 0 0 = Q 0 0 + Q 0 0 := by ring
+        _ = 0 := hsum
+    exact (mul_eq_zero.mp hmul).resolve_left h2
+  have h11 : Q 1 1 = 0 := by
+    have h2 : (2 : ℂ) ≠ 0 := by norm_num
+    have hsum : (- Q 1 1) + (- Q 1 1) = 0 := by
+      calc
+        (- Q 1 1) + (- Q 1 1) = Q 1 1 + (- Q 1 1) := by rw [hZ11]
+        _ = 0 := add_neg_cancel (Q 1 1)
+    have hmul : (2 : ℂ) * Q 1 1 = 0 := by
+      calc
+        (2 : ℂ) * Q 1 1 = - ((- Q 1 1) + (- Q 1 1)) := by ring
+        _ = 0 := by rw [hsum, neg_zero]
+    exact (mul_eq_zero.mp hmul).resolve_left h2
+  have h10 : Q 1 0 = - Q 0 1 := hAnti
+  exact ⟨h00, h11, h10⟩
+\end{lstlisting}
+\end{leanboxlong}
+
+\medskip
+\noindent\textbf{Remark (What ``uniqueness of the chiral parameter'' means).}\label{oss:cap3-unicita}
+The two lemmas have a precise meaning. The first says that there is no continuous freedom in the chiral parameter: if one requires the square of the parameter to be $1$ and the parameter to be positive, the only possible value is $1$. The second says that antisymmetry and anticommutation with the three Paulis leave a single matrix direction: the matrices with those properties have the form $\begin{pmatrix} 0 & a \\ -a & 0 \end{pmatrix}$, which is a multiple of $\sigma_Y$. In this sense chirality $\chi_{\mathrm{CL}} = -\sigma_Y$ is \emph{unique}: it is not an arbitrary choice among many, but the only direction compatible with the Pauli algebra and with antisymmetry under order reversal.
+% ------------------------------------------------------------
+\section{Spontaneous symmetry breaking and the selection of \texorpdfstring{$CH$}{CH}}
+\label{sec:cap3-ch}
+
+\begin{intuizione}[The chiral Hamiltonian]
+The chapter has built the observable $\chi_{\mathrm{CL}} = -\sigma_Y$ and studied its spectrum: eigenvalues $+1$ and $-1$. Now we build the Hamiltonian that couples chirality to the orientation $s \in \{+1,-1\}$:
+\[
+  H(s) = (-\varepsilon s)\,\chi_{\mathrm{CL}}, \qquad \varepsilon > 0.
+\]
+For $s = +1$ the ground state is the $+1$ eigenspace of $\chi_{\mathrm{CL}}$; for $s = -1$ it is the $-1$ eigenspace. The projector onto $CH$ is $P_{CH} = \frac{1}{2}(I + \chi_{\mathrm{CL}})$: it coincides with the ground projector for $s=+1$ and has trace $1$ against it; for $s=-1$ the trace is $0$. The ``spontaneous symmetry breaking'' is exactly this selection: the Hamiltonian is symmetric under $s \mapsto -s$, but the ground state chooses an orientation, and only $s=+1$ selects $CH$.
+\end{intuizione}
+
+\subsection{The projectors}
+
+\begin{definizione}[Projector onto $CH$]
+\label{def:cap3-pch}
+One sets
+\[
+  P_{CH} := \frac{1}{2}\,(I + \chi_{\mathrm{CL}}) \in M_2.
+\]
+\end{definizione}
+
+\begin{definizione}[Ground projector]
+\label{def:cap3-rhoground}
+For $s \in \mathbb{R}$ one sets
+\[
+  \rho_{\mathrm{ground}}(s) := \frac{1}{2}\,(I + s\,\chi_{\mathrm{CL}}) \in M_2.
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{P_CH} and \leanid{rhoGround}]
+\label{lean:pch}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step5_ChiralBridge}:
+\begin{lstlisting}
+public noncomputable def P_CH : M2 := ((1 : ℂ) / 2) • (1 + chiCL)
+public noncomputable def rhoGround (s : ℝ) : M2 := ((1 : ℂ) / 2) • (1 + (s : ℂ) • chiCL)
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[$P_{CH}$ is a Hermitian projector]
+\label{prop:cap3-pch-proj}
+One has
+\[
+  P_{CH}\, P_{CH} = P_{CH}, \qquad P_{CH}^\dagger = P_{CH}.
+\]
+In Lean: \leanid{P_CH_sq} and \leanid{P_CH_isHermitian}.
+\end{proposizione}
+
+\begin{proof}
+$P_{CH}$ is the spectral projector onto the $+1$ eigenspace of $\chi_{\mathrm{CL}}$: from $\chi_{\mathrm{CL}}^2 = I$ it follows that $P_{CH}^2 = \frac14(I + 2\chi_{\mathrm{CL}} + \chi_{\mathrm{CL}}^2) = \frac14(2I + 2\chi_{\mathrm{CL}}) = P_{CH}$. Hermiticity follows from $\chi_{\mathrm{CL}}^\dagger = \chi_{\mathrm{CL}}$.
+\end{proof}
+
+\begin{proposizione}[$\rho_{\mathrm{ground}}(s)$ is a trace-one projector]
+\label{prop:cap3-rhoground-proj}
+For $s \in \{+1,-1\}$:
+\[
+  \rho_{\mathrm{ground}}(s)^2 = \rho_{\mathrm{ground}}(s), \qquad
+  \rho_{\mathrm{ground}}(s)^\dagger = \rho_{\mathrm{ground}}(s), \qquad
+  \mathrm{Tr}(\rho_{\mathrm{ground}}(s)) = 1.
+\]
+In Lean: \leanid{rhoGround_sq}, \leanid{rhoGround_isHermitian}, \leanid{trace_rhoGround}.
+\end{proposizione}
+
+\begin{proof}
+For $s = \pm 1$ one has $s^2 = 1$, hence $\rho_{\mathrm{ground}}(s)^2 = \frac14(I + 2s\chi_{\mathrm{CL}} + s^2\chi_{\mathrm{CL}}^2) = \rho_{\mathrm{ground}}(s)$. Hermiticity follows from $\chi_{\mathrm{CL}}^\dagger = \chi_{\mathrm{CL}}$; the trace is $\frac12(2 + s\,\mathrm{Tr}\,\chi_{\mathrm{CL}}) = 1$ because $\mathrm{Tr}\,\chi_{\mathrm{CL}} = 0$.
+\end{proof}
+
+\begin{leanbox}[\leanid{rhoGround_sq}, \leanid{rhoGround_isHermitian}, \leanid{trace_rhoGround}]
+\label{lean:rhoground}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step5_ChiralBridge}:
+\begin{lstlisting}
+public lemma rhoGround_sq {s : ℝ} (hs : IsOrientation s) :
+    rhoGround s * rhoGround s = rhoGround s := by
+  rcases hs with rfl | rfl <;>
+    ext i j <;> fin_cases i <;> fin_cases j <;>
+      simp [rhoGround, chiCL_eq_neg_sigmaY, sigmaY, Matrix.mul_apply, Fin.sum_univ_two] <;>
+      ring_nf <;> norm_num [Complex.I_mul_I]
+
+public lemma rhoGround_isHermitian (s : ℝ) : (rhoGround s)ᴴ = rhoGround s := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [rhoGround, chiCL_eq_neg_sigmaY, sigmaY, Matrix.conjTranspose_apply]
+
+public lemma trace_rhoGround {s : ℝ} (hs : IsOrientation s) :
+    Matrix.trace (rhoGround s) = 1 := by
+  rcases hs with rfl | rfl <;>
+    simp [rhoGround, chiCL_eq_neg_sigmaY, sigmaY, Matrix.trace, Fin.sum_univ_two] <;>
+    norm_num
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{The chiral Hamiltonian and the energy gap}
+
+\begin{definizione}[Chiral Hamiltonian]
+\label{def:cap3-hamiltonian}
+For $\varepsilon, s \in \mathbb{R}$ one sets
+\[
+  H(\varepsilon, s) := (-\varepsilon s)\,\chi_{\mathrm{CL}} \in M_2.
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{H}]
+\label{lean:hamiltonian}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step5_ChiralBridge}:
+\begin{lstlisting}
+public noncomputable def H (ε s : ℝ) : M2 := (-((ε : ℂ) * (s : ℂ))) • chiCL
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Spectral decomposition of $H(s)$]
+\label{thm:cap3-h-spectral}
+For $s \in \{+1,-1\}$ and every $\varepsilon$,
+\[
+  H(\varepsilon, s)
+  = (-\varepsilon)\,\rho_{\mathrm{ground}}(s) + \varepsilon\,(I - \rho_{\mathrm{ground}}(s)).
+\]
+In particular $H(\varepsilon,s)\,\rho_{\mathrm{ground}}(s) = (-\varepsilon)\,\rho_{\mathrm{ground}}(s)$: the ground state has energy $-\varepsilon$ and the other eigenstate has energy $+\varepsilon$.
+In Lean: \leanid{H_spectral_decomp} and \leanid{H_mul_rhoGround}.
+\end{teorema}
+
+\begin{proof}
+For $s = \pm 1$ one has $\rho_{\mathrm{ground}}(s) = \frac12(I + s\chi_{\mathrm{CL}})$ and $I - \rho_{\mathrm{ground}}(s) = \frac12(I - s\chi_{\mathrm{CL}})$. Hence
+\[
+  (-\varepsilon)\rho_{\mathrm{ground}}(s) + \varepsilon(I - \rho_{\mathrm{ground}}(s))
+  = \frac{\varepsilon}{2}\bigl(-(I + s\chi_{\mathrm{CL}}) + (I - s\chi_{\mathrm{CL}})\bigr)
+  = -\varepsilon s\,\chi_{\mathrm{CL}} = H(\varepsilon,s).
+\]
+Multiplication by $\rho_{\mathrm{ground}}(s)$ gives $(-\varepsilon)\rho_{\mathrm{ground}}(s)$ because $\varepsilon(I-\rho_{\mathrm{ground}}(s))$ is orthogonal to $\rho_{\mathrm{ground}}(s)$ (the two projectors are complementary).
+\end{proof}
+
+\begin{leanbox}[\leanid{H_spectral_decomp} and \leanid{H_mul_rhoGround}]
+\label{lean:hspectral}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step5_ChiralBridge}:
+\begin{lstlisting}
+public lemma H_spectral_decomp {ε s : ℝ} (hs : IsOrientation s) :
+    H ε s = (-(ε : ℂ)) • rhoGround s + (ε : ℂ) • (1 - rhoGround s) := by
+  rcases hs with rfl | rfl <;>
+    ext i j <;> fin_cases i <;> fin_cases j <;>
+      simp [H, rhoGround, chiCL_eq_neg_sigmaY, sigmaY] <;>
+      ring_nf
+
+public lemma H_mul_rhoGround {ε s : ℝ} (hs : IsOrientation s) :
+    H ε s * rhoGround s = (-(ε : ℂ)) • rhoGround s := by
+  rcases hs with rfl | rfl <;>
+    ext i j <;> fin_cases i <;> fin_cases j <;>
+      simp [H, rhoGround, chiCL_eq_neg_sigmaY, sigmaY, Matrix.mul_apply, Fin.sum_univ_two] <;>
+      ring_nf <;> norm_num [Complex.I_mul_I]
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[The energy gap]
+\label{prop:cap3-gap}
+For $\varepsilon > 0$ one has
+\[
+  \Delta E := E_1 - E_0 = \varepsilon - (-\varepsilon) = 2\varepsilon > 0.
+\]
+In Lean: \leanid{energy_gap_eq_two} and \leanid{ground_energy_lt}.
+\end{proposizione}
+
+\begin{proof}
+The spectrum of $H(\varepsilon,s)$ is $\{-\varepsilon, +\varepsilon\}$ by Theorem~\ref{thm:cap3-h-spectral}; the difference is $2\varepsilon > 0$. The lemma \leanid{ground_energy_lt} proves that $-\varepsilon \ne \varepsilon$ for $\varepsilon>0$, that is, that the lower level is distinct from the upper one.
+\end{proof}
+
+\begin{leanbox}[\leanid{energy_gap_eq_two} and \leanid{ground_energy_lt}]
+\label{lean:gap}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step4_ChiralGroundStateCH} e \leanid{Step5_ChiralBridge}:
+\begin{lstlisting}
+public theorem energy_gap_eq_two {ε : ℝ} (hε : 0 < ε) :
+    ε - (- ε) = 2 * ε ∧ 0 < ε - (- ε) := by
+  refine ⟨by ring, by linarith⟩
+
+public lemma ground_energy_lt {ε : ℝ} (hε : 0 < ε) : (-(ε : ℂ)) ≠ (ε : ℂ) := by
+  intro h
+  have h' : (-ε : ℝ) = ε := by exact_mod_cast h
+  linarith
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{The uniqueness of the ground projector}
+
+The ground projector can be characterised abstractly, without reference to the formula for $H(s)$: it is an orthogonal projector of trace one that decomposes $H(s)$ into $(-\varepsilon)\rho + \varepsilon(I-\rho)$.
+
+\begin{definizione}[Abstract ground projector]
+\label{def:cap3-isgroundproj}
+For $\varepsilon, s \in \mathbb{R}$ and $\rho \in M_2$ one sets
+\[
+  \mathrm{IsGroundProj}\ \varepsilon\ s\ \rho \;:=\;
+  \rho^2 = \rho \;\wedge\; \rho^\dagger = \rho \;\wedge\; \mathrm{Tr}\,\rho = 1 \;\wedge\;
+  H(\varepsilon,s) = (-\varepsilon)\rho + \varepsilon(I - \rho).
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{IsGroundProj}]
+\label{lean:isgroundproj}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step5_ChiralBridge}:
+\begin{lstlisting}
+public def IsGroundProj (ε s : ℝ) (ρ : M2) : Prop :=
+  ρ * ρ = ρ ∧ ρᴴ = ρ ∧ Matrix.trace ρ = 1 ∧
+    H ε s = (-(ε : ℂ)) • ρ + (ε : ℂ) • (1 - ρ)
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Uniqueness of the ground projector]
+\label{thm:cap3-ground-unique}
+Let $\varepsilon > 0$, $s \in \{+1,-1\}$ and $\rho \in M_2$. If $\mathrm{IsGroundProj}\ \varepsilon\ s\ \rho$, then $\rho = \rho_{\mathrm{ground}}(s)$.
+In Lean: \leanid{groundProj_unique} (and \leanid{rhoGround_isGroundProj} for existence).
+\end{teorema}
+
+\begin{proof}
+From the hypothesis and the spectral decomposition one obtains
+\[
+  (\varepsilon)\cdot I - 2\varepsilon\,\rho = H(\varepsilon,s) = \varepsilon\cdot I - 2\varepsilon\,\rho_{\mathrm{ground}}(s),
+\]
+hence $2\varepsilon(\rho - \rho_{\mathrm{ground}}(s)) = 0$. Since $\varepsilon \ne 0$, one concludes $\rho = \rho_{\mathrm{ground}}(s)$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{groundProj_unique}]
+\label{lean:groundunique}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step5_ChiralBridge}:
+\begin{lstlisting}
+public lemma groundProj_unique {ε s : ℝ} (hε : 0 < ε) (hs : IsOrientation s) {ρ : M2}
+    (h : IsGroundProj ε s ρ) : ρ = rhoGround s := by
+  have hεc : (ε : ℂ) ≠ 0 := by exact_mod_cast hε.ne'
+  have h2ε : (2 * (ε : ℂ)) ≠ 0 := mul_ne_zero (by norm_num) hεc
+  have e1 : H ε s = (ε : ℂ) • (1 : M2) - (2 * (ε : ℂ)) • ρ := by
+    rw [h.2.2.2]
+    module
+  have e2 : H ε s = (ε : ℂ) • (1 : M2) - (2 * (ε : ℂ)) • rhoGround s := by
+    rw [H_spectral_decomp hs]
+    module
+  have hEq : (2 * (ε : ℂ)) • ρ = (2 * (ε : ℂ)) • rhoGround s := by
+    have hsub : (ε : ℂ) • (1 : M2) - (2 * (ε : ℂ)) • ρ
+        = (ε : ℂ) • (1 : M2) - (2 * (ε : ℂ)) • rhoGround s := by
+      rw [← e1, ← e2]
+    exact sub_right_inj.mp hsub
+  ext i j
+  have h' := congrArg (fun M : M2 => M i j) hEq
+  simp only [Matrix.smul_apply] at h'
+  exact mul_left_cancel₀ h2ε h'
+\end{lstlisting}
+\end{leanboxlong}
+
+\subsection{The trace against \texorpdfstring{$P_{CH}$}{P\_CH} and the selection of \texorpdfstring{$CH$}{CH}}
+
+\begin{teorema}[Trace against the $CH$ projector]
+\label{thm:cap3-trace-pch}
+For $s \in \{+1,-1\}$,
+\[
+  \mathrm{Tr}\bigl(\rho_{\mathrm{ground}}(s)\,P_{CH}\bigr) = \frac{1+s}{2}.
+\]
+In Lean: \leanid{trace_rhoGround_mul_PCH}.
+\end{teorema}
+
+\begin{proof}
+We compute $\rho_{\mathrm{ground}}(s) = \frac12(I + s\chi_{\mathrm{CL}})$ and $P_{CH} = \frac12(I + \chi_{\mathrm{CL}})$. The product is
+\[
+  \frac14\bigl(I + (1+s)\chi_{\mathrm{CL}} + s\chi_{\mathrm{CL}}^2\bigr)
+  = \frac14\bigl((1+s)I + (1+s)\chi_{\mathrm{CL}}\bigr),
+\]
+and the trace is $\frac14(1+s)\cdot 2 = \frac{1+s}{2}$, using $\mathrm{Tr}\,I = 2$ and $\mathrm{Tr}\,\chi_{\mathrm{CL}} = 0$.
+\end{proof}
+
+\begin{leanbox}[\leanid{trace_rhoGround_mul_PCH}]
+\label{lean:trace-pch}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step5_ChiralBridge}:
+\begin{lstlisting}
+public lemma trace_rhoGround_mul_PCH {s : ℝ} (hs : IsOrientation s) :
+    Matrix.trace (rhoGround s * P_CH) = (((1 + s) / 2 : ℝ) : ℂ) := by
+  rcases hs with rfl | rfl <;>
+    simp [rhoGround, P_CH, chiCL_eq_neg_sigmaY, sigmaY, Matrix.mul_apply, Matrix.trace,
+      Fin.sum_univ_two] <;>
+    ring_nf <;> norm_num [Complex.I_mul_I]
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Selection of $CH$]
+\label{thm:cap3-selection}
+For $\varepsilon > 0$ and $s \in \{+1,-1\}$:
+\[
+  \mathrm{Tr}\bigl(\rho_{\mathrm{ground}}(s)\,P_{CH}\bigr) = 1
+  \quad\Longleftrightarrow\quad s = 1.
+\]
+In particular $\mathrm{Tr}(\rho_{\mathrm{ground}}(1)\,P_{CH}) = 1$ and $\mathrm{Tr}(\rho_{\mathrm{ground}}(-1)\,P_{CH}) = 0$.
+In Lean: \leanid{ground_proj_eq_one_iff}, \leanid{ground_proj_eq_one}, \leanid{ground_proj_eq_zero}.
+\end{teorema}
+
+\begin{proof}
+By Theorem~\ref{thm:cap3-trace-pch}, the trace equals $(1+s)/2$. It is $1$ if and only if $s = 1$, and it is $0$ if and only if $s = -1$.
+\end{proof}
+
+\begin{leanbox}[\leanid{ground_proj_eq_one_iff}, \leanid{ground_proj_eq_one}, \leanid{ground_proj_eq_zero}]
+\label{lean:selection}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step5_ChiralBridge}:
+\begin{lstlisting}
+public theorem ground_proj_eq_one_iff {ε s : ℝ} (_hε : 0 < ε) (hs : IsOrientation s) :
+    Matrix.trace (rhoGround s * P_CH) = 1 ↔ s = 1 := by
+  rw [trace_rhoGround_mul_PCH hs]
+  constructor
+  · intro h
+    have h' : (1 + s) / 2 = 1 := by exact_mod_cast h
+    linarith
+  · intro h
+    subst h
+    norm_num
+
+public theorem ground_proj_eq_one {ε s : ℝ} (hε : 0 < ε) (hs : IsOrientation s)
+    (h1 : s = 1) : Matrix.trace (rhoGround s * P_CH) = 1 :=
+  (ground_proj_eq_one_iff hε hs).mpr h1
+
+public theorem ground_proj_eq_zero {s : ℝ} (h : s = -1) :
+    Matrix.trace (rhoGround s * P_CH) = 0 := by
+  subst h
+  rw [trace_rhoGround_mul_PCH (Or.inr rfl)]
+  norm_num
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{The unified theorem}
+
+Putting together the irreversibility of vector complexity and the chiral selection one obtains the unified theorem of Step~5.
+
+\begin{teorema}[AIR implies the selection of $CH$]
+\label{thm:cap3-air-ground-ch}
+Let $A : \leanid{VectorAIR}\ \mathrm{Model}$, let $s$ be an orientation, let $\mathrm{ReversedOrderForcesTypeB}\ A\ s$ and let $\varepsilon > 0$. Then
+\[
+  s = 1 \;\wedge\; \mathrm{Tr}\bigl(\rho_{\mathrm{ground}}(s)\,P_{CH}\bigr) = 1.
+\]
+In Lean: \leanid{air_imp_ground_ch}.
+\end{teorema}
+
+\begin{proof}
+By Theorem~\ref{thm:cap3-air-pos}, $s = 1$; by Theorem~\ref{thm:cap3-selection}, the trace equals $1$.
+\end{proof}
+
+\begin{leanbox}[\leanid{air_imp_ground_ch}]
+\label{lean:air-ground}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step5_ChiralBridge}:
+\begin{lstlisting}
+public theorem air_imp_ground_ch {Model : Type u} (A : VectorAIR Model) {s ε : ℝ}
+    (hs : IsOrientation s) (hrev : ReversedOrderForcesTypeB A s) (hε : 0 < ε) :
+    s = 1 ∧ Matrix.trace (rhoGround s * P_CH) = 1 :=
+  have h1 : s = 1 := air_imp_pos_orient A hs hrev
+  ⟨h1, ground_proj_eq_one hε hs h1⟩
+\end{lstlisting}
+\end{leanbox}
+
+\begin{intuizione}[What ``spontaneous symmetry breaking'' means]
+The Hamiltonian $H(s) = (-\varepsilon s)\chi_{\mathrm{CL}}$ is symmetric under the exchange $s \mapsto -s$: changing the sign of $s$ amounts to conjugating $H$ by $\chi_{\mathrm{CL}}$, and the spectrum remains $\{-\varepsilon, +\varepsilon\}$. But the ground state is not symmetric: for $s=+1$ it is the projector $\rho_{\mathrm{ground}}(+1) = P_{CH}$, for $s=-1$ it is $\rho_{\mathrm{ground}}(-1) = I - P_{CH}$. The symmetry is ``broken'' by the choice of the ground state. The theorem \leanid{ground_proj_eq_one_iff} says that the trace against $P_{CH}$ is $1$ exactly for $s=+1$: this is the selection of $CH$. And the theorem \leanid{air_imp_ground_ch} says that the irreversibility of vector complexity (AIR) forces precisely $s=+1$.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Balance of the formalisation}
+\label{sec:cap3-bilancio}
+
+The chapter has traversed three levels: vector complexity with its lexicographic order and the axiom \leanid{VectorAIR}, the algebra of Pauli matrices with the chirality operator $\chi_{\mathrm{CL}} = -\sigma_Y$, and the chiral Hamiltonian $H(s) = (-\varepsilon s)\chi_{\mathrm{CL}}$ with the gap $2\varepsilon$ and the selection of $CH$. It is useful to take stock of what the Lean~4 project proves and what it assumes.
+
+\subsection{What is formalised}
+
+The declarations of the module \leanfile{DeltaLog/DeltaLogicBase.lean} that this chapter has used are:
+\begin{itemize}
+  \item \textbf{general vector complexity} (namespace \leanid{DeltaLogic}): \leanidb{AdmissibleComplexity}, \leanidb{VectorComplexity},\newline \leanidb{VectorComplexity.IsIndependent}, \leanidb{IsOrthogonalExtension},\newline \leanidb{VectorComplexity.IsOrthogonalExtension.refl}, \leanidb{VectorComplexity.IsIndependent.has_orthogonal_extension};
+  \item \textbf{lexicographic order and AIR} (namespace \leanid{Step1_VectorAIR_To_AOT}): \leanidb{LexLt}, \leanidb{VectorComplexityPair}, \leanidb{vecVal}, \leanidb{VectorAIR},\newline \leanidb{IsTypeAStep}, \leanidb{IsTypeBStep}, \leanidb{lexLt_of_typeB}, \leanidb{typeB_impossible_under_air};
+  \item \textbf{Pauli algebra and chirality} (namespace \leanid{Step2_WeylChirality}): \leanidb{M2}, \leanidb{sigmaX}, \leanidb{sigmaY}, \leanidb{sigmaZ}, \leanidb{U_C}, \leanidb{U_L},\newline \leanidb{sigmaX_mul_sigmaZ_eq_neg}, \leanidb{chiCL}, \leanidb{chiLC}, \leanidb{chiCL_eq_neg_sigmaY},\newline \leanidb{chiCL_isHermitian}, \leanidb{chiCL_sq}, \leanidb{chiLC_eq_neg_chiCL};
+  \item \textbf{uniqueness} (namespace \leanid{Step3_UniquenessACH}): \leanidb{entries_of_anticomm_pauli}, \leanidb{real_eq_one_of_sq_eq_one_and_pos};
+  \item \textbf{reduced ground state} (namespace \leanid{Step4_ChiralGroundStateCH}): \leanidb{chiDiag}, \leanidb{H_Q}, \leanidb{rhoGround} (without arguments),\newline \leanidb{trace_rhoGround_mul_HQ}, \leanidb{trace_rhoGround_mul_chiDiag}, \leanidb{energy_gap_eq_two}, \leanidb{ground_trace_one};
+  \item \textbf{chiral bridge} (namespace \leanid{Step5_ChiralBridge}): \leanidb{IsOrientation}, \leanidb{H}, \leanidb{P_CH}, \leanidb{rhoGround} (with the argument $s$),\newline \leanidb{chiCL_trace}, \leanidb{P_CH_sq}, \leanidb{P_CH_isHermitian}, \leanidb{rhoGround_sq}, \leanidb{rhoGround_isHermitian},\newline \leanidb{trace_rhoGround}, \leanidb{H_spectral_decomp}, \leanidb{H_mul_rhoGround}, \leanidb{ground_energy_lt}, \leanidb{IsGroundProj},\newline \leanidb{rhoGround_isGroundProj}, \leanidb{groundProj_unique}, \leanidb{trace_rhoGround_mul_PCH},\newline \leanidb{ground_proj_eq_one_iff}, \leanidb{ground_proj_eq_one}, \leanidb{ground_proj_eq_zero},\newline \leanidb{ReversedOrderForcesTypeB}, \leanidb{air_imp_pos_orient}, \leanidb{air_imp_ground_ch}.
+\end{itemize}
+
+\subsection{What is not formalised}
+
+\begin{enumerate}
+  \item \textbf{The vector axiom is a hypothesis.} \leanid{VectorAIR} is a structure with three fields: the relation \leanid{IsExt}, the complexity pair \leanid{V} and the condition \leanid{no_lex_decrease}. The latter is a field, not a theorem: the module does not prove that generic extensions of a model satisfy the lexicographic non-decrease condition. The theorem \leanid{typeB_impossible_under_air} is the consequence conditional on that field.
+  \item \textbf{The bridge between order and chirality.} \leanid{ReversedOrderForcesTypeB} is a definition: it says that $s = -1$ imposes the existence of an extension $A.\mathrm{IsExt}\ M\ M_B$ with a step of Type~B. Nothing, in the module, builds such an extension from a reversed order of the forcing operations. It is the only modelling hypothesis of the bridge, and it is declared as a definition: anyone who wants to challenge the conclusion must challenge it here.
+  \item \textbf{The two notions of vector complexity are not connected.} \S\ref{sec:cap3-vettoriale} introduces \leanid{VectorComplexity} as a family of \leanid{AdmissibleComplexity} indexed by a type $I$, with the notions of independence and of orthogonal extension. \S\ref{sec:cap3-air} uses \leanid{VectorComplexityPair}, a pair of functions with values in \leanid{Ordinal} on an arbitrary type \leanid{Model} with an arbitrary relation \leanid{IsExt}. The two structures coexist in the same file but no theorem connects them: it is not proved that an independent two-component \leanid{VectorComplexity} produces a \leanid{VectorAIR}, nor that \leanid{IsExt} coincides with \leanid{IsGenericExtension}, nor that the pair $(c_A, c_B)$ of \leanid{VectorComplexityPair} comes from two \leanid{AdmissibleComplexity}.
+  \item \textbf{No concrete instance of independence.} The module proves the properties conditional on the hypothesis \leanidb{VectorComplexity.IsIndependent} (for example \leanidb{IsIndependent.has_orthogonal_extension}), but it does not build a pair of independent components on a concrete model and does not prove that such a pair exists. The two forcing directions --- Cohen and Lévy --- remain the names of the components, not complexity functions that have been built.
+  \item \textbf{The spectrum of $\chi_{\mathrm{CL}}$ is a theorem of the text.} Theorem~\ref{thm:cap3-spettro} (eigenvalues $+1$ and $-1$, multiplicity $1$) is deduced in the text from \leanid{chiCL_isHermitian}, \leanid{chiCL_sq} and \leanid{chiCL_trace} through the spectral theorem for Hermitian matrices; the module contains no joint declaration stating the spectrum. Likewise, the two uniqueness lemmas (\leanid{real_eq_one_of_sq_eq_one_and_pos} and \leanid{entries_of_anticomm_pauli}) are separate and do not constitute a single characterisation of $\chi_{\mathrm{CL}}$.
+  \item \textbf{The double realisation of chirality.} \leanid{Step4_ChiralGroundStateCH} chooses the diagonal basis: \leanid{chiDiag} $= \sigma_Z$, $H_Q(\varepsilon) = (-\varepsilon)\chi_{\mathrm{diag}}$, $\rho_{\mathrm{ground}} = |0\rangle\langle 0|$. \leanid{Step5_ChiralBridge} works instead with $\chi_{\mathrm{CL}} = -\sigma_Y$, $H(\varepsilon,s) = (-\varepsilon s)\chi_{\mathrm{CL}}$ and $\rho_{\mathrm{ground}}(s) = \frac12(I + s\chi_{\mathrm{CL}})$. The two \leanid{rhoGround} are homonymous declarations in different namespaces, and the module does not prove an explicit identification of the two representations (for example a unitary conjugation carrying \leanid{chiDiag} into \leanid{chiCL}, or the \leanid{rhoGround} of Step~4 into the \leanid{rhoGround} $1$ of Step~5). The reader verifies by hand that the two pairs (projector, Hamiltonian) have the same spectral form; the module does not record it.
+  \item \textbf{The meaning of \texorpdfstring{``$CH$''}{"CH"}.} In the chapter $P_{CH}$ is the projector onto the $+1$ eigenspace of $\chi_{\mathrm{CL}}$, and ``$CH$'' is the label of that eigenspace. The module does not connect $P_{CH}$ to the set-theoretic statement \leanid{CH_set} (defined in \leanid{SetModelInstantiation} as $M.\mathrm{continuum} = M.\mathrm{aleph1}$): the selection of $CH$ is, formally, the selection of the orientation $s = +1$.
+  \item \textbf{The gap is an arithmetic fact.} \leanid{energy_gap_eq_two} is a computation on the reals ($\varepsilon - (-\varepsilon) = 2\varepsilon$ and $0 < \varepsilon - (-\varepsilon)$ for $\varepsilon > 0$); \leanid{ground_energy_lt} says that $-\varepsilon \ne \varepsilon$ in $\mathbb{C}$. The module does not define the notion of eigenvalue or of spectrum of a matrix: it supplies the algebraic decomposition \leanid{H_spectral_decomp} and the eigenvector equation \leanid{H_mul_rhoGround}, from which the reader reads off the spectrum $\{-\varepsilon, +\varepsilon\}$. Also \leanid{trace_rhoGround_mul_PCH} returns a real number embedded in $\mathbb{C}$, not a probability. Not formalised: the derivation of the Hamiltonian from a variational principle or from a classical limit, the notion of symmetry and of its breaking, the time evolution of the state. The ``spontaneous symmetry breaking'' of \S\ref{sec:cap3-ch} is a mathematical image: the exchange $s \mapsto -s$ swaps the two eigenspaces and leaves the spectrum unchanged, while the choice of the ground projector breaks the exchange.
+\end{enumerate}
+
+\begin{leanbox}[Status of the formalisation]
+\label{lean:bilancio-cap3}
+In summary: abstract vector complexity with independence and orthogonality is defined and its basic properties are proved; the lexicographic order on pairs of ordinals and the impossibility of Type~B steps under \leanid{VectorAIR} are proved as theorems conditional on the field \leanid{no_lex_decrease}; the Pauli matrices, the anticommutation, the identity $\chi_{\mathrm{CL}} = -\sigma_Y$, the Hermiticity and the involutivity of $\chi_{\mathrm{CL}}$ are proved by explicit computation; $P_{CH}$ and $\rho_{\mathrm{ground}}(s)$ are Hermitian projectors of trace one; the spectral decomposition of $H(s)$, the uniqueness of the ground projector and the formula $\mathrm{Tr}(\rho_{\mathrm{ground}}(s)P_{CH}) = (1+s)/2$ are proved; the unified theorem \leanid{air_imp_ground_ch} conditions the selection of $CH$ on the axiom \leanid{VectorAIR} and on \leanid{ReversedOrderForcesTypeB}. No Lean file was modified to write this chapter.
+\end{leanbox}
+
+% ------------------------------------------------------------
+\section{Exercises and summary}
+\label{sec:cap3-esercizi}
+
+\subsection{Exercises}
+
+\begin{enumerate}[label=\textbf{Exercise 3.\arabic*.},leftmargin=2.2em]
+  \item Compute $\chi_{\mathrm{CL}} = \frac{1}{2i}[U_C, U_L]$ with $U_C = \sigma_X$ and $U_L = \sigma_Z$ and verify that $\chi_{\mathrm{CL}} = -\sigma_Y$.
+  \item Prove componentwise that $\sigma_X\sigma_Z = -\sigma_Z\sigma_X$.
+  \item Prove that $\chi_{\mathrm{CL}}^2 = I$ and that $\mathrm{Tr}(\chi_{\mathrm{CL}}) = 0$.
+  \item Prove that $\chi_{\mathrm{CL}}$ is Hermitian: $\chi_{\mathrm{CL}}^\dagger = \chi_{\mathrm{CL}}$.
+  \item Prove that if $Q : M_2$ anticommutes with $\sigma_Z$, then $Q_{00} = 0$ and $Q_{11} = 0$.
+  \item Prove that if $\mathrm{IsTypeBStep}\ V\ M\ M_B$, then $\mathrm{LexLt}\ (\mathrm{vecVal}\ V\ M_B)\ (\mathrm{vecVal}\ V\ M)$.
+  \item Prove that under \leanid{VectorAIR} there do not exist $M, M_B$ with $A.\mathrm{IsExt}\ M\ M_B$ and $\mathrm{IsTypeBStep}\ A.V\ M\ M_B$.
+  \item Prove that $P_{CH}^2 = P_{CH}$ and $P_{CH}^\dagger = P_{CH}$ from $\chi_{\mathrm{CL}}^2 = I$ and $\chi_{\mathrm{CL}}^\dagger = \chi_{\mathrm{CL}}$.
+  \item Compute $\mathrm{Tr}(\rho_{\mathrm{ground}}(s)P_{CH})$ for $s = \pm 1$ and verify that it equals $(1+s)/2$.
+  \item Deduce \leanid{air_imp_ground_ch} from \leanid{air_imp_pos_orient} and \leanid{ground_proj_eq_one}.
+\end{enumerate}
+
+\subsection{Solutions to three selected exercises}
+
+\medskip
+\noindent\textbf{Solution of Exercise 3.1.} With $U_C = \sigma_X$ and $U_L = \sigma_Z$ one has
+\[
+  U_C U_L = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+  = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},
+  \qquad
+  U_L U_C = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix},
+\]
+hence the commutator is $[U_C,U_L] = 2\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. Since $\frac{1}{2i}\cdot 2 = \frac{1}{i} = -i$,
+\[
+  \chi_{\mathrm{CL}} = -i\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
+  = \begin{pmatrix} 0 & i \\ -i & 0 \end{pmatrix}
+  = -\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}
+  = -\sigma_Y.
+\]
+
+\medskip
+\noindent\textbf{Solution of Exercise 3.5.} One writes $Q = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$. Then
+\[
+  \sigma_Z Q = \begin{pmatrix} a & b \\ -c & -d \end{pmatrix},
+  \qquad
+  Q\sigma_Z = \begin{pmatrix} a & -b \\ c & -d \end{pmatrix},
+\]
+and the condition $\sigma_Z Q = - Q\sigma_Z$ gives
+\[
+  \begin{pmatrix} a & b \\ -c & -d \end{pmatrix}
+  = \begin{pmatrix} -a & b \\ -c & d \end{pmatrix}.
+\]
+Comparing the $(0,0)$ entry one obtains $a = -a$, that is $2a = 0$ and $a = 0$ (in $\mathbb{C}$, which is a domain); comparing the $(1,1)$ entry one obtains $-d = d$, that is $d = 0$. The off-diagonal entries are free: anticommutation with $\sigma_Z$ kills the diagonal and leaves two parameters, which anticommutation with $\sigma_Y$ constrains to the form $\begin{pmatrix} 0 & q \\ -q & 0 \end{pmatrix}$ (Lemma~\ref{lem:cap3-entries}).
+
+\medskip
+\noindent\textbf{Solution of Exercise 3.9.} One sets $\chi := \chi_{\mathrm{CL}}$, with $\chi^2 = I$ and $\mathrm{Tr}\,\chi = 0$. The product of the projectors is
+\[
+  \rho_{\mathrm{ground}}(s)\, P_{CH}
+  = \frac{1}{4}(I + s\chi)(I + \chi)
+  = \frac{1}{4}\bigl(I + (1+s)\chi + s\chi^2\bigr)
+  = \frac{1}{4}\bigl((1+s)I + (1+s)\chi\bigr),
+\]
+because $s\chi^2 = sI$. By linearity of the trace and $\mathrm{Tr}\,I = 2$,
+\[
+  \mathrm{Tr}\bigl(\rho_{\mathrm{ground}}(s)\, P_{CH}\bigr)
+  = \frac{1}{4}\bigl((1+s)\cdot 2 + (1+s)\cdot 0\bigr)
+  = \frac{1+s}{2}.
+\]
+In particular the value is $1$ for $s = +1$ and $0$ for $s = -1$: this is the content of Theorem~\ref{thm:cap3-selection}.
+
+\subsection{Summary of Chapter 3}
+
+Table~\ref{tab:v3-cap3-map} collects the Lean declarations used in the chapter. The module is always \textbf{DLB} = \leanfile{DeltaLog/DeltaLogicBase.lean}. The status \texttt{[P]} marks the theorems proved from the definitions and the hypotheses declared in the chapter, \texttt{[H]} the structure fields assumed as hypotheses, \texttt{def} the definitions.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.40\textwidth} p{0.38\textwidth} c c@{}}
+\caption{The declarations of Chapter 3.}\label{tab:v3-cap3-map}\\
+\toprule
+\textbf{Declaration} & \textbf{Content} & \textbf{Status} & \textbf{Mod.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Declaration} & \textbf{Content} & \textbf{Status} & \textbf{Mod.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanidb{AdmissibleComplexity} & admissible scalar complexity & def & DLB \\
+\leanidb{VectorComplexity} & vector complexity indexed by $I$ & def & DLB \\
+\leanidb{VectorComplexity.IsIndependent} & independence of the components & def & DLB \\
+\leanidb{IsOrthogonalExtension} & extension orthogonal to component $i$ & def & DLB \\
+\leanidb{VectorComplexity.IsOrthogonalExtension.refl} & the trivial extension is orthogonal & [P] & DLB \\
+\leanidb{VectorComplexity.IsIndependent.has_orthogonal_extension} & orthogonal extensions with arbitrary growth & [P] & DLB \\
+\leanidb{LexLt} & lexicographic order on pairs of ordinals & def & DLB \\
+\leanidb{VectorComplexityPair} & two-component complexity $(c_A, c_B)$ & def & DLB \\
+\leanidb{vecVal} & vector value $(c_A M, c_B M)$ & def & DLB \\
+\leanidb{VectorAIR} & vector axiom of irreversibility & def & DLB \\
+\leanidb{VectorAIR.no_lex_decrease} & no lexicographic decrease & [H] & DLB \\
+\leanidb{IsTypeAStep} & step of Type A & def & DLB \\
+\leanidb{IsTypeBStep} & step of Type B & def & DLB \\
+\leanidb{lexLt_of_typeB} & a step of Type B is a decrease & [P] & DLB \\
+\leanidb{typeB_impossible_under_air} & impossibility of Type B steps & [P] & DLB \\
+\leanidb{M2} & complex $2\times 2$ matrices & def & DLB \\
+\leanidb{sigmaX} & Pauli matrix $\sigma_X$ & def & DLB \\
+\leanidb{sigmaY} & Pauli matrix $\sigma_Y$ & def & DLB \\
+\leanidb{sigmaZ} & Pauli matrix $\sigma_Z$ & def & DLB \\
+\leanidb{sigmaX_mul_sigmaZ_eq_neg} & anticommutation $\sigma_X\sigma_Z = -\sigma_Z\sigma_X$ & [P] & DLB \\
+\leanidb{chiCL} & chirality operator & def & DLB \\
+\leanidb{chiCL_eq_neg_sigmaY} & $\chi_{\mathrm{CL}} = -\sigma_Y$ & [P] & DLB \\
+\leanidb{chiCL_isHermitian} & Hermiticity of $\chi_{\mathrm{CL}}$ & [P] & DLB \\
+\leanidb{chiCL_sq} & involutivity $\chi_{\mathrm{CL}}^2 = I$ & [P] & DLB \\
+\leanidb{chiLC_eq_neg_chiCL} & antisymmetry $\chi_{\mathrm{LC}} = -\chi_{\mathrm{CL}}$ & [P] & DLB \\
+\leanidb{entries_of_anticomm_pauli} & entries of $Q$ that anticommute with the Paulis & [P] & DLB \\
+\leanidb{real_eq_one_of_sq_eq_one_and_pos} & uniqueness of the positive chiral parameter & [P] & DLB \\
+\leanidb{chiDiag} & diagonalised chirality $\sigma_Z$ & def & DLB \\
+\leanidb{H_Q} & reduced Hamiltonian $H_Q = (-\varepsilon)\chi_{\mathrm{diag}}$ & def & DLB \\
+\leanidb{Step4_ChiralGroundStateCH.rhoGround} & projector $|0\rangle\langle 0|$ & def & DLB \\
+\leanidb{trace_rhoGround_mul_HQ} & $\mathrm{Tr}(\rho_{\mathrm{ground}} H_Q) = -\varepsilon$ & [P] & DLB \\
+\leanidb{trace_rhoGround_mul_chiDiag} & $\mathrm{Tr}(\rho_{\mathrm{ground}}\chi_{\mathrm{diag}}) = 1$ & [P] & DLB \\
+\leanidb{energy_gap_eq_two} & gap $E_1 - E_0 = 2\varepsilon > 0$ & [P] & DLB \\
+\leanidb{ground_trace_one} & positive gap and unit trace & [P] & DLB \\
+\leanidb{IsOrientation} & orientation $s = \pm 1$ & def & DLB \\
+\leanidb{H} & chiral Hamiltonian $H(\varepsilon, s)$ & def & DLB \\
+\leanidb{P_CH} & projector onto $CH$ & def & DLB \\
+\leanidb{Step5_ChiralBridge.rhoGround} & ground projector $\rho_{\mathrm{ground}}(s)$ & def & DLB \\
+\leanidb{chiCL_trace} & $\mathrm{Tr}(\chi_{\mathrm{CL}}) = 0$ & [P] & DLB \\
+\leanidb{P_CH_sq} & $P_{CH}$ is a projector & [P] & DLB \\
+\leanidb{P_CH_isHermitian} & $P_{CH}$ self-adjoint & [P] & DLB \\
+\leanidb{rhoGround_sq} & $\rho_{\mathrm{ground}}(s)$ projector & [P] & DLB \\
+\leanidb{rhoGround_isHermitian} & $\rho_{\mathrm{ground}}(s)$ self-adjoint & [P] & DLB \\
+\leanidb{trace_rhoGround} & $\mathrm{Tr}(\rho_{\mathrm{ground}}(s)) = 1$ & [P] & DLB \\
+\leanidb{H_spectral_decomp} & spectral decomposition of $H(s)$ & [P] & DLB \\
+\leanidb{H_mul_rhoGround} & $H(s)\rho_{\mathrm{ground}}(s) = (-\varepsilon)\rho_{\mathrm{ground}}(s)$ & [P] & DLB \\
+\leanidb{ground_energy_lt} & $-\varepsilon \ne \varepsilon$ for $\varepsilon > 0$ & [P] & DLB \\
+\leanidb{IsGroundProj} & abstract ground projector & def & DLB \\
+\leanidb{rhoGround_isGroundProj} & $\rho_{\mathrm{ground}}(s)$ is a ground projector & [P] & DLB \\
+\leanidb{groundProj_unique} & uniqueness of the ground projector & [P] & DLB \\
+\leanidb{trace_rhoGround_mul_PCH} & $\mathrm{Tr}(\rho_{\mathrm{ground}}(s)P_{CH}) = (1+s)/2$ & [P] & DLB \\
+\leanidb{ground_proj_eq_one_iff} & unit trace if and only if $s = 1$ & [P] & DLB \\
+\leanidb{ReversedOrderForcesTypeB} & the reverse order requires a step of Type B & def & DLB \\
+\leanidb{air_imp_pos_orient} & AIR implies $s = +1$ & [P] & DLB \\
+\leanidb{air_imp_ground_ch} & AIR implies $\mathrm{Tr}(\rho_{\mathrm{ground}}(s)P_{CH}) = 1$ & [P] & DLB \\
+\end{longtable}
+}
+
+\begin{intuizione}[Towards chiral $3\times 3$ computation]
+The chapter has measured complexity with a vector of two ordinals and the orientation with a parameter $s = \pm 1$ that a $2\times 2$ matrix encodes. The reader who has followed the path now sees the next step: from the qubit to the logical qutrit. Chapter~4 will replace the Pauli matrices with the Gell-Mann matrices and the plane $(c_A, c_B)$ with a three-component vector $(c_A, c_B, c_C)$: the structure \leanid{VectorAIR3}, with the lexicographic order \leanid{LexLt3} and the steps of Type~B and Type~C, makes both decreases impossible (\leanid{typeB_and_typeC_impossible_under_air3}). Then the leap to the four-dimensional sector (\leanid{VectorAIR4}, \leanid{stepDown4_impossible_under_air4}) and to the general $n\times n$ case (\leanid{VectorAIRN}). On the matrix side, the complement of the active sector is the projector \leanid{projComplementN} and the chiral square satisfies $\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n}$ for $n > 1$ (in Lean: \leanid{chiN_sq_eq_active_projector}), with the $3\times 3$ identity $\chi_{\mathrm{CL},3} = -\lambda_2$ (\leanid{chiCL3_eq_neg_gellMann2}) and the gaps and uniform traces of \leanid{nxn_ground_trace}. The $2\times 2$ chirality of this chapter is the first step of that hierarchy.
+\end{intuizione}

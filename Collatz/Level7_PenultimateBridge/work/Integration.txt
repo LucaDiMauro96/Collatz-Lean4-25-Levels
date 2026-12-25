@@ -1,0 +1,194 @@
+namespace CollatzPenultimateBridge
+
+open Filter
+
+/-- The public name for the logarithmic cycle form. -/
+noncomputable abbrev cycleLogForm (k S : ℕ) : ℝ :=
+  CollatzLevel7SharpDelta.logDelta k S
+
+/-- [P] Sharp height-free logarithmic bound from the exact cycle equation and
+correction inequality. -/
+theorem cycleLogForm_le_sharp_upper {k S n C : ℕ} (hn : 3 ≤ n)
+    (hpow : 3 ^ S < 2 ^ k)
+    (heq : n * (2 ^ k - 3 ^ S) = C)
+    (hcorr : C + 2 ^ k ≤ 3 ^ S * 2 ^ (k - S)) :
+    cycleLogForm k S ≤ Real.log (((2 : ℝ) ^ (k - S) + 3) / 4) :=
+  CollatzLevel7SharpDelta.logDelta_le_log_two_pow_add_three_div_four
+    hn hpow heq hcorr
+
+/-- [P] Strict linear form of the same bound. -/
+theorem cycleLogForm_lt_sharp_linear {k S n C : ℕ} (hn : 3 ≤ n)
+    (hpow : 3 ^ S < 2 ^ k)
+    (heq : n * (2 ^ k - 3 ^ S) = C)
+    (hcorr : C + 2 ^ k ≤ 3 ^ S * 2 ^ (k - S)) :
+    cycleLogForm k S < ((2 : ℝ) ^ (k - S) - 1) / 4 :=
+  CollatzLevel7SharpDelta.logDelta_lt_two_pow_sub_one_div_four hn hpow heq hcorr
+
+/-- The autonomous maps are equal by their defining equations. -/
+theorem carry_acceleratedStep_eq :
+    CollatzLevel7Carry.acceleratedStep = CollatzPenultimateBit.acceleratedStep := by
+  funext n
+  simp [CollatzLevel7Carry.acceleratedStep, CollatzPenultimateBit.acceleratedStep]
+
+/-- Pointwise equality of the two autonomous orbit implementations. -/
+theorem carry_acceleratedOrbit_eq (n k : ℕ) :
+    CollatzLevel7Carry.acceleratedOrbit n k = CollatzPenultimateBit.acceleratedOrbit n k := by
+  unfold CollatzLevel7Carry.acceleratedOrbit CollatzPenultimateBit.acceleratedOrbit
+  rw [carry_acceleratedStep_eq]
+
+/-- Equality of the odd-count recursions, by induction on the prefix length. -/
+theorem carry_cycleOdds_eq (n k : ℕ) :
+    CollatzLevel7Carry.cycleOdds n k = CollatzPenultimateBit.cycleOdds n k := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+      simp [CollatzLevel7Carry.cycleOdds, CollatzPenultimateBit.cycleOdds, ih,
+        carry_acceleratedOrbit_eq]
+
+/-- The autonomous bit proof discharges the exact block-bound hypothesis used
+by the Carry component. -/
+theorem carry_blockBitBound {n : ℕ} (hn : 0 < n) :
+    CollatzLevel7Carry.BlockBitBound n := by
+  intro k
+  rw [carry_acceleratedOrbit_eq, carry_cycleOdds_eq]
+  exact CollatzPenultimateBit.size_orbit_add_k_le hn k
+
+/-- The exact balance, including odd nonoverflows, is likewise available for
+the Carry orbit without importing Level 6. -/
+theorem carry_size_orbit_balance {n : ℕ} (hn : 0 < n) (k : ℕ) :
+    Nat.size (CollatzLevel7Carry.acceleratedOrbit n k) + k +
+        CollatzPenultimateBit.oddNonoverflows n k =
+      Nat.size n + 2 * CollatzLevel7Carry.cycleOdds n k := by
+  rw [carry_acceleratedOrbit_eq, carry_cycleOdds_eq]
+  exact CollatzPenultimateBit.size_orbit_balance hn k
+
+/-- Equality between the architecture and finite-kernel step functions. -/
+theorem finite_acceleratedStep_eq :
+    acceleratedStep = CollatzLevel7FiniteKernel.acceleratedStep := by
+  funext n
+  simp [acceleratedStep, CollatzLevel7FiniteKernel.acceleratedStep]
+
+/-- Pointwise equality between the architecture and finite-kernel orbits. -/
+theorem finite_acceleratedOrbit_eq (n k : ℕ) :
+    acceleratedOrbit n k = CollatzLevel7FiniteKernel.acceleratedOrbit n k := by
+  unfold acceleratedOrbit CollatzLevel7FiniteKernel.acceleratedOrbit
+  rw [finite_acceleratedStep_eq]
+
+/-- [P] The finite actual-orbit certificate discharges the finite exclusion at
+`K0 = 19`; no numerical Baker lower bound is inhabited here. -/
+theorem finitePositiveCycleExclusion_19 : FinitePositiveCycleExclusion 19 := by
+  intro n k hn hk hk19 hcycle
+  apply CollatzLevel7FiniteKernel.eq_one_or_two_of_cycle_of_period_le_19 hn hk hk19
+  rw [← finite_acceleratedOrbit_eq]
+  exact hcycle
+
+/-- The two-field package gives positive-cycle exclusion, but the proof goes
+through Carry -> Level 8 -> cycles, not through the numerical Baker field. -/
+theorem onlyTrivialPositiveCycles_of_penultimate {K0 : ℕ} {c kappa : ℝ}
+    (h : PenultimateCollatzBridge K0 c kappa) :
+    OnlyTrivialPositiveCycles acceleratedStep :=
+  onlyTrivialPositiveCycles_of_level8 (level7_penultimate_implies_level8 h)
+
+/-- Exact dependency audit: the requested two-field package is equivalent to
+having the numerical Baker package together with the full Level 8 conclusion.
+Thus Carry is not an independently weaker penultimate assumption. -/
+theorem penultimateCollatzBridge_iff {K0 : ℕ} {c kappa : ℝ} :
+    PenultimateCollatzBridge K0 c kappa ↔
+      EffectiveBakerLogLinearBound K0 c kappa ∧ Level8_CompleteCollatzConjecture := by
+  constructor
+  · intro h
+    exact ⟨h.baker_cycle_exclusion, level7_penultimate_implies_level8 h⟩
+  · intro h
+    exact ⟨h.1, carry_of_level8 h.2⟩
+
+/-- Upper accelerated odd-parity Cesàro frequency below `log 2 / log 3`.
+This is an input to the legacy Lyapunov fields, not a theorem supplied by
+Carry or Baker. -/
+noncomputable def cesaroMean (n N : ℕ) : ℝ :=
+  (CollatzPenultimateBit.cycleOdds n N : ℝ) / (N : ℝ)
+
+noncomputable def thetaCrit : ℝ := Real.log 2 / Real.log 3
+
+def HasOddFrequencyLimSupBelow (n : ℕ) : Prop :=
+  limsup (fun N => cesaroMean n N) atTop < thetaCrit
+
+/-- Exact absence of overflow at every odd step of one orbit. -/
+def NoOddOverflowOrbit (n : ℕ) : Prop :=
+  ∀ j : ℕ, acceleratedOrbit n j % 2 = 1 →
+    3 * acceleratedOrbit n j + 1 < 2 ^ (Nat.size (acceleratedOrbit n j) + 1)
+
+/-- A ratio arising from an actual closed accelerated-orbit period. -/
+def ClosedPeriodRatio (n k S : ℕ) : Prop :=
+  0 < k ∧ acceleratedOrbit n k = n ∧ S = CollatzPenultimateBit.cycleOdds n k
+
+/-- Membership of a natural ratio with positive denominator among the
+convergents of `log 2 / log 3`. The guard excludes the total-division collapse
+`S / 0 = 0` in `ℚ`. -/
+def IsLogTwoDivLogThreeConvergent (S k : ℕ) : Prop :=
+  0 < k ∧ ∃ j : ℕ, (GenContFract.of thetaCrit).convs j =
+    (((S : ℚ) / (k : ℚ) : ℚ) : ℝ)
+
+/-- Some actual closed period has a convergent odd-count ratio. -/
+def ConvergentPeriodicPoint (n : ℕ) : Prop :=
+  ∃ k S : ℕ, ClosedPeriodRatio n k S ∧ IsLogTwoDivLogThreeConvergent S k
+
+/-- Small height is a forward orbit-value bound, not a period bound. -/
+def SmallHeightPeriodicPoint (H n : ℕ) : Prop :=
+  PositivePeriodicPoint acceleratedStep n ∧ ∃ j : ℕ, acceleratedOrbit n j ≤ H
+
+/-- The three legacy cycle obligations, kept separate. The positive cutoff
+prevents the vacuous case `H = 0`, where no positive orbit can realize the
+small-height premise. -/
+def SmallHeightResidualCycleExclusion (H : ℕ) : Prop :=
+  0 < H ∧ ∀ n : ℕ, SmallHeightPeriodicPoint H n → n = 1 ∨ n = 2
+
+def ConvergentCycleExclusion (H : ℕ) : Prop :=
+  ∀ n : ℕ, PositivePeriodicPoint acceleratedStep n →
+    ¬ SmallHeightPeriodicPoint H n → ConvergentPeriodicPoint n → n = 1 ∨ n = 2
+
+def NonconvergentResidualCycleExclusion (H : ℕ) : Prop :=
+  ∀ n : ℕ, PositivePeriodicPoint acceleratedStep n →
+    ¬ SmallHeightPeriodicPoint H n → ¬ ConvergentPeriodicPoint n → n = 1 ∨ n = 2
+
+/-- The five legacy cycle/Lyapunov obligations, flattened explicitly.  These
+are obligations of the old Level 7 bridge, not five fields of the Level 6
+finite-prefix input. -/
+structure LegacyCycleLyapunovObligations (H : ℕ) : Prop where
+  smallHeight : SmallHeightResidualCycleExclusion H
+  convergent : ConvergentCycleExclusion H
+  nonconvergent : NonconvergentResidualCycleExclusion H
+  nonoverflow_descent : ∀ n : ℕ, 1 < n → HasOddFrequencyLimSupBelow n →
+    NoOddOverflowOrbit n → ∃ N : ℕ, 1 ≤ N ∧ acceleratedOrbit n N < n
+  overflow_descent : ∀ n : ℕ, 1 < n → HasOddFrequencyLimSupBelow n →
+    ¬ NoOddOverflowOrbit n → ∃ N : ℕ, 1 ≤ N ∧ acceleratedOrbit n N < n
+
+/-- [C] The two-field package absorbs all five legacy obligations at a positive
+cutoff `H`. The three cycle fields follow from Carry -> Level 8 -> only trivial
+cycles. Both descent fields follow directly from Carry; their frequency and
+overflow premises can be ignored. The numerical Baker field is not needed for
+this construction. -/
+theorem legacyObligations_of_penultimate {K0 : ℕ} {c kappa : ℝ} {H : ℕ}
+    (h : PenultimateCollatzBridge K0 c kappa) (hH : 0 < H) :
+    LegacyCycleLyapunovObligations H := by
+  have h8 := level7_penultimate_implies_level8 h
+  have hcycles := onlyTrivialPositiveCycles_of_level8 h8
+  have hdescent := strictDescent_of_carryOverflowNonPersistence h.carry_descent
+  refine {
+    smallHeight := ?_
+    convergent := ?_
+    nonconvergent := ?_
+    nonoverflow_descent := ?_
+    overflow_descent := ?_ }
+  · exact ⟨hH, fun n hn => hcycles n hn.1⟩
+  · intro n hn _ _
+    exact hcycles n hn
+  · intro n hn _ _
+    exact hcycles n hn
+  · intro n hn _ _
+    obtain ⟨N, hN, hdrop⟩ := hdescent n hn
+    exact ⟨N, by omega, hdrop⟩
+  · intro n hn _ _
+    obtain ⟨N, hN, hdrop⟩ := hdescent n hn
+    exact ⟨N, by omega, hdrop⟩
+
+end CollatzPenultimateBridge

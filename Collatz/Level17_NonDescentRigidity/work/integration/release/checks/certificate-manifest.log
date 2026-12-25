@@ -1,0 +1,8 @@
+{
+  "chunks": 16,
+  "inputs": 4093,
+  "max_chunk": 256,
+  "out": "checks/certificate-manifest.json",
+  "pass": true,
+  "source_sha256": "0911f56b2e18bf2816944a8cb03830d0559255cf35aa7813c77d45f598b6814d"
+}

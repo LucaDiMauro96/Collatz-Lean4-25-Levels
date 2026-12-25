@@ -1,0 +1,6 @@
+.ultramath/smy0fiec6/m4/generated/FiniteDescentCertificate.lean:96:8: error: Type mismatch: After simplification, term
+  h
+ has type
+  k ≤ 81 ∧ (¬k = 81 ∨ n = 703 ∨ n = 1407)
+but is expected to have type
+  k ≤ 81 ∧ (k = 81 → n = 703 ∨ n = 1407)

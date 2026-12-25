@@ -1,0 +1,81 @@
+CollatzContradictionClosure.acceleratedStep (n : ℕ) : ℕ
+CollatzContradictionClosure.acceleratedOrbit (n k : ℕ) : ℕ
+CollatzContradictionClosure.cycleOdds (n : ℕ) : ℕ → ℕ
+CollatzContradictionClosure.cycleCorrection (n : ℕ) : ℕ → ℕ
+CollatzContradictionClosure.parityWord (n k : ℕ) : List Bool
+CollatzContradictionClosure.wordCorrection (w : List Bool) : ℕ
+CollatzContradictionClosure.gaussCanonicalResidue (w : List Bool) : ℕ
+CollatzContradictionClosure.IsRebelWord (w : List Bool) : Prop
+CollatzContradictionClosure.ReachesOne (n : ℕ) : Prop
+CollatzContradictionClosure.NeverReachesOne (n : ℕ) : Prop
+CollatzContradictionClosure.IsMinimalCounterexample (n : ℕ) : Prop
+CollatzContradictionClosure.FiniteSupportNonTrapping : Prop
+CollatzContradictionClosure.DefinitiveRebelBranch (n : ℕ) : Prop
+CollatzContradictionClosure.CompensatedOscillatingBranch (n : ℕ) : Prop
+CollatzContradictionClosure.OscillatingNonCompensation : Prop
+CollatzContradictionClosure.affine_identity (n k : ℕ) :
+  2 ^ k * CollatzContradictionClosure.acceleratedOrbit n k =
+    3 ^ CollatzContradictionClosure.cycleOdds n k * n + CollatzContradictionClosure.cycleCorrection n k
+CollatzContradictionClosure.gaussCanonicalResidue_parityWord {n k : ℕ} (hk : n.size ≤ k) :
+  CollatzContradictionClosure.gaussCanonicalResidue (CollatzContradictionClosure.parityWord n k) = n
+CollatzContradictionClosure.minimal_counterexample_dichotomy {n : ℕ}
+  (hmin : CollatzContradictionClosure.IsMinimalCounterexample n) :
+  CollatzContradictionClosure.DefinitiveRebelBranch n ∨ CollatzContradictionClosure.CompensatedOscillatingBranch n
+CollatzContradictionClosure.no_definitive_rebel_branch_of_nonTrapping
+  (hnontrapping : CollatzContradictionClosure.FiniteSupportNonTrapping) {n : ℕ}
+  (hn : CollatzContradictionClosure.IsMinimalCounterexample n) : ¬CollatzContradictionClosure.DefinitiveRebelBranch n
+CollatzContradictionClosure.no_minimal_counterexample_of_bridge
+  (hnontrapping : CollatzContradictionClosure.FiniteSupportNonTrapping)
+  (hosc : CollatzContradictionClosure.OscillatingNonCompensation) :
+  ¬∃ n, CollatzContradictionClosure.IsMinimalCounterexample n
+CollatzContradictionClosure.collatz_reaches_one_of_bridge
+  (hnontrapping : CollatzContradictionClosure.FiniteSupportNonTrapping)
+  (hosc : CollatzContradictionClosure.OscillatingNonCompensation) (n : ℕ) :
+  1 ≤ n → CollatzContradictionClosure.ReachesOne n
+CollatzContradictionClosure.reachesOne_of_pos_of_le_4096 {n : ℕ} (hn : 1 ≤ n) (hmax : n ≤ 4096) :
+  CollatzContradictionClosure.ReachesOne n
+CollatzContradictionClosure.minimalCounterexample_4097_le {n : ℕ}
+  (hmin : CollatzContradictionClosure.IsMinimalCounterexample n) : 4097 ≤ n
+CollatzContradictionClosure.minimalCounterexample_thirteen_le_size {n : ℕ}
+  (hmin : CollatzContradictionClosure.IsMinimalCounterexample n) : 13 ≤ n.size
+CollatzContradictionClosure.reachesOneFuel_bounded_sound {n fuel : ℕ}
+  (h : CollatzContradictionClosure.reachesOneFuel n fuel = true) :
+  ∃ k ≤ fuel, CollatzContradictionClosure.acceleratedOrbit n k = 1
+CollatzContradictionClosure.reachesOneFuel_bounded_of_mem_fuel_chunk {start n : ℕ}
+  (hcert : ((List.range' start 256).all fun n => CollatzContradictionClosure.reachesOneFuel n 150) = true)
+  (hn : n ∈ List.range' start 256) : ∃ k ≤ 150, CollatzContradictionClosure.acceleratedOrbit n k = 1
+CollatzContradictionClosure.reachesOneFuel_sharp_3711 :
+  CollatzContradictionClosure.reachesOneFuel 3711 149 = false ∧
+    CollatzContradictionClosure.reachesOneFuel 3711 150 = true
+CollatzContradictionClosure.no_rebel_shell_of_finiteSupportCutoff {L k : ℕ} (hL2 : 2 ≤ L) (hL4 : L ≤ 4)
+  (hkcut : CollatzContradictionClosure.finiteSupportCutoff L ≤ k) (hk12 : k ≤ 12) (w : List Bool) (hwlen : w.length = k)
+  (hwrebel : CollatzContradictionClosure.IsRebelWord w) : ¬CollatzContradictionClosure.GaussInShell L w
+CollatzContradictionClosure.gaussRebelWordSet_nonempty_at_twelve_of_five_le {L : ℕ} (hL5 : 5 ≤ L) (hL12 : L ≤ 12) :
+  CollatzContradictionClosure.gaussRebelWordSet L 12 ≠ ∅
+CollatzContradictionClosure.finiteSupportCompatibilityThrough12 :
+  CollatzContradictionClosure.FiniteSupportCompatibilityThrough12
+CollatzContradictionClosure.mem_gaussRebelWordSet_iff {w : List Bool} {L k : ℕ} :
+  w ∈ CollatzContradictionClosure.gaussRebelWordSet L k ↔
+    w.length = k ∧
+      CollatzContradictionClosure.IsRebelWord w ∧
+        2 ^ (L - 1) ≤ CollatzContradictionClosure.gaussCanonicalResidue w ∧
+          CollatzContradictionClosure.gaussCanonicalResidue w < 2 ^ L
+CollatzContradictionClosure.gaussRebelWordCount_eq_natCount {L k : ℕ} (hL : 1 ≤ L) (hLk : L ≤ k) :
+  CollatzContradictionClosure.gaussRebelWordCount L k = CollatzContradictionClosure.gaussRebelWordNatCount L k
+CollatzContradictionClosure.gaussRebelWordCount_12_12 : CollatzContradictionClosure.gaussRebelWordCount 12 12 = 387
+CollatzContradictionClosure.gaussRebelWordSet_empty_2_12 : CollatzContradictionClosure.gaussRebelWordSet 2 12 = ∅
+CollatzContradictionClosure.minimalNonreaching_isMinimalCounterexample
+  (h : ∃ n, CollatzContradictionClosure.NonreachingFromThree n) :
+  CollatzContradictionClosure.IsMinimalCounterexample (CollatzContradictionClosure.minimalNonreaching h)
+CollatzContradictionClosure.exists_minimalCounterexample_of_nonreaching
+  (h : ∃ n, CollatzContradictionClosure.NonreachingFromThree n) :
+  ∃ n, CollatzContradictionClosure.IsMinimalCounterexample n ∧ CollatzContradictionClosure.NeverReachesOne n
+CollatzContradictionClosure.minimalNonreaching_le_orbit (h : ∃ n, CollatzContradictionClosure.NonreachingFromThree n)
+  (k : ℕ) :
+  CollatzContradictionClosure.minimalNonreaching h ≤
+    CollatzContradictionClosure.acceleratedOrbit (CollatzContradictionClosure.minimalNonreaching h) k
+CollatzContradictionClosure.reachesOne_of_orbit_lt_three {n k : ℕ} (hn : 0 < n)
+  (h : CollatzContradictionClosure.acceleratedOrbit n k < 3) : CollatzContradictionClosure.ReachesOne n
+CollatzContradictionClosure.exists_pos_orbit_lt_of_reachesOne {n : ℕ} (hn : 3 ≤ n)
+  (h : CollatzContradictionClosure.ReachesOne n) : ∃ k, 1 ≤ k ∧ CollatzContradictionClosure.acceleratedOrbit n k < n
+CollatzContradictionClosure.reachesOne_two : CollatzContradictionClosure.ReachesOne 2

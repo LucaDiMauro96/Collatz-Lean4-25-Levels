@@ -1,0 +1,31 @@
+'CollatzBarrierDynamics.standardReaches_acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.not_sameWitness_barrierDrop_to_bitPotentialDrop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.bitPotential_one_one_drop_of_barrierDrop_of_islands_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.acceleratedCollatzConjecture_of_boundedBarrierPotentialDrop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.acceleratedCollatzConjecture_of_barrierPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.acceleratedCollatzConjecture_of_bitPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.standardCollatzConjecture_of_barrierPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.standardCollatzConjecture_of_bitPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.collatzConjectures_of_boundedBarrierPotentialDrop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.collatzConjectures_of_barrierPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.collatzConjectures_of_bitPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

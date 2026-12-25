@@ -1,0 +1,5 @@
+'CollatzMaster.exists_standard_orbit_eq_accelerated' depends on axioms: [propext, Quot.sound]
+'CollatzMaster.exists_standardView' depends on axioms: [propext, Quot.sound]
+'CollatzMaster.exists_accelerated_orbit_eq_one_of_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzMaster.acceleratedCollatz_iff_standardCollatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzMaster.orbit_three_anchor' does not depend on any axioms

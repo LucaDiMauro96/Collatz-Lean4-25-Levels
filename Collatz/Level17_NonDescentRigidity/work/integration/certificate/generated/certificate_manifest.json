@@ -1,0 +1,86 @@
+{
+  "chunks": [
+    {
+      "length": 256,
+      "start": 3,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_000"
+    },
+    {
+      "length": 256,
+      "start": 259,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_001"
+    },
+    {
+      "length": 256,
+      "start": 515,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_002"
+    },
+    {
+      "length": 256,
+      "start": 771,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_003"
+    },
+    {
+      "length": 256,
+      "start": 1027,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_004"
+    },
+    {
+      "length": 256,
+      "start": 1283,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_005"
+    },
+    {
+      "length": 256,
+      "start": 1539,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_006"
+    },
+    {
+      "length": 256,
+      "start": 1795,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_007"
+    },
+    {
+      "length": 256,
+      "start": 2051,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_008"
+    },
+    {
+      "length": 256,
+      "start": 2307,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_009"
+    },
+    {
+      "length": 256,
+      "start": 2563,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_010"
+    },
+    {
+      "length": 256,
+      "start": 2819,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_011"
+    },
+    {
+      "length": 256,
+      "start": 3075,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_012"
+    },
+    {
+      "length": 256,
+      "start": 3331,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_013"
+    },
+    {
+      "length": 256,
+      "start": 3587,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_014"
+    },
+    {
+      "length": 253,
+      "start": 3843,
+      "theorem": "CollatzNonDescentRigidity.Finite.descent_chunk_015"
+    }
+  ],
+  "lower": 3,
+  "upper": 4096
+}

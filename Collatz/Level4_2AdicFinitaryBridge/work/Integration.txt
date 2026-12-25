@@ -1,0 +1,523 @@
+open Filter
+open scoped Topology
+
+/-- One-step projection in the projective tower. -/
+abbrev proj2Adic (k : ℕ) : ZMod (2 ^ (k + 1)) →+* ZMod (2 ^ k) :=
+  CollatzTwoAdicFinitary.proj2Adic (Nat.le_succ k)
+
+/-- The explicit Euler–Lagarias residue with argument order `k`, `w`. -/
+noncomputable abbrev eulerLagariasResidue (k : ℕ) (w : ℕ → Bool) : ZMod (2 ^ k) :=
+  CollatzTwoAdicFinitary.eulerLagariasResidue w k
+
+/-- Number of odd bits in the first `k` entries. -/
+abbrev oddPrefixCount (k : ℕ) (w : ℕ → Bool) : ℕ :=
+  CollatzTwoAdicFinitary.wordOdds w k
+
+/-- Böhm–Sontacchi correction of a finite prefix of an infinite stream. -/
+abbrev cycleCorrectionPrefix (k : ℕ) (w : ℕ → Bool) : ℕ :=
+  CollatzTwoAdicFinitary.wordCorrection w k
+
+/-- Coherent 2-adic integers as a full inverse-limit subtype. -/
+abbrev Coherent2AdicInt := CollatzFinitaryBridge.Coherent2AdicInt
+
+/-- Canonical diagonal natural image. -/
+abbrev natTo2Adic (n : ℕ) : Coherent2AdicInt := CollatzFinitaryBridge.natTo2Adic n
+
+/-- Canonical diagonal integer image. -/
+def intTo2Adic (z : ℤ) : Coherent2AdicInt where
+  residue _ := (z : ZMod (2 ^ _))
+  coherent h := by
+    exact map_intCast (ZMod.castHom (pow_dvd_pow 2 h) (ZMod (2 ^ _))) z
+
+/-- The coherent accelerated step. -/
+abbrev step2Adic (z : Coherent2AdicInt) : Coherent2AdicInt :=
+  CollatzFinitaryBridge.twoAdicStep z
+
+/-- The coherent accelerated orbit. -/
+abbrev orbit2Adic (z : Coherent2AdicInt) (k : ℕ) : Coherent2AdicInt :=
+  CollatzFinitaryBridge.twoAdicOrbit z k
+
+/-- The natural injection is injective at a sufficiently large modulus. -/
+theorem natTo2Adic_injective : Function.Injective natTo2Adic :=
+  CollatzFinitaryBridge.natTo2Adic_injective
+
+/-- The coherent step restricts exactly to accelerated Collatz on naturals. -/
+theorem natTo2Adic_step (n : ℕ) :
+    natTo2Adic (CollatzFinitaryBridge.acceleratedStep n) =
+      step2Adic (natTo2Adic n) :=
+  (CollatzFinitaryBridge.twoAdicStep_natTo2Adic n).symm
+
+/-- The coherent orbit restricts exactly to the natural accelerated orbit. -/
+theorem natTo2Adic_orbit (n k : ℕ) :
+    orbit2Adic (natTo2Adic n) k =
+      natTo2Adic (CollatzFinitaryBridge.acceleratedOrbit n k) :=
+  CollatzFinitaryBridge.twoAdicOrbit_natTo2Adic n k
+
+/-- The closed modular formula in its additive `3^S z + C = 0` form. -/
+theorem eulerLagariasResidue_formula (k : ℕ) (w : ℕ → Bool) :
+    (3 : ZMod (2 ^ k)) ^ oddPrefixCount k w * eulerLagariasResidue k w +
+        (cycleCorrectionPrefix k w : ZMod (2 ^ k)) = 0 := by
+  have h := CollatzTwoAdicFinitary.eulerLagariasResidue_equation w k
+  rw [CollatzTwoAdicFinitary.two_pow_cast_self, zero_sub] at h
+  linear_combination -h
+
+/-- Projective compatibility, including the degenerate level zero. -/
+theorem proj2Adic_eulerLagariasResidue {k l : ℕ} (h : l ≤ k) (w : ℕ → Bool) :
+    CollatzTwoAdicFinitary.proj2Adic h (eulerLagariasResidue k w) =
+      eulerLagariasResidue l w :=
+  CollatzTwoAdicFinitary.proj2Adic_eulerLagariasResidue h w
+
+/-- A coherent state associated to a Boolean accelerated-parity stream. -/
+noncomputable def parityState (s : ℕ → Bool) : Coherent2AdicInt where
+  residue k := eulerLagariasResidue k s
+  coherent h := CollatzTwoAdicFinitary.proj2Adic_eulerLagariasResidue h s
+
+@[simp] theorem parityState_residue (s : ℕ → Bool) (k : ℕ) :
+    (parityState s).residue k = eulerLagariasResidue k s := rfl
+
+/-- On an actual accelerated orbit, the Euler–Lagarias state is the starting
+natural number. This is the justified identification with a diagonal point. -/
+theorem parityState_parityVector (n : ℕ) :
+    parityState (CollatzTwoAdicFinitary.parityVector n) = natTo2Adic n := by
+  apply CollatzFinitaryBridge.Coherent2AdicInt.ext
+  intro k
+  exact CollatzTwoAdicFinitary.eulerLagariasResidue_parityVector n k
+
+/-- Shifting an actual accelerated parity vector agrees with one accelerated
+step. It does not identify that vector with the ordinary binary expansion. -/
+theorem parityVector_shift (n : ℕ) :
+    (fun k => CollatzTwoAdicFinitary.parityVector n (k + 1)) =
+      CollatzTwoAdicFinitary.parityVector
+        (CollatzTwoAdicFinitary.acceleratedStep n) := by
+  funext k
+  unfold CollatzTwoAdicFinitary.parityVector
+  unfold CollatzTwoAdicFinitary.acceleratedOrbit
+  rw [Function.iterate_succ_apply]
+
+/-- Euler–Lagarias states and coherent dynamics agree on actual natural
+orbits after shifting the accelerated parity vector. -/
+theorem parityState_shift_parityVector (n : ℕ) :
+    parityState (fun k => CollatzTwoAdicFinitary.parityVector n (k + 1)) =
+      step2Adic (parityState (CollatzTwoAdicFinitary.parityVector n)) := by
+  calc
+    _ = parityState (CollatzTwoAdicFinitary.parityVector
+        (CollatzTwoAdicFinitary.acceleratedStep n)) := by rw [parityVector_shift]
+    _ = natTo2Adic (CollatzTwoAdicFinitary.acceleratedStep n) :=
+      parityState_parityVector _
+    _ = step2Adic (natTo2Adic n) := natTo2Adic_step n
+    _ = step2Adic (parityState (CollatzTwoAdicFinitary.parityVector n)) := by
+      rw [parityState_parityVector]
+
+/-- The stabilization condition for finitary natural programs. -/
+def IsFinitaryProgram (z : Coherent2AdicInt) : Prop :=
+  ∃ L : ℕ, ∀ k : ℕ, L ≤ k → (z.residue k).val = (z.residue L).val
+
+/-- Positive finitary programs exclude the diagonal zero. -/
+def IsPositiveFinitaryProgram (z : Coherent2AdicInt) : Prop :=
+  IsFinitaryProgram z ∧ z ≠ natTo2Adic 0
+
+/-- Stabilization is exactly membership in the natural image. The reverse
+inference uses all tail levels and full downward projective coherence. -/
+theorem isFinitaryProgram_iff_exists_nat (z : Coherent2AdicInt) :
+    IsFinitaryProgram z ↔ ∃ n : ℕ, natTo2Adic n = z := by
+  constructor
+  · rintro ⟨L, hL⟩
+    refine ⟨(z.residue L).val, ?_⟩
+    symm
+    apply CollatzFinitaryBridge.eq_natTo2Adic_of_residue_tail (L := L)
+    intro k hk
+    apply ZMod.val_injective (2 ^ k)
+    rw [ZMod.val_natCast, hL k hk]
+    let : NeZero (2 ^ L) := ⟨pow_ne_zero L (by norm_num)⟩
+    have hval : (z.residue L).val < 2 ^ L := ZMod.val_lt _
+    have hmono : 2 ^ L ≤ 2 ^ k := Nat.pow_le_pow_right (by omega) hk
+    exact (Nat.mod_eq_of_lt (hval.trans_le hmono)).symm
+  · rintro ⟨n, rfl⟩
+    refine ⟨n + 1, fun k hk => ?_⟩
+    have hlt : n + 1 < 2 ^ (n + 1) := Nat.lt_two_pow_self
+    have hnL : n < 2 ^ (n + 1) := by omega
+    have hmono : 2 ^ (n + 1) ≤ 2 ^ k := Nat.pow_le_pow_right (by omega) hk
+    have hn : n < 2 ^ k := hnL.trans_le hmono
+    rw [CollatzFinitaryBridge.natTo2Adic_residue,
+      CollatzFinitaryBridge.natTo2Adic_residue,
+      ZMod.val_natCast_of_lt hn, ZMod.val_natCast_of_lt hnL]
+
+/-- Positive finitary programs are exactly positive diagonal naturals. -/
+theorem isPositiveFinitaryProgram_iff_exists_nat (z : Coherent2AdicInt) :
+    IsPositiveFinitaryProgram z ↔ ∃ n : ℕ, 0 < n ∧ natTo2Adic n = z := by
+  constructor
+  · rintro ⟨hfin, hne⟩
+    obtain ⟨n, hn⟩ := (isFinitaryProgram_iff_exists_nat z).mp hfin
+    refine ⟨n, ?_, hn⟩
+    by_contra hn0
+    have hz : n = 0 := by omega
+    subst n
+    exact hne hn.symm
+  · rintro ⟨n, hn, rfl⟩
+    refine ⟨(isFinitaryProgram_iff_exists_nat (natTo2Adic n)).mpr ⟨n, rfl⟩, ?_⟩
+    intro hz
+    have : n = 0 := natTo2Adic_injective hz
+    omega
+
+/-- Finitary-box truth on positive finitary programs. -/
+def BoxFinitary (P : Coherent2AdicInt → Prop) : Prop :=
+  ∀ z : Coherent2AdicInt, IsPositiveFinitaryProgram z → P z
+
+/-- Positive pointwise truth on diagonal naturals. -/
+def BoxPointwise (P : Coherent2AdicInt → Prop) : Prop :=
+  ∀ n : ℕ, 0 < n → P (natTo2Adic n)
+
+/-- The finitary/pointwise modalities are equivalent by natural-image
+characterization, not by an unjustified dyadic inverse transfer. -/
+theorem boxFinitary_iff_boxPointwise (P : Coherent2AdicInt → Prop) :
+    BoxFinitary P ↔ BoxPointwise P := by
+  exact CollatzLevel4Finitary.boxFinitary_iff_boxPointwise_of_natImage
+    natTo2Adic IsPositiveFinitaryProgram isPositiveFinitaryProgram_iff_exists_nat P
+
+/-- The `j`-th ordinary binary digit read from a coherent state. Taking the
+residue itself modulo two would instead return the zeroth bit at every time. -/
+def binaryBits (z : Coherent2AdicInt) (j : ℕ) : Bool :=
+  (z.residue (j + 1)).val.testBit j
+
+/-- On diagonal naturals these are exactly the ordinary base-two digits. -/
+theorem binaryBits_natTo2Adic (n j : ℕ) :
+    binaryBits (natTo2Adic n) j = n.testBit j := by
+  simp [binaryBits, CollatzFinitaryBridge.natTo2Adic_residue,
+    ZMod.val_natCast, Nat.testBit_mod_two_pow]
+
+/-- The full coherent binary stream of a natural is its `Nat.testBit` stream. -/
+theorem binaryBits_natTo2Adic_stream (n : ℕ) :
+    binaryBits (natTo2Adic n) = CollatzLevel4Finitary.bitProgram n := by
+  funext j
+  exact binaryBits_natTo2Adic n j
+
+/-- Cesàro frequency of the ordinary binary digits of a coherent state. -/
+noncomputable def parityFrequency (z : Coherent2AdicInt) (N : ℕ) : ℝ :=
+  CollatzLevel4Finitary.cesaroFrequency (binaryBits z) N
+
+@[simp] theorem parityFrequency_natTo2Adic (n N : ℕ) :
+    parityFrequency (natTo2Adic n) N =
+      CollatzLevel4Finitary.cesaroFrequency (CollatzLevel4Finitary.bitProgram n) N := by
+  rw [parityFrequency, binaryBits_natTo2Adic_stream]
+
+/-- Ergodic typicality at the fair ordinary-binary frequency `1/2`. -/
+def IsErgodicTypical (z : Coherent2AdicInt) : Prop :=
+  Tendsto (parityFrequency z) atTop (nhds (1 / 2 : ℝ))
+
+/-- High odd frequency in the `liminf` sense requested by the brief. -/
+def HighOddFrequency (z : Coherent2AdicInt) : Prop :=
+  Real.log 2 / Real.log 3 ≤ liminf (parityFrequency z) Filter.atTop
+
+/-- Finitary natural programs have binary frequency tending to zero. -/
+theorem tendsto_parityFrequency_of_finitary {z : Coherent2AdicInt}
+    (hz : IsFinitaryProgram z) : Tendsto (parityFrequency z) atTop (nhds 0) := by
+  obtain ⟨n, rfl⟩ := (isFinitaryProgram_iff_exists_nat z).mp hz
+  rw [show parityFrequency (natTo2Adic n) =
+    CollatzLevel4Finitary.cesaroFrequency (CollatzLevel4Finitary.bitProgram n) from
+      funext (parityFrequency_natTo2Adic n)]
+  exact CollatzLevel4Finitary.tendsto_cesaroFrequency_of_finitary
+    (CollatzLevel4Finitary.isFinitaryProgram_bitProgram n)
+
+/-- Finitary natural programs are not fair-frequency ergodic typical. -/
+theorem not_isErgodicTypical_of_finitary {z : Coherent2AdicInt}
+    (hz : IsFinitaryProgram z) : ¬ IsErgodicTypical z := by
+  intro htyp
+  have hzero := tendsto_parityFrequency_of_finitary hz
+  have heq : (1 / 2 : ℝ) = 0 := tendsto_nhds_unique htyp hzero
+  norm_num at heq
+
+/-- The `liminf` binary frequency of every finitary natural program is zero. -/
+theorem liminf_parityFrequency_of_finitary {z : Coherent2AdicInt}
+    (hz : IsFinitaryProgram z) : liminf (parityFrequency z) atTop = 0 :=
+  (tendsto_parityFrequency_of_finitary hz).liminf_eq
+
+/-- The logarithmic critical threshold is strictly positive. -/
+theorem thetaCrit_pos : 0 < Real.log 2 / Real.log 3 := by
+  exact div_pos (Real.log_pos (by norm_num)) (Real.log_pos (by norm_num))
+
+/-- The high-tail part of the strong carry hypothesis is automatic on
+finitary programs; the separate cycle exclusion is the substantive input. -/
+theorem not_highOddFrequency_of_finitary {z : Coherent2AdicInt}
+    (hz : IsFinitaryProgram z) : ¬ HighOddFrequency z := by
+  rw [HighOddFrequency, liminf_parityFrequency_of_finitary hz]
+  exact not_le_of_gt thetaCrit_pos
+
+/-- A positive-period coherent point outside the trivial natural two-cycle. -/
+def NontrivialPeriodic (z : Coherent2AdicInt) : Prop :=
+  ∃ k : ℕ, 0 < k ∧ orbit2Adic z k = z ∧
+    z ≠ natTo2Adic 1 ∧ z ≠ natTo2Adic 2
+
+/-- Zero is a positive-period coherent point outside the two natural cycle
+points. This shows why the strong carry hypothesis must exclude zero from
+its domain rather than range over all finitary programs. -/
+theorem nontrivialPeriodic_zero : NontrivialPeriodic (natTo2Adic 0) := by
+  refine ⟨1, by omega, ?_, ?_, ?_⟩
+  · change CollatzFinitaryBridge.twoAdicOrbit
+      (CollatzFinitaryBridge.natTo2Adic 0) 1 = CollatzFinitaryBridge.natTo2Adic 0
+    rw [CollatzFinitaryBridge.twoAdicOrbit_natTo2Adic]
+    congr 1
+  · intro h
+    have : (0 : ℕ) = 1 := natTo2Adic_injective h
+    omega
+  · intro h
+    have : (0 : ℕ) = 2 := natTo2Adic_injective h
+    omega
+
+/-- [H] New finitary carry-cancellation obstruction on positive programs.
+It excludes both the `liminf` high-frequency tail and nontrivial coherent
+cycles. Quantifying over zero as well would make it false. On positive finitary
+natural programs the high-frequency conjunct is automatic, so this interface
+is equivalent to `FinitaryCycleExclusion`, not to global convergence. In the
+conditional closure below, rigidity plus Lyapunov descent already suffice;
+under rigidity, Lyapunov descent is itself equivalent to the global conclusion
+by well-founded descent. The present route through `hF` and cycle exclusion is
+therefore not an independently weaker convergence hypothesis. -/
+def FinitaryCarryObstruction : Prop :=
+  ∀ z : Coherent2AdicInt, IsPositiveFinitaryProgram z →
+    ¬ HighOddFrequency z ∧ ¬ NontrivialPeriodic z
+
+/-- The non-vacuous part of the strong carry hypothesis, on positive programs. -/
+def FinitaryCycleExclusion : Prop :=
+  ∀ z : Coherent2AdicInt, IsPositiveFinitaryProgram z → ¬ NontrivialPeriodic z
+
+/-- On positive finitary natural programs the strong carry obstruction is
+equivalent to cycle exclusion, because its frequency conjunct is proved above. -/
+theorem finitaryCarryObstruction_iff_cycleExclusion :
+    FinitaryCarryObstruction ↔ FinitaryCycleExclusion := by
+  constructor
+  · intro h z hz
+    exact (h z hz).2
+  · intro h z hz
+    exact ⟨not_highOddFrequency_of_finitary hz.1, h z hz⟩
+
+/-- The coefficient `2^k - 3^S` of a finite periodic word. -/
+abbrev periodicLambda (k S : ℕ) : ℤ := CollatzFinitaryBridge.periodicLambda k S
+
+/-- Number of odd entries of a finite word. -/
+abbrev periodicOddCount (k : ℕ) (w : Fin k → Bool) : ℕ :=
+  CollatzFinitaryBridge.wordOdds k w
+
+/-- Integer correction of a finite word. -/
+abbrev periodicCorrection (k : ℕ) (w : Fin k → Bool) : ℤ :=
+  CollatzFinitaryBridge.wordCorrection k w
+
+/-- The canonical periodic residue `Λ⁻¹ C`. -/
+noncomputable abbrev periodicResidue {k : ℕ} (hk : 0 < k) (S : ℕ) (C : ℤ) (L : ℕ) :
+    ZMod (2 ^ L) := CollatzFinitaryBridge.periodicResidue hk S C L
+
+/-- The coherent state attached directly to a prescribed finite parity word.
+It is not identified with `parityState` of an arbitrary infinite stream. -/
+noncomputable def periodicState {k : ℕ} (hk : 0 < k) (w : Fin k → Bool) :
+    Coherent2AdicInt where
+  residue := CollatzFinitaryBridge.wordResidue hk w
+  coherent h := CollatzFinitaryBridge.isDyadicCoherent_wordResidue hk w h
+
+@[simp] theorem periodicState_residue {k : ℕ} (hk : 0 < k)
+    (w : Fin k → Bool) (L : ℕ) :
+    (periodicState hk w).residue L = CollatzFinitaryBridge.wordResidue hk w L := rfl
+
+/-- The periodic coherent state satisfies `Λ z = C` at every finite level. -/
+theorem lambda_mul_periodicState_residue {k : ℕ} (hk : 0 < k)
+    (w : Fin k → Bool) (L : ℕ) :
+    (periodicLambda k (periodicOddCount k w) : ZMod (2 ^ L)) *
+        (periodicState hk w).residue L = (periodicCorrection k w : ZMod (2 ^ L)) :=
+  CollatzFinitaryBridge.lambda_mul_wordResidue hk w L
+
+/-- Integer scalar multiplication on a coherent state. -/
+def zmodSMul (q : ℤ) (z : Coherent2AdicInt) : Coherent2AdicInt where
+  residue L := (q : ZMod (2 ^ L)) * z.residue L
+  coherent h := by
+    simp only [ZMod.castHom_apply, map_mul, z.coherent h,
+      ZMod.cast_intCast (pow_dvd_pow 2 h)]
+
+/-- The global coherent form of the periodic cycle equation. -/
+theorem periodic_cycle_equation {k : ℕ} (hk : 0 < k) (w : Fin k → Bool) :
+    zmodSMul (periodicLambda k (periodicOddCount k w)) (periodicState hk w) =
+      intTo2Adic (periodicCorrection k w) := by
+  apply CollatzFinitaryBridge.Coherent2AdicInt.ext
+  intro L
+  exact lambda_mul_periodicState_residue hk w L
+
+/-- Equality of a periodic coherent state with a diagonal natural point is
+exactly the all-level integer-cast condition. -/
+theorem periodicState_eq_natTo2Adic_iff {k : ℕ} (hk : 0 < k)
+    (w : Fin k → Bool) (n : ℕ) :
+    periodicState hk w = natTo2Adic n ↔
+      ∀ L : ℕ, ((n : ℤ) : ZMod (2 ^ L)) = CollatzFinitaryBridge.wordResidue hk w L := by
+  constructor
+  · intro h L
+    have hres := congrArg (fun z : Coherent2AdicInt => z.residue L) h
+    simpa using hres.symm
+  · intro h
+    apply CollatzFinitaryBridge.Coherent2AdicInt.ext
+    intro L
+    simpa using (h L).symm
+
+/-- Any integer affine fixed point has the canonical periodic residues. -/
+theorem int_cast_wordResidue_of_affine_fixed {k : ℕ} {w : Fin k → Bool} {z : ℤ}
+    (hk : 0 < k) (hz : CollatzFinitaryBridge.affineRun k w (z : ℚ) = (z : ℚ)) (L : ℕ) :
+    (z : ZMod (2 ^ L)) = CollatzFinitaryBridge.wordResidue hk w L := by
+  have hcycle := CollatzFinitaryBridge.cycle_equation_of_affine_fixed hz
+  apply (CollatzFinitaryBridge.isUnit_periodicLambda_zmod hk
+    (periodicOddCount k w) L).mul_left_cancel
+  calc
+    (periodicLambda k (periodicOddCount k w) : ZMod (2 ^ L)) * (z : ZMod (2 ^ L)) =
+        (periodicCorrection k w : ZMod (2 ^ L)) := by
+      rw [← Int.cast_mul, hcycle]
+    _ = (periodicLambda k (periodicOddCount k w) : ZMod (2 ^ L)) *
+        CollatzFinitaryBridge.wordResidue hk w L :=
+      (CollatzFinitaryBridge.lambda_mul_wordResidue hk w L).symm
+
+/-- Conversely, one fixed integer with all canonical residues satisfies the
+integer cycle equation: every power of two divides their difference. -/
+theorem affine_fixed_of_int_cast_wordResidue {k : ℕ} {w : Fin k → Bool} {z : ℤ}
+    (hk : 0 < k)
+    (hz : ∀ L : ℕ, (z : ZMod (2 ^ L)) = CollatzFinitaryBridge.wordResidue hk w L) :
+    CollatzFinitaryBridge.affineRun k w (z : ℚ) = (z : ℚ) := by
+  apply CollatzFinitaryBridge.affine_fixed_of_cycle_equation
+  have hdvd : ∀ L : ℕ, 2 ^ L ∣
+      (periodicCorrection k w - periodicLambda k (periodicOddCount k w) * z).natAbs := by
+    intro L
+    have hcast : ((periodicLambda k (periodicOddCount k w) * z : ℤ) : ZMod (2 ^ L)) =
+        (periodicCorrection k w : ZMod (2 ^ L)) := by
+      rw [Int.cast_mul, hz, CollatzFinitaryBridge.lambda_mul_wordResidue]
+    have hdivZ : ((2 ^ L : ℕ) : ℤ) ∣
+        periodicCorrection k w - periodicLambda k (periodicOddCount k w) * z :=
+      (ZMod.intCast_eq_intCast_iff_dvd_sub
+        (periodicLambda k (periodicOddCount k w) * z)
+        (periodicCorrection k w) (2 ^ L)).mp hcast
+    exact Int.natCast_dvd.mp hdivZ
+  have hzero : periodicCorrection k w - periodicLambda k (periodicOddCount k w) * z = 0 := by
+    by_contra hn
+    have hpos : 0 < (periodicCorrection k w -
+        periodicLambda k (periodicOddCount k w) * z).natAbs := Int.natAbs_pos.mpr hn
+    have hle := Nat.le_of_dvd hpos
+      (hdvd (periodicCorrection k w - periodicLambda k (periodicOddCount k w) * z).natAbs)
+    exact (Nat.not_le_of_lt Nat.lt_two_pow_self) hle
+  exact (sub_eq_zero.mp hzero).symm
+
+/-- Pointwise affine-fixed/all-level-residue equivalence for the same integer. -/
+theorem int_affine_fixed_iff_int_cast_wordResidue {k : ℕ} (hk : 0 < k)
+    (w : Fin k → Bool) (z : ℤ) :
+    CollatzFinitaryBridge.affineRun k w (z : ℚ) = (z : ℚ) ↔
+      ∀ L : ℕ, (z : ZMod (2 ^ L)) = CollatzFinitaryBridge.wordResidue hk w L :=
+  ⟨int_cast_wordResidue_of_affine_fixed hk, affine_fixed_of_int_cast_wordResidue hk⟩
+
+/-- Natural-image membership of the periodic state is equivalent to a
+nonnegative integer affine fixed point. -/
+theorem exists_nat_periodicState_iff_exists_nonneg_int_affine_fixed
+    {k : ℕ} (hk : 0 < k) (w : Fin k → Bool) :
+    (∃ n : ℕ, periodicState hk w = natTo2Adic n) ↔
+      ∃ z : ℤ, 0 ≤ z ∧ CollatzFinitaryBridge.affineRun k w (z : ℚ) = (z : ℚ) := by
+  constructor
+  · rintro ⟨n, hn⟩
+    have hcasts := (periodicState_eq_natTo2Adic_iff hk w n).mp hn
+    have hfixed : CollatzFinitaryBridge.affineRun k w ((n : ℤ) : ℚ) = ((n : ℤ) : ℚ) :=
+      affine_fixed_of_int_cast_wordResidue hk hcasts
+    exact ⟨(n : ℤ), by exact_mod_cast Nat.zero_le n, hfixed⟩
+  · rintro ⟨z, hz, hfixed⟩
+    refine ⟨z.toNat, (periodicState_eq_natTo2Adic_iff hk w z.toNat).mpr ?_⟩
+    intro L
+    rw [Int.toNat_of_nonneg hz]
+    exact int_cast_wordResidue_of_affine_fixed hk hfixed L
+
+/-- Under explicit `0 < Λ` and `0 < S`, positive natural-image membership is
+exactly divisibility of the correction by `Λ`. -/
+theorem exists_pos_nat_periodicState_iff_lambda_dvd
+    {k : ℕ} (hk : 0 < k) (w : Fin k → Bool)
+    (hΛ : 0 < periodicLambda k (periodicOddCount k w)) (hS : 0 < periodicOddCount k w) :
+    (∃ n : ℕ, 0 < n ∧ periodicState hk w = natTo2Adic n) ↔
+      periodicLambda k (periodicOddCount k w) ∣ periodicCorrection k w := by
+  constructor
+  · rintro ⟨n, hn, hstate⟩
+    have hcasts := (periodicState_eq_natTo2Adic_iff hk w n).mp hstate
+    have hfixed : CollatzFinitaryBridge.affineRun k w ((n : ℤ) : ℚ) = ((n : ℤ) : ℚ) :=
+      affine_fixed_of_int_cast_wordResidue hk hcasts
+    apply (CollatzFinitaryBridge.exists_pos_int_affine_fixed_iff_lambda_dvd_correction
+      hk w hΛ hS).mp
+    exact ⟨(n : ℤ), by exact_mod_cast hn, hfixed⟩
+  · intro hdvd
+    obtain ⟨z, hz, hfixed⟩ :=
+      (CollatzFinitaryBridge.exists_pos_int_affine_fixed_iff_lambda_dvd_correction
+        hk w hΛ hS).mpr hdvd
+    have hnatpos : 0 < z.toNat := by
+      have hcast : (0 : ℤ) < (z.toNat : ℤ) := by
+        rw [Int.toNat_of_nonneg hz.le]
+        exact hz
+      exact_mod_cast hcast
+    refine ⟨z.toNat, hnatpos,
+      (periodicState_eq_natTo2Adic_iff hk w z.toNat).mpr ?_⟩
+    intro L
+    rw [Int.toNat_of_nonneg hz.le]
+    exact int_cast_wordResidue_of_affine_fixed hk hfixed L
+
+/-- Positive natural-image membership of the periodic state is equivalent to
+an actual positive accelerated Collatz cycle with the same parity word. -/
+theorem exists_pos_nat_periodicState_iff_exists_pos_nat_cycle_with_parity
+    {k : ℕ} (hk : 0 < k) (w : Fin k → Bool)
+    (hΛ : 0 < periodicLambda k (periodicOddCount k w)) (hS : 0 < periodicOddCount k w) :
+    (∃ n : ℕ, 0 < n ∧ periodicState hk w = natTo2Adic n) ↔
+      ∃ n : ℕ, 0 < n ∧ CollatzFinitaryBridge.natAcceleratedOrbit n k = n ∧
+        CollatzFinitaryBridge.IsActualParityWord k w (n : ℤ) :=
+  (exists_pos_nat_periodicState_iff_lambda_dvd hk w hΛ hS).trans
+    (CollatzFinitaryBridge.exists_pos_nat_cycle_with_parity_iff_lambda_dvd_correction
+      hk w hΛ hS).symm
+
+/-- The natural accelerated maps used by the periodic and closure components
+are definitionally the same. -/
+theorem natAcceleratedStep_eq_closure (n : ℕ) :
+    CollatzFinitaryBridge.natAcceleratedStep n =
+      CollatzLevel4Closure.acceleratedStep n := rfl
+
+/-- Their natural accelerated orbits agree as well. -/
+theorem natAcceleratedOrbit_eq_closure (n k : ℕ) :
+    CollatzFinitaryBridge.natAcceleratedOrbit n k =
+      CollatzLevel4Closure.acceleratedOrbit n k := rfl
+
+/-- [C] Full conditional closure, keeping the older `limsup` rigidity separate
+from the new `liminf` carry obstruction. The displayed proof uses `hF` to
+obtain cycle exclusion and then boundedness. Logically, however, `hR` and `hD`
+already give positive-time strict descent and hence global convergence by
+well-founded induction; under `hR`, `hD` is equivalent to that conclusion. -/
+theorem collatz_global_convergence_of_finitary_rigidity
+    (hF : FinitaryCarryObstruction)
+    (hR : CollatzLevel4Closure.DiophantineFinitePrefixRigidity)
+    (hD : CollatzLevel4Closure.LyapunovDescentHypothesis) :
+    ∀ n : ℕ, 0 < n → CollatzLevel4Closure.ReachesOne
+      CollatzLevel4Closure.acceleratedStep n := by
+  have hcycles : CollatzLevel4Closure.OnlyTrivialPositiveCycles
+      CollatzLevel4Closure.acceleratedStep := by
+    intro x hx
+    by_cases hx2 : x ≤ 2
+    · have hxpos := hx.1
+      omega
+    · exfalso
+      let z := natTo2Adic x
+      have hfin : IsPositiveFinitaryProgram z :=
+        (isPositiveFinitaryProgram_iff_exists_nat z).mpr ⟨x, hx.1, rfl⟩
+      have hno : ¬ NontrivialPeriodic z := (hF z hfin).2
+      apply hno
+      obtain ⟨p, hp, hper⟩ := hx.2
+      refine ⟨p, hp, ?_, ?_, ?_⟩
+      · change CollatzFinitaryBridge.twoAdicOrbit
+          (CollatzFinitaryBridge.natTo2Adic x) p = CollatzFinitaryBridge.natTo2Adic x
+        rw [CollatzFinitaryBridge.twoAdicOrbit_natTo2Adic]
+        exact congrArg CollatzFinitaryBridge.natTo2Adic hper
+      · intro heq
+        have hx1 : x = 1 := natTo2Adic_injective heq
+        omega
+      · intro heq
+        have hx2' : x = 2 := natTo2Adic_injective heq
+        omega
+  exact CollatzLevel4Closure.reachesOne_of_rigidity_and_lyapunov_and_cycles hR hD hcycles
+
+/-- [C] Modal form of conditional convergence. -/
+theorem boxFinitary_reachesOne_of_finitary_rigidity
+    (hF : FinitaryCarryObstruction)
+    (hR : CollatzLevel4Closure.DiophantineFinitePrefixRigidity)
+    (hD : CollatzLevel4Closure.LyapunovDescentHypothesis) :
+    BoxFinitary (fun z => ∃ n : ℕ, 0 < n ∧ natTo2Adic n = z ∧
+      CollatzLevel4Closure.ReachesOne CollatzLevel4Closure.acceleratedStep n) := by
+  intro z hz
+  obtain ⟨n, hn, rfl⟩ := (isPositiveFinitaryProgram_iff_exists_nat z).mp hz
+  exact ⟨n, hn, rfl, collatz_global_convergence_of_finitary_rigidity hF hR hD n hn⟩

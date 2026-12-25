@@ -1,0 +1,5 @@
+PROVED #8. The argument was checked by: lean, model.
+  self: PASS: lettura della copia pulita, clock, algebra, quantificatori, legacy, record e confini aperti; nessun gap trovato
+  compute: PASS: 59687 assertion indipendenti su clock, coerenza, cassetto, periodi finiti, sharp e discesa
+  lean: PASS: build diretta zero warning, Collatz 8714 job, completa 8726 job, 1878/1878 report standard e tipi confrontati
+  model: PASS: otto audit finali accettati dopo riesecuzione; 1878 report pubblici, 3663 costanti e regressione TYPEHASH byte-identica

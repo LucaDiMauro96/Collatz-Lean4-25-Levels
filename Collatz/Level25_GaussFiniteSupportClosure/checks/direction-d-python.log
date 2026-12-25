@@ -1,0 +1,19 @@
+power packaging: exact for r=0..100; base certificates 729<1024 and 3<=4
+strengthened estimate: first persistent q is 577; q=576 fails; q=755 passes
+1<->2 cycle formulas: q=0..100 and arbitrary-length bound s=0..1000 pass
+Gauss/parity round trip: all 8191 words of lengths 0..12 pass
+all n=1..4096: hit time <=150 and nonrebel at k=1660; max hit=150
+last rebel time through 1660: maximum 125, attained at n=3711
+low shell L=2: uniform k=1660 certificate passes
+low shell L=3: uniform k=1660 certificate passes
+low shell L=4: uniform k=1660 certificate passes
+low shell L=5: uniform k=1660 certificate passes
+low shell L=6: uniform k=1660 certificate passes
+low shell L=7: uniform k=1660 certificate passes
+low shell L=8: uniform k=1660 certificate passes
+low shell L=9: uniform k=1660 certificate passes
+low shell L=10: uniform k=1660 certificate passes
+low shell L=11: uniform k=1660 certificate passes
+low shell L=12: uniform k=1660 certificate passes
+shell boundary: low branch covers L=2..12; dynamic branch starts at L=13
+Direction D exact-integer audit: ALL CHECKS PASSED

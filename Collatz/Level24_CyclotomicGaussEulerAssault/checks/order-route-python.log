@@ -1,0 +1,58 @@
+{
+  "arithmetic": {
+    "critical_formula_checked_k": [
+      4,
+      20
+    ],
+    "critical_k3_counterexample": {
+      "congruent": false,
+      "lhs_mod_8": 3,
+      "rhs_mod_8": 5
+    },
+    "exact_first_return_orders": {
+      "10": 256,
+      "11": 512,
+      "12": 1024,
+      "13": 2048,
+      "14": 4096,
+      "15": 8192,
+      "16": 16384,
+      "17": 32768,
+      "18": 65536,
+      "19": 131072,
+      "20": 262144,
+      "3": 2,
+      "4": 4,
+      "5": 8,
+      "6": 16,
+      "7": 32,
+      "8": 64,
+      "9": 128
+    },
+    "injectivity_checked_k": [
+      3,
+      17
+    ],
+    "injectivity_residue_count": 65534,
+    "level23_upper_checked_k": [
+      3,
+      20
+    ]
+  },
+  "source": {
+    "bytes": 4278,
+    "declarations": [
+      "three_pow_eq_one_zmod_iff",
+      "three_pow_two_pow_sub_three_not_modEq_one",
+      "three_pow_orderOf_zmod",
+      "three_pow_not_modEq_one_of_pos_lt",
+      "three_pow_inj_mod_pow2_modEq",
+      "three_pow_inj_mod_pow2"
+    ],
+    "doc_comments_attached": true,
+    "forbidden_tokens_present": [],
+    "lean_or_lake_invoked_by_audit": false,
+    "sha256": "62f3ea26d3f5b81cbbf45267cac65e0f21f42f3abb7ed762b3b8facf04b761e0"
+  },
+  "status": "pass"
+}

@@ -1,0 +1,10 @@
+{
+  "source": "CollatzMasterArchitecture.lean",
+  "lines": 17139,
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": []
+}

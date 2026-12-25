@@ -1,0 +1,73 @@
+{
+  "arithmetic": {
+    "base_cases": 2376,
+    "even_tail_cases": 626,
+    "genuine_even_tail_fixture": {
+      "affine_numerator": 4,
+      "base_descent": false,
+      "even_tail": true,
+      "k": 0,
+      "m": 1,
+      "n": 4,
+      "orbit_at_k": 4,
+      "orbit_at_k_plus_m": 2,
+      "scaled_left": 8,
+      "tail_end_descent": true,
+      "unscaled_right": 8
+    },
+    "grid": {
+      "k": [
+        0,
+        8
+      ],
+      "m": [
+        0,
+        7
+      ],
+      "n": [
+        0,
+        32
+      ]
+    },
+    "requested_fixture": {
+      "affine_numerator": 4,
+      "base_descent": false,
+      "cycleCorrection_at_k": 1,
+      "cycleOdds_at_k": 1,
+      "even_tail": false,
+      "k": 2,
+      "m": 1,
+      "n": 1,
+      "orbit_at_k": 1,
+      "orbit_at_k_plus_m": 2,
+      "scaled_left": 8,
+      "tail_end_descent": false,
+      "unscaled_right": 8
+    }
+  },
+  "fragment": {
+    "bytes": 6777,
+    "declarations": [
+      "EvenTail",
+      "evenTail_prefix",
+      "evenTail_last",
+      "cycleOdds_evenTail",
+      "cycleCorrection_evenTail",
+      "two_pow_mul_orbit_evenTail",
+      "affine_identity_evenTail",
+      "affine_identity_scaled_base",
+      "orbit_lt_base_iff_scaled_affine_numerator_lt",
+      "orbit_lt_evenTail_iff_affine_numerator_lt",
+      "audit_unscaled_cross_time_fixture",
+      "audit_scaled_cross_time_fixture",
+      "audit_requested_fixture_tail_is_not_even",
+      "audit_genuine_even_tail_distinguishes_criteria"
+    ],
+    "doc_comments": 14,
+    "forbidden_violations": {},
+    "sha256": "b99475306ef3394828d4067db693b68dc2b0685d12767f5edc2cb6731b0ba547"
+  },
+  "lean_or_lake_invoked": false,
+  "schema": 1,
+  "status": "pass"
+}

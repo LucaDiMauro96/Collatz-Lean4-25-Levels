@@ -1,0 +1,99 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "arithmetic_recomputation_byte_identical": true,
+  "arithmetic_recomputation_sha256": "97d1f59806fa551ad582c122a53fdf2b4854016678f47b3faed36507f70c76a3",
+  "axiom_reports": 450,
+  "bytes": 132108,
+  "declarations": 450,
+  "diagnostic_logs_zero_error_warning": [
+    "direct-build.log",
+    "lake-env-direct.log",
+    "lake-collatz.log",
+    "axioms-build.log",
+    "key-statements.log"
+  ],
+  "expected_manifest_mismatch": "lakefile.toml (Level23 root addition)",
+  "failures": [],
+  "joint_nonrebel_maxima": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      20,
+      3
+    ],
+    [
+      76,
+      16
+    ],
+    [
+      152,
+      5
+    ],
+    [
+      520,
+      12
+    ],
+    [
+      1688,
+      130
+    ],
+    [
+      3376,
+      13
+    ],
+    [
+      10640,
+      37
+    ],
+    [
+      21280,
+      17
+    ],
+    [
+      65888,
+      35
+    ]
+  ],
+  "kernel_evidence": "existing coordinator logs checked; not a fresh m6 compilation",
+  "lake_jobs": 8730,
+  "lean_lake_invoked_by_this_audit": false,
+  "lines": 3108,
+  "max_peak_rss_bytes": 11574628352,
+  "open_premises": [
+    "FiniteSupportNonTrapping",
+    "NoCompensatedDropWindow"
+  ],
+  "public_key_checks": 50,
+  "resource_peaks_bytes": {
+    "axioms_build": 11180863488,
+    "direct_build": 11373711360,
+    "key_statements": 6917513216,
+    "lake_collatz": 10962788352,
+    "lake_env_direct": 11574628352,
+    "mathlib_baseline": 6908932096
+  },
+  "rss_limit_bytes": 13000000000,
+  "sealed_level22_non_lake_checks": 88,
+  "sha256": "b6da40eb744a344f7e4c3ac5abca8ed4a8a072f19620dade9e18bb6d26900215",
+  "source": "Collatz/Level23_EliminateOscillatingBranch/CollatzEliminateOscillating.lean",
+  "status": "PASS_NO_GAP_FOUND_IN_AUDITED_SCOPE",
+  "unconditional_collatz_claimed": false
+}

@@ -1,0 +1,4 @@
+PROVED #11. The argument was checked by: lean, model.
+  lean: PASS: build diretta, lake env lean e lake build Collatz (8732 job), 644/644 assiomi standard e 196/196 controlli pubblici
+  compute: PASS: prefissi, congruenze, suffissi sharp, periodici fino a k=12 e casi bassi FSNT ri-calcolati; nessuna frontiera globale inferita
+  model: PASS: audit indipendente m6 sul sorgente esatto, 30/30 controlli e 14/14 mutation test; nessun gap e frontiere OPEN

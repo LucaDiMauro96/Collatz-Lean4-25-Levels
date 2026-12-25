@@ -1,0 +1,40 @@
+import Islands
+
+/-! Generated: every named public source declaration. -/
+
+set_option warningAsError true
+
+#print axioms Nat.popCount
+#print axioms CollatzCarryBarrier.bitIslands
+#print axioms CollatzCarryBarrier.transitionCount
+#print axioms CollatzCarryBarrier.oneRunsFrom
+#print axioms CollatzCarryBarrier.maximalOneRuns
+#print axioms CollatzCarryBarrier.popCount_zero
+#print axioms CollatzCarryBarrier.popCount_bit
+#print axioms CollatzCarryBarrier.xor_shiftRight_one_bit
+#print axioms CollatzCarryBarrier.bitIslands_zero
+#print axioms CollatzCarryBarrier.bitIslands_eq_transitionCount
+#print axioms CollatzCarryBarrier.oneRunsFrom_false
+#print axioms CollatzCarryBarrier.transitionCount_eq_two_sided_runs
+#print axioms CollatzCarryBarrier.transitionCount_add_low_bit
+#print axioms CollatzCarryBarrier.bitIslands_even
+#print axioms CollatzCarryBarrier.bitIslands_odd
+#print axioms CollatzCarryBarrier.bitIslands_add_mod_two
+#print axioms CollatzCarryBarrier.weighted_island_potential_correction
+#print axioms CollatzCarryBarrier.testBit_xor_shiftRight_one
+#print axioms CollatzCarryBarrier.bitIslands_bit
+#print axioms CollatzCarryBarrier.popCount_two_mul
+#print axioms CollatzCarryBarrier.popCount_two_mul_add_one
+#print axioms CollatzCarryBarrier.bitIslands_two_mul
+#print axioms CollatzCarryBarrier.bitIslands_two_mul_add_one
+#print axioms CollatzCarryBarrier.maximalOneRuns_two_mul
+#print axioms CollatzCarryBarrier.maximalOneRuns_two_mul_add_one
+#print axioms CollatzCarryBarrier.maximalOneRuns_pos
+#print axioms CollatzCarryBarrier.bitIslands_pos
+#print axioms CollatzCarryBarrier.maximalOneRuns_eq_zero_iff
+#print axioms CollatzCarryBarrier.bitIslands_eq_zero_iff
+#print axioms CollatzCarryBarrier.oneRunsFrom_le_count
+#print axioms CollatzCarryBarrier.maximalOneRuns_le_popCount
+#print axioms CollatzCarryBarrier.bitIslands_le_two_popCount
+#print axioms CollatzCarryBarrier.transitionCount_le_length
+#print axioms CollatzCarryBarrier.bitIslands_le_size

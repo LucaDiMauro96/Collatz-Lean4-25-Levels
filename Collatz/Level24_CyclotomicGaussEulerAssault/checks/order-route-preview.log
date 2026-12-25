@@ -1,0 +1,2 @@
+'CollatzGaussEulerAssault.OrderRoute.three_pow_orderOf_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzGaussEulerAssault.OrderRoute.three_pow_inj_mod_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]

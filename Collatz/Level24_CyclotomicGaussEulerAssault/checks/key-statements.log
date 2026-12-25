@@ -1,0 +1,133 @@
+CollatzGaussEulerAssault.acceleratedStep (n : ℕ) : ℕ
+CollatzGaussEulerAssault.acceleratedOrbit (n k : ℕ) : ℕ
+CollatzGaussEulerAssault.cycleOdds (n : ℕ) : ℕ → ℕ
+CollatzGaussEulerAssault.cycleCorrection (n : ℕ) : ℕ → ℕ
+CollatzGaussEulerAssault.parityWord (n k : ℕ) : List Bool
+CollatzGaussEulerAssault.wordCorrection (w : List Bool) : ℕ
+CollatzGaussEulerAssault.gaussCanonicalResidue (w : List Bool) : ℕ
+CollatzGaussEulerAssault.IsRebelWord (w : List Bool) : Prop
+CollatzGaussEulerAssault.IsMinimalCounterexample (n : ℕ) : Prop
+CollatzGaussEulerAssault.FiniteSupportNonTrapping : Prop
+CollatzGaussEulerAssault.NoCompensatedDropWindow : Prop
+CollatzGaussEulerAssault.DefinitiveRebelBranch (n : ℕ) : Prop
+CollatzGaussEulerAssault.CompensatedOscillatingBranch (n : ℕ) : Prop
+CollatzGaussEulerAssault.three_pow_two_pow_sub_two_modEq (k : ℕ) (hk : 3 ≤ k) : 3 ^ 2 ^ (k - 2) ≡ 1 [MOD 2 ^ k]
+CollatzGaussEulerAssault.three_pow_two_pow_sub_three_modEq (k : ℕ) (hk : 4 ≤ k) :
+  3 ^ 2 ^ (k - 3) ≡ 1 + 2 ^ (k - 1) [MOD 2 ^ k]
+CollatzGaussEulerAssault.three_pow_critical_not_modEq_three : ¬3 ^ 2 ^ (3 - 3) ≡ 1 + 2 ^ (3 - 1) [MOD 2 ^ 3]
+CollatzGaussEulerAssault.three_pow_inj_mod_pow2 {k i j : ℕ} (hk : 3 ≤ k) (hi : i < 2 ^ (k - 2)) (hj : j < 2 ^ (k - 2))
+  (hij : 3 ^ i ≡ 3 ^ j [MOD 2 ^ k]) : i = j
+CollatzGaussEulerAssault.three_pow_inj_mod_pow2_mod {k i j : ℕ} (hk : 3 ≤ k) (hi : i < 2 ^ (k - 2))
+  (hj : j < 2 ^ (k - 2)) (h : 3 ^ i % 2 ^ k = 3 ^ j % 2 ^ k) : i = j
+CollatzGaussEulerAssault.three_pow_maximal_order_mod_pow2 (k : ℕ) (hk : 3 ≤ k) :
+  3 ^ 2 ^ (k - 2) ≡ 1 [MOD 2 ^ k] ∧ ∀ (j : ℕ), 0 < j → j < 2 ^ (k - 2) → ¬3 ^ j ≡ 1 [MOD 2 ^ k]
+CollatzGaussEulerAssault.three_pow_critical_not_modEq_one (k : ℕ) (hk : 4 ≤ k) : ¬3 ^ 2 ^ (k - 3) ≡ 1 [MOD 2 ^ k]
+CollatzGaussEulerAssault.gaussCanonicalResidue_snoc_false (w : List Bool) :
+  CollatzGaussEulerAssault.gaussCanonicalResidue (w ++ [false]) =
+    CollatzGaussEulerAssault.gaussCanonicalResidue w +
+      if
+          Odd
+            (CollatzGaussEulerAssault.acceleratedOrbit (CollatzGaussEulerAssault.gaussCanonicalResidue w) w.length) then
+        2 ^ w.length
+      else 0
+CollatzGaussEulerAssault.gaussCanonicalResidue_snoc_true_congr (w : List Bool) :
+  3 ^ (List.count true w + 1) * CollatzGaussEulerAssault.gaussCanonicalResidue (w ++ [true]) +
+        3 * CollatzGaussEulerAssault.wordCorrection w +
+      2 ^ w.length ≡
+    0 [MOD 2 ^ (w.length + 1)]
+CollatzGaussEulerAssault.gaussCanonicalResidue_snoc_true_eq_self_iff (w : List Bool) :
+  CollatzGaussEulerAssault.gaussCanonicalResidue (w ++ [true]) = CollatzGaussEulerAssault.gaussCanonicalResidue w ↔
+    Odd (CollatzGaussEulerAssault.acceleratedOrbit (CollatzGaussEulerAssault.gaussCanonicalResidue w) w.length)
+CollatzGaussEulerAssault.gaussCanonicalResidue_snoc_update (w : List Bool) (b : Bool) :
+  CollatzGaussEulerAssault.gaussCanonicalResidue (w ++ [b]) =
+    if CollatzGaussEulerAssault.parityVector (CollatzGaussEulerAssault.gaussCanonicalResidue w) w.length = b then
+      CollatzGaussEulerAssault.gaussCanonicalResidue w
+    else CollatzGaussEulerAssault.gaussCanonicalResidue w + 2 ^ w.length
+CollatzGaussEulerAssault.gaussCanonicalResidue_replicate_true (k : ℕ) :
+  CollatzGaussEulerAssault.gaussCanonicalResidue (List.replicate k true) = 2 ^ k - 1
+CollatzGaussEulerAssault.gaussCanonicalResidue_replicate_true_ge_two_pow {L k : ℕ} (hL : 2 ≤ L) (hk : L + 1 ≤ k) :
+  2 ^ L ≤ CollatzGaussEulerAssault.gaussCanonicalResidue (List.replicate k true)
+CollatzGaussEulerAssault.uniform_all_true_escape_for_any_L {n L k : ℕ} (hsize : n.size = L) (hL : 2 ≤ L)
+  (hk : L + 1 ≤ k) : CollatzGaussEulerAssault.parityWord n k ≠ List.replicate k true
+CollatzGaussEulerAssault.uniform_euler_drop_criterion {n L k : ℕ} (hL : 13 ≤ L) (hsize : n.size = L)
+  (hgap : 3 ^ CollatzGaussEulerAssault.cycleOdds n k < 2 ^ k)
+  (hc :
+    CollatzGaussEulerAssault.cycleCorrection n k < (2 ^ k - 3 ^ CollatzGaussEulerAssault.cycleOdds n k) * 2 ^ (L - 1)) :
+  CollatzGaussEulerAssault.acceleratedOrbit n k < n
+CollatzGaussEulerAssault.minimalCounterexample_euler_contradiction {n L k : ℕ} (hL : 13 ≤ L) (hsize : n.size = L)
+  (hmin : CollatzGaussEulerAssault.IsMinimalCounterexample n) (hk : 1 ≤ k)
+  (hgap : 3 ^ CollatzGaussEulerAssault.cycleOdds n k < 2 ^ k)
+  (hc :
+    CollatzGaussEulerAssault.cycleCorrection n k < (2 ^ k - 3 ^ CollatzGaussEulerAssault.cycleOdds n k) * 2 ^ (L - 1)) :
+  False
+CollatzGaussEulerAssault.uniform_large_n_compensation_band {n L k : ℕ} (hL : 13 ≤ L) (hsize : n.size = L)
+  (hmin : CollatzGaussEulerAssault.IsMinimalCounterexample n) (hk : 1 ≤ k)
+  (hgap : 3 ^ CollatzGaussEulerAssault.cycleOdds n k < 2 ^ k) :
+  (2 ^ k - 3 ^ CollatzGaussEulerAssault.cycleOdds n k) * 2 ^ (L - 1 + CollatzGaussEulerAssault.cycleOdds n k) ≤
+    (3 ^ CollatzGaussEulerAssault.cycleOdds n k - 2 ^ CollatzGaussEulerAssault.cycleOdds n k) * 2 ^ k
+CollatzGaussEulerAssault.uniform_large_n_compensation_band_even_tail {n L k m : ℕ} (hL : 13 ≤ L) (hsize : n.size = L)
+  (hmin : CollatzGaussEulerAssault.IsMinimalCounterexample n) (hk : 1 ≤ k)
+  (htail : ∀ j < m, Even (CollatzGaussEulerAssault.acceleratedOrbit n (k + j)))
+  (hgap : 3 ^ CollatzGaussEulerAssault.cycleOdds n k < 2 ^ k) :
+  (2 ^ (k + m) - 3 ^ CollatzGaussEulerAssault.cycleOdds n k) * 2 ^ (L - 1 + CollatzGaussEulerAssault.cycleOdds n k) ≤
+    (3 ^ CollatzGaussEulerAssault.cycleOdds n k - 2 ^ CollatzGaussEulerAssault.cycleOdds n k) * 2 ^ k
+CollatzGaussEulerAssault.collatz_master_theorem_24 (hnontrapping : CollatzGaussEulerAssault.FiniteSupportNonTrapping)
+  (hwindow : CollatzGaussEulerAssault.NoCompensatedDropWindow) (n : ℕ) : 1 ≤ n → CollatzGaussEulerAssault.ReachesOne n
+CollatzGaussEulerAssault.tower24_reachesOne_of_pos_of_le_4096 {n : ℕ} (hn : 1 ≤ n) (hmax : n ≤ 4096) :
+  CollatzGaussEulerAssault.ReachesOne n
+CollatzGaussEulerAssault.tower24_minimalCounterexample_range_and_size {n : ℕ}
+  (hmin : CollatzGaussEulerAssault.IsMinimalCounterexample n) : 4097 ≤ n ∧ 13 ≤ n.size
+CollatzGaussEulerAssault.reachesOneWithin24_150_of_pos_of_le_4096 {n : ℕ} (hn : 1 ≤ n) (hmax : n ≤ 4096) :
+  CollatzGaussEulerAssault.ReachesOneWithin24 n 150
+CollatzGaussEulerAssault.no_minimalCounterexample_24 (hnontrapping : CollatzGaussEulerAssault.FiniteSupportNonTrapping)
+  (hwindow : CollatzGaussEulerAssault.NoCompensatedDropWindow) :
+  ¬∃ n, CollatzGaussEulerAssault.IsMinimalCounterexample n
+CollatzGaussEulerAssault.acceleratedOrbit_two_pow_add_sub_one (j r : ℕ) :
+  CollatzGaussEulerAssault.acceleratedOrbit (2 ^ (j + r) - 1) j = 3 ^ j * 2 ^ r - 1
+CollatzGaussEulerAssault.uniform_acceleratedOrbit_two_pow_sub_one {k j : ℕ} (hj : j ≤ k) :
+  CollatzGaussEulerAssault.acceleratedOrbit (2 ^ k - 1) j = 3 ^ j * 2 ^ (k - j) - 1
+CollatzGaussEulerAssault.parityWord_two_pow_sub_one (k : ℕ) :
+  CollatzGaussEulerAssault.parityWord (2 ^ k - 1) k = List.replicate k true
+CollatzGaussEulerAssault.odd_three_pow_mul_two_pow_succ_sub_one (j r : ℕ) : Odd (3 ^ j * 2 ^ (r + 1) - 1)
+CollatzGaussEulerAssault.nonCompensationCritical (w : List Bool) : ℕ
+CollatzGaussEulerAssault.wordCorrection_lt_gap_mul_iff_nonCompensationCritical_le (w : List Bool) (n : ℕ)
+  (hgap : 0 < 2 ^ w.length - 3 ^ List.count true w) :
+  CollatzGaussEulerAssault.wordCorrection w < (2 ^ w.length - 3 ^ List.count true w) * n ↔
+    CollatzGaussEulerAssault.nonCompensationCritical w ≤ n
+CollatzGaussEulerAssault.maxWordMetrics_12 : CollatzGaussEulerAssault.maxWordMetrics 12 = (65888, 35)
+CollatzGaussEulerAssault.wordCorrection_snoc (w : List Bool) (b : Bool) :
+  CollatzGaussEulerAssault.wordCorrection (w ++ [b]) =
+    if b = true then 3 * CollatzGaussEulerAssault.wordCorrection w + 2 ^ w.length
+    else CollatzGaussEulerAssault.wordCorrection w
+CollatzGaussEulerAssault.audit_critical_formula_k3_false : ¬3 ^ 2 ^ (3 - 3) ≡ 1 + 2 ^ (3 - 1) [MOD 2 ^ 3]
+CollatzGaussEulerAssault.audit_full_order_factor_same_modulus_k4_false : ¬3 ^ 2 ^ (4 - 2) ≡ 1 + 2 ^ (4 - 1) [MOD 2 ^ 4]
+CollatzGaussEulerAssault.audit_shifted_critical_factor_k3 : 3 ^ 2 ^ (3 - 2) ≡ 1 + 2 ^ 3 [MOD 2 ^ (3 + 1)]
+CollatzGaussEulerAssault.audit_gauss_true_false_residue :
+  CollatzGaussEulerAssault.gaussCanonicalResidue [true, false] = 1
+CollatzGaussEulerAssault.audit_gauss_true_false_snoc_false :
+  CollatzGaussEulerAssault.gaussCanonicalResidue [true, false, false] = 5
+CollatzGaussEulerAssault.audit_gauss_true_false_snoc_true :
+  CollatzGaussEulerAssault.gaussCanonicalResidue [true, false, true] = 1
+CollatzGaussEulerAssault.audit_all_true_residue_k3 :
+  CollatzGaussEulerAssault.gaussCanonicalResidue [true, true, true] = 7
+CollatzGaussEulerAssault.audit_all_true_escape_weakening_k_eq_L :
+  Nat.size 3 = 2 ∧ CollatzGaussEulerAssault.parityWord 3 2 = [true, true]
+CollatzGaussEulerAssault.audit_euler_band_requires_nonDrop :
+  Nat.size 4097 = 13 ∧
+    CollatzGaussEulerAssault.cycleOdds 4097 2 = 1 ∧
+      CollatzGaussEulerAssault.cycleCorrection 4097 2 = 1 ∧
+        3 ^ CollatzGaussEulerAssault.cycleOdds 4097 2 < 2 ^ 2 ∧
+          CollatzGaussEulerAssault.acceleratedOrbit 4097 2 < 4097 ∧
+            (3 ^ CollatzGaussEulerAssault.cycleOdds 4097 2 - 2 ^ CollatzGaussEulerAssault.cycleOdds 4097 2) * 2 ^ 2 <
+              (2 ^ 2 - 3 ^ CollatzGaussEulerAssault.cycleOdds 4097 2) *
+                2 ^ (13 - 1 + CollatzGaussEulerAssault.cycleOdds 4097 2)
+CollatzGaussEulerAssault.audit_even_tail_band_requires_nonDrop :
+  Nat.size 4097 = 13 ∧
+    CollatzGaussEulerAssault.cycleOdds 4097 1 = 1 ∧
+      CollatzGaussEulerAssault.cycleCorrection 4097 1 = 1 ∧
+        Even (CollatzGaussEulerAssault.acceleratedOrbit 4097 1) ∧
+          CollatzGaussEulerAssault.acceleratedOrbit 4097 2 < 4097 ∧
+            (3 ^ CollatzGaussEulerAssault.cycleOdds 4097 1 - 2 ^ CollatzGaussEulerAssault.cycleOdds 4097 1) * 2 ^ 1 <
+              (2 ^ (1 + 1) - 3 ^ CollatzGaussEulerAssault.cycleOdds 4097 1) *
+                2 ^ (13 - 1 + CollatzGaussEulerAssault.cycleOdds 4097 1)
+CollatzGaussEulerAssault.three_pow_coprime_two_pow (S k : ℕ) : (3 ^ S).Coprime (2 ^ k)

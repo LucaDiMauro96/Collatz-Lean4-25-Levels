@@ -1,0 +1,8 @@
+{
+  "canonical_reaching_certificates": 126,
+  "closed_models": 1296,
+  "lean_sha256": "c0f07e2d786ea2dce2a1784dfe3b495a6f7e6f8ba9034634fbe65d6160827cb7",
+  "models_with_nonreach": 864,
+  "output": "minimal_audit.json",
+  "tail_identity_checks": 6929
+}

@@ -1,0 +1,1146 @@
+[
+  {
+    "kind": "def",
+    "name": "acceleratedStep"
+  },
+  {
+    "kind": "def",
+    "name": "acceleratedOrbit"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_succ"
+  },
+  {
+    "kind": "def",
+    "name": "cycleOdds"
+  },
+  {
+    "kind": "def",
+    "name": "cycleCorrection"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_le"
+  },
+  {
+    "kind": "theorem",
+    "name": "two_mul_acceleratedStep"
+  },
+  {
+    "kind": "theorem",
+    "name": "affine_identity"
+  },
+  {
+    "kind": "theorem",
+    "name": "correctionCap_odd"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_le"
+  },
+  {
+    "kind": "theorem",
+    "name": "affine_shell_inequality"
+  },
+  {
+    "kind": "theorem",
+    "name": "quasiRebel_inequality_of_size"
+  },
+  {
+    "kind": "def",
+    "name": "residue"
+  },
+  {
+    "kind": "theorem",
+    "name": "residue_val_of_lt"
+  },
+  {
+    "kind": "def",
+    "name": "FiniteSupportShell"
+  },
+  {
+    "kind": "theorem",
+    "name": "mem_FiniteSupportShell"
+  },
+  {
+    "kind": "theorem",
+    "name": "FiniteSupportShell_zero"
+  },
+  {
+    "kind": "def",
+    "name": "QuasiRebelSet"
+  },
+  {
+    "kind": "theorem",
+    "name": "mem_QuasiRebelSet"
+  },
+  {
+    "kind": "def",
+    "name": "RebelSet"
+  },
+  {
+    "kind": "theorem",
+    "name": "mem_RebelSet"
+  },
+  {
+    "kind": "theorem",
+    "name": "size_bounds"
+  },
+  {
+    "kind": "theorem",
+    "name": "size_lt_two_pow"
+  },
+  {
+    "kind": "theorem",
+    "name": "residue_mem_FiniteSupportShell"
+  },
+  {
+    "kind": "theorem",
+    "name": "residue_mem_shell_inter_QuasiRebelSet"
+  },
+  {
+    "kind": "theorem",
+    "name": "residue_mem_shell_inter_RebelSet"
+  },
+  {
+    "kind": "theorem",
+    "name": "two_pow_mul_orbit_eq_three_pow_mul_add_correction"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_bound"
+  },
+  {
+    "kind": "theorem",
+    "name": "quasiRebel_not_rebel_example"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_succ_apply"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_one"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_add"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_of_even"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_of_odd"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_pos"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_pos"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_one"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_two"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_zero_start"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_two_one"
+  },
+  {
+    "kind": "def",
+    "name": "ReachesOne"
+  },
+  {
+    "kind": "def",
+    "name": "NeverReachesOne"
+  },
+  {
+    "kind": "theorem",
+    "name": "reachesOne_iff_exists"
+  },
+  {
+    "kind": "theorem",
+    "name": "neverReachesOne_iff_forall_orbit_ne_one"
+  },
+  {
+    "kind": "theorem",
+    "name": "neverReachesOne_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "reachesOne_of_orbit_eq_one"
+  },
+  {
+    "kind": "theorem",
+    "name": "reachesOne_of_tail"
+  },
+  {
+    "kind": "theorem",
+    "name": "neverReachesOne_tail"
+  },
+  {
+    "kind": "theorem",
+    "name": "neverReachesOne_of_orbit_eq"
+  },
+  {
+    "kind": "theorem",
+    "name": "reachesOne_one"
+  },
+  {
+    "kind": "theorem",
+    "name": "reachesOne_two"
+  },
+  {
+    "kind": "theorem",
+    "name": "reachesOne_step"
+  },
+  {
+    "kind": "theorem",
+    "name": "reachesOne_orbit"
+  },
+  {
+    "kind": "theorem",
+    "name": "reachesOne_tail_iff"
+  },
+  {
+    "kind": "theorem",
+    "name": "neverReachesOne_tail_iff"
+  },
+  {
+    "kind": "theorem",
+    "name": "reachesOne_of_orbit_eq_two"
+  },
+  {
+    "kind": "theorem",
+    "name": "reachesOne_of_orbit_eq_one_or_two"
+  },
+  {
+    "kind": "theorem",
+    "name": "reachesOne_of_orbit_lt_three"
+  },
+  {
+    "kind": "theorem",
+    "name": "exists_pos_orbit_lt_of_reachesOne"
+  },
+  {
+    "kind": "theorem",
+    "name": "neverReachesOne_of_forall_le_orbit"
+  },
+  {
+    "kind": "def",
+    "name": "NonreachingFromThree"
+  },
+  {
+    "kind": "theorem",
+    "name": "minimalNonreaching_spec"
+  },
+  {
+    "kind": "theorem",
+    "name": "minimalNonreaching_three_le"
+  },
+  {
+    "kind": "theorem",
+    "name": "minimalNonreaching_neverReachesOne"
+  },
+  {
+    "kind": "theorem",
+    "name": "not_nonreachingFromThree_of_lt_minimal"
+  },
+  {
+    "kind": "theorem",
+    "name": "minimalNonreaching_le_of_nonreaching"
+  },
+  {
+    "kind": "theorem",
+    "name": "minimalNonreaching_le_orbit"
+  },
+  {
+    "kind": "theorem",
+    "name": "reachesOne_of_lt_minimalNonreaching"
+  },
+  {
+    "kind": "def",
+    "name": "IsMinimalCounterexample"
+  },
+  {
+    "kind": "theorem",
+    "name": "minimalNonreaching_isMinimalCounterexample"
+  },
+  {
+    "kind": "theorem",
+    "name": "exists_minimalCounterexample_of_nonreaching"
+  },
+  {
+    "kind": "theorem",
+    "name": "two_le_size_of_three_le"
+  },
+  {
+    "kind": "theorem",
+    "name": "two_le_size_minimalNonreaching"
+  },
+  {
+    "kind": "theorem",
+    "name": "minimalNonreaching_mem_shell_inter_QuasiRebelSet"
+  },
+  {
+    "kind": "theorem",
+    "name": "minimalNonreaching_mem_shell_inter_RebelSet"
+  },
+  {
+    "kind": "def",
+    "name": "FiniteSupportSet"
+  },
+  {
+    "kind": "def",
+    "name": "canonicalProjection"
+  },
+  {
+    "kind": "theorem",
+    "name": "mem_finiteSupportSet"
+  },
+  {
+    "kind": "theorem",
+    "name": "mem_finiteSupportShell"
+  },
+  {
+    "kind": "theorem",
+    "name": "canonicalProjection_val"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupportSet_mono"
+  },
+  {
+    "kind": "theorem",
+    "name": "card_finiteSupportSet"
+  },
+  {
+    "kind": "theorem",
+    "name": "mem_finiteSupportSet_iff_testBit"
+  },
+  {
+    "kind": "theorem",
+    "name": "mem_finiteSupportSet_iff_testBit_lt"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupportShell_eq_sdiff"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupportShell_subset_support"
+  },
+  {
+    "kind": "theorem",
+    "name": "card_finiteSupportShell"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupportShell_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "card_finiteSupportShell_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "mem_finiteSupportShell_iff_testBit"
+  },
+  {
+    "kind": "theorem",
+    "name": "size_eq_lower_bound"
+  },
+  {
+    "kind": "theorem",
+    "name": "size_eq_upper_bound"
+  },
+  {
+    "kind": "theorem",
+    "name": "size_eq_bounds"
+  },
+  {
+    "kind": "theorem",
+    "name": "canonicalProjection_val_of_size_eq"
+  },
+  {
+    "kind": "theorem",
+    "name": "canonicalProjection_mem_finiteSupportSet"
+  },
+  {
+    "kind": "theorem",
+    "name": "canonicalProjection_mem_finiteSupportShell"
+  },
+  {
+    "kind": "theorem",
+    "name": "mem_finiteSupportShell_iff_size_eq"
+  },
+  {
+    "kind": "theorem",
+    "name": "mem_finiteSupportShell_size"
+  },
+  {
+    "kind": "theorem",
+    "name": "notMem_finiteSupportShell_of_val_eq_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "exists_unique_finiteSupportShell"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupportShell_disjoint"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupportShells_pairwiseDisjoint"
+  },
+  {
+    "kind": "theorem",
+    "name": "biUnion_finiteSupportShell_eq_erase_of_val_eq_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupportSet_self"
+  },
+  {
+    "kind": "theorem",
+    "name": "card_finiteSupportSet_eq_one_add_sum_shell"
+  },
+  {
+    "kind": "theorem",
+    "name": "two_pow_eq_one_add_sum_shell_card"
+  },
+  {
+    "kind": "theorem",
+    "name": "card_filter_biUnion"
+  },
+  {
+    "kind": "theorem",
+    "name": "card_filter_univ_eq_ite_add_card_filter_erase"
+  },
+  {
+    "kind": "theorem",
+    "name": "card_filter_univ_eq_ite_add_sum_card_filter"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_zero_input_count"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_zero_input_count"
+  },
+  {
+    "kind": "theorem",
+    "name": "zero_residue_mem_RebelSet_iff"
+  },
+  {
+    "kind": "theorem",
+    "name": "zero_residue_not_mem_RebelSet"
+  },
+  {
+    "kind": "theorem",
+    "name": "zero_rebel_ite"
+  },
+  {
+    "kind": "def",
+    "name": "RebelCount"
+  },
+  {
+    "kind": "theorem",
+    "name": "RebelCount_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupportShell_inter_RebelSet_eq_filter"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebelCount_decomposition_of_shell_partition"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebelCount_decomposition_of_shell_partition_of_pos"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebelCount_decomposition_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupportShell_pairwiseDisjoint_Icc"
+  },
+  {
+    "kind": "theorem",
+    "name": "finiteSupportShell_biUnion_Icc"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebelCount_decomposition"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebelCount_decomposition_of_pos"
+  },
+  {
+    "kind": "def",
+    "name": "shellRebelNatCount"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_eq_natCount"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_1_1"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_1_2"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_2_2"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_1_3"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_2_3"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_3_3"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_1_4"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_2_4"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_3_4"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_4_4"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_1_5"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_2_5"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_3_5"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_4_5"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_5_5"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_1_6"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_2_6"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_3_6"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_4_6"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_5_6"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_6_6"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_1_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_2_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_3_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_4_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_5_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_6_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_7_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_1_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_2_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_3_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_4_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_5_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_6_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_7_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_8_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_1_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_2_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_3_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_4_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_5_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_6_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_7_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_8_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_9_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_1_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_2_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_3_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_4_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_5_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_6_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_7_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_8_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_9_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_10_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_1_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_2_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_3_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_4_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_5_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_6_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_7_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_8_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_9_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_10_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_11_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_1_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_2_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_3_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_4_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_5_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_6_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_7_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_8_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_9_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_10_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_11_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebelNatCount_12_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_1_1"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_1_2"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_2_2"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_1_3"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_2_3"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_3_3"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_1_4"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_2_4"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_3_4"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_4_4"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_1_5"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_2_5"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_3_5"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_4_5"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_5_5"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_1_6"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_2_6"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_3_6"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_4_6"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_5_6"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_6_6"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_1_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_2_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_3_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_4_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_5_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_6_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_7_7"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_1_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_2_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_3_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_4_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_5_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_6_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_7_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_8_8"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_1_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_2_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_3_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_4_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_5_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_6_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_7_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_8_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_9_9"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_1_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_2_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_3_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_4_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_5_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_6_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_7_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_8_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_9_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_10_10"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_1_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_2_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_3_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_4_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_5_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_6_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_7_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_8_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_9_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_10_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_11_11"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_1_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_2_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_3_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_4_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_5_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_6_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_7_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_8_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_9_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_10_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_11_12"
+  },
+  {
+    "kind": "theorem",
+    "name": "shellRebel_inter_card_cert_12_12"
+  }
+]

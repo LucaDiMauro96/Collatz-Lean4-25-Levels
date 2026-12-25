@@ -1,0 +1,2 @@
+'finite_c13_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=6.94 MAXRSS_KB=6874260 EXIT=0

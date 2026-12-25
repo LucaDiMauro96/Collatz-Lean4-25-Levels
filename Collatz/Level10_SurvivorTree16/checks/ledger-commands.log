@@ -1,0 +1,4 @@
+PROVED #26. The argument was checked by: lean, model.
+  lean: PASS: build diretta e completa 8731 job, audit reale 548/548 solo assiomi standard
+  compute: PASS: ricalcolo completo e casi di bordo 0/1/2 confermano il cutoff minimo esistenziale 2
+  model: PASS: revisione indipendente e Probe per cutoff 2 e converse tree/literal; nessun gap

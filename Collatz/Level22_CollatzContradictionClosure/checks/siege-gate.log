@@ -1,0 +1,4 @@
+PROVED #9. The argument was checked by: lean, model.
+  lean: PASS: build diretta, lake env lean e lake build Collatz, 383/383 assiomi standard, 40/40 controlli e audit dei quantificatori
+  compute: PASS: 4096 tempi ri-calcolati due volte, 78 tabelle Gauss, soglie sharp e audit integrato; nessuna consistenza globale inferita
+  model: PASS: revisore indipendente m8 sulla clean proof e sul sorgente installato; nessun gap, entrambe le frontiere OPEN

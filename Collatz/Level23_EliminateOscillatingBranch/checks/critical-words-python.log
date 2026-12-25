@@ -1,0 +1,15 @@
+depth  0: words=   1, nonrebel=   0, maxC=     0, maxCritical=  0
+depth  1: words=   2, nonrebel=   1, maxC=     0, maxCritical=  1
+depth  2: words=   4, nonrebel=   3, maxC=     2, maxCritical=  3
+depth  3: words=   8, nonrebel=   4, maxC=     4, maxCritical=  1
+depth  4: words=  16, nonrebel=  11, maxC=    20, maxCritical=  3
+depth  5: words=  32, nonrebel=  26, maxC=    76, maxCritical= 16
+depth  6: words=  64, nonrebel=  42, maxC=   152, maxCritical=  5
+depth  7: words= 128, nonrebel=  99, maxC=   520, maxCritical= 12
+depth  8: words= 256, nonrebel= 219, maxC=  1688, maxCritical=130
+depth  9: words= 512, nonrebel= 382, maxC=  3376, maxCritical= 13
+depth 10: words=1024, nonrebel= 848, maxC= 10640, maxCritical= 37
+depth 11: words=2048, nonrebel=1486, maxC= 21280, maxCritical= 17
+depth 12: words=4096, nonrebel=3302, maxC= 65888, maxCritical= 35
+PASS: 8191 words, 6423 non-rebel words, 8191 weighted-sum checks, 226774 threshold checks, 13 certificates
+wrote audit_results.json

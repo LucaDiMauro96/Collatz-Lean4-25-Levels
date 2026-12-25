@@ -1,0 +1,841 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CHAPTER 7 --- Non-triviality of the theory: the parity counterexample
+% ============================================================
+\chapter{Non-Triviality of the Theory: the Parity Counterexample ($\ell=1/2$)}
+\label{ch:parita}
+
+\begin{intuizione}[The pendulum of parity]
+Imagine a pendulum oscillating between two positions, ``true'' and ``false''. Every time a real is added to the model, the pendulum changes position; every time none is added, it stays where it is. If reals are added infinitely many times, the pendulum oscillates forever: it never stops at either ``true'' or ``false''. But its \emph{time mean} can be perfectly well defined: if the pendulum spends half of the time in each position, the frequency is $1/2$. This is the content of Chapter~7: to construct a statement that behaves like the pendulum, to prove that it oscillates infinitely many times along every trajectory with infinitely many real-adding steps, and to compute exactly its frequency along the identity trajectory. Parity is the counterexample that saves $\Delta$-Logic from triviality: without it, the dynamical trichotomy would reduce to a dichotomy, and every statement would be $\Delta$-true or $\Delta$-false.
+\end{intuizione}
+
+\noindent
+Chapter~6 proved that $\CH$ is $\Delta$-false almost everywhere under structural hypotheses. Chapter~7 answers a complementary question: does the intermediate case $0<\ell<1$ really exist? If it did not exist, $\Delta$-Logic would be a theory in which every statement has frequency $0$ or $1$, and the notion of ``asymptotic indeterminacy'' would be empty. The questions of the chapter are:
+\begin{enumerate}
+  \item why a counterexample to the dichotomy is needed, and what a trivial theory would be (\S\ref{sec:perche-controesempio})?
+  \item how the parity statement is constructed (\leanid{DeltaLogic.ParityCounterexample}, \leanid{parityFormula}) and how the number of reals added up to step $n$ is counted (\S\ref{sec:costruzione-parita})?
+  \item why parity oscillates infinitely many times along every trajectory with infinitely many real steps (\leanid{infinite_flips_of_infinitely_many_reals}) and why it never stabilises (\S\ref{sec:oscillazione})?
+  \item how the Cesàro frequency along the identity trajectory $T_n=n$ is computed exactly, and why it equals $1/2$ (\leanid{parity_traj_freq}) (\S\ref{sec:frequenza-mezzo})?
+  \item what the four comparison models of the roadmap are (\leanid{Step4_CountermodelsRoadmap}) and what they separate (\S\ref{sec:quattro-modelli})?
+\end{enumerate}
+
+The chapter is lighter than the preceding ones from the point of view of tools --- it uses neither measure theory nor Birkhoff's theorem --- but it is decisive from the conceptual point of view. Parity is the witness that intermediate frequency is not an artefact: it is a phenomenon that can be built by hand, with a counter and a bit.
+
+% ------------------------------------------------------------
+\section{Why a counterexample is needed}
+\label{sec:perche-controesempio}
+
+\subsection{The risk of a trivial dichotomy}
+
+The dynamical trichotomy of Chapter~5 says that, for almost every trajectory, the frequency of a statement is $0$, $1$, or a strictly intermediate value. Birkhoff's theorem guarantees that the limit exists; the trichotomy of real numbers says that it is either $0$, or $1$, or something else. If there were no statements with intermediate frequency, the trichotomy would reduce to a dichotomy:
+\[
+  \forall \varphi,\quad \leanid{AETrajectoryProp}(\Delta\mathrm{True}\ \varphi)\ \vee\ \leanid{AETrajectoryProp}(\Delta\mathrm{False}\ \varphi).
+\]
+In such a theory, every statement would be asymptotically true or asymptotically false; the notion of indeterminacy would be empty, and $\Delta$-Logic would be a two-valued logic disguised as a dynamic logic.
+
+\begin{intuizione}[What the theory would lose]
+\label{int:cosa-perderebbe}
+If every statement had frequency $0$ or $1$, there would be no way to distinguish between:
+\begin{itemize}
+  \item a statement that oscillates forever, like parity;
+  \item a statement that stabilises after a transient;
+  \item a statement that has intermediate frequency for more complex reasons.
+\end{itemize}
+The classification of Chapter~4 (robust, inhibited, fragile, emergent, oscillating) would lose its last category. The trichotomy of Chapter~5 would become a dichotomy. The theory would still be consistent, but poor: it would not account for the fact that a statement can be true in some models and false in others, without stabilising. The parity counterexample shows that this intermediate case is real and computable.
+\end{intuizione}
+
+\subsection{Why parity}
+
+Parity is the most natural candidate for an infinite oscillation: it is a bit that flips at every ``useful'' step and stays still at the others. It does not depend on $\CH$, on cardinals or on forcing: it is a simple counter modulo $2$. This is why it is a perfect testing ground: if parity could not produce an intermediate frequency, no more complex statement could do so; if it succeeds, the theory has its counterexample.
+
+\begin{intuizione}[The counter modulo 2]
+\label{int:contatore-mod2}
+Imagine a counter that starts at $0$ and increases by $1$ every time a real is added. Parity is the assertion ``the counter is odd''. If reals are added infinitely many times, the counter grows without bound and its parity alternates infinitely many times: $0,1,0,1,\dots$ if all steps are real, or with pauses if some steps add no reals. The frequency with which parity is true depends on how many real steps there are on average: if one step out of two adds a real, the frequency is $1/2$; if all steps add reals, the parity of the counter coincides with the parity of time, and the frequency is still $1/2$.
+\end{intuizione}
+
+\begin{intuizione}[Why it is not an example of $\CH$]
+\label{int:non-ch}
+Parity is not the Continuum Hypothesis: it is a purely combinatorial statement about the number of steps that add reals. Its interest is methodological: it shows that the framework admits statements with intermediate frequency, independently of $\CH$. Chapter~6 showed that $\CH$ is $\Delta$-false under structural hypotheses; Chapter~7 shows that the intermediate case is not forbidden in general. Together, the two chapters give a complete picture: some statements are $\Delta$-false almost everywhere (like $\CH$ under the hypotheses of Chapter~6), others can be indeterminate (like parity).
+\end{intuizione}
+% ------------------------------------------------------------
+\section{The construction of the parity statement}
+\label{sec:costruzione-parita}
+
+\subsection{The sequence of real-adding steps}
+
+Let us start by abstracting from the trajectory: what matters for parity is knowing, at each step $k$, whether at least one real has been added.
+
+\begin{definizione}[Sequence of real-adding steps]
+\label{def:realstepseq}
+A \emph{real-step sequence} is a function
+\[
+  r:\N\to\mathrm{Bool}.
+\]
+We write $r(k)=\texttt{true}$ if at step $k$ at least one real is added, and $r(k)=\texttt{false}$ otherwise. In Lean:
+\[
+  \leanid{RealStepSeq}:=\N\to\mathrm{Bool}.
+\]
+Given a trajectory $T$ in a symbolic multiverse, the induced sequence is
+\[
+  r_T(k):=\leanid{decide}\bigl(\leanid{AddsReal}\ T_k\ T_{k+1}\bigr).
+\]
+\end{definizione}
+
+\begin{intuizione}[Why a Boolean sequence]
+\label{int:sequenza-booleana}
+The sequence $r$ is the minimal information needed for parity: we are not interested in \emph{how many} reals are added at each step, but only in \emph{whether} at least one is added. In a Cohen forcing, for example, every step that adds a real adds a new subset of $\omega$; the sequence $r$ records only the presence or absence of the jump. In the model $\N$, where $\leanid{AddsReal}(m,n)\iff m<n$, every step of the identity trajectory has $r(k)=\texttt{true}$; in a trajectory that sometimes jumps and sometimes stays still, $r$ has some $\texttt{false}$'s.
+\end{intuizione}
+
+\begin{definizione}[Counting the reals]
+\label{def:realcount}
+For a sequence $r$ and a step $n\in\N$, the \emph{count of reals added up to $n$} is
+\[
+  \leanid{realCount}\ r\ n
+  :=\bigl|\{k\in\{0,\dots,n-1\}:r(k)=\texttt{true}\}\bigr|.
+\]
+In Lean:
+\[
+  \leanid{realCount}\ r\ n
+  =\bigl(\leanid{Finset.range}\ n\bigr).\leanid{filter}\ (\lambda k.\ r\ k=\texttt{true})\bigr|.\leanid{card}.
+\]
+The count ignores the steps $k\ge n$: it is a partial sum, exactly like $S_T(\varphi,N)$ of Chapter~4.
+\end{definizione}
+
+\begin{definizione}[Parity formula]
+\label{def:parityformula}
+The \emph{parity formula} at step $n$ is
+\[
+  \leanid{parityFormula}\ r\ n
+  :=\leanid{decide}\bigl(\mathrm{Odd}(\leanid{realCount}\ r\ n)\bigr).
+\]
+It is a Boolean value: $\texttt{true}$ if the number of reals added up to $n$ is odd, $\texttt{false}$ if it is even.
+\end{definizione}
+
+\begin{intuizione}[Parity as a predicate on the count]
+\label{int:parita-predicato}
+The formula $\leanid{parityFormula}\ r\ n$ is the Boolean version of the statement
+\[
+  \text{``il numero di reali aggiunti fino al passo }n\text{ è dispari''}.
+\]
+The choice of $\texttt{decide}$ is technical: it turns the proposition $\mathrm{Odd}(\leanid{realCount}\ r\ n)$ into a Boolean, so that the real evaluation $\leanid{evalReal}$ can be applied and frequencies can be computed. In mathematics, we can simply write $\varphi_{\mathrm{par}}(T_n)\iff \mathrm{Odd}(\leanid{realCount}\ r_T\ n)$.
+\end{intuizione}
+
+\begin{leanbox}[\leanid{RealStepSeq}, \leanid{realCount}, \leanid{parityFormula}]
+\label{lean:parity-def}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic.ParityCounterexample}:
+\begin{lstlisting}
+public abbrev RealStepSeq := Nat → Bool
+
+public def realCount (r : RealStepSeq) (n : Nat) : Nat :=
+  ((Finset.range n).filter (fun k => r k = true)).card
+
+public def parityFormula (r : RealStepSeq) (n : Nat) : Bool :=
+  decide (Odd (realCount r n))
+\end{lstlisting}
+The definition of \leanid{realCount} uses \leanid{Finset.range n}, the set $\{0,\dots,n-1\}$, and \leanid{Finset.filter} to keep only the steps with $r(k)=\texttt{true}$; \leanid{card} counts their elements. The definition of \leanid{parityFormula} applies \leanid{decide} to the predicate \leanid{Odd} of the count.
+\end{leanbox}
+
+\subsection{How the count changes at each step}
+
+The two following propositions are the basis of the whole chapter: they say how the count and parity change when passing from $n$ to $n+1$.
+
+\begin{proposizione}[Count and non-real-adding step]
+\label{prop:realcount-false}
+For every $r:\leanid{RealStepSeq}$ and every $n\in\N$, if $r(n)=\texttt{false}$, then
+\[
+  \leanid{realCount}\ r\ (n+1)=\leanid{realCount}\ r\ n.
+\]
+\end{proposizione}
+
+\begin{proof}
+The count up to $n+1$ is the count up to $n$ plus the contribution of step $n$. Since $r(n)=\texttt{false}$, step $n$ is not filtered, hence its contribution is $0$. Formally:
+\begin{align*}
+  \leanid{realCount}\ r\ (n+1)
+  &=\bigl|\{k<n:r(k)=\texttt{true}\}\cup\{n:r(n)=\texttt{true}\}\bigr|\\
+  &=\bigl|\{k<n:r(k)=\texttt{true}\}\bigr|=\leanid{realCount}\ r\ n.
+\end{align*}
+\end{proof}
+
+\begin{proposizione}[Count and real-adding step]
+\label{prop:realcount-true}
+For every $r:\leanid{RealStepSeq}$ and every $n\in\N$, if $r(n)=\texttt{true}$, then
+\[
+  \leanid{realCount}\ r\ (n+1)=\leanid{realCount}\ r\ n+1.
+\]
+\end{proposizione}
+
+\begin{proof}
+Step $n$ does not belong to $\{0,\dots,n-1\}$, hence a new element is added to the filter:
+\[
+  \leanid{realCount}\ r\ (n+1)
+  =\bigl|\{k<n:r(k)=\texttt{true}\}\cup\{n\}\bigr|
+  =\leanid{realCount}\ r\ n+1.
+\]
+\end{proof}
+
+\begin{leanboxlong}[\leanid{realCount_succ_of_false} and \leanid{realCount_succ_of_true}]
+\label{lean:realcount-succ}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic.ParityCounterexample}:
+\begin{lstlisting}
+lemma realCount_succ_of_false (r : RealStepSeq) {n : Nat} (h : r n = false) :
+    realCount r (n + 1) = realCount r n := by
+  simp only [realCount, Finset.range_add_one, Finset.filter_insert]
+  have hnot : ¬ (r n = true) := by simp [h]
+  simp [hnot]
+
+lemma realCount_succ_of_true (r : RealStepSeq) {n : Nat} (h : r n = true) :
+    realCount r (n + 1) = realCount r n + 1 := by
+  simp only [realCount, Finset.range_add_one, Finset.filter_insert]
+  have hmem : n ∉ (Finset.range n).filter (fun k => r k = true) := by
+    simp
+  simp [h, Finset.card_insert_of_notMem hmem]
+\end{lstlisting}
+The two proofs are applications of \leanid{Finset.range_add_one} (which writes $\{0,\dots,n\}$ as $\{0,\dots,n-1\}\cup\{n\}$) and of \leanid{Finset.filter_insert}. In the \leanid{true} case one uses \leanid{Finset.card_insert_of_notMem} to count the new element.
+\end{leanboxlong}
+
+\subsection{Parity flips at every real-adding step}
+
+\begin{proposizione}[Parity unchanged without a real]
+\label{prop:parity-false}
+For every $r$ and $n$, if $r(n)=\texttt{false}$, then
+\[
+  \leanid{parityFormula}\ r\ (n+1)=\leanid{parityFormula}\ r\ n.
+\]
+\end{proposizione}
+
+\begin{proof}
+By proposition~\ref{prop:realcount-false}, the count does not change; its parity, being a function of the count, does not change.
+\end{proof}
+
+\begin{proposizione}[Parity flipped by a real]
+\label{prop:parity-true}
+For every $r$ and $n$, if $r(n)=\texttt{true}$, then
+\[
+  \leanid{parityFormula}\ r\ (n+1)=\neg\bigl(\leanid{parityFormula}\ r\ n\bigr).
+\]
+\end{proposizione}
+
+\begin{proof}
+By proposition~\ref{prop:realcount-true}, the count increases by $1$. If $\leanid{realCount}\ r\ n$ is odd, then $\leanid{realCount}\ r\ n+1$ is even; if it is even, then $\leanid{realCount}\ r\ n+1$ is odd. In both cases parity flips. In Lean, the proof distinguishes the two cases with \leanid{cases hOdd : decide (Odd (realCount r n))} and uses \leanid{Nat.not_odd_iff_even} and \leanid{Nat.even_add_one}/$\leanid{odd_add_one}$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{parityFormula_succ_of_false} and \leanid{parityFormula_succ_of_true}]
+\label{lean:parity-succ}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic.ParityCounterexample}:
+\begin{lstlisting}
+lemma parityFormula_succ_of_false (r : RealStepSeq) {n : Nat} (h : r n = false) :
+    parityFormula r (n + 1) = parityFormula r n := by
+  simp [parityFormula, realCount_succ_of_false r h]
+
+lemma parityFormula_succ_of_true (r : RealStepSeq) {n : Nat} (h : r n = true) :
+    parityFormula r (n + 1) = !(parityFormula r n) := by
+  simp only [parityFormula, realCount_succ_of_true r h]
+  cases hOdd : decide (Odd (realCount r n)) with
+  | true =>
+    have hO : Odd (realCount r n) := of_decide_eq_true hOdd
+    have hE : Even (realCount r n + 1) := hO.add_one
+    have hNotOdd : ¬ Odd (realCount r n + 1) := Nat.not_odd_iff_even.mpr hE
+    simp [hNotOdd]
+  | false =>
+    have hNotO : ¬ Odd (realCount r n) := of_decide_eq_false hOdd
+    have hE : Even (realCount r n) := Nat.not_odd_iff_even.mp hNotO
+    have hO : Odd (realCount r n + 1) := hE.add_one
+    simp [hO]
+\end{lstlisting}
+The notation \leanid{!(parityFormula r n)} is Boolean negation. The proof analyses the two cases of the value of \leanid{decide (Odd ...)}: if the count is odd, after the addition it becomes even; if it is even, it becomes odd. It is the combinatorial heart of the chapter.
+\end{leanboxlong}
+
+\subsection{The bridge to the model of the natural numbers}
+
+In the model $\N$ of Chapter~1, the steps that add reals are those with $m<n$; the identity trajectory $T_n=n$ adds a real at every step. The abstract parity formula becomes the statement
+\[
+  \leanid{paritySentence}\ n\quad:\Longleftrightarrow\quad \mathrm{Odd}(n),
+\]
+e vale
+\begin{gather*}
+  \leanid{parityFormula}\ r\ n=\texttt{true}\\
+  \Longleftrightarrow\quad
+  \leanid{paritySentence}\ (\leanid{realCount}\ r\ n).
+\end{gather*}
+This equivalence is the lemma \leanid{parityFormula_true_iff}, in the namespace \leanid{DeltaLogic} (subspace \leanid{ParityBridge}).
+
+\begin{leanbox}[\leanid{paritySentence} and \leanid{parityFormula_true_iff}]
+\label{lean:parity-bridge}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic.ParityBridge}:
+\begin{lstlisting}
+public def paritySentence : Sentence Nat := fun n => Odd n
+
+public lemma parityFormula_true_iff (r : RealStepSeq) (n : Nat) :
+    parityFormula r n = true ↔ paritySentence (realCount r n) := by
+  simp [parityFormula, paritySentence]
+\end{lstlisting}
+The lemma is an immediate rewriting: $\leanid{parityFormula}\ r\ n=\texttt{true}$ is by definition $\leanid{decide}(\mathrm{Odd}(\leanid{realCount}\ r\ n))=\texttt{true}$, which is equivalent to $\mathrm{Odd}(\leanid{realCount}\ r\ n)$, that is, to $\leanid{paritySentence}(\leanid{realCount}\ r\ n)$.
+\end{leanbox}
+% ------------------------------------------------------------
+\section{Infinite oscillation and absence of stabilisation}
+\label{sec:oscillazione}
+
+\subsection{Infinitely many real-adding steps imply infinitely many flips}
+
+The first theorem of the chapter says that, if the steps that add reals are infinitely many, then parity flips infinitely many times. It does not matter how far apart the real steps are: provided there is one after every threshold $N$, parity changes value after that threshold.
+
+\begin{teorema}[Infinitely many flips]
+\label{thm:infinite-flips}
+Let $r:\leanid{RealStepSeq}$ and suppose that there exist infinitely many steps with $r(m)=\texttt{true}$:
+\[
+  \forall N\in\N,\ \exists m\ge N,\quad r(m)=\texttt{true}.
+\]
+Then for every $N\in\N$ there exists $m\ge N$ such that
+\[
+  \leanid{parityFormula}\ r\ (m+1)=\neg\bigl(\leanid{parityFormula}\ r\ m\bigr).
+\]
+\end{teorema}
+
+\begin{proof}
+We fix $N$. By hypothesis there exists $m\ge N$ with $r(m)=\texttt{true}$. By Proposition~\ref{prop:parity-true}, parity flips between $m$ and $m+1$:
+\[
+  \leanid{parityFormula}\ r\ (m+1)=\neg\bigl(\leanid{parityFormula}\ r\ m\bigr).
+\]
+Hence $m$ is the required index.
+\end{proof}
+
+\begin{leanbox}[\leanid{infinite_flips_of_infinitely_many_reals}]
+\label{lean:infinite-flips}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step3_ParityFormula} (and, with the same content, in \leanid{DeltaLogic.ParityCounterexample} as \leanid{flips_after}):
+\begin{lstlisting}
+lemma infinite_flips_of_infinitely_many_reals (r : RealStepSeq)
+    (hInf : ∀ N : Nat, ∃ m ≥ N, r m = true) (N : Nat) :
+    ∃ m ≥ N, parityFormula r (m + 1) = !(parityFormula r m) := by
+  obtain ⟨m, hm, hrm⟩ := hInf N
+  exact ⟨m, hm, parityFormula_succ_of_true r hrm⟩
+\end{lstlisting}
+The proof is two lines: one applies the infinitude hypothesis to $N$, obtains $m\ge N$ with $r(m)=\texttt{true}$, and uses \leanid{parityFormula_succ_of_true}. The name of the lemma reflects the content: infinitely many parity flips along the sequence.
+\end{leanbox}
+
+\begin{intuizione}[Why ``infinitely many flips'' is stronger than ``does not converge'']
+\label{int:inversioni-forti}
+Saying that a succession does not converge is a negative property: there is no limit. Saying that it has infinitely many flips is a positive and stronger property: for every threshold $N$, there is a change of value after $N$. A succession can fail to converge without having infinitely many flips (for example, it can oscillate between smaller and smaller values); parity has the sharpest form of oscillation: a bit that alternates infinitely many times. This is why parity is the ideal counterexample to the dichotomy: not only does it not stabilise, but it stubbornly changes value after every threshold.
+\end{intuizione}
+
+\subsection{Absence of eventual stabilisation}
+
+From the property of infinitely many flips it follows that parity is not eventually stable, neither at true nor at false. In mathematics, we say that a succession is \emph{eventually stable} at $b$ if there exists $N_0$ such that for every $n\ge N_0$ the value is $b$ (Chapter~4). Parity is not so for any $b$.
+
+\begin{teorema}[Parity does not stabilise]
+\label{thm:parity-not-stable}
+Let $r$ be a sequence in \leanid{RealStepSeq} with infinitely many true steps, and let $\varphi$ be the parity statement. Then:
+\[
+  \neg\,\mathrm{EventuallyStable}\ r\ \varphi\ \texttt{true},
+  \qquad
+  \neg\,\mathrm{EventuallyStable}\ r\ \varphi\ \texttt{false}.
+\]
+In words: parity stabilises neither at true nor at false.
+\end{teorema}
+
+\begin{proof}
+Suppose for contradiction that $\varphi$ is eventually stable at $b\in\{\texttt{true},\texttt{false}\}$. Then there exists $N_0$ such that
+\[
+  \leanid{parityFormula}\ r\ n=b\qquad\text{per ogni }n\ge N_0.
+\]
+By Theorem~\ref{thm:infinite-flips}, applied to $N=N_0$, there exists $m\ge N_0$ such that
+\[
+  \leanid{parityFormula}\ r\ (m+1)=\neg\bigl(\leanid{parityFormula}\ r\ m\bigr).
+\]
+But $m\ge N_0$ and $m+1\ge N_0$, hence both values are equal to $b$; the identity becomes $b=\neg b$, absurd. Hence neither stabilisation is possible.
+\end{proof}
+
+\begin{intuizione}[What ``it does not stabilise'' means in terms of frequency]
+\label{int:non-stabilizza-frequenza}
+The absence of eventual stabilisation does not prevent the frequency from existing: parity has frequency $1/2$ along the identity trajectory (Section~\ref{sec:frequenza-mezzo}). This is the central point of the chapter: eventual stabilisation is a stronger property than convergence of the frequency. A signal can oscillate forever and still have a well-defined mean. Parity is the simplest example of this phenomenon: infinite oscillation and frequency $1/2$ coexist without contradiction.
+\end{intuizione}
+
+\begin{intuizione}[The link with the notion ``$\delta(\varphi)=\infty$'']
+\label{int:delta-infinito}
+In the original project the notation $\delta(\varphi)=\infty$ is sometimes used to indicate that a formula has infinitely many flips along a trajectory, that is, that its ``stabilisation time'' is infinite. The lemma \leanid{infinite_flips_of_infinitely_many_reals} is the formalisation of this idea: for every threshold $N$, there is a flip after $N$. There is no Lean declaration called \leanid{not_eventuallyStable}; the content is captured by the flips lemma and by theorem~\ref{thm:parity-not-stable}, which is its immediate consequence.
+\end{intuizione}
+
+\subsection{A concrete witness: the alternating sequence}
+
+To be convinced that the hypothesis ``infinitely many true steps'' is not empty, the code supplies an explicit example.
+
+\begin{definizione}[Alternating sequence]
+\label{def:alternating}
+One defines
+\[
+  \leanid{alternatingSeq}:\leanid{RealStepSeq},\qquad
+  \leanid{alternatingSeq}(k):=\leanid{decide}(k\%2=0).
+\]
+Even steps add a real, odd steps do not.
+\end{definizione}
+
+\begin{proposizione}[Infinitely many true steps in the alternating sequence]
+\label{prop:alternating-inf}
+For every $N\in\N$, there exists $m\ge N$ with $\leanid{alternatingSeq}(m)=\texttt{true}$.
+\end{proposizione}
+
+\begin{proof}
+We choose $m=2N$. Then $m\ge N$ and $m$ is even, hence $m\%2=0$ and $\leanid{alternatingSeq}(m)=\leanid{decide}(0=0)=\texttt{true}$.
+\end{proof}
+
+\begin{leanbox}[\leanid{alternatingSeq} and \leanid{alternatingSeq_inf_true}]
+\label{lean:alternating}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step3_ParityFormula}:
+\begin{lstlisting}
+def alternatingSeq : RealStepSeq := fun k => decide (k % 2 = 0)
+
+lemma alternatingSeq_inf_true (N : Nat) :
+    ∃ m ≥ N, alternatingSeq (2 * m) = true := by
+  refine ⟨N, ?_, ?_⟩
+  · omega
+  · simp [alternatingSeq, Nat.mul_mod_right]
+\end{lstlisting}
+The proof chooses $m=N$ (then $2m$ is even) and uses \leanid{Nat.mul_mod_right} to show that $2m\bmod2=0$. It is an elementary witness of the hypothesis of infinitely many real steps.
+\end{leanbox}
+% ------------------------------------------------------------
+\section{The frequency of parity along the identity trajectory}
+\label{sec:frequenza-mezzo}
+
+\subsection{The model of the natural numbers and the identity trajectory}
+
+Let us return to the model $\N$ of Chapter~1:
+\[
+  \mathrm{IsGenericExtension}(m,n)\iff m\le n,
+  \qquad
+  \leanid{AddsReal}(m,n)\iff m<n.
+\]
+The identity trajectory is
+\[
+  \leanid{identityTraj}:\quad T_n=n,\qquad \leanid{step_valid}(n)=\mathrm{Nat.le\_succ}\ n.
+\]
+Along this trajectory, every step adds a real: $T_n=n<n+1=T_{n+1}$, hence
+\[
+  r_T(k)=\leanid{decide}\bigl(\leanid{AddsReal}\ T_k\ T_{k+1}\bigr)=\texttt{true}\qquad\text{per ogni }k.
+\]
+The count of reals up to $N$ is therefore
+\[
+  \leanid{realCount}\ r_T\ N
+  =\bigl|\{k<N:r_T(k)=\texttt{true}\}\bigr|
+  =|\{0,\dots,N-1\}|=N.
+\]
+The parity of the count is the parity of $N$: the parity formula, along the identity trajectory, coincides with the statement
+\[
+  \leanid{paritySentence}\ n\quad:\Longleftrightarrow\quad \mathrm{Odd}(n).
+\]
+This is the content of the lemma \leanid{parityFormula_true_iff}: $\leanid{parityFormula}\ r_T\ n=\texttt{true}\iff \mathrm{Odd}(n)$.
+
+\begin{leanbox}[\leanid{identityTraj} and \leanid{paritySentence}]
+\label{lean:identity-parity}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic.ParityBridge}:
+\begin{lstlisting}
+public abbrev identityTraj : Trajectory Nat where
+  model := fun n => n
+  step_valid := fun n => Nat.le_succ n
+
+public def paritySentence : Sentence Nat := fun n => Odd n
+
+public lemma parityFormula_true_iff (r : RealStepSeq) (n : Nat) :
+    parityFormula r n = true ↔ paritySentence (realCount r n) := by
+  simp [parityFormula, paritySentence]
+\end{lstlisting}
+The identity trajectory is the trajectory that adds one unit of real at every step; \leanid{paritySentence} is the statement ``$n$ is odd'' on the counter of reals.
+\end{leanbox}
+
+\subsection{Counting the odd numbers}
+
+To compute the frequency of parity we must count how many odd numbers there are between $0$ and $N-1$.
+
+\begin{lemma}[Counting the odd numbers]
+\label{lem:count-odd}
+For every $N\in\N$,
+\[
+  \bigl|\{k\in\{0,\dots,N-1\}:k\text{ è dispari}\}\bigr|
+  =\left\lfloor\frac{N}{2}\right\rfloor.
+\]
+In Lean: \leanid{countOdd N = N / 2} (integer division).
+\end{lemma}
+
+\begin{proof}
+The numbers from $0$ to $N-1$ pair up as $(0,1),(2,3),(4,5),\dots$; in each complete pair exactly one element is odd. If $N$ is even, there are $N/2$ complete pairs and $N/2$ odd numbers. If $N$ is odd, there are $(N-1)/2$ complete pairs plus the element $N-1$, which is even; hence again $(N-1)/2=\lfloor N/2\rfloor$ odd numbers. In both cases the number is $\lfloor N/2\rfloor$.
+\end{proof}
+
+\begin{leanbox}[\leanid{countOdd} and \leanid{countOdd_eq}]
+\label{lean:count-odd}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic.ParityBridge}:
+\begin{lstlisting}
+public def countOdd (N : Nat) : Nat := ((Finset.range N).filter Odd).card
+
+public lemma countOdd_eq (N : Nat) : countOdd N = N / 2 := ...
+\end{lstlisting}
+The proof in the code uses a telescoping: it writes the number of odd numbers as a sum of indicators and observes that
+\[
+  \mathbf{1}_{\{n\text{ dispari}\}}=\frac{n+1}{2}-\frac{n}{2}
+\]
+(integer division); summing over $n<N$ the sum telescopes to $N/2$. The lemma \leanid{div_two_succ_sub} formalises this identity.
+\end{leanbox}
+
+\subsection{The partial sum and the frequency}
+
+\begin{proposizione}[Partial sum of parity]
+\label{prop:partial-sum-parity}
+Along the identity trajectory,
+\[
+  S_T(\leanid{paritySentence},N)=\left\lfloor\frac{N}{2}\right\rfloor.
+\]
+In Lean: \leanid{partialSum_identity}.
+\end{proposizione}
+
+\begin{proof}
+By definition,
+\begin{align*}
+  S_T(\leanid{paritySentence},N)
+  &=\sum_{n=0}^{N-1}\truthValue(\leanid{paritySentence},T_n)
+  =\sum_{n=0}^{N-1}\mathbf{1}_{\{n\text{ dispari}\}}\\
+  &=\bigl|\{n<N:n\text{ dispari}\}\bigr|
+  =\left\lfloor\frac{N}{2}\right\rfloor,
+\end{align*}
+where the last equality is lemma~\ref{lem:count-odd}.
+\end{proof}
+
+\begin{proposizione}[Partial frequency]
+\label{prop:partial-freq-parity}
+For every $N\ge1$,
+\[
+  \bar v_T(\leanid{paritySentence},N)=\frac{\lfloor N/2\rfloor}{N}.
+\]
+In Lean: \leanid{partialFrequency_identity}.
+\end{proposizione}
+
+\begin{proof}
+By definition of partial frequency, $\bar v_T=S_T/N$; substituting proposition~\ref{prop:partial-sum-parity} yields the thesis.
+\end{proof}
+
+\begin{leanbox}[\leanid{partialSum_identity} and \leanid{partialFrequency_identity}]
+\label{lean:partial-parity}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic.ParityBridge}:
+\begin{lstlisting}
+public lemma partialSum_identity (N : Nat) :
+    Trajectory.partialSum identityTraj paritySentence N = ((countOdd N : Nat) : Real) := by
+  ...
+
+public lemma partialFrequency_identity (N : Nat) :
+    Trajectory.partialFrequency identityTraj paritySentence N
+      = ((N / 2 : Nat) : Real) / (N : Real) := by
+  rw [Trajectory.partialFrequency, partialSum_identity, countOdd_eq]
+  ring
+\end{lstlisting}
+The second proof uses \leanid{countOdd_eq} to replace the count by $N/2$ and then \leanid{ring} to rearrange the factors.
+\end{leanbox}
+
+\subsection{The limit is $1/2$}
+
+\begin{teorema}[The frequency of parity is $1/2$]
+\label{thm:parity-half}
+Along the identity trajectory,
+\[
+  \lim_{N\to\infty}\frac{\lfloor N/2\rfloor}{N}=\frac12.
+\]
+In particolare,
+\[
+  \leanid{identityTraj}.\mathrm{HasFrequency}\ \leanid{paritySentence}\ \frac12.
+\]
+\end{teorema}
+
+\begin{proof}
+For every $N\ge1$ the inequalities hold
+\[
+  \frac12-\frac{1}{2N}\le\frac{\lfloor N/2\rfloor}{N}\le\frac12.
+\]
+Indeed, writing $N=2q+r$ with $r\in\{0,1\}$, one has $\lfloor N/2\rfloor=q$ and
+\[
+  \frac{q}{N}=\frac{N-r}{2N}=\frac12-\frac{r}{2N},
+\]
+which lies between $\frac12-\frac{1}{2N}$ (case $r=1$) and $\frac12$ (case $r=0$). By the squeeze theorem,
+\[
+  \frac12-\frac{1}{2N}\xrightarrow[N\to\infty]{}\frac12,
+  \qquad
+  \frac12\xrightarrow[N\to\infty]{}\frac12,
+\]
+hence also $\lfloor N/2\rfloor/N\to1/2$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{tendsto_div_two} and \leanid{parity_traj_freq}]
+\label{lean:parity-freq-cap7}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic.ParityBridge}:
+\begin{lstlisting}
+public theorem tendsto_div_two :
+    Tendsto (fun N : Nat => ((N / 2 : Nat) : Real) / (N : Real)) atTop (nhds (1 / 2)) := by
+  ...
+
+public theorem parity_traj_freq :
+    Trajectory.HasFrequency identityTraj paritySentence (1 / 2) := by
+  have heq : (fun N => Trajectory.partialFrequency identityTraj paritySentence N)
+      = fun N : Nat => ((N / 2 : Nat) : Real) / (N : Real) := by
+    funext N
+    exact partialFrequency_identity N
+  rw [Trajectory.HasFrequency, heq]
+  exact tendsto_div_two
+\end{lstlisting}
+The proof of \leanid{tendsto_div_two} in the code follows the squeeze theorem with the inequalities $\frac12-\frac{1}{N}\le(N/2)/N\le\frac12$ (the version with $1/N$ instead of $1/(2N)$ is more than sufficient). The theorem \leanid{parity_traj_freq} is the conclusion: the frequency of parity along the identity trajectory is exactly $1/2$.
+\end{leanboxlong}
+
+\begin{intuizione}[What exactly $1/2$ means]
+\label{int:significato-mezzo}
+The value $1/2$ is not an approximation: it is the exact limit. For every $N$, the partial frequency is $\frac12-\frac{N\bmod2}{2N}$; the error is $0$ if $N$ is even and $1/(2N)$ if $N$ is odd. The error tends to zero, but it is never negative: is the partial frequency always $\le1/2$? Careful: if $N$ is even it is exactly $1/2$; if $N$ is odd it is $1/2-1/(2N)<1/2$. Hence the partial frequency oscillates between $1/2$ and slightly smaller values, approaching $1/2$ from above? No, from below: it is always $\le1/2$ and tends to $1/2$ from below. In any case the limit is $1/2$.
+\end{intuizione}
+
+\begin{intuizione}[Parity, indeterminacy, trichotomy]
+\label{int:parita-tricotomia}
+Parity supplies the third branch of the dynamical trichotomy: the frequency exists and is strictly between $0$ and $1$. By theorem~\ref{thm:intermediate}, $1/2\neq0$ and $1/2\neq1$; hence parity is neither $\Delta$-true nor $\Delta$-false. Moreover it is not eventually stable (Theorem~\ref{thm:parity-not-stable}), so it is neither robust nor inhibited nor fragile nor emergent in the sense of Chapter~4: it is the prototype of the oscillating formula. Chapter~5 had proved that the trichotomy is exhaustive; Chapter~7 proves that the third case is not empty.
+\end{intuizione}
+
+\subsection{The frequency of parity for periodic sequences}
+
+The computation for the identity trajectory generalises to all periodic sequences of real steps. The result is instructive because it shows that the frequency of parity depends on the number of real steps in a period, not only on the fact that they are infinitely many.
+
+\begin{definizione}[Periodic sequence of real-adding steps]
+\label{def:periodic-real}
+A sequence $r:\leanid{RealStepSeq}$ is \emph{periodic of period $p\ge1$} if
+\[
+  r(n+p)=r(n)\qquad\text{per ogni }n\in\N.
+\]
+The number of real steps in a period is
+\[
+  k:=\sum_{j=0}^{p-1}\mathbf{1}_{\{r(j)=\texttt{true}\}}.
+\]
+\end{definizione}
+
+\begin{lemma}[Counting over a period]
+\label{lem:period-count}
+If $r$ is periodic of period $p$ with $k$ real steps per period, then for every $n\in\N$,
+\[
+  \leanid{realCount}\ r\ (n+p)=\leanid{realCount}\ r\ n+k.
+\]
+\end{lemma}
+
+\begin{proof}
+The first $n+p$ steps split into $\{0,\dots,n-1\}$ and $\{n,\dots,n+p-1\}$. The second block contains $p$ consecutive indices; by periodicity, the values $r(n),\dots,r(n+p-1)$ are a cyclic permutation of $r(0),\dots,r(p-1)$. Hence the number of $\texttt{true}$ in the block is $k$. Adding to the count of the first $n$ steps gives the thesis.
+\end{proof}
+
+\begin{teorema}[Parity and period]
+\label{thm:periodic-parity}
+Let $r$ be periodic of period $p$ with $k$ real steps per period.
+\begin{enumerate}[label=(\alph*)]
+  \item If $k$ is odd, then for every $n$
+  \[
+    \leanid{parityFormula}\ r\ (n+p)=\neg\bigl(\leanid{parityFormula}\ r\ n\bigr),
+  \]
+  and the Cesàro frequency of parity is $1/2$.
+  \item If $k$ is even, then for every $n$
+  \[
+    \leanid{parityFormula}\ r\ (n+p)=\leanid{parityFormula}\ r\ n,
+  \]
+  and the Cesàro frequency is
+  \[
+    \frac{1}{p}\bigl|\{j\in\{0,\dots,p-1\}:\leanid{parityFormula}\ r\ j=\texttt{true}\}\bigr|.
+  \]
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+By lemma~\ref{lem:period-count}, $\leanid{realCount}\ r\ (n+p)=\leanid{realCount}\ r\ n+k$. The parity of an integer changes when an odd number is added and stays the same when an even number is added. Hence:
+\begin{itemize}
+  \item if $k$ is odd, $\mathrm{Odd}(a+k)\iff\neg\mathrm{Odd}(a)$ for every $a\in\N$, and parity flips after $p$ steps;
+  \item if $k$ is even, $\mathrm{Odd}(a+k)\iff\mathrm{Odd}(a)$, and parity is $p$-periodic.
+\end{itemize}
+
+In case (b), the parity succession is $p$-periodic; by Proposition~\ref{prop:periodici} (Chapter~4), its frequency is the mean of the values over one period, that is, the formula indicated.
+
+In case (a), parity flips after $p$ steps, hence it is periodic of period $2p$: for every $n$, the values at $n$ and $n+p$ are opposite. In a block of $2p$ consecutive steps, for every $j\in\{0,\dots,p-1\}$ the two values at $j$ and $j+p$ are one $\texttt{true}$ and one $\texttt{false}$; hence the block contains exactly $p$ values $\texttt{true}$. By Proposition~\ref{prop:periodici} applied to the period $2p$, the frequency is $p/(2p)=1/2$.
+\end{proof}
+
+\begin{esempio}[Three periodic sequences]
+\label{es:periodic-examples}
+\begin{itemize}
+  \item \textbf{Identity trajectory}: $p=1$, $r(k)=\texttt{true}$ for every $k$; $k=1$ is odd; the frequency is $1/2$. It is the computation of Theorem~\ref{thm:parity-half}.
+  \item \textbf{Alternating steps}: $p=2$, $r(2m)=\texttt{true}$, $r(2m+1)=\texttt{false}$; $k=1$ odd; the frequency is $1/2$. It is Exercise~7.4.
+  \item \textbf{Two real steps out of three}: $p=3$, $r(3m)=r(3m+1)=\texttt{true}$, $r(3m+2)=\texttt{false}$; $k=2$ even. Parity is $3$-periodic: the values are $\texttt{false},\texttt{true},\texttt{false}$ (up to a shift), hence the frequency is $1/3$, not $1/2$.
+\end{itemize}
+\end{esempio}
+
+\begin{intuizione}[The frequency is not always $1/2$]
+\label{int:non-sempre-mezzo}
+The example with two real steps out of three shows that parity can have frequency $1/3$ (or other values) if the number of real steps per period is even. The value $1/2$ is not a universal property of parity, but depends on the ratio between real steps and time. The identity trajectory and the alternating one give $1/2$ because the number of real steps per period is odd; the ``two out of three'' sequence gives $1/3$ because it is even. This is a concrete example of how frequency depends on the dynamics, not only on the formula.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{The four comparison models}
+\label{sec:quattro-modelli}
+
+\subsection{What the models separate}
+
+Parity shows that a formula can have intermediate frequency and not stabilise. But parity is only one of the four ``witnesses'' that the project uses to separate different notions. In the namespace \leanid{Step4_CountermodelsRoadmap} of the code four models are defined, each with a label, a Boolean indicating whether the formula has a finite threshold, and two asymptotic limits computed under two exploratory measures $\mu_1$ and $\mu_2$.
+
+\begin{definizione}[CountermodelWitness]
+\label{def:countermodelwitness}
+A \emph{countermodel witness} is a structure with:
+\begin{itemize}
+  \item a string \leanid{label};
+  \item a Boolean \leanid{finiteThreshold}, true if the formula has a finite threshold with respect to the chosen complexity;
+  \item two rationals \leanid{limitUnderMu1} and \leanid{limitUnderMu2}, the asymptotic limits under two measures $\mu_1$ and $\mu_2$.
+\end{itemize}
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{CountermodelWitness} and the four models]
+\label{lean:countermodels7}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step4_CountermodelsRoadmap}:
+\begin{lstlisting}
+structure CountermodelWitness where
+  label : String
+  finiteThreshold : Bool
+  limitUnderMu1 : Rat
+  limitUnderMu2 : Rat
+
+def modelA_FiniteThreshold : CountermodelWitness where
+  label := "FiniteThreshold_Invariant"
+  finiteThreshold := true
+  limitUnderMu1 := 0
+  limitUnderMu2 := 0
+
+def modelB_ParityOscillator : CountermodelWitness where
+  label := "Parity_Oscillator_Half"
+  finiteThreshold := false
+  limitUnderMu1 := 1 / 2
+  limitUnderMu2 := 1 / 2
+
+def modelC_MeasureSensitive (p q : Rat) : CountermodelWitness where
+  label := "LastBit_Bernoulli_Sensitive"
+  finiteThreshold := false
+  limitUnderMu1 := p
+  limitUnderMu2 := q
+
+def modelD_CH_ComplexitySplit : CountermodelWitness where
+  label := "CH_HartogsFinite_CStarInfinite"
+  finiteThreshold := false
+  limitUnderMu1 := 0
+  limitUnderMu2 := 0
+\end{lstlisting}
+The four models are purely descriptive structures: they are not instances of \leanid{ErgodicMultiverse}, but witnesses that record two numbers and a Boolean. They serve to organise the discussion and to prove that the properties ``limit $0$'' and ``finite threshold'' are independent.
+\end{leanboxlong}
+
+\subsection{The four models, one by one}
+
+\begin{esempio}[Model A: finite threshold and invariant limit]
+\label{es:modelA}
+Model A has \leanid{finiteThreshold := true} and limits $0$ under both measures:
+\[
+  \leanid{modelA\_FiniteThreshold}:\quad
+  \leanid{finiteThreshold}=\texttt{true},\quad
+  \mu_1\text{-lim}=0,\quad \mu_2\text{-lim}=0.
+\]
+It represents a formula with finite threshold (for example a fragile threshold $\alpha$ with respect to a complexity) whose asymptotic limit is $0$ and does not depend on the measure. It is the ``good'' case: finite threshold, well-defined and invariant limit.
+\end{esempio}
+
+\begin{esempio}[Model B: the parity oscillator]
+\label{es:modelB}
+Model B has \leanid{finiteThreshold := false} and limits $1/2$ under both measures:
+{\small\[
+  \leanid{modelB\_ParityOscillator}:\quad
+  \leanid{finiteThreshold}=\texttt{false},\quad
+  \mu_1\text{-lim}=\frac12,\quad
+  \mu_2\text{-lim}=\frac12.
+\]}
+It represents parity: no finite threshold (it oscillates infinitely many times), intermediate frequency $1/2$, independent of the symmetric measure. It is the counterexample of Chapter~7: it shows that the intermediate case is real.
+\end{esempio}
+
+\begin{esempio}[Model C: dependence on the measure]
+\label{es:modelC}
+Model C has \leanid{finiteThreshold := false} and limits $p$ and $q$ under two measures $\mathrm{Ber}(p)$ and $\mathrm{Ber}(q)$:
+\begin{gather*}
+  \leanid{modelC\_MeasureSensitive}\ p\ q:\quad
+  \leanid{finiteThreshold}=\texttt{false},\\
+  \mu_1\text{-lim}=p,\quad
+  \mu_2\text{-lim}=q.
+\end{gather*}
+It represents a formula whose asymptotic frequency depends on the chosen measure: for example, the formula that looks at the last bit of a Bernoulli succession has frequency $p$ under $\mathrm{Ber}(p)$ and $q$ under $\mathrm{Ber}(q)$. This model shows that the asymptotic limit is not an intrinsic property of the formula, but depends on the measure on the multiverse.
+\end{esempio}
+
+\begin{esempio}[Model D: finite Hartogs threshold, infinite $C^*$ threshold]
+\label{es:modelD}
+Model D has \leanid{finiteThreshold := false} and limits $0$ under both measures:
+\begin{gather*}
+  \leanid{modelD\_CH\_ComplexitySplit}:\quad
+  \leanid{finiteThreshold}=\texttt{false},\\
+  \mu_1\text{-lim}=0,\quad
+  \mu_2\text{-lim}=0.
+\end{gather*}
+It represents the case of $\CH$: the threshold with respect to the Hartogs complexity $C_{\mathrm{canon}}$ is finite, but the threshold with respect to the dynamical complexity $C^*$ is infinite. The field \leanid{finiteThreshold} is set to \texttt{false} because it refers to the metric $C^*$; the asymptotic limit remains $0$, as in model A.
+\end{esempio}
+
+\subsection{The separations}
+
+\begin{leanbox}[\leanid{modelA_agrees}, \leanid{modelC_separates_measures}, \leanid{modelA_vs_modelD_threshold_split}]
+\label{lean:separations}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step4_CountermodelsRoadmap}:
+\begin{lstlisting}
+lemma modelA_agrees :
+    modelA_FiniteThreshold.limitUnderMu1 = modelA_FiniteThreshold.limitUnderMu2 := rfl
+
+lemma modelC_separates_measures {p q : Rat} (hne : p ≠ q) :
+    (modelC_MeasureSensitive p q).limitUnderMu1 ≠
+      (modelC_MeasureSensitive p q).limitUnderMu2 :=
+  hne
+
+lemma modelA_vs_modelD_threshold_split :
+    modelA_FiniteThreshold.finiteThreshold ≠ modelD_CH_ComplexitySplit.finiteThreshold := by
+  decide
+\end{lstlisting}
+The three separations say:
+\begin{itemize}
+  \item A has equal limits under the two measures;
+  \item C, if $p\neq q$, has different limits: the measure counts;
+  \item A and D have the same limit $0$ but different thresholds (A finite, D infinite): the value of the limit does not determine the finiteness of the threshold.
+\end{itemize}
+\end{leanbox}
+
+\begin{intuizione}[The table of the four models]
+\label{int:tabella-quattro}
+The four models can be summarised as follows:
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+\textbf{Model} & \textbf{Finite threshold?} & \textbf{Limit $\mu_1$} & \textbf{Limit $\mu_2$} \\
+\hline
+A & yes & $0$ & $0$ \\
+B (parity) & no & $1/2$ & $1/2$ \\
+C (measure) & no & $p$ & $q$ \\
+D ($\CH$) & no & $0$ & $0$ \\
+\hline
+\end{tabular}
+\end{center}
+The table shows that the properties are independent:
+\begin{itemize}
+  \item A and D have the same limit $0$ but different thresholds;
+  \item B and C both have infinite threshold but different limits (B $1/2$, C $p$ or $q$);
+  \item B and D have different limits ($1/2$ vs $0$) but both have infinite threshold.
+\end{itemize}
+There is no implication relation between ``having limit $0$'' and ``having finite threshold'': they are two independent axes of the theory.
+\end{intuizione}
+
+\subsection{Exercises}
+
+\begin{enumerate}[label=\textbf{Exercise 7.\arabic*.},leftmargin=2.2em]
+  \item Prove that if $r(n)=\texttt{false}$ then parity does not change, and if $r(n)=\texttt{true}$ then it changes.
+  \item Prove that $\leanid{realCount}\ r\ n\le n$ for every $r$ and $n$.
+  \item Prove that if $r(n)=\texttt{true}$ for every $n$ then $\leanid{parityFormula}\ r\ n=\mathrm{Odd}(n)$.
+  \item Compute the frequency of parity along the trajectory that alternates a real step and a step without real: $r(2k)=\texttt{true}$, $r(2k+1)=\texttt{false}$. What does one obtain?
+  \item Prove that parity is not eventually stable along the identity trajectory, using theorem~\ref{thm:parity-not-stable}.
+  \item Verify that the frequency of parity along the identity trajectory is exactly $1/2$, using the inequality of theorem~\ref{thm:parity-half}.
+  \item Show that the alternating sequence \leanid{alternatingSeq} has infinitely many true steps and that therefore parity oscillates infinitely many times along it.
+  \item Compare the models A, B, C, D of the roadmap: which has finite threshold? Which have limit $0$? Which depends on the measure?
+\end{enumerate}
+
+\subsection{Solutions to two selected exercises}
+
+\noindent\textbf{Solution of Exercise 7.4.} The alternating sequence has $r(2k)=\texttt{true}$ and $r(2k+1)=\texttt{false}$. The count of reals up to $n$ is the number of even steps smaller than $n$, that is, $\lceil n/2\rceil$. The parity of the count is therefore the parity of $\lceil n/2\rceil$. Since $\lceil n/2\rceil$ increases by one every two steps, parity alternates with period $4$: the values are $0,1,1,0,0,1,1,0,\dots$ (up to a shift). The frequency is $1/2$, because in every block of $4$ steps there are two $1$'s. Hence the frequency is still $1/2$, even though the signal has a different period.
+
+\medskip
+\noindent\textbf{Solution of Exercise 7.7.} The sequence \leanid{alternatingSeq} is defined by $\leanid{alternatingSeq}(k)=\leanid{decide}(k\%2=0)$. For every $N$, the number $m=2N$ is even, hence $\leanid{alternatingSeq}(2N)=\texttt{true}$ and $2N\ge N$. Therefore there are infinitely many true steps. By theorem~\ref{thm:infinite-flips}, for every $N$ there exists $m\ge N$ with $\leanid{parityFormula}\ r\ (m+1)=\neg\leanid{parityFormula}\ r\ m$: parity oscillates infinitely many times along the alternating sequence. Its frequency, as computed in Exercise~7.4, is $1/2$.
+
+\begin{intuizione}[Towards Chapter 8]
+\label{int:verso-cap8}
+Chapter~7 has supplied the parity counterexample: a statement with intermediate frequency $1/2$, which oscillates infinitely many times and does not stabilise. Chapter~8 closes the circle by building the non-degenerate Bernoulli model on the cardinal tower: a rich probability space, with a product measure not concentrated on a point, in which the main theorem of Chapter~6 applies with no residual class hypotheses and in which parity can coexist with the fragility of $\CH$. After Chapter~8, Appendix~A will offer the complete map to the Lean~4 code.
+\end{intuizione}

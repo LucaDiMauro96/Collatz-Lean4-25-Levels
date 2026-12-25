@@ -1,0 +1,13 @@
+{
+  "declarations": 7,
+  "reports": 7,
+  "coverage": "7/7",
+  "allowed_axioms_seen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unexpected_axioms": [],
+  "apostrophe_declarations_checked": [],
+  "private_declarations_checked_by_module_build": 0
+}

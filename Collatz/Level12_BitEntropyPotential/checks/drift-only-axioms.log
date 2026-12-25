@@ -1,0 +1,7 @@
+'CollatzBitPotential.acceleratedCollatzConjecture_of_bitPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.standardCollatzConjecture_of_bitPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.bitPotentialDrift_conditional_closure' depends on axioms: [propext, Classical.choice, Quot.sound]

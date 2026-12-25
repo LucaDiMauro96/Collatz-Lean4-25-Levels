@@ -1,0 +1,136 @@
+TT: p=2, count=2, C(u)=5, A=9, B=4, d=C/(A-B)=1
+  divisibility certificate checked for t=0..8 and every proper prefix
+TTF: p=3, count=2, C(u)=5, A=9, B=8, d=C/(A-B)=5
+  divisibility certificate checked for t=0..8 and every proper prefix
+TFT: p=3, count=2, C(u)=7, A=9, B=8, d=C/(A-B)=7
+  divisibility certificate checked for t=0..8 and every proper prefix
+FTT: p=3, count=2, C(u)=10, A=9, B=8, d=C/(A-B)=10
+  divisibility certificate checked for t=0..8 and every proper prefix
+
+Exact residues, k=0..12 (R, size, rebel):
+TT
+  k= 0: N=   0, size= 0, rebel=True, N+d=1
+  k= 1: N=   1, size= 1, rebel=True, N+d=2
+  k= 2: N=   3, size= 2, rebel=True, N+d=4
+  k= 3: N=   7, size= 3, rebel=True, N+d=8
+  k= 4: N=  15, size= 4, rebel=True, N+d=16
+  k= 5: N=  31, size= 5, rebel=True, N+d=32
+  k= 6: N=  63, size= 6, rebel=True, N+d=64
+  k= 7: N= 127, size= 7, rebel=True, N+d=128
+  k= 8: N= 255, size= 8, rebel=True, N+d=256
+  k= 9: N= 511, size= 9, rebel=True, N+d=512
+  k=10: N=1023, size=10, rebel=True, N+d=1024
+  k=11: N=2047, size=11, rebel=True, N+d=2048
+  k=12: N=4095, size=12, rebel=True, N+d=4096
+TTF
+  k= 0: N=   0, size= 0, rebel=True, N+d=5
+  k= 1: N=   1, size= 1, rebel=True, N+d=6
+  k= 2: N=   3, size= 2, rebel=True, N+d=8
+  k= 3: N=   3, size= 2, rebel=True, N+d=8
+  k= 4: N=  11, size= 4, rebel=True, N+d=16
+  k= 5: N=  27, size= 5, rebel=True, N+d=32
+  k= 6: N=  59, size= 6, rebel=True, N+d=64
+  k= 7: N= 123, size= 7, rebel=True, N+d=128
+  k= 8: N= 251, size= 8, rebel=True, N+d=256
+  k= 9: N= 507, size= 9, rebel=True, N+d=512
+  k=10: N=1019, size=10, rebel=True, N+d=1024
+  k=11: N=2043, size=11, rebel=True, N+d=2048
+  k=12: N=4091, size=12, rebel=True, N+d=4096
+TFT
+  k= 0: N=   0, size= 0, rebel=True, N+d=7
+  k= 1: N=   1, size= 1, rebel=True, N+d=8
+  k= 2: N=   1, size= 1, rebel=False, N+d=8
+  k= 3: N=   1, size= 1, rebel=True, N+d=8
+  k= 4: N=   9, size= 4, rebel=True, N+d=16
+  k= 5: N=  25, size= 5, rebel=False, N+d=32
+  k= 6: N=  57, size= 6, rebel=True, N+d=64
+  k= 7: N= 121, size= 7, rebel=True, N+d=128
+  k= 8: N= 249, size= 8, rebel=False, N+d=256
+  k= 9: N= 505, size= 9, rebel=True, N+d=512
+  k=10: N=1017, size=10, rebel=True, N+d=1024
+  k=11: N=2041, size=11, rebel=True, N+d=2048
+  k=12: N=4089, size=12, rebel=True, N+d=4096
+FTT
+  k= 0: N=   0, size= 0, rebel=True, N+d=10
+  k= 1: N=   0, size= 0, rebel=False, N+d=10
+  k= 2: N=   2, size= 2, rebel=False, N+d=12
+  k= 3: N=   6, size= 3, rebel=True, N+d=16
+  k= 4: N=   6, size= 3, rebel=False, N+d=16
+  k= 5: N=  22, size= 5, rebel=False, N+d=32
+  k= 6: N=  54, size= 6, rebel=True, N+d=64
+  k= 7: N= 118, size= 7, rebel=False, N+d=128
+  k= 8: N= 246, size= 8, rebel=False, N+d=256
+  k= 9: N= 502, size= 9, rebel=True, N+d=512
+  k=10: N=1014, size=10, rebel=False, N+d=1024
+  k=11: N=2038, size=11, rebel=True, N+d=2048
+  k=12: N=4086, size=12, rebel=True, N+d=4096
+
+Full-block formulas checked for t=0..12:
+TT [0, 3, 15, 63, 255, 1023, 4095, 16383, 65535, 262143, 1048575, 4194303, 16777215]
+TTF [0, 3, 59, 507, 4091, 32763, 262139, 2097147, 16777211, 134217723, 1073741819, 8589934587, 68719476731]
+TFT [0, 1, 57, 505, 4089, 32761, 262137, 2097145, 16777209, 134217721, 1073741817, 8589934585, 68719476729]
+FTT [0, 6, 54, 502, 4086, 32758, 262134, 2097142, 16777206, 134217718, 1073741814, 8589934582, 68719476726]
+
+Nonempty fixed-N/shell hit timelines through k=12:
+TT {(3, 2): [2], (7, 3): [3], (15, 4): [4], (31, 5): [5], (63, 6): [6], (127, 7): [7], (255, 8): [8], (511, 9): [9], (1023, 10): [10], (2047, 11): [11], (4095, 12): [12]}
+TTF {(3, 2): [2, 3], (11, 4): [4], (27, 5): [5], (59, 6): [6], (123, 7): [7], (251, 8): [8], (507, 9): [9], (1019, 10): [10], (2043, 11): [11], (4091, 12): [12]}
+TFT {(9, 4): [4], (25, 5): [5], (57, 6): [6], (121, 7): [7], (249, 8): [8], (505, 9): [9], (1017, 10): [10], (2041, 11): [11], (4089, 12): [12]}
+FTT {(2, 2): [2], (6, 3): [3, 4], (22, 5): [5], (54, 6): [6], (118, 7): [7], (246, 8): [8], (502, 9): [9], (1014, 10): [10], (2038, 11): [11], (4086, 12): [12]}
+
+Sharp divisibility cutoff and independent shell verification:
+  TT, L=2: escape for t>=2 (k>=4); B^t=16, 2^L+d=5
+  TT, L=3: escape for t>=2 (k>=4); B^t=16, 2^L+d=9
+  TT, L=4: escape for t>=3 (k>=6); B^t=64, 2^L+d=17
+  TT, L=5: escape for t>=3 (k>=6); B^t=64, 2^L+d=33
+  TT, L=6: escape for t>=4 (k>=8); B^t=256, 2^L+d=65
+  TT, L=7: escape for t>=4 (k>=8); B^t=256, 2^L+d=129
+  TT, L=8: escape for t>=5 (k>=10); B^t=1024, 2^L+d=257
+  TT, L=9: escape for t>=5 (k>=10); B^t=1024, 2^L+d=513
+  TT, L=10: escape for t>=6 (k>=12); B^t=4096, 2^L+d=1025
+  TT, L=11: escape for t>=6 (k>=12); B^t=4096, 2^L+d=2049
+  TT, L=12: escape for t>=7 (k>=14); B^t=16384, 2^L+d=4097
+  TTF, L=2: escape for t>=2 (k>=6); B^t=64, 2^L+d=9
+  TTF, L=3: escape for t>=2 (k>=6); B^t=64, 2^L+d=13
+  TTF, L=4: escape for t>=2 (k>=6); B^t=64, 2^L+d=21
+  TTF, L=5: escape for t>=2 (k>=6); B^t=64, 2^L+d=37
+  TTF, L=6: escape for t>=3 (k>=9); B^t=512, 2^L+d=69
+  TTF, L=7: escape for t>=3 (k>=9); B^t=512, 2^L+d=133
+  TTF, L=8: escape for t>=3 (k>=9); B^t=512, 2^L+d=261
+  TTF, L=9: escape for t>=4 (k>=12); B^t=4096, 2^L+d=517
+  TTF, L=10: escape for t>=4 (k>=12); B^t=4096, 2^L+d=1029
+  TTF, L=11: escape for t>=4 (k>=12); B^t=4096, 2^L+d=2053
+  TTF, L=12: escape for t>=5 (k>=15); B^t=32768, 2^L+d=4101
+  TFT, L=2: escape for t>=2 (k>=6); B^t=64, 2^L+d=11
+  TFT, L=3: escape for t>=2 (k>=6); B^t=64, 2^L+d=15
+  TFT, L=4: escape for t>=2 (k>=6); B^t=64, 2^L+d=23
+  TFT, L=5: escape for t>=2 (k>=6); B^t=64, 2^L+d=39
+  TFT, L=6: escape for t>=3 (k>=9); B^t=512, 2^L+d=71
+  TFT, L=7: escape for t>=3 (k>=9); B^t=512, 2^L+d=135
+  TFT, L=8: escape for t>=3 (k>=9); B^t=512, 2^L+d=263
+  TFT, L=9: escape for t>=4 (k>=12); B^t=4096, 2^L+d=519
+  TFT, L=10: escape for t>=4 (k>=12); B^t=4096, 2^L+d=1031
+  TFT, L=11: escape for t>=4 (k>=12); B^t=4096, 2^L+d=2055
+  TFT, L=12: escape for t>=5 (k>=15); B^t=32768, 2^L+d=4103
+  FTT, L=2: escape for t>=2 (k>=6); B^t=64, 2^L+d=14
+  FTT, L=3: escape for t>=2 (k>=6); B^t=64, 2^L+d=18
+  FTT, L=4: escape for t>=2 (k>=6); B^t=64, 2^L+d=26
+  FTT, L=5: escape for t>=2 (k>=6); B^t=64, 2^L+d=42
+  FTT, L=6: escape for t>=3 (k>=9); B^t=512, 2^L+d=74
+  FTT, L=7: escape for t>=3 (k>=9); B^t=512, 2^L+d=138
+  FTT, L=8: escape for t>=3 (k>=9); B^t=512, 2^L+d=266
+  FTT, L=9: escape for t>=4 (k>=12); B^t=4096, 2^L+d=522
+  FTT, L=10: escape for t>=4 (k>=12); B^t=4096, 2^L+d=1034
+  FTT, L=11: escape for t>=4 (k>=12); B^t=4096, 2^L+d=2058
+  FTT, L=12: escape for t>=5 (k>=15); B^t=32768, 2^L+d=4106
+boundary TFT prefix (True,): rebel=True
+boundary TFT prefix (True, False): rebel=False
+boundary FTT prefix (False,): rebel=False
+boundary FTT prefix (False, True): rebel=False
+boundary TT, k=L=2: N= 3 shell L=2 holds
+boundary empty word: R=0, size=0; fixed-shell statements must assume L>=2
+
+Independent orbit/affine-witness audit:
+  TT: parity realization k=0..12 and affine witnesses t=0..8, all phases PASS
+  TTF: parity realization k=0..12 and affine witnesses t=0..8, all phases PASS
+  TFT: parity realization k=0..12 and affine witnesses t=0..8, all phases PASS
+  FTT: parity realization k=0..12 and affine witnesses t=0..8, all phases PASS

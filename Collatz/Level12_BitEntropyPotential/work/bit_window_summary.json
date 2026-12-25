@@ -1,0 +1,98 @@
+{
+  "counterexample_27": {
+    "endpoint": 1,
+    "k": 70,
+    "n": 27,
+    "odds": 41,
+    "size": 5,
+    "status": "no_hit_ever"
+  },
+  "finite_hits_outside_requested_window_count": 0,
+  "first_hit_count": 14753,
+  "first_no_hit_ever": 27,
+  "input_count": 16381,
+  "maximum_first_hit_k": {
+    "value": 65,
+    "witnesses": [
+      15929,
+      15935,
+      15963,
+      15975,
+      15977,
+      15999,
+      16025,
+      16027,
+      16031,
+      16039,
+      16047,
+      16083,
+      16091,
+      16147,
+      16249,
+      16251,
+      16295,
+      16297,
+      16343
+    ]
+  },
+  "maximum_two_odds_over_k_at_first_hit": {
+    "denominator": 65,
+    "numerator": 64,
+    "witnesses": [
+      15929,
+      15935,
+      15963,
+      15975,
+      15977,
+      15999,
+      16025,
+      16027,
+      16031,
+      16039,
+      16047,
+      16083,
+      16091,
+      16147,
+      16249,
+      16251,
+      16295,
+      16297,
+      16343
+    ]
+  },
+  "no_hit_ever_count": 1628,
+  "note": "For no_hit_ever rows, k and odds are values on first reaching 1, not a first hit.",
+  "range": {
+    "lower_inclusive": 3,
+    "upper_exclusive": 16384
+  },
+  "requested_universal_statement_holds": false,
+  "window_multiplier": 12,
+  "worst_finite_first_hit_k_over_size": {
+    "decimal": 4.642857142857143,
+    "denominator": 14,
+    "numerator": 65,
+    "witnesses": [
+      15929,
+      15935,
+      15963,
+      15975,
+      15977,
+      15999,
+      16025,
+      16027,
+      16031,
+      16039,
+      16047,
+      16083,
+      16091,
+      16147,
+      16249,
+      16251,
+      16295,
+      16297,
+      16343
+    ]
+  },
+  "worst_ratio_over_all_inputs": "infinity"
+}

@@ -1,0 +1,2318 @@
+[
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedStep",
+    "kind": "def",
+    "line": 44,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.oddBit",
+    "kind": "def",
+    "line": 48,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedOrbit",
+    "kind": "def",
+    "line": 51,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityVector",
+    "kind": "def",
+    "line": 54,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedStep_of_even",
+    "kind": "theorem",
+    "line": 56,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedStep_of_odd",
+    "kind": "theorem",
+    "line": 60,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedOrbit_zero",
+    "kind": "theorem",
+    "line": 64,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedOrbit_succ",
+    "kind": "theorem",
+    "line": 66,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix",
+    "kind": "def",
+    "line": 70,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.oddBit_eq_decide",
+    "kind": "lemma",
+    "line": 73,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_zero",
+    "kind": "lemma",
+    "line": 76,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_apply_zero",
+    "kind": "lemma",
+    "line": 81,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_apply_succ",
+    "kind": "lemma",
+    "line": 85,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_succ",
+    "kind": "lemma",
+    "line": 89,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedStep_modEq_of_modEq_two_mul",
+    "kind": "lemma",
+    "line": 99,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.modEq_two_pow_succ_of_acceleratedStep_modEq",
+    "kind": "lemma",
+    "line": 122,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_mod",
+    "kind": "lemma",
+    "line": 151,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_eq_of_modEq",
+    "kind": "lemma",
+    "line": 174,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_fin_injective",
+    "kind": "lemma",
+    "line": 181,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_eq_iff_modEq",
+    "kind": "lemma",
+    "line": 225,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_fin_bijective",
+    "kind": "lemma",
+    "line": 238,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefixFinEquiv",
+    "kind": "def",
+    "line": 245,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefixFinEquiv_apply",
+    "kind": "lemma",
+    "line": 248,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.exists_unique_parityPrefix",
+    "kind": "lemma",
+    "line": 252,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix",
+    "kind": "def",
+    "line": 258,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_natCast",
+    "kind": "lemma",
+    "line": 263,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_injective",
+    "kind": "lemma",
+    "line": 269,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_bijective",
+    "kind": "lemma",
+    "line": 281,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefixZModEquiv",
+    "kind": "def",
+    "line": 289,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefixZModEquiv_apply",
+    "kind": "lemma",
+    "line": 293,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_eq_iff",
+    "kind": "lemma",
+    "line": 296,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic",
+    "kind": "def",
+    "line": 307,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_apply",
+    "kind": "theorem",
+    "line": 310,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_natCast",
+    "kind": "theorem",
+    "line": 313,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_self",
+    "kind": "theorem",
+    "line": 318,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_comp",
+    "kind": "theorem",
+    "line": 324,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_surjective",
+    "kind": "theorem",
+    "line": 329,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.isUnit_three",
+    "kind": "theorem",
+    "line": 334,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.isUnit_three_pow",
+    "kind": "theorem",
+    "line": 340,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_inv_of_isUnit",
+    "kind": "theorem",
+    "line": 344,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordOdds",
+    "kind": "def",
+    "line": 352,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordOdds_zero",
+    "kind": "theorem",
+    "line": 356,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordOdds_succ_of_false",
+    "kind": "theorem",
+    "line": 358,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordOdds_succ_of_true",
+    "kind": "theorem",
+    "line": 362,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordCorrection",
+    "kind": "def",
+    "line": 367,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordCorrection_zero",
+    "kind": "theorem",
+    "line": 372,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordCorrection_succ_of_false",
+    "kind": "theorem",
+    "line": 374,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordCorrection_succ_of_true",
+    "kind": "theorem",
+    "line": 378,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordOdds_eq_of_prefix",
+    "kind": "theorem",
+    "line": 383,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordCorrection_eq_of_prefix",
+    "kind": "theorem",
+    "line": 393,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.two_pow_mul_orbit_eq_three_pow_mul_add_wordCorrection",
+    "kind": "theorem",
+    "line": 404,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.cycle_eq_add_word",
+    "kind": "theorem",
+    "line": 447,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.cycle_eq_subZ_word",
+    "kind": "theorem",
+    "line": 456,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.two_pow_cast_self",
+    "kind": "theorem",
+    "line": 467,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.modular_prefix_formula",
+    "kind": "theorem",
+    "line": 472,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.eulerLagariasResidue",
+    "kind": "def",
+    "line": 484,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.eulerLagariasResidue_equation",
+    "kind": "theorem",
+    "line": 489,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.eulerLagariasResidue_parityVector",
+    "kind": "theorem",
+    "line": 505,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.eq_eulerLagariasResidue_of_equation",
+    "kind": "theorem",
+    "line": 514,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.eulerLagariasResidue_eq_natCast_of_prefix",
+    "kind": "theorem",
+    "line": 527,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_eulerLagariasResidue",
+    "kind": "theorem",
+    "line": 543,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_eq_iff_eq_eulerLagariasResidue",
+    "kind": "theorem",
+    "line": 551,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.exists_unique_eulerLagariasResidue",
+    "kind": "theorem",
+    "line": 563,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.eulerLagariasResidue_zero",
+    "kind": "theorem",
+    "line": 571,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_proj2Adic",
+    "kind": "theorem",
+    "line": 579,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_eulerLagariasResidue",
+    "kind": "theorem",
+    "line": 588,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_eulerLagariasResidue_zero",
+    "kind": "theorem",
+    "line": 594,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.IsCoherent2AdicFamily",
+    "kind": "def",
+    "line": 599,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.isCoherent2AdicFamily_eulerLagariasResidue",
+    "kind": "theorem",
+    "line": 603,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_inv_three_pow",
+    "kind": "theorem",
+    "line": 609,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.acceleratedStep",
+    "kind": "def",
+    "line": 619,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.acceleratedOrbit",
+    "kind": "def",
+    "line": 623,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.acceleratedOrbit_zero",
+    "kind": "theorem",
+    "line": 625,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.acceleratedOrbit_succ",
+    "kind": "theorem",
+    "line": 627,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.acceleratedStep_of_even",
+    "kind": "theorem",
+    "line": 631,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.acceleratedStep_of_odd",
+    "kind": "theorem",
+    "line": 634,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt",
+    "kind": "structure",
+    "line": 650,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt.ext",
+    "kind": "theorem",
+    "line": 658,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt.residue_zero_eq_zero",
+    "kind": "theorem",
+    "line": 669,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt.castHom_val",
+    "kind": "theorem",
+    "line": 677,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt.val_modEq",
+    "kind": "theorem",
+    "line": 684,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natTo2Adic",
+    "kind": "def",
+    "line": 692,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natTo2Adic_residue",
+    "kind": "theorem",
+    "line": 697,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natTo2Adic_injective",
+    "kind": "theorem",
+    "line": 702,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natTo2Adic_inj",
+    "kind": "theorem",
+    "line": 712,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.IsFinitary",
+    "kind": "def",
+    "line": 717,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.HasNaturalResidueTail",
+    "kind": "def",
+    "line": 720,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.isFinitary_iff_hasNaturalResidueTail",
+    "kind": "theorem",
+    "line": 726,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.eq_natTo2Adic_of_residue_tail",
+    "kind": "theorem",
+    "line": 744,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natCast_div_two_eq_of_modEq",
+    "kind": "theorem",
+    "line": 762,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicStepResidue",
+    "kind": "def",
+    "line": 772,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt.two_dvd_val_of_residue_one_eq_zero",
+    "kind": "theorem",
+    "line": 781,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt.two_dvd_three_mul_val_add_one_of_residue_one_ne_zero",
+    "kind": "theorem",
+    "line": 789,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicStep",
+    "kind": "def",
+    "line": 808,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicStep_residue",
+    "kind": "theorem",
+    "line": 823,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicStep_natTo2Adic",
+    "kind": "theorem",
+    "line": 829,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicOrbit",
+    "kind": "def",
+    "line": 862,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicOrbit_zero",
+    "kind": "theorem",
+    "line": 865,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicOrbit_succ",
+    "kind": "theorem",
+    "line": 867,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicOrbit_natTo2Adic",
+    "kind": "theorem",
+    "line": 872,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.IsFinitary.twoAdicStep",
+    "kind": "theorem",
+    "line": 880,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.IsFinitary.twoAdicOrbit",
+    "kind": "theorem",
+    "line": 886,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.HasBoundedResidues",
+    "kind": "def",
+    "line": 893,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.isFinitary_iff_hasBoundedResidues",
+    "kind": "theorem",
+    "line": 900,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.negOneTo2Adic",
+    "kind": "def",
+    "line": 919,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.negOneTo2Adic_residue_one",
+    "kind": "theorem",
+    "line": 924,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.negOneTo2Adic_not_isFinitary",
+    "kind": "theorem",
+    "line": 931,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.not_isFinitary_of_residue_one_agreement",
+    "kind": "theorem",
+    "line": 948,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.periodicLambda",
+    "kind": "def",
+    "line": 976,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineStep",
+    "kind": "def",
+    "line": 979,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineRun",
+    "kind": "def",
+    "line": 983,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordOdds",
+    "kind": "def",
+    "line": 988,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordCorrection",
+    "kind": "def",
+    "line": 994,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineRun_zero",
+    "kind": "theorem",
+    "line": 1000,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordOdds_zero",
+    "kind": "theorem",
+    "line": 1001,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordCorrection_zero",
+    "kind": "theorem",
+    "line": 1002,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.two_pow_mul_affineRun",
+    "kind": "theorem",
+    "line": 1005,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.cycle_equation_of_affine_fixed",
+    "kind": "theorem",
+    "line": 1034,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affine_fixed_of_cycle_equation",
+    "kind": "theorem",
+    "line": 1048,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_int_affine_fixed_iff_lambda_dvd_correction",
+    "kind": "theorem",
+    "line": 1063,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.odd_periodicLambda",
+    "kind": "theorem",
+    "line": 1073,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.periodicLambda_ne_zero",
+    "kind": "theorem",
+    "line": 1079,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.isUnit_periodicLambda_zmod",
+    "kind": "theorem",
+    "line": 1087,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.periodicResidue",
+    "kind": "def",
+    "line": 1095,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.lambda_mul_periodicResidue",
+    "kind": "theorem",
+    "line": 1100,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.residueProj",
+    "kind": "def",
+    "line": 1107,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.IsDyadicCoherent",
+    "kind": "def",
+    "line": 1111,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.periodicResidue_at_zero",
+    "kind": "theorem",
+    "line": 1116,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.isDyadicCoherent_periodicResidue",
+    "kind": "theorem",
+    "line": 1123,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_int_cast_periodicResidue_iff_lambda_dvd",
+    "kind": "theorem",
+    "line": 1138,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordCorrection_nonneg",
+    "kind": "theorem",
+    "line": 1169,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordCorrection_pos_of_wordOdds_pos",
+    "kind": "theorem",
+    "line": 1182,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affine_fixed_unique",
+    "kind": "theorem",
+    "line": 1198,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineRun_canonicalRational",
+    "kind": "theorem",
+    "line": 1211,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.canonicalRational_pos",
+    "kind": "theorem",
+    "line": 1231,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.int_affine_fixed_pos",
+    "kind": "theorem",
+    "line": 1240,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordResidue",
+    "kind": "def",
+    "line": 1249,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.lambda_mul_wordResidue",
+    "kind": "theorem",
+    "line": 1254,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.isDyadicCoherent_wordResidue",
+    "kind": "theorem",
+    "line": 1260,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_int_affine_fixed_iff_exists_int_cast_wordResidue",
+    "kind": "theorem",
+    "line": 1267,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_pos_int_affine_fixed_iff_lambda_dvd_correction",
+    "kind": "theorem",
+    "line": 1276,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.EvenDenominatorForm",
+    "kind": "def",
+    "line": 1325,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.evenDenominatorForm_affineStep",
+    "kind": "theorem",
+    "line": 1329,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.evenDenominatorForm_affineRun",
+    "kind": "theorem",
+    "line": 1349,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.not_evenDenominatorForm_intCast",
+    "kind": "theorem",
+    "line": 1357,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineRun_succ_head",
+    "kind": "theorem",
+    "line": 1367,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.MatchesParityBit",
+    "kind": "def",
+    "line": 1380,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.RealizesParityWord",
+    "kind": "def",
+    "line": 1383,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineStep_true_of_odd",
+    "kind": "theorem",
+    "line": 1391,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineStep_false_of_even",
+    "kind": "theorem",
+    "line": 1402,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.evenDenominatorForm_oddStep_of_even",
+    "kind": "theorem",
+    "line": 1412,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.evenDenominatorForm_evenStep_of_odd",
+    "kind": "theorem",
+    "line": 1424,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.realizesParityWord_of_affineRun_int",
+    "kind": "theorem",
+    "line": 1432,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.realizesParityWord_of_affine_fixed",
+    "kind": "theorem",
+    "line": 1470,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.integerAcceleratedStep",
+    "kind": "def",
+    "line": 1476,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.integerAcceleratedOrbit",
+    "kind": "def",
+    "line": 1480,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.integerAcceleratedOrbit_zero",
+    "kind": "theorem",
+    "line": 1482,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.integerAcceleratedOrbit_succ",
+    "kind": "theorem",
+    "line": 1484,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.IsActualParityWord",
+    "kind": "def",
+    "line": 1490,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.cast_integerAcceleratedStep_of_matches",
+    "kind": "theorem",
+    "line": 1495,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.integerAcceleratedStep_eq_of_matches",
+    "kind": "theorem",
+    "line": 1518,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineRun_eq_cast_integerOrbit_of_realizes",
+    "kind": "theorem",
+    "line": 1527,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.isActualParityWord_of_realizes",
+    "kind": "theorem",
+    "line": 1544,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.realizesParityWord_of_isActualParityWord",
+    "kind": "theorem",
+    "line": 1560,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.realizesParityWord_iff_isActualParityWord",
+    "kind": "theorem",
+    "line": 1579,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affine_fixed_iff_integer_cycle_and_parity",
+    "kind": "theorem",
+    "line": 1585,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_pos_int_cycle_with_parity_iff_lambda_dvd_correction",
+    "kind": "theorem",
+    "line": 1603,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natAcceleratedStep",
+    "kind": "def",
+    "line": 1621,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natAcceleratedOrbit",
+    "kind": "def",
+    "line": 1625,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natAcceleratedOrbit_zero",
+    "kind": "theorem",
+    "line": 1627,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natAcceleratedOrbit_succ",
+    "kind": "theorem",
+    "line": 1629,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natCast_natAcceleratedStep",
+    "kind": "theorem",
+    "line": 1634,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natCast_natAcceleratedOrbit",
+    "kind": "theorem",
+    "line": 1648,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_pos_nat_cycle_with_parity_iff_lambda_dvd_correction",
+    "kind": "theorem",
+    "line": 1658,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_pos_nat_cycle_with_parity_iff_exists_int_cast_wordResidue",
+    "kind": "theorem",
+    "line": 1690,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.Program",
+    "kind": "abbrev",
+    "line": 1724,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.bitProgram",
+    "kind": "def",
+    "line": 1727,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.zeroProgram",
+    "kind": "def",
+    "line": 1730,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.IsFinitaryProgram",
+    "kind": "def",
+    "line": 1733,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.IsPositiveFinitaryProgram",
+    "kind": "def",
+    "line": 1737,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.prefixCode",
+    "kind": "def",
+    "line": 1741,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.prefixCode_zero",
+    "kind": "theorem",
+    "line": 1745,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.bitProgram_zero",
+    "kind": "theorem",
+    "line": 1747,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.testBit_prefixCode",
+    "kind": "theorem",
+    "line": 1752,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.isFinitaryProgram_bitProgram",
+    "kind": "theorem",
+    "line": 1776,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.isFinitaryProgram_iff_exists_bitProgram",
+    "kind": "theorem",
+    "line": 1783,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.bitProgram_injective",
+    "kind": "theorem",
+    "line": 1798,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.bitProgram_eq_zero_iff",
+    "kind": "theorem",
+    "line": 1804,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.isPositiveFinitaryProgram_iff_exists_bitProgram",
+    "kind": "theorem",
+    "line": 1814,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.BoxFinitary",
+    "kind": "def",
+    "line": 1832,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.BoxPointwise",
+    "kind": "def",
+    "line": 1836,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.boxFinitary_iff_boxPointwise",
+    "kind": "theorem",
+    "line": 1841,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.boxFinitary_iff_boxPointwise_of_natImage",
+    "kind": "theorem",
+    "line": 1855,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.all_finitary_box_is_stronger_than_positive_pointwise",
+    "kind": "theorem",
+    "line": 1869,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.trueCount",
+    "kind": "def",
+    "line": 1881,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.cesaroFrequency",
+    "kind": "def",
+    "line": 1885,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.IsErgodicTypicalAt",
+    "kind": "def",
+    "line": 1889,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.IsErgodicTypical",
+    "kind": "def",
+    "line": 1894,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.HasUpperFrequencyBelow",
+    "kind": "def",
+    "line": 1898,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.trueCount_eq_of_tail_false",
+    "kind": "theorem",
+    "line": 1902,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.trueCount_eventually_constant_of_finitary",
+    "kind": "theorem",
+    "line": 1913,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.cesaroFrequency_eventually_eq",
+    "kind": "theorem",
+    "line": 1922,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.tendsto_cesaroFrequency_of_finitary",
+    "kind": "theorem",
+    "line": 1930,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.limsup_cesaroFrequency_of_finitary",
+    "kind": "theorem",
+    "line": 1936,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.hasUpperFrequencyBelow_of_finitary",
+    "kind": "theorem",
+    "line": 1941,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.not_isErgodicTypicalAt_of_finitary",
+    "kind": "theorem",
+    "line": 1948,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.FinitaryCarryObstruction",
+    "kind": "def",
+    "line": 1957,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.finitaryCarryObstruction",
+    "kind": "theorem",
+    "line": 1961,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.alternatingProgram",
+    "kind": "def",
+    "line": 1966,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.trueCount_succ",
+    "kind": "theorem",
+    "line": 1968,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.trueCount_alternatingProgram",
+    "kind": "theorem",
+    "line": 1974,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.tendsto_nat_div_two",
+    "kind": "theorem",
+    "line": 1994,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.alternating_isErgodicTypical",
+    "kind": "theorem",
+    "line": 2014,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.alternating_not_isFinitaryProgram",
+    "kind": "theorem",
+    "line": 2026,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.exists_isErgodicTypical_not_isFinitaryProgram",
+    "kind": "theorem",
+    "line": 2030,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.PointwiseThresholdDescent",
+    "kind": "def",
+    "line": 2037,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.hasUpperFrequencyBelow_one_bitProgram",
+    "kind": "theorem",
+    "line": 2042,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.not_universal_carry_to_pointwiseThresholdDescent",
+    "kind": "theorem",
+    "line": 2050,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.carryObstruction_and_countermodel_to_universal_descent",
+    "kind": "theorem",
+    "line": 2062,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.acceleratedStep",
+    "kind": "def",
+    "line": 2097,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.acceleratedOrbit",
+    "kind": "def",
+    "line": 2101,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.oddBit",
+    "kind": "def",
+    "line": 2104,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.oddCount",
+    "kind": "def",
+    "line": 2107,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.cesaroMean",
+    "kind": "def",
+    "line": 2111,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.thetaCrit",
+    "kind": "def",
+    "line": 2115,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.HasOddFrequencyLimSupBelow",
+    "kind": "def",
+    "line": 2118,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.DiophantineFinitePrefixRigidity",
+    "kind": "structure",
+    "line": 2122,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.LyapunovDescentHypothesis",
+    "kind": "def",
+    "line": 2127,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.BoundedOrbit",
+    "kind": "def",
+    "line": 2132,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.EveryPositiveOrbitBounded",
+    "kind": "def",
+    "line": 2136,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.ReachesOne",
+    "kind": "def",
+    "line": 2140,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.PositivePeriodicPoint",
+    "kind": "def",
+    "line": 2144,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.OnlyTrivialPositiveCycles",
+    "kind": "def",
+    "line": 2148,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.iterate_pos",
+    "kind": "theorem",
+    "line": 2152,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.exists_lt_iterate_eq_of_boundedOrbit",
+    "kind": "theorem",
+    "line": 2161,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.boundedOrbit_meets_positive_period",
+    "kind": "theorem",
+    "line": 2170,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.reachesOne_of_boundedOrbit",
+    "kind": "theorem",
+    "line": 2180,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.reachesOne_one",
+    "kind": "theorem",
+    "line": 2195,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.boundedOrbit_of_period",
+    "kind": "theorem",
+    "line": 2198,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.boundedOrbit_of_reaches_bounded",
+    "kind": "theorem",
+    "line": 2209,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.acceleratedStep_pos",
+    "kind": "theorem",
+    "line": 2225,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.acceleratedStep_one",
+    "kind": "theorem",
+    "line": 2231,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.acceleratedStep_two",
+    "kind": "theorem",
+    "line": 2234,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.positivePeriodicPoint_one",
+    "kind": "theorem",
+    "line": 2238,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.positivePeriodicPoint_two",
+    "kind": "theorem",
+    "line": 2243,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.accelerated_one_bounded",
+    "kind": "theorem",
+    "line": 2248,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.boundedOrbit_of_reachesOne",
+    "kind": "theorem",
+    "line": 2253,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.boundedOrbit_of_descent",
+    "kind": "theorem",
+    "line": 2259,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.collatz_bounded_of_descent",
+    "kind": "theorem",
+    "line": 2297,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.strictDescent_of_rigidity_and_lyapunov",
+    "kind": "theorem",
+    "line": 2305,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.collatz_bounded_of_diophantine_rigidity_and_descent",
+    "kind": "theorem",
+    "line": 2314,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.NoDivergentOrbitHypothesis",
+    "kind": "def",
+    "line": 2324,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.reachesOne_of_noDivergentOrbitHypothesis",
+    "kind": "theorem",
+    "line": 2327,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.noDivergent_iff_reachesOne",
+    "kind": "theorem",
+    "line": 2337,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.reachesOne_of_rigidity_and_lyapunov_and_cycles",
+    "kind": "theorem",
+    "line": 2349,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.Level4ToLevel5Hypotheses",
+    "kind": "structure",
+    "line": 2359,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.reachesOne_of_level4ToLevel5Hypotheses",
+    "kind": "theorem",
+    "line": 2365,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep",
+    "kind": "def",
+    "line": 2382,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_zero",
+    "kind": "theorem",
+    "line": 2385,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_two",
+    "kind": "theorem",
+    "line": 2388,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_three",
+    "kind": "theorem",
+    "line": 2391,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_iterate_zero",
+    "kind": "theorem",
+    "line": 2395,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_iterate_of_step_eq_zero",
+    "kind": "theorem",
+    "line": 2401,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_onlyTrivialPositiveCycles",
+    "kind": "theorem",
+    "line": 2408,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_bounded_three",
+    "kind": "theorem",
+    "line": 2423,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_not_reachesOne_three",
+    "kind": "theorem",
+    "line": 2433,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Closure.bounded_cycles_without_positivity_do_not_imply_reachesOne",
+    "kind": "theorem",
+    "line": 2445,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.WeakFinitary",
+    "kind": "def",
+    "line": 2468,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.level_zero_comparison_trivial",
+    "kind": "theorem",
+    "line": 2472,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.weakFinitary_every",
+    "kind": "theorem",
+    "line": 2482,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.zero_eq_twoPow_at_level",
+    "kind": "theorem",
+    "line": 2486,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.zero_ne_twoPow_at_next_level",
+    "kind": "theorem",
+    "line": 2491,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.one_level_comparison_cannot_determine_next",
+    "kind": "theorem",
+    "line": 2504,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.allOddCorrectionZ",
+    "kind": "def",
+    "line": 2511,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.allOddCorrectionZ_zero",
+    "kind": "theorem",
+    "line": 2515,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.allOddCorrectionZ_succ",
+    "kind": "theorem",
+    "line": 2517,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.allOddCorrectionZ_two",
+    "kind": "theorem",
+    "line": 2521,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.oddCount_pos_does_not_force_lambda_pos",
+    "kind": "theorem",
+    "line": 2526,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.allOdd_rational_state_iff",
+    "kind": "theorem",
+    "line": 2532,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.allOdd_no_positive_rational_state",
+    "kind": "theorem",
+    "line": 2539,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.positive_lambda_rational_state_need_not_be_integral",
+    "kind": "theorem",
+    "line": 2549,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.BoundedOrbit",
+    "kind": "def",
+    "line": 2560,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.ReachesOne",
+    "kind": "def",
+    "line": 2564,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.OnlyTrivialPositiveCycles",
+    "kind": "def",
+    "line": 2568,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.HasFiniteDescent",
+    "kind": "def",
+    "line": 2573,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorDynamics",
+    "kind": "def",
+    "line": 2577,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.iterate_successorDynamics",
+    "kind": "theorem",
+    "line": 2579,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorDynamics_onlyTrivialPositiveCycles",
+    "kind": "theorem",
+    "line": 2589,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorDynamics_no_descent",
+    "kind": "theorem",
+    "line": 2597,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorDynamics_two_unbounded",
+    "kind": "theorem",
+    "line": 2604,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorDynamics_two_not_reachesOne",
+    "kind": "theorem",
+    "line": 2612,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.cycle_exclusion_alone_is_insufficient",
+    "kind": "theorem",
+    "line": 2620,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.orbitOddReal",
+    "kind": "def",
+    "line": 2633,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.prefixAverage",
+    "kind": "def",
+    "line": 2637,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.tendsto_prefixAverage_of_periodic",
+    "kind": "theorem",
+    "line": 2687,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorOdd_periodic",
+    "kind": "theorem",
+    "line": 2721,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorOdd_sum_two",
+    "kind": "theorem",
+    "line": 2730,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorOdd_tendsto",
+    "kind": "theorem",
+    "line": 2745,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorOdd_limsup",
+    "kind": "theorem",
+    "line": 2758,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.thetaCrit",
+    "kind": "def",
+    "line": 2763,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.half_lt_thetaCrit",
+    "kind": "theorem",
+    "line": 2766,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.HasOddFrequencyLimSupBelow",
+    "kind": "def",
+    "line": 2780,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorDynamics_low_frequency",
+    "kind": "theorem",
+    "line": 2784,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.low_frequency_and_cycle_exclusion_do_not_imply_descent",
+    "kind": "theorem",
+    "line": 2792,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.collatzAcceleratedStep",
+    "kind": "def",
+    "line": 2801,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.acceleratedParityBit",
+    "kind": "def",
+    "line": 2805,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.binary_digits_are_not_accelerated_parityVector",
+    "kind": "theorem",
+    "line": 2811,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.BoxPointwise",
+    "kind": "def",
+    "line": 2819,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.BoxAllNat",
+    "kind": "def",
+    "line": 2822,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.positive_pointwise_not_all_nat",
+    "kind": "theorem",
+    "line": 2827,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.dyadicBlock",
+    "kind": "def",
+    "line": 2836,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.BoxQuantDyadic",
+    "kind": "def",
+    "line": 2839,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.BoxAsDyadic",
+    "kind": "def",
+    "line": 2844,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.dyadicBlock_eq_image",
+    "kind": "lemma",
+    "line": 2847,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.card_dyadicBlock",
+    "kind": "theorem",
+    "line": 2858,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.one_le_of_mem_dyadicBlock",
+    "kind": "lemma",
+    "line": 2865,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.lower_le_of_mem_dyadicBlock",
+    "kind": "lemma",
+    "line": 2870,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.boxQuantDyadic_of_forall",
+    "kind": "lemma",
+    "line": 2875,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.boxAsDyadic_of_boxPointwise",
+    "kind": "theorem",
+    "line": 2883,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.ne_two_of_mem_dyadicBlock",
+    "kind": "lemma",
+    "line": 2890,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.boxAsDyadic_ne_two",
+    "kind": "theorem",
+    "line": 2898,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.not_boxPointwise_ne_two",
+    "kind": "theorem",
+    "line": 2904,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.CollatzLevel4Audit.not_universal_boxPointwise_transfer",
+    "kind": "theorem",
+    "line": 2909,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.proj2Adic",
+    "kind": "abbrev",
+    "line": 2920,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.eulerLagariasResidue",
+    "kind": "abbrev",
+    "line": 2924,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.oddPrefixCount",
+    "kind": "abbrev",
+    "line": 2928,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.cycleCorrectionPrefix",
+    "kind": "abbrev",
+    "line": 2932,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.Coherent2AdicInt",
+    "kind": "abbrev",
+    "line": 2936,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.natTo2Adic",
+    "kind": "abbrev",
+    "line": 2939,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.intTo2Adic",
+    "kind": "def",
+    "line": 2942,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.step2Adic",
+    "kind": "abbrev",
+    "line": 2948,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.orbit2Adic",
+    "kind": "abbrev",
+    "line": 2952,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.natTo2Adic_injective",
+    "kind": "theorem",
+    "line": 2956,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.natTo2Adic_step",
+    "kind": "theorem",
+    "line": 2960,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.natTo2Adic_orbit",
+    "kind": "theorem",
+    "line": 2966,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.eulerLagariasResidue_formula",
+    "kind": "theorem",
+    "line": 2972,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.proj2Adic_eulerLagariasResidue",
+    "kind": "theorem",
+    "line": 2980,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.parityState",
+    "kind": "def",
+    "line": 2986,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.parityState_residue",
+    "kind": "theorem",
+    "line": 2990,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.parityState_parityVector",
+    "kind": "theorem",
+    "line": 2995,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.parityVector_shift",
+    "kind": "theorem",
+    "line": 3003,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.parityState_shift_parityVector",
+    "kind": "theorem",
+    "line": 3014,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.IsFinitaryProgram",
+    "kind": "def",
+    "line": 3027,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.IsPositiveFinitaryProgram",
+    "kind": "def",
+    "line": 3031,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.isFinitaryProgram_iff_exists_nat",
+    "kind": "theorem",
+    "line": 3036,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.isPositiveFinitaryProgram_iff_exists_nat",
+    "kind": "theorem",
+    "line": 3061,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.BoxFinitary",
+    "kind": "def",
+    "line": 3078,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.BoxPointwise",
+    "kind": "def",
+    "line": 3082,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.boxFinitary_iff_boxPointwise",
+    "kind": "theorem",
+    "line": 3087,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.binaryBits",
+    "kind": "def",
+    "line": 3094,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.binaryBits_natTo2Adic",
+    "kind": "theorem",
+    "line": 3098,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.binaryBits_natTo2Adic_stream",
+    "kind": "theorem",
+    "line": 3104,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.parityFrequency",
+    "kind": "def",
+    "line": 3110,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.parityFrequency_natTo2Adic",
+    "kind": "theorem",
+    "line": 3113,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.IsErgodicTypical",
+    "kind": "def",
+    "line": 3119,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.HighOddFrequency",
+    "kind": "def",
+    "line": 3123,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.tendsto_parityFrequency_of_finitary",
+    "kind": "theorem",
+    "line": 3127,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.not_isErgodicTypical_of_finitary",
+    "kind": "theorem",
+    "line": 3137,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.liminf_parityFrequency_of_finitary",
+    "kind": "theorem",
+    "line": 3145,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.thetaCrit_pos",
+    "kind": "theorem",
+    "line": 3150,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.not_highOddFrequency_of_finitary",
+    "kind": "theorem",
+    "line": 3155,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.NontrivialPeriodic",
+    "kind": "def",
+    "line": 3161,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.nontrivialPeriodic_zero",
+    "kind": "theorem",
+    "line": 3168,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.FinitaryCarryObstruction",
+    "kind": "def",
+    "line": 3184,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.FinitaryCycleExclusion",
+    "kind": "def",
+    "line": 3189,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.finitaryCarryObstruction_iff_cycleExclusion",
+    "kind": "theorem",
+    "line": 3194,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.periodicLambda",
+    "kind": "abbrev",
+    "line": 3203,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.periodicOddCount",
+    "kind": "abbrev",
+    "line": 3206,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.periodicCorrection",
+    "kind": "abbrev",
+    "line": 3210,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.periodicResidue",
+    "kind": "abbrev",
+    "line": 3214,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.periodicState",
+    "kind": "def",
+    "line": 3219,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.periodicState_residue",
+    "kind": "theorem",
+    "line": 3224,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.lambda_mul_periodicState_residue",
+    "kind": "theorem",
+    "line": 3229,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.zmodSMul",
+    "kind": "def",
+    "line": 3236,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.periodic_cycle_equation",
+    "kind": "theorem",
+    "line": 3243,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.periodicState_eq_natTo2Adic_iff",
+    "kind": "theorem",
+    "line": 3252,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.int_cast_wordResidue_of_affine_fixed",
+    "kind": "theorem",
+    "line": 3266,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.affine_fixed_of_int_cast_wordResidue",
+    "kind": "theorem",
+    "line": 3282,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.int_affine_fixed_iff_int_cast_wordResidue",
+    "kind": "theorem",
+    "line": 3309,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.exists_nat_periodicState_iff_exists_nonneg_int_affine_fixed",
+    "kind": "theorem",
+    "line": 3317,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.exists_pos_nat_periodicState_iff_lambda_dvd",
+    "kind": "theorem",
+    "line": 3335,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.exists_pos_nat_periodicState_iff_exists_pos_nat_cycle_with_parity",
+    "kind": "theorem",
+    "line": 3365,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.natAcceleratedStep_eq_closure",
+    "kind": "theorem",
+    "line": 3377,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.natAcceleratedOrbit_eq_closure",
+    "kind": "theorem",
+    "line": 3382,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.collatz_global_convergence_of_finitary_rigidity",
+    "kind": "theorem",
+    "line": 3388,
+    "protected": false
+  },
+  {
+    "name": "Collatz2AdicFinitaryBridge.boxFinitary_reachesOne_of_finitary_rigidity",
+    "kind": "theorem",
+    "line": 3421,
+    "protected": false
+  }
+]

@@ -1,0 +1,1305 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CHAPTER 3 — Forcing names, interpretation and generics
+% ============================================================
+\chapter{Forcing Names, Interpretation and Generics}
+\label{ch:pnames}
+
+\begin{intuizione}[The project and its execution]
+Chapter~2 stopped at the generic filter: a set $G$ of conditions that meets every dense request of the base model. But a filter is only a set of conditions: how does one pass from $G$ to a universe of sets $M[G]$ that contains $M$ and new objects? Cohen's answer is the \emph{name}. A $\mathbb{P}$-name is a set of pairs $\langle \sigma, p\rangle$: $\sigma$ is in turn a name, $p$ is a condition that ``activates'' $\sigma$. The name is a blueprint, written with the sole vocabulary of the base model; the filter $G$ decides which parts of the blueprint are active; the \emph{evaluation} $\mathrm{val}_G$ executes the blueprint and returns a real set. The canonical name $\check x$ is the blueprint that returns $x$; the generic name $\dot G$ is the blueprint that returns the filter; the collection of the values of the names internal to $M$ is the carrier of $M[G]$.
+\end{intuizione}
+
+\noindent
+Chapter~2 built the internal forcing orders $\mathbb{P} = \leanid{ForcingPoset M}$, the dense sets (\leanid{IsDenseIn}) and the $M$-generic filters (\leanid{IsMGenericFilter}). The next step is to give a \emph{content} to the extended model $M[G]$: it is not enough to say that $G$ is external to $M$ and that the base model sees it; one must say which sets belong to $M[G]$ and how they are described from inside $M$. The questions of the chapter are:
+\begin{enumerate}
+  \item why the recursive definition of name must be founded on the rank of sets (\S\ref{sec:rank-recursion})?
+  \item what the canonical name $\check x$ is (\S\ref{sec:checkname}) and what the generic name $\dot G$ is (\S\ref{sec:gname})?
+  \item how the evaluation $\mathrm{val}_G(\tau)$ is defined (\S\ref{sec:valg}) and what it means for a set to be a $\mathbb{P}$-name (\S\ref{sec:ispname})?
+  \item what is proved about evaluations: $\mathrm{val}_G(\check x) = x$, $\mathrm{val}_G(\dot G) = \{p \in P \mid p \in G\}$, the binary names (\S\ref{sec:val-props})?
+  \item what the carrier $M[G]$ is (\S\ref{sec:mgcarrier}), which closure obligations remain and how the blueprint \leanid{PNameGenericExtension} is presented (\S\ref{sec:pname-extension})?
+  \item what the truth lemma and the definability lemma state, and why their place in the programme is declared (\S\ref{sec:truth-definability})?
+  \item which concrete examples, exercises and counterexamples can be worked out (\S\ref{sec:esempi-nomi})?
+\end{enumerate}
+
+\noindent
+The chapter is the third of Volume~II. After the internal models (Chapter~1) and the forcing orders (Chapter~2), it builds the bridge between the two: the names and their evaluation. The reader will find again the same typographical conventions of Volume~I and Chapter~1: intuition, definition, example, theorem with proof, \textsf{Lean~4} box.
+
+% ------------------------------------------------------------
+\section{Well-founded recursion on the universe}
+\label{sec:rank-recursion}
+
+\subsection{Why the rank is needed}
+
+In Chapter~1 we saw that \leanid{ZFSet} is Mathlib's type of sets, and that induction on its elements is done with \leanid{ZFSet.inductionOn}: if a property $p : \mathrm{ZFSet} \to \mathrm{Prop}$ holds for $x$ whenever it holds for all elements of $x$, then it holds for every $x$. It is well-founded induction on the membership relation. It eliminates, however, only into \leanid{Prop}: it serves to prove statements, not to build sets. The definitions of this chapter --- the canonical name, the generic name, the evaluation --- are recursions that return a \leanid{ZFSet}. One therefore needs a measure of well-foundedness that allows one to invoke \leanid{WellFounded.fix}.
+
+The measure is the von Neumann rank. For a set $x$, $\mathrm{rank}(x)$ is an ordinal, and the relation $x \prec y \iff \mathrm{rank}(x) < \mathrm{rank}(y)$ is well founded because the ordinals are. The module isolates this fact in a declaration.
+
+\begin{definizione}[The rank order]
+\label{def:wf-rank}
+On \leanid{ZFSet} one considers the relation
+\[
+  x \prec y \quad:\Longleftrightarrow\quad \mathrm{rank}(x) < \mathrm{rank}(y).
+\]
+In Lean: \leanid{wf_rankLt}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{wf_rankLt}]
+\label{lean:wf-rank}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem wf_rankLt :
+    WellFounded (InvImage (· < ·) ZFSet.rank : ZFSet.{u} → ZFSet.{u} → Prop) :=
+  InvImage.wf _ (WellFoundedRelation.wf : WellFounded (· < · : Ordinal → Ordinal → Prop))
+\end{lstlisting}
+The proof is the transport of the well-foundedness of the ordinals along \leanid{ZFSet.rank} by means of \leanid{InvImage.wf}.
+\end{leanbox}
+
+\subsection{Pairs lower the rank}
+
+The recursion on names deals with pairs $\langle \sigma, p\rangle$: to define a name of rank $\alpha$ one must already know the names of smaller rank. The elementary fact that makes all this possible is that the first component of a pair that belongs to a set has rank strictly smaller than the set.
+
+\begin{proposizione}[The rank decreases along pairs]
+\label{prop:rank-pair}
+For all sets $\sigma, p, \tau$, if $\langle \sigma, p\rangle \in \tau$ then
+\[
+  \mathrm{rank}(\sigma) < \mathrm{rank}(\tau).
+\]
+In Lean: \leanid{rank_lt_of_pair_mem}.
+\end{proposizione}
+
+\begin{proof}
+The Kuratowski pair is $\langle \sigma, p\rangle = \{\{\sigma\}, \{\sigma, p\}\}$. The singleton $\{\sigma\}$ belongs to the pair, and $\sigma$ belongs to $\{\sigma\}$; hence $\sigma \in \bigcup \langle \sigma, p\rangle$. By monotonicity of the rank on the union,
+\[
+  \mathrm{rank}(\sigma) < \mathrm{rank}\!\left(\bigcup \langle \sigma, p\rangle\right) \le \mathrm{rank}(\langle \sigma, p\rangle) < \mathrm{rank}(\tau),
+\]
+where the first inequality is \leanid{ZFSet.rank_lt_of_mem}, the second is \leanid{ZFSet.rank_sUnion_le} and the third is \leanid{ZFSet.rank_lt_of_mem} applied to $\langle \sigma, p\rangle \in \tau$.
+\end{proof}
+
+\begin{leanbox}[\leanid{rank_lt_of_pair_mem}]
+\label{lean:rank-pair}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem rank_lt_of_pair_mem {σ p τ : ZFSet.{u}} (h : ZFSet.pair σ p ∈ τ) :
+    ZFSet.rank σ < ZFSet.rank τ := by
+  have h1 : ZFSet.rank σ < ZFSet.rank (ZFSet.pair σ p) := by
+    have hmem : σ ∈ ZFSet.sUnion (ZFSet.pair σ p) := by
+      refine ZFSet.mem_sUnion.mpr ⟨{σ}, ?_, by simp⟩
+      simp [ZFSet.pair]
+    calc ZFSet.rank σ < ZFSet.rank (ZFSet.sUnion (ZFSet.pair σ p)) :=
+          ZFSet.rank_lt_of_mem hmem
+      _ ≤ ZFSet.rank (ZFSet.pair σ p) := ZFSet.rank_sUnion_le _
+  exact lt_trans h1 (ZFSet.rank_lt_of_mem h)
+\end{lstlisting}
+The three inequalities of the proof in the text correspond to the three lines of the \leanid{calc} computation.
+\end{leanbox}
+
+\begin{intuizione}[Why the rank in particular]
+Induction on membership says that if a property holds for all elements of $x$ then it holds for $x$. The rank transforms this idea into an ordinal measure: each step inside a pair decreases the rank, and ordinals admit no infinite descent. The practical difference between \leanid{ZFSet.inductionOn} and \leanid{wf_rankLt} is the type of ritual: the first eliminates into \leanid{Prop} (one proves), the second allows one to build a \leanid{ZFSet} (one defines). All the recursive definitions of the chapter --- \leanid{checkName}, \leanid{GName}, \leanid{valG} --- use \leanid{wf_rankLt.fix} for this reason.
+\end{intuizione}
+
+% ------------------------------------------------------------
+\section{The canonical name}
+\label{sec:checkname}
+
+\subsection{The definition}
+
+What is the name of a set $x$ that already exists? The answer is the \emph{canonical name} (or check name): the name that, whatever the filter, evaluates exactly to $x$. The definition is by recursion on the rank of $x$: the elements of $x$ have smaller rank, hence their names are already available.
+
+\begin{definizione}[Canonical name]
+\label{def:checkname}
+For a set $x$, the canonical name of $x$ is
+\[
+  \check x \;=\; \{\, \langle \check y, \mathbf{1}\rangle \;\mid\; y \in x \,\}.
+\]
+In Lean: \leanid{checkName}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{checkName}]
+\label{lean:checkname}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public noncomputable def checkName {M : TransZFModel.{u}} (ℙ : ForcingPoset M)
+    (x : ZFSet.{u}) : ZFSet.{u} :=
+  wf_rankLt.fix (C := fun _ => ZFSet.{u}) (fun x ih =>
+    ZFSet.range (fun y : ↥x => ZFSet.pair (ih y.1 (ZFSet.rank_lt_of_mem y.2)) ℙ.one)) x
+\end{lstlisting}
+The recursion is \leanid{wf_rankLt.fix} with codomain \leanid{ZFSet}; the recursive step forms the range of the family $y \mapsto \langle \check y, \mathbf{1}\rangle$ as $y \in x$ varies.
+\end{leanbox}
+
+\subsection{Defining equation and membership characterisation}
+
+\begin{proposizione}[Defining equation]
+\label{prop:checkname-def}
+For every set $x$,
+\[
+  \check x \;=\; \mathrm{range}\bigl(\lambda y \in x.\ \langle \check y, \mathbf{1}\rangle\bigr).
+\]
+In Lean: \leanid{checkName_def}.
+\end{proposizione}
+
+\begin{proof}
+It is the fixed-point equation \leanid{WellFounded.fix_eq} applied to the function defined by \leanid{checkName}.
+\end{proof}
+
+\begin{leanbox}[\leanid{checkName_def}]
+\label{lean:checkname-def}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem checkName_def {M : TransZFModel.{u}} (ℙ : ForcingPoset M)
+    (x : ZFSet.{u}) :
+    checkName ℙ x = ZFSet.range (fun y : ↥x => ZFSet.pair (checkName ℙ y.1) ℙ.one) := by
+  conv_lhs => unfold checkName
+  rw [WellFounded.fix_eq]
+  rfl
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[Characterisation by membership]
+\label{prop:mem-checkname}
+For every $x$ and $z$,
+\[
+  z \in \check x \quad:\Longleftrightarrow\quad \exists y \in x,\ z = \langle \check y, \mathbf{1}\rangle.
+\]
+In Lean: \leanid{mem_checkName}.
+\end{proposizione}
+
+\begin{proof}
+One rewrites \leanid{checkName x} with the definition equation and applies \leanid{ZFSet.mem_range}: $z \in \mathrm{range}(f)$ if and only if $z = f(y)$ for some $y \in x$.
+\end{proof}
+
+\begin{leanbox}[\leanid{mem_checkName}]
+\label{lean:mem-checkname}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem mem_checkName {M : TransZFModel.{u}} {ℙ : ForcingPoset M}
+    {x z : ZFSet.{u}} :
+    z ∈ checkName ℙ x ↔ ∃ y ∈ x, z = ZFSet.pair (checkName ℙ y) ℙ.one := by
+  rw [checkName_def, ZFSet.mem_range]
+  constructor
+  · rintro ⟨y, rfl⟩
+    exact ⟨y.1, y.2, rfl⟩
+  · rintro ⟨y, hy, rfl⟩
+    exact ⟨⟨y, hy⟩, rfl⟩
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{The canonical name and separation}
+
+The canonical name is a \leanid{ZFSet.range} built on a quotient type, but its characterising property is a separation: if a set $B$ contains all the witnesses $\langle \check y, \mathbf{1}\rangle$ for $y \in x$, then $\check x$ is the subset of $B$ formed by those witnesses.
+
+\begin{proposizione}[Separation form]
+\label{prop:checkname-sep}
+Let $B$ be a set that contains $\langle \check y, \mathbf{1}\rangle$ for every $y \in x$. Then
+\[
+  \check x \;=\; \mathrm{sep}\ \bigl(\lambda z.\ \exists y \in x,\ z = \langle \check y, \mathbf{1}\rangle\bigr)\ B.
+\]
+In Lean: \leanid{checkName_eq_sep}.
+\end{proposizione}
+
+\begin{proof}
+By Proposition~\ref{prop:mem-checkname}, $z \in \check x$ if and only if $\exists y \in x,\ z = \langle \check y, \mathbf{1}\rangle$; the hypothesis on $B$ says that every witness belongs to $B$, hence the separation has exactly the same elements.
+\end{proof}
+
+\begin{leanbox}[\leanid{checkName_eq_sep}]
+\label{lean:checkname-sep}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem checkName_eq_sep {M : TransZFModel.{u}} {ℙ : ForcingPoset M}
+    {x B : ZFSet.{u}}
+    (hsub : ∀ y ∈ x, ZFSet.pair (checkName ℙ y) ℙ.one ∈ B) :
+    checkName ℙ x =
+      ZFSet.sep (fun z => ∃ y ∈ x, z = ZFSet.pair (checkName ℙ y) ℙ.one) B := by
+  refine ZFSet.ext fun z => ?_
+  rw [mem_checkName, ZFSet.mem_sep]
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    exact ⟨hsub y hy, y, hy, rfl⟩
+  · rintro ⟨_, y, hy, rfl⟩
+    exact ⟨y, hy, rfl⟩
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[Closure under canonical names, with an internal limit]
+\label{prop:checkname-bound}
+Let $M$ be an internal transitive model and let $\mathbb{P}$ be an internal forcing order on $M$. If $B \in M$ contains $\langle \check y, \mathbf{1}\rangle$ for every $y \in x$, then $\check x \in M$.
+In Lean: \leanid{checkName_mem_of_bound}.
+\end{proposizione}
+
+\begin{proof}
+By Proposition~\ref{prop:checkname-sep}, $\check x$ is a separation of $B$ with a predicate, and $B \in M$; closure under separation (\leanid{sep_mem}) gives $\check x \in M$.
+\end{proof}
+
+\begin{leanbox}[\leanid{checkName_mem_of_bound}]
+\label{lean:checkname-bound}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem checkName_mem_of_bound {M : TransZFModel.{u}} {ℙ : ForcingPoset M}
+    {x B : ZFSet.{u}} (hB : B ∈ M.carrier)
+    (hsub : ∀ y ∈ x, ZFSet.pair (checkName ℙ y) ℙ.one ∈ B) :
+    checkName ℙ x ∈ M.carrier := by
+  rw [checkName_eq_sep hsub]
+  exact M.sep_mem _ hB
+\end{lstlisting}
+\end{leanbox}
+
+\begin{intuizione}[The limit is replacement]
+Proposition~\ref{prop:checkname-bound} is the concrete form in which closure under canonical names is discharged: one does not ask that ``all canonical names'' be in $M$ in one go, but that for every $x \in M$ there exists a set $B \in M$ that contains them. It is the same lesson as Proposition~\ref{prop:replacement-mem} of Chapter~1: replacement needs an internal codomain. In the language of Lean~4 the difference between \leanid{replacement_mem} and \leanid{checkName_mem_of_bound} is exactly this: the first presupposes the codomain, the second names the witness that provides it.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{The generic name}
+\label{sec:gname}
+
+The canonical name describes the sets that were already there. The second fundamental name describes the new object par excellence: the generic filter. The idea is that a condition $p \in P$ already knows how to ``speak about itself'': the name $\dot G$ collects, for each $p \in P$, the pair formed by the canonical name of $p$ and by the condition $p$ itself.
+
+\begin{definizione}[Generic name]
+\label{def:gname}
+Let $\mathbb{P}$ be an internal forcing order on $M$. The \emph{generic name} is
+\[
+  \dot G \;=\; \{\, \langle \check p, p\rangle \;\mid\; p \in P \,\}.
+\]
+In Lean: \leanid{GName}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{GName}]
+\label{lean:gname}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public noncomputable def GName {M : TransZFModel.{u}} (ℙ : ForcingPoset M) : ZFSet.{u} :=
+  ZFSet.range (fun p : ↥ℙ.P => ZFSet.pair (checkName ℙ p.1) p.1)
+\end{lstlisting}
+The generic name is no novelty with respect to \leanid{checkName}: it is a \leanid{ZFSet.range} of the family that associates to every condition $p \in P$ the pair $\langle \check p, p\rangle$.
+\end{leanbox}
+
+\begin{proposizione}[Characterisation by membership]
+\label{prop:mem-gname}
+For every $z$,
+\[
+  z \in \dot G \quad:\Longleftrightarrow\quad \exists p \in P,\ z = \langle \check p, p\rangle.
+\]
+In Lean: \leanid{mem_GName}.
+\end{proposizione}
+
+\begin{proof}
+One applies \leanid{ZFSet.mem_range} to the definition \leanid{GName}: an element of the range is $\langle \check p, p\rangle$ for some $p \in P$.
+\end{proof}
+
+\begin{leanbox}[\leanid{mem_GName}]
+\label{lean:mem-gname}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem mem_GName {M : TransZFModel.{u}} {ℙ : ForcingPoset M} {z : ZFSet.{u}} :
+    z ∈ GName ℙ ↔ ∃ p ∈ ℙ.P, z = ZFSet.pair (checkName ℙ p) p := by
+  rw [GName, ZFSet.mem_range]
+  constructor
+  · rintro ⟨p, rfl⟩
+    exact ⟨p.1, p.2, rfl⟩
+  · rintro ⟨p, hp, rfl⟩
+    exact ⟨⟨p, hp⟩, rfl⟩
+\end{lstlisting}
+\end{leanbox}
+
+\begin{intuizione}[A name for the filter]
+$\dot G$ is the name that the base model builds for the generic filter: not because the filter belongs to the model, but because the model can list all pairs $\langle \check p, p\rangle$ with $p \in P$. When the filter $G$ really arrives, the evaluation of $\dot G$ will be the set of conditions of $G$ seen from inside: we will prove it in Theorem~\ref{thm:valg-gname}. The \emph{subscript} $G$ in the name is not a hidden parameter: $\dot G$ depends only on $\mathbb{P}$; the filter enters the picture only at the moment of evaluation.
+\end{intuizione}
+
+% ------------------------------------------------------------
+\section{The valuation of names}
+\label{sec:valg}
+
+\subsection{The definition}
+
+The evaluation executes the blueprint. One reads a name $\tau$ by looking at its pairs $\langle \sigma, p\rangle$: if $p$ belongs to the filter $G$, the name $\sigma$ contributes with its value; if $p \notin G$, the pair is inactive. Since $\sigma$ has smaller rank than $\tau$, the definition is again a well-founded recursion.
+
+\begin{definizione}[Valuation]
+\label{def:valg}
+For a set $G$ of conditions and a name $\tau$, the \emph{evaluation} of $\tau$ along $G$ is
+\[
+  \mathrm{val}_G(\tau) \;=\; \{\, \mathrm{val}_G(\sigma) \;\mid\; \exists p \in G,\ \langle \sigma, p\rangle \in \tau \,\}.
+\]
+In Lean: \leanid{valG}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{valG}]
+\label{lean:valg}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public noncomputable def valG (G : Set ZFSet.{u}) (τ : ZFSet.{u}) : ZFSet.{u} :=
+  wf_rankLt.fix (C := fun _ => ZFSet.{u}) (fun τ ih =>
+    ZFSet.range (fun q : ValIdx τ G => ih q.1.1 (rank_lt_of_pair_mem q.2.1))) τ
+\end{lstlisting}
+As for \leanid{checkName}, the recursion is \leanid{wf_rankLt.fix} with codomain \leanid{ZFSet}.
+\end{leanbox}
+
+\subsection{The index type of the recursion}
+
+To apply \leanid{ZFSet.range} one needs a small type of indices. The module introduces an index type that records exactly the active pairs of the name, without choosing witnesses.
+
+\begin{definizione}[Index type]
+\label{def:validx}
+For a name $\tau$ and a filter $G$,
+\[
+  \mathrm{ValIdx}\ \tau\ G \;=\; \{\, q : \mathrm{ZFSet} \times \mathrm{ZFSet} \;\mid\; \langle q_1, q_2\rangle \in \tau\ \wedge\ q_2 \in G \,\}.
+\]
+In Lean: \leanid{ValIdx}, with the instance \leanid{valIdxSmall} that proves \leanid{Small} for $\mathrm{ValIdx}\ \tau\ G$.
+\end{definizione}
+
+\begin{leanbox}[\leanid{ValIdx} and \leanid{valIdxSmall}]
+\label{lean:validx}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public abbrev ValIdx (τ : ZFSet.{u}) (G : Set ZFSet.{u}) : Type (u + 1) :=
+  {q : ZFSet.{u} × ZFSet.{u} // ZFSet.pair q.1 q.2 ∈ τ ∧ q.2 ∈ G}
+
+public instance valIdxSmall (τ : ZFSet.{u}) (G : Set ZFSet.{u}) : Small.{u} (ValIdx τ G) :=
+  small_of_injective
+    (f := fun q : ValIdx τ G => (⟨ZFSet.pair q.1.1 q.1.2, q.2.1⟩ : ↥τ))
+    (fun a b h => by
+      have h' : (⟨ZFSet.pair a.1.1 a.1.2, a.2.1⟩ : ↥τ) =
+          ⟨ZFSet.pair b.1.1 b.1.2, b.2.1⟩ := h
+      obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp (congrArg Subtype.val h')
+      exact Subtype.ext (Prod.ext h1 h2))
+\end{lstlisting}
+The injection sends $q$ to the pair $\langle q_1, q_2\rangle$ viewed as an element of $\tau$: two indices with the same pair coincide, because the pair determines both components (\leanid{ZFSet.pair_inj}).
+\end{leanbox}
+
+\begin{proposizione}[Defining equation and membership characterisation]
+\label{prop:valg-mem}
+For every $G, \tau, x$:
+\[
+  \mathrm{val}_G(\tau) = \mathrm{range}\bigl(\lambda q \in \mathrm{ValIdx}\ \tau\ G.\ \mathrm{val}_G(q_1)\bigr),
+\]
+e
+\[
+  x \in \mathrm{val}_G(\tau) \quad:\Longleftrightarrow\quad \exists \sigma\, p,\ \langle \sigma, p\rangle \in \tau \ \wedge\ p \in G\ \wedge\ x = \mathrm{val}_G(\sigma).
+\]
+In Lean: \leanid{valG_def} and \leanid{mem_valG}.
+\end{proposizione}
+
+\begin{proof}
+The first is the fixed-point equation of \leanid{valG}; the second is obtained by expanding the range with \leanid{ZFSet.mem_range} and observing that an index $q \in \mathrm{ValIdx}\ \tau\ G$ is determined by $\sigma = q_1$, $p = q_2$ with $\langle\sigma,p\rangle \in \tau$ and $p \in G$.
+\end{proof}
+
+\begin{leanbox}[\leanid{valG_def} and \leanid{mem_valG}]
+\label{lean:valg-mem}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem valG_def (G : Set ZFSet.{u}) (τ : ZFSet.{u}) :
+    valG G τ = ZFSet.range (fun q : ValIdx τ G => valG G q.1.1) := by
+  conv_lhs => unfold valG
+  rw [WellFounded.fix_eq]
+  rfl
+
+public theorem mem_valG {G : Set ZFSet.{u}} {τ x : ZFSet.{u}} :
+    x ∈ valG G τ ↔ ∃ σ p : ZFSet.{u}, ZFSet.pair σ p ∈ τ ∧ p ∈ G ∧ x = valG G σ := by
+  rw [valG_def, ZFSet.mem_range]
+  constructor
+  · rintro ⟨q, rfl⟩
+    exact ⟨q.1.1, q.1.2, q.2.1, q.2.2, rfl⟩
+  · rintro ⟨σ, p, hp, hG, rfl⟩
+    exact ⟨⟨(σ, p), hp, hG⟩, rfl⟩
+\end{lstlisting}
+\end{leanbox}
+
+\begin{intuizione}[What the valuation does]
+One can read $\mathrm{val}_G(\tau)$ as the result of a visit to the tree $\tau$: one goes down along the pairs $\langle\sigma,p\rangle$ for which $p$ is in the filter; one collects the values of the leaves. The fact that the recursion cannot go down infinitely is excluded by Lemma~\ref{prop:rank-pair}: each step inside a pair decreases the rank. And the fact that the axiom of choice is not needed to define the evaluation is entrusted to the index type: instead of choosing a representative for each value, one takes the set of all indices.
+\end{intuizione}
+
+% ------------------------------------------------------------
+\section{The \texorpdfstring{$\mathbb{P}$}{P}-names}
+\label{sec:ispname}
+
+\subsection{The recursive definition}
+
+A name is a set of pairs $\langle \sigma, p\rangle$ in which $\sigma$ is in turn a name and $p$ a condition of $\mathbb{P}$. The definition is circular: a $\mathbb{P}$-name contains $\mathbb{P}$-names. The formalisation resolves the circularity in two ways that are worth distinguishing: the text uses recursion on the rank (a name of rank $\alpha$ contains names of smaller rank), while the Lean module uses the \emph{least predicate closed} under the rule.
+
+\begin{definizione}[$\mathbb{P}$-name]
+\label{def:ispname}
+Let $\mathbb{P}$ be an internal forcing order on $M$. A set $\tau$ is a \emph{$\mathbb{P}$-name} if every element of $\tau$ is a pair $\langle \sigma, p\rangle$ with $p \in P$ and $\sigma$ a $\mathbb{P}$-name.
+In Lean: \leanid{IsPName}.
+\end{definizione}
+
+Since the definition is circular, in Lean one reads it as the least predicate closed under the rule:
+\[
+  \begin{gathered}
+  \mathrm{IsPName}\ \tau \iff \forall Q : \mathrm{ZFSet} \to \mathrm{Prop},\ \\
+  \Bigl(\forall \tau',\ \bigl(\forall z \in \tau',\ \exists \sigma\, p,\ p \in P \ \wedge\ z = \langle \sigma, p\rangle \ \wedge\ Q\,\sigma\bigr) \Rightarrow Q\,\tau'\Bigr)
+  \Rightarrow Q\,\tau.
+  \end{gathered}
+\]
+
+\begin{leanboxlong}[\leanid{IsPName}]
+\label{lean:ispname}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public def IsPName {M : TransZFModel.{u}} (ℙ : ForcingPoset M) (τ : ZFSet.{u}) : Prop :=
+  ∀ Q : ZFSet.{u} → Prop,
+    (∀ τ : ZFSet.{u},
+      (∀ z ∈ τ, ∃ σ p : ZFSet.{u}, p ∈ ℙ.P ∧ z = ZFSet.pair σ p ∧ Q σ) → Q τ) → Q τ
+
+namespace IsPName
+
+variable {M : TransZFModel.{u}} {ℙ : ForcingPoset M}
+
+public theorem intro {τ : ZFSet.{u}}
+    (h : ∀ z ∈ τ, ∃ σ p : ZFSet.{u}, p ∈ ℙ.P ∧ z = ZFSet.pair σ p ∧ IsPName ℙ σ) :
+    IsPName ℙ τ :=
+  fun Q hQ => hQ τ fun z hz => by
+    obtain ⟨σ, p, hp, he, hσ⟩ := h z hz
+    exact ⟨σ, p, hp, he, hσ Q hQ⟩
+
+public theorem elim {Q : ZFSet.{u} → Prop}
+    (hQ : ∀ τ : ZFSet.{u},
+      (∀ z ∈ τ, ∃ σ p : ZFSet.{u}, p ∈ ℙ.P ∧ z = ZFSet.pair σ p ∧ Q σ) → Q τ)
+    {τ : ZFSet.{u}} (h : IsPName ℙ τ) : Q τ :=
+  h Q hQ
+
+public theorem iff {τ : ZFSet.{u}} :
+    IsPName ℙ τ ↔
+      ∀ z ∈ τ, ∃ σ p : ZFSet.{u}, p ∈ ℙ.P ∧ z = ZFSet.pair σ p ∧ IsPName ℙ σ := by
+  refine ⟨fun h => ?_, fun h => IsPName.intro h⟩
+  · refine elim (Q := fun τ =>
+      ∀ z ∈ τ, ∃ σ p : ZFSet.{u}, p ∈ ℙ.P ∧ z = ZFSet.pair σ p ∧ IsPName ℙ σ) ?_ h
+    intro τ hτ z hz
+    obtain ⟨σ, p, hp, he, hQ⟩ := hτ z hz
+    exact ⟨σ, p, hp, he, IsPName.intro hQ⟩
+
+public theorem of_pair_mem {τ σ p : ZFSet.{u}} (h : IsPName ℙ τ)
+    (hp : ZFSet.pair σ p ∈ τ) : IsPName ℙ σ := by
+  obtain ⟨σ', p', -, he, hσ'⟩ := iff.mp h _ hp
+  obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp he
+  exact hσ'
+
+end IsPName
+\end{lstlisting}
+The elimination principle \leanid{IsPName.elim} is induction on the rule: to prove that a property $Q$ holds for all names it suffices to show that it holds for $\tau$ assuming that it holds for all names $\sigma$ that appear in a pair $\langle\sigma, p\rangle \in \tau$. The characterisation \leanid{IsPName.iff} turns this reading into an equivalence, and \leanid{IsPName.of_pair_mem} is its immediate consequence: the first component of a pair in a name is a name.
+\end{leanboxlong}
+
+\begin{intuizione}[Why the least fixed point]
+The definition ``every element is a pair with a name inside'' admits degenerate solutions: the empty set is also a name, but if one takes a set with an element that is not a pair the condition fails. The least predicate closed under the rule eliminates ``inflated'' solutions: a set is a name if and only if its construction stops after a finite number of steps, that is, if all the names that appear in its pairs are already names. The correspondence with the definition by rank is guaranteed by Lemma~\ref{prop:rank-pair}: every name that appears in a pair has smaller rank, so recursion on rank and the least fixed point describe the same class.
+\end{intuizione}
+
+\subsection{The elementary names}
+
+\begin{proposizione}[Elementary names are names]
+\label{prop:ispname-elementary}
+Let $\mathbb{P}$ be an internal forcing order on $M$. Then:
+\begin{enumerate}
+  \item the empty set is a $\mathbb{P}$-name: \leanid{isPName_empty};
+  \item for every set $x$, the canonical name $\check x$ is a $\mathbb{P}$-name: \leanid{isPName_checkName};
+  \item the generic name $\dot G$ is a $\mathbb{P}$-name: \leanid{isPName_GName}.
+\end{enumerate}
+\end{proposizione}
+
+\begin{proof}
+(1) There are no elements $z \in \emptyset$, hence the condition is vacuous. (2) One proceeds by well-founded induction on the rank of $x$: by $\leanid{mem_checkName}$ every element of $\check x$ is $\langle \check y, \mathbf{1}\rangle$ with $y \in x$, and by inductive hypothesis $\check y$ is a name; moreover $\mathbf{1} \in P$ by \leanid{one_mem}. (3) By \leanid{mem_GName} every element of $\dot G$ is $\langle \check p, p\rangle$ with $p \in P$: it is a pair of a canonical name and of a condition, and canonical names are names by point (2).
+\end{proof}
+
+\begin{leanbox}[\leanid{isPName_empty}, \leanid{isPName_checkName}, \leanid{isPName_GName}]
+\label{lean:ispname-elementary}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem isPName_empty {M : TransZFModel.{u}} (ℙ : ForcingPoset M) :
+    IsPName ℙ (∅ : ZFSet.{u}) :=
+  IsPName.intro fun z hz => absurd hz (ZFSet.notMem_empty z)
+
+public theorem isPName_checkName {M : TransZFModel.{u}} (ℙ : ForcingPoset M)
+    (x : ZFSet.{u}) : IsPName ℙ (checkName ℙ x) := by
+  refine wf_rankLt.induction (C := fun x => IsPName ℙ (checkName ℙ x)) x ?_
+  intro x ih
+  refine IsPName.intro fun z hz => ?_
+  rw [mem_checkName] at hz
+  obtain ⟨y, hy, rfl⟩ := hz
+  exact ⟨checkName ℙ y, ℙ.one, ℙ.one_mem, rfl, ih y (ZFSet.rank_lt_of_mem hy)⟩
+
+public theorem isPName_GName {M : TransZFModel.{u}} (ℙ : ForcingPoset M) :
+    IsPName ℙ (GName ℙ) := by
+  refine IsPName.intro fun z hz => ?_
+  rw [mem_GName] at hz
+  obtain ⟨p, hp, rfl⟩ := hz
+  exact ⟨checkName ℙ p, p, hp, rfl, isPName_checkName ℙ p⟩
+\end{lstlisting}
+\end{leanbox}
+% ------------------------------------------------------------
+\section{Properties of the valuation}
+\label{sec:val-props}
+
+\subsection{The canonical name evaluates to itself}
+
+The first property of the evaluation is the one that gives sense to the canonical name: if the filter contains the trivial condition, then the canonical name of $x$ evaluates exactly to $x$. The condition $\mathbf{1} \in G$ is not a restrictive hypothesis: every $M$-generic filter satisfies it by the field \leanid{one_mem} of the structure \leanid{IsMGenericFilter}.
+
+\begin{teorema}[Valuation of the canonical name]
+\label{thm:valg-checkname}
+Let $\mathbb{P}$ be an internal forcing order on $M$, let $G$ be a set of conditions with $\mathbf{1} \in G$, and let $x$ be a set. Then
+\[
+  \mathrm{val}_G(\check x) = x.
+\]
+In Lean: \leanid{valG_checkName}.
+\end{teorema}
+
+\begin{proof}
+By well-founded induction on the rank of $x$: suppose that $\mathrm{val}_G(\check y) = y$ for every $y \in x$ and let us show the equality by extensionality.
+
+\emph{Inclusion.} Let $z \in \mathrm{val}_G(\check x)$. By Proposition~\ref{prop:valg-mem} there exist $\sigma, p$ with $\langle \sigma, p\rangle \in \check x$, $p \in G$ and $z = \mathrm{val}_G(\sigma)$. By Proposition~\ref{prop:mem-checkname}, $\langle \sigma, p\rangle = \langle \check y, \mathbf{1}\rangle$ for some $y \in x$; hence $\sigma = \check y$ and $p = \mathbf{1}$. By inductive hypothesis $\mathrm{val}_G(\sigma) = \mathrm{val}_G(\check y) = y \in x$.
+
+\emph{Opposite inclusion.} Let $z \in x$. Then $\langle \check z, \mathbf{1}\rangle \in \check x$ by Proposition~\ref{prop:mem-checkname} and $\mathbf{1} \in G$ by hypothesis; by Proposition~\ref{prop:valg-mem}, $\mathrm{val}_G(\check z) \in \mathrm{val}_G(\check x)$, and by inductive hypothesis $\mathrm{val}_G(\check z) = z$.
+\end{proof}
+
+\begin{leanbox}[\leanid{valG_checkName}]
+\label{lean:valg-checkname}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem valG_checkName {M : TransZFModel.{u}} (ℙ : ForcingPoset M)
+    {G : Set ZFSet.{u}} (hone : ℙ.one ∈ G) (x : ZFSet.{u}) :
+    valG G (checkName ℙ x) = x := by
+  refine wf_rankLt.induction (C := fun x => valG G (checkName ℙ x) = x) x ?_
+  intro x ih
+  refine ZFSet.ext fun z => ?_
+  simp only [mem_valG, mem_checkName]
+  constructor
+  · rintro ⟨σ, p, ⟨y, hy, he⟩, -, rfl⟩
+    obtain ⟨hσ, -⟩ := ZFSet.pair_inj.mp he
+    rw [hσ, ih y (ZFSet.rank_lt_of_mem hy)]
+    exact hy
+  · intro hz
+    exact ⟨checkName ℙ z, ℙ.one, ⟨z, hz, rfl⟩, hone,
+      (ih z (ZFSet.rank_lt_of_mem hz)).symm⟩
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{The generic name evaluates to the filter}
+
+The second theorem identifies the value of the generic name with the filter seen from inside, that is, with the set $\{p \in P \mid p \in G\}$. This time the hypothesis is stronger than in the canonical case: $G$ must be $M$-generic, because knowing that $\mathbf{1} \in G$ alone is not enough to characterise the filter.
+
+\begin{teorema}[Valuation of the generic name]
+\label{thm:valg-gname}
+Let $\mathbb{P}$ be an internal forcing order on $M$ and let $G$ be an $M$-generic filter. Then
+\[
+  \mathrm{val}_G(\dot G) \;=\; \{\, p \in P \mid p \in G \,\} \;=\; \mathrm{sep}\ (\lambda p.\ p \in G)\ P.
+\]
+In Lean: \leanid{valG_GName}.
+\end{teorema}
+
+\begin{proof}
+\emph{Inclusion.} Let $z \in \mathrm{val}_G(\dot G)$. By Proposition~\ref{prop:valg-mem}, $z = \mathrm{val}_G(\sigma)$ for some $\sigma, p$ with $\langle\sigma,p\rangle \in \dot G$ and $p \in G$. By Proposition~\ref{prop:mem-gname}, $\langle \sigma, p\rangle = \langle \check q, q\rangle$ for some $q \in P$; hence $\sigma = \check q$ and $p = q$. Theorem~\ref{thm:valg-checkname} (with $\mathbf{1} \in G$ by \leanid{one_mem}) gives $z = \mathrm{val}_G(\check q) = q$, and $q \in G$, $q \in P$: hence $z \in \{p \in P \mid p \in G\}$.
+
+\emph{Opposite inclusion.} Let $z \in P$ with $z \in G$. By Proposition~\ref{prop:mem-gname}, $\langle \check z, z\rangle \in \dot G$; since $z \in G$, Proposition~\ref{prop:valg-mem} gives $\mathrm{val}_G(\check z) \in \mathrm{val}_G(\dot G)$, and Theorem~\ref{thm:valg-checkname} gives $\mathrm{val}_G(\check z) = z$.
+\end{proof}
+
+\begin{leanbox}[\leanid{valG_GName}]
+\label{lean:valg-gname}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem valG_GName {M : TransZFModel.{u}} (ℙ : ForcingPoset M)
+    {G : Set ZFSet.{u}} (hG : IsMGenericFilter ℙ G) :
+    valG G (GName ℙ) = ZFSet.sep (fun p => p ∈ G) ℙ.P := by
+  refine ZFSet.ext fun z => ?_
+  simp only [mem_valG, ZFSet.mem_sep, mem_GName]
+  constructor
+  · rintro ⟨σ, p, ⟨q, hq, he⟩, hpG, rfl⟩
+    obtain ⟨hσ, hp⟩ := ZFSet.pair_inj.mp he
+    rw [hσ, valG_checkName ℙ hG.one_mem q]
+    exact ⟨hq, hp ▸ hpG⟩
+  · rintro ⟨hzP, hzG⟩
+    exact ⟨checkName ℙ z, z, ⟨z, hzP, rfl⟩, hzG, (valG_checkName ℙ hG.one_mem z).symm⟩
+\end{lstlisting}
+\end{leanbox}
+
+\begin{intuizione}[The circle closes]
+Theorem~\ref{thm:valg-gname} is the point at which the generic name ``recognises itself'': $\dot G$ had been built with pairs $\langle \check p, p\rangle$ and its evaluation returns exactly the set of conditions that belong to the filter. In particular, $\mathrm{val}_G(\dot G)$ is an internal object of $M[G]$ that represents $G$: it is the filter that the extended model sees, even though $G$ does not belong to $M$.
+\end{intuizione}
+
+\subsection{Binary names}
+
+To close the list of elementary operations on names, the module introduces the name of an unordered pair. It is the analogue of closure under pairs of Chapter~1: it serves to prove that $M[G]$ is closed under unordered pairs.
+
+\begin{definizione}[Binary name]
+\label{def:upname}
+For two sets $\sigma, \tau$, the binary name is
+\[
+  \mathrm{upName}\ \sigma\ \tau \;=\; \{\, \langle \sigma, \mathbf{1}\rangle,\ \langle \tau, \mathbf{1}\rangle \,\}.
+\]
+In Lean: \leanid{upName}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{upName}]
+\label{lean:upname}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public noncomputable def upName {M : TransZFModel.{u}} (ℙ : ForcingPoset M)
+    (σ τ : ZFSet.{u}) : ZFSet.{u} :=
+  {ZFSet.pair σ ℙ.one, ZFSet.pair τ ℙ.one}
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[Binary names are names]
+\label{prop:upname}
+Let $\sigma, \tau$ be two $\mathbb{P}$-names. Then:
+\begin{enumerate}
+  \item $\mathrm{upName}\ \sigma\ \tau$ is a $\mathbb{P}$-name (\leanid{isPName_upName});
+  \item if $\sigma, \tau \in M$ then $\mathrm{upName}\ \sigma\ \tau \in M$ (\leanid{upName_mem});
+  \item if $\mathbf{1} \in G$ then $\mathrm{val}_G(\mathrm{upName}\ \sigma\ \tau) = \{\mathrm{val}_G(\sigma), \mathrm{val}_G(\tau)\}$ (\leanid{valG_upName}).
+\end{enumerate}
+\end{proposizione}
+
+\begin{proof}
+(1) The elements of $\mathrm{upName}\ \sigma\ \tau$ are two pairs of the form $\langle \sigma, \mathbf{1}\rangle$ and $\langle \tau, \mathbf{1}\rangle$, with $\mathbf{1} \in P$. (2) The two pairs are in $M$ by Proposition~\ref{prop:pair-mem-pair} and $\mathbf{1} \in M$ by \leanid{one_mem_carrier}; the unordered pair of the two elements is in $M$ by the field \leanid{pair_mem} of \leanid{TransZFModel}. (3) By Proposition~\ref{prop:valg-mem}, an element of $\mathrm{val}_G(\mathrm{upName}\ \sigma\ \tau)$ is $\mathrm{val}_G(\sigma)$ or $\mathrm{val}_G(\tau)$; conversely, if $z = \mathrm{val}_G(\sigma)$ one uses the pair $\langle \sigma, \mathbf{1}\rangle$ and $\mathbf{1} \in G$, and similarly for $\tau$.
+\end{proof}
+
+\begin{leanbox}[\leanid{isPName_upName}, \leanid{upName_mem} and \leanid{valG_upName}]
+\label{lean:upname-props}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem isPName_upName {M : TransZFModel.{u}} {ℙ : ForcingPoset M}
+    {σ τ : ZFSet.{u}} (hσ : IsPName ℙ σ) (hτ : IsPName ℙ τ) :
+    IsPName ℙ (upName ℙ σ τ) := by
+  refine IsPName.intro fun z hz => ?_
+  rw [upName, ZFSet.mem_pair] at hz
+  rcases hz with rfl | rfl
+  · exact ⟨σ, ℙ.one, ℙ.one_mem, rfl, hσ⟩
+  · exact ⟨τ, ℙ.one, ℙ.one_mem, rfl, hτ⟩
+
+public theorem upName_mem {M : TransZFModel.{u}} {ℙ : ForcingPoset M} {σ τ : ZFSet.{u}}
+    (hσ : σ ∈ M.carrier) (hτ : τ ∈ M.carrier) : upName ℙ σ τ ∈ M.carrier :=
+  M.pair_mem (pair_mem_pair M hσ ℙ.one_mem_carrier)
+    (pair_mem_pair M hτ ℙ.one_mem_carrier)
+
+public theorem valG_upName {M : TransZFModel.{u}} {ℙ : ForcingPoset M}
+    {G : Set ZFSet.{u}} (hone : ℙ.one ∈ G) (σ τ : ZFSet.{u}) :
+    valG G (upName ℙ σ τ) = {valG G σ, valG G τ} := by
+  refine ZFSet.ext fun z => ?_
+  simp only [mem_valG, ZFSet.mem_pair]
+  constructor
+  · rintro ⟨σ', p, hp, hpG, rfl⟩
+    rw [upName, ZFSet.mem_pair] at hp
+    rcases hp with he | he
+    · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+      exact Or.inl rfl
+    · obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+      exact Or.inr rfl
+  · rintro (rfl | rfl)
+    · exact ⟨σ, ℙ.one, by rw [upName, ZFSet.mem_pair]; exact Or.inl rfl, hone, rfl⟩
+    · exact ⟨τ, ℙ.one, by rw [upName, ZFSet.mem_pair]; exact Or.inr rfl, hone, rfl⟩
+\end{lstlisting}
+\end{leanbox}
+
+% ------------------------------------------------------------
+\section{The carrier of the generic extension}
+\label{sec:mgcarrier}
+
+\subsection{The definition of \texorpdfstring{$M[G]$}{M[G]}}
+
+We have the names and we know how to evaluate them. The carrier of $M[G]$ is simply the set of values of the names internal to $M$.
+
+\begin{definizione}[{Carrier of $M[G]$}]
+\label{def:mgcarrier}
+Let $\mathbb{P}$ be an internal forcing order on $M$ and let $G$ be a filter. The carrier of $M[G]$ is
+\[
+  M[G] \;=\; \{\, x \;\mid\; \exists \tau,\ \tau \in M \ \wedge\ \mathrm{IsPName}\ \tau\ \wedge\ \mathrm{val}_G(\tau) = x \,\}.
+\]
+In Lean: \leanid{mgCarrier}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{mgCarrier}]
+\label{lean:mgcarrier}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public def mgCarrier {M : TransZFModel.{u}} (ℙ : ForcingPoset M)
+    (G : Set ZFSet.{u}) : Set ZFSet.{u} :=
+  {x | ∃ τ : ZFSet.{u}, τ ∈ M.carrier ∧ IsPName ℙ τ ∧ valG G τ = x}
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[Introduction into the carrier]
+\label{prop:val-mem-mgcarrier}
+If $\tau \in M$ is a $\mathbb{P}$-name, then $\mathrm{val}_G(\tau) \in M[G]$.
+In Lean: \leanid{val_mem_mgCarrier}.
+\end{proposizione}
+
+\begin{proof}
+It is the very definition of \leanid{mgCarrier}, with witness $\tau$.
+\end{proof}
+
+\begin{leanbox}[\leanid{val_mem_mgCarrier}]
+\label{lean:val-mem-mgcarrier}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem val_mem_mgCarrier {M : TransZFModel.{u}} {ℙ : ForcingPoset M}
+    {G : Set ZFSet.{u}} {τ : ZFSet.{u}} (hM : τ ∈ M.carrier) (hN : IsPName ℙ τ) :
+    valG G τ ∈ mgCarrier ℙ G :=
+  ⟨τ, hM, hN, rfl⟩
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{Closure under names and replacement}
+
+To prove that $M \subseteq M[G]$ one needs $M$ to be closed under names: that is, that the canonical name of every element of $M$ belongs to $M$, and that the generic name belongs to $M$. The module isolates these two requests in a structure and reduces them to replacement for internal families.
+
+\begin{definizione}[Closure under names]
+\label{def:nameclosed}
+Let $\mathbb{P}$ be an internal forcing order on $M$. The predicate $\mathrm{NameClosed}\ \mathbb{P}$ says that:
+\begin{enumerate}
+  \item $\check x \in M$ for every $x \in M$ (\leanid{checkName_mem});
+  \item $\dot G \in M$ (\leanid{gName_mem}).
+\end{enumerate}
+In Lean: \leanid{NameClosed}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{NameClosed}]
+\label{lean:nameclosed}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public structure NameClosed {M : TransZFModel.{u}} (ℙ : ForcingPoset M) : Prop where
+  checkName_mem : ∀ {x : ZFSet.{u}}, x ∈ M.carrier → checkName ℙ x ∈ M.carrier
+  gName_mem : GName ℙ ∈ M.carrier
+\end{lstlisting}
+\end{leanbox}
+
+\begin{definizione}[Replacement for internal families]
+\label{def:replacementclosed}
+The predicate $\mathrm{IsReplacementClosed}\ M$ says that, for every small index type $\alpha$ and every family $f : \alpha \to \mathrm{ZFSet}$ with values in $M$, the set $\mathrm{range}\ f$ belongs to $M$.
+In Lean: \leanid{IsReplacementClosed}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{IsReplacementClosed}]
+\label{lean:replacementclosed}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public def IsReplacementClosed (M : TransZFModel.{u}) : Prop :=
+  ∀ (α : Type (u + 1)) [Small.{u} α] (f : α → ZFSet.{u}),
+    (∀ i : α, f i ∈ M.carrier) → ZFSet.range f ∈ M.carrier
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[Pairs of elements of the model]
+\label{prop:pair-mem-pair}
+If $a, b \in M$ then the Kuratowski pair $\langle a, b\rangle$ belongs to $M$.
+In Lean: \leanid{pair_mem_pair}.
+\end{proposizione}
+
+\begin{proof}
+One applies twice closure under unordered pairs (\leanid{pair_mem}): first to obtain $\{a\}$ and $\{a,b\}$, then to obtain $\{\{a\},\{a,b\}\} = \langle a,b\rangle$.
+\end{proof}
+
+\begin{leanbox}[\leanid{pair_mem_pair}]
+\label{lean:pair-mem-pair}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem pair_mem_pair (M : TransZFModel.{u}) {a b : ZFSet.{u}}
+    (ha : a ∈ M.carrier) (hb : b ∈ M.carrier) : ZFSet.pair a b ∈ M.carrier := by
+  have h1 : ({a} : ZFSet.{u}) ∈ M.carrier := by simpa using M.pair_mem ha ha
+  have h2 : ({a, b} : ZFSet.{u}) ∈ M.carrier := M.pair_mem ha hb
+  simpa [ZFSet.pair] using M.pair_mem h1 h2
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Replacement implies closure under names]
+\label{thm:nameclosed}
+Let $M$ be an internal transitive model, $\mathbb{P}$ an internal forcing order on $M$. If $M$ is closed under replacement (\leanid{IsReplacementClosed}), then:
+\begin{enumerate}
+  \item $\check x \in M$ for every $x \in M$ (\leanid{checkName_mem_of_replacementClosed});
+  \item $\dot G \in M$ (\leanid{gName_mem_of_replacementClosed});
+  \item $\mathrm{NameClosed}\ \mathbb{P}$ (\leanid{nameClosed_of_replacementClosed}).
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(1) By well-founded induction on the rank of $x$: by Proposition~\ref{prop:checkname-def}, $\check x$ is the range of the family $y \mapsto \langle \check y, \mathbf{1}\rangle$ as $y \in x$ varies. By inductive hypothesis $\check y \in M$; by Proposition~\ref{prop:pair-mem-pair} and \leanid{one_mem_carrier} every pair $\langle \check y, \mathbf{1}\rangle$ is in $M$. Replacement applied to the family (with index the type of the elements of $x$) gives $\check x \in M$. (2) $\dot G$ is the range of the family $p \mapsto \langle \check p, p\rangle$ on $\mathbb{P}.P$: by point (1), $\check p \in M$, and by \leanid{mem_carrier} $p \in M$; replacement concludes. (3) It is the conjunction of the two points.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{nameClosed_of_replacementClosed} and its two parts]
+\label{lean:nameclosed-replacement}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem checkName_mem_of_replacementClosed {M : TransZFModel.{u}}
+    {ℙ : ForcingPoset M} (hM : IsReplacementClosed M) {x : ZFSet.{u}}
+    (hx : x ∈ M.carrier) : checkName ℙ x ∈ M.carrier := by
+  refine wf_rankLt.induction (C := fun x => x ∈ M.carrier → checkName ℙ x ∈ M.carrier) x ?_ hx
+  intro x ih hx
+  rw [checkName_def]
+  refine hM (↥x) (fun y => ZFSet.pair (checkName ℙ y.1) ℙ.one) fun y => ?_
+  exact pair_mem_pair M (ih y.1 (ZFSet.rank_lt_of_mem y.2) (M.transitive hx y.2))
+    ℙ.one_mem_carrier
+
+public theorem gName_mem_of_replacementClosed {M : TransZFModel.{u}} (ℙ : ForcingPoset M)
+    (hM : IsReplacementClosed M) : GName ℙ ∈ M.carrier := by
+  rw [GName]
+  refine hM (↥ℙ.P) (fun p => ZFSet.pair (checkName ℙ p.1) p.1) fun p => ?_
+  exact pair_mem_pair M (checkName_mem_of_replacementClosed hM (ℙ.mem_carrier p.2))
+    (ℙ.mem_carrier p.2)
+
+public theorem nameClosed_of_replacementClosed {M : TransZFModel.{u}} (ℙ : ForcingPoset M)
+    (hM : IsReplacementClosed M) : NameClosed ℙ where
+  checkName_mem hx := checkName_mem_of_replacementClosed hM hx
+  gName_mem := gName_mem_of_replacementClosed ℙ hM
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{teorema}[{$M \subseteq M[G]$}]
+\label{thm:subset-mgcarrier}
+Let $M$ be an internal transitive model, $\mathbb{P}$ an internal forcing order on $M$, $G$ an $M$-generic filter. If $\mathrm{NameClosed}\ \mathbb{P}$, then
+\[
+  M \subseteq M[G].
+\]
+In Lean: \leanid{subset_mgCarrier}.
+\end{teorema}
+
+\begin{proof}
+Let $x \in M$. By closure under names, $\check x \in M$; by \leanid{isPName_checkName}, $\check x$ is a $\mathbb{P}$-name; by Theorem~\ref{thm:valg-checkname} and \leanid{one_mem}, $\mathrm{val}_G(\check x) = x$. Hence $x = \mathrm{val}_G(\check x) \in M[G]$ by Proposition~\ref{prop:val-mem-mgcarrier}.
+\end{proof}
+
+\begin{leanbox}[\leanid{subset_mgCarrier}]
+\label{lean:subset-mgcarrier}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem subset_mgCarrier {M : TransZFModel.{u}} {ℙ : ForcingPoset M}
+    {G : Set ZFSet.{u}} (hN : NameClosed ℙ) (hG : IsMGenericFilter ℙ G) :
+    M.carrier ⊆ mgCarrier ℙ G :=
+  fun _ hx =>
+    ⟨checkName ℙ _, hN.checkName_mem hx, isPName_checkName ℙ _, valG_checkName ℙ hG.one_mem _⟩
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[{The filter is an element of $M[G]$}]
+\label{prop:gname-val-mem}
+If $\mathrm{NameClosed}\ \mathbb{P}$, then $\mathrm{val}_G(\dot G) \in M[G]$.
+In Lean: \leanid{gName_val_mem}.
+\end{proposizione}
+
+\begin{proof}
+By \leanid{NameClosed.gName_mem}, $\dot G \in M$; by \leanid{isPName_GName}, $\dot G$ is a name; one applies Proposition~\ref{prop:val-mem-mgcarrier}.
+\end{proof}
+
+\begin{leanbox}[\leanid{gName_val_mem}]
+\label{lean:gname-val-mem}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public theorem gName_val_mem {M : TransZFModel.{u}} {ℙ : ForcingPoset M}
+    {G : Set ZFSet.{u}} (hN : NameClosed ℙ) : valG G (GName ℙ) ∈ mgCarrier ℙ G :=
+  val_mem_mgCarrier hN.gName_mem (isPName_GName ℙ)
+\end{lstlisting}
+\end{leanbox}
+
+\begin{intuizione}[The right direction of the closure]
+Theorem~\ref{thm:nameclosed} does not say that every internal transitive model is closed under names: it says that it is \emph{if} it satisfies replacement for internal families. Chapter~1 had already isolated the same hypothesis for \leanid{powersetOmega} and for derived closure; here it reappears as the only obstacle between $M$ and $M[G]$. The structure \leanid{TransZFModel} does not contain full replacement, and Proposition~\ref{prop:checkname-bound} shows what is concretely missing: an internal bound $B$ for the canonical names.
+\end{intuizione}
+
+% ------------------------------------------------------------
+\section{The blueprint of generic extensions}
+\label{sec:pname-extension}
+
+\subsection{The closure obligations}
+
+The module gathers the data of a generic extension in a structure, \leanid{PNameGenericExtension}. The fields are divided into two groups: the data (the genericity of $G$, the closure of $M$ under names, the smallness of the carrier) and the closure obligations of $M[G]$ under union, separation and power set. The other closures --- transitivity, $\omega$, unordered pairs --- are derived.
+
+\begin{definizione}[Blueprint of a generic extension]
+\label{def:pname-extension}
+Let $\mathbb{P}$ be an internal forcing order on $M$ and let $G$ be a filter. The structure $\mathrm{PNameGenericExtension}\ \mathbb{P}\ G$ gathers:
+\begin{enumerate}
+  \item genericity: the field \leanid{generic}, of type $\mathrm{IsMGenericFilter}\ \mathbb{P}\ G$;
+  \item closure under names: the field \leanid{names}, of type $\mathrm{NameClosed}\ \mathbb{P}$;
+  \item smallness of the carrier: the field \leanid{carrier_small}, which states that the carrier of $M$ is small;
+  \item closure of $M[G]$ under union: \leanid{union_mem};
+  \item closure of $M[G]$ under separation: \leanid{sep_mem};
+  \item closure of $M[G]$ under power set: \leanid{powerset_mem}.
+\end{enumerate}
+In Lean: \leanid{PNameGenericExtension}.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{PNameGenericExtension}]
+\label{lean:pname-extension}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public structure PNameGenericExtension {M : TransZFModel.{u}} (ℙ : ForcingPoset M)
+    (G : Set ZFSet.{u}) : Prop where
+  generic : IsMGenericFilter ℙ G
+  names : NameClosed ℙ
+  carrier_small : Small.{u} ↥M.carrier
+  union_mem : ∀ {a : ZFSet.{u}}, a ∈ mgCarrier ℙ G → ZFSet.sUnion a ∈ mgCarrier ℙ G
+  sep_mem : ∀ {a : ZFSet.{u}} (p : ZFSet.{u} → Prop), a ∈ mgCarrier ℙ G →
+    ZFSet.sep p a ∈ mgCarrier ℙ G
+  powerset_mem : ∀ {a : ZFSet.{u}}, a ∈ mgCarrier ℙ G → ZFSet.powerset a ∈ mgCarrier ℙ G
+\end{lstlisting}
+The smallness of the carrier (\leanid{carrier_small}) serves to guarantee that the type of internal names is small: it is the hypothesis ``$M$ is a set, not a proper class''.
+\end{leanboxlong}
+
+\subsection{The derived closures}
+
+\begin{proposizione}[The type of internal names is small]
+\label{prop:names-small}
+If $E : \mathrm{PNameGenericExtension}\ \mathbb{P}\ G$, then the type
+\[
+  \{\, \tau : \mathrm{ZFSet} \;\mid\; \tau \in M \wedge \mathrm{IsPName}\ \tau \,\}
+\]
+is small (\leanid{Small.{u}}).
+In Lean: \leanid{PNameGenericExtension.names_small}.
+\end{proposizione}
+
+\begin{proof}
+The injection that sends $\tau$ to $\langle \tau, \cdot\rangle : M$ shows that the type of internal names is a subtype of the carrier of $M$, which is small by \leanid{carrier_small}.
+\end{proof}
+
+\begin{proposizione}[{$M[G]$ is transitive}]
+\label{prop:mg-transitive}
+If $E : \mathrm{PNameGenericExtension}\ \mathbb{P}\ G$ and $x \in M[G]$, then $y \in x$ implies $y \in M[G]$.
+In Lean: \leanid{PNameGenericExtension.transitive}.
+\end{proposizione}
+
+\begin{proof}
+Let $x = \mathrm{val}_G(\tau)$ with $\tau \in M$ a name, and let $y \in x$. By Proposition~\ref{prop:valg-mem}, $y = \mathrm{val}_G(\sigma)$ for some $\langle \sigma, p\rangle \in \tau$ with $p \in G$. Since $\tau \in M$ and $\langle\sigma,p\rangle \in \tau$, transitivity of $M$ gives $\langle\sigma,p\rangle \in M$, then $\{\sigma\} \in M$ and finally $\sigma \in M$; and $\sigma$ is a name by \leanid{IsPName.of_pair_mem}. Hence $y \in M[G]$.
+\end{proof}
+
+\begin{proposizione}[{$\omega$ and pairs in $M[G]$}]
+\label{prop:mg-omega-pair}
+If $E : \mathrm{PNameGenericExtension}\ \mathbb{P}\ G$, then:
+\begin{enumerate}
+  \item $\omega \in M[G]$ (\leanid{PNameGenericExtension.omega_mem});
+  \item if $a, b \in M[G]$ then $\{a,b\} \in M[G]$ (\leanid{PNameGenericExtension.pair_mem}).
+\end{enumerate}
+\end{proposizione}
+
+\begin{proof}
+(1) $\omega = \mathrm{val}_G(\check\omega)$ by Theorem~\ref{thm:valg-checkname}; $\check\omega \in M$ by closure under names and \leanid{isPName_checkName} concludes. (2) Let us write $a = \mathrm{val}_G(\sigma)$ and $b = \mathrm{val}_G(\tau)$; then $\{a,b\} = \mathrm{val}_G(\mathrm{upName}\ \sigma\ \tau)$ by Proposition~\ref{prop:upname}, and $\mathrm{upName}\ \sigma\ \tau \in M$ by \leanid{upName_mem}.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{names_small}, \leanid{transitive}, \leanid{omega_mem} and \leanid{pair_mem}]
+\label{lean:mg-derived}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{PNameGenericExtension}:
+\begin{lstlisting}
+public theorem names_small (E : PNameGenericExtension ℙ G) :
+    Small.{u} {τ : ZFSet.{u} // τ ∈ M.carrier ∧ IsPName ℙ τ} := by
+  exact @small_of_injective _ ↥M.carrier E.carrier_small
+    (fun τ : {τ : ZFSet.{u} // τ ∈ M.carrier ∧ IsPName ℙ τ} =>
+      (⟨τ.1, τ.2.1⟩ : ↥M.carrier))
+    (fun a b h => Subtype.ext (congrArg (fun z : ↥M.carrier => (z : ZFSet.{u})) h))
+
+public theorem transitive (_E : PNameGenericExtension ℙ G) {x y : ZFSet.{u}}
+    (hx : x ∈ mgCarrier ℙ G) (hy : y ∈ x) : y ∈ mgCarrier ℙ G := by
+  obtain ⟨τ, hτM, hτN, rfl⟩ := hx
+  simp only [mem_valG] at hy
+  obtain ⟨σ, p, hpτ, -, rfl⟩ := hy
+  have hpair : ZFSet.pair σ p ∈ M.carrier := M.transitive hτM hpτ
+  have hsing : ({σ} : ZFSet.{u}) ∈ M.carrier := M.transitive hpair (by simp [ZFSet.pair])
+  exact val_mem_mgCarrier (M.transitive hsing (by simp)) (IsPName.of_pair_mem hτN hpτ)
+
+public theorem omega_mem (E : PNameGenericExtension ℙ G) :
+    ZFSet.omega ∈ mgCarrier ℙ G := by
+  rw [← valG_checkName ℙ E.generic.one_mem ZFSet.omega]
+  exact val_mem_mgCarrier (E.names.checkName_mem M.omega_mem) (isPName_checkName ℙ _)
+
+public theorem pair_mem (E : PNameGenericExtension ℙ G) {a b : ZFSet.{u}}
+    (ha : a ∈ mgCarrier ℙ G) (hb : b ∈ mgCarrier ℙ G) :
+    ({a, b} : ZFSet.{u}) ∈ mgCarrier ℙ G := by
+  obtain ⟨σ, hσM, hσN, rfl⟩ := ha
+  obtain ⟨τ, hτM, hτN, rfl⟩ := hb
+  rw [← valG_upName E.generic.one_mem]
+  exact val_mem_mgCarrier (upName_mem hσM hτM) (isPName_upName hσN hτN)
+\end{lstlisting}
+\end{leanboxlong}
+
+\subsection{A transitive model from the extension}
+
+The last step of the chapter is the construction of the extended model as an instance of the blueprint of Chapter~1. The structure \leanid{GenericExtension M} of \leanfile{ImproveModel.lean} gathers the data of an abstract generic extension: a forcing order $P \in M$, a type of names \leanid{Name}, an evaluation $\mathrm{val} : \mathrm{Name} \to \mathrm{ZFSet}$, a filter $G \subseteq P$, a carrier and the closures. \leanid{PNameGenericExtension} is instantiated on top of it.
+
+\begin{teorema}[{The construction of $M[G]$}]
+\label{thm:pname-to-transzf}
+Let $E : \mathrm{PNameGenericExtension}\ \mathbb{P}\ G$. Then:
+\begin{enumerate}
+  \item $E.\mathrm{toGenericExtension} : \mathrm{GenericExtension}\ M$, with name of names the shrunk type of internal names and evaluation $\mathrm{val}_G$ (\leanid{PNameGenericExtension.toGenericExtension});
+  \item $E.\mathrm{toTransZFModel} : \mathrm{TransZFModel}$ is the extended model $M[G]$ (\leanid{PNameGenericExtension.toTransZFModel});
+  \item $M \hookrightarrow_t E.\mathrm{toTransZFModel}$ (\leanid{PNameGenericExtension.ext_toModel});
+  \item $\mathrm{val}_G(\dot G) \in M[G]$ (\leanid{PNameGenericExtension.gName_mem_model}).
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(1) It is the direct construction: one takes for \leanid{Name} the type of internal names shrunk to $\mathrm{Type}\ u$ (possible by Proposition~\ref{prop:names-small}), for \leanid{val} the evaluation $\mathrm{val}_G$ composed with the equivalence of the shrink, and for \leanid{carrier} the carrier $\mathrm{mgCarrier}\ \mathbb{P}\ G$; the closure fields are those of $E$, the genericity is \leanid{E.generic}, the extension $M \subseteq M[G]$ is Theorem~\ref{thm:subset-mgcarrier}. (2) It is the instance of the blueprint: \leanid{GenericExtension.toTransZFModel} goes through the closure fields and packs them into a \leanid{TransZFModel}. (3) It is \leanid{GenericExtension.ext_toModel} applied to point (1): the inclusion of carriers is the field \leanid{carrier_ext}. (4) It is Proposition~\ref{prop:gname-val-mem}.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{toGenericExtension}, \leanid{toTransZFModel}, \leanid{ext_toModel}, \leanid{gName_mem_model}]
+\label{lean:pname-to-transzf}
+In \leanfile{DeltaLog/DLForcingNames.lean}, namespace \leanid{PNameGenericExtension}:
+\begin{lstlisting}
+public noncomputable def toGenericExtension (E : PNameGenericExtension ℙ G) :
+    GenericExtension M := by
+  letI := E.names_small
+  exact
+    { P := ℙ.P
+      P_mem := ℙ.P_mem
+      Name := Shrink {τ : ZFSet.{u} // τ ∈ M.carrier ∧ IsPName ℙ τ}
+      val := fun nm => valG G ((equivShrink _).symm nm).1
+      G := G
+      G_sub := E.generic.subset
+      carrier := mgCarrier ℙ G
+      carrier_ext := subset_mgCarrier E.names E.generic
+      val_mem := fun nm => by
+        obtain ⟨hM, hN⟩ := ((equivShrink _).symm nm).2
+        exact val_mem_mgCarrier hM hN
+      transitive := fun hx hy => E.transitive hx hy
+      omega_mem := E.omega_mem
+      pair_mem := fun ha hb => E.pair_mem ha hb
+      union_mem := fun ha => E.union_mem ha
+      sep_mem := fun p ha => E.sep_mem p ha
+      powerset_mem := fun ha => E.powerset_mem ha }
+
+public noncomputable def toTransZFModel (E : PNameGenericExtension ℙ G) :
+    TransZFModel.{u} :=
+  E.toGenericExtension.toTransZFModel
+
+public theorem ext_toModel (E : PNameGenericExtension ℙ G) : M ↪ₜ E.toTransZFModel :=
+  GenericExtension.ext_toModel E.toGenericExtension
+
+public theorem gName_mem_model (E : PNameGenericExtension ℙ G) :
+    valG G (GName ℙ) ∈ mgCarrier ℙ G :=
+  gName_val_mem E.names
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{intuizione}[What has been and what remains]
+Theorem~\ref{thm:pname-to-transzf} closes the construction of the \emph{model} $M[G]$: given the names, their evaluation and the closure obligations, $M[G]$ is an internal transitive model that contains $M$. It does not yet close the \emph{forcing theorem}: that the closure obligations are satisfied for a concrete poset --- Cohen, Lévy, or any $\mathbb{P}$ --- is a problem the chapter leaves open and that Section~\ref{sec:truth-definability} discusses.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{The truth lemma and the definability lemma}
+\label{sec:truth-definability}
+
+The construction of the carrier $M[G]$ answers the question ``what does $M[G]$ contain?''. It does not yet answer the question ``what is true in $M[G]$?''. To answer one needs a bridge between the base model and the extension: a relation, defined \emph{inside} $M$, that describes truth in $M[G]$. The two theorems that realise this bridge are the \emph{definability lemma} and the \emph{truth lemma}. In this chapter we state them precisely, give their proof idea and honestly declare that they are not formalised in the Lean~4 project.
+
+\subsection{The forcing language}
+
+\begin{definizione}[Forcing language]
+\label{def:forcing-language}
+Let $M$ be an internal transitive model, $\mathbb{P}$ an internal forcing order on $M$. The \emph{forcing language} $\mathcal{L}_{\mathbb{P}}$ is the language of set theory with:
+\begin{enumerate}
+  \item a constant symbol $\check x$ for every $x \in M$;
+  \item a constant symbol $\dot G$ for the generic filter;
+  \item the logical symbols $\neg$, $\wedge$, $\exists$ and the membership symbol $\in$.
+\end{enumerate}
+A formula of $\mathcal{L}_{\mathbb{P}}$ is said to be \emph{with parameters in $M$} if the names that appear in it belong to $M$.
+\end{definizione}
+
+In practice one writes formulas such as $\sigma \in \tau$, $\sigma = \tau$, $\check\omega \in \tau$, $\dot G \subseteq \check P$, etc., where $\sigma,\tau$ are $\mathbb{P}$-names. The truth of a formula in $M[G]$ is obtained by interpreting $\check x$ as $x$ and $\dot G$ as the set $\{p \in P \mid p \in G\}$: this is exactly what Theorem~\ref{thm:valg-checkname} and Theorem~\ref{thm:valg-gname} do.
+
+\subsection{The forcing relation}
+
+\begin{definizione}[Forcing]
+\label{def:forcing-relation}
+Let $p \in P$ and let $\varphi$ be a formula of $\mathcal{L}_{\mathbb{P}}$ with parameters in $M$. The relation $p \Vdash \varphi$ (``$p$ forces $\varphi$'') is defined by recursion on the complexity of $\varphi$:
+\begin{enumerate}
+  \item $p \Vdash \sigma \in \tau$ if and only if the set of $q \le p$ for which there exists $\langle \sigma', q'\rangle \in \tau$ with $q \le q'$ and $q \Vdash \sigma = \sigma'$ is dense below $p$;
+  \item $p \Vdash \sigma = \tau$ if and only if for every $q \le p$ and every $\langle \sigma', q'\rangle \in \sigma$ with $q \le q'$ there exists $\langle \tau', q''\rangle \in \tau$ with $q \le q''$ and $q \Vdash \sigma' = \tau'$, and vice versa;
+  \item $p \Vdash \neg\varphi$ if and only if there is no $q \le p$ with $q \Vdash \varphi$;
+  \item $p \Vdash \varphi \wedge \psi$ if and only if $p \Vdash \varphi$ and $p \Vdash \psi$;
+  \item $p \Vdash \exists x\,\varphi(x)$ if and only if the set of $q \le p$ for which there exists a $\mathbb{P}$-name $\sigma \in M$ with $q \Vdash \varphi(\sigma)$ is dense below $p$.
+\end{enumerate}
+\end{definizione}
+
+In clauses (1) and (5), ``the set $S$ is dense below $p$'' means that for every $r \le p$ there exists $q \in S$ with $q \le r$.
+
+The definition is recursive on the formula, but the atomic clauses (\ref{def:forcing-relation}.1) and (\ref{def:forcing-relation}.2) are in turn recursive on names: well-foundedness is again guaranteed by Lemma~\ref{prop:rank-pair}. Note moreover that the clause for the existential quantifier quantifies only over names internal to $M$: this is what makes the relation definable in $M$.
+
+\begin{teorema}[Definability lemma]
+\label{thm:definability}
+Let $M$ be an internal transitive model, $\mathbb{P}$ an internal forcing order on $M$, and let $\varphi$ be a formula of $\mathcal{L}_{\mathbb{P}}$ with parameters in $M$. Then there exists a formula $\varphi^*$ of the language of set theory, with parameters in $M$, such that for every $p \in P$:
+\[
+  M \models \varphi^*(p) \quad:\Longleftrightarrow\quad p \Vdash \varphi.
+\]
+In other words, the forcing relation is definable inside $M$.
+\end{teorema}
+
+\begin{proof}[Sketch of proof]
+Induction on the complexity of $\varphi$. The propositional and quantificational clauses translate directly into the formula $\varphi^*$ using the quantifiers on $P$ and on the internal names (which form a set of $M$ by Proposition~\ref{prop:names-small}). The atomic clauses are recursive on names; since names are well founded by Lemma~\ref{prop:rank-pair} and their collection is a set in $M$, the recursion is representable by a formula. Density below $p$ is expressible with a universal quantifier on the $q \in P$ with $q \le p$.
+\end{proof}
+
+\begin{teorema}[Truth lemma]
+\label{thm:truth-lemma}
+Let $M$ be a countable internal transitive model, $\mathbb{P}$ an internal forcing order on $M$, and let $G$ be an $M$-generic filter. For every formula $\varphi$ of $\mathcal{L}_{\mathbb{P}}$ with parameters in $M$:
+\begin{enumerate}
+  \item if $p \in G$ and $p \Vdash \varphi$, then $M[G] \models \varphi$;
+  \item if $M[G] \models \varphi$, then there exists $p \in G$ with $p \Vdash \varphi$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}[Sketch of proof]
+By induction on the complexity of $\varphi$. The key point is that, for every formula $\varphi$, the set of conditions that \emph{decide} $\varphi$, that is,
+\[
+  D_\varphi = \{\, q \in P \mid q \Vdash \varphi \ \text{oppure}\ q \Vdash \neg\varphi \,\},
+\]
+is dense in $\mathbb{P}$. The proof of this fact is an induction again on the complexity of $\varphi$: in the atomic case one uses the recursive definition of forcing and the definition of dense below $p$; in the case of negation one uses the same $D_\varphi$; in the case of the existential one uses clause (5) of Definition~\ref{def:forcing-relation}. By the definability lemma, $D_\varphi$ is defined in $M$ and $D_\varphi \in M$; since $G$ meets every dense set in $M$, there exists $q \in G \cap D_\varphi$: genericity chooses a decider. The propositional clauses are then immediate; the existential clause is closed using the witness supplied by (2) and the condition $q \in G$. The countability hypothesis on $M$ intervenes only to guarantee the existence of $G$ (Theorem~\ref{thm:rasiowa-sikorski}), not in the induction proof.
+\end{proof}
+
+\begin{teorema}[Forcing theorem]
+\label{thm:forcing-theorem}
+Under the hypotheses of Theorem~\ref{thm:truth-lemma}, for every $p \in P$ and every formula $\varphi$ of $\mathcal{L}_{\mathbb{P}}$ with parameters in $M$:
+\[
+  p \Vdash \varphi \quad:\Longleftrightarrow\quad \text{per ogni filtro $M$-generico $G$ con $p \in G$, si ha } M[G] \models \varphi.
+\]
+\end{teorema}
+
+\begin{proof}[Sketch of proof]
+The implication from left to right is point (1) of the truth lemma. For the converse implication one uses the fact that the set of $q \le p$ that force $\neg\varphi$ is dense below $p$ if $p$ does not force $\varphi$: if no $q \le p$ forces $\varphi$, the clause of negation gives $p \Vdash \neg\varphi$, and point (1) of the truth lemma gives $M[G] \models \neg\varphi$.
+\end{proof}
+
+\begin{intuizione}[Why it is the heart of the theory]
+The two lemmas say that truth in $M[G]$ is controlled by a relation definable in $M$: ``$M[G]$ satisfies $\varphi$'' translates, for every generic filter, into a statement about $M$ and a condition $p \in G$. This is what allows one to prove the independence of $\CH$: one finds a $\mathbb{P}$ and a generic filter for which $\CH$ holds or does not hold in $M[G]$, and transfers the conclusion to a statement about $M$ with the definability lemma. Without the truth lemma, $M[G]$ is only a set of values of names; with the truth lemma it is a model whose theory one controls.
+\end{intuizione}
+
+\begin{leanbox}[Status of the formalisation]
+\label{lean:truth-note}
+The Lean~4 project does not contain a definition of the forcing relation $p \Vdash \varphi$, nor the two lemmas. The declarations of the module \leanfile{DLForcingNames.lean} stop at the construction of the carrier $M[G]$: \leanid{mgCarrier}, \leanid{PNameGenericExtension}, \leanid{PNameGenericExtension.toTransZFModel} and their corollaries. The truth lemma and the definability lemma are therefore stated in the text as classical theorems of forcing theory (cf.\ Kunen \cite{Kunen2011} and Jech \cite{Jech2003}), not as Lean declarations. The reason is declared in Paper~II: the forcing theorem is the largest missing piece of the formalisation programme, and its absence is a limit of the project, not an oversight.
+\end{leanbox}
+
+% ------------------------------------------------------------
+\section{Examples, exercises and summary}
+\label{sec:esempi-nomi}
+
+\subsection{Guided examples}
+
+\begin{esempio}[The canonical names of $\emptyset$ and of $\{\emptyset\}$]
+\label{es:checkname-basic}
+Let us compute the first canonical names. By definition,
+\[
+  \check\emptyset = \{\, \langle \check y, \mathbf{1}\rangle \;\mid\; y \in \emptyset \,\} = \emptyset,
+\]
+because there are no $y \in \emptyset$. Instead
+\[
+  \check{\{\emptyset\}} = \{\, \langle \check y, \mathbf{1}\rangle \;\mid\; y \in \{\emptyset\} \,\} = \{\, \langle \check\emptyset, \mathbf{1}\rangle \,\} = \{\, \langle \emptyset, \mathbf{1}\rangle \,\},
+\]
+since the only $y \in \{\emptyset\}$ is $\emptyset$ and $\check\emptyset = \emptyset$. The canonical name is not the identity: $\check{\{\emptyset\}} = \{\langle\emptyset,\mathbf{1}\rangle\}$ contains an element different from $\emptyset$, while $\{\emptyset\}$ has $\emptyset$ as its only element.
+\end{esempio}
+
+\begin{esempio}[Valuation of the generic name in the trivial poset]
+\label{es:gname-trivial}
+Let $\mathbb{P}$ be the trivial poset of Chapter~2 (Example~2.1): $P = \{\mathbf{1}\}$ with $\mathbf{1} \le \mathbf{1}$, and let $G = \{\mathbf{1}\}$. Then
+\[
+  \dot G = \{\, \langle \check{\mathbf{1}}, \mathbf{1}\rangle \,\}
+\]
+and, by Theorem~\ref{thm:valg-gname}, $\mathrm{val}_G(\dot G) = \{p \in P \mid p \in G\} = \{\mathbf{1}\} = P$.
+\end{esempio}
+
+\begin{esempio}[The name of the generic real in $\mathrm{Add}(\omega,1)$]
+\label{es:generic-real-name}
+Let $\mathbb{P} = \mathrm{Add}(\omega,1)$ be Cohen forcing of Chapter~2 (Definition~2.9): the conditions are the finite partial functions $p : \omega \rightharpoonup \{0,1\}$. Consider
+\[
+  \tau \;=\; \{\, \langle \check n, p\rangle \;\mid\; p \in P,\ n \in \mathrm{dom}(p),\ p(n) = 1 \,\}.
+\]
+Every element of $\tau$ is $\langle \check n, p\rangle$ with $p \in P$ and $\check n$ a $\mathbb{P}$-name; hence $\tau$ is a $\mathbb{P}$-name. Let $G$ be an $M$-generic filter. By Proposition~\ref{prop:valg-mem} and Theorem~\ref{thm:valg-checkname},
+\[
+  \mathrm{val}_G(\tau) \;=\; \{\, n \in \omega \;\mid\; \exists p \in G,\ p(n) = 1 \,\}.
+\]
+It is the ``half'' of the generic real of Proposition~2.13: the set of bits that the filter decides equal to $1$. The totality of the generic real follows from the fact that $G$ meets every $D_n = \{p \in P \mid n \in \mathrm{dom}(p)\}$.
+\end{esempio}
+
+\begin{esempio}[The unordered pair as a name]
+\label{es:upname-example}
+In the trivial poset, let $\sigma = \tau = \check\emptyset = \emptyset$. Then
+\[
+  \mathrm{upName}\ \emptyset\ \emptyset = \{\, \langle\emptyset,\mathbf{1}\rangle,\ \langle\emptyset,\mathbf{1}\rangle \,\} = \{\, \langle \emptyset, \mathbf{1}\rangle \,\} = \check{\{\emptyset\}}.
+\]
+By Proposition~\ref{prop:upname}, $\mathrm{val}_G(\mathrm{upName}\ \emptyset\ \emptyset) = \{\mathrm{val}_G(\emptyset), \mathrm{val}_G(\emptyset)\} = \{\emptyset\}$, consistent with $\mathrm{val}_G(\check{\{\emptyset\}}) = \{\emptyset\}$.
+\end{esempio}
+
+\begin{intuizione}[What the examples teach]
+In the two examples on the trivial poset, names reduce to pairs with the condition $\mathbf{1}$: there is no room for ``inactive conditions''. The third example instead shows the true mechanism: the name of the generic real contains a pair for every pair $\langle n, p\rangle$ with $p(n)=1$, and the evaluation selects only the conditions that the filter contains. Is the name a finite object of the model? No: $\tau$ contains all pairs for all conditions $p \in P$, hence it is a set internal to $M$ (when $M$ contains $P$ and $\check n$); it is the evaluation that ``filters''.
+\end{intuizione}
+
+\subsection{Exercises}
+
+\begin{enumerate}[label=\textbf{Esercizio 3.\arabic*.},leftmargin=2.2em]
+  \item Prove that $\mathrm{val}_G(\emptyset) = \emptyset$ for every $G$.
+  \item Compute $\check\emptyset$ and $\check{\{\emptyset\}}$ and show that $\check x \neq x$ in general.
+  \item Prove that if $\mathbf{1} \in G$ then the map $x \mapsto \check x$ is injective.
+  \item Prove the membership characterisation of $\dot G$ (Proposition~\ref{prop:mem-gname}).
+  \item Prove that if $\tau$ is a $\mathbb{P}$-name then every $z \in \tau$ is $\langle\sigma,p\rangle$ with $p \in P$ and $\sigma$ a $\mathbb{P}$-name.
+  \item Prove that if $\tau$ is a $\mathbb{P}$-name and $\langle\sigma,p\rangle \in \tau$ then $\sigma$ is a $\mathbb{P}$-name.
+  \item Prove that if $\sigma, \tau$ are names and $\mathbf{1} \in G$ then $\mathrm{val}_G(\mathrm{upName}\ \sigma\ \tau) = \{\mathrm{val}_G(\sigma), \mathrm{val}_G(\tau)\}$.
+  \item Prove that if $M$ is closed under names and $x \in M$ then $\mathrm{val}_G(\check x) \in M[G]$.
+  \item Prove that if $\mathrm{NameClosed}\ \mathbb{P}$ then $\mathrm{val}_G(\dot G) \in M[G]$.
+  \item Explain why the smallness of the carrier is needed for \leanid{toGenericExtension} and what would be lost without it.
+\end{enumerate}
+
+\subsection{Solutions to three selected exercises}
+
+\noindent\textbf{Solution of Exercise 3.1.} By Proposition~\ref{prop:valg-mem}, $x \in \mathrm{val}_G(\emptyset)$ if and only if there exist $\sigma, p$ with $\langle\sigma,p\rangle \in \emptyset$, $p \in G$ and $x = \mathrm{val}_G(\sigma)$. But $\langle\sigma,p\rangle \in \emptyset$ is impossible by \leanid{ZFSet.notMem_empty}. Hence $\mathrm{val}_G(\emptyset)$ has no elements; by extensionality $\mathrm{val}_G(\emptyset) = \emptyset$.
+
+\medskip
+\noindent\textbf{Solution of Exercise 3.3.} Let $x, y$ be such that $\check x = \check y$. Since $\mathbf{1} \in G$, Theorem~\ref{thm:valg-checkname} gives
+\[
+  x = \mathrm{val}_G(\check x) = \mathrm{val}_G(\check y) = y.
+\]
+Hence $x \mapsto \check x$ is injective. Note that the hypothesis $\mathbf{1} \in G$ is necessary: without it the evaluation of $\check x$ is not defined as $x$ (the proof uses Theorem~\ref{thm:valg-checkname} in its exact form).
+
+\medskip
+\noindent\textbf{Solution of Exercise 3.7.} Let $z$ be a set. By Proposition~\ref{prop:valg-mem}, $z \in \mathrm{val}_G(\mathrm{upName}\ \sigma\ \tau)$ if and only if there exist $\sigma', p$ with $\langle\sigma',p\rangle \in \mathrm{upName}\ \sigma\ \tau$, $p \in G$ and $z = \mathrm{val}_G(\sigma')$. The elements of $\mathrm{upName}\ \sigma\ \tau$ are $\langle\sigma,\mathbf{1}\rangle$ and $\langle\tau,\mathbf{1}\rangle$: in the first case $p = \mathbf{1} \in G$ and $z = \mathrm{val}_G(\sigma)$, in the second $z = \mathrm{val}_G(\tau)$. Conversely, if $z = \mathrm{val}_G(\sigma)$ one takes the pair $\langle\sigma,\mathbf{1}\rangle \in \mathrm{upName}\ \sigma\ \tau$ and $\mathbf{1} \in G$; similarly for $\tau$. Hence the set of values is $\{\mathrm{val}_G(\sigma), \mathrm{val}_G(\tau)\}$.
+
+\subsection{Summary of the Lean declarations of Chapter 3}
+
+Table~\ref{tab:v2-cap3-map} collects the main declarations of the chapter: \textbf{DLF} is the abbreviation for \leanfile{DLForcingNames.lean}, \textbf{IM} for \leanfile{ImproveModel.lean}; the status \texttt{[P]} marks proved theorems, \texttt{[C]} conditions with structural hypothesis, \texttt{def} the definitions and \texttt{[H]} the structure fields.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.34\textwidth} p{0.42\textwidth} c c@{}}
+\caption{The declarations of Chapter 3.}\label{tab:v2-cap3-map}\\
+\toprule
+\textbf{Declaration} & \textbf{Content} & \textbf{Status} & \textbf{Mod.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Declaration} & \textbf{Content} & \textbf{Status} & \textbf{Mod.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanidb{wf_rankLt} & the rank makes the membership relation well founded & [P] & DLF \\
+\leanidb{rank_lt_of_pair_mem} & the rank decreases along pairs & [P] & DLF \\
+\leanidb{checkName} & canonical name $\check x$ & def & DLF \\
+\leanidb{checkName_def} & defining equation of $\check x$ & [P] & DLF \\
+\leanidb{mem_checkName} & characterisation of $z \in \check x$ & [P] & DLF \\
+\leanidb{checkName_eq_sep} & separation form of $\check x$ & [P] & DLF \\
+\leanidb{checkName_mem_of_bound} & closure under canonical names with a bound & [P] & DLF \\
+\leanidb{GName} & generic name $\dot G$ & def & DLF \\
+\leanidb{mem_GName} & characterisation of $z \in \dot G$ & [P] & DLF \\
+\leanidb{ValIdx} & index type of the evaluation & def & DLF \\
+\leanidb{valIdxSmall} & the index type is small & [P] & DLF \\
+\leanidb{valG} & evaluation of a name & def & DLF \\
+\leanidb{valG_def} & defining equation of $\mathrm{val}_G$ & [P] & DLF \\
+\leanidb{mem_valG} & characterisation of $x \in \mathrm{val}_G(\tau)$ & [P] & DLF \\
+\leanidb{IsPName} & $\mathbb{P}$-name & def & DLF \\
+\leanidb{IsPName.intro} & introduction of a name & [P] & DLF \\
+\leanidb{IsPName.elim} & induction on the rule of names & [P] & DLF \\
+\leanidb{IsPName.iff} & characterisation by membership & [P] & DLF \\
+\leanidb{IsPName.of_pair_mem} & the first component of a pair in a name is a name & [P] & DLF \\
+\leanidb{isPName_empty} & $\emptyset$ is a name & [P] & DLF \\
+\leanidb{isPName_checkName} & $\check x$ is a name & [P] & DLF \\
+\leanidb{isPName_GName} & $\dot G$ is a name & [P] & DLF \\
+\leanidb{valG_checkName} & $\mathrm{val}_G(\check x) = x$ & [P] & DLF \\
+\leanidb{valG_GName} & $\mathrm{val}_G(\dot G) = \{p \in P \mid p \in G\}$ & [P] & DLF \\
+\leanidb{upName} & binary name & def & DLF \\
+\leanidb{isPName_upName} & the binary name is a name & [P] & DLF \\
+\leanidb{upName_mem} & the binary name of elements of $M$ is in $M$ & [P] & DLF \\
+\leanidb{valG_upName} & $\mathrm{val}_G(\mathrm{upName}\ \sigma\ \tau) = \{\mathrm{val}_G(\sigma), \mathrm{val}_G(\tau)\}$ & [P] & DLF \\
+\leanidb{mgCarrier} & carrier $M[G]$ & def & DLF \\
+\leanidb{val_mem_mgCarrier} & $\mathrm{val}_G(\tau) \in M[G]$ & [P] & DLF \\
+\leanidb{NameClosed} & closure of $M$ under names & def & DLF \\
+\leanidb{IsReplacementClosed} & replacement for internal families & def & DLF \\
+\leanidb{pair_mem_pair} & pairs of elements of the model & [P] & DLF \\
+\leanidb{checkName_mem_of_replacementClosed} & replacement gives $\check x \in M$ & [C] & DLF \\
+\leanidb{gName_mem_of_replacementClosed} & replacement gives $\dot G \in M$ & [C] & DLF \\
+\leanidb{nameClosed_of_replacementClosed} & replacement gives \leanid{NameClosed} & [C] & DLF \\
+\leanidb{subset_mgCarrier} & $M \subseteq M[G]$ & [C] & DLF \\
+\leanidb{gName_val_mem} & $\mathrm{val}_G(\dot G) \in M[G]$ & [P] & DLF \\
+\leanidb{PNameGenericExtension} & blueprint of the generic extension & def & DLF \\
+\leanidb{PNameGenericExtension.names_small} & the type of internal names is small & [P] & DLF \\
+\leanidb{PNameGenericExtension.transitive} & $M[G]$ is transitive & [P] & DLF \\
+\leanidb{PNameGenericExtension.omega_mem} & $\omega \in M[G]$ & [P] & DLF \\
+\leanidb{PNameGenericExtension.pair_mem} & $M[G]$ is closed under pairs & [P] & DLF \\
+\leanidb{PNameGenericExtension.toGenericExtension} & $M[G]$ as \leanid{GenericExtension} & [C] & DLF \\
+\leanidb{PNameGenericExtension.toTransZFModel} & $M[G]$ as \leanid{TransZFModel} & [C] & DLF \\
+\leanidb{PNameGenericExtension.ext_toModel} & $M \hookrightarrow_t M[G]$ & [C] & DLF \\
+\leanidb{PNameGenericExtension.gName_mem_model} & $\mathrm{val}_G(\dot G) \in M[G]$ & [P] & DLF \\
+\leanidb{GenericExtension} & abstract blueprint of generic extension & def & IM \\
+\leanidb{GenericExtension.toTransZFModel} & transitive model from the blueprint & [P] & IM \\
+\leanidb{GenericExtension.ext_toModel} & extension from the blueprint & [P] & IM \\
+\end{longtable}
+}
+
+\begin{intuizione}[From names to the model]
+The chapter has built the names and their evaluation, the carrier $M[G]$ and the blueprint that makes it a transitive model of ZF subject to the closure obligations. The reader who has followed Volume~I finds here again the central theme: truth in $M[G]$ is controlled by a relation definable in $M$ (the definability lemma) and is transferred along the generic filter (the truth lemma). The next chapter will apply this machine to the two guiding examples of Volume~II, Cohen forcing and the Lévy collapse, in order to study the addition of reals, the preservation of cardinals and the internal refutation of the continuum hypothesis.
+\end{intuizione}

@@ -1,0 +1,59 @@
+Collatz/Level19_WeightedTransferConcentration/work/CollatzWeightedTransferWithTail.lean:3320:10: error: Application type mismatch: The argument
+  evenPreimage K
+has type
+  Fin (2 ^ K) → Fin (2 ^ (K + 1))
+but is expected to have type
+  Fin (2 ^ K) → ℕ
+in the application
+  parityPreimagePair_bijective (stepResidue K) (evenPreimage K)
+Collatz/Level19_WeightedTransferConcentration/work/CollatzWeightedTransferWithTail.lean:3338:12: error: Type mismatch: After simplification, term
+  Finset.sum_boole (fun n => cycleOdds (↑n) (K + 1) = j) Finset.univ
+ has type
+  @Eq ℕ (∑ x, if (cycleOdds (↑x) K + if Even (acceleratedOrbit (↑x) K) then 0 else 1) = j then 1 else 0)
+    ↑{x | (cycleOdds (↑x) K + if Even (acceleratedOrbit (↑x) K) then 0 else 1) = j}.card
+but is expected to have type
+  @Eq ℕ (∑ n, if (cycleOdds (↑n) K + if Even (acceleratedOrbit (↑n) K) then 0 else 1) = j then 1 else 0)
+    {n | (cycleOdds (↑n) K + if Even (acceleratedOrbit (↑n) K) then 0 else 1) = j}.card
+Collatz/Level19_WeightedTransferConcentration/work/CollatzWeightedTransferWithTail.lean:3345:79: error: unsolved goals
+K : ℕ
+ih : ∀ (j : ℕ), {n | cycleOdds (↑n) K = j}.card = K.choose j
+j✝ : ℕ
+pair : Fin (2 ^ K) × Bool → Fin (2 ^ (K + 1)) := parityPreimagePair (evenPreimage K) (oddPreimage K)
+hpair : Function.Bijective pair
+j : ℕ
+⊢ ∑ x,
+      {x_1 ∈ {true, false} |
+          (cycleOdds (↑(if x_1 = true then oddPreimage K x else evenPreimage K x)) K +
+              if Even (acceleratedOrbit (↑(if x_1 = true then oddPreimage K x else evenPreimage K x)) K) then 0
+              else 1) =
+            j}.card =
+    {x | cycleOdds (↑x) K + 1 = j}.card + {x | cycleOdds (↑x) K = j}.card
+Collatz/Level19_WeightedTransferConcentration/work/CollatzWeightedTransferWithTail.lean:3353:53: error: unsolved goals
+K : ℕ
+ih : ∀ (j : ℕ), {n | cycleOdds (↑n) K = j}.card = K.choose j
+j✝ : ℕ
+pair : Fin (2 ^ K) × Bool → Fin (2 ^ (K + 1)) := parityPreimagePair (evenPreimage K) (oddPreimage K)
+hpair : Function.Bijective pair
+j : ℕ
+⊢ ↑{x | cycleOdds (↑x) K = j}.card + ↑{x | cycleOdds (↑x) K + 1 = j}.card =
+    {n | cycleOdds (↑n) K = j}.card + {n | cycleOdds (↑n) K + 1 = j}.card
+Collatz/Level19_WeightedTransferConcentration/work/CollatzWeightedTransferWithTail.lean:3347:44: error: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pair, parityPreimagePair, Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Collatz/Level19_WeightedTransferConcentration/work/CollatzWeightedTransferWithTail.lean:3347:62: error: This simp argument is unused:
+  Finset.sum_add_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pair, parityPreimagePair, Fintype.sum_bool]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Collatz/Level19_WeightedTransferConcentration/work/CollatzWeightedTransferWithTail.lean:3415:4: error(lean.unknownIdentifier): Unknown identifier `Tendsto`
+
+Note: It is not possible to treat `Tendsto` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Collatz/Level19_WeightedTransferConcentration/work/CollatzWeightedTransferWithTail.lean:3426:4: error(lean.unknownIdentifier): Unknown identifier `Tendsto`
+
+Note: It is not possible to treat `Tendsto` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.

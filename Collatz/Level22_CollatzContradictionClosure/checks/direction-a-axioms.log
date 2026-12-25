@@ -1,0 +1,6 @@
+'CollatzContradictionClosure.minimal_counterexample_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.minimal_counterexample_correction_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

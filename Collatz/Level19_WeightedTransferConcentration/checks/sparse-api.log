@@ -1,0 +1,19 @@
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:357:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Subsingleton (Fin (2 ^ 0))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:397:30: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:410:40: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:417:39: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:424:39: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:431:38: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:437:47: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:443:50: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:460:48: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:471:47: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:489:52: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:497:72: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:508:28: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:515:44: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:524:40: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m2/SparseWeightedApi.lean:532:40: error: unexpected token 'λ'; expected '_' or identifier

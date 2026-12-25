@@ -1,0 +1,80 @@
+{
+  "affine_identity_checks": 15449,
+  "cap_monotonicity_k_rows": 33,
+  "correction_cap_crossmultiplied_checks": 15449,
+  "cycleOdds_monotonicity_checks": 25700,
+  "eventual_stabilization_checks": 4979,
+  "explicit_large_time_checks": 1495,
+  "forbidden_constructs": [
+    "sorry",
+    "admit",
+    "native_decide",
+    "opaque",
+    "unsafe",
+    "partial"
+  ],
+  "k_zero_checks": 161,
+  "lean_compiled": false,
+  "lean_sha256": "3e4dc255a022dd863582836996752fcce975890d205fadeafd79db13db40d115",
+  "nat_size_bit_length_checks": 10001,
+  "nontrapping_assumed": false,
+  "required_declarations": [
+    "bounded_odds_forces_descent",
+    "minimal_counterexample_no_bounded_odds_descent",
+    "exists_descent_of_bounded_cycleOdds",
+    "tendsto_cycleOdds_of_no_descent",
+    "tendsto_cycleOdds_minimalCounterexample"
+  ],
+  "single_prefix_bound_does_not_supply_hlt_examples": [
+    {
+      "C": 1,
+      "S": 1,
+      "k": 1,
+      "n": 1
+    },
+    {
+      "C": 1,
+      "S": 1,
+      "k": 2,
+      "n": 1
+    },
+    {
+      "C": 7,
+      "S": 2,
+      "k": 3,
+      "n": 1
+    },
+    {
+      "C": 7,
+      "S": 2,
+      "k": 4,
+      "n": 1
+    },
+    {
+      "C": 37,
+      "S": 3,
+      "k": 5,
+      "n": 1
+    },
+    {
+      "C": 37,
+      "S": 3,
+      "k": 6,
+      "n": 1
+    },
+    {
+      "C": 175,
+      "S": 4,
+      "k": 7,
+      "n": 1
+    },
+    {
+      "C": 175,
+      "S": 4,
+      "k": 8,
+      "n": 1
+    }
+  ],
+  "status": "PASS (Python exact-integer and static audits only; Lean not invoked)",
+  "strict_additive_descent_equivalence_checks": 15449
+}

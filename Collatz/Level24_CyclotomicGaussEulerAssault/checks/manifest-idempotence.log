@@ -1,0 +1,7 @@
+PASS: two independently generated manifests are byte-identical
+c2a225abdb9d7a3c9d18fa093e41b8aa38a5acd35f57855053d7d766161462fb  .scratch/level24/SHA256SUMS.first
+c2a225abdb9d7a3c9d18fa093e41b8aa38a5acd35f57855053d7d766161462fb  .scratch/level24/SHA256SUMS.second
+c2a225abdb9d7a3c9d18fa093e41b8aa38a5acd35f57855053d7d766161462fb  .scratch/level24/SHA256SUMS.third
+c2a225abdb9d7a3c9d18fa093e41b8aa38a5acd35f57855053d7d766161462fb  Collatz/Level24_CyclotomicGaussEulerAssault/checks/SHA256SUMS
+PASS: 116 sorted unique allowlist entries
+PASS: installed manifest equals a third deterministic generation

@@ -1,0 +1,153 @@
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:58:38: error: Application type mismatch: The argument
+  odd
+has type
+  Fin (2 ^ K) → Fin (2 ^ (K + 1))
+but is expected to have type
+  Obs K
+in the application
+  truncTransferWithPreimages ?m.67 even odd
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:58:46: error: Type mismatch
+  μ
+has type
+  Obs K
+but is expected to have type
+  ℚ
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:58:31: error: Application type mismatch: The argument
+  K
+has type
+  ℕ
+but is expected to have type
+  Fin (2 ^ K) → Fin (2 ^ (K + 1))
+in the application
+  truncTransferWithPreimages K
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:69:38: error: Application type mismatch: The argument
+  odd
+has type
+  Fin (2 ^ K) → Fin (2 ^ (K + 1))
+but is expected to have type
+  Obs K
+in the application
+  truncTransferWithPreimages ?m.67 even odd
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:69:44: error: Type mismatch
+  id
+has type
+  ?m.70 → ?m.70
+but is expected to have type
+  Obs K
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:90:18: error: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [twoState, hij, Ne.symm hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:90:40: error: This simp argument is unused:
+  Ne.symm hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [twoState, Pi.single_apply, hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:95:18: error: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [twoState, hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:100:18: error: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [twoState, hri, hrj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:104:48: error: This simp argument is unused:
+  Fintype.sum_pi_single'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mass, twoState, Finset.sum_sub_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:123:48: error: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nonuniformDensity, uniform, twoState, hri, hrj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:136:4: error: This simp argument is unused:
+  Fintype.sum_pi_single'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mass, nonuniformDensity, twoState, Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:143:44: error: Application type mismatch: The argument
+  odd
+has type
+  Fin (2 ^ K) → Fin (2 ^ (K + 1))
+but is expected to have type
+  Obs K
+in the application
+  truncTransferWithPreimages ?m.68 even odd
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:151:69: error: Application type mismatch: The argument
+  odd
+has type
+  Fin (2 ^ K) → Fin (2 ^ (K + 1))
+but is expected to have type
+  Obs K
+in the application
+  truncTransferWithPreimages ?m.75 even odd
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:151:62: error: Application type mismatch: The argument
+  K
+has type
+  ℕ
+but is expected to have type
+  Fin (2 ^ K) → Fin (2 ^ (K + 1))
+in the application
+  truncTransferWithPreimages K
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:159:38: error: Application type mismatch: The argument
+  odd
+has type
+  Fin (2 ^ K) → Fin (2 ^ (K + 1))
+but is expected to have type
+  Obs K
+in the application
+  truncTransferWithPreimages ?m.67 even odd
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:159:46: error: Type mismatch
+  μ
+has type
+  Obs K
+but is expected to have type
+  ℚ
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:159:31: error: Application type mismatch: The argument
+  K
+has type
+  ℕ
+but is expected to have type
+  Fin (2 ^ K) → Fin (2 ^ (K + 1))
+in the application
+  truncTransferWithPreimages K
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:168:38: error: Application type mismatch: The argument
+  odd
+has type
+  Fin (2 ^ K) → Fin (2 ^ (K + 1))
+but is expected to have type
+  Obs K
+in the application
+  truncTransferWithPreimages ?m.67 even odd
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:168:56: error: Type mismatch
+  uniform K
+has type
+  Obs K
+but is expected to have type
+  ℚ
+.ultramath/smy0p78g3/m2/CollatzTransferOperatorC.lean:168:31: error: Application type mismatch: The argument
+  K
+has type
+  ℕ
+but is expected to have type
+  Fin (2 ^ K) → Fin (2 ^ (K + 1))
+in the application
+  truncTransferWithPreimages K

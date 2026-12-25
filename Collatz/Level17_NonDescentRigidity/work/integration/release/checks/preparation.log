@@ -1,0 +1,71 @@
+{
+  "a_f_overlap": [],
+  "combined_public_declarations": 189,
+  "files": [
+    {
+      "output": "integrated/00_OrbitWordInfrastructure.inc.lean",
+      "output_sha256": "d9d93067cd2cae56e21c43172471bcc0495edf11120ef5c58ac71e51c9c283c0",
+      "public_declarations": 48,
+      "source": "m3/OrbitWordInfrastructure.lean",
+      "source_sha256": "c7d56b55f8935ff89dda577034513cd0da8f5b4ddc758e216871ca5588178548"
+    },
+    {
+      "output": "integrated/10_AffineCorrection.afterF.inc.lean",
+      "output_sha256": "040744b334da7a20ce9d4a04562d58ee7dc4a031eb45d210c75e8516479c9d90",
+      "public_declarations": 22,
+      "source": "m1/AffineCorrection.fragment.lean",
+      "source_sha256": "93d21ee4b12fd89ceedc03f628b4235df00034ae6e567b733b268815c0451638"
+    },
+    {
+      "output": "integrated/15_AffineDataWord.inc.lean",
+      "output_sha256": "c920804fe76201ca7b9cb3697a2cf5afc75a4f280f68a63def4e73b288f139c8",
+      "public_declarations": 1,
+      "source": "m6/components/15_AffineDataWord.inc.lean",
+      "source_sha256": "c920804fe76201ca7b9cb3697a2cf5afc75a4f280f68a63def4e73b288f139c8"
+    },
+    {
+      "output": "integrated/20_ParityRigidity.inc.lean",
+      "output_sha256": "9d28ed25a573c3e085f7f9abe071785a39060bba7e928421f8eae8f3cac4394a",
+      "public_declarations": 10,
+      "source": "../../Collatz/Level17_NonDescentRigidity/work/components/ParityRigidity.fragment.lean",
+      "source_sha256": "9d28ed25a573c3e085f7f9abe071785a39060bba7e928421f8eae8f3cac4394a"
+    },
+    {
+      "output": "integrated/30_NonDescentCore.inc.lean",
+      "output_sha256": "ea546c64107d7074f4dfe239799872e6627092f99794b3b841870547691e70c6",
+      "public_declarations": 26,
+      "source": "m7/NonDescentCore.lean",
+      "source_sha256": "37b36eb513591d7b0d1d6848bed7facdca8fb536f35cbaa242ec5e837d979723"
+    },
+    {
+      "output": "integrated/40_FiniteDescentComponent.inc.lean",
+      "output_sha256": "0911f56b2e18bf2816944a8cb03830d0559255cf35aa7813c77d45f598b6814d",
+      "public_declarations": 43,
+      "source": "m4/generated/FiniteDescentComponent.inc.lean",
+      "source_sha256": "0911f56b2e18bf2816944a8cb03830d0559255cf35aa7813c77d45f598b6814d"
+    },
+    {
+      "output": "integrated/45_ExtremalAffineChecks.inc.lean",
+      "output_sha256": "fd8e0a8f0822bb83d6a282534df068e5576f9a8554d1b4bc3de788e044a5847d",
+      "public_declarations": 6,
+      "source": "m4/generated/ExtremalAffineChecks.inc.lean",
+      "source_sha256": "fd8e0a8f0822bb83d6a282534df068e5576f9a8554d1b4bc3de788e044a5847d"
+    },
+    {
+      "output": "integrated/50_EdgeArithmetic.inc.lean",
+      "output_sha256": "327c0ef873a4b0c4dfc8ee9386d17b436cea37977eb1fb49bb34cc2d501e5a8f",
+      "public_declarations": 22,
+      "source": "m5/EdgeArithmetic.lean",
+      "source_sha256": "840ac06935b7de6b9defabf665c61eed1f0f0e1d2905a9be490cb0591a0b257b"
+    },
+    {
+      "output": "integrated/90_Integration.inc.lean",
+      "output_sha256": "7ab16acb9b8d2eabe3d1ffe1938bc5cff71b461adb44a288244ad76c48414449",
+      "public_declarations": 11,
+      "source": "m6/components/90_Integration.inc.lean",
+      "source_sha256": "7ab16acb9b8d2eabe3d1ffe1938bc5cff71b461adb44a288244ad76c48414449"
+    }
+  ],
+  "lean_invoked": false,
+  "status": "STATIC_PREPARATION_ONLY"
+}

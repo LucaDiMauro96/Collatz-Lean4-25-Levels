@@ -1,0 +1,22 @@
+'CollatzBitRunSieve.EvenPrefix' does not depend on any axioms
+'CollatzBitRunSieve.evenPrefix_zero' does not depend on any axioms
+'CollatzBitRunSieve.evenPrefix_succ' does not depend on any axioms
+'CollatzBitRunSieve.two_pow_mul_iterate_of_evenPrefix' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieve.exists_eq_two_pow_mul_and_iterate_of_evenPrefix' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieve.evenPrefix_and_iterate_of_eq_two_pow_mul' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieve.evenPrefix_iff_two_pow_dvd' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieve.iterate_eq_div_two_pow_of_evenPrefix' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieve.iterate_pos_of_evenPrefix' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieve.two_pow_le_of_evenPrefix' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieve.lt_size_of_evenPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieve.size_iterate_add_of_evenPrefix' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieve.size_iterate_lt_of_evenPrefix' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieve.EvenBitRunAudit.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieve.EvenBitRunAudit.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieve.EvenBitRunAudit.acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieve.EvenBitRunAudit.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieve.EvenBitRunAudit.concrete_evenPrefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieve.EvenBitRunAudit.concrete_even_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieve.EvenBitRunAudit.concrete_size_iterate_add'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

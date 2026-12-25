@@ -1,0 +1,1549 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+\documentclass[11pt,a4paper]{article}
+
+% ---------------- Preprint preamble (matching Papers 1--3) ----------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper, margin=2.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,bookmarks=false]{hyperref}
+
+% ---------------- Packages for Lean markup and tables ----------------
+\usepackage{seqsplit}
+\setlength{\emergencystretch}{2.5em}
+
+% ---------------- Lean markup and mathematical macros ----------------
+\newcommand{\Lean}{\textup{\textsc{Lean}}\,4}
+\newcommand{\lean}[1]{\ifmmode\texttt{#1}\else\texttt{\seqsplit{#1}}\fi}
+\newcommand{\leanfile}[1]{\textsf{\small\seqsplit{#1}}}
+\newcommand{\leanm}[1]{\texttt{#1}}
+\newcommand{\leanid}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\CH}{\ensuremath{\mathrm{CH}}}
+\newcommand{\ZFC}{\ensuremath{\mathrm{ZFC}}}
+\newcommand{\ZF}{\ensuremath{\mathrm{ZF}}}
+\newcommand{\Ba}{\ensuremath{\Sigma^{\omega}}}
+\newcommand{\ALM}{\ensuremath{\Delta\text{-}\mathrm{ALM}}}
+\newcommand{\DQL}{\ensuremath{\Delta\mathrm{QL}}}
+\newcommand{\Qub}{\ensuremath{\mathbb{C}^{2}}}
+\newcommand{\srcIM}{\textsf{IM}}
+\newcommand{\srcDH}{\textsf{DH}}
+\newcommand{\srcDQ}{\textsf{DQ}}
+
+% ---------------- Status labels ----------------
+\newcommand{\statP}{\textsf{[P]}}
+\newcommand{\statC}{\textsf{[C]}}
+\newcommand{\statH}{\textsf{[H]}}
+
+% ---------------- Theorem environments ----------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{axiom}[theorem]{Axiom}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Finite- and Infinite-Dimensional \(\Delta \)-Quantum Logic: Chiral Hierarchy (\(3 \times 3\) to \(n \times n\)), Unitary Weyl Forcing Systems, and Lindblad Decoherence in Lean 4}
+
+\author{Luca Di Mauro\thanks{University of Catania, Catania, Italy. Research developed within the Open Math OS international research programme (SAIR Foundation). Lean 4 source code and verification artifacts available at \url{https://github.com/LucaDiMauro96/Delta-Logic-Lean4} (DOI: 10.5281/zenodo.24940823).}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper completes the four-part \(\Delta \)-Logic series.  Building on the
+\(2 \times 2\) chiral bridge and the non-degenerate cardinal-tower model of
+Paper~I, on the dynamic modal logic \(\Delta\mathrm{ML\text{-}D}\) of Paper~II,
+and on the analytic layer \(\Delta\mathrm{-ALM}\) of Paper~III, it develops the
+non-commutative quantum-chiral layer in finite and infinite dimension and
+formalizes it in Lean~4 against \texttt{mathlib4}.  The three source modules
+are \leanfile{ImproveModel.lean}, \leanfile{DLHilbertian.lean} and
+\leanfile{DLQuantumComplete.lean}; all compile with no \texttt{sorry}, no
+errors and no warnings.
+
+The first contribution is a finite-dimensional chiral hierarchy.  On
+\(M_3(\mathbb{C})\) the Gell-Mann generators define an anticommuting pair
+\(U_{C,3}, U_{L,3}\) and a normalized chiral operator
+\(\chi_{\mathrm{CL},3}\), which is identified with \(-\mathrm{gellMann}_2\),
+is Hermitian, and satisfies
+\(\chi_{\mathrm{CL},3}^2 = I_3 - P_{\mathrm{chan},3}\).  On
+\(M_4(\mathbb{C})\) the analogous construction on the active block
+\((0,1)\) yields \(\chi_{\mathrm{CL},4} = -\mathrm{opY}_4\) and
+\(\chi_{\mathrm{CL},4}^2 = I_4 - P_{23}\).  For arbitrary \(n\), the operator
+\(\chi_{\mathrm{CL},n}\) is identified with \(-\mathrm{opY}_n\), is Hermitian,
+and satisfies the conditional identity
+\(\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n}\) when \(n > 1\); the
+complement projector annihilates both generators and therefore decouples from
+the active two-dimensional sector.  In every dimension the ground-state
+trace of the chiral diagonal observable is \(1\), the energy gaps are
+strictly positive, and the construction is aligned with the set-model
+canonical complexity \(\mathrm{Ccanon}\) and the predicate \(\CH_{\mathrm{set}}\).
+
+The second contribution is an infinite-dimensional theory of unitary Weyl
+forcing systems.  A \lean{WeylForcingSystem} on an arbitrary complex Hilbert
+space \(\mathcal{H}\) consists of bounded unitary operators \(U_C, U_L\) with
+the Weyl relation \(U_C U_L = e^{i\theta} U_L U_C\) and
+\(\sin\theta \ne 0\).  Self-adjointness of \(U_C, U_L\) is deliberately not
+assumed: unitarity alone suffices to prove that the normalized anti-Hermitian
+generator
+\(\hat{\chi} := (2i)^{-1}(W - W^{\dagger})\), with \(W = U_C U_L\), is bounded
+and self-adjoint.  The Weyl product \(W\) is unitary, decomposes as
+\(W = A + i\hat{\chi}\) with \(A\) self-adjoint, and its commutator is a
+scalar multiple of \(W\).  Bounded spectral projectors on the Hilbert space
+and on the Baire-space \(L^2\) space are defined and shown to commute on common
+\(1\)-eigenvectors.
+
+The third contribution connects the quantum-chiral layer to the classical
+ergodic layer.  The classical Koopman operator of the Baire shift lifts to a
+unitary operator on \(L^2(\mu)\), and the product dynamics on
+\(L^2(\mu) \times \mathbb{C}^2\) is analyzed together with the dephasing
+channel and the dissipative Lindblad generator
+\[
+  \mathcal{L}(\rho) = -i[H_S,\rho] + \gamma(\sigma_z \rho \sigma_z - \rho)
+  + \Gamma\bigl(\sigma_- \rho \sigma_+ - \tfrac12\{\sigma_+\sigma_-,\rho\}\bigr).
+\]
+The generator is proved linear and trace-preserving; the two-valued
+population satisfies an explicit exponential decay, and the lifted generator
+acts only on the qubit factor while preserving the Baire-space component.
+Finally, the categorical structures \lean{QForObj} and \lean{HoTTTypeObj}
+are introduced and the transport theorem \lean{spectral\_lindblad\_hott\_conj}
+combines projector transport along unitary isometries, trace zero of the
+Lindblad generator, and convergence of the population trajectory.  Every
+claim is labelled \leanm{def}, \statP, \statC{} or \statH{} in the verification table.
+The previously open finite-dimensional Weyl obstruction, concrete clock--shift
+realization, full matrix Lindblad ODE/semigroup and strict unitary functor are
+all formalized in \leanfile{DLQuantumComplete.lean}; the remaining foundational
+boundaries concern general spectral theory for unbounded operators, complete
+positivity of arbitrary GKSL semigroups, and univalent foundations.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} \(\Delta \)-Quantum Logic, chiral hierarchy, Gell-Mann matrices, Weyl systems, unitary forcing, Lindblad generator, Koopman operator, Lean 4, Mathlib
+
+\section{Introduction and Scope}
+\label{sec:intro}
+
+\subsection{The four-part architecture}
+\label{sec:architecture}
+
+The \(\Delta \)-Logic programme has developed along four complementary axes.
+Paper~I \cite{DL1} introduced the ergodic multiverse framework, proved the
+asymptotic fragility of the Continuum Hypothesis under structural hypotheses,
+exhibited the \(2 \times 2\) chiral bridge between Cohen forcing and L\'evy
+collapse, and constructed the non-degenerate cardinal-tower model
+\lean{CardinalTowerModel} in which \(\CH\) holds at level \(0\), fails past
+the threshold \((\aleph_3).\mathrm{ord}\), and is proved \(\Delta \)-false
+almost everywhere.  Paper~II \cite{DL2} internalized iterated forcing as a
+propositional dynamic logic, \(\Delta\mathrm{ML\text{-}D}\), with the
+Hilbert--Segerberg calculus, quantitative modalities, and transitive
+\(\ZFC\) models.  Paper~III \cite{DL3} developed the analytic layer
+\(\Delta\mathrm{-ALM}\): spectral decomposition and spectrum--atom
+equivalence, metric and Shannon entropy, cylinder algebra density versus
+exact non-reconstructibility, and the spectral analysis of two-state Markov
+chains.
+
+The present paper closes the series by taking the non-commutative
+quantum-chiral layer beyond the \(2 \times 2\) sector of Paper~I and beyond
+the finite-dimensional setting of its chiral bridge.  It has three aims:
+\begin{enumerate}
+\item a finite-dimensional chiral hierarchy on \(M_3(\mathbb{C})\),
+  \(M_4(\mathbb{C})\), and \(M_n(\mathbb{C})\) for arbitrary \(n\), in which
+  the active two-dimensional sector is isolated from a decoupled orthogonal
+  complement;
+\item an infinite-dimensional theory of unitary Weyl forcing systems on
+  arbitrary complex Hilbert spaces, with bounded self-adjoint chirality and
+  spectral projectors, where self-adjointness of the basic generators is not
+  assumed;
+\item an open-system extension combining Koopman lifting of Baire-space
+  shift dynamics, a finite-dimensional Lindblad generator with explicit
+  decoherence and trace conservation, and a categorical transport layer
+  linking Hilbert-space isometries to type-theoretic equivalences.
+\end{enumerate}
+
+\subsection{Sources, verification, and status conventions}
+\label{sec:sources}
+
+The finite-dimensional hierarchy of \S\ref{sec:finite} is formalized in the
+module \leanfile{DeltaLog/ImproveModel.lean}; the infinite-dimensional Weyl,
+Koopman, Lindblad and categorical material of
+\S\S\ref{sec:weyl}--\ref{sec:koopman} is formalized in
+\leanfile{DeltaLog/DLHilbertian.lean}; and the finite-dimensional Weyl
+obstruction, the concrete clock--shift realization, the full matrix Lindblad
+ODE and semigroup, and the strict unitary functor are formalized in the
+additive module \leanfile{DeltaLog/DLQuantumComplete.lean}.  The companion
+research notes \cite{QL1,QL2} supply the programme and its infinite-dimensional
+motivation; the paper reports only what has been checked in these three
+modules.
+
+Status labels are used throughout.  \(\leanm{def}\) marks a definition,
+structure, or abbreviation.  \statP{} marks a theorem proved unconditionally
+in \Lean{} against \texttt{mathlib4}; its only dependencies are the standard
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\statC{} marks a theorem proved from hypotheses displayed in its statement
+(a structure field, a measure-preserving assumption, or a mathematical
+side condition).  \statH{} marks an explicit structural hypothesis or an open
+conjecture that is carried rather than proved.  The verification table of
+\S\ref{sec:table} maps each claim to its exact identifier and module.
+
+All finite-dimensional declarations of \leanfile{ImproveModel.lean} belonging
+to \lean{SetModelQuantumN3}, \lean{SetModelQuantumN4},
+\lean{SetModelQuantumN}, \lean{SetModelQuantumAlignment4} and
+\lean{SetModelFiniteQuantumInterface} are now wrapped in \lean{public section}
+blocks and are publicly exported by the Lake package; they can be accessed
+directly from downstream modules importing \lean{DeltaLog.ImproveModel}.  The
+declarations of \leanfile{DLHilbertian.lean} used in
+\S\S\ref{sec:weyl}--\ref{sec:koopman} and all public declarations of
+\leanfile{DLQuantumComplete.lean} are likewise exported.  In particular, the
+finite-dimensional Weyl obstruction \lean{no\_finite\_dim\_weyl\_realization}
+and the concrete clock--shift system \lean{concreteWeylSystem} are no longer
+open items: they are proved in \leanfile{DLQuantumComplete.lean}, as documented
+in \S\ref{sec:weyl-obstruction}.  The only remaining foundational boundaries
+are recorded in \S\ref{sec:open}.
+
+\subsection{Summary of results}
+\label{sec:summary}
+
+The main formalized results are the following.
+\begin{itemize}
+\item \textbf{Finite-dimensional chiral hierarchy} (\S\ref{sec:finite}).
+  The \(3 \times 3\), \(4 \times 4\) and \(n \times n\)
+  declarations are publicly exported across the Lake package.  For the qutrit, \lean{chiCL3\_eq\_neg\_gellMann2},
+  \lean{chiCL3\_isHermitian} and \lean{chi3\_sq\_eq\_active\_projector}
+  (\statP).  For \(4 \times 4\), \lean{chiCL4\_eq\_neg\_opY4},
+  \lean{chiCL4\_isHermitian} and \lean{chi4\_sq\_eq\_block01\_projector}
+  (\statP).  For all \(n\), \lean{chiCLN\_eq\_neg\_opYN},
+  \lean{chiCLN\_isHermitian} and \lean{chiN\_sq\_eq\_active\_projector}
+  (\statP), together with strict positivity of the energy gaps and the
+  ground-state trace \lean{nxn\_ground\_trace} (\statP).
+\item \textbf{Unitary Weyl systems} (\S\ref{sec:weyl}).
+  The structure \lean{WeylForcingSystem} (\leanm{def}), bounded unitary \(W\)
+  (\statP), self-adjointness of the normalized chirality
+  (\lean{weyl\_chi\_selfAdjoint}, \lean{chi\_adjoint\_eq}, \statP), the
+  Weyl decomposition (\lean{W\_eq\_selfAdjointPart\_add\_I\_chi}, \statP),
+  and the scalar-commutator identities
+  (\lean{commutator\_eq\_smul}, \lean{oldChi\_eq\_smul}, \statP).
+\item \textbf{Finite-dimensional Weyl obstruction and clock--shift realization}
+  (\S\ref{sec:weyl-obstruction}).  The determinant constraint
+  \lean{weyl\_det\_constraint} and the obstruction
+  \lean{no\_finite\_dim\_weyl\_realization} (\statP), together with the unitary
+  form \lean{no\_unitary\_finite\_dim\_weyl\_realization} and the concrete
+  clock-and-shift inhabitant \lean{concreteWeylSystem}
+  (\lean{instClockShiftWeylSystem}) of \lean{WeylForcingSystem}, with phase
+  \(\theta = 2\pi/d\) and self-adjoint chirality
+  \lean{concreteWeyl\_chi\_selfAdjoint} (\statP).
+\item \textbf{Projectors and states} (\S\ref{sec:weyl-projectors}).
+  The structures \lean{SpectralProjector} and \lean{BaireSpectralProjector}
+  (\leanm{def}), common-eigenvector commutation lemmas (\statP), and reality of
+  expectation values for self-adjoint observables (\statC).
+\item \textbf{Koopman and Lindblad dynamics} (\S\ref{sec:koopman}).
+  The Baire-space Koopman lift \lean{koopmanBaireLp}, the dephasing channel
+  \lean{dephaseMat}, the Lindblad generator \lean{lindbladGenerator} with
+  trace conservation \lean{trace\_lindbladGenerator\_zero} (\statP), the
+  exponential population decay \lean{tendsto\_popZeroTrajectory\_atTop}
+  (\statP), and the lifted generator
+  \lean{liftLindbladBaireQubit} with first-component invariance
+  (\statP).  The full dephasing trajectory \lean{lindbladEvol} satisfies the
+  semigroup law \lean{lindbladEvol\_semigroup}, trace preservation
+  \lean{lindbladEvol\_trace}, positive-semidefiniteness preservation
+  \lean{lindbladEvol\_posSemidef}, the matrix master equation
+  \lean{lindblad\_master\_ode} (with its unscaled variant
+  \lean{lindblad\_master\_ode\_rate}), and exponential off-diagonal decay
+  \lean{lindbladEvol\_offDiag\_tendsto\_zero} (all \statP).
+\item \textbf{Categorical transport and unitary functor}
+  (\S\ref{sec:categorical}--\ref{sec:unitary-category}).
+  The category \lean{QForObj}, the groupoid \lean{HoTTTypeObj}, the
+  conjugation map \lean{conjugateLinearMap}, the projector transport
+  \lean{transport\_projector\_idempotent\_and\_inner}, and their assembly
+  \lean{spectral\_lindblad\_hott\_conj} (\statP{} for the displayed
+  components).  The strict unitary category \lean{UnitaryHilbertCat}, the
+  forgetful map \lean{unitaryToTypeEquiv} with
+  \lean{unitaryToTypeEquiv\_id} and \lean{unitaryToTypeEquiv\_comp}
+  (\statP), and the functor \lean{unitaryHilbertToHoTT} from unitary
+  Hilbert-space equivalences to type equivalences (\statP).
+\end{itemize}
+
+\section{Finite-Dimensional Chiral Hierarchy: \(3 \times 3\), \(4 \times 4\), and \(n \times n\)}
+\label{sec:finite}
+
+This section formalizes the finite-dimensional chiral hierarchy of
+\leanfile{ImproveModel.lean}.  The active sector is always two-dimensional;
+the hierarchy adds an increasing orthogonal complement and verifies that the
+complement is annihilated by the two forcing generators.  Every construction
+is explicit at the level of matrix entries, and every identity is checked by
+finite case analysis.
+
+All declarations of the five namespaces \lean{SetModelQuantumN3},
+\lean{SetModelQuantumN4}, \lean{SetModelQuantumN},
+\lean{SetModelQuantumAlignment4} and \lean{SetModelFiniteQuantumInterface}
+are now wrapped in \lean{public section} blocks and are publicly exported
+across the Lake package.  Downstream modules importing
+\lean{DeltaLog.ImproveModel} can therefore access directly the principal
+finite-dimensional declarations
+\lean{chiCL3}, \lean{chiCL3\_isHermitian},
+\lean{chi3\_sq\_eq\_active\_projector}, \lean{chiCL4},
+\lean{chi4\_sq\_eq\_block01\_projector}, \lean{chiCLN},
+\lean{chiN\_sq\_eq\_active\_projector}, \lean{H\_QN} and
+\lean{trace\_rhoGroundN\_mul\_chiDiagN}, as well as all supporting
+generators, projectors, Hamiltonians, ground states, alignment lemmas,
+complexity vectors and finite-state interface definitions used below.
+
+\subsection{The qutrit sector (\(3 \times 3\))}
+\label{sec:qutrit}
+
+Let \(M_3 := M_3(\mathbb{C})\).  The module defines the three Gell-Mann-type
+generators
+\[
+  \mathrm{gellMann}_1 =
+  \begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix},\qquad
+  \mathrm{gellMann}_2 =
+  \begin{pmatrix}0&-i&0\\i&0&0\\0&0&0\end{pmatrix},\qquad
+  \mathrm{gellMann}_3 =
+  \begin{pmatrix}1&0&0\\0&-1&0\\0&0&0\end{pmatrix},
+\]
+and the channel projector
+\[
+  P_{\mathrm{chan},3} := \mathrm{diag}(0,0,1).
+\]
+The forcing generators are \(U_{C,3} := \mathrm{gellMann}_1\) and
+\(U_{L,3} := \mathrm{gellMann}_3\).
+
+\begin{lemma}[Anticommutation in the qutrit sector; \statP]
+\label{lem:qutrit-anticomm}
+\lean{gellMann1\_mul\_gellMann3\_eq\_neg} establishes
+\(\mathrm{gellMann}_1 \, \mathrm{gellMann}_3 =
+-\mathrm{gellMann}_3 \, \mathrm{gellMann}_1\).
+\end{lemma}
+
+\begin{lemma}[Decoupling of the third channel; \statP]
+\label{lem:qutrit-annihilate}
+\lean{projChannel3\_annihilates\_generators} establishes
+\(P_{\mathrm{chan},3} U_{C,3} = 0\) and
+\(P_{\mathrm{chan},3} U_{L,3} = 0\).
+\end{lemma}
+
+The chiral operator is defined as the normalized commutator
+\[
+  \chi_{\mathrm{CL},3}
+  := \frac{1}{2i}\bigl(U_{C,3}U_{L,3} - U_{L,3}U_{C,3}\bigr).
+\]
+The module proves its explicit form and its elementary spectral properties.
+
+\begin{theorem}[The qutrit chiral operator; \statP]
+\label{thm:qutrit-chiral}
+The following identities are proved in \lean{SetModelQuantumN3}:
+\begin{enumerate}
+\item \lean{chiCL3\_eq\_neg\_gellMann2}:
+  \(\chi_{\mathrm{CL},3} = -\mathrm{gellMann}_2\);
+\item \lean{chiCL3\_isHermitian}:
+  \(\chi_{\mathrm{CL},3}^{\dagger} = \chi_{\mathrm{CL},3}\);
+\item \lean{chi3\_sq\_eq\_active\_projector}:
+  \(\chi_{\mathrm{CL},3}^{2} = I_3 - P_{\mathrm{chan},3}\).
+\end{enumerate}
+\end{theorem}
+
+For the spectral Hamiltonian the module sets
+\[
+  \chi_{\mathrm{diag},3} := \mathrm{gellMann}_3,\qquad
+  H_{Q,3}(\varepsilon,\delta)
+  := -\varepsilon\,\chi_{\mathrm{diag},3}
+     + \delta\,P_{\mathrm{chan},3},\qquad
+  \rho_{\mathrm{ground},3} := |0\rangle\langle 0|.
+\]
+The ground-state expectation and the gap are computed explicitly.
+
+\begin{proposition}[Qutrit ground-state data; \statP]
+\label{prop:qutrit-ground}
+\begin{enumerate}
+\item \lean{trace\_rhoGround3\_mul\_HQ3}:
+  \(\operatorname{Tr}(\rho_{\mathrm{ground},3} H_{Q,3}(\varepsilon,\delta)) = -\varepsilon\).
+\item \lean{trace\_rhoGround3\_mul\_chiDiag3}:
+  \(\operatorname{Tr}(\rho_{\mathrm{ground},3}\chi_{\mathrm{diag},3}) = 1\).
+\item \lean{energy\_gaps\_3x3\_pos}: for \(0<\varepsilon\) and
+  \(-\varepsilon<\delta\),
+  \[
+    0 < \delta - (-\varepsilon) \quad\text{and}\quad
+    0 < \varepsilon - (-\varepsilon).
+  \]
+\end{enumerate}
+\end{proposition}
+
+The set-model bridge is stated by \lean{n3\_ground\_trace}: for a
+\lean{SetModel} \(M\) and parameters \(0<\varepsilon\), \(-\varepsilon<\delta\),
+it combines the canonical characterization
+\(\CH_{\mathrm{set}}(M) \leftrightarrow C_{\mathrm{canon}}(M) = (\aleph_2).\mathrm{ord}\),
+the two positive gaps, and
+\(\operatorname{Tr}(\rho_{\mathrm{ground},3}\chi_{\mathrm{diag},3}) = 1\).
+The equivalence of \(\CH_{\mathrm{set}}\) with canonical complexity is the
+same bridge used in Paper~I \cite{DL1}; the qutrit computation adds the
+matrix-level chiral and ground-state data.
+
+\subsection{The \(4 \times 4\) sector and alignment with the generic family}
+\label{sec:4x4}
+
+On \(M_4(\mathbb{C})\) the module places the active antisymmetric pair on the
+block indexed by \(0,1\) and a decoupled two-dimensional block on \(2,3\).
+It defines
+\[
+  \mathrm{opX}_4 = \begin{pmatrix}\sigma_X&0\\0&0\end{pmatrix},\qquad
+  \mathrm{opY}_4 = \begin{pmatrix}\sigma_Y&0\\0&0\end{pmatrix},\qquad
+  \mathrm{opZ}_4 = \begin{pmatrix}\sigma_Z&0\\0&0\end{pmatrix},
+\]
+and \(P_{23} := \mathrm{diag}(0,0,1,1)\), with \(U_{C,4}:=\mathrm{opX}_4\)
+and \(U_{L,4}:=\mathrm{opZ}_4\).  The lemmas
+\lean{opX4\_mul\_opZ4\_eq\_neg} and
+\lean{projBlock23\_annihilates\_generators} establish anticommutation and
+annihilation of the complement.
+
+\begin{theorem}[The \(4 \times 4\) chiral operator; \statP]
+\label{thm:4x4-chiral}
+In \lean{SetModelQuantumN4} the following are proved:
+\begin{enumerate}
+\item \lean{chiCL4\_eq\_neg\_opY4}:
+  \(\chi_{\mathrm{CL},4} = -\mathrm{opY}_4\);
+\item \lean{chiCL4\_isHermitian}:
+  \(\chi_{\mathrm{CL},4}^{\dagger} = \chi_{\mathrm{CL},4}\);
+\item \lean{chi4\_sq\_eq\_block01\_projector}:
+  \(\chi_{\mathrm{CL},4}^{2} = I_4 - P_{23}\).
+\end{enumerate}
+\end{theorem}
+
+The ground-state computation is identical in form:
+\lean{trace\_rhoGround4\_mul\_HQ4}, \lean{trace\_rhoGround4\_mul\_chiDiag4},
+\lean{energy\_gaps\_4x4\_pos}, and \lean{n4\_ground\_trace} give the trace
+identities, the two positive gaps, and the bridge with \(\CH_{\mathrm{set}}\).
+
+The namespace \lean{SetModelQuantumAlignment4} verifies that the \(4 \times 4\)
+construction is the restriction of the uniform \(n \times n\) family:
+\[
+  \mathrm{opX}_4 = \mathrm{opX}_N(4),\quad
+  \mathrm{opY}_4 = \mathrm{opY}_N(4),\quad
+  \mathrm{opZ}_4 = \mathrm{opZ}_N(4),\quad
+  P_{23} = P_{\mathrm{comp},4},\quad
+  \chi_{\mathrm{CL},4} = \chi_{\mathrm{CL},4}^{N}.
+\]
+These are the lemmas \lean{opX4\_eq\_opXN4}, \lean{opY4\_eq\_opYN4},
+\lean{opZ4\_eq\_opZN4}, \lean{projBlock23\_eq\_projComplement4} and
+\lean{chiCL4\_eq\_chiCLN4}.
+
+\subsection{The uniform \(n \times n\) hierarchy}
+\label{sec:nxn}
+
+For a natural number \(n\), let \(M_n := M_n(\mathbb{C})\).  The module
+defines \( \mathrm{opX}_N(n)\), \(\mathrm{opY}_N(n)\), \(\mathrm{opZ}_N(n)\)
+by the same entries as above on the indices \(0,1\) and zero elsewhere, and
+\[
+  P_{\mathrm{comp},n} :=
+  \sum_{\substack{i=0\\ i\ne 0,1}}^{n-1} |i\rangle\langle i|,
+\]
+implemented as \lean{projComplementN n}.  The forcing generators are
+\(U_{C,N}(n):=\mathrm{opX}_N(n)\) and
+\(U_{L,N}(n):=\mathrm{opZ}_N(n)\).
+
+\begin{lemma}[Complement annihilation for every \(n\); \statP]
+\label{lem:nxn-annihilate}
+For every \(n\),
+\[
+  P_{\mathrm{comp},n} U_{C,N}(n) = 0
+  \quad\text{and}\quad
+  P_{\mathrm{comp},n} U_{L,N}(n) = 0
+\]
+(\lean{projComplementN\_annihilates\_generators}).
+\end{lemma}
+
+The chiral operator is
+\[
+  \chi_{\mathrm{CL},n}
+  := \frac{1}{2i}\Bigl(U_{C,N}(n)U_{L,N}(n)
+     - U_{L,N}(n)U_{C,N}(n)\Bigr),
+\]
+defined as \lean{chiCLN n}.
+
+\begin{theorem}[The uniform \(n \times n\) chiral identities; \statP]
+\label{thm:nxn-chiral}
+The following hold for every \(n : \mathbb{N}\):
+\begin{enumerate}
+\item \lean{chiCLN\_eq\_neg\_opYN}: \(\chi_{\mathrm{CL},n} = -\mathrm{opY}_N(n)\);
+\item \lean{chiCLN\_isHermitian}: \(\chi_{\mathrm{CL},n}^{\dagger} = \chi_{\mathrm{CL},n}\);
+\item \lean{chiN\_sq\_eq\_active\_projector}: the formal statement is
+  \[
+    \chi_{\mathrm{CL},n}\,\chi_{\mathrm{CL},n}
+    = \begin{cases}
+        I_n - P_{\mathrm{comp},n}, & 1 < n,\\
+        0, & \text{otherwise},
+      \end{cases}
+  \]
+  i.e.\ in Lean syntax
+  \lean{chiCLN n * chiCLN n = if 1 < n then 1 - projComplementN n else 0}.
+  In particular, for \(n>1\),
+  \(\chi_{\mathrm{CL},n}^{2} = I_n - P_{\mathrm{comp},n}\).
+\end{enumerate}
+\end{theorem}
+
+The conditional form of the square identity is essential: for small \(n\)
+the active indices \(0,1\) do not both exist with the required range, and the
+formalization keeps the theorem total by the explicit conditional.  Together
+with Lemma~\ref{lem:nxn-annihilate}, the identity shows that the orthogonal
+complement \(P_{\mathrm{comp},n}\) decouples from the active two-dimensional
+sector.
+
+The \(n \times n\) diagonal observable and effective Hamiltonian are
+\[
+  \chi_{\mathrm{diag},n} := \mathrm{opZ}_N(n),\qquad
+  H_{Q,n}(\varepsilon,\delta)
+  := -\varepsilon\,\chi_{\mathrm{diag},n}
+     + \delta\,P_{\mathrm{comp},n},\qquad
+  \rho_{\mathrm{ground},n} := |0\rangle\langle 0|.
+\]
+The trace and gap results are uniform.
+
+\begin{theorem}[Uniform ground-state and bridge data; \statP]
+\label{thm:nxn-ground}
+For every \(n>0\) and real parameters \(\varepsilon,\delta\) with
+\(0<\varepsilon\) and \(-\varepsilon<\delta\):
+\begin{enumerate}
+\item \lean{trace\_rhoGroundN\_mul\_chiDiagN}:
+  \(\operatorname{Tr}(\rho_{\mathrm{ground},n}\chi_{\mathrm{diag},n}) = 1\);
+\item \lean{energy\_gaps\_nxn\_pos}:
+  \(0 < \delta - (-\varepsilon)\) and
+  \(0 < \varepsilon - (-\varepsilon)\);
+\item \lean{nxn\_ground\_trace}: for every \lean{SetModel} \(M\),
+  \[
+    \begin{gathered}
+    \CH_{\mathrm{set}}(M) \leftrightarrow
+      C_{\mathrm{canon}}(M) = (\aleph_2).\mathrm{ord} \\
+    \wedge\;
+    \bigl(0 < \delta - (-\varepsilon) \wedge
+      0 < \varepsilon - (-\varepsilon)\bigr) \\
+    \wedge\;
+    \operatorname{Tr}(\rho_{\mathrm{ground},n}\chi_{\mathrm{diag},n}) = 1.
+    \end{gathered}
+  \]
+\end{enumerate}
+\end{theorem}
+
+\subsection{Complexity vectors and finite-state interface}
+\label{sec:finite-aux}
+
+The module also records the lexicographic complexity scaffolding that
+accompanies the matrix hierarchy.  On \(3\) components it defines
+\lean{VectorComplexity3}, \lean{VectorAIR3}, the lexicographic order
+\lean{LexLt3}, and the step predicates \lean{IsTypeBStep3} and
+\lean{IsTypeCStep3}; \lean{typeB\_and\_typeC\_impossible\_under\_air3}
+proves that under \lean{VectorAIR3} neither a type-B nor a type-C decrease is
+possible along a generic extension.  On \(4\) components,
+\lean{VectorAIR4} and \lean{stepDown4\_impossible\_under\_air4} prove the
+analogous exclusion of a fourth-component decrease.  For arbitrary arity,
+\lean{LexLtN}, \lean{VectorComplexityN} and \lean{VectorAIRN} provide the
+recursive lexicographic formulation.
+
+For the finite-state interface the module defines
+\lean{FiniteStateObs n} with fields \lean{rho} and \lean{obs}, the
+expectation \lean{expectation s := Matrix.trace (s.rho * s.obs)}, and the
+canonical ground configuration \lean{groundStateChiObs n}.  The theorem
+\lean{expectation\_groundStateChiObs} proves
+\(\operatorname{expectation}(\lean{groundStateChiObs n}) = 1\) for \(n>0\).
+
+\section{Infinite-Dimensional Unitary Weyl Forcing Systems}
+\label{sec:weyl}
+
+This section presents the infinite-dimensional layer of
+\leanfile{DLHilbertian.lean}.  The operator-theoretic definitions live in
+the namespace \lean{DeltaQuantumHilbert}; the Weyl part is
+\lean{DeltaQuantumHilbert.WeylForcingSystem}.
+
+\subsection{The class \leanm{WeylForcingSystem}}
+\label{sec:weyl-structure}
+
+Let \(\mathcal{H}\) be a complex Hilbert space, with the typeclass
+assumptions \lean{NormedAddCommGroup H}, \leanm{InnerProductSpace} $\mathbb{C}$ \leanm{H} and
+\lean{CompleteSpace H}.
+
+\begin{definition}[\lean{WeylForcingSystem}; \leanm{def}]
+\label{def:weyl-system}
+A \lean{WeylForcingSystem H} consists of continuous linear operators
+\(U_C, U_L : H \to_L[\mathbb{C}] H\), a phase \(\theta \in \mathbb{R}\) with
+\(\sin\theta \neq 0\), four unitarity identities
+\[
+  U_C^{\dagger}U_C = U_CU_C^{\dagger} = 1,\qquad
+  U_L^{\dagger}U_L = U_LU_L^{\dagger} = 1,
+\]
+and the Weyl commutation relation
+\[
+  U_C U_L = e^{i\theta}\, U_L U_C.
+\]
+The fields are \lean{U\_C}, \lean{U\_L}, $\theta$, \texttt{sin\_}$\theta$\texttt{\_ne\_zero},
+\lean{U\_C\_unitary\_left}, \lean{U\_C\_unitary\_right},
+\lean{U\_L\_unitary\_left}, \lean{U\_L\_unitary\_right} and
+\lean{weyl\_comm}.  No self-adjointness of \(U_C\) or \(U_L\) is required.
+\end{definition}
+
+Two remarks explain the design of Definition~\ref{def:weyl-system}.  First,
+self-adjointness of the generators is not part of the data and is not
+proved: the Weyl relation is between unitary operators, and the chirality is
+constructed from their product.  Second, the condition
+\(\sin\theta\neq 0\) excludes only the commutative case
+\(e^{i\theta}=1\); it does not exclude the Pauli anticommutation case, where
+\(e^{i\theta}=-1\) and hence \(\sin\theta=0\), which is precisely the case in
+which the older commutator formula with coefficient \((2i\sin\theta)^{-1}\)
+is undefined.  This accounts for the change from the commutator formula of
+Paper~I to the normalized anti-Hermitian formula below.
+
+\subsection{The Weyl product and the chiral generator}
+\label{sec:weyl-chi}
+
+Let \(W := U_C U_L\) (\lean{W}) and
+\[
+  \hat{\chi} := \frac{1}{2i}\bigl(W - W^{\dagger}\bigr)
+  \qquad(\lean{chi}).
+\]
+The basic adjoint and unitarity facts are collected first.
+
+\begin{proposition}[Adjoint and unitarity of \(W\); \statP]
+\label{prop:W-unitary}
+For every \lean{WeylForcingSystem} \(S\):
+\begin{enumerate}
+\item \lean{W\_adjoint}: \(W^{\dagger} = U_L^{\dagger} U_C^{\dagger}\);
+\item \lean{W\_unitary\_left}: \(W^{\dagger}W = 1\);
+\item \lean{W\_unitary\_right}: \(WW^{\dagger} = 1\);
+\item \lean{W\_ne\_zero}: on a nontrivial Hilbert space, \(W \neq 0\).
+\end{enumerate}
+\end{proposition}
+
+The central theorem of this section is the boundedness and self-adjointness of
+\(\hat{\chi}\) in every complex Hilbert space, with no dimension assumption.
+
+\begin{theorem}[Self-adjoint Weyl chirality; \statP]
+\label{thm:weyl-self-adjoint}
+\lean{weyl\_chi\_selfAdjoint} proves
+\(\operatorname{IsSelfAdjoint}(\hat{\chi})\), and \lean{chi\_adjoint\_eq}
+proves the adjoint form
+\[
+  \hat{\chi}^{\dagger} = \hat{\chi}.
+\]
+The proof uses unitarity only: no self-adjointness of \(U_C\) or \(U_L\), and
+no condition on \(\theta\) beyond \(\sin\theta\neq 0\), enters the argument.
+\end{theorem}
+
+The hermitian decomposition of \(W\) is formalized by
+\[
+  A := \tfrac12(W + W^{\dagger})
+  \qquad(\lean{selfAdjointPart}).
+\]
+The module proves \lean{selfAdjointPart\_isSelfAdjoint} and the operator
+identity \lean{W\_eq\_selfAdjointPart\_add\_I\_chi}:
+\[
+  W = A + i\hat{\chi}.
+\]
+The commutator of the Weyl pair is a scalar multiple of \(W\).
+
+\begin{theorem}[Weyl commutator identities; \statP]
+\label{thm:weyl-commutator}
+In every \lean{WeylForcingSystem}:
+\begin{enumerate}
+\item \lean{weyl\_comm\_inv}:
+  \(U_L U_C = e^{-i\theta} U_C U_L\);
+\item \lean{commutator\_eq\_smul}:
+  \(U_C U_L - U_L U_C = (1 - e^{-i\theta})W\);
+\item \lean{oldChi\_eq\_smul}:
+  \[
+    \frac{1}{2i\sin\theta}(U_CU_L - U_LU_C)
+    = \frac{1-e^{-i\theta}}{2i\sin\theta}\,W.
+  \]
+\end{enumerate}
+\end{theorem}
+
+The third identity isolates the earlier definitional problem: the
+commutator-based chirality is a scalar multiple of the unitary \(W\), so its
+self-adjointness does not follow from unitarity alone, and the coefficient is
+undefined when \(\sin\theta=0\).  The normalized anti-Hermitian definition
+removes both defects.
+
+\subsection{Finite-dimensional obstruction and spectral projectors}
+\label{sec:weyl-obstruction}
+\label{sec:weyl-projectors}
+
+The additive module \leanfile{DeltaLog/DLQuantumComplete.lean} supplies the
+finite-dimensional Weyl obstruction and the concrete clock-and-shift
+realization that were open in the earlier version of this module.
+
+\begin{theorem}[Finite-dimensional Weyl determinant constraint; \statP]
+\label{thm:weyl-det-constraint}
+\label{rem:finite-dim-obstruction}
+Let \(d\geq 1\), let \(U_C,U_L\in M_d(\mathbb{C})\), and let
+\(\theta\in\mathbb{R}\).  Suppose
+\[
+  U_C U_L = e^{i\theta}\,U_L U_C,\qquad
+  \det U_C\neq 0,\qquad \det U_L\neq 0.
+\]
+Then \((e^{i\theta})^d = 1\).  In Lean this is
+\lean{weyl\_det\_constraint}; the proof takes determinants of both sides and
+uses \lean{Matrix.det\_mul} and \lean{Matrix.det\_smul}.
+\end{theorem}
+
+\begin{corollary}[No finite-dimensional Weyl realization; \statP]
+\label{cor:no-finite-dim-weyl}
+With the hypotheses of Theorem~\ref{thm:weyl-det-constraint}, if
+\((e^{i\theta})^d\neq 1\), no such pair \(U_C,U_L\) exists:
+\lean{no\_finite\_dim\_weyl\_realization} derives \texttt{False}.  Its
+unitary form \lean{no\_unitary\_finite\_dim\_weyl\_realization} replaces
+invertibility of \(U_C,U_L\) by unitarity
+\(U_CU_C^{\dagger}=1\) and \(U_LU_L^{\dagger}=1\), using
+\lean{det\_ne\_zero\_of\_mul\_conjTranspose\_eq\_one}.  In particular, a
+finite-dimensional unitary Weyl pair requires the arithmetic constraint
+\(d\theta\in 2\pi\mathbb{Z}\).
+\end{corollary}
+
+\begin{theorem}[Clock-and-shift realization; \statP]
+\label{thm:clock-shift}
+For every \(d\) the module \leanfile{DLQuantumComplete.lean} defines the
+clock phase \(\omega_d := e^{2\pi i/d}\) (\lean{clockPhase}\ d), the clock
+matrix \(Z_d=\operatorname{diag}(1,\omega_d,\ldots,\omega_d^{d-1})\)
+(\lean{clockMatrix}\ d), the cyclic shift matrix \(X_d\) (\lean{shiftMatrix}\ d),
+and the associated continuous linear operators
+\(U_C=\lean{clockOp}\ d\) and \(U_L=\lean{shiftOp}\ d\) on
+$\mathrm{EuclideanSpace}\ \mathbb{C}\ (\mathrm{Fin}\ d)$.  The module
+proves their unitarity (\lean{clockOp\_mul\_adjoint},
+\lean{clockOp\_adjoint\_mul}, \lean{shiftOp\_mul\_adjoint},
+\lean{shiftOp\_adjoint\_mul}) and the Weyl relation
+\[
+  \lean{clockOp\_mul\_shiftOp}:\quad
+  U_C U_L = \omega_d\,(U_L U_C)
+\]
+for every \(d\).  For \(d\geq 3\), where
+\(\sin(2\pi/d)\neq 0\) (\lean{clockPhase\_sin\_ne\_zero}), these operators
+yield a concrete inhabitant
+\[
+  \lean{concreteWeylSystem}\ d\ h_d :
+  \lean{WeylForcingSystem}\ (\mathrm{EuclideanSpace}\ \mathbb{C}\ (\mathrm{Fin}\ d))
+\]
+with phase \(\theta=2\pi/d\); \lean{instClockShiftWeylSystem} is the same
+construction under the alternative name \lean{instClockShiftWeylSystem}.  The induced
+chiral observable is self-adjoint by
+\lean{concreteWeyl\_chi\_selfAdjoint}.  At \(d=2\) the phase is
+\(\theta=\pi\), so \(\sin\theta=0\) (\lean{sin\_two\_pi\_div\_two}):
+the clock-and-shift pair and its Weyl relation still exist by
+\lean{clockOp\_mul\_shiftOp}, while the non-degeneracy field of the existing
+\lean{WeylForcingSystem} structure cannot be satisfied.
+\end{theorem}
+
+The module does define the bounded spectral projectors that are needed for
+the continuous and Baire-space settings.
+
+\begin{definition}[\lean{SpectralProjector}; \leanm{def}]
+\label{def:spectral-projector}
+For a complex Hilbert space \(H\), \lean{SpectralProjector H} consists of
+bounded operators \(P, A : H \to_L[\mathbb{C}] H\) with
+\[
+  P^2 = P,\qquad P^{\dagger} = P,\qquad
+  A P = P,\qquad P A = P.
+\]
+The fields are \lean{proj}, \lean{obs}, \lean{idempotent},
+\lean{selfAdjoint}, \lean{obs\_mul\_left}, \lean{obs\_mul\_right}.
+\end{definition}
+
+\begin{definition}[\lean{BaireSpectralProjector}; \leanm{def}]
+\label{def:baire-projector}
+For a measure \(\mu\) on \lean{BaireSpace}, $\mathrm{BaireSpectralProjector}\ \mu$
+carries a measurable truth set \(E_\varphi\), an extended non-negative
+number \(\ell_\varphi\) with \(\mu(E_\varphi)=\ell_\varphi\), and a bounded
+projector \(P\) on $\mathrm{BaireL2}\ \mu$ which is idempotent and self-adjoint.
+The constructor \lean{mkBaireSpectralProjector} builds such data from
+\(E_\varphi\), its measurability, \(\ell_\varphi\), the measure equality and a
+bounded idempotent self-adjoint \(P\).  The operator \lean{liftProjToProd}
+lifts \(P\) to act on the first factor of the product
+$\mathrm{ProdState}(\mathrm{BaireL2}\ \mu)$.
+\end{definition}
+
+\begin{lemma}[Common \(1\)-eigenvectors; \statP]
+\label{lem:common-eigen}
+If \(P_\varphi v = v\) and \(P_\psi v = v\), then
+\[
+  (P_\varphi P_\psi - P_\psi P_\varphi)v = 0
+\]
+(\lean{common\_eigenvec\_one\_commutator\_zero}) and in fact
+\(P_\varphi P_\psi v = P_\psi P_\varphi v\)
+(\lean{common\_eigenvec\_one\_commutes\_on\_vec}).
+\end{lemma}
+
+The structures are algebraic projector data; the module does not construct a
+spectral measure from an arbitrary self-adjoint operator, nor does it prove a
+spectral theorem for continuous spectrum.  This limitation is recorded again
+in \S\ref{sec:open}.
+
+\subsection{Algebraic states and classical limits}
+\label{sec:weyl-states}
+
+Two further structures complete the operator-theoretic layer.  The module
+defines \lean{AlgebraicState H}: a complex-linear, positive, normalized
+functional on bounded operators.  Under the adjoint-compatibility hypothesis
+\[
+  \omega(T^{\dagger}) = \overline{\omega(T)}
+  \qquad(\lean{h\_adj}),
+\]
+it proves \lean{expect\_add\_adjoint\_im\_eq\_zero} and
+\lean{expectation\_real\_of\_selfAdjoint}: the expectation of every
+self-adjoint bounded operator is real.
+
+It also records the commutative classical limit
+\lean{classical\_limit\_at\_zero}: if \(U_CU_L=U_LU_C\), then
+\(U_CU_L-U_LU_C=0\) and \(\sin 0 = 0\).  The Robertson--Schrödinger inequality
+is formalized by \lean{robertson\_schrodinger\_vector}:
+\[
+  (\operatorname{Re}\langle dA\,u, dB\,u\rangle)^2
+  + (\operatorname{Im}\langle dA\,u, dB\,u\rangle)^2
+  \le \lVert dA\,u\rVert^2 \lVert dB\,u\rVert^2.
+\]
+
+\section{Koopman Lifting, Open-System Lindblad Decoherence, and Categorical Transport}
+\label{sec:koopman}
+
+This section presents the part of \leanfile{DLHilbertian.lean} that connects
+the operator-theoretic and quantum-chiral layers to the classical Baire-space
+dynamics of Papers~I and III, together with the corresponding full matrix
+Lindblad evolution and the strict unitary category from
+\leanfile{DLQuantumComplete.lean}.  It has five parts: the Koopman lifting of
+the shift to \(L^2(\mu)\), the product Koopman dynamics and its dephasing
+approximation, the Lindblad generator and its lifted open-system action, the
+category \lean{QForObj} together with its transport relation to the groupoid
+\lean{HoTTTypeObj}, and the strict unitary category
+\lean{UnitaryHilbertCat} with its explicit functor to type equivalences.
+
+\subsection{The classical Baire-space Koopman lifting}
+\label{sec:koopman-baire}
+
+Recall from \lean{DeltaLogic} that \lean{BaireSpace} is the type of sequences
+\(\mathbb{N}\to\mathbb{N}\) and that \lean{baireShift} is the left shift
+\(s\mapsto (n\mapsto s(n+1))\).  On complex-valued functions on
+\lean{BaireSpace} the module defines
+\[
+  \lean{koopmanBaire}\ f\ s := f(\lean{baireShift}\ s),
+\]
+and its iterates \lean{iterateKoopmanBaire} recursively, with
+\[
+  \lean{iterateKoopmanBaire\_apply} :\quad
+  \lean{iterateKoopmanBaire}\ k\ f\ s
+  = f\bigl((\lean{baireShift}^{[k]})\,s\bigr).
+\]
+For a shift-invariant function \(f\), every Koopman iterate equals \(f\)
+(\lean{iterateKoopmanBaire\_eq\_of\_invariant}).
+
+The measure-theoretic lift is formed on the Hilbert space of square-integrable
+functions.
+
+\begin{definition}[\lean{BaireL2}; \leanm{def}]
+\label{def:baire-l2}
+For a measure \(\mu\) on \lean{BaireSpace},
+\[
+  \lean{BaireL2}\ \mu := L^2(\mu; \mathbb{C}) = \operatorname{Lp}\ \mathbb{C}\ 2\ \mu.
+\]
+If the shift is measure-preserving, $\mathrm{MeasurePreserving}\ \mathrm{baireShift}\ \mu\ \mu$,
+then \lean{koopmanBaireLp} is the continuous linear operator on
+$\mathrm{BaireL2}\ \mu$ induced by precomposition with the shift:
+\begin{multline*}
+  \lean{koopmanBaireLp}\ h_{\mathrm{MP}} :=\\
+  \bigl(\operatorname{Lp.compMeasurePreserving}_{\ell_i}
+       \lean{baireShift}\ h_{\mathrm{MP}}\bigr).\mathrm{toContinuousLinearMap}.
+\end{multline*}
+The lemma \lean{koopmanBaireLp\_apply} identifies its action with precomposition
+by \lean{baireShift}.
+\end{definition}
+
+\begin{remark}[Scope of the lifting]
+\label{rem:koopman-scope}
+The operator \lean{koopmanBaireLp} is defined for an arbitrary measure \(\mu\)
+equipped with an explicit proof of measure preservation of \lean{baireShift}.
+It is not asserted to be unitary in the module; the construction as an
+\(L^2\)-isometry is recorded by the corresponding
+\lean{Lp.compMeasurePreserving} instance.  The categorical isomorphism
+\lean{koopmanQForIso} below is the identity isomorphism on
+$\mathrm{mkQForObj}(\mathrm{BaireL2}\ \mu)$; it records the object-level isomorphism but does
+not use the Koopman operator itself.  This distinction is made explicit in
+\S\ref{sec:categorical}.
+\end{remark}
+
+\subsection{Product dynamics and the dephasing channel}
+\label{sec:product}
+
+The quantum-classical product state space is built from the qubit sector
+\[
+  \lean{QubitVec} := \mathrm{Fin}\,2\to\mathbb{C},\qquad
+  \lean{QubitMat} := M_2(\mathbb{C}),\qquad
+  \lean{ProdState}\ H := H \times \lean{QubitVec}.
+\]
+The factorized Koopman step is
+\[
+  \lean{koopmanStepProd}\ U_{\mathrm{cl}}\ V_q\ \psi
+  := \bigl(U_{\mathrm{cl}}\,\psi.1,\ V_q *_{\mathrm{v}} \psi.2\bigr),
+\]
+and the action of a qubit operator on the second factor is
+\[
+  \lean{applyQubitOp}\ M\ \psi := \bigl(\psi.1,\ M *_{\mathrm{v}} \psi.2\bigr).
+\]
+The iterate \lean{iterateKoopmanProd} is defined by recursion.
+
+\begin{theorem}[Product Koopman dynamics; \statP]
+\label{thm:product-koopman}
+The following hold for every continuous linear operator \(U_{\mathrm{cl}}\)
+and qubit matrix \(V_q\):
+\begin{enumerate}
+\item \lean{iterateKoopmanProd\_snd}: the second component after \(k\) steps is
+  \[
+    (\lean{iterateKoopmanProd}\ U_{\mathrm{cl}}\ V_q\ k\ \psi).2
+    = (V_q^k) *_{\mathrm{v}} \psi.2;
+  \]
+\item \lean{koopmanStepProd\_commute\_qubitOp}: if \(M V_q = V_q M\), then
+  one step commutes with \lean{applyQubitOp M};
+\item \lean{iterateKoopmanProd\_commute\_qubitOp}: under the same commutation
+  hypothesis, every iterate commutes with \lean{applyQubitOp M}.
+\end{enumerate}
+\end{theorem}
+
+The dephasing channel on \(M_2(\mathbb{C})\) is the map that keeps the
+diagonal and kills the off-diagonal entries:
+\[
+  \lean{dephaseMat}\ \rho\ i\ j
+  := \begin{cases}
+       \rho\,i\,j, & i=j,\\
+       0, & i\neq j.
+     \end{cases}
+\]
+Its elementary properties are unconditional.
+
+\begin{proposition}[Dephasing; \statP]
+\label{prop:dephasing}
+\begin{enumerate}
+\item Idempotence (\lean{dephaseMat\_idempotent}):
+  \(\lean{dephaseMat}(\lean{dephaseMat}\,\rho)=\lean{dephaseMat}\,\rho\);
+\item On diagonal matrices (\lean{dephaseMat\_of\_diagonal}): if all
+  off-diagonal entries of \(\rho\) vanish, then
+  \(\lean{dephaseMat}\,\rho=\rho\);
+\item \lean{trace\_dephaseMat}: \(\operatorname{Tr}(\lean{dephaseMat}\,\rho)
+  = \operatorname{Tr}\rho\);
+\item \lean{norm\_coherence\_pow} and \lean{norm\_coherence\_le\_initial}:
+  \(\lVert \alpha^k c\rVert = \lVert\alpha\rVert^k\lVert c\rVert\), and if
+  \(\lVert\alpha\rVert\le 1\) then
+  \(\lVert\alpha^k c\rVert\le \lVert c\rVert\);
+\item \lean{decoherence\_trace\_and\_coherence\_bound}: the conjunction of
+  trace preservation and the coherence bound.
+\end{enumerate}
+\end{proposition}
+
+The concrete Baire-space versions place this dynamics on
+\(\lean{BaireL2}\ \mu \times \lean{QubitVec}\):
+\begin{itemize}
+\item \lean{koopmanBaireProdStep} applies
+  \lean{koopmanBaireLp}\(h_{\mathrm{MP}})\) to the first factor and \(V_q\) to
+  the second;
+\item \lean{iterateKoopmanBaireProd} is its iterate, with
+  \lean{iterateKoopmanBaireProd\_snd} giving the second component;
+\item \lean{iterateKoopmanBaireProd\_commute\_qubitOp} and
+  \lean{concrete\_baire\_gap\_comm\_conj} combine commutation with the strict
+  positivity of the gap \(\varepsilon-(-\varepsilon)\);
+\item \lean{concrete\_baire\_iterate\_and\_dephase\_step} records preservation
+  of the second component, trace preservation under dephasing, and the
+  coherence bound;
+\item \lean{concrete\_baire\_asymptotic\_collapse\_step} combines asymptotic
+  convergence of a \lean{PartialCollapseFrame} and its Ces\`aro mean with
+  exponential decay \(C r^n\to 0\) for \(0\le r<1\).
+\end{itemize}
+
+The partial-collapse data are formalized by the structure
+\lean{PartialCollapseFrame} with fields \lean{obs}, \lean{statVal},
+\lean{absContClassic} and \lean{mixingHyp}, together with
+\lean{cesaroMean}.  The module proves \lean{tendsto\_obs\_of\_partial\_collapse},
+\lean{abs\_diff\_le\_of\_exp\_bound}, \lean{tendsto\_exp\_bound\_zero},
+\lean{tendsto\_and\_cesaroMean\_succ} and
+\lean{partial\_collapse\_and\_chiral\_gap\_bridge}.  These are conditional
+statements: their hypotheses \(h_{\mathrm{AbsCont}}\), \(h_{\mathrm{Mix}}\),
+\(h_{\mathrm{Conv}}\), \(0\le r<1\) and \(0<\varepsilon\) are displayed in
+the statements, and the conclusions are conjunctions of the assumed
+convergence and elementary estimates rather than new derivations of mixing.
+The module is explicit about this: \lean{tendsto\_obs\_of\_partial\_collapse}
+returns its convergence hypothesis, and \lean{tendsto\_and\_cesaroMean\_succ}
+returns both convergence hypotheses.
+
+\subsection{The Lindblad generator and dissipative lifting}
+\label{sec:lindblad}
+
+On \lean{QubitMat} the module introduces the raising and lowering matrices
+\[
+  \sigma_- := \begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+  \sigma_+ := \begin{pmatrix}0&0\\1&0\end{pmatrix},\qquad
+  \sigma_z := \begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\]
+the matrix commutator \lean{matComm} and anticommutator
+\lean{matAntiComm}, and the Lindblad generator
+\[
+  \lean{lindbladGenerator}\ H_S\ \gamma\ \Gamma\ \rho
+  := -i[H_S,\rho]
+     + \gamma(\sigma_z\rho\sigma_z-\rho)
+     + \Gamma\Bigl(\sigma_-\rho\sigma_+
+        - \tfrac12\{\sigma_+\sigma_-,\rho\}\Bigr).
+\]
+
+\begin{theorem}[Linearity and trace conservation; \statP]
+\label{thm:lindblad}
+For all \(H_S,\rho,\rho_1,\rho_2 \in \lean{QubitMat}\) and
+\(c\in\mathbb{C}\), \(\gamma,\Gamma\in\mathbb{R}\):
+\begin{enumerate}
+\item \lean{lindbladGenerator\_add}:
+  \(\mathcal{L}(\rho_1+\rho_2)=\mathcal{L}(\rho_1)+\mathcal{L}(\rho_2)\);
+\item \lean{lindbladGenerator\_smul}:
+  \(\mathcal{L}(c\rho)=c\,\mathcal{L}(\rho)\);
+\item the three individual terms have trace zero:
+  \lean{trace\_dissipator\_minus\_zero},
+  \lean{trace\_dephase\_term\_zero} and
+  \lean{trace\_comm\_term\_zero};
+\item \lean{trace\_lindbladGenerator\_zero}:
+  \(\operatorname{Tr}(\mathcal{L}(\rho))=0\).
+\end{enumerate}
+\end{theorem}
+
+The population coordinate is represented by the scalar trajectory
+\[
+  \lean{popZeroTrajectory}\ \ell_{\CH}\ \rho_{00}(0)\ \Gamma\ t
+  := \ell_{\CH} + (\rho_{00}(0)-\ell_{\CH})e^{-\Gamma t}.
+\]
+The module proves its derivative
+(\lean{hasDerivAt\_popZeroTrajectory}), its convergence to \(\ell_{\CH}\) as
+\(t\to+\infty\) for \(\Gamma>0\)
+(\lean{tendsto\_popZeroTrajectory\_atTop}), and the fragile special case
+\(\ell_{\CH}=0\) (\lean{fragile\_popZero\_tendsto\_zero}).  These scalar
+computations isolate the exponential relaxation of the \(\rho_{00}\)
+population.  The additive module \leanfile{DLQuantumComplete.lean} upgrades
+this scalar analysis to the full matrix evolution.
+
+\begin{theorem}[Full \(2 \times 2\) dephasing evolution and master equation; \statP]
+\label{thm:lindblad-evol}
+For \(\gamma\in\mathbb{R}\) and \(\rho_0\in M_2(\mathbb{C})\) the module
+defines
+\[
+  \lean{lindbladEvol}\ \gamma\ \rho_0\ t :=
+  \begin{pmatrix}
+    \rho_{0,00} & e^{-\gamma t}\rho_{0,01}\\
+    e^{-\gamma t}\rho_{0,10} & \rho_{0,11}
+  \end{pmatrix}.
+\]
+The following properties are proved.
+\begin{enumerate}
+\item \lean{lindbladEvol\_zero}: \(\rho(0)=\rho_0\).
+\item \lean{lindbladEvol\_semigroup}: the flow is a semigroup,
+  \[
+    \lean{lindbladEvol}\ \gamma\ \rho_0\ (s+t)
+    = \lean{lindbladEvol}\ \gamma\
+        (\lean{lindbladEvol}\ \gamma\ \rho_0\ s)\ t.
+  \]
+\item \lean{lindbladEvol\_trace}:
+  \(\operatorname{Tr}(\lean{lindbladEvol}\ \gamma\ \rho_0\ t)
+     =\operatorname{Tr}\rho_0\).
+\item \lean{lindbladEvol\_conjTranspose} and
+  \lean{lindbladEvol\_posSemidef}: if \(\gamma>0\), \(t\ge 0\) and
+  \(\rho_0\) is Hermitian with nonnegative diagonal entries and satisfies
+  \(|\rho_{0,01}|^2\le\rho_{0,00}\rho_{0,11}\) (the predicate
+  \lean{PosSemidef2}), then \(\lean{lindbladEvol}\ \gamma\ \rho_0\ t\) is
+  again Hermitian, has nonnegative diagonal entries and satisfies the same
+  determinant inequality; the bundled form is
+  \lean{lindbladEvol\_posSemidef\_bundled}.
+\item \lean{lindbladGenerator\_zero\_H\_zero\_Gamma} records the explicit
+  dephasing generator
+  \[
+    \lean{lindbladGenerator}\ 0\ \gamma\ 0\ \rho
+    = \begin{pmatrix}0 & -2\gamma\rho_{01}\\
+      -2\gamma\rho_{10} & 0\end{pmatrix}.
+  \]
+\item \lean{lindblad\_master\_ode}: for every \(t\),
+  \[
+    \begin{gathered}
+      \operatorname{HasDerivAt}
+        \bigl(s\mapsto\lean{lindbladEvol}\ \gamma\ \rho_0\ s\bigr)\\
+      \bigl(\lean{lindbladGenerator}\ 0\ (\gamma/2)\ 0\
+        (\lean{lindbladEvol}\ \gamma\ \rho_0\ t)\bigr)\ t.
+    \end{gathered}
+  \]
+  The factor \(\gamma/2\) compensates for the convention of
+  \lean{lindbladGenerator}, whose dephasing term
+  \(\gamma(\sigma_z\rho\sigma_z-\rho)\) acts on off-diagonal entries by
+  \(-2\gamma\).  Consequently the unscaled form with
+  \(\lean{lindbladGenerator}\ 0\ \gamma\ 0\) is
+  \lean{lindblad\_master\_ode\_rate}, which uses
+  \(\lean{lindbladEvol}\ (2\gamma)\ \rho_0\ t\).
+\item \lean{lindbladEvol\_offDiag\_tendsto\_zero}: for \(\gamma>0\),
+  both off-diagonal entries
+  \(\lean{lindbladEvol}\ \gamma\ \rho_0\ t\ 0\ 1\) and
+  \(\lean{lindbladEvol}\ \gamma\ \rho_0\ t\ 1\ 0\) tend to \(0\) as
+  \(t\to+\infty\).
+\end{enumerate}
+\end{theorem}
+
+The dissipative lifting to the product with $\mathrm{BaireL2}\ \mu$ is defined by
+\[
+  \lean{liftLindbladBaireQubit}\ H_S\ \gamma\ \Gamma\ (\psi,\rho)
+  := (\psi,\ \mathcal{L}(\rho)),
+\]
+leaving the Baire-space component unchanged.
+
+\begin{proposition}[Invariance and trace of the lifted generator; \statP]
+\label{prop:lindblad-lift}
+\begin{enumerate}
+\item \lean{liftLindbladBaireQubit\_fst}:
+  the first component of the lifted state equals the original
+  \(L^2\)-component;
+\item \lean{liftLindbladBaireQubit\_snd\_trace\_zero}: if the qubit
+  generator is trace-zero on every density matrix, then the qubit component
+  of the lifted state has trace zero;
+\item \lean{dissipative\_lift\_preserves\_baire\_and\_trace}: the conjunction of
+  the two statements.
+\end{enumerate}
+\end{proposition}
+
+The lifting is linear on the qubit factor when the generating map is additive
+and complex-homogeneous, as recorded by \lean{liftQubitMapOnPair\_add} and
+\lean{liftQubitMapOnPair\_smul}.  The dephasing evolution above is a genuine
+matrix semigroup solving the full \(2 \times 2\) master equation while
+preserving trace and positive semidefiniteness and driving coherences to zero.
+The general GKSL semigroup for arbitrary \(H_S,\Gamma\) and complete
+positivity in full generality are foundational boundaries discussed in
+\S\ref{sec:open}.
+
+\subsection{Categorical transport: \leanm{QForObj} and \leanm{HoTTTypeObj}}
+\label{sec:categorical}
+
+The categorical layer is defined in the namespace
+\lean{DeltaQuantumHilbert.CategoricalHoTT}.  The first category has Hilbert
+spaces as objects.
+
+\begin{definition}[\lean{QForObj} and \lean{QForHom}; \leanm{def}]
+\label{def:qfor}
+\lean{QForObj} is the structure whose carrier is a complex Hilbert space:
+\lean{carrier : Type u} with \lean{NormedAddCommGroup}, \leanm{InnerProductSpace $\mathbb{C}$}
+and \lean{CompleteSpace} instances.  \lean{mkQForObj H} constructs it from a
+Hilbert space \(H\).  The morphism type is
+\[
+  \lean{QForHom}\ H_1\ H_2 := H_1.\mathrm{carrier}\to_L[\mathbb{C}]H_2.\mathrm{carrier},
+\]
+and \lean{qforCategory} makes \lean{QForObj} a category with identity and
+composition of continuous linear maps.
+\end{definition}
+
+The Weyl commutation relation is expressed abstractly as the proposition
+\[
+  \lean{swapUpToPhase}\ U_C\ U_L\ \theta
+  \quad:\Longleftrightarrow\quad
+  U_C\circ_L U_L = e^{i\theta}\cdot (U_L\circ_L U_C),
+\]
+with elimination lemma \lean{swapUpToPhase\_apply}.  The type-theoretic side
+is the groupoid of types with equivalences as morphisms.
+
+\begin{definition}[\lean{HoTTTypeObj} and \lean{HoTTPathEquiv}; \leanm{def}]
+\label{def:hott}
+\lean{HoTTTypeObj} is the structure with a carrier \lean{carrier : Type u}.
+\lean{HoTTPathEquiv A B} is the type of equivalences
+\(A.\mathrm{carrier}\simeq B.\mathrm{carrier}\), and \lean{hottTypeCategory}
+makes \lean{HoTTTypeObj} a category with \lean{Equiv.refl} and
+\lean{Equiv.trans}.
+\end{definition}
+
+The transport of dependent data along an equivalence is given by
+\[
+  \lean{transportPath}\ e\ P\ a : P\,a \simeq P(e^{-1}(e\,a)),
+\]
+implemented by \lean{cast} along \lean{Equiv.left\_inv}.  The operator-side
+transport is conjugation by a unitary isometry.
+
+\begin{definition}[\lean{conjugateLinearMap}; \leanm{def}]
+\label{def:conjugate}
+For finite-dimensional complex Hilbert spaces \(H_1,H_2\) and a linear
+isometry equivalence \(U:H_1\simeq_{\ell_i}H_2\),
+\[
+  \lean{conjugateLinearMap}\ U\ P
+  := U\circ_L P\circ_L U^{-1} : H_2\to_L[\mathbb{C}]H_2.
+\]
+\end{definition}
+
+The module proves the expected interaction of conjugation with application,
+composition and inner products:
+\begin{itemize}
+\item \lean{conjugateLinearMap\_apply\_unitary}: for every \(x\),
+  \(\lean{conjugateLinearMap}\ U\ P\ (U x) = U(P x)\);
+\item \lean{conjugateLinearMap\_mul\_self}: the square of the conjugated map is
+  the conjugate of the square:
+  \((\lean{conjugateLinearMap}\ U\ P)^2 = \lean{conjugateLinearMap}\ U\ (P^2)\);
+\item Projector transport (\lean{transport\_projector\_idempotent\_and\_inner}). If \(P^2=P\), then
+  \(\lean{conjugateLinearMap}\ U\ P\) is idempotent and
+  \[
+    \langle U\psi, \lean{conjugateLinearMap}\ U\ P\ (U\psi)\rangle
+    = \langle \psi, P\psi\rangle.
+  \]
+\end{itemize}
+The theorem \lean{spectral\_lindblad\_hott\_conj} combines these facts with
+\lean{trace\_lindbladGenerator\_zero} and
+\lean{tendsto\_popZeroTrajectory\_atTop}, under the finite-dimensionality
+assumptions on \(H_1,H_2\) and the hypothesis \(\Gamma>0\).
+
+\begin{remark}[Scope of the categorical claims]
+\label{rem:qfor-scope}
+The category \lean{QForObj} retains all continuous linear maps as morphisms,
+not only unitary isometries; the name \lean{koopmanQForIso} denotes the
+identity isomorphism on $\mathrm{mkQForObj}(\mathrm{BaireL2}\ \mu)$ and does
+not identify the Koopman operator as an isomorphism in \lean{QForObj}.  The
+strict unitary category \lean{UnitaryHilbertCat} and the functor
+\lean{unitaryHilbertToHoTT} introduced in
+\S\ref{sec:unitary-category} provide the explicit functorial bridge from
+unitary Hilbert-space equivalences to \lean{HoTTTypeObj}.  The older transport
+\lean{conjugateLinearMap} still assumes finite-dimensional Hilbert spaces,
+and the HoTT side is formalized as a groupoid of type equivalences in Lean's
+dependent type theory rather than in a univalent foundation.  These scope
+boundaries are recorded in \S\ref{sec:open}.
+\end{remark}
+
+\subsection{The strict unitary category and the functor to type equivalences}
+\label{sec:unitary-category}
+
+The additive module \leanfile{DLQuantumComplete.lean} turns the transport
+relation of \S\ref{sec:categorical} into an explicit functor.
+
+\begin{definition}[\lean{UnitaryHilbertObj} and \lean{UnitaryHilbertHom};
+\leanm{def}]
+\label{def:unitary-hilbert}
+The structure \lean{UnitaryHilbertObj} has a field
+\lean{carrier : Type u} carrying the typeclass data
+\(\lean{NormedAddCommGroup}\), \(\lean{InnerProductSpace}\ \mathbb{C}\) and
+\(\lean{CompleteSpace}\).  For objects \(H_1,H_2\), the morphism type is
+\[
+  \lean{UnitaryHilbertHom}\ H_1\ H_2
+  := H_1.\mathrm{carrier}\simeq_{\ell_i[\mathbb{C}]}H_2.\mathrm{carrier},
+\]
+the type of linear isometric equivalences (unitary operators).
+\end{definition}
+
+\begin{theorem}[The strict unitary category \lean{UnitaryHilbertCat}; \statP]
+\label{thm:unitary-hilbert-cat}
+The declaration \lean{UnitaryHilbertCat} is a
+\lean{CategoryTheory.Category} instance on \lean{UnitaryHilbertObj}:
+identities are \(\lean{LinearIsometryEquiv.refl}\ \mathbb{C}\ H.\mathrm{carrier}\)
+and composition is \(\lean{LinearIsometryEquiv.trans}\).  The identity and
+associativity laws hold definitionally, so \lean{UnitaryHilbertCat} is a
+strict category of complex Hilbert spaces and unitary maps.
+\end{theorem}
+
+\begin{definition}[\lean{unitaryToTypeEquiv}; \leanm{def}]
+\label{def:unitary-to-type-equiv}
+For a unitary morphism \(f:H_1\to H_2\), \(\lean{unitaryToTypeEquiv}\ f\) is
+the underlying type equivalence
+\[
+  \begin{gathered}
+    \lean{unitaryToTypeEquiv}\ f : H_1.\mathrm{carrier}\simeq H_2.\mathrm{carrier},\\
+    \lean{unitaryToTypeEquiv}\ f := f.\mathrm{toLinearEquiv}.\mathrm{toEquiv}.
+  \end{gathered}
+\]
+\end{definition}
+
+\begin{theorem}[Functoriality to type equivalences; \statP]
+\label{thm:unitary-to-type-equiv}
+The forgetful map preserves identities and composition:
+\begin{enumerate}
+\item \lean{unitaryToTypeEquiv\_id}: for every object \(H\),
+  \[
+    \begin{gathered}
+      \lean{unitaryToTypeEquiv}\ (\lean{CategoryTheory.CategoryStruct.id}\ H)\\
+      = \lean{Equiv.refl}\ H.\mathrm{carrier}.
+    \end{gathered}
+  \]
+\item \lean{unitaryToTypeEquiv\_comp}: for every pair of unitary morphisms
+  \(f:H_1\to H_2\) and \(g:H_2\to H_3\),
+  \[
+    \begin{gathered}
+      \lean{unitaryToTypeEquiv}\ (f.\mathrm{trans}\ g)\\
+      = (\lean{unitaryToTypeEquiv}\ f).\mathrm{trans}\,
+        (\lean{unitaryToTypeEquiv}\ g).
+    \end{gathered}
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{definition}[\lean{unitaryHilbertToHoTT}; \leanm{def}]
+\label{def:unitary-functor}
+The functor
+\[
+  \lean{unitaryHilbertToHoTT} :
+  \lean{CategoryTheory.Functor}\ \lean{UnitaryHilbertObj}\ \lean{HoTTTypeObj}
+\]
+sends an object \(H\) to the \lean{HoTTTypeObj} with carrier \(H.\mathrm{carrier}\)
+and a unitary morphism \(f\) to \lean{unitaryToTypeEquiv}\ f.  Its
+\lean{map\_id} and \lean{map\_comp} fields are witnessed by
+\lean{unitaryToTypeEquiv\_id} and \lean{unitaryToTypeEquiv\_comp}; this is
+the explicit functorial bridge from unitary Hilbert-space equivalences to type
+equivalences.
+\end{definition}
+
+\section{Formalization Verification Table, Open Problems, and Conclusions}
+\label{sec:table}
+
+\subsection{The verification table}
+
+Table~\ref{tab:status} records the formalization status of every claim of \S\S\ref{sec:finite}--\ref{sec:unitary-category}.  The source column uses \srcIM{} for \leanfile{DeltaLog/ImproveModel.lean}, \srcDH{} for \leanfile{DeltaLog/DLHilbertian.lean}, and \srcDQ{} for \leanfile{DeltaLog/DLQuantumComplete.lean}.  The status column uses \leanm{def} for a definition or structure, \statP{} for a theorem proved unconditionally (or from typeclass side conditions), \statC{} for a theorem with displayed hypotheses, and \statH{} for an explicit structural hypothesis.  All finite-dimensional declarations of \leanfile{ImproveModel.lean} listed below are now wrapped in \lean{public section} blocks and are publicly exported across the Lake package, and the declarations of \leanfile{DLQuantumComplete.lean} are public as well.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedright\arraybackslash}p{0.065\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}@{}}
+\caption{Verification table for Paper~IV.  \srcIM{} denotes \leanm{ImproveModel}, \srcDH{} denotes \leanm{DLHilbertian}, and \srcDQ{} denotes \leanm{DLQuantumComplete}; \leanm{def} marks definitions and structures, \statP{} theorems proved unconditionally, \statC{} theorems with displayed hypotheses, and \statH{} explicit structural hypotheses.}\label{tab:status}\\
+\toprule
+\textbf{Claim} & \textbf{Lean identifier} & \textbf{Src.} & \textbf{Status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Claim} & \textbf{Lean identifier} & \textbf{Src.} & \textbf{Status} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{@{}l}{\emph{continued on next page}}\\
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+Qutrit Gell-Mann generators and channel projector & \leanid{gellMann1}, \leanid{gellMann2}, \leanid{gellMann3}, \leanid{projChannel3} & IM & def \\
+Qutrit anticommutation & \leanid{gellMann1\_\allowbreak mul\_\allowbreak gellMann3\_\allowbreak eq\_\allowbreak neg} & IM & \statP \\
+Qutrit channel annihilation & \leanid{projChannel3\_\allowbreak annihilates\_\allowbreak generators} & IM & \statP \\
+Qutrit chiral operator & \leanid{chiCL3} & IM & def \\
+Qutrit chiral identification & \leanid{chiCL3\_\allowbreak eq\_\allowbreak neg\_\allowbreak gellMann2} & IM & \statP \\
+Qutrit chiral Hermiticity & \leanid{chiCL3\_\allowbreak isHermitian} & IM & \statP \\
+Qutrit chiral square & \leanid{chi3\_\allowbreak sq\_\allowbreak eq\_\allowbreak active\_\allowbreak projector} & IM & \statP \\
+Qutrit Hamiltonian and ground state & \leanid{chiDiag3}, \leanid{H\_\allowbreak Q3}, \leanid{rhoGround3} & IM & def \\
+Qutrit ground traces & \leanid{trace\_\allowbreak rhoGround3\_\allowbreak mul\_\allowbreak HQ3}, \leanid{trace\_\allowbreak rhoGround3\_\allowbreak mul\_\allowbreak chiDiag3} & IM & \statP \\
+Qutrit energy gaps & \leanid{energy\_\allowbreak gaps\_\allowbreak 3x3\_\allowbreak pos} & IM & \statC \\
+Qutrit CH/set-model bridge & \leanid{n3\_\allowbreak ground\_\allowbreak trace} & IM & \statC \\
+4x4 generators and block projector & \leanid{opX4}, \leanid{opY4}, \leanid{opZ4}, \leanid{projBlock23} & IM & def \\
+4x4 anticommutation & \leanid{opX4\_\allowbreak mul\_\allowbreak opZ4\_\allowbreak eq\_\allowbreak neg} & IM & \statP \\
+4x4 block annihilation & \leanid{projBlock23\_\allowbreak annihilates\_\allowbreak generators} & IM & \statP \\
+4x4 chiral operator & \leanid{chiCL4} & IM & def \\
+4x4 chiral identification & \leanid{chiCL4\_\allowbreak eq\_\allowbreak neg\_\allowbreak opY4} & IM & \statP \\
+4x4 chiral Hermiticity & \leanid{chiCL4\_\allowbreak isHermitian} & IM & \statP \\
+4x4 chiral square & \leanid{chi4\_\allowbreak sq\_\allowbreak eq\_\allowbreak block01\_\allowbreak projector} & IM & \statP \\
+4x4 Hamiltonian and ground traces & \leanid{H\_\allowbreak Q4}, \leanid{trace\_\allowbreak rhoGround4\_\allowbreak mul\_\allowbreak HQ4}, \leanid{trace\_\allowbreak rhoGround4\_\allowbreak mul\_\allowbreak chiDiag4} & IM & \statP \\
+4x4 energy gaps & \leanid{energy\_\allowbreak gaps\_\allowbreak 4x4\_\allowbreak pos} & IM & \statC \\
+4x4 CH/set-model bridge & \leanid{n4\_\allowbreak ground\_\allowbreak trace} & IM & \statC \\
+4x4 alignment with generic n & \leanid{opX4\_\allowbreak eq\_\allowbreak opXN4}, \leanid{opY4\_\allowbreak eq\_\allowbreak opYN4}, \leanid{opZ4\_\allowbreak eq\_\allowbreak opZN4}, \leanid{projBlock23\_\allowbreak eq\_\allowbreak projComplement4}, \leanid{chiCL4\_\allowbreak eq\_\allowbreak chiCLN4} & IM & \statP \\
+n x n generators and complement projector & \leanid{opXN}, \leanid{opYN}, \leanid{opZN}, \leanid{projComplementN}, \leanid{U\_\allowbreak CN}, \leanid{U\_\allowbreak LN} & IM & def \\
+n x n complement annihilation & \leanid{projComplementN\_\allowbreak annihilates\_\allowbreak generators} & IM & \statP \\
+n x n chiral operator & \leanid{chiCLN} & IM & def \\
+n x n chiral identification & \leanid{chiCLN\_\allowbreak eq\_\allowbreak neg\_\allowbreak opYN} & IM & \statP \\
+n x n chiral Hermiticity & \leanid{chiCLN\_\allowbreak isHermitian} & IM & \statP \\
+n x n chiral square & \leanid{chiN\_\allowbreak sq\_\allowbreak eq\_\allowbreak active\_\allowbreak projector} & IM & \statP \\
+n x n Hamiltonian and ground state & \leanid{chiDiagN}, \leanid{H\_\allowbreak QN}, \leanid{rhoGroundN} & IM & def \\
+n x n ground trace & \leanid{trace\_\allowbreak rhoGroundN\_\allowbreak mul\_\allowbreak chiDiagN} & IM & \statC \\
+n x n energy gaps & \leanid{energy\_\allowbreak gaps\_\allowbreak nxn\_\allowbreak pos} & IM & \statC \\
+n x n CH/set-model bridge & \leanid{nxn\_\allowbreak ground\_\allowbreak trace} & IM & \statC \\
+Finite-state interface & \leanid{FiniteStateObs}, \leanid{expectation}, \leanid{groundStateChiObs} & IM & def \\
+Finite-state expectation & \leanid{expectation\_\allowbreak groundStateChiObs} & IM & \statC \\
+Vector complexity 3 and AIR exclusion & \leanid{VectorComplexity3}, \leanid{VectorAIR3}, \leanid{typeB\_\allowbreak and\_\allowbreak typeC\_\allowbreak impossible\_\allowbreak under\_\allowbreak air3} & IM & \statC \\
+Vector complexity 4 and AIR exclusion & \leanid{VectorComplexity4}, \leanid{VectorAIR4}, \leanid{stepDown4\_\allowbreak impossible\_\allowbreak under\_\allowbreak air4} & IM & \statC \\
+Vector complexity n & \leanid{LexLtN}, \leanid{VectorComplexityN}, \leanid{VectorAIRN} & IM & def \\
+Unitary Weyl forcing system & \leanid{WeylForcingSystem} & DH & def \\
+Weyl product and chirality & \leanid{W}, \leanid{chi} & DH & def \\
+Adjoint and unitarity of W & \leanid{W\_\allowbreak adjoint}, \leanid{W\_\allowbreak unitary\_\allowbreak left}, \leanid{W\_\allowbreak unitary\_\allowbreak right}, \leanid{W\_\allowbreak ne\_\allowbreak zero} & DH & \statC \\
+Self-adjoint Weyl chirality & \leanid{weyl\_\allowbreak chi\_\allowbreak selfAdjoint}, \leanid{chi\_\allowbreak adjoint\_\allowbreak eq} & DH & \statP \\
+Self-adjoint part of W & \leanid{selfAdjointPart}, \leanid{selfAdjointPart\_\allowbreak isSelfAdjoint} & DH & \statP \\
+Weyl decomposition & \leanid{W\_\allowbreak eq\_\allowbreak selfAdjointPart\_\allowbreak add\_\allowbreak I\_\allowbreak chi} & DH & \statP \\
+Weyl commutator identities & \leanid{weyl\_\allowbreak comm\_\allowbreak inv}, \leanid{commutator\_\allowbreak eq\_\allowbreak smul}, \leanid{oldChi\_\allowbreak eq\_\allowbreak smul} & DH & \statP \\
+Algebraic state & \leanid{AlgebraicState} & DH & def \\
+Expectation reality & \leanid{expect\_\allowbreak add\_\allowbreak adjoint\_\allowbreak im\_\allowbreak eq\_\allowbreak zero}, \leanid{expectation\_\allowbreak real\_\allowbreak of\_\allowbreak selfAdjoint} & DH & \statC \\
+Classical commutative limit & \leanid{classical\_\allowbreak limit\_\allowbreak at\_\allowbreak zero} & DH & \statC \\
+Robertson-Schroedinger inequality & \leanid{robertson\_\allowbreak schrodinger\_\allowbreak vector} & DH & \statP \\
+Bounded spectral projector & \leanid{SpectralProjector} & DH & def \\
+Baire spectral projector & \leanid{BaireSpectralProjector}, \leanid{mkBaireSpectralProjector}, \leanid{liftProjToProd} & DH & def \\
+Common eigenvector commutation & \leanid{common\_\allowbreak eigenvec\_\allowbreak one\_\allowbreak commutator\_\allowbreak zero}, \leanid{common\_\allowbreak eigenvec\_\allowbreak one\_\allowbreak commutes\_\allowbreak on\_\allowbreak vec} & DH & \statP \\
+Baire Koopman lift & \leanid{koopmanBaire}, \leanid{iterateKoopmanBaire}, \leanid{iterateKoopmanBaire\_\allowbreak apply}, \leanid{iterateKoopmanBaire\_\allowbreak eq\_\allowbreak of\_\allowbreak invariant} & DH & \statP \\
+Baire L2 and Koopman Lp & \leanid{BaireL2}, \leanid{koopmanBaireLp}, \leanid{koopmanBaireLp\_\allowbreak apply} & DH & \statP \\
+Product Koopman state and step & \leanid{ProdState}, \leanid{koopmanStepProd}, \leanid{applyQubitOp}, \leanid{iterateKoopmanProd} & DH & def \\
+Product iteration & \leanid{iterateKoopmanProd\_\allowbreak snd} & DH & \statP \\
+Product commutation & \leanid{koopmanStepProd\_\allowbreak commute\_\allowbreak qubitOp}, \leanid{iterateKoopmanProd\_\allowbreak commute\_\allowbreak qubitOp} & DH & \statC \\
+Dephasing channel & \leanid{dephaseMat}, \leanid{dephaseMat\_\allowbreak idempotent}, \leanid{dephaseMat\_\allowbreak of\_\allowbreak diagonal} & DH & \statP \\
+Coherence and trace bounds & \leanid{norm\_\allowbreak coherence\_\allowbreak pow}, \leanid{norm\_\allowbreak coherence\_\allowbreak le\_\allowbreak initial}, \leanid{trace\_\allowbreak dephaseMat}, \leanid{decoherence\_\allowbreak trace\_\allowbreak and\_\allowbreak coherence\_\allowbreak bound} & DH & \statC \\
+Concrete Baire product dynamics & \leanid{koopmanBaireProdStep}, \leanid{iterateKoopmanBaireProd}, \leanid{iterateKoopmanBaireProd\_\allowbreak snd}, \leanid{iterateKoopmanBaireProd\_\allowbreak commute\_\allowbreak qubitOp}, \leanid{concrete\_\allowbreak baire\_\allowbreak gap\_\allowbreak comm\_\allowbreak conj} & DH & \statC \\
+Concrete Baire dephasing step & \leanid{concrete\_\allowbreak baire\_\allowbreak iterate\_\allowbreak and\_\allowbreak dephase\_\allowbreak step}, \leanid{concrete\_\allowbreak baire\_\allowbreak asymptotic\_\allowbreak collapse\_\allowbreak step} & DH & \statC \\
+Partial collapse frame & \leanid{PartialCollapseFrame}, \leanid{tendsto\_\allowbreak obs\_\allowbreak of\_\allowbreak partial\_\allowbreak collapse}, \leanid{tendsto\_\allowbreak exp\_\allowbreak bound\_\allowbreak zero}, \leanid{partial\_\allowbreak collapse\_\allowbreak and\_\allowbreak chiral\_\allowbreak gap\_\allowbreak bridge} & DH & \statC \\
+Lindblad generator & \leanid{lindbladGenerator}, \leanid{lindbladGenerator\_\allowbreak add}, \leanid{lindbladGenerator\_\allowbreak smul} & DH & \statP \\
+Trace-zero Lindblad terms & \leanid{trace\_\allowbreak dissipator\_\allowbreak minus\_\allowbreak zero}, \leanid{trace\_\allowbreak dephase\_\allowbreak term\_\allowbreak zero}, \leanid{trace\_\allowbreak comm\_\allowbreak term\_\allowbreak zero}, \leanid{trace\_\allowbreak lindbladGenerator\_\allowbreak zero} & DH & \statP \\
+Population trajectory & \leanid{popZeroTrajectory}, \leanid{hasDerivAt\_\allowbreak popZeroTrajectory}, \leanid{tendsto\_\allowbreak popZeroTrajectory\_\allowbreak atTop}, \leanid{fragile\_\allowbreak popZero\_\allowbreak tendsto\_\allowbreak zero} & DH & \statC \\
+Lifted Lindblad generator & \leanid{liftLindbladBaireQubit}, \leanid{liftLindbladBaireQubit\_\allowbreak fst}, \leanid{liftLindbladBaireQubit\_\allowbreak snd\_\allowbreak trace\_\allowbreak zero}, \leanid{dissipative\_\allowbreak lift\_\allowbreak preserves\_\allowbreak baire\_\allowbreak and\_\allowbreak trace} & DH & \statC \\
+QFor category & \leanid{QForObj}, \leanid{mkQForObj}, \leanid{QForHom}, \leanid{qforCategory} & DH & def \\
+Phase exchange relation & \leanid{swapUpToPhase}, \leanid{swapUpToPhase\_\allowbreak apply} & DH & \statP \\
+HoTT type groupoid & \leanid{HoTTTypeObj}, \leanid{HoTTPathEquiv}, \leanid{hottTypeCategory} & DH & def \\
+Dependent transport & \leanid{transportPath} & DH & def \\
+Conjugated projector transport & \leanid{conjugateLinearMap}, \leanid{conjugateLinearMap\_\allowbreak apply\_\allowbreak unitary}, \leanid{conjugateLinearMap\_\allowbreak mul\_\allowbreak self}, \leanid{transport\_\allowbreak projector\_\allowbreak idempotent\_\allowbreak and\_\allowbreak inner} & DH & \statC \\
+Global spectral-Lindblad-HoTT conjunction & \leanid{spectral\_\allowbreak lindblad\_\allowbreak hott\_\allowbreak conj} & DH & \statC \\
+Five-module coherence & \leanid{ground\_\allowbreak trace\_\allowbreak one}, \leanid{coherence\_\allowbreak conj} & DH & \statC \\
+Gradino 4 set-model bridge & \leanid{gradino4\_\allowbreak setModel\_\allowbreak conj}, \leanid{gradino4\_\allowbreak transZF\_\allowbreak conj} & DH & \statC \\
+Weyl determinant constraint and finite-dimensional obstruction & \leanid{weyl\_\allowbreak det\_\allowbreak constraint}, \leanid{no\_\allowbreak finite\_\allowbreak dim\_\allowbreak weyl\_\allowbreak realization}, \leanid{det\_\allowbreak ne\_\allowbreak zero\_\allowbreak of\_\allowbreak mul\_\allowbreak conjTranspose\_\allowbreak eq\_\allowbreak one}, \leanid{no\_\allowbreak unitary\_\allowbreak finite\_\allowbreak dim\_\allowbreak weyl\_\allowbreak realization} & DQ & \statP \\
+Clock phase, clock matrix and shift matrix & \leanid{clockPhase}, \leanid{clockMatrix}, \leanid{shiftMatrix} & DQ & def \\
+Clock phase identities & \leanid{clockPhase\_\allowbreak eq\_\allowbreak exp}, \leanid{norm\_\allowbreak clockPhase}, \leanid{clockPhase\_\allowbreak mul\_\allowbreak star}, \leanid{star\_\allowbreak clockPhase\_\allowbreak mul}, \leanid{clockPhase\_\allowbreak pow\_\allowbreak d} & DQ & \statP \\
+Matrix and operator models for clock and shift & \leanid{matrixOp}, \leanid{clockOp}, \leanid{shiftOp} & DQ & def \\
+Clock-shift unitarity and Weyl relation & \leanid{permMatrix\_\allowbreak apply}, \leanid{clockMatrix\_\allowbreak mul\_\allowbreak conjTranspose}, \leanid{conjTranspose\_\allowbreak clockMatrix\_\allowbreak mul}, \leanid{shiftMatrix\_\allowbreak mul\_\allowbreak conjTranspose}, \leanid{conjTranspose\_\allowbreak shiftMatrix\_\allowbreak mul}, \leanid{clockPhase\_\allowbreak pow\_\allowbreak eq\_\allowbreak mul\_\allowbreak pred}, \leanid{clockMatrix\_\allowbreak mul\_\allowbreak shiftMatrix}, \leanid{matrixOp\_\allowbreak one}, \leanid{matrixOp\_\allowbreak mul}, \leanid{matrixOp\_\allowbreak smul}, \leanid{matrixOp\_\allowbreak adjoint}, \leanid{clockOp\_\allowbreak mul\_\allowbreak adjoint}, \leanid{clockOp\_\allowbreak adjoint\_\allowbreak mul}, \leanid{shiftOp\_\allowbreak mul\_\allowbreak adjoint}, \leanid{shiftOp\_\allowbreak adjoint\_\allowbreak mul}, \leanid{clockOp\_\allowbreak mul\_\allowbreak shiftOp} & DQ & \statP \\
+Concrete clock-shift Weyl system & \leanid{concreteWeylSystem}, \leanid{instClockShiftWeylSystem} & DQ & def \\
+Concrete Weyl system phase and chirality & \leanid{clockPhase\_\allowbreak sin\_\allowbreak ne\_\allowbreak zero}, \leanid{sin\_\allowbreak two\_\allowbreak pi\_\allowbreak div\_\allowbreak two}, \leanid{concreteWeyl\_\allowbreak chi\_\allowbreak selfAdjoint} & DQ & \statP \\
+Lindblad dephasing predicate and trajectory & \leanid{PosSemidef2}, \leanid{lindbladEvol} & DQ & def \\
+Lindblad trajectory identities & \leanid{lindbladEvol\_\allowbreak zero}, \leanid{lindbladEvol\_\allowbreak semigroup}, \leanid{lindbladEvol\_\allowbreak trace}, \leanid{lindbladEvol\_\allowbreak conjTranspose}, \leanid{lindbladEvol\_\allowbreak posSemidef}, \leanid{lindbladEvol\_\allowbreak posSemidef\_\allowbreak bundled} & DQ & \statP \\
+Lindblad generator and master equation & \leanid{hasDerivAt\_\allowbreak exp\_\allowbreak decay}, \leanid{lindbladEvol\_\allowbreak apply\_\allowbreak zero\_\allowbreak one}, \leanid{lindbladGenerator\_\allowbreak zero\_\allowbreak H\_\allowbreak zero\_\allowbreak Gamma}, \leanid{lindblad\_\allowbreak master\_\allowbreak ode}, \leanid{lindblad\_\allowbreak master\_\allowbreak ode\_\allowbreak rate}, \leanid{lindbladEvol\_\allowbreak offDiag\_\allowbreak tendsto\_\allowbreak zero} & DQ & \statP \\
+Strict unitary category and type-equivalence functor & \leanid{UnitaryHilbertObj}, \leanid{UnitaryHilbertHom}, \leanid{UnitaryHilbertCat}, \leanid{unitaryToTypeEquiv}, \leanid{unitaryHilbertToHoTT} & DQ & def \\
+Functoriality to type equivalences & \leanid{unitaryToTypeEquiv\_\allowbreak id}, \leanid{unitaryToTypeEquiv\_\allowbreak comp} & DQ & \statP \\
+\end{longtable}
+\end{center}
+
+\subsection{Axiom audit and reproducibility}
+\label{sec:axioms}
+
+All three modules \leanfile{ImproveModel.lean}, \leanfile{DLHilbertian.lean}
+and \leanfile{DLQuantumComplete.lean} contain no \lean{sorry}, no
+\lean{admit}, and no declaration of a new axiom.  They are checked against a
+pinned \texttt{mathlib4}; the toolchain is
+\texttt{leanprover/lean4:v4.33.1}.  The theorems exported by the development
+and listed in Table~\ref{tab:status} with status \statP{} or \statC{} depend
+only on the three standard axioms of \Lean{}'s dependent type theory with
+quotients and classical choice,
+\[
+  \{\,\lean{propext},\ \lean{Classical.choice},\ \lean{Quot.sound}\,\}.
+\]
+No theorem relies on an unlisted axiom.  The finite-dimensional declarations of
+\leanfile{ImproveModel.lean} are publicly exported after wrapping the relevant
+namespaces in \lean{public section}; the declarations of
+\leanfile{DLHilbertian.lean} and \leanfile{DLQuantumComplete.lean} are
+exported as well.  A fresh downstream module importing
+\lean{DeltaLog.ImproveModel} or \lean{DeltaLog.DLQuantumComplete} can
+therefore access the identifiers listed in Table~\ref{tab:status} directly.
+
+\subsection{Open problems and formalization limits}
+\label{sec:open}
+
+The remaining boundaries are foundational rather than gaps in the statements
+formalized above.
+\begin{enumerate}
+\item \textbf{General spectral theorem for unbounded operators.}  The
+  structures \lean{SpectralProjector} and \lean{BaireSpectralProjector}
+  formalize a bounded algebraic projector calculus: idempotence,
+  self-adjointness, compatibility with the observable on its range, and
+  commutation on common \(1\)-eigenvectors.  The general spectral measure
+  theorem of von Neumann for unbounded self-adjoint operators, the continuous
+  functional calculus, and the associated spectral decomposition are not
+  formalized in the present modules.  Passing from the bounded algebraic
+  projector data formalized here to a full spectral theorem for unbounded
+  operators remains a genuine foundational development.
+\item \textbf{Complete positivity and general GKSL semigroup theory.}  The
+  Lindblad generator \lean{lindbladGenerator} is proved linear and
+  trace-preserving on \(M_2(\mathbb{C})\), and the dephasing trajectory
+  \lean{lindbladEvol} is proved to satisfy the semigroup law, trace
+  preservation, positive-semidefiniteness preservation for \(t\ge 0\), and
+  the full matrix master equation \lean{lindblad\_master\_ode}.  The general
+  CPTP semigroup generated by an arbitrary GKSL generator with arbitrary
+  \(H_S,\Gamma\), including complete positivity via Kraus or Stinespring
+  representations and general semigroup generation theorems, is not formalized.
+  The scalar population trajectory and the lifted dissipative action remain
+  the other verified components of the open-system layer.
+\item \textbf{Univalent foundations.}  The structure \lean{HoTTTypeObj} is a
+  groupoid of type equivalences inside Lean's dependent type theory with the
+  standard axioms, and \lean{unitaryHilbertToHoTT} is an ordinary functor
+  into this groupoid.  A univalent formalization of path spaces, higher
+  equivalences and univalence principles is outside the scope of the present
+  development.
+\end{enumerate}
+
+\subsection{Conclusions}
+\label{sec:conclusions}
+
+We have presented the finite- and infinite-dimensional quantum-chiral layer of
+the \(\Delta \)-Logic programme and its formalization in Lean~4.  On the
+finite side, the qutrit, \(4 \times 4\), and arbitrary \(n \times n\) chiral
+operators are constructed explicitly; their Hermiticity, their square, the
+decoupling of the orthogonal complement, the ground-state trace, and the
+strict positivity of the energy gaps are all theorem-level statements.  On
+the infinite-dimensional side, the structure \lean{WeylForcingSystem} isolates
+the unitary Weyl relation, proves that the normalized anti-Hermitian chirality
+is bounded and self-adjoint for every pair of unitary operators, and identifies
+the obstruction to the older commutator formula as its scalar multiple.  The
+Koopman lifting, the product dynamics, the dephasing channel, the Lindblad
+generator, the population decay, and the lifted dissipative action connect
+this operator-theoretic layer to the classical Baire-space dynamics of the
+earlier papers.  Finally, the strict unitary category \lean{UnitaryHilbertCat}, the
+forgetful map \lean{unitaryToTypeEquiv} and the functor
+\lean{unitaryHilbertToHoTT} provide an explicit functorial bridge from unitary
+Hilbert-space equivalences to type equivalences.  The finite-dimensional Weyl
+obstruction \lean{weyl\_det\_constraint} and
+\lean{no\_finite\_dim\_weyl\_realization}, the concrete clock-and-shift
+inhabitant \lean{concreteWeylSystem}, and the full matrix dephasing
+semigroup and master equation \lean{lindbladEvol}--\lean{lindblad\_master\_ode}
+complete the previously open formalization items.
+
+The remaining limitations are foundational: the bounded algebraic projector
+calculus is not a general spectral theorem for unbounded operators, complete
+positivity and general GKSL semigroup generation for arbitrary parameters are
+not formalized, and the HoTT layer is a groupoid of type equivalences in
+Lean's dependent type theory rather than a univalent formalization.  These
+boundaries mark the precise points at which a future extension of the
+\(\Delta \)-Logic formalization should proceed.
+
+\begin{thebibliography}{99}
+
+\bibitem{DL1}
+L.~Di Mauro,
+\emph{Formalizing \(\Delta \)-Dynamical Set Theory and \(\Delta \)-Quantum Logic in Lean 4: From Classical Fragility to Chiral Selection of the Continuum Hypothesis},
+December 2026,
+\url{https://github.com/LucaDiMauro96/Delta-Logic-Lean4}.
+
+\bibitem{DL2}
+L.~Di Mauro,
+\emph{Dynamic Modal Logic of Iterated Forcing: Segerberg Calculus, Quantitative Modalities, and Transitive ZFC Models in Lean},
+December 2026.
+
+\bibitem{DL3}
+L.~Di Mauro,
+\emph{Asymptotic Logic and Measure Theory (\(\Delta \)-ALM): Spectral Decomposition, Entropic Non-Reconstructibility, and Two-State Markov Processes in Lean},
+December 2026.
+
+\bibitem{QL1}
+Companion research note:
+\emph{\(\Delta \)-Quantum Logic: Set Theory},
+2026.
+
+\bibitem{QL2}
+Companion research note:
+\emph{\(\Delta \)-Quantum Logic II: Set Theory},
+2026.
+
+\bibitem{vonNeumann}
+J.~von Neumann,
+\emph{Mathematische Grundlagen der Quantenmechanik},
+Springer, Berlin, 1932.
+
+\bibitem{Weyl}
+H.~Weyl,
+\emph{Gruppentheorie und Quantenmechanik},
+Hirzel, Leipzig, 1931; English translation, Dover, 1950.
+
+\bibitem{Lindblad}
+G.~Lindblad,
+On the generators of quantum dynamical semigroups,
+\emph{Communications in Mathematical Physics} \textbf{48} (1976), 119--130.
+
+\bibitem{Mathlib}
+The mathlib Community,
+The Lean mathematical library,
+in: \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)},
+pp.~367--381, 2020.
+
+\end{thebibliography}
+
+\end{document}

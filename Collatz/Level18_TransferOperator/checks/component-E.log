@@ -1,0 +1,7 @@
+'CollatzTransferOperator.finiteSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzTransferOperator.finiteSupport_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzTransferOperator.finiteSupport_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzTransferOperator.finiteSupport_val_eq_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzTransferOperator.finiteSupport_testBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzTransferOperator.finiteSupport_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzTransferOperator.finiteSupport_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

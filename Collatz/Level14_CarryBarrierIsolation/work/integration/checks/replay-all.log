@@ -1,0 +1,40 @@
+
+===== PositionalCutFinal =====
+PASS source: sole Mathlib import; warningAsError; 12 public declarations
+PASS attributes/apostrophes: 0 attributed; 0 with apostrophes
+INVENTORY ordinary decide sites: 0; chunk size/coverage requires the separate chunk-manifest audit
+PASS source: sole Mathlib import; warningAsError; 12 public declarations
+PASS attributes/apostrophes: 0 attributed; 0 with apostrophes
+INVENTORY ordinary decide sites: 0; chunk size/coverage requires the separate chunk-manifest audit
+PASS axioms: 12/12; only Classical.choice, Quot.sound, propext
+PASS compile: zero errors/warnings; logs: checks/positional-cut-final/build.log and checks/positional-cut-final/axioms.log
+
+===== DoubleZero =====
+PASS source: sole Mathlib import; warningAsError; 5 public declarations
+PASS attributes/apostrophes: 0 attributed; 0 with apostrophes
+INVENTORY ordinary decide sites: 0; chunk size/coverage requires the separate chunk-manifest audit
+PASS source: sole Mathlib import; warningAsError; 5 public declarations
+PASS attributes/apostrophes: 0 attributed; 0 with apostrophes
+INVENTORY ordinary decide sites: 0; chunk size/coverage requires the separate chunk-manifest audit
+PASS axioms: 5/5; only Classical.choice, Quot.sound, propext
+PASS compile: zero errors/warnings; logs: checks/double-zero/build.log and checks/double-zero/axioms.log
+
+===== Closure =====
+PASS source: sole Mathlib import; warningAsError; 24 public declarations
+PASS attributes/apostrophes: 0 attributed; 0 with apostrophes
+INVENTORY ordinary decide sites: 2; chunk size/coverage requires the separate chunk-manifest audit
+PASS source: sole Mathlib import; warningAsError; 24 public declarations
+PASS attributes/apostrophes: 0 attributed; 0 with apostrophes
+INVENTORY ordinary decide sites: 2; chunk size/coverage requires the separate chunk-manifest audit
+PASS axioms: 24/24; only Classical.choice, Quot.sound, propext
+PASS compile: zero errors/warnings; logs: checks/closure/build.log and checks/closure/axioms.log
+
+===== CertificateAPI =====
+PASS source: sole Mathlib import; warningAsError; 25 public declarations
+PASS attributes/apostrophes: 10 attributed; 0 with apostrophes
+INVENTORY ordinary decide sites: 12; chunk size/coverage requires the separate chunk-manifest audit
+PASS source: sole Mathlib import; warningAsError; 25 public declarations
+PASS attributes/apostrophes: 10 attributed; 0 with apostrophes
+INVENTORY ordinary decide sites: 12; chunk size/coverage requires the separate chunk-manifest audit
+PASS axioms: 25/25; only Classical.choice, Quot.sound, propext
+PASS compile: zero errors/warnings; logs: checks/certificate-api/build.log and checks/certificate-api/axioms.log

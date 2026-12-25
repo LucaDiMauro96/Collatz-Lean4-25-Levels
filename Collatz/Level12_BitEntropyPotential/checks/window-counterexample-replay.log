@@ -1,0 +1,68 @@
+.ultramath/smxz2k2j1/m1/CollatzBitPotential_D.lean:51:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (GoodTime n start)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smxz2k2j1/m1/CollatzBitPotential_D.lean:66:8: error: Tactic `subst` failed: did not find equation for eliminating 'k'
+
+case pos
+n k fuel : ℕ
+ih : ∀ {start : ℕ}, findGoodFrom n start fuel = some k → start ≤ k ∧ k < start + fuel ∧ GoodTime n k
+start : ℕ
+h : sorry () = some k
+hg : GoodTime n start
+⊢ start ≤ k ∧ k < start + (fuel + 1) ∧ GoodTime n k
+.ultramath/smxz2k2j1/m1/CollatzBitPotential_D.lean:61:18: error: declaration uses `sorry`
+.ultramath/smxz2k2j1/m1/CollatzBitPotential_D.lean:65:14: error: This simp argument is unused:
+  hg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxz2k2j1/m1/CollatzBitPotential_D.lean:80:6: error: unsolved goals
+case pos
+n fuel : ℕ
+ih : ∀ {start : ℕ}, findGoodFrom n start fuel = none → ∀ (k : ℕ), start ≤ k → k < start + fuel → ¬GoodTime n k
+start : ℕ
+h : sorry () = none
+hg : GoodTime n start
+⊢ ∀ (k : ℕ), start ≤ k → k < start + (fuel + 1) → ¬GoodTime n k
+.ultramath/smxz2k2j1/m1/CollatzBitPotential_D.lean:78:10: error: declaration uses `sorry`
+.ultramath/smxz2k2j1/m1/CollatzBitPotential_D.lean:80:14: error: This simp argument is unused:
+  hg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smxz2k2j1/m1/CollatzBitPotential_D.lean:99:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+.ultramath/smxz2k2j1/m1/CollatzBitPotential_D.lean:115:51: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+.ultramath/smxz2k2j1/m1/CollatzBitPotential_D.lean:124:71: error: unsolved goals
+j : ℕ
+horbit0 : acceleratedOrbit 27 (70 + 2 * j) = 1
+hodds0 : cycleOdds 27 (70 + 2 * j) = 41 + j
+horbit1 : acceleratedOrbit 27 (71 + 2 * j) = 2
+hodds1 : cycleOdds 27 (71 + 2 * j) = 42 + j
+htime0 : 70 + 2 * (j + 1) = 71 + 2 * j + 1
+htime1 : 71 + 2 * (j + 1) = 70 + 2 * (j + 1) + 1
+horbit0' : acceleratedOrbit 27 (70 + 2 * (j + 1)) = 1
+⊢ 42 + j = 41 + (j + 1)
+.ultramath/smxz2k2j1/m1/CollatzBitPotential_D.lean:130:6: error: unsolved goals
+case succ.refine_2
+j : ℕ
+horbit0 : acceleratedOrbit 27 (70 + 2 * j) = 1
+hodds0 : cycleOdds 27 (70 + 2 * j) = 41 + j
+horbit1 : acceleratedOrbit 27 (71 + 2 * j) = 2
+hodds1 : cycleOdds 27 (71 + 2 * j) = 42 + j
+htime0 : 70 + 2 * (j + 1) = 71 + 2 * j + 1
+htime1 : 71 + 2 * (j + 1) = 70 + 2 * (j + 1) + 1
+horbit0' : acceleratedOrbit 27 (70 + 2 * (j + 1)) = 1
+hodds0' : cycleOdds 27 (70 + 2 * (j + 1)) = 41 + (j + 1)
+⊢ 41 + (j + 1) + 1 = 42 + (j + 1)
+.ultramath/smxz2k2j1/m1/CollatzBitPotential_D.lean:136:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information

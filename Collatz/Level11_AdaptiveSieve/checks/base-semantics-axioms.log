@@ -1,0 +1,12 @@
+'CollatzLevel11Base.affine_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel11Base.cycleCorrection_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel11Base.standardOrbit_add_cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel11Base.exists_standardOrbit_eq_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel11Base.exists_standardOrbit_eq_orbit_with_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel11Base.standardOrbit_is_accelerated_or_intermediate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel11Base.reaches_one_standard_iff_accelerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel11Base.standardCollatz_iff_acceleratedCollatz' depends on axioms: [propext, Classical.choice, Quot.sound]

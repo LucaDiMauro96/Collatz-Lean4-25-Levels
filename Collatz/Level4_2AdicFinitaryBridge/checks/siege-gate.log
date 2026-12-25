@@ -1,0 +1,5 @@
+PROVED #23. The argument was checked by: lean, model.
+  self: PASS: dominio positivo e scaricamento di hx.1 verificati; nessuna abitabilita' della forte ipotesi rivendicata
+  compute: PASS: tutti i test, anchor sul periodo di zero e 12 test kernel inclusa la confutazione all-finitary
+  lean: PASS: modulo corretto zero warning, Collatz 8710 job, completa 8722 job, 386/386 report con soli assiomi standard
+  model: PASS: componenti e contromodelli da sei direzioni Ultramath, correzione positiva successiva verificata dal kernel

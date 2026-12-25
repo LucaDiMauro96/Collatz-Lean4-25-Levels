@@ -1,0 +1,1287 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axiom_report_count": 213,
+  "axiom_reports": {
+    "CollatzNonDescentRigidity.EdgeCases.all_even_positive_time_correction_edge_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.EdgeCases.drop_criterion_needs_strict_correction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.EdgeCases.nonstrict_factored_int_div_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.EdgeCases.nonstrict_factored_nat_div_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.EdgeCases.nonstrict_factored_rat_counterexample_n_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.EdgeCases.odd_count_alone_does_not_characterize_bound_equality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.EdgeCases.strict_factored_rat_counterexample_k_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.EdgeCases.strict_factored_rat_counterexample_trivial_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.EdgeCases.trivial_cycle_edge_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.EdgeCases.trivial_cycle_nonDescent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.EdgeCases.truncated_gap_sign_edge_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.EdgeCases.zero_period_edge_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.EdgeCases.zero_start_edge_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.DescentCertified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.IsFirstDescent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descentCertified_3_4093": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descentCertified_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descentChunkCertified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descentChunkCertified_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descentSearch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descentSearch_some": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_1407_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_27_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_703_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_000": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_001": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_002": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_003": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_004": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_005": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_006": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_007": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_008": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_009": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_010": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_011": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.descent_chunk_015": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.exists_descent_below_4096": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.extremal_1407_affine_at_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.extremal_1407_affine_numeric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.extremal_1407_correction_bound_at_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.extremal_703_affine_at_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.extremal_703_affine_numeric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.extremal_703_correction_bound_at_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.firstDescent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.firstDescent_1407": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.firstDescent_27": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.firstDescent_27_not_unique_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.firstDescent_703": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.firstDescent_maximum_81": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.firstDescent_some": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.isFirstDescent_1407": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.isFirstDescent_27": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.isFirstDescent_703": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.orbit_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.orbit_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.smallDescentCheck": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.smallDescentCheck_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.smallDescent_below_4096": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.trajectory_27_affine_at_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.trajectory_27_affine_numeric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Finite.trajectory_27_correction_bound_at_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.NonDescentPrefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.OddSuffix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Release.accelerated_exists_descent_of_two_mul_le_of_correction_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Release.accelerated_isPeriodicPt_of_orbit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Release.accelerated_nonDescent_le_add_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Release.accelerated_nonDescent_mul_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Release.accelerated_nonDescent_ratio_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Release.accelerated_nonDescent_sub_mul_le_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Release.accelerated_nonDescent_tsub_mul_le_of_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Release.accelerated_ratio_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Release.accelerated_ratio_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Release.n27_not_maximum_of_dropTime": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.Release.n27_not_unique_maximum_of_dropTime": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedOrbit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedOrbit_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedOrbit_add_eq_of_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedOrbit_add_mul_of_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedOrbit_add_of_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedOrbit_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedOrbit_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedOrbit_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedOrbit_succ_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedOrbit_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedStep_modEq_of_modEq_two_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedStep_of_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedStep_of_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedStep_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedStep_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedStep_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.acceleratedStep_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.affine_data_eq_of_parityWord_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.affine_endpoint_lt_of_two_mul_le_of_correction_lt": [
+      "propext"
+    ],
+    "CollatzNonDescentRigidity.affine_le_add_div_iff": [
+      "propext"
+    ],
+    "CollatzNonDescentRigidity.affine_mul_eq_iff": [],
+    "CollatzNonDescentRigidity.affine_mul_le_of_le": [],
+    "CollatzNonDescentRigidity.affine_mul_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.affine_sub_mul_le_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.affine_tsub_mul_le": [
+      "propext"
+    ],
+    "CollatzNonDescentRigidity.affine_tsub_mul_le_of_le": [
+      "propext"
+    ],
+    "CollatzNonDescentRigidity.correctionSummand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.correctionSummand_add_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.correction_ratio_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.correction_ratio_eq_of_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.correction_ratio_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.correction_ratio_lt_of_nonDescent_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.correction_ratio_lt_of_orbit_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.count_false_parityWord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_add_two_pow_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_add_two_pow_eq_of_oddSuffix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_bound_eq_of_oddSuffix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_eq_of_parityWord_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_eq_wordCorrection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_eq_zero_of_cycleOdds_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_pos_iff_cycleOdds_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_pos_of_cycleOdds_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_scaled_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_scaled_bound_eq_of_oddSuffix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_succ_of_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_succ_of_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleCorrection_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_add_count_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_and_cycleCorrection_eq_of_parityWord_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_eq_count_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_eq_of_parityWord_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_eq_wordOdds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_eq_zero_of_all_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_succ_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_succ_of_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_succ_of_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.cycleOdds_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.exists_descent_of_two_mul_le_of_correction_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.exists_iterate_lt_of_two_mul_le_of_correction_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.foldl_wordNext_fst": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.isPeriodicPt_acceleratedStep_of_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.isPeriodicPt_of_fixed": [],
+    "CollatzNonDescentRigidity.iterate_add_of_fixed": [],
+    "CollatzNonDescentRigidity.modEq_of_parityWord_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.modEq_two_pow_succ_of_acceleratedStep_modEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_correction_ratio_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_gap_mul_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_gap_mul_le_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_le_add_div": [
+      "propext"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_le_correction_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_mul_le": [
+      "propext"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_ratio_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_ratio_eq_of_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_ratio_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_ratio_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_sub_mul_le_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_tsub_mul_le": [
+      "propext"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_tsub_mul_le_of_gap": [
+      "propext"
+    ],
+    "CollatzNonDescentRigidity.nonDescent_two_pow_mul_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.non_descent_class_uniqueness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.non_descent_class_uniqueness_and_dvd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityBit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityBit_eq_decide_mod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityBit_eq_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityBit_eq_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityBit_of_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityBit_of_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityVector_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityVector_succ'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityVector_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityWord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityWord_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityWord_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityWord_eq_iff_mod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityWord_eq_of_modEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityWord_get": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityWord_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityWord_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityWord_succ_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parityWord_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.parity_word_fixes_residue_mod_pow2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.ratio_eq_iff_eq_of_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.ratio_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.ratio_le_iff_le_of_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.ratio_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.ratio_lt_iff_lt_of_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.ratio_normal_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.true_mem_parityWord_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.two_mul_acceleratedStep_of_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.two_mul_acceleratedStep_of_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.two_pow_dvd_three_pow_mul_add_correction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.two_pow_mul_orbit_eq_three_pow_mul_add_correction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.wordCorrection": [
+      "propext"
+    ],
+    "CollatzNonDescentRigidity.wordCorrection_nil": [
+      "propext"
+    ],
+    "CollatzNonDescentRigidity.wordCorrection_snoc": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.wordData": [
+      "propext"
+    ],
+    "CollatzNonDescentRigidity.wordData_nil": [
+      "propext"
+    ],
+    "CollatzNonDescentRigidity.wordData_snoc": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.wordData_time": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzNonDescentRigidity.wordNext": [
+      "propext"
+    ],
+    "CollatzNonDescentRigidity.wordOdds": [],
+    "CollatzNonDescentRigidity.wordOdds_nil": [],
+    "CollatzNonDescentRigidity.wordOdds_snoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "build_meta": {
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "nice",
+      "-n",
+      "10",
+      "lean",
+      "/workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level17_NonDescentRigidity/work/release/CollatzNonDescentRigidity.lean"
+    ],
+    "exit_status": 0,
+    "finished_utc": "2026-12-23T18:31:38.236618+00:00",
+    "lake_invoked": false,
+    "lean_invoked": true,
+    "source": "/workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level17_NonDescentRigidity/work/release/CollatzNonDescentRigidity.lean",
+    "source_sha256": "c2ba27ce6a868d3a80c8faf650a24637d5e85c6bed65b4420a5dbc05e8554bcc",
+    "started_utc": "2026-12-23T18:31:29.733667+00:00"
+  },
+  "diagnostics": [],
+  "failures": [
+    "maximum RSS 7324958720 bytes is not below 5 GB (decimal)"
+  ],
+  "maximum_rss": {
+    "bytes": 7324958720,
+    "kib": 7153280,
+    "lt_5GB_decimal": false,
+    "lt_5GiB": false,
+    "measurement": "Linux /usr/bin/time -v maximum resident set size"
+  },
+  "missing_axiom_reports": [],
+  "nonstandard_axioms": {},
+  "pass": false,
+  "scope": "REAL_BUILD_AND_RESOURCE_GATE",
+  "static": {
+    "banned_hits": {},
+    "certificate_manifest": "checks/certificate-manifest.json",
+    "failures": [],
+    "imports": [
+      "Mathlib"
+    ],
+    "options": [
+      "warningAsError true",
+      "autoImplicit false",
+      "maxRecDepth 100000",
+      "maxHeartbeats 1600000"
+    ],
+    "pass": true,
+    "public_declaration_count": 213,
+    "public_declarations": [
+      "CollatzNonDescentRigidity.acceleratedStep",
+      "CollatzNonDescentRigidity.acceleratedOrbit",
+      "CollatzNonDescentRigidity.acceleratedOrbit_zero",
+      "CollatzNonDescentRigidity.acceleratedOrbit_succ",
+      "CollatzNonDescentRigidity.cycleOdds",
+      "CollatzNonDescentRigidity.cycleCorrection",
+      "CollatzNonDescentRigidity.cycleOdds_zero",
+      "CollatzNonDescentRigidity.cycleCorrection_zero",
+      "CollatzNonDescentRigidity.cycleOdds_succ_of_even",
+      "CollatzNonDescentRigidity.cycleOdds_succ_of_odd",
+      "CollatzNonDescentRigidity.cycleCorrection_succ_of_even",
+      "CollatzNonDescentRigidity.cycleCorrection_succ_of_odd",
+      "CollatzNonDescentRigidity.two_mul_acceleratedStep_of_even",
+      "CollatzNonDescentRigidity.two_mul_acceleratedStep_of_odd",
+      "CollatzNonDescentRigidity.two_pow_mul_orbit_eq_three_pow_mul_add_correction",
+      "CollatzNonDescentRigidity.cycleOdds_le",
+      "CollatzNonDescentRigidity.cycleOdds_monotone",
+      "CollatzNonDescentRigidity.cycleCorrection_eq_zero_of_cycleOdds_eq_zero",
+      "CollatzNonDescentRigidity.cycleCorrection_pos_of_cycleOdds_pos",
+      "CollatzNonDescentRigidity.cycleCorrection_pos_iff_cycleOdds_pos",
+      "CollatzNonDescentRigidity.correctionSummand",
+      "CollatzNonDescentRigidity.correctionSummand_add_one",
+      "CollatzNonDescentRigidity.cycleCorrection_eq_sum",
+      "CollatzNonDescentRigidity.cycleCorrection_scaled_bound",
+      "CollatzNonDescentRigidity.cycleCorrection_add_two_pow_bound",
+      "CollatzNonDescentRigidity.cycleCorrection_bound",
+      "CollatzNonDescentRigidity.OddSuffix",
+      "CollatzNonDescentRigidity.cycleOdds_eq_zero_of_all_even",
+      "CollatzNonDescentRigidity.cycleCorrection_scaled_bound_eq_of_oddSuffix",
+      "CollatzNonDescentRigidity.cycleCorrection_add_two_pow_eq_of_oddSuffix",
+      "CollatzNonDescentRigidity.cycleCorrection_bound_eq_of_oddSuffix",
+      "CollatzNonDescentRigidity.parityBit",
+      "CollatzNonDescentRigidity.parityVector",
+      "CollatzNonDescentRigidity.parityWord",
+      "CollatzNonDescentRigidity.parityVector_zero",
+      "CollatzNonDescentRigidity.parityWord_zero",
+      "CollatzNonDescentRigidity.parityWord_length",
+      "CollatzNonDescentRigidity.acceleratedOrbit_succ_apply",
+      "CollatzNonDescentRigidity.acceleratedOrbit_one",
+      "CollatzNonDescentRigidity.acceleratedOrbit_add",
+      "CollatzNonDescentRigidity.parityVector_succ",
+      "CollatzNonDescentRigidity.parityVector_succ'",
+      "CollatzNonDescentRigidity.parityBit_of_odd",
+      "CollatzNonDescentRigidity.parityBit_of_even",
+      "CollatzNonDescentRigidity.parityBit_eq_true",
+      "CollatzNonDescentRigidity.parityBit_eq_false",
+      "CollatzNonDescentRigidity.parityBit_eq_decide_mod",
+      "CollatzNonDescentRigidity.acceleratedStep_of_even",
+      "CollatzNonDescentRigidity.acceleratedStep_of_odd",
+      "CollatzNonDescentRigidity.parityWord_succ",
+      "CollatzNonDescentRigidity.parityWord_succ_cons",
+      "CollatzNonDescentRigidity.parityWord_get",
+      "CollatzNonDescentRigidity.parityWord_eq_iff",
+      "CollatzNonDescentRigidity.parityWord_add",
+      "CollatzNonDescentRigidity.cycleOdds_succ",
+      "CollatzNonDescentRigidity.cycleOdds_eq_count_true",
+      "CollatzNonDescentRigidity.cycleOdds_add_count_false",
+      "CollatzNonDescentRigidity.count_false_parityWord",
+      "CollatzNonDescentRigidity.cycleOdds_add",
+      "CollatzNonDescentRigidity.cycleOdds_succ_apply",
+      "CollatzNonDescentRigidity.cycleOdds_pos_iff",
+      "CollatzNonDescentRigidity.true_mem_parityWord_iff",
+      "CollatzNonDescentRigidity.cycleOdds_eq_zero_iff",
+      "CollatzNonDescentRigidity.acceleratedStep_pos",
+      "CollatzNonDescentRigidity.acceleratedOrbit_pos",
+      "CollatzNonDescentRigidity.acceleratedOrbit_add_eq_of_cycle",
+      "CollatzNonDescentRigidity.acceleratedOrbit_add_mul_of_cycle",
+      "CollatzNonDescentRigidity.acceleratedStep_zero",
+      "CollatzNonDescentRigidity.acceleratedStep_one",
+      "CollatzNonDescentRigidity.acceleratedStep_two",
+      "CollatzNonDescentRigidity.wordNext",
+      "CollatzNonDescentRigidity.wordData",
+      "CollatzNonDescentRigidity.wordOdds",
+      "CollatzNonDescentRigidity.wordCorrection",
+      "CollatzNonDescentRigidity.wordData_nil",
+      "CollatzNonDescentRigidity.wordOdds_nil",
+      "CollatzNonDescentRigidity.wordCorrection_nil",
+      "CollatzNonDescentRigidity.wordData_snoc",
+      "CollatzNonDescentRigidity.foldl_wordNext_fst",
+      "CollatzNonDescentRigidity.wordData_time",
+      "CollatzNonDescentRigidity.wordOdds_snoc",
+      "CollatzNonDescentRigidity.wordCorrection_snoc",
+      "CollatzNonDescentRigidity.cycleOdds_eq_wordOdds",
+      "CollatzNonDescentRigidity.cycleCorrection_eq_wordCorrection",
+      "CollatzNonDescentRigidity.cycleOdds_eq_of_parityWord_eq",
+      "CollatzNonDescentRigidity.cycleCorrection_eq_of_parityWord_eq",
+      "CollatzNonDescentRigidity.cycleOdds_and_cycleCorrection_eq_of_parityWord_eq",
+      "CollatzNonDescentRigidity.acceleratedStep_modEq_of_modEq_two_mul",
+      "CollatzNonDescentRigidity.modEq_two_pow_succ_of_acceleratedStep_modEq",
+      "CollatzNonDescentRigidity.parityWord_eq_of_modEq",
+      "CollatzNonDescentRigidity.modEq_of_parityWord_eq",
+      "CollatzNonDescentRigidity.parity_word_fixes_residue_mod_pow2",
+      "CollatzNonDescentRigidity.parityWord_eq_iff_mod",
+      "CollatzNonDescentRigidity.non_descent_class_uniqueness",
+      "CollatzNonDescentRigidity.two_pow_dvd_three_pow_mul_add_correction",
+      "CollatzNonDescentRigidity.affine_data_eq_of_parityWord_eq",
+      "CollatzNonDescentRigidity.non_descent_class_uniqueness_and_dvd",
+      "CollatzNonDescentRigidity.affine_mul_le_of_le",
+      "CollatzNonDescentRigidity.affine_tsub_mul_le",
+      "CollatzNonDescentRigidity.affine_tsub_mul_le_of_le",
+      "CollatzNonDescentRigidity.affine_sub_mul_le_int",
+      "CollatzNonDescentRigidity.affine_mul_lt_iff",
+      "CollatzNonDescentRigidity.affine_mul_eq_iff",
+      "CollatzNonDescentRigidity.affine_endpoint_lt_of_two_mul_le_of_correction_lt",
+      "CollatzNonDescentRigidity.affine_le_add_div_iff",
+      "CollatzNonDescentRigidity.nonDescent_mul_le",
+      "CollatzNonDescentRigidity.nonDescent_tsub_mul_le",
+      "CollatzNonDescentRigidity.nonDescent_tsub_mul_le_of_gap",
+      "CollatzNonDescentRigidity.nonDescent_sub_mul_le_int",
+      "CollatzNonDescentRigidity.nonDescent_le_add_div",
+      "CollatzNonDescentRigidity.exists_iterate_lt_of_two_mul_le_of_correction_lt",
+      "CollatzNonDescentRigidity.iterate_add_of_fixed",
+      "CollatzNonDescentRigidity.isPeriodicPt_of_fixed",
+      "CollatzNonDescentRigidity.ratio_normal_form",
+      "CollatzNonDescentRigidity.ratio_le_iff",
+      "CollatzNonDescentRigidity.ratio_lt_iff",
+      "CollatzNonDescentRigidity.ratio_le_iff_le_of_affine",
+      "CollatzNonDescentRigidity.ratio_lt_iff_lt_of_affine",
+      "CollatzNonDescentRigidity.ratio_eq_iff_eq_of_affine",
+      "CollatzNonDescentRigidity.nonDescent_ratio_le",
+      "CollatzNonDescentRigidity.nonDescent_ratio_lt_iff",
+      "CollatzNonDescentRigidity.nonDescent_ratio_eq_iff",
+      "CollatzNonDescentRigidity.nonDescent_ratio_eq_of_fixed",
+      "CollatzNonDescentRigidity.NonDescentPrefix",
+      "CollatzNonDescentRigidity.nonDescent_two_pow_mul_le",
+      "CollatzNonDescentRigidity.nonDescent_gap_mul_le",
+      "CollatzNonDescentRigidity.nonDescent_gap_mul_le_int",
+      "CollatzNonDescentRigidity.nonDescent_le_correction_div",
+      "CollatzNonDescentRigidity.exists_descent_of_two_mul_le_of_correction_lt",
+      "CollatzNonDescentRigidity.nonDescent_correction_ratio_le",
+      "CollatzNonDescentRigidity.correction_ratio_lt_iff",
+      "CollatzNonDescentRigidity.correction_ratio_lt_of_orbit_lt",
+      "CollatzNonDescentRigidity.correction_ratio_lt_of_nonDescent_ne",
+      "CollatzNonDescentRigidity.correction_ratio_eq_iff",
+      "CollatzNonDescentRigidity.correction_ratio_eq_of_cycle",
+      "CollatzNonDescentRigidity.isPeriodicPt_acceleratedStep_of_cycle",
+      "CollatzNonDescentRigidity.acceleratedOrbit_add_of_cycle",
+      "CollatzNonDescentRigidity.EdgeCases.zero_period_edge_data",
+      "CollatzNonDescentRigidity.EdgeCases.strict_factored_rat_counterexample_k_zero",
+      "CollatzNonDescentRigidity.EdgeCases.zero_start_edge_data",
+      "CollatzNonDescentRigidity.EdgeCases.nonstrict_factored_rat_counterexample_n_zero",
+      "CollatzNonDescentRigidity.EdgeCases.trivial_cycle_edge_data",
+      "CollatzNonDescentRigidity.EdgeCases.trivial_cycle_nonDescent",
+      "CollatzNonDescentRigidity.EdgeCases.strict_factored_rat_counterexample_trivial_cycle",
+      "CollatzNonDescentRigidity.EdgeCases.nonstrict_factored_nat_div_counterexample",
+      "CollatzNonDescentRigidity.EdgeCases.nonstrict_factored_int_div_counterexample",
+      "CollatzNonDescentRigidity.EdgeCases.drop_criterion_needs_strict_correction",
+      "CollatzNonDescentRigidity.EdgeCases.odd_count_alone_does_not_characterize_bound_equality",
+      "CollatzNonDescentRigidity.EdgeCases.all_even_positive_time_correction_edge_data",
+      "CollatzNonDescentRigidity.EdgeCases.truncated_gap_sign_edge_data",
+      "CollatzNonDescentRigidity.Finite.descentSearch",
+      "CollatzNonDescentRigidity.Finite.firstDescent",
+      "CollatzNonDescentRigidity.Finite.orbit_zero",
+      "CollatzNonDescentRigidity.Finite.orbit_succ",
+      "CollatzNonDescentRigidity.Finite.descentSearch_some",
+      "CollatzNonDescentRigidity.Finite.firstDescent_some",
+      "CollatzNonDescentRigidity.Finite.IsFirstDescent",
+      "CollatzNonDescentRigidity.Finite.smallDescentCheck",
+      "CollatzNonDescentRigidity.Finite.smallDescentCheck_sound",
+      "CollatzNonDescentRigidity.Finite.descentChunkCertified",
+      "CollatzNonDescentRigidity.Finite.DescentCertified",
+      "CollatzNonDescentRigidity.Finite.descentChunkCertified_sound",
+      "CollatzNonDescentRigidity.Finite.descentCertified_union",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_000",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_001",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_002",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_003",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_004",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_005",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_006",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_007",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_008",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_009",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_010",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_011",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_012",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_013",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_014",
+      "CollatzNonDescentRigidity.Finite.descent_chunk_015",
+      "CollatzNonDescentRigidity.Finite.firstDescent_27",
+      "CollatzNonDescentRigidity.Finite.isFirstDescent_27",
+      "CollatzNonDescentRigidity.Finite.descent_27_value",
+      "CollatzNonDescentRigidity.Finite.firstDescent_703",
+      "CollatzNonDescentRigidity.Finite.isFirstDescent_703",
+      "CollatzNonDescentRigidity.Finite.descent_703_value",
+      "CollatzNonDescentRigidity.Finite.firstDescent_1407",
+      "CollatzNonDescentRigidity.Finite.isFirstDescent_1407",
+      "CollatzNonDescentRigidity.Finite.descent_1407_value",
+      "CollatzNonDescentRigidity.Finite.descentCertified_3_4093",
+      "CollatzNonDescentRigidity.Finite.smallDescent_below_4096",
+      "CollatzNonDescentRigidity.Finite.exists_descent_below_4096",
+      "CollatzNonDescentRigidity.Finite.firstDescent_maximum_81",
+      "CollatzNonDescentRigidity.Finite.firstDescent_27_not_unique_maximum",
+      "CollatzNonDescentRigidity.Finite.trajectory_27_affine_at_first",
+      "CollatzNonDescentRigidity.Finite.trajectory_27_correction_bound_at_first",
+      "CollatzNonDescentRigidity.Finite.extremal_703_affine_at_first",
+      "CollatzNonDescentRigidity.Finite.extremal_703_correction_bound_at_first",
+      "CollatzNonDescentRigidity.Finite.extremal_1407_affine_at_first",
+      "CollatzNonDescentRigidity.Finite.extremal_1407_correction_bound_at_first",
+      "CollatzNonDescentRigidity.Finite.trajectory_27_affine_numeric",
+      "CollatzNonDescentRigidity.Finite.extremal_703_affine_numeric",
+      "CollatzNonDescentRigidity.Finite.extremal_1407_affine_numeric",
+      "CollatzNonDescentRigidity.Release.n27_not_maximum_of_dropTime",
+      "CollatzNonDescentRigidity.Release.n27_not_unique_maximum_of_dropTime",
+      "CollatzNonDescentRigidity.Release.accelerated_nonDescent_mul_le",
+      "CollatzNonDescentRigidity.Release.accelerated_nonDescent_tsub_mul_le_of_gap",
+      "CollatzNonDescentRigidity.Release.accelerated_nonDescent_sub_mul_le_int",
+      "CollatzNonDescentRigidity.Release.accelerated_nonDescent_le_add_div",
+      "CollatzNonDescentRigidity.Release.accelerated_exists_descent_of_two_mul_le_of_correction_lt",
+      "CollatzNonDescentRigidity.Release.accelerated_nonDescent_ratio_le",
+      "CollatzNonDescentRigidity.Release.accelerated_ratio_lt_iff",
+      "CollatzNonDescentRigidity.Release.accelerated_ratio_eq_iff",
+      "CollatzNonDescentRigidity.Release.accelerated_isPeriodicPt_of_orbit_eq"
+    ],
+    "scope": "STATIC_ONLY_NOT_A_COMPILE",
+    "source": "/workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level17_NonDescentRigidity/work/release/CollatzNonDescentRigidity.lean",
+    "source_sha256": "c2ba27ce6a868d3a80c8faf650a24637d5e85c6bed65b4420a5dbc05e8554bcc"
+  },
+  "unexpected_axiom_reports": []
+}

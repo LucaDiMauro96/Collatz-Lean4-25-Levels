@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "words_exhaustive_through_length": 6,
+  "residue_levels_through": 8,
+  "edge_cases_S0_S1_through_period": 64,
+  "words": 127,
+  "prefix_candidate_checks": 5461,
+  "euler_projection_checks": 769,
+  "periodic_words": 126,
+  "periodic_level_checks": 1134,
+  "periodic_projection_checks": 5670,
+  "integer_affine_fixed_words": 24,
+  "positive_natural_cycle_words": 6,
+  "actual_orbit_identity_checks": 455,
+  "ordinary_binary_bit_checks": 845,
+  "S0_cases": 65,
+  "S1_cases": 2080,
+  "positive_S1_witnesses": [
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      1
+    ]
+  ],
+  "zero_period_checks": 1,
+  "ZMod1_checks": 127
+}

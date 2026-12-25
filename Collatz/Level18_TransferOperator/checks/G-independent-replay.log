@@ -1,0 +1,19 @@
+INDEPENDENT VERIFY PASS
+Algorithms: forward-image incidence matrices; integer-numerator powers; recursive orbit odds; high-bit masks.
+forward_image_cases=254
+integer_projection_basis_cases=127
+independent_dense_duality_cases=7
+parity_cases=127; totals=[0, 1, 4, 12, 32, 80, 192]
+support_cases=120
+noncontraction_K4_K6=PASS (l1,l2,linf ratio exactly 1)
+elapsed_seconds=0.006148
+python_maxrss_kib_linux=18152
+lean_invoked=false; lean_status=OPEN_UNMEASURED
+hashes:
+6a21afe53ae8d46d043ee0c9a173c28e5f0578037b38a4ae32ca3d126fbe90c0  audit.py
+4a932b75afa051f9107cae7cb182b48569f36b2d38db0fc3f8a765741fbfbfcc  audit_data.json
+186c4da1bf1074d90733ab7fd0b72fcb8e8e84cf90cae6a1b56e2fbc8623fe7f  parity_words.csv
+bcd9fb3448cffad5a2debc49ca4435e6824349cd917bb3be9b0d1733fba4e90b  preimages.csv
+cc739d1b99c4cdaea2f44efbdc1227ac4e3eba74a51be7b617c826cbfdd103fc  support.csv
+ffa7e6e4a6721d0134f66d1edcf02db5c4be56eb5d80fca1cbf9f0bdf6101f55  verify_independent.py
+

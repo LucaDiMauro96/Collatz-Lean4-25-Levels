@@ -1,0 +1,4 @@
+PROVED #25. The argument was checked by: lean, model.
+  lean: PASS: modulo riassemblato, build completa 8731 job e audit reale 338/338 solo assiomi standard
+  compute: PASS: ricalcolo indipendente completo e valori 505→758 con size 9→10 confermano il refuto
+  model: PASS: revisione indipendente e replay 338/338 della patch; nessun gap

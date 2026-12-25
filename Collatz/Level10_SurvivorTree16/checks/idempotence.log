@@ -1,0 +1,2 @@
+PASS assemble_release.py byte-idempotent: f5957e827a9a77961ea0d93e8869f74dba06ae3bf90f4158052dc27cc8a4f186
+PASS update_checksums.py byte-idempotent: a1da2e4f583d053a37c2cb13f950a3e0d8f646bc76305c35164aea5516b94c6d

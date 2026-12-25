@@ -1,0 +1,12 @@
+{
+  "all_standard": true,
+  "allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bad": [],
+  "reports_with_axioms": 210,
+  "reports_without_axioms": 2,
+  "total_reports": 212
+}

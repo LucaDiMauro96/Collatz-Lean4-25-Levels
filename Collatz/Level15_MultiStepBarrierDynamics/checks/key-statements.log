@@ -1,0 +1,68 @@
+CollatzBarrierDynamics.bitIslands_div_two {n : ℕ} (hn : Even n) :
+  CollatzBarrierDynamics.bitIslands (n / 2) + n / 2 % 2 = CollatzBarrierDynamics.bitIslands n
+CollatzBarrierDynamics.barrierPotential_div_two {n : ℕ} (hn : Even n) (hpos : n / 2 ≠ 0) :
+  CollatzBarrierDynamics.barrierPotential (n / 2) + 1 + n / 2 % 2 = CollatzBarrierDynamics.barrierPotential n
+CollatzBarrierDynamics.barrierPotential_div_two_pow {n e : ℕ} (he : 1 ≤ e) (hdvd : 2 ^ e ∣ n) (hm : n / 2 ^ e ≠ 0) :
+  CollatzBarrierDynamics.barrierPotential (n / 2 ^ e) + e + n / 2 ^ e % 2 = CollatzBarrierDynamics.barrierPotential n
+CollatzBarrierDynamics.barrierPotential_div_two_pow_uncorrected_iff {n e : ℕ} (he : 1 ≤ e) (hdvd : 2 ^ e ∣ n)
+  (hm : n / 2 ^ e ≠ 0) :
+  CollatzBarrierDynamics.barrierPotential (n / 2 ^ e) + e = CollatzBarrierDynamics.barrierPotential n ↔
+    n / 2 ^ e % 2 = 0
+CollatzBarrierDynamics.bitIslands_odd_run {r m : ℕ} (hr : 1 ≤ r) (hm : Odd m) :
+  CollatzBarrierDynamics.bitIslands (2 ^ r * m - 1) = CollatzBarrierDynamics.bitIslands (m - 1) + 1
+CollatzBarrierDynamics.barrierPotential_odd_run {r m : ℕ} (hr : 1 ≤ r) (hm : Odd m) :
+  CollatzBarrierDynamics.barrierPotential (2 ^ r * m - 1) = CollatzBarrierDynamics.barrierPotential (m - 1) + 2 * r + 1
+CollatzBarrierDynamics.acceleratedOrbit_odd_then_even (r e m : ℕ) (hdiv : 2 ^ e ∣ 3 ^ r * m - 1) :
+  CollatzBarrierDynamics.acceleratedOrbit (2 ^ r * m - 1) (r + e) = (3 ^ r * m - 1) / 2 ^ e
+CollatzBarrierDynamics.block_potential_corrected {r m e : ℕ} (hr : 1 ≤ r) (hm : Odd m) (he : 1 ≤ e)
+  (hdvd : 2 ^ e ∣ 3 ^ r * m - 1) :
+  CollatzBarrierDynamics.barrierPotential ((3 ^ r * m - 1) / 2 ^ e) + e + (3 ^ r * m - 1) / 2 ^ e % 2 =
+    CollatzBarrierDynamics.barrierPotential (3 ^ r * m - 1)
+CollatzBarrierDynamics.blockPotentialChange_eq {r e m : ℕ} (hr : 1 ≤ r) (he : 1 ≤ e) (hm : Odd m)
+  (hdiv : 2 ^ e ∣ 3 ^ r * m - 1) :
+  CollatzBarrierDynamics.blockPotentialChange r e m = CollatzBarrierDynamics.blockPotentialDifferenceFormula r e m
+CollatzBarrierDynamics.blockPotentialChange_sign {r e m : ℕ} (hr : 1 ≤ r) (he : 1 ≤ e) (hm : Odd m)
+  (hdiv : 2 ^ e ∣ 3 ^ r * m - 1) :
+  have n := 3 ^ r * m - 1;
+  have threshold := 2 * ↑r + ↑e + 1 + ↑(n / 2 ^ e % 2);
+  have change := ↑(CollatzBarrierDynamics.barrierPotential n) - ↑(CollatzBarrierDynamics.barrierPotential (m - 1));
+  (0 < CollatzBarrierDynamics.blockPotentialChange r e m ↔ threshold < change) ∧
+    (CollatzBarrierDynamics.blockPotentialChange r e m = 0 ↔ threshold = change) ∧
+      (CollatzBarrierDynamics.blockPotentialChange r e m < 0 ↔ change < threshold)
+CollatzBarrierDynamics.smallBlock_residue_all_potential_signs {r e : ℕ} (hr0 : 1 ≤ r) (hr : r ≤ 4) (he0 : 1 ≤ e)
+  (he : e ≤ 4) :
+  have md := CollatzBarrierDynamics.smallBlockDropWitness r e;
+  have mz := CollatzBarrierDynamics.smallBlockZeroWitness r e;
+  have mg := CollatzBarrierDynamics.smallBlockGrowthWitness r e;
+  Odd md ∧
+    Odd mz ∧
+      Odd mg ∧
+        md % 2 ^ e = CollatzBarrierDynamics.smallBlockResidue r e ∧
+          mz % 2 ^ e = CollatzBarrierDynamics.smallBlockResidue r e ∧
+            mg % 2 ^ e = CollatzBarrierDynamics.smallBlockResidue r e ∧
+              CollatzBarrierDynamics.blockPotentialChange r e md < 0 ∧
+                CollatzBarrierDynamics.blockPotentialChange r e mz = 0 ∧
+                  0 < CollatzBarrierDynamics.blockPotentialChange r e mg
+CollatzBarrierDynamics.hasDoubleZeroAt_div_two (n p : ℕ) :
+  CollatzBarrierDynamics.hasDoubleZeroAt (n / 2) p ↔ CollatzBarrierDynamics.hasDoubleZeroAt n (p + 1)
+CollatzBarrierDynamics.mod_eight_eq_zero_iff (n : ℕ) :
+  n % 8 = 0 ↔ CollatzBarrierDynamics.hasDoubleZeroAt n 0 ∧ CollatzBarrierDynamics.hasDoubleZeroAt n 1
+CollatzBarrierDynamics.finite_c13 (n : ℕ) : n ∈ Finset.Icc 3 65535 → CollatzBarrierDynamics.DropWithin 13 n
+CollatzBarrierDynamics.finite_c13_isLeast {c : ℕ}
+  (hc : ∀ n ∈ Finset.Icc 3 65535, CollatzBarrierDynamics.DropWithin c n) : 13 ≤ c
+CollatzBarrierDynamics.collatzConjectures_of_boundedBarrierPotentialDrop (c : ℕ) (hc : 1 ≤ c)
+  (h : CollatzBarrierDynamics.BoundedBarrierPotentialDrop c) :
+  CollatzBarrierDynamics.AcceleratedCollatzConjecture ∧ CollatzBarrierDynamics.StandardCollatzConjecture
+CollatzBarrierDynamics.collatzConjectures_of_bitPotentialDrift
+  (h : CollatzBarrierDynamics.BitPotentialDriftHypothesis) :
+  CollatzBarrierDynamics.AcceleratedCollatzConjecture ∧ CollatzBarrierDynamics.StandardCollatzConjecture
+CollatzBarrierDynamics.barrier_drop_same_time_weighted_counterexample :
+  CollatzBarrierDynamics.barrierPotential (CollatzBarrierDynamics.acceleratedOrbit 27 3) <
+      CollatzBarrierDynamics.barrierPotential 27 ∧
+    ∀ (α β : ℕ),
+      1 ≤ β →
+        ¬CollatzBarrierDynamics.bitPotential α β (CollatzBarrierDynamics.acceleratedOrbit 27 3) <
+            CollatzBarrierDynamics.bitPotential α β 27
+CollatzBarrierDynamics.literal_core_objective_refuted :
+  ¬(CollatzBarrierDynamics.RequestedEvenIslandInvariance ∧
+      CollatzBarrierDynamics.RequestedOddRunPlusTwo ∧ CollatzBarrierDynamics.RequestedC12)

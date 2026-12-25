@@ -1,0 +1,4 @@
+REFUTED #8. The argument was checked by: lean, model.
+  lean: PASS: build diretta e Lake, 212 rapporti standard, 31 controlli pubblici e audit statico; identità refutata e mixing certificato
+  compute: PASS: cinque ricalcoli esterni e controllo di release, inclusa la correzione della convenzione trasposta e i testimoni al tempo K-1
+  model: PASS: audit indipendente dello swarm su componenti, semantica, controesempi e scope; nessun gap nella formulazione corretta

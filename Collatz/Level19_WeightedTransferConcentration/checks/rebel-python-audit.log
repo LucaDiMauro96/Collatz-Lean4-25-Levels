@@ -1,0 +1,173 @@
+{
+  "diagnostics_not_proof": {
+    "2": {
+      "corrected_density_ratio": 0.9686401757476464,
+      "prompt_unnormalised_ratio": 1.9372803514952928
+    },
+    "3/2": {
+      "corrected_density_ratio": 0.9678516578939018,
+      "prompt_unnormalised_ratio": 1.9357033157878036
+    }
+  },
+  "exact_eighth_power_certificates": {
+    "2": {
+      "block_ratio": "6561/8192",
+      "rate_eighth": "5352009260481/6553600000000",
+      "rate_minus_block_ratio": "103209260481/6553600000000"
+    },
+    "3/2": {
+      "block_ratio": "390625/497664",
+      "rate_eighth": "5352009260481/6553600000000",
+      "rate_minus_block_ratio": "50538250296883/1592524800000000"
+    }
+  },
+  "exact_range": "k=0..6; lambda in {1,3/2,2}",
+  "refutations": [
+    "The prompt's (1+lambda)/lambda^theta<1 fails for lambda=3/2 and lambda=2 (indeed for every lambda>=1).",
+    "For density, use (1+lambda)/(2*lambda^theta); at lambda=1 this equals 1, so that Chernoff route is non-strict.",
+    "RebelCount itself is independent of lambda; lambda=1 refutes strictness of the estimating factor, not a separately lambda-indexed density."
+  ],
+  "rows": [
+    {
+      "chernoff": {
+        "1": "1<=1",
+        "2": "1<=1",
+        "3/2": "1<=1"
+      },
+      "density": "1",
+      "k": 0,
+      "min_odds": 0,
+      "rate_bound": "1",
+      "rebel_count": 1,
+      "rebel_residues": [
+        0
+      ]
+    },
+    {
+      "chernoff": {
+        "1": "1<=2",
+        "2": "2<=3",
+        "3/2": "3/2<=5/2"
+      },
+      "density": "1/2",
+      "k": 1,
+      "min_odds": 1,
+      "rate_bound": "39/40",
+      "rebel_count": 1,
+      "rebel_residues": [
+        1
+      ]
+    },
+    {
+      "chernoff": {
+        "1": "1<=4",
+        "2": "4<=9",
+        "3/2": "9/4<=25/4"
+      },
+      "density": "1/4",
+      "k": 2,
+      "min_odds": 2,
+      "rate_bound": "1521/1600",
+      "rebel_count": 1,
+      "rebel_residues": [
+        3
+      ]
+    },
+    {
+      "chernoff": {
+        "1": "4<=8",
+        "2": "16<=27",
+        "3/2": "9<=125/8"
+      },
+      "density": "1/2",
+      "k": 3,
+      "min_odds": 2,
+      "rate_bound": "59319/64000",
+      "rebel_count": 4,
+      "rebel_residues": [
+        1,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "chernoff": {
+        "1": "5<=16",
+        "2": "40<=81",
+        "3/2": "135/8<=625/16"
+      },
+      "density": "5/16",
+      "k": 4,
+      "min_odds": 3,
+      "rate_bound": "2313441/2560000",
+      "rebel_count": 5,
+      "rebel_residues": [
+        7,
+        9,
+        11,
+        14,
+        15
+      ]
+    },
+    {
+      "chernoff": {
+        "1": "6<=32",
+        "2": "96<=243",
+        "3/2": "243/8<=3125/32"
+      },
+      "density": "3/16",
+      "k": 5,
+      "min_odds": 4,
+      "rate_bound": "90224199/102400000",
+      "rebel_count": 6,
+      "rebel_residues": [
+        7,
+        9,
+        15,
+        27,
+        30,
+        31
+      ]
+    },
+    {
+      "chernoff": {
+        "1": "22<=64",
+        "2": "352<=729",
+        "3/2": "891/8<=15625/64"
+      },
+      "density": "11/32",
+      "k": 6,
+      "min_odds": 4,
+      "rate_bound": "3518743761/4096000000",
+      "rebel_count": 22,
+      "rebel_residues": [
+        7,
+        9,
+        14,
+        15,
+        18,
+        19,
+        27,
+        30,
+        31,
+        33,
+        39,
+        41,
+        43,
+        47,
+        54,
+        55,
+        57,
+        59,
+        60,
+        61,
+        62,
+        63
+      ]
+    }
+  ],
+  "status": "PASS",
+  "threshold_comparison": "5*k <= 8*minOddsForGrowth(k)",
+  "uniform_rate": "39/40"
+}

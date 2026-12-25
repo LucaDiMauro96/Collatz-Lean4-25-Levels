@@ -1,0 +1,45 @@
+'CollatzNonDescentRigidity.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.correctionSummand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.OddSuffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.acceleratedOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleOdds_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleOdds_succ_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleOdds_succ_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection_succ_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection_succ_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.two_mul_acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.two_mul_acceleratedStep_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.two_pow_mul_orbit_eq_three_pow_mul_add_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzNonDescentRigidity.cycleOdds_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleOdds_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection_eq_zero_of_cycleOdds_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection_pos_of_cycleOdds_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection_pos_iff_cycleOdds_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzNonDescentRigidity.correctionSummand_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection_scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection_add_two_pow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleOdds_eq_zero_of_all_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection_scaled_bound_eq_of_oddSuffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection_add_two_pow_eq_of_oddSuffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzNonDescentRigidity.cycleCorrection_bound_eq_of_oddSuffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

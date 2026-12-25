@@ -1,0 +1,66 @@
+{
+  "source": "Collatz/Level10_SurvivorTree16/CollatzSurvivorTree16.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": [],
+  "public_declarations": 548,
+  "private_declarations": 0,
+  "apostrophe_declarations": [
+    "CollatzSurvivorTree16.acceleratedOrbit_succ'",
+    "Collatz.Level10.SurvivorTree16.Audit.hierarchy_counterexample'"
+  ],
+  "attributed_declarations": [
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleCorrection_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedOrbit_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.cycleCorrection_zero",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ],
+  "standalone_attribute_commands": []
+}

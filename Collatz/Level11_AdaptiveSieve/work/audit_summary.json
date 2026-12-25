@@ -1,0 +1,59 @@
+{
+  "tree16_parent_count": 4127,
+  "tree24_count": 559690,
+  "tree24_density_percent": 3.336012363433838,
+  "below_three_percent": false,
+  "parent_first_block_histogram": {
+    "12": 1302,
+    "11": 2184,
+    "13": 504,
+    "14": 120,
+    "15": 16,
+    "16": 1
+  },
+  "parent_contribution_histogram": {
+    "11": 203112,
+    "12": 212226,
+    "13": 110376,
+    "14": 29640,
+    "15": 4080,
+    "16": 256
+  },
+  "sharp_uniform_cutoff": 3019,
+  "coarse_cutoff": 116308,
+  "sharp_joint_prefix_cutoff": 130,
+  "joint_stage_cutoffs": {
+    "16": [
+      75,
+      121084,
+      10,
+      481700,
+      6487
+    ],
+    "24": [
+      65,
+      7676156,
+      15,
+      155516588,
+      2428309
+    ]
+  },
+  "joint_small_descent_max_time": 59,
+  "extremal_residue": 16776704,
+  "extremal_correction": 7329863168,
+  "extremal_gap": 2428309,
+  "least_global_cutoff24": 3,
+  "good_non_descents24": [
+    0,
+    1,
+    2
+  ],
+  "small_descent_cases": 3016,
+  "small_descent_max": {
+    "time": 81,
+    "input": 1407
+  },
+  "mersenne_and_adaptive_checks": "PASS",
+  "bit_balance_checks": "PASS",
+  "status": "PASS"
+}

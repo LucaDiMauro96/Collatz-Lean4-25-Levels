@@ -1,0 +1,125 @@
+{
+  "assertions_checked": 890455,
+  "counterexamples": [
+    {
+      "gaussCanonicalResidue": 0,
+      "k": 3,
+      "n": 8,
+      "n_mod_2_pow_k": 0,
+      "parityWord": [
+        false,
+        false,
+        false
+      ],
+      "shows": "R(parityWord n k)=n is false without n<2**k; modulo form holds"
+    },
+    {
+      "k": 3,
+      "m": 8,
+      "m_mod_2_pow_k": 0,
+      "n": 0,
+      "n_mod_2_pow_k": 0,
+      "parityWord_m": [
+        false,
+        false,
+        false
+      ],
+      "parityWord_n": [
+        false,
+        false,
+        false
+      ],
+      "shows": "parity words agree although n\u2260m; injectivity needs residues below 2**k"
+    }
+  ],
+  "double_block_examples": [
+    {
+      "R": 0,
+      "k": 0,
+      "n": 0,
+      "orbit_n_k_mod_2_pow_k": 0,
+      "w": []
+    },
+    {
+      "R": 0,
+      "k": 0,
+      "n": 1,
+      "orbit_n_k_mod_2_pow_k": 0,
+      "w": []
+    },
+    {
+      "R": 0,
+      "k": 0,
+      "n": 2,
+      "orbit_n_k_mod_2_pow_k": 0,
+      "w": []
+    },
+    {
+      "R": 0,
+      "k": 0,
+      "n": 3,
+      "orbit_n_k_mod_2_pow_k": 0,
+      "w": []
+    },
+    {
+      "R": 0,
+      "k": 1,
+      "n": 0,
+      "orbit_n_k_mod_2_pow_k": 0,
+      "w": [
+        false
+      ]
+    },
+    {
+      "R": 0,
+      "k": 1,
+      "n": 4,
+      "orbit_n_k_mod_2_pow_k": 0,
+      "w": [
+        false
+      ]
+    },
+    {
+      "R": 1,
+      "k": 1,
+      "n": 3,
+      "orbit_n_k_mod_2_pow_k": 1,
+      "w": [
+        true
+      ]
+    },
+    {
+      "R": 1,
+      "k": 1,
+      "n": 7,
+      "orbit_n_k_mod_2_pow_k": 1,
+      "w": [
+        true
+      ]
+    }
+  ],
+  "model": "exact Python integers; independent modular-inverse implementation",
+  "ranges": {
+    "affine_and_modulo": "0<=k<=12, 0<=n<=256",
+    "arbitrary_words": "0<=k<=8, q=0,1,2,3",
+    "pairwise_congruence": "0<=k<=8, 0<=n,m<=3*2**k",
+    "splitting": "all j<=k in the arbitrary-word range"
+  },
+  "status": "PASS",
+  "transport_example": [
+    {
+      "R": 5,
+      "k": 3,
+      "n": 21,
+      "orbit_R_k": 2,
+      "orbit_n_k": 8,
+      "q": 2,
+      "three_pow_odds": 3,
+      "w": [
+        true,
+        false,
+        false
+      ]
+    }
+  ]
+}

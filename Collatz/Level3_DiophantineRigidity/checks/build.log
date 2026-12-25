@@ -1,0 +1,196 @@
+'CollatzDiophantineRigidity.acceleratedOrbit_zero' does not depend on any axioms
+'CollatzDiophantineRigidity.acceleratedOrbit_succ' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrectionZ_zero' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleCorrectionZ_succ_of_even' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleCorrectionZ_succ_of_odd' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleOdds_zero' does not depend on any axioms
+'CollatzDiophantineRigidity.cycleOdds_succ_of_even' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleOdds_succ_of_odd' depends on axioms: [propext]
+'CollatzDiophantineRigidity.two_pow_mul_orbit_eq_three_pow_mul_add_correctionZ' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrection_zero' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleCorrection_succ_of_even' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleCorrection_succ_of_odd' depends on axioms: [propext]
+'CollatzDiophantineRigidity.natCast_cycleCorrection' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleCorrectionZ_nonneg' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleOdds_le' depends on axioms: [propext]
+'CollatzDiophantineRigidity.acceleratedStep_pos' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.acceleratedOrbit_pos' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrectionZ_eq_zero_of_cycleOdds_eq_zero' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrection_eq_zero_of_cycleOdds_eq_zero' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycle_eq_addZ' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycle_eq_subZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycle_eq_add' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycle_eq_sub' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycle_eq_add_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycle_eq_sub_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.three_pow_le_two_pow_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrection_pos_iff_gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycle_exp_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycle_log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycleOdds_pos_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.zero_time_closed_and_cycleOdds_zero' does not depend on any axioms
+'CollatzDiophantineRigidity.zero_orbit_closed_and_cycleOdds_zero' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.acceleratedStep_castZ_of_even' depends on axioms: [propext]
+'CollatzDiophantineRigidity.acceleratedStep_castZ_of_odd' depends on axioms: [propext]
+'CollatzDiophantineRigidity.two_mul_acceleratedStep_castZ_of_even' depends on axioms: [propext]
+'CollatzDiophantineRigidity.two_mul_acceleratedStep_castZ_of_odd' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.trivial_cycle_one_odd_step_at_zero' depends on axioms: [propext]
+'CollatzDiophantineRigidity.trivial_cycle_two_odd_step_at_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.trivial_cycle_from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.trivial_cycle_from_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrection_pos_of_cycleOdds_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrection_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.exists_correction_eq_two_pow_of_cycleOdds_eq_one' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.single_odd_cycle_classify' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.single_odd_cycle_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.single_odd_cycle_eq_one_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.diophantineLambda_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycle_le_correction_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrection_scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycle_le_sharp_correction_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.LogReduction.cycle_log_gap_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.LogReduction.cycle_log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.LogReduction.cycle_scaled_log_gap_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.LogReduction.two_div_three_lt_log_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.LogReduction.one_lt_log_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.LogReduction.four_div_three_lt_log_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.LogReduction.naive_log_lt_div_three_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.LogReduction.zero_period_cycle_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Modal.dyadicBlock_eq_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Modal.card_dyadicBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Modal.one_le_of_mem_dyadicBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Modal.lower_le_of_mem_dyadicBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Modal.boxQuantDyadic_of_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Modal.boxQuantDyadic_of_boxPointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Modal.boxAsDyadic_of_boxPointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Modal.boxQuantDyadic_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Modal.boxAsDyadic_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Modal.boxAsDyadic_of_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Modal.boxAsDyadic_exists_of_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Modal.exists_mem_of_boxQuantDyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Modal.eventually_exists_mem_of_boxAsDyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Modal.boxPointwise_of_boxAsDyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Modal.boxQuantDyadic_good_add_bad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Modal.boxPointwise_of_boxAsDyadic_of_failureDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Modal.ne_two_of_mem_dyadicBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Modal.boxAsDyadic_ne_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Modal.not_boxPointwise_ne_two' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.Modal.exists_boxAsDyadic_not_boxPointwise_of_noDivergentOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Modal.not_universal_boxPointwise_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.iterate_pos' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.Conditional.exists_lt_iterate_eq_of_boundedOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.boundedOrbit_meets_positive_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.reachesOne_of_boundedOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.boundedOrbit_of_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.boundedOrbit_of_reaches_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.acceleratedStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Conditional.acceleratedStep_one' depends on axioms: [propext]
+'CollatzDiophantineRigidity.Conditional.acceleratedStep_two' depends on axioms: [propext]
+'CollatzDiophantineRigidity.Conditional.positivePeriodicPoint_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.positivePeriodicPoint_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.accelerated_one_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.boundedOrbit_of_reachesOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.reachesOne_of_noDivergentOrbitHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.noDivergent_iff_reachesOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.cycleEquation_one' depends on axioms: [propext]
+'CollatzDiophantineRigidity.Conditional.cycleEquation_two' depends on axioms: [propext]
+'CollatzDiophantineRigidity.Conditional.pow_two_lt_of_cycleEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.cycleEquation_k_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Conditional.log_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Conditional.log_three_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Conditional.logGap_eq_log_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.Conditional.logGap_pos_of_cycleEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.logGap_lt_of_cycleEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.baker_rigidity_of_cycleEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.baker_upper_bound_of_cycleEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.no_cycleEquation_of_baker_of_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.onlyTrivialPositiveCycles_of_baker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.reachesOne_of_noDivergent_and_baker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.cycleEquation_scaled' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.Conditional.baker_incompatible_with_universal_nontrivial_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.Conditional.cycleEquation_with_correction_two' depends on axioms: [propext]
+'CollatzDiophantineRigidity.boxAsDyadic_of_boxPointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.boxPointwise_of_boxAsDyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.no_nontrivial_cycle_of_diophantine_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.collatz_global_convergence_of_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

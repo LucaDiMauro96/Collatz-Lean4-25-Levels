@@ -1,0 +1,70 @@
+{
+  "duplicates_with_direction_A": [
+    "acceleratedStep",
+    "acceleratedOrbit",
+    "cycleOdds",
+    "acceleratedOrbit_zero",
+    "acceleratedOrbit_succ",
+    "cycleOdds_zero",
+    "cycleOdds_le",
+    "two_mul_acceleratedStep_of_even",
+    "two_mul_acceleratedStep_of_odd"
+  ],
+  "format": 1,
+  "header": {
+    "imports": [
+      "Mathlib"
+    ],
+    "options": [
+      "warningAsError true",
+      "autoImplicit false"
+    ]
+  },
+  "integration_note": "Retain each duplicate once. A and the local base use the same Even-branch cycleOdds recursion and the same odd-step doubling signature `(h : Odd n)`.",
+  "namespace": "CollatzNonDescentRigidity",
+  "ordered_local_fragments": [
+    {
+      "namespace_balanced": true,
+      "path": "OrbitWordInfrastructure.fragment.lean",
+      "role": "canonical orbit/parity/list base and elementary lemmas"
+    },
+    {
+      "namespace_balanced": true,
+      "path": "WordCorrectionGlue.fragment.lean",
+      "requires_from_direction_A": [
+        "cycleCorrection"
+      ],
+      "requires_from_local_base": [
+        "acceleratedOrbit",
+        "cycleOdds",
+        "parityBit",
+        "parityVector",
+        "parityWord",
+        "parityWord_succ",
+        "parityWord_length",
+        "cycleOdds_eq_count_true"
+      ],
+      "role": "word-only affine data and shared-word invariance"
+    }
+  ],
+  "sha256": {
+    "OrbitWordInfrastructure.fragment.lean": "c56f6b35337cfff8c7c1e6f9aca9686bfc5537fdc72a9a60dd0c668f8fd66bd6",
+    "OrbitWordInfrastructure.lean": "c7d56b55f8935ff89dda577034513cd0da8f5b4ddc758e216871ca5588178548",
+    "WordCorrectionGlue.fragment.lean": "b7f2dfd23bb3c08fc64d6eb9b5a811e1e28d76b96d1f630d45b4814927e06ed2",
+    "audit_infrastructure.json": "bd30ff836be7917b7f24ca2dbe8cd45b3e4dbb005b199216defef2c11af3256d",
+    "audit_infrastructure.py": "259e970196eff44d556b4cd503205675ac566732b686137bdc42ae9e2a4c15c1",
+    "audit_word_glue.json": "da09f60d633f221390fa5b0f1ea518943bb06c688684ba4a454b00d906d42d7e",
+    "audit_word_glue.py": "e8ab7425fc80cf2a5be7bbeb7565e80398f4c5610baa9c86d5085d79e5514712",
+    "package_infrastructure.py": "8cdbbb74b6e001babba422dacf7f547bc5ab56769cd4dca497509840f9796f1d"
+  },
+  "verification": {
+    "kernel_elaboration": "pending coordinator; no success claim",
+    "lean_or_lake_invoked": false,
+    "python_commands": [
+      "python3 audit_infrastructure.py",
+      "python3 audit_word_glue.py",
+      "python3 package_infrastructure.py"
+    ],
+    "resource_measurement": "not performed; no RSS claim"
+  }
+}

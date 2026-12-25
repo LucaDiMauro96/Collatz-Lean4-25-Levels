@@ -1,0 +1,52 @@
+{
+  "abstract_band_audit": {
+    "compensation_band_checks": 360,
+    "even_tail_band_checks_including_m_zero": 429,
+    "first_positive_even_tail": {
+      "C": 257039280578560,
+      "L": 13,
+      "S": 22,
+      "k": 35,
+      "m": 1,
+      "n": 4097
+    },
+    "positive_even_tail_band_checks": 69,
+    "ranges": {
+      "L": [
+        13,
+        14
+      ],
+      "k": [
+        1,
+        40
+      ],
+      "m": [
+        0,
+        4
+      ]
+    }
+  },
+  "actual_orbit_audit": {
+    "affine_and_cap_checks": 896,
+    "euler_drop_checks": 2006,
+    "even_tail_freeze_checks": 1113,
+    "first_euler_drop": {
+      "C": 1,
+      "S": 1,
+      "k": 2,
+      "n": 4097,
+      "orbit": 3073
+    }
+  },
+  "declarations": [
+    "uniform_euler_drop_criterion",
+    "minimalCounterexample_euler_contradiction",
+    "uniform_large_n_compensation_band",
+    "uniform_large_n_compensation_band_even_tail"
+  ],
+  "scope": "Exact finite arithmetic and source audits; not a Lean compilation.",
+  "source": "UniformEulerD.inc.lean",
+  "source_sha256": "22a227120dcb1dd8623552f05ec5843b42d3e859dcddd03a291aa18812da4497",
+  "static_audit": "pass",
+  "status": "pass"
+}

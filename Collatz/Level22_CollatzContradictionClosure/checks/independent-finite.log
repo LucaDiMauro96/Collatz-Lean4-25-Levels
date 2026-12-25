@@ -1,0 +1,61 @@
+{
+  "output": "Collatz/Level22_CollatzContradictionClosure/checks/independent-finite.json",
+  "shell_entries": 78,
+  "safe_uniform_bound": 150,
+  "maximizers": [
+    3711
+  ],
+  "thresholds": {
+    "2": {
+      "counts_for_k_from_L_to_12": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_at_k_eq_L": true,
+      "all_entries_nonzero": false,
+      "no_vanishing_cutoff_le_12": false
+    },
+    "3": {
+      "counts_for_k_from_L_to_12": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_at_k_eq_L": true,
+      "all_entries_nonzero": false,
+      "no_vanishing_cutoff_le_12": false
+    },
+    "4": {
+      "counts_for_k_from_L_to_12": [
+        4,
+        2,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero_at_k_eq_L": true,
+      "all_entries_nonzero": false,
+      "no_vanishing_cutoff_le_12": false
+    }
+  }
+}

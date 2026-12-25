@@ -1,0 +1,4 @@
+wrote /workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level24_CyclotomicGaussEulerAssault/work/AssemblyReplay.lean (164006 bytes)
+OK: AssemblyReplay.lean, installed module and IntegrationFull.lean are byte-identical
+OK: /workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level24_CyclotomicGaussEulerAssault/CollatzGaussEulerAssault.lean is byte-identical to the assembled source
+OK: /workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level24_CyclotomicGaussEulerAssault/work/IntegrationFull.lean is byte-identical to the assembled source

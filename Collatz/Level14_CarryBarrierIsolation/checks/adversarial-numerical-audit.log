@@ -1,0 +1,368 @@
+{
+  "basicCandidates": {
+    "bitIslands": {
+      "failures": 13,
+      "firstFailures": [
+        3,
+        7,
+        15,
+        31,
+        63,
+        127,
+        255,
+        511,
+        1023,
+        2047,
+        4095,
+        8191,
+        16383
+      ],
+      "witnesses": [
+        {
+          "bound": 30,
+          "initial": 1,
+          "min": 1,
+          "n": 3
+        },
+        {
+          "bound": 45,
+          "initial": 1,
+          "min": 1,
+          "n": 7
+        },
+        {
+          "bound": 60,
+          "initial": 1,
+          "min": 1,
+          "n": 15
+        },
+        {
+          "bound": 75,
+          "initial": 1,
+          "min": 1,
+          "n": 31
+        },
+        {
+          "bound": 90,
+          "initial": 1,
+          "min": 1,
+          "n": 63
+        },
+        {
+          "bound": 105,
+          "initial": 1,
+          "min": 1,
+          "n": 127
+        },
+        {
+          "bound": 120,
+          "initial": 1,
+          "min": 1,
+          "n": 255
+        },
+        {
+          "bound": 135,
+          "initial": 1,
+          "min": 1,
+          "n": 511
+        },
+        {
+          "bound": 150,
+          "initial": 1,
+          "min": 1,
+          "n": 1023
+        },
+        {
+          "bound": 165,
+          "initial": 1,
+          "min": 1,
+          "n": 2047
+        },
+        {
+          "bound": 180,
+          "initial": 1,
+          "min": 1,
+          "n": 4095
+        },
+        {
+          "bound": 195,
+          "initial": 1,
+          "min": 1,
+          "n": 8191
+        },
+        {
+          "bound": 210,
+          "initial": 1,
+          "min": 1,
+          "n": 16383
+        }
+      ]
+    },
+    "popCount": {
+      "failures": 12,
+      "firstFailures": [
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "witnesses": [
+        {
+          "bound": 45,
+          "initial": 1,
+          "min": 1,
+          "n": 4
+        },
+        {
+          "bound": 60,
+          "initial": 1,
+          "min": 1,
+          "n": 8
+        },
+        {
+          "bound": 75,
+          "initial": 1,
+          "min": 1,
+          "n": 16
+        },
+        {
+          "bound": 90,
+          "initial": 1,
+          "min": 1,
+          "n": 32
+        },
+        {
+          "bound": 105,
+          "initial": 1,
+          "min": 1,
+          "n": 64
+        },
+        {
+          "bound": 120,
+          "initial": 1,
+          "min": 1,
+          "n": 128
+        },
+        {
+          "bound": 135,
+          "initial": 1,
+          "min": 1,
+          "n": 256
+        },
+        {
+          "bound": 150,
+          "initial": 1,
+          "min": 1,
+          "n": 512
+        },
+        {
+          "bound": 165,
+          "initial": 1,
+          "min": 1,
+          "n": 1024
+        },
+        {
+          "bound": 180,
+          "initial": 1,
+          "min": 1,
+          "n": 2048
+        },
+        {
+          "bound": 195,
+          "initial": 1,
+          "min": 1,
+          "n": 4096
+        },
+        {
+          "bound": 210,
+          "initial": 1,
+          "min": 1,
+          "n": 8192
+        }
+      ]
+    },
+    "popCount_bitIslands": {
+      "failures": 0,
+      "firstFailures": [],
+      "witnesses": []
+    },
+    "size": {
+      "failures": 0,
+      "firstFailures": [],
+      "witnesses": []
+    },
+    "size_bitIslands": {
+      "failures": 0,
+      "firstFailures": [],
+      "witnesses": []
+    },
+    "size_bitIslands_popCount": {
+      "failures": 0,
+      "firstFailures": [],
+      "witnesses": []
+    },
+    "size_popCount": {
+      "failures": 0,
+      "firstFailures": [],
+      "witnesses": []
+    },
+    "size_popCount_bitIslands": {
+      "failures": 0,
+      "firstFailures": [],
+      "witnesses": []
+    },
+    "value": {
+      "failures": 0,
+      "firstFailures": [],
+      "witnesses": []
+    }
+  },
+  "cut": {
+    "badCarry": [],
+    "badCut": [],
+    "badHigh": [],
+    "checkedCuts": 24655
+  },
+  "transitions": {
+    "counterexamples": [],
+    "examples": [
+      {
+        "bits": "0",
+        "formula": 0,
+        "islands": 0,
+        "n": 0,
+        "oddCorrection": 0,
+        "runs": 0
+      },
+      {
+        "bits": "1",
+        "formula": 1,
+        "islands": 1,
+        "n": 1,
+        "oddCorrection": 1,
+        "runs": 1
+      },
+      {
+        "bits": "10",
+        "formula": 2,
+        "islands": 2,
+        "n": 2,
+        "oddCorrection": 0,
+        "runs": 1
+      },
+      {
+        "bits": "11",
+        "formula": 1,
+        "islands": 1,
+        "n": 3,
+        "oddCorrection": 1,
+        "runs": 1
+      },
+      {
+        "bits": "100",
+        "formula": 2,
+        "islands": 2,
+        "n": 4,
+        "oddCorrection": 0,
+        "runs": 1
+      },
+      {
+        "bits": "101",
+        "formula": 3,
+        "islands": 3,
+        "n": 5,
+        "oddCorrection": 1,
+        "runs": 2
+      },
+      {
+        "bits": "110",
+        "formula": 2,
+        "islands": 2,
+        "n": 6,
+        "oddCorrection": 0,
+        "runs": 1
+      },
+      {
+        "bits": "111",
+        "formula": 1,
+        "islands": 1,
+        "n": 7,
+        "oddCorrection": 1,
+        "runs": 1
+      },
+      {
+        "bits": "1000",
+        "formula": 2,
+        "islands": 2,
+        "n": 8,
+        "oddCorrection": 0,
+        "runs": 1
+      },
+      {
+        "bits": "1010",
+        "formula": 4,
+        "islands": 4,
+        "n": 10,
+        "oddCorrection": 0,
+        "runs": 2
+      },
+      {
+        "bits": "1011",
+        "formula": 3,
+        "islands": 3,
+        "n": 11,
+        "oddCorrection": 1,
+        "runs": 2
+      },
+      {
+        "bits": "1100",
+        "formula": 2,
+        "islands": 2,
+        "n": 12,
+        "oddCorrection": 0,
+        "runs": 1
+      },
+      {
+        "bits": "10011",
+        "formula": 3,
+        "islands": 3,
+        "n": 19,
+        "oddCorrection": 1,
+        "runs": 2
+      },
+      {
+        "bits": "11011",
+        "formula": 3,
+        "islands": 3,
+        "n": 27,
+        "oddCorrection": 1,
+        "runs": 2
+      },
+      {
+        "bits": "100011",
+        "formula": 3,
+        "islands": 3,
+        "n": 35,
+        "oddCorrection": 1,
+        "runs": 2
+      },
+      {
+        "bits": "1101010010",
+        "formula": 8,
+        "islands": 8,
+        "n": 850,
+        "oddCorrection": 0,
+        "runs": 4
+      }
+    ],
+    "relation": "bitIslands(n) = 2*oneRuns(n) - (n mod 2)"
+  }
+}

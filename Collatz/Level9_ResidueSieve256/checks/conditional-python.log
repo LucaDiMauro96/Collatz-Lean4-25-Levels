@@ -1,0 +1,14 @@
+{
+  "affine_exhaustive_cases": 1053,
+  "affine_random_cases": 10000,
+  "critical_equivalence_exhaustive_cases": 1053,
+  "max_first_descent_input": 27,
+  "max_first_descent_time": 59,
+  "random_seed_hex": "0x256",
+  "small_base_bound": 64,
+  "small_base_range": [
+    3,
+    504
+  ],
+  "status": "PASS"
+}

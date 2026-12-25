@@ -1,0 +1,5 @@
+'Collatz.Level14.affine_carry_le_two' depends on axioms: [propext, Quot.sound]
+'Collatz.Level14.affine_positional_cut' depends on axioms: [propext]
+'Collatz.Level14.affine_high_div_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Level14.double_zero_blocks_carry_cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Level14.double_zero_high_testBit_independent' depends on axioms: [propext, Classical.choice, Quot.sound]

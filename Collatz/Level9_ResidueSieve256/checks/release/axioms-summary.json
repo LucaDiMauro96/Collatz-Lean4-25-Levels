@@ -1,0 +1,17 @@
+{
+  "declarations": 338,
+  "reports": 338,
+  "coverage": "338/338",
+  "allowed_axioms_seen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unexpected_axioms": [],
+  "apostrophe_declarations_checked": [
+    "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_succ'",
+    "Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_succ'",
+    "CollatzResidueSieve256.acceleratedOrbit_succ'"
+  ],
+  "private_declarations_checked_by_module_build": 15
+}

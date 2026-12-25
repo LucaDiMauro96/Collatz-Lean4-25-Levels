@@ -1,0 +1,294 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  Preambolo condiviso — Volume II: Fondamenti e Sviluppi della Δ-Logica
+%  Compilabile con pdflatex o lualatex (TeX Live 2024/2025)
+%
+%  Impaginazione globale:
+%   - \raggedbottom e \needspace{4\baselineskip} su sezioni/sottosezioni;
+%   - teorema e definizione non spezzabili (tcolorbox unbreakable);
+%   - lemma, proposizione, corollario racchiusi in minipage non spezzabile;
+%   - intuizione, esempio e leanbox spezzabili con pad at break=3mm e
+%     lines before break=5 (tcolorbox 6.9.0 non ha lines after break);
+%   - dimostrazioni con topsep=4pt, widowpenalty e clubpenalty=10000.
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[main,import]{english}
+\usepackage[a4paper, margin=2.7cm, headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{bm}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\setlength{\emergencystretch}{8em}
+\raggedbottom
+\usepackage{seqsplit}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage[colorlinks=true,
+            linkcolor=blue!55!black,
+            citecolor=blue!55!black,
+            urlcolor=blue!55!black,
+            bookmarksnumbered=true,
+            bookmarksopen=true]{hyperref}
+
+% ------------------------------------------------------------
+%  Impaginazione verticale: titoli mai orfani e prova compatta
+% ------------------------------------------------------------
+\pretocmd{\section}{\needspace{4\baselineskip}}{}{\typeout{PRETOCMD-SECTION-FAILED}}
+\pretocmd{\subsection}{\needspace{4\baselineskip}}{}{\typeout{PRETOCMD-SUBSECTION-FAILED}}
+\pretocmd{\subsubsection}{\needspace{4\baselineskip}}{}{\typeout{PRETOCMD-SUBSUBSECTION-FAILED}}
+
+% Evita righe isolate in fondo/inizio pagina (vedove e orfane)
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+% Spazio compatto tra il riquadro del teorema e la dimostrazione
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}%
+  \normalfont \topsep4pt\relax
+  \trivlist
+  \item[\hskip\labelsep
+        \itshape
+    #1\@addpunct{.}]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+\makeatother
+
+% ------------------------------------------------------------
+%  Colori della collana
+% ------------------------------------------------------------
+\definecolor{intuizioneBlue}{RGB}{20,85,155}
+\definecolor{definizioneGreen}{RGB}{25,110,65}
+\definecolor{esempioAmber}{RGB}{185,105,10}
+\definecolor{teoremaIndigo}{RGB}{70,55,150}
+\definecolor{leanGray}{RGB}{95,95,95}
+
+% ------------------------------------------------------------
+%  Ambienti colorati (tcolorbox)
+%  Uso: \begin{intuizione}[Titolo] ... \end{intuizione}
+%  I contatori sono interni al capitolo: 1.1, 1.2, ...
+% ------------------------------------------------------------
+\newtcolorbox[auto counter,number within=chapter]{intuizione}[1][]{
+  enhanced,breakable,
+  pad at break=3mm, lines before break=5,
+  colback=intuizioneBlue!4!white,
+  colframe=intuizioneBlue,
+  fonttitle=\bfseries,
+  title={Intuition\ \textemdash\ #1},
+  boxrule=0.8pt, arc=2mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=8pt plus 2pt minus 2pt, after skip=8pt plus 2pt minus 2pt
+}
+
+\makeatletter
+\newtcolorbox[auto counter,number within=chapter]{definizione}[1][]{
+  enhanced,
+  colback=definizioneGreen!4!white,
+  colframe=definizioneGreen,
+  fonttitle=\bfseries,
+  title={Definition~\thetcbcounter\ \textemdash\ #1},
+  boxrule=0.8pt, arc=2mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt, after skip=6pt,
+  before upper={\protected@edef\@currentlabel{\thetcbcounter}}
+}
+\makeatother
+
+\makeatletter
+\newtcolorbox[auto counter,number within=chapter]{esempio}[1][]{
+  enhanced,breakable,
+  pad at break=3mm, lines before break=5,
+  colback=esempioAmber!5!white,
+  colframe=esempioAmber,
+  fonttitle=\bfseries,
+  title={Example~\thetcbcounter\ \textemdash\ #1},
+  boxrule=0.8pt, arc=2mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=8pt plus 2pt minus 2pt, after skip=8pt plus 2pt minus 2pt,
+  before upper={\protected@edef\@currentlabel{\thetcbcounter}}
+}
+\makeatother
+
+\makeatletter
+\newtcolorbox[auto counter,number within=chapter]{teorema}[1][]{
+  enhanced,
+  colback=teoremaIndigo!4!white,
+  colframe=teoremaIndigo,
+  fonttitle=\bfseries,
+  title={Theorem~\thetcbcounter\ \textemdash\ #1},
+  boxrule=0.8pt, arc=2mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt, after skip=4pt,
+  before upper={\protected@edef\@currentlabel{\thetcbcounter}}
+}
+\makeatother
+
+% Riquadro Lean 4 breve (<= 10 righe): NON spezzabile.
+\newtcolorbox[auto counter,number within=chapter]{leanbox}[1][]{
+  enhanced,
+  colback=leanGray!4!white,
+  colframe=leanGray,
+  fonttitle=\bfseries,
+  title={Lean~4\ \textemdash\ #1},
+  boxrule=0.8pt, arc=2mm,
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,
+  before skip=8pt plus 2pt minus 2pt, after skip=8pt plus 2pt minus 2pt
+}
+
+% Riquadro Lean 4 lungo (> 10 righe): spezzabile con controllo delle righe orfane.
+\newtcolorbox[auto counter,number within=chapter]{leanboxlong}[1][]{
+  enhanced,breakable,
+  pad at break=3mm, lines before break=5,
+  colback=leanGray!4!white,
+  colframe=leanGray,
+  fonttitle=\bfseries,
+  title={Lean~4\ \textemdash\ #1},
+  boxrule=0.8pt, arc=2mm,
+  left=2.5mm,right=2.5mm,top=2mm,bottom=2mm,
+  before skip=8pt plus 2pt minus 2pt, after skip=8pt plus 2pt minus 2pt
+}
+
+% ------------------------------------------------------------
+%  Nomi Lean 4: il detokenize evita ogni problema di underscore
+%  e di "Missing $ inserted".  Uso: \leanid{MetaMultiverse},
+%  \leanid{ext_refl}, \leanid{Trajectory.shift}.
+% ------------------------------------------------------------
+\newcommand{\leanid}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\leanfile}[1]{\textsf{\small\detokenize{#1}}}
+\newcommand{\leanidb}[1]{\path{#1}}
+\newcommand{\DeltaLogic}{\texorpdfstring{$\Delta$}{Delta}-Logic}
+
+% ------------------------------------------------------------
+%  Listings per estratti Lean 4 (solo ASCII nei blocchi)
+% ------------------------------------------------------------
+\lstdefinelanguage{Lean4}{
+  morekeywords={def,theorem,lemma,class,structure,instance,where,extends,
+    fun,forall,if,then,else,match,with,by,exact,rfl,simp,induction,intro,
+    have,show,from,calc,noncomputable,public,abbrev,namespace,end,open,
+    variable,universe,Type,Prop,Sort},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  morestring=[b]"
+}
+\lstset{
+  language=Lean4,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue!55!black}\bfseries,
+  commentstyle=\color{green!35!black}\itshape,
+  stringstyle=\color{orange!60!black},
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=none,
+  xleftmargin=0.6em,
+  xrightmargin=0.3em,
+  aboveskip=4pt,
+  belowskip=2pt,
+  tabsize=2
+}
+
+% ------------------------------------------------------------
+%  Dimostrazioni e stile
+% ------------------------------------------------------------
+\renewcommand{\proofname}{Proof}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ------------------------------------------------------------
+%  Intestazioni
+% ------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\thepage}
+\fancyhead[RO]{\small\thepage}
+\fancyhead[LO]{\small\nouppercase{\leftmark}}
+\fancyhead[RE]{\small\nouppercase{\rightmark}}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ------------------------------------------------------------
+%  Comandi matematici utili
+% ------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Baire}{\Sigma^{\omega}}
+\newcommand{\Sscr}{\mathcal{S}}
+\newcommand{\Mscr}{\mathcal{M}}
+\newcommand{\Freq}{\operatorname{freq}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\ZFC}{\mathrm{ZFC}}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\lift}{\mathrm{lift}}
+\newcommand{\evalBool}{\mathrm{evalBool}}
+\newcommand{\evalReal}{\mathrm{evalReal}}
+\newcommand{\truthValue}{\mathrm{truthValue}}
+\newcommand{\IsGenericExtension}{\mathrm{IsGenericExtension}}
+\newcommand{\AddsReal}{\mathrm{AddsReal}}
+\newcommand{\AdmissibleSpace}{\mathrm{AdmissibleSpace}}
+\newcommand{\encode}{\mathrm{encode}}
+\newcommand{\baireShift}{\mathrm{baireShift}}
+
+% Nomi delle classi di multiverso (uso matematico)
+\newcommand{\MetaMultiverse}{\mathrm{MetaMultiverse}}
+\newcommand{\MetaMultiverseTrans}{\mathrm{MetaMultiverseTrans}}
+\newcommand{\SymbolicMultiverse}{\mathrm{SymbolicMultiverse}}
+\newcommand{\SymbolicMultiverseTrans}{\mathrm{SymbolicMultiverseTrans}}
+\newcommand{\FaithfulSymbolicMultiverse}{\mathrm{FaithfulSymbolicMultiverse}}
+\newcommand{\FaithfulSymbolicMultiverseTrans}{\mathrm{FaithfulSymbolicMultiverseTrans}}
+
+% Ambienti standard per risultati ausiliari (numerazione condivisa)
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{proposizione}[lemma]{Proposition}
+\newtheorem{corollario}[lemma]{Corollary}
+
+% I risultati ausiliari brevi non devono mai spezzarsi a cavallo di pagina:
+% li racchiudiamo in una minipage (non breakable) della larghezza corrente.
+\BeforeBeginEnvironment{lemma}{\par\noindent\begin{minipage}{\linewidth}}
+\AfterEndEnvironment{lemma}{\end{minipage}\par}
+\BeforeBeginEnvironment{proposizione}{\par\noindent\begin{minipage}{\linewidth}}
+\AfterEndEnvironment{proposizione}{\end{minipage}\par}
+\BeforeBeginEnvironment{corollario}{\par\noindent\begin{minipage}{\linewidth}}
+\AfterEndEnvironment{corollario}{\end{minipage}\par}
+
+% Caratteri Unicode nei blocchi di codice Lean (resi con math)
+\lstset{
+  literate={→}{{$\to$}}1 {∀}{{$\forall$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1 {≠}{{$\ne$}}1
+           {∈}{{$\in$}}1 {⊆}{{$\subseteq$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
+           {·}{{$\cdot$}}1 {∑}{{$\sum$}}1 {φ}{{$\varphi$}}1 {λ}{{$\lambda$}}1
+           {ℕ}{{$\mathbb{N}$}}1 {ℝ}{{$\mathbb{R}$}}1 {ℙ}{{$\mathbb{P}$}}1 {×}{{$\times$}}1
+           {∃}{{$\exists$}}1 {¬}{{$\neg$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1
+           {↔}{{$\leftrightarrow$}}1 {⊨}{{$\models$}}1 {⋂}{{$\bigcap$}}1 {⋃}{{$\bigcup$}}1
+           {∅}{{$\emptyset$}}1 {∞}{{$\infty$}}1 {∘}{{$\circ$}}1 {↦}{{$\mapsto$}}1 {∉}{{$\notin$}}1
+           {α}{{$\alpha$}}1 {β}{{$\beta$}}1 {γ}{{$\gamma$}}1 {κ}{{$\kappa$}}1
+           {↪}{{$\hookrightarrow$}}1 {ₑ}{{$_e$}}1 {←}{{$\leftarrow$}}1 {ℓ}{{$\ell$}}1
+           {μ}{{$\mu$}}1 {∩}{{$\cap$}}1 {∏}{{$\prod$}}1 {•}{{$\bullet$}}1
+           {ᶜ}{{$^c$}}1 {ᵐ}{{$^m$}}1 {ᶠ}{{$^f$}}1 {∂}{{$\partial$}}1 {⁻¹}{{$^{-1}$}}1 {⁻}{{$^{-}$}}1 {¹}{{$^{1}$}}1
+           {₁}{{$_1$}}1 {₂}{{$_2$}}1 {ₜ}{{$_t$}}1 {∪}{{$\cup$}}1 {⊢}{{$\vdash$}}1
+           {σ}{{$\sigma$}}1 {τ}{{$\tau$}}1 {ω}{{$\omega$}}1 {↥}{{$\upharpoonright$}}1
+           {₀}{{$_0$}}1 {ℵ}{{$\aleph$}}1 {𝒫}{{$\mathcal{P}$}}1 {Ǧ}{{$\check{G}$}}1 {▸}{{$\triangleright$}}1
+           {Γ}{{$\Gamma$}}1 {Δ}{{$\Delta$}}1 {ψ}{{$\psi$}}1 {χ}{{$\chi$}}1
+           {⇒}{{$\Rightarrow$}}1 {⨆}{{$\bigsqcup$}}1 {□}{{$\Box$}}1
+}
+
+\newcommand{\ErgodicMultiverse}{\mathrm{ErgodicMultiverse}}
+\newcommand{\BirkhoffMultiverse}{\mathrm{BirkhoffMultiverse}}

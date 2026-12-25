@@ -1,0 +1,117 @@
+{
+  "source": "Collatz/Level13_CycleExclusion/CollatzCycleExclusion.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": [],
+  "public_declarations": 571,
+  "private_declarations": 0,
+  "apostrophe_declarations": [],
+  "attributed_declarations": [
+    {
+      "name": "CollatzCycleExclusion.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCycleExclusion.cycleCorrectionZ_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCycleExclusion.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCycleExclusion.cycleCorrection_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCycleExclusion.natCast_cycleCorrection",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCycleExclusion.shortCycleScan_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCycleExclusion.shortCycleChunk_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCycleExclusion.acceleratedStep_of_even",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCycleExclusion.acceleratedStep_of_odd",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzLevel13Affine.composeAll_den",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzLevel13Affine.composeAll_num",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzLevel13Affine.composeAll_cor",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCycleExclusionAudit.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCycleExclusionAudit.acceleratedStep_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCycleExclusionAudit.acceleratedStep_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCycleExclusionAudit.acceleratedStep_two",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCycleExclusionKernelAudit.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ],
+  "standalone_attribute_commands": []
+}

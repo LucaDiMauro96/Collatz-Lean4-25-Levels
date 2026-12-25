@@ -1,0 +1,45 @@
+{
+  "corrected_law_cases": {
+    "even_final_quotient_drop_e": 32752,
+    "odd_final_quotient_drop_e_plus_one": 32767
+  },
+  "counterexamples": {
+    "n_2": {
+      "I1": 1,
+      "I2": 2,
+      "P1": 3,
+      "P2": 5
+    },
+    "n_6": {
+      "I3": 1,
+      "I6": 2,
+      "P3": 5,
+      "P6": 7
+    },
+    "popcount_only_n_5_e_1": {
+      "left": 7,
+      "right": 8
+    }
+  },
+  "definitions_cross_checked": 65536,
+  "even_cases": 32768,
+  "general_low_block_law": {
+    "boundary_merge_cases": 245760,
+    "cases": 917506,
+    "formula": "P(q)+e+P(r)+q%2 = P(q*2^e+r)+size(r)+2*(q%2 if size(r)=e else 0)"
+  },
+  "mod4_two_cases": 16384,
+  "mod4_zero_cases": 16384,
+  "positive_divisibility_pow_cases": 65519,
+  "range": {
+    "max_exclusive": 65536,
+    "min": 0
+  },
+  "scope": "external finite numerical audit only; no global drift claim",
+  "status": "all assertions passed",
+  "uncorrected_law": {
+    "classification": "success iff e < v2(n); failure iff e = v2(n)",
+    "failures_odd_final_quotient": 32767,
+    "successes_even_final_quotient": 32752
+  }
+}

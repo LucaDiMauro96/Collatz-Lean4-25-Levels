@@ -1,0 +1,121 @@
+{
+  "scope": "external audit only",
+  "limit": 65536,
+  "local_laws": {
+    "even_step_pairs": 32767,
+    "drop_one_mod4_zero": 16383,
+    "drop_two_mod4_two": 16384,
+    "telescopic_cases_with_quotient_parity_correction": 131054,
+    "requested_telescopic_failure_count": 32767,
+    "requested_telescopic_first_failures": [
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        22,
+        1
+      ],
+      [
+        24,
+        3
+      ],
+      [
+        26,
+        1
+      ],
+      [
+        28,
+        2
+      ],
+      [
+        30,
+        1
+      ],
+      [
+        32,
+        5
+      ],
+      [
+        34,
+        1
+      ],
+      [
+        36,
+        2
+      ],
+      [
+        38,
+        1
+      ],
+      [
+        40,
+        3
+      ]
+    ],
+    "odd_run_plus_one_cases": 32767,
+    "double_zero_shift_cases": 131057,
+    "double_zero_mod8_cases": 8191
+  },
+  "finite": {
+    "starts": 65533,
+    "window_used_for_scan": "1 <= k <= 15*size(n)",
+    "no_drop_within_15": [],
+    "c12_failure_count": 1,
+    "c12_failures": [
+      31
+    ],
+    "maximum_first_drop_ratio": "62/5",
+    "maximum_ratio_inputs": [
+      31
+    ],
+    "least_integer_constant_on_range": 13,
+    "maximum_earliest_drop": {
+      "k": 133,
+      "n": 45127
+    },
+    "n31": {
+      "P0": 11,
+      "no_drop_k_1_to_60": true,
+      "first_k": 62,
+      "orbit": 10,
+      "P_after": 10
+    }
+  }
+}

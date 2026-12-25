@@ -1,0 +1,33 @@
+{
+  "axioms-build.time": {
+    "elapsed": "0:22.27",
+    "exit_status": 0,
+    "rss_bytes": 8545509376
+  },
+  "direct-build.time": {
+    "elapsed": "0:23.77",
+    "exit_status": 0,
+    "rss_bytes": 8641265664
+  },
+  "key-statements.time": {
+    "elapsed": "0:02.41",
+    "exit_status": 0,
+    "rss_bytes": 6922842112
+  },
+  "lake-collatz.time": {
+    "elapsed": "0:27.41",
+    "exit_status": 0,
+    "rss_bytes": 8608419840
+  },
+  "mathlib-baseline.time": {
+    "elapsed": "0:02.26",
+    "exit_status": 0,
+    "rss_bytes": 6912401408
+  },
+  "summary": {
+    "baseline_rss_bytes": 6912401408,
+    "maximum_overhead_bytes": 1728864256,
+    "maximum_rss_bytes": 8641265664,
+    "peak_under_12000000000": true
+  }
+}

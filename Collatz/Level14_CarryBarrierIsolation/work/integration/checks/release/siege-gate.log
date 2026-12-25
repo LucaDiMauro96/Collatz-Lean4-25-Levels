@@ -1,0 +1,38 @@
+{
+  "result": "SIEGE PASS",
+  "source": "results/Collatz/Level14_CarryBarrierIsolation/CollatzCarryBarrier.lean",
+  "source_sha256": "d32a97074f569f72b6ae5d77bac0e1b5066782c0fb04fb0d73d75988b04f3556",
+  "release_notes_sha256": "c00535076c87a638a543767377f4d519bb090caef942110112356d40a8fa676e",
+  "lean_public_declarations": 352,
+  "axiom_coverage": "352/352",
+  "allowed_axioms_only": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "chunks": {
+    "count": 127,
+    "sizes": {
+      "128": 2,
+      "129": 125
+    },
+    "entries": 16381,
+    "ordinary_decide_proofs": 127
+  },
+  "required_declarations_present": 24,
+  "diagnostic_free_logs": [
+    "build.log",
+    "axioms.log"
+  ],
+  "timing": "verify_wall=175.45 maxrss_kb=7804020",
+  "auxiliary_axiom_coverage": {
+    "positional-cut-final": "12/12",
+    "double-zero-final": "7/7",
+    "closure": "24/24",
+    "islands": "34/34",
+    "finite-contraction": "278/278",
+    "certificate-api": "25/25",
+    "cascade-counterexample": "5/5",
+    "semantics-obstructions": "16/16"
+  }
+}

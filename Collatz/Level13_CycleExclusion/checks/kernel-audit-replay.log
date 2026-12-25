@@ -1,0 +1,7 @@
+'CollatzCycleExclusionKernelAudit.descentCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusionKernelAudit.descentListCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusionKernelAudit.descent_27_least_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusionKernelAudit.descent_27_alternate_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCycleExclusionKernelAudit.sampleRows_check' depends on axioms: [propext, Classical.choice, Quot.sound]

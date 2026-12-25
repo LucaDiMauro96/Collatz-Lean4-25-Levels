@@ -1,0 +1,6 @@
+'CollatzPenultimateBaker.effectiveBakerLogLinearBound_of_cycleExclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzPenultimateBaker.onlyTrivialPositiveCycles_of_effectiveBakerCycleExclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

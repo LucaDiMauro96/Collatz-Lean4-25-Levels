@@ -1,0 +1,2009 @@
+{
+  "declarations": [
+    {
+      "name": "CollatzDiophantineRigidity.acceleratedStep",
+      "kind": "def",
+      "line": 15,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.acceleratedOrbit",
+      "kind": "def",
+      "line": 19,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 21,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 23,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleOdds",
+      "kind": "def",
+      "line": 28,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrectionZ",
+      "kind": "def",
+      "line": 34,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrectionZ_zero",
+      "kind": "theorem",
+      "line": 40,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrectionZ_succ_of_even",
+      "kind": "theorem",
+      "line": 42,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrectionZ_succ_of_odd",
+      "kind": "theorem",
+      "line": 47,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleOdds_zero",
+      "kind": "theorem",
+      "line": 52,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleOdds_succ_of_even",
+      "kind": "theorem",
+      "line": 54,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleOdds_succ_of_odd",
+      "kind": "theorem",
+      "line": 59,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.two_pow_mul_orbit_eq_three_pow_mul_add_correctionZ",
+      "kind": "theorem",
+      "line": 65,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrection",
+      "kind": "def",
+      "line": 113,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrection_zero",
+      "kind": "theorem",
+      "line": 119,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrection_succ_of_even",
+      "kind": "theorem",
+      "line": 121,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrection_succ_of_odd",
+      "kind": "theorem",
+      "line": 126,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.natCast_cycleCorrection",
+      "kind": "theorem",
+      "line": 131,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrectionZ_nonneg",
+      "kind": "theorem",
+      "line": 141,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleOdds_le",
+      "kind": "theorem",
+      "line": 146,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.acceleratedStep_pos",
+      "kind": "theorem",
+      "line": 157,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.acceleratedOrbit_pos",
+      "kind": "theorem",
+      "line": 162,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrectionZ_eq_zero_of_cycleOdds_eq_zero",
+      "kind": "theorem",
+      "line": 171,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrection_eq_zero_of_cycleOdds_eq_zero",
+      "kind": "theorem",
+      "line": 184,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycle_eq_addZ",
+      "kind": "theorem",
+      "line": 191,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycle_eq_subZ",
+      "kind": "theorem",
+      "line": 197,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycle_eq_add",
+      "kind": "theorem",
+      "line": 203,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycle_eq_sub",
+      "kind": "theorem",
+      "line": 212,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycle_eq_add_real",
+      "kind": "theorem",
+      "line": 219,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycle_eq_sub_real",
+      "kind": "theorem",
+      "line": 225,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.three_pow_le_two_pow_of_cycle",
+      "kind": "theorem",
+      "line": 232,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrection_pos_iff_gap_pos",
+      "kind": "theorem",
+      "line": 245,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycle_exp_ratio",
+      "kind": "theorem",
+      "line": 270,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycle_log_gap",
+      "kind": "theorem",
+      "line": 282,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleOdds_pos_of_cycle",
+      "kind": "theorem",
+      "line": 299,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.zero_time_closed_and_cycleOdds_zero",
+      "kind": "theorem",
+      "line": 314,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.zero_orbit_closed_and_cycleOdds_zero",
+      "kind": "theorem",
+      "line": 318,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.acceleratedStep_castZ_of_even",
+      "kind": "theorem",
+      "line": 330,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.acceleratedStep_castZ_of_odd",
+      "kind": "theorem",
+      "line": 336,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.two_mul_acceleratedStep_castZ_of_even",
+      "kind": "theorem",
+      "line": 343,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.two_mul_acceleratedStep_castZ_of_odd",
+      "kind": "theorem",
+      "line": 351,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.trivial_cycle_one_odd_step_at_zero",
+      "kind": "theorem",
+      "line": 359,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.trivial_cycle_two_odd_step_at_one",
+      "kind": "theorem",
+      "line": 365,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.trivial_cycle_from_one",
+      "kind": "theorem",
+      "line": 371,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.trivial_cycle_from_two",
+      "kind": "theorem",
+      "line": 376,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.oddCount",
+      "kind": "def",
+      "line": 380,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrection_pos_of_cycleOdds_pos",
+      "kind": "theorem",
+      "line": 384,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrection_le",
+      "kind": "theorem",
+      "line": 397,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.exists_correction_eq_two_pow_of_cycleOdds_eq_one",
+      "kind": "theorem",
+      "line": 426,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.single_odd_cycle_classify",
+      "kind": "theorem",
+      "line": 445,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.single_odd_cycle_values",
+      "kind": "theorem",
+      "line": 455,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.single_odd_cycle_eq_one_of_odd",
+      "kind": "theorem",
+      "line": 503,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.diophantineLambda",
+      "kind": "def",
+      "line": 512,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.diophantineLambda_pos",
+      "kind": "theorem",
+      "line": 515,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycle_le_correction_ratio",
+      "kind": "theorem",
+      "line": 527,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrection_scaled_bound",
+      "kind": "theorem",
+      "line": 549,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycleCorrection_bound",
+      "kind": "theorem",
+      "line": 579,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycle_le_sharp_correction_ratio",
+      "kind": "theorem",
+      "line": 597,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.logTwoOverLogThree",
+      "kind": "def",
+      "line": 635,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.cycleLogGap",
+      "kind": "def",
+      "line": 638,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.rationalSlope",
+      "kind": "def",
+      "line": 642,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.ratCast_rationalSlope",
+      "kind": "theorem",
+      "line": 644,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.rationalSlope_den_dvd",
+      "kind": "theorem",
+      "line": 649,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.rationalSlope_den_le",
+      "kind": "theorem",
+      "line": 655,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.rationalSlope_den_eq_of_coprime",
+      "kind": "theorem",
+      "line": 660,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.logThree_pos",
+      "kind": "theorem",
+      "line": 668,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.logThree_ne_zero",
+      "kind": "theorem",
+      "line": 670,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.cycleLogGap_eq_log_div",
+      "kind": "theorem",
+      "line": 673,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.logRatio_sub_slope",
+      "kind": "theorem",
+      "line": 679,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.cycleLogGap_pos_of_power_lt",
+      "kind": "theorem",
+      "line": 689,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.slope_lt_logRatio_of_power_lt",
+      "kind": "theorem",
+      "line": 697,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.cycleLogGap_bounds_int",
+      "kind": "theorem",
+      "line": 708,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.cycle_slope_lt_logRatio_int",
+      "kind": "theorem",
+      "line": 750,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.cycle_abs_logRatio_sub_slope_int",
+      "kind": "theorem",
+      "line": 762,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.cycle_logRatio_error_int",
+      "kind": "theorem",
+      "line": 773,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.logRatio_error_lt_legendre_of_threshold",
+      "kind": "theorem",
+      "line": 792,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.cycle_legendre_error_int",
+      "kind": "theorem",
+      "line": 811,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.cycle_logRatio_error_lt_one_of_correction_le",
+      "kind": "theorem",
+      "line": 823,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.cycle_legendre_error_of_correction_le",
+      "kind": "theorem",
+      "line": 841,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.logRatio_legendre_error_reduced_denominator",
+      "kind": "theorem",
+      "line": 858,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.cycle_exists_convs_int",
+      "kind": "theorem",
+      "line": 878,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Integration.cycle_exists_convs_of_correction_le",
+      "kind": "theorem",
+      "line": 890,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.logRatio",
+      "kind": "def",
+      "line": 915,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.CFPrefix",
+      "kind": "inductive",
+      "line": 920,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.cfValue",
+      "kind": "def",
+      "line": 926,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.CFPrefix.head_floor",
+      "kind": "theorem",
+      "line": 932,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.CFPrefix.tail",
+      "kind": "theorem",
+      "line": 937,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.CFPrefix.take",
+      "kind": "theorem",
+      "line": 942,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.convergent_eq_cfValue",
+      "kind": "theorem",
+      "line": 954,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.PositiveTail",
+      "kind": "def",
+      "line": 970,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.cfPrefix_of_between",
+      "kind": "theorem",
+      "line": 976,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.logPrefix",
+      "kind": "def",
+      "line": 1025,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.cfPrefix_lower",
+      "kind": "theorem",
+      "line": 1028,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.cfPrefix_upper",
+      "kind": "theorem",
+      "line": 1044,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.logRatio_gt_of_threePow_lt_twoPow",
+      "kind": "theorem",
+      "line": 1060,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.logRatio_lt_of_twoPow_lt_threePow",
+      "kind": "theorem",
+      "line": 1072,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.logRatio_lower_bracket",
+      "kind": "theorem",
+      "line": 1083,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.logRatio_upper_bracket",
+      "kind": "theorem",
+      "line": 1087,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.cfPrefix_logRatio",
+      "kind": "theorem",
+      "line": 1092,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.convs_eq_cfValue",
+      "kind": "theorem",
+      "line": 1099,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.convs_logRatio_0",
+      "kind": "theorem",
+      "line": 1105,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.convs_logRatio_1",
+      "kind": "theorem",
+      "line": 1110,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.convs_logRatio_2",
+      "kind": "theorem",
+      "line": 1115,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.convs_logRatio_3",
+      "kind": "theorem",
+      "line": 1120,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.convs_logRatio_4",
+      "kind": "theorem",
+      "line": 1125,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.convs_logRatio_5",
+      "kind": "theorem",
+      "line": 1130,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.convs_logRatio_6",
+      "kind": "theorem",
+      "line": 1135,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.convs_logRatio_7",
+      "kind": "theorem",
+      "line": 1140,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.convs_logRatio_8",
+      "kind": "theorem",
+      "line": 1145,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.convs_logRatio_9",
+      "kind": "theorem",
+      "line": 1150,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.convs_logRatio_10",
+      "kind": "theorem",
+      "line": 1155,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.den_natCast_div_dvd",
+      "kind": "theorem",
+      "line": 1162,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.exists_convs_eq_natCast_div",
+      "kind": "theorem",
+      "line": 1169,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.logRatio_sub_natCast_div",
+      "kind": "theorem",
+      "line": 1191,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.exists_convs_of_log_gap_of_scale",
+      "kind": "theorem",
+      "line": 1203,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6.exists_convs_of_log_gap_of_correction_le",
+      "kind": "theorem",
+      "line": 1235,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6LiteratureAudit.legendre_of_exact_hypothesis",
+      "kind": "theorem",
+      "line": 1264,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6LiteratureAudit.auditStep",
+      "kind": "def",
+      "line": 1270,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6LiteratureAudit.auditOrbit",
+      "kind": "def",
+      "line": 1274,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6LiteratureAudit.auditOdds",
+      "kind": "def",
+      "line": 1277,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6LiteratureAudit.auditCorrection",
+      "kind": "def",
+      "line": 1282,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6LiteratureAudit.auditOrbit_succ",
+      "kind": "theorem",
+      "line": 1288,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6LiteratureAudit.fourfold_trivial_cycle_data",
+      "kind": "theorem",
+      "line": 1293,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6LiteratureAudit.one_le_fourfold_trivial_prefix",
+      "kind": "theorem",
+      "line": 1298,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6LiteratureAudit.fourfold_trivial_gap_gt_one",
+      "kind": "theorem",
+      "line": 1304,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6LiteratureAudit.fourfold_trivial_scaled_error_gt_unit",
+      "kind": "theorem",
+      "line": 1310,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6LiteratureAudit.fourfold_trivial_integer_equation",
+      "kind": "theorem",
+      "line": 1324,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6LiteratureAudit.fourfold_trivial_correction_bound",
+      "kind": "theorem",
+      "line": 1329,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.oddCount",
+      "kind": "def",
+      "line": 1350,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction",
+      "kind": "def",
+      "line": 1355,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.oddCount_zero",
+      "kind": "theorem",
+      "line": 1359,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_zero",
+      "kind": "theorem",
+      "line": 1361,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.oddCount_succ",
+      "kind": "theorem",
+      "line": 1363,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_succ",
+      "kind": "theorem",
+      "line": 1366,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.oddCount_succ_of_odd",
+      "kind": "theorem",
+      "line": 1370,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.oddCount_succ_of_even",
+      "kind": "theorem",
+      "line": 1374,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_succ_of_odd",
+      "kind": "theorem",
+      "line": 1378,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_succ_of_even",
+      "kind": "theorem",
+      "line": 1382,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.oddCount_le_length",
+      "kind": "theorem",
+      "line": 1386,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.oddCount_eq_zero_of_all_even",
+      "kind": "theorem",
+      "line": 1393,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_eq_zero_of_all_even",
+      "kind": "theorem",
+      "line": 1403,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.OddSuffix",
+      "kind": "def",
+      "line": 1414,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.all_even_of_oddCount_eq_zero",
+      "kind": "theorem",
+      "line": 1417,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_pos_of_oddCount_pos",
+      "kind": "theorem",
+      "line": 1433,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.oddSuffix_succ_of_odd",
+      "kind": "theorem",
+      "line": 1446,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.oddSuffix_succ_of_even",
+      "kind": "theorem",
+      "line": 1456,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.suffixFrom",
+      "kind": "def",
+      "line": 1472,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.suffixFrom_apply",
+      "kind": "theorem",
+      "line": 1474,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.oddCount_suffixFrom_self",
+      "kind": "theorem",
+      "line": 1476,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_suffixFrom_self",
+      "kind": "theorem",
+      "line": 1481,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.suffixFrom_eval",
+      "kind": "theorem",
+      "line": 1487,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_scaled_bound",
+      "kind": "theorem",
+      "line": 1512,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_bound",
+      "kind": "theorem",
+      "line": 1542,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_scaled_bound_eq_iff_oddSuffix",
+      "kind": "theorem",
+      "line": 1560,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_bound_eq_iff_oddSuffix",
+      "kind": "theorem",
+      "line": 1625,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_bound_attained",
+      "kind": "theorem",
+      "line": 1650,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_scaled_bound_attained",
+      "kind": "theorem",
+      "line": 1659,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.correction_20_gt_three_pow_oddCount",
+      "kind": "theorem",
+      "line": 1668,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.closed_eq_sharp_ratio_of_bound",
+      "kind": "theorem",
+      "line": 1677,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6Correction.closed_eq_sharp_mul_of_bound",
+      "kind": "theorem",
+      "line": 1700,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycle_le_sharp_correction_ratio_sub_two_pow",
+      "kind": "theorem",
+      "line": 1721,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycle_add_two_pow_div_gap_le_original_ratio",
+      "kind": "theorem",
+      "line": 1743,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.cycle_mul_gap_add_two_pow_le_sharp",
+      "kind": "theorem",
+      "line": 1758,
+      "protected": false
+    },
+    {
+      "name": "CollatzDiophantineRigidity.actual_prefix_correction_bound_attained",
+      "kind": "theorem",
+      "line": 1770,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.acceleratedStep",
+      "kind": "def",
+      "line": 1794,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.acceleratedOrbit",
+      "kind": "def",
+      "line": 1798,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 1800,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 1802,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.cycleOdds",
+      "kind": "def",
+      "line": 1807,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.cycleOdds_zero",
+      "kind": "theorem",
+      "line": 1811,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.IsOddNonoverflow",
+      "kind": "def",
+      "line": 1814,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.isOddNonoverflowDecidable",
+      "kind": "instance",
+      "line": 1817,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.oddNonoverflows",
+      "kind": "def",
+      "line": 1822,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.oddNonoverflows_zero",
+      "kind": "theorem",
+      "line": 1826,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.AllOddOverflow",
+      "kind": "def",
+      "line": 1829,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.NoOddOverflow",
+      "kind": "def",
+      "line": 1834,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.acceleratedStep_pos",
+      "kind": "theorem",
+      "line": 1840,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.acceleratedOrbit_pos",
+      "kind": "theorem",
+      "line": 1844,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.two_mul_acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 1852,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.two_mul_acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 1860,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.size_acceleratedStep_add_one_of_even_pos",
+      "kind": "theorem",
+      "line": 1869,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.lt_acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 1886,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.size_acceleratedStep_bounds_of_odd_pos",
+      "kind": "theorem",
+      "line": 1892,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.size_acceleratedStep_of_odd_overflow",
+      "kind": "theorem",
+      "line": 1909,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.size_acceleratedStep_of_odd_nonoverflow",
+      "kind": "theorem",
+      "line": 1922,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.cycleOdds_succ_of_even",
+      "kind": "theorem",
+      "line": 1936,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.cycleOdds_succ_of_odd",
+      "kind": "theorem",
+      "line": 1941,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.oddNonoverflows_succ_of_even",
+      "kind": "theorem",
+      "line": 1946,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.oddNonoverflows_succ_of_overflow",
+      "kind": "theorem",
+      "line": 1954,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.oddNonoverflows_succ_of_nonoverflow",
+      "kind": "theorem",
+      "line": 1964,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.size_orbit_balance",
+      "kind": "theorem",
+      "line": 1977,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.size_orbit_add_k_le",
+      "kind": "theorem",
+      "line": 2004,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.oddNonoverflows_eq_zero_iff_allOddOverflow",
+      "kind": "theorem",
+      "line": 2010,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.size_orbit_add_k_eq_iff_allOddOverflow",
+      "kind": "theorem",
+      "line": 2047,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.size_orbit_add_k_eq_of_allOddOverflow",
+      "kind": "theorem",
+      "line": 2055,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.oddNonoverflows_eq_cycleOdds_of_noOddOverflow",
+      "kind": "theorem",
+      "line": 2062,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.size_orbit_add_k_eq_of_noOddOverflow",
+      "kind": "theorem",
+      "line": 2081,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.test_zero_time",
+      "kind": "theorem",
+      "line": 2090,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.test_zero_counterexample",
+      "kind": "theorem",
+      "line": 2100,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.test_one_allOddOverflow",
+      "kind": "theorem",
+      "line": 2106,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.test_nine_noOddOverflow",
+      "kind": "theorem",
+      "line": 2117,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6BitBalance.test_nine_two_steps",
+      "kind": "theorem",
+      "line": 2128,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.acceleratedStep",
+      "kind": "def",
+      "line": 2166,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.acceleratedOrbit",
+      "kind": "def",
+      "line": 2170,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 2172,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 2174,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.oddBit",
+      "kind": "def",
+      "line": 2179,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.oddCount",
+      "kind": "def",
+      "line": 2182,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.cesaroMean",
+      "kind": "def",
+      "line": 2186,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.thetaCrit",
+      "kind": "def",
+      "line": 2190,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.HasOddFrequencyLimSupBelow",
+      "kind": "def",
+      "line": 2193,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.DiophantineFinitePrefixRigidity",
+      "kind": "structure",
+      "line": 2197,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.BoundedOrbit",
+      "kind": "def",
+      "line": 2201,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.EveryPositiveOrbitBounded",
+      "kind": "def",
+      "line": 2205,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.ReachesOne",
+      "kind": "def",
+      "line": 2209,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.PositivePeriodicPoint",
+      "kind": "def",
+      "line": 2213,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.OnlyTrivialPositiveCycles",
+      "kind": "def",
+      "line": 2217,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.StrictDescent",
+      "kind": "def",
+      "line": 2221,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.NoOddOverflowOrbit",
+      "kind": "def",
+      "line": 2225,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.NonoverflowLyapunovInput",
+      "kind": "structure",
+      "line": 2231,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.ClosedPeriodRatio",
+      "kind": "def",
+      "line": 2240,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.IsLogTwoDivLogThreeConvergent",
+      "kind": "def",
+      "line": 2244,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.ConvergentPeriodicPoint",
+      "kind": "def",
+      "line": 2250,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.SmallHeightPeriodicPoint",
+      "kind": "def",
+      "line": 2255,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.SmallHeightResidualCycleExclusion",
+      "kind": "def",
+      "line": 2260,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.ConvergentCycleExclusion",
+      "kind": "def",
+      "line": 2266,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.NonconvergentResidualCycleExclusion",
+      "kind": "def",
+      "line": 2272,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.Level6_DiophantineContinuedFractionInput",
+      "kind": "structure",
+      "line": 2278,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.Level7_PenultimateBakerConvergentBridge",
+      "kind": "structure",
+      "line": 2287,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.Level8_CompleteCollatzConjecture",
+      "kind": "def",
+      "line": 2294,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.iterate_pos",
+      "kind": "theorem",
+      "line": 2298,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.exists_lt_iterate_eq_of_boundedOrbit",
+      "kind": "theorem",
+      "line": 2307,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.boundedOrbit_meets_positive_period",
+      "kind": "theorem",
+      "line": 2316,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.reachesOne_of_boundedOrbit",
+      "kind": "theorem",
+      "line": 2326,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.boundedOrbit_of_period",
+      "kind": "theorem",
+      "line": 2340,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.boundedOrbit_of_reaches_bounded",
+      "kind": "theorem",
+      "line": 2351,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.acceleratedStep_pos",
+      "kind": "theorem",
+      "line": 2367,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.acceleratedStep_zero",
+      "kind": "theorem",
+      "line": 2373,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.acceleratedStep_one",
+      "kind": "theorem",
+      "line": 2376,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.acceleratedStep_two",
+      "kind": "theorem",
+      "line": 2379,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.acceleratedOrbit_pos",
+      "kind": "theorem",
+      "line": 2383,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.accelerated_one_bounded",
+      "kind": "theorem",
+      "line": 2388,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.boundedOrbit_of_reachesOne",
+      "kind": "theorem",
+      "line": 2393,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.boundedOrbit_of_strictDescent",
+      "kind": "theorem",
+      "line": 2398,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.collatz_bounded_of_strictDescent",
+      "kind": "theorem",
+      "line": 2422,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.strictDescent_of_level6_and_level7",
+      "kind": "theorem",
+      "line": 2429,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.onlyTrivialPositiveCycles_of_level7",
+      "kind": "theorem",
+      "line": 2444,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.level6_and_level7_bounded",
+      "kind": "theorem",
+      "line": 2455,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.level6_and_level7_implies_level8",
+      "kind": "theorem",
+      "line": 2464,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.nonoverflowLyapunovInput_of_full",
+      "kind": "theorem",
+      "line": 2476,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.reachesOne_one",
+      "kind": "theorem",
+      "line": 2483,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.reachesOne_two",
+      "kind": "theorem",
+      "line": 2486,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.acceleratedOrbit_zero_start",
+      "kind": "theorem",
+      "line": 2490,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.zero_never_reachesOne",
+      "kind": "theorem",
+      "line": 2494,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel78Architecture.three_not_noOddOverflowOrbit",
+      "kind": "theorem",
+      "line": 2502,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6SmallPeriod.cycle_le_150_of_period_le_12",
+      "kind": "theorem",
+      "line": 2525,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6SmallPeriod.smallPeriod_fin_certificate",
+      "kind": "theorem",
+      "line": 2539,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6SmallPeriod.no_cycle_of_three_le_of_period_le_12",
+      "kind": "theorem",
+      "line": 2548,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6SmallPeriod.trivial_cycle_witnesses_preserved",
+      "kind": "theorem",
+      "line": 2559,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel6SmallPeriod.eq_one_or_two_of_cycle_of_period_le_12",
+      "kind": "theorem",
+      "line": 2567,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.step",
+      "kind": "def",
+      "line": 2592,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.orbit",
+      "kind": "def",
+      "line": 2596,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.odds",
+      "kind": "def",
+      "line": 2599,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.correction",
+      "kind": "def",
+      "line": 2604,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.step_pos",
+      "kind": "theorem",
+      "line": 2611,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.orbit_pos",
+      "kind": "theorem",
+      "line": 2616,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.trivial_orbit_length_four",
+      "kind": "theorem",
+      "line": 2626,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.minimal_trivial_orbit_length_eight",
+      "kind": "theorem",
+      "line": 2633,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.trivial_orbit_level3_data",
+      "kind": "theorem",
+      "line": 2644,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.sharp_correction_bound_does_not_bound_numerator_by_one",
+      "kind": "theorem",
+      "line": 2650,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.numerator_one_error_bound_false_on_actual_closed_orbit",
+      "kind": "theorem",
+      "line": 2656,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.corrected_error_bound_on_actual_closed_orbit",
+      "kind": "theorem",
+      "line": 2677,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.numerator_one_error_bound_false_on_minimal_closed_orbit",
+      "kind": "theorem",
+      "line": 2698,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.legendre_of_correction_error_of_exact_threshold",
+      "kind": "theorem",
+      "line": 2724,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.legendre_of_correction_error_of_threshold_le",
+      "kind": "theorem",
+      "line": 2749,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.correction_threshold_le_of_cycle_equation",
+      "kind": "theorem",
+      "line": 2773,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.legendre_of_correction_error_of_cycle_power_threshold",
+      "kind": "theorem",
+      "line": 2792,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.exact_threshold_of_correction_le_three_pow",
+      "kind": "theorem",
+      "line": 2806,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.abstract_threshold_countermodel_data",
+      "kind": "theorem",
+      "line": 2820,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.abstract_threshold_countermodel_correct_error",
+      "kind": "theorem",
+      "line": 2829,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.abstract_threshold_countermodel_legendre_fails",
+      "kind": "theorem",
+      "line": 2850,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.zero_initial_convergent_fails_legendre_test",
+      "kind": "theorem",
+      "line": 2889,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.one_half_convergent_fails_legendre_test",
+      "kind": "theorem",
+      "line": 2900,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.forty_one_over_sixty_five_fails_legendre_test",
+      "kind": "theorem",
+      "line": 2918,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.threePow_le_twoPow_of_cycle_equation",
+      "kind": "theorem",
+      "line": 2953,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.PowerLegendreCondition",
+      "kind": "def",
+      "line": 2969,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.above_candidates_power_opposite",
+      "kind": "theorem",
+      "line": 2973,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.no_cycle_equation_one_one",
+      "kind": "theorem",
+      "line": 2979,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.no_cycle_equation_665_1054",
+      "kind": "theorem",
+      "line": 2986,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.powerLegendre_5_8",
+      "kind": "theorem",
+      "line": 2993,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.powerLegendre_306_485",
+      "kind": "theorem",
+      "line": 2999,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.powerLegendre_15601_24727",
+      "kind": "theorem",
+      "line": 3005,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.not_powerLegendre_0_1",
+      "kind": "theorem",
+      "line": 3011,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.not_powerLegendre_1_2",
+      "kind": "theorem",
+      "line": 3017,
+      "protected": false
+    },
+    {
+      "name": "CollatzL6IndependentAudit.not_powerLegendre_41_65",
+      "kind": "theorem",
+      "line": 3024,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.thetaCrit",
+      "kind": "abbrev",
+      "line": 3033,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.cycleLogGap",
+      "kind": "abbrev",
+      "line": 3036,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.rationalSlope",
+      "kind": "abbrev",
+      "line": 3039,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.acceleratedStep",
+      "kind": "abbrev",
+      "line": 3042,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.acceleratedOrbit",
+      "kind": "abbrev",
+      "line": 3045,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.cycleOdds",
+      "kind": "abbrev",
+      "line": 3049,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.AllOddOverflow",
+      "kind": "abbrev",
+      "line": 3052,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.NoOddOverflow",
+      "kind": "abbrev",
+      "line": 3056,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.size_orbit_balance",
+      "kind": "theorem",
+      "line": 3060,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.size_orbit_add_k_le",
+      "kind": "theorem",
+      "line": 3066,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.size_orbit_add_k_eq_iff_allOddOverflow",
+      "kind": "theorem",
+      "line": 3071,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.size_orbit_add_k_eq_of_noOddOverflow",
+      "kind": "theorem",
+      "line": 3077,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.legendre_of_exact_hypothesis",
+      "kind": "theorem",
+      "line": 3083,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.cfPrefix_logRatio",
+      "kind": "theorem",
+      "line": 3089,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.convs_logRatio_0",
+      "kind": "theorem",
+      "line": 3093,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.convs_logRatio_1",
+      "kind": "theorem",
+      "line": 3097,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.convs_logRatio_2",
+      "kind": "theorem",
+      "line": 3101,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.convs_logRatio_3",
+      "kind": "theorem",
+      "line": 3105,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.convs_logRatio_4",
+      "kind": "theorem",
+      "line": 3109,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.convs_logRatio_5",
+      "kind": "theorem",
+      "line": 3113,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.convs_logRatio_6",
+      "kind": "theorem",
+      "line": 3117,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.convs_logRatio_7",
+      "kind": "theorem",
+      "line": 3121,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.convs_logRatio_8",
+      "kind": "theorem",
+      "line": 3125,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.convs_logRatio_9",
+      "kind": "theorem",
+      "line": 3129,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.convs_logRatio_10",
+      "kind": "theorem",
+      "line": 3133,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.slope_lt_logRatio_of_power_lt",
+      "kind": "theorem",
+      "line": 3138,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.cycle_logRatio_error_int",
+      "kind": "theorem",
+      "line": 3144,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.cycle_exists_convs_int",
+      "kind": "theorem",
+      "line": 3152,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.cycle_exists_convs_of_correction_le",
+      "kind": "theorem",
+      "line": 3161,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.cycle_le_150_of_period_le_12",
+      "kind": "theorem",
+      "line": 3172,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.no_cycle_of_three_le_of_period_le_12",
+      "kind": "theorem",
+      "line": 3177,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.eq_one_or_two_of_cycle_of_period_le_12",
+      "kind": "theorem",
+      "line": 3182,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.cycle_add_two_pow_div_gap_le_original_ratio",
+      "kind": "theorem",
+      "line": 3188,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.correction_bound_eq_iff_oddSuffix",
+      "kind": "theorem",
+      "line": 3197,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.cycle_exists_convs_of_power_threshold",
+      "kind": "theorem",
+      "line": 3205,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.Level6_DiophantineContinuedFractionInput",
+      "kind": "abbrev",
+      "line": 3227,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.Level7_PenultimateBakerConvergentBridge",
+      "kind": "abbrev",
+      "line": 3231,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.Level8_CompleteCollatzConjecture",
+      "kind": "abbrev",
+      "line": 3235,
+      "protected": false
+    },
+    {
+      "name": "CollatzContinuedFractions.level6_and_level7_implies_level8",
+      "kind": "theorem",
+      "line": 3239,
+      "protected": false
+    }
+  ],
+  "private_count": 1
+}

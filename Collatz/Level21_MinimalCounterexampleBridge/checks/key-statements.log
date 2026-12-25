@@ -1,0 +1,102 @@
+CollatzMinimalBridge.affine_identity (n k : ℕ) :
+  2 ^ k * CollatzMinimalBridge.acceleratedOrbit n k =
+    3 ^ CollatzMinimalBridge.cycleOdds n k * n + CollatzMinimalBridge.cycleCorrection n k
+CollatzMinimalBridge.cycleCorrection_le (n k : ℕ) :
+  CollatzMinimalBridge.cycleCorrection n k ≤
+    (3 ^ CollatzMinimalBridge.cycleOdds n k - 2 ^ CollatzMinimalBridge.cycleOdds n k) *
+      2 ^ (k - CollatzMinimalBridge.cycleOdds n k)
+CollatzMinimalBridge.orbit_lt_iff_correction_add_three_pow_mul_lt (n k : ℕ) :
+  CollatzMinimalBridge.acceleratedOrbit n k < n ↔
+    CollatzMinimalBridge.cycleCorrection n k + 3 ^ CollatzMinimalBridge.cycleOdds n k * n < 2 ^ k * n
+CollatzMinimalBridge.orbit_lt_iff_correction_lt_of_three_pow_lt (n k : ℕ)
+  (hgap : 3 ^ CollatzMinimalBridge.cycleOdds n k < 2 ^ k) :
+  CollatzMinimalBridge.acceleratedOrbit n k < n ↔
+    CollatzMinimalBridge.cycleCorrection n k < (2 ^ k - 3 ^ CollatzMinimalBridge.cycleOdds n k) * n
+CollatzMinimalBridge.minimal_counterexample_correction_lower_bound {n k : ℕ}
+  (hmin : CollatzMinimalBridge.IsMinimalCounterexample n) :
+  (2 ^ k - 3 ^ CollatzMinimalBridge.cycleOdds n k) * n ≤ CollatzMinimalBridge.cycleCorrection n k
+CollatzMinimalBridge.minimal_counterexample_shell_gap_le_cap {n k L : ℕ}
+  (hmin : CollatzMinimalBridge.IsMinimalCounterexample n) (hsize : n.size = L) (hL : 1 ≤ L) :
+  (2 ^ k - 3 ^ CollatzMinimalBridge.cycleOdds n k) * 2 ^ (L - 1) ≤
+    (3 ^ CollatzMinimalBridge.cycleOdds n k - 2 ^ CollatzMinimalBridge.cycleOdds n k) *
+      2 ^ (k - CollatzMinimalBridge.cycleOdds n k)
+CollatzMinimalBridge.minimal_counterexample_not_cap_lt_own_shell_gap {n k : ℕ}
+  (hmin : CollatzMinimalBridge.IsMinimalCounterexample n) :
+  ¬(3 ^ CollatzMinimalBridge.cycleOdds n k - 2 ^ CollatzMinimalBridge.cycleOdds n k) *
+        2 ^ (k - CollatzMinimalBridge.cycleOdds n k) <
+      (2 ^ k - 3 ^ CollatzMinimalBridge.cycleOdds n k) * 2 ^ (n.size - 1)
+CollatzMinimalBridge.bounded_odds_forces_descent {n k S_max : ℕ} (_hS : CollatzMinimalBridge.cycleOdds n k ≤ S_max)
+  (hlt : CollatzMinimalBridge.cycleCorrection n k + 3 ^ CollatzMinimalBridge.cycleOdds n k * n < 2 ^ k * n) :
+  CollatzMinimalBridge.acceleratedOrbit n k < n
+CollatzMinimalBridge.minimal_counterexample_no_bounded_odds_descent {n k S_max : ℕ}
+  (hmin : CollatzMinimalBridge.IsMinimalCounterexample n) (hk : 1 ≤ k) (hS : CollatzMinimalBridge.cycleOdds n k ≤ S_max)
+  (hlt : CollatzMinimalBridge.cycleCorrection n k + 3 ^ CollatzMinimalBridge.cycleOdds n k * n < 2 ^ k * n) : False
+CollatzMinimalBridge.exists_descent_of_bounded_cycleOdds {n B : ℕ} (hn : 1 ≤ n)
+  (hbound : ∀ (k : ℕ), CollatzMinimalBridge.cycleOdds n k ≤ B) :
+  ∃ k, 1 ≤ k ∧ CollatzMinimalBridge.acceleratedOrbit n k < n
+CollatzMinimalBridge.tendsto_cycleOdds_of_no_descent {n : ℕ} (hn : 1 ≤ n)
+  (hno : ∀ (k : ℕ), 1 ≤ k → n ≤ CollatzMinimalBridge.acceleratedOrbit n k) :
+  Filter.Tendsto (CollatzMinimalBridge.cycleOdds n) Filter.atTop Filter.atTop
+CollatzMinimalBridge.tendsto_cycleOdds_minimalCounterexample {n : ℕ}
+  (hmin : CollatzMinimalBridge.IsMinimalCounterexample n) :
+  Filter.Tendsto (CollatzMinimalBridge.cycleOdds n) Filter.atTop Filter.atTop
+CollatzMinimalBridge.three_pow_mul_gcdA (S k : ℕ) : ↑(3 ^ S) * ↑((3 ^ S).gcdA (2 ^ k)) = 1
+CollatzMinimalBridge.gaussCanonicalResidue_modEq (w : List Bool) :
+  3 ^ List.count true w * CollatzMinimalBridge.gaussCanonicalResidue w + CollatzMinimalBridge.wordCorrection w ≡ 0 [MOD
+    2 ^ w.length]
+CollatzMinimalBridge.gaussCanonicalResidue_lt (w : List Bool) :
+  CollatzMinimalBridge.gaussCanonicalResidue w < 2 ^ w.length
+CollatzMinimalBridge.gaussCanonicalResidue_parityWord {n k : ℕ} (hk : n.size ≤ k) :
+  CollatzMinimalBridge.gaussCanonicalResidue (CollatzMinimalBridge.parityWord n k) = n
+CollatzMinimalBridge.minimalCounterexample_gauss_shell_and_high_bits {n k : ℕ}
+  (hn : CollatzMinimalBridge.IsMinimalCounterexample n) (hk : n.size ≤ k) :
+  (2 ^ (n.size - 1) ≤ CollatzMinimalBridge.gaussCanonicalResidue (CollatzMinimalBridge.parityWord n k) ∧
+      CollatzMinimalBridge.gaussCanonicalResidue (CollatzMinimalBridge.parityWord n k) < 2 ^ n.size) ∧
+    ∀ (j : ℕ),
+      n.size ≤ j → (CollatzMinimalBridge.gaussCanonicalResidue (CollatzMinimalBridge.parityWord n k)).testBit j = false
+CollatzMinimalBridge.gaussRebelWordCount_eq_natCount {L k : ℕ} (hL : 1 ≤ L) (hLk : L ≤ k) :
+  CollatzMinimalBridge.gaussRebelWordCount L k = CollatzMinimalBridge.gaussRebelWordNatCount L k
+CollatzMinimalBridge.rebelShellResidues_card_eq_natCount (L k : ℕ) :
+  (CollatzMinimalBridge.rebelShellResidues L k).card = CollatzMinimalBridge.gaussRebelWordNatCount L k
+CollatzMinimalBridge.parityVectorResidue_surjective (k : ℕ) :
+  Function.Surjective (CollatzMinimalBridge.parityVectorResidue k)
+CollatzMinimalBridge.parityWord_gaussCanonicalResidue (w : List Bool) :
+  CollatzMinimalBridge.parityWord (CollatzMinimalBridge.gaussCanonicalResidue w) w.length = w
+CollatzMinimalBridge.mem_realizedParityWords_iff {w : List Bool} {k : ℕ} :
+  w ∈ CollatzMinimalBridge.realizedParityWords k ↔ w.length = k
+CollatzMinimalBridge.mem_gaussRebelWordSet_iff {w : List Bool} {L k : ℕ} :
+  w ∈ CollatzMinimalBridge.gaussRebelWordSet L k ↔
+    w.length = k ∧
+      CollatzMinimalBridge.IsRebelWord w ∧
+        2 ^ (L - 1) ≤ CollatzMinimalBridge.gaussCanonicalResidue w ∧
+          CollatzMinimalBridge.gaussCanonicalResidue w < 2 ^ L
+CollatzMinimalBridge.gaussRebelWordNatCount_12_12 : CollatzMinimalBridge.gaussRebelWordNatCount 12 12 = 387
+CollatzMinimalBridge.gaussRebelWordCount_12_12 : CollatzMinimalBridge.gaussRebelWordCount 12 12 = 387
+CollatzMinimalBridge.gaussRebelWordCount_1_2 : CollatzMinimalBridge.gaussRebelWordCount 1 2 = 0
+CollatzMinimalBridge.gaussRebelWordSet_empty_1_2 : CollatzMinimalBridge.gaussRebelWordSet 1 2 = ∅
+CollatzMinimalBridge.gaussRebelWordSet_empty_4_12 : CollatzMinimalBridge.gaussRebelWordSet 4 12 = ∅
+CollatzMinimalBridge.gaussRebelWordCount_edge_L0_k0 : CollatzMinimalBridge.gaussRebelWordCount 0 0 = 0
+CollatzMinimalBridge.gaussRebelWordCount_edge_L1_k0 : CollatzMinimalBridge.gaussRebelWordCount 1 0 = 0
+CollatzMinimalBridge.FiniteSupportNonTrapping : Prop
+CollatzMinimalBridge.eventually_nonrebel_growth_of_nonTrapping
+  (hnontrapping : CollatzMinimalBridge.FiniteSupportNonTrapping) {n : ℕ} (hn : 2 ≤ n) :
+  ∃ K, 1 ≤ K ∧ ∀ (k : ℕ), K ≤ k → 3 ^ CollatzMinimalBridge.cycleOdds n k < 2 ^ k
+CollatzMinimalBridge.minimalCounterexample_rebelSteps_finite
+  (hnontrapping : CollatzMinimalBridge.FiniteSupportNonTrapping) {n : ℕ}
+  (hn : CollatzMinimalBridge.IsMinimalCounterexample n) :
+  {k | CollatzMinimalBridge.IsRebelWord (CollatzMinimalBridge.parityWord n k)}.Finite
+CollatzMinimalBridge.minimalCounterexample_rebelSteps_not_infinite
+  (hnontrapping : CollatzMinimalBridge.FiniteSupportNonTrapping) {n : ℕ}
+  (hn : CollatzMinimalBridge.IsMinimalCounterexample n) :
+  ¬{k | CollatzMinimalBridge.IsRebelWord (CollatzMinimalBridge.parityWord n k)}.Infinite
+CollatzMinimalBridge.minimalCounterexample_correctedNonrebelSteps_infinite
+  (hnontrapping : CollatzMinimalBridge.FiniteSupportNonTrapping) {n : ℕ}
+  (hn : CollatzMinimalBridge.IsMinimalCounterexample n) :
+  {k |
+      1 ≤ k ∧
+        3 ^ CollatzMinimalBridge.cycleOdds n k < 2 ^ k ∧
+          (2 ^ k - 3 ^ CollatzMinimalBridge.cycleOdds n k) * n ≤ CollatzMinimalBridge.cycleCorrection n k}.Infinite
+CollatzMinimalBridge.minimalCounterexample_nonrebelSteps_infinite
+  (hnontrapping : CollatzMinimalBridge.FiniteSupportNonTrapping) {n : ℕ}
+  (hn : CollatzMinimalBridge.IsMinimalCounterexample n) :
+  {k | ¬CollatzMinimalBridge.IsRebelWord (CollatzMinimalBridge.parityWord n k)}.Infinite

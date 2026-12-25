@@ -1,0 +1,1286 @@
+[
+  {
+    "kind": "def",
+    "name": "acceleratedStep"
+  },
+  {
+    "kind": "def",
+    "name": "acceleratedOrbit"
+  },
+  {
+    "kind": "def",
+    "name": "cycleOdds"
+  },
+  {
+    "kind": "abbrev",
+    "name": "Obs"
+  },
+  {
+    "kind": "def",
+    "name": "residue"
+  },
+  {
+    "kind": "def",
+    "name": "stepResidue"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_succ"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "residue_val"
+  },
+  {
+    "kind": "theorem",
+    "name": "stepResidue_val"
+  },
+  {
+    "kind": "lemma",
+    "name": "acceleratedStep_of_even"
+  },
+  {
+    "kind": "lemma",
+    "name": "acceleratedStep_of_odd"
+  },
+  {
+    "kind": "lemma",
+    "name": "coprime_three_two_pow_succ"
+  },
+  {
+    "kind": "def",
+    "name": "coprimeMulMod"
+  },
+  {
+    "kind": "lemma",
+    "name": "coprimeMulMod_spec"
+  },
+  {
+    "kind": "lemma",
+    "name": "coprimeMulMod_lt"
+  },
+  {
+    "kind": "lemma",
+    "name": "coprimeMulMod_unique"
+  },
+  {
+    "kind": "def",
+    "name": "evenPreimage"
+  },
+  {
+    "kind": "def",
+    "name": "oddPreimage"
+  },
+  {
+    "kind": "lemma",
+    "name": "evenPreimage_val"
+  },
+  {
+    "kind": "lemma",
+    "name": "evenPreimage_even"
+  },
+  {
+    "kind": "lemma",
+    "name": "acceleratedStep_evenPreimage"
+  },
+  {
+    "kind": "lemma",
+    "name": "evenPreimage_mod"
+  },
+  {
+    "kind": "lemma",
+    "name": "oddPreimage_numerator_modEq"
+  },
+  {
+    "kind": "lemma",
+    "name": "oddPreimage_unique_modEq"
+  },
+  {
+    "kind": "lemma",
+    "name": "oddPreimage_odd"
+  },
+  {
+    "kind": "lemma",
+    "name": "oddPreimage_mod"
+  },
+  {
+    "kind": "lemma",
+    "name": "evenPreimage_ne_oddPreimage"
+  },
+  {
+    "kind": "lemma",
+    "name": "acceleratedStep_modEq_of_modEq_two_mul"
+  },
+  {
+    "kind": "lemma",
+    "name": "modEq_two_pow_succ_of_acceleratedStep_modEq"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_mod_of_modEq"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_mod_reduce"
+  },
+  {
+    "kind": "lemma",
+    "name": "preimage_unique_of_even"
+  },
+  {
+    "kind": "lemma",
+    "name": "preimage_unique_of_odd"
+  },
+  {
+    "kind": "theorem",
+    "name": "exists_unique_even_preimage"
+  },
+  {
+    "kind": "theorem",
+    "name": "exists_unique_odd_preimage"
+  },
+  {
+    "kind": "theorem",
+    "name": "preimage_eq_even_or_odd"
+  },
+  {
+    "kind": "theorem",
+    "name": "preimage_iff"
+  },
+  {
+    "kind": "theorem",
+    "name": "residue_modEq"
+  },
+  {
+    "kind": "def",
+    "name": "eK"
+  },
+  {
+    "kind": "def",
+    "name": "oK"
+  },
+  {
+    "kind": "theorem",
+    "name": "eK_val"
+  },
+  {
+    "kind": "theorem",
+    "name": "oK_val"
+  },
+  {
+    "kind": "theorem",
+    "name": "eK_zero_eq_oK"
+  },
+  {
+    "kind": "theorem",
+    "name": "eK_succ_even"
+  },
+  {
+    "kind": "theorem",
+    "name": "oK_succ_odd"
+  },
+  {
+    "kind": "theorem",
+    "name": "eK_succ_ne_oK"
+  },
+  {
+    "kind": "def",
+    "name": "weightedTransfer"
+  },
+  {
+    "kind": "def",
+    "name": "ones"
+  },
+  {
+    "kind": "def",
+    "name": "mass"
+  },
+  {
+    "kind": "theorem",
+    "name": "ones_apply"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_const"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_ones"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_smul"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_add"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_sum"
+  },
+  {
+    "kind": "theorem",
+    "name": "obs_eq_sum_single"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_eq_sum_single"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_iterate_ones"
+  },
+  {
+    "kind": "theorem",
+    "name": "mass_ones"
+  },
+  {
+    "kind": "theorem",
+    "name": "mass_smul"
+  },
+  {
+    "kind": "theorem",
+    "name": "mass_weightedTransfer_iterate_ones"
+  },
+  {
+    "kind": "theorem",
+    "name": "mass_weightedTransfer_iterate_ones_of_le"
+  },
+  {
+    "kind": "def",
+    "name": "weightedMatrix"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_eq_mulVec"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedMatrix_row_sum"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_basis"
+  },
+  {
+    "kind": "lemma",
+    "name": "oddPreimage_one_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "eK_not_output_identity"
+  },
+  {
+    "kind": "theorem",
+    "name": "oK_not_output_identity"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_succ_apply"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_one"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_add"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_succ"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_succ_of_even"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_succ_of_odd"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_add"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_succ_apply"
+  },
+  {
+    "kind": "def",
+    "name": "parityPreimagePair"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityPreimagePair_bijective"
+  },
+  {
+    "kind": "lemma",
+    "name": "stepResidue_evenPreimage"
+  },
+  {
+    "kind": "lemma",
+    "name": "stepResidue_oddPreimage"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_eq_of_modEq"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_evenPreimage"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_oddPreimage"
+  },
+  {
+    "kind": "theorem",
+    "name": "sum_cycleOdds_pow_succ"
+  },
+  {
+    "kind": "theorem",
+    "name": "sum_cycleOdds_pow"
+  },
+  {
+    "kind": "theorem",
+    "name": "sum_cycleOdds_pow_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "mass_weightedTransfer_iterate_ones_eq_sum"
+  },
+  {
+    "kind": "theorem",
+    "name": "growthWitness"
+  },
+  {
+    "kind": "def",
+    "name": "minOddsForGrowth"
+  },
+  {
+    "kind": "lemma",
+    "name": "minOddsForGrowth_spec"
+  },
+  {
+    "kind": "lemma",
+    "name": "minOddsForGrowth_le"
+  },
+  {
+    "kind": "lemma",
+    "name": "minOddsForGrowth_eq"
+  },
+  {
+    "kind": "lemma",
+    "name": "minOddsForGrowth_zero"
+  },
+  {
+    "kind": "def",
+    "name": "rebelResidues"
+  },
+  {
+    "kind": "def",
+    "name": "rebelCount"
+  },
+  {
+    "kind": "lemma",
+    "name": "rebelCount_zero"
+  },
+  {
+    "kind": "lemma",
+    "name": "five_mul_le_eight_of_growth"
+  },
+  {
+    "kind": "lemma",
+    "name": "five_mul_le_eight_minOdds"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebelCount_chernoff"
+  },
+  {
+    "kind": "lemma",
+    "name": "chernoff_eighth"
+  },
+  {
+    "kind": "lemma",
+    "name": "density_le_of_eighth"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebelDensity_le_of_certificate"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebelDensity_two_le"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebelDensity_threeHalves_le"
+  },
+  {
+    "kind": "lemma",
+    "name": "lambda_one_no_small_certificate"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebelDensity_le_one"
+  },
+  {
+    "kind": "def",
+    "name": "RebelCount"
+  },
+  {
+    "kind": "theorem",
+    "name": "RebelCount_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "RebelCount_chernoff"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebelDensity_two"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebelDensity_threeHalves"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebelDensity_one"
+  },
+  {
+    "kind": "def",
+    "name": "constantOne"
+  },
+  {
+    "kind": "def",
+    "name": "probabilityProjection"
+  },
+  {
+    "kind": "lemma",
+    "name": "probabilityProjection_constantOne"
+  },
+  {
+    "kind": "lemma",
+    "name": "probabilityProjection_idempotent"
+  },
+  {
+    "kind": "lemma",
+    "name": "probabilityProjection_eq_zero_of_weighted_sum_eq_zero"
+  },
+  {
+    "kind": "def",
+    "name": "normalizedFactor"
+  },
+  {
+    "kind": "lemma",
+    "name": "normalizedFactor_pos"
+  },
+  {
+    "kind": "lemma",
+    "name": "normalizedFactor_lt_one_iff"
+  },
+  {
+    "kind": "lemma",
+    "name": "one_lt_normalizedFactor_iff"
+  },
+  {
+    "kind": "lemma",
+    "name": "normalizedFactor_one"
+  },
+  {
+    "kind": "lemma",
+    "name": "normalizedFactor_three_halves"
+  },
+  {
+    "kind": "lemma",
+    "name": "normalizedFactor_two"
+  },
+  {
+    "kind": "lemma",
+    "name": "chernoff_integer_certificates"
+  },
+  {
+    "kind": "lemma",
+    "name": "chernoff_rate_two_certificate"
+  },
+  {
+    "kind": "lemma",
+    "name": "chernoff_rate_threeHalves_certificate"
+  },
+  {
+    "kind": "def",
+    "name": "cycleCorrection"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_succ_of_even"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_succ_of_odd"
+  },
+  {
+    "kind": "theorem",
+    "name": "two_mul_acceleratedStep_of_even"
+  },
+  {
+    "kind": "theorem",
+    "name": "two_mul_acceleratedStep_of_odd"
+  },
+  {
+    "kind": "theorem",
+    "name": "two_pow_mul_orbit_eq_three_pow_mul_add_correction"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_le"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_monotone"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_eq_zero_of_cycleOdds_eq_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_pos_of_cycleOdds_pos"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_pos_iff_cycleOdds_pos"
+  },
+  {
+    "kind": "def",
+    "name": "correctionSummand"
+  },
+  {
+    "kind": "theorem",
+    "name": "correctionSummand_add_one"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_eq_sum"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_scaled_bound"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_add_two_pow_bound"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_bound"
+  },
+  {
+    "kind": "def",
+    "name": "OddSuffix"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_eq_zero_of_all_even"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_scaled_bound_eq_of_oddSuffix"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_add_two_pow_eq_of_oddSuffix"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_bound_eq_of_oddSuffix"
+  },
+  {
+    "kind": "def",
+    "name": "parityBit"
+  },
+  {
+    "kind": "def",
+    "name": "parityVector"
+  },
+  {
+    "kind": "def",
+    "name": "parityWord"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityVector_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityWord_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityWord_length"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityVector_succ"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityVector_succ'"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityBit_of_odd"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityBit_of_even"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityBit_eq_true"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityBit_eq_false"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityBit_eq_decide_mod"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityWord_succ"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityWord_succ_cons"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityWord_get"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityWord_eq_iff"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityWord_add"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_eq_count_true"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_add_count_false"
+  },
+  {
+    "kind": "theorem",
+    "name": "count_false_parityWord"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_pos_iff"
+  },
+  {
+    "kind": "theorem",
+    "name": "true_mem_parityWord_iff"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_eq_zero_iff"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_pos"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_pos"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_add_eq_of_cycle"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedOrbit_add_mul_of_cycle"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_one"
+  },
+  {
+    "kind": "theorem",
+    "name": "acceleratedStep_two"
+  },
+  {
+    "kind": "def",
+    "name": "wordNext"
+  },
+  {
+    "kind": "def",
+    "name": "wordData"
+  },
+  {
+    "kind": "def",
+    "name": "wordOdds"
+  },
+  {
+    "kind": "def",
+    "name": "wordCorrection"
+  },
+  {
+    "kind": "theorem",
+    "name": "wordData_nil"
+  },
+  {
+    "kind": "theorem",
+    "name": "wordOdds_nil"
+  },
+  {
+    "kind": "theorem",
+    "name": "wordCorrection_nil"
+  },
+  {
+    "kind": "theorem",
+    "name": "wordData_snoc"
+  },
+  {
+    "kind": "theorem",
+    "name": "foldl_wordNext_fst"
+  },
+  {
+    "kind": "theorem",
+    "name": "wordData_time"
+  },
+  {
+    "kind": "theorem",
+    "name": "wordOdds_snoc"
+  },
+  {
+    "kind": "theorem",
+    "name": "wordCorrection_snoc"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_eq_wordOdds"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_eq_wordCorrection"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_eq_of_parityWord_eq"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleCorrection_eq_of_parityWord_eq"
+  },
+  {
+    "kind": "theorem",
+    "name": "cycleOdds_and_cycleCorrection_eq_of_parityWord_eq"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityWord_eq_of_modEq"
+  },
+  {
+    "kind": "theorem",
+    "name": "modEq_of_parityWord_eq"
+  },
+  {
+    "kind": "theorem",
+    "name": "parity_word_fixes_residue_mod_pow2"
+  },
+  {
+    "kind": "theorem",
+    "name": "parityWord_eq_iff_mod"
+  },
+  {
+    "kind": "theorem",
+    "name": "non_descent_class_uniqueness"
+  },
+  {
+    "kind": "theorem",
+    "name": "two_pow_dvd_three_pow_mul_add_correction"
+  },
+  {
+    "kind": "theorem",
+    "name": "affine_data_eq_of_parityWord_eq"
+  },
+  {
+    "kind": "theorem",
+    "name": "non_descent_class_uniqueness_and_dvd"
+  },
+  {
+    "kind": "def",
+    "name": "BridgeNonincreasing"
+  },
+  {
+    "kind": "def",
+    "name": "BridgePairwiseNonincreasing"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_nonincreasing_of_pairwise"
+  },
+  {
+    "kind": "def",
+    "name": "BridgeNonDescent"
+  },
+  {
+    "kind": "def",
+    "name": "BridgeRebel"
+  },
+  {
+    "kind": "def",
+    "name": "BridgeRebelResidue"
+  },
+  {
+    "kind": "def",
+    "name": "bridgeResidue"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_affine_tsub_mul_le"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_affine_lt_iff"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_affine_le_iff"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_affine_upper_tsub"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_affine_int_lt_iff"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_endpoint_lt_iff_correction_lt_int"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_endpoint_lt_iff_correction_lt"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_correction_le_of_nonincreasing"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_correction_lower_bound"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_correction_lower_bound_of_nonDescent"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_descent_at_end_of_correction_lt"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_exists_descent_of_correction_lt"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_not_nonDescent_of_correction_lt"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_not_rebel_of_positive_gap"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_not_rebel_of_nonincreasing"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_not_rebel_of_pairwise_nonincreasing"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_not_rebel_of_nonincreasing_three"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_rebel_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_nonincreasing_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_parity_data_residue"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_rebel_residue_iff"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_mem_rebel_residue_iff"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_descent_at_end_of_residue_correction_lt"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_overstrong_rebel_reading_refuted"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_overstrong_pairwise_rebel_reading_refuted"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_nonstrict_bound_not_sufficient"
+  },
+  {
+    "kind": "theorem",
+    "name": "bridge_small_correction_alone_not_sufficient"
+  },
+  {
+    "kind": "def",
+    "name": "PeriodicMod"
+  },
+  {
+    "kind": "theorem",
+    "name": "periodicMod_self"
+  },
+  {
+    "kind": "theorem",
+    "name": "periodicMod_weightedTransfer"
+  },
+  {
+    "kind": "theorem",
+    "name": "periodicMod_weightedTransfer_iterate"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_iterate_rows_eq"
+  },
+  {
+    "kind": "def",
+    "name": "pathWeight"
+  },
+  {
+    "kind": "theorem",
+    "name": "pathWeight_of_residue"
+  },
+  {
+    "kind": "theorem",
+    "name": "sum_pathWeight_eq_transfer"
+  },
+  {
+    "kind": "def",
+    "name": "residueLiftEquiv"
+  },
+  {
+    "kind": "theorem",
+    "name": "residueLiftEquiv_symm_snd"
+  },
+  {
+    "kind": "theorem",
+    "name": "residue_residueLiftEquiv_apply"
+  },
+  {
+    "kind": "theorem",
+    "name": "sum_pathWeight_eq_next"
+  },
+  {
+    "kind": "theorem",
+    "name": "mass_weightedTransfer_iterate_eq_sum"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_basis_collapse"
+  },
+  {
+    "kind": "def",
+    "name": "oddWeight"
+  },
+  {
+    "kind": "def",
+    "name": "weightedRankOneMatrix"
+  },
+  {
+    "kind": "def",
+    "name": "normalizedTransfer"
+  },
+  {
+    "kind": "def",
+    "name": "normalizedMatrix"
+  },
+  {
+    "kind": "def",
+    "name": "weightedPairing"
+  },
+  {
+    "kind": "def",
+    "name": "weightedProjectionMatrix"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_iterate_matrix"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedMatrix_smul_pow"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedMatrix_pow_of_basis_collapse"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedMatrix_power_rankOne"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_apply_of_matrix_pow"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedTransfer_eq_mulVec"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedTransfer_iterate_matrix"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedMatrix_pow_of_basis_collapse"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedTransfer_K_apply_of_basis_collapse"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedMatrix_power_projection"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedTransfer_K_projection"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedPairing_ones"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedProjectionMatrix_mulVec"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedProjectionMatrix_mulVec_ones"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedProjectionMatrix_idempotent_action"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedProjectionMatrix_row_sum"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedProjectionMatrix_entry_nonneg"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedProjectionMatrix_one_entry"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedMatrix_pow_mulVec_ones"
+  },
+  {
+    "kind": "theorem",
+    "name": "oddWeight_vecMul_weightedMatrix_pow"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedMatrix_power_eigen_ones"
+  },
+  {
+    "kind": "theorem",
+    "name": "oddWeight_vecMul_weightedMatrix_power"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedProjectionMatrix_mulVec_zero_of_pairing_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedTransfer_K_eq_zero_of_pairing_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedTransfer_K_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedTransfer_ones"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedTransfer_one_operator"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedPairing_one"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_K_one_eq_zero_of_mass_zero"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalization_factor_pos_lt_one"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalization_factor_gt_one"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalization_factor_one"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalization_factor_threeHalves"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalization_factor_two"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedMatrix_pow_mulVec_ones_general"
+  },
+  {
+    "kind": "theorem",
+    "name": "oddWeight_vecMul_weightedMatrix_pow_general"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedTransfer_K_ones"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedMatrix_four_threeHalves_eigen"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedMatrix_four_two_eigen"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedMatrix_six_threeHalves_eigen"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedMatrix_six_two_eigen"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedTransfer_four_threeHalves_projection"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedTransfer_four_two_projection"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedTransfer_six_threeHalves_projection"
+  },
+  {
+    "kind": "theorem",
+    "name": "normalizedTransfer_six_two_projection"
+  },
+  {
+    "kind": "def",
+    "name": "contractiveTransfer"
+  },
+  {
+    "kind": "def",
+    "name": "contractiveMatrix"
+  },
+  {
+    "kind": "theorem",
+    "name": "contractiveTransfer_eq_one_div_smul"
+  },
+  {
+    "kind": "theorem",
+    "name": "contractiveTransfer_eq_mulVec"
+  },
+  {
+    "kind": "theorem",
+    "name": "contractiveTransfer_iterate_matrix"
+  },
+  {
+    "kind": "theorem",
+    "name": "contractiveMatrix_power_projection"
+  },
+  {
+    "kind": "theorem",
+    "name": "contractiveTransfer_K_projection"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedProjectionMatrix_mulVec_norm_le"
+  },
+  {
+    "kind": "theorem",
+    "name": "contractiveTransfer_K_norm_lt"
+  },
+  {
+    "kind": "theorem",
+    "name": "weightedTransfer_iterate_one"
+  },
+  {
+    "kind": "theorem",
+    "name": "sum_lambda_pow_cycleOdds"
+  },
+  {
+    "kind": "theorem",
+    "name": "rebel_cylinder_count_bound"
+  }
+]

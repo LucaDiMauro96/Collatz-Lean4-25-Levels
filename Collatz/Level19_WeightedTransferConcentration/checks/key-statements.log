@@ -1,0 +1,116 @@
+CollatzWeightedTransfer.acceleratedStep_mod_of_modEq {K n m : ℕ} (h : n ≡ m [MOD 2 ^ (K + 1)]) :
+  CollatzWeightedTransfer.acceleratedStep n % 2 ^ K = CollatzWeightedTransfer.acceleratedStep m % 2 ^ K
+CollatzWeightedTransfer.preimage_iff {K : ℕ} {r : Fin (2 ^ K)} (x : Fin (2 ^ (K + 1))) :
+  CollatzWeightedTransfer.acceleratedStep ↑x % 2 ^ K = ↑r ↔
+    x = CollatzWeightedTransfer.evenPreimage K r ∨ x = CollatzWeightedTransfer.oddPreimage K r
+CollatzWeightedTransfer.weightedTransfer_const (K : ℕ) (lambda c : ℚ) :
+  (CollatzWeightedTransfer.weightedTransfer K lambda fun x => c) = fun x => (1 + lambda) / 2 * c
+CollatzWeightedTransfer.sum_lambda_pow_cycleOdds (lambda : ℚ) (k : ℕ) :
+  ∑ n, lambda ^ CollatzWeightedTransfer.cycleOdds (↑n) k = (1 + lambda) ^ k
+CollatzWeightedTransfer.weightedTransfer_iterate_one {K k : ℕ} (hk : k ≤ K) (lambda : ℚ) :
+  ∑ r, (CollatzWeightedTransfer.weightedTransfer K lambda)^[k] (fun x => 1) r =
+    2 ^ (K - k) * ∑ n, lambda ^ CollatzWeightedTransfer.cycleOdds (↑n) k
+CollatzWeightedTransfer.weightedTransfer_basis_collapse (K : ℕ) (lambda : ℚ) (x r : Fin (2 ^ K)) :
+  (CollatzWeightedTransfer.weightedTransfer K lambda)^[K] (Pi.single x 1) r =
+    1 / 2 ^ K * lambda ^ CollatzWeightedTransfer.cycleOdds (↑x) K
+CollatzWeightedTransfer.weightedMatrix_power_rankOne (K : ℕ) (lambda : ℚ) :
+  CollatzWeightedTransfer.weightedMatrix K lambda ^ K = CollatzWeightedTransfer.weightedRankOneMatrix K lambda
+CollatzWeightedTransfer.weightedMatrix_pow_mulVec_ones_general (K : ℕ) (lambda : ℚ) :
+  (CollatzWeightedTransfer.weightedMatrix K lambda ^ K).mulVec (CollatzWeightedTransfer.ones K) =
+    ((1 + lambda) / 2) ^ K • CollatzWeightedTransfer.ones K
+CollatzWeightedTransfer.oddWeight_vecMul_weightedMatrix_pow_general (K : ℕ) (lambda : ℚ) :
+  Matrix.vecMul (CollatzWeightedTransfer.oddWeight K lambda) (CollatzWeightedTransfer.weightedMatrix K lambda ^ K) =
+    ((1 + lambda) / 2) ^ K • CollatzWeightedTransfer.oddWeight K lambda
+CollatzWeightedTransfer.weightedMatrix_four_threeHalves_eigen :
+  (CollatzWeightedTransfer.weightedMatrix 4 (3 / 2) ^ 4).mulVec (CollatzWeightedTransfer.ones 4) =
+    (625 / 256) • CollatzWeightedTransfer.ones 4
+CollatzWeightedTransfer.weightedMatrix_four_two_eigen :
+  (CollatzWeightedTransfer.weightedMatrix 4 2 ^ 4).mulVec (CollatzWeightedTransfer.ones 4) =
+    (81 / 16) • CollatzWeightedTransfer.ones 4
+CollatzWeightedTransfer.weightedMatrix_six_threeHalves_eigen :
+  (CollatzWeightedTransfer.weightedMatrix 6 (3 / 2) ^ 6).mulVec (CollatzWeightedTransfer.ones 6) =
+    (15625 / 4096) • CollatzWeightedTransfer.ones 6
+CollatzWeightedTransfer.weightedMatrix_six_two_eigen :
+  (CollatzWeightedTransfer.weightedMatrix 6 2 ^ 6).mulVec (CollatzWeightedTransfer.ones 6) =
+    (729 / 64) • CollatzWeightedTransfer.ones 6
+CollatzWeightedTransfer.normalizedMatrix_power_projection (K : ℕ) (lambda : ℚ) (hlambda : 1 + lambda ≠ 0) :
+  CollatzWeightedTransfer.normalizedMatrix K lambda ^ K = CollatzWeightedTransfer.weightedProjectionMatrix K lambda
+CollatzWeightedTransfer.normalizedTransfer_K_projection (K : ℕ) (lambda : ℚ) (hlambda : 1 + lambda ≠ 0)
+  (μ : CollatzWeightedTransfer.Obs K) :
+  (CollatzWeightedTransfer.normalizedTransfer K lambda)^[K] μ =
+    (CollatzWeightedTransfer.weightedProjectionMatrix K lambda).mulVec μ
+CollatzWeightedTransfer.normalizedTransfer_K_ones (K : ℕ) (lambda : ℚ) (hlambda : 1 + lambda ≠ 0) :
+  (CollatzWeightedTransfer.normalizedTransfer K lambda)^[K] (CollatzWeightedTransfer.ones K) =
+    CollatzWeightedTransfer.ones K
+CollatzWeightedTransfer.normalizedTransfer_four_threeHalves_projection (μ : CollatzWeightedTransfer.Obs 4) :
+  (CollatzWeightedTransfer.normalizedTransfer 4 (3 / 2))^[4] μ =
+    (CollatzWeightedTransfer.weightedProjectionMatrix 4 (3 / 2)).mulVec μ
+CollatzWeightedTransfer.normalizedTransfer_four_two_projection (μ : CollatzWeightedTransfer.Obs 4) :
+  (CollatzWeightedTransfer.normalizedTransfer 4 2)^[4] μ =
+    (CollatzWeightedTransfer.weightedProjectionMatrix 4 2).mulVec μ
+CollatzWeightedTransfer.normalizedTransfer_six_threeHalves_projection (μ : CollatzWeightedTransfer.Obs 6) :
+  (CollatzWeightedTransfer.normalizedTransfer 6 (3 / 2))^[6] μ =
+    (CollatzWeightedTransfer.weightedProjectionMatrix 6 (3 / 2)).mulVec μ
+CollatzWeightedTransfer.normalizedTransfer_six_two_projection (μ : CollatzWeightedTransfer.Obs 6) :
+  (CollatzWeightedTransfer.normalizedTransfer 6 2)^[6] μ =
+    (CollatzWeightedTransfer.weightedProjectionMatrix 6 2).mulVec μ
+CollatzWeightedTransfer.contractiveTransfer_eq_one_div_smul (K : ℕ) (lambda : ℚ) (μ : CollatzWeightedTransfer.Obs K) :
+  CollatzWeightedTransfer.contractiveTransfer K lambda μ =
+    (1 / (1 + lambda)) • CollatzWeightedTransfer.weightedTransfer K lambda μ
+CollatzWeightedTransfer.contractiveMatrix_power_projection (K : ℕ) (lambda : ℚ) (hlambda : 1 + lambda ≠ 0) :
+  CollatzWeightedTransfer.contractiveMatrix K lambda ^ K =
+    (1 / 2) ^ K • CollatzWeightedTransfer.weightedProjectionMatrix K lambda
+CollatzWeightedTransfer.contractiveTransfer_K_projection (K : ℕ) (lambda : ℚ) (hlambda : 1 + lambda ≠ 0)
+  (μ : CollatzWeightedTransfer.Obs K) :
+  (CollatzWeightedTransfer.contractiveTransfer K lambda)^[K] μ =
+    (1 / 2) ^ K • (CollatzWeightedTransfer.weightedProjectionMatrix K lambda).mulVec μ
+CollatzWeightedTransfer.weightedProjectionMatrix_mulVec_norm_le (K : ℕ) (lambda : ℚ) (hlambda : 0 < lambda)
+  (μ : CollatzWeightedTransfer.Obs K) : ‖(CollatzWeightedTransfer.weightedProjectionMatrix K lambda).mulVec μ‖ ≤ ‖μ‖
+CollatzWeightedTransfer.contractiveTransfer_K_norm_lt {K : ℕ} (hK : 0 < K) (lambda : ℚ) (hlambda : 0 < lambda)
+  (μ : CollatzWeightedTransfer.Obs K) (hμ : μ ≠ 0) :
+  ‖(CollatzWeightedTransfer.contractiveTransfer K lambda)^[K] μ‖ < ‖μ‖
+CollatzWeightedTransfer.normalizedTransfer_K_eq_zero_of_pairing_zero (K : ℕ) (lambda : ℚ) (hlambda : 1 + lambda ≠ 0)
+  (hpow : CollatzWeightedTransfer.weightedMatrix K lambda ^ K = CollatzWeightedTransfer.weightedRankOneMatrix K lambda)
+  (μ : CollatzWeightedTransfer.Obs K) (hμ : CollatzWeightedTransfer.weightedPairing K lambda μ = 0) :
+  (CollatzWeightedTransfer.normalizedTransfer K lambda)^[K] μ = 0
+CollatzWeightedTransfer.weightedPairing_one (K : ℕ) (μ : CollatzWeightedTransfer.Obs K) :
+  CollatzWeightedTransfer.weightedPairing K 1 μ = CollatzWeightedTransfer.mass μ
+CollatzWeightedTransfer.minOddsForGrowth_spec (k : ℕ) : 2 ^ k ≤ 3 ^ CollatzWeightedTransfer.minOddsForGrowth k
+CollatzWeightedTransfer.minOddsForGrowth_le {k s : ℕ} (hs : 2 ^ k ≤ 3 ^ s) :
+  CollatzWeightedTransfer.minOddsForGrowth k ≤ s
+CollatzWeightedTransfer.minOddsForGrowth_zero : CollatzWeightedTransfer.minOddsForGrowth 0 = 0
+CollatzWeightedTransfer.rebel_cylinder_count_bound {k : ℕ} (_hk : 1 ≤ k) (lambda : ℚ) (hlambda : 1 ≤ lambda) :
+  ↑(CollatzWeightedTransfer.RebelCount k) * lambda ^ CollatzWeightedTransfer.minOddsForGrowth k ≤ (1 + lambda) ^ k
+CollatzWeightedTransfer.RebelCount_chernoff (k : ℕ) (x : ℚ) (hx : 1 ≤ x) :
+  ↑(CollatzWeightedTransfer.RebelCount k) * x ^ CollatzWeightedTransfer.minOddsForGrowth k ≤ (1 + x) ^ k
+CollatzWeightedTransfer.rebelDensity_two (k : ℕ) : ↑(CollatzWeightedTransfer.RebelCount k) / 2 ^ k ≤ (39 / 40) ^ k
+CollatzWeightedTransfer.rebelDensity_threeHalves (k : ℕ) :
+  ↑(CollatzWeightedTransfer.RebelCount k) / 2 ^ k ≤ (39 / 40) ^ k
+CollatzWeightedTransfer.rebelDensity_le_one (oddCount : ℕ → ℕ → ℕ) (k : ℕ) :
+  ↑(CollatzWeightedTransfer.rebelCount oddCount k) / 2 ^ k ≤ 1
+CollatzWeightedTransfer.bridge_endpoint_lt_iff_correction_lt (n k : ℕ)
+  (hgap : 3 ^ CollatzWeightedTransfer.cycleOdds n k ≤ 2 ^ k) :
+  CollatzWeightedTransfer.acceleratedOrbit n k < n ↔
+    CollatzWeightedTransfer.cycleCorrection n k < (2 ^ k - 3 ^ CollatzWeightedTransfer.cycleOdds n k) * n
+CollatzWeightedTransfer.bridge_descent_at_end_of_correction_lt {n k : ℕ}
+  (hgap : 3 ^ CollatzWeightedTransfer.cycleOdds n k < 2 ^ k)
+  (hc : CollatzWeightedTransfer.cycleCorrection n k < (2 ^ k - 3 ^ CollatzWeightedTransfer.cycleOdds n k) * n) :
+  CollatzWeightedTransfer.acceleratedOrbit n k < n
+CollatzWeightedTransfer.bridge_rebel_residue_iff (n k : ℕ) :
+  CollatzWeightedTransfer.BridgeRebelResidue k (CollatzWeightedTransfer.bridgeResidue n k) ↔
+    CollatzWeightedTransfer.BridgeRebel k (CollatzWeightedTransfer.cycleOdds n k)
+CollatzWeightedTransfer.bridge_overstrong_rebel_reading_refuted :
+  ¬∀ (n k : ℕ),
+      3 ≤ n →
+        CollatzWeightedTransfer.BridgeNonincreasing n k →
+          3 ^ CollatzWeightedTransfer.cycleOdds n k < 2 ^ k →
+            CollatzWeightedTransfer.cycleCorrection n k < (2 ^ k - 3 ^ CollatzWeightedTransfer.cycleOdds n k) * n →
+              CollatzWeightedTransfer.BridgeRebel k (CollatzWeightedTransfer.cycleOdds n k)
+CollatzWeightedTransfer.bridge_nonstrict_bound_not_sufficient :
+  ¬∀ (n k : ℕ),
+      3 ^ CollatzWeightedTransfer.cycleOdds n k ≤ 2 ^ k →
+        CollatzWeightedTransfer.cycleCorrection n k ≤ (2 ^ k - 3 ^ CollatzWeightedTransfer.cycleOdds n k) * n →
+          CollatzWeightedTransfer.acceleratedOrbit n k < n
+CollatzWeightedTransfer.bridge_small_correction_alone_not_sufficient :
+  ¬∀ (n k : ℕ),
+      CollatzWeightedTransfer.cycleCorrection n k < 2 ^ k * n → CollatzWeightedTransfer.acceleratedOrbit n k < n

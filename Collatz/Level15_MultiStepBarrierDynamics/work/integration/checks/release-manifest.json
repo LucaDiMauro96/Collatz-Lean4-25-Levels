@@ -1,0 +1,94 @@
+{
+  "literalObjective": "REFUTED",
+  "requiredBuild": "Collatz/Level15_MultiStepBarrierDynamics/CollatzBarrierDynamics.lean",
+  "main": {
+    "source": "Collatz/Level15_MultiStepBarrierDynamics/CollatzBarrierDynamics.lean",
+    "sha256": "d5865436ab7d10e5a94e55dc3a2e61c9f42ed59ade117c30e86d6a923cf5aa7b",
+    "buildLog": "checks/build.log",
+    "timing": {
+      "elapsedSeconds": 1217.07,
+      "maxRssKb": 14717812,
+      "exit": 0
+    },
+    "publicDeclarations": 418,
+    "axiomReports": 418,
+    "attributes": [
+      "reducible",
+      "simp"
+    ],
+    "apostropheDeclarations": [],
+    "includesFiniteC13": true,
+    "includesFiniteC13IsLeast": true,
+    "includesRevisedBlockPotentialSigns": true
+  },
+  "optionalFiniteProvenanceCopy": {
+    "source": "Collatz/Level15_MultiStepBarrierDynamics/FiniteC13.lean",
+    "sha256": "97415863177a40742fb1ad2fc2c4d07264f02de42d92fe376a74af450447eaa0",
+    "buildLog": "checks/finite-c13-build.log",
+    "timing": {
+      "elapsedSeconds": 1230.58,
+      "maxRssKb": 13452632,
+      "exit": 0
+    },
+    "publicDeclarations": 271,
+    "axiomReports": 271,
+    "attributes": [
+      "reducible"
+    ]
+  },
+  "finiteCertificate": {
+    "chunks": 256,
+    "chunkSizeMin": 253,
+    "chunkSizeMax": 256,
+    "witnesses": 65533,
+    "leastConstant": 13,
+    "c12Failures": [
+      31
+    ],
+    "maximumFirstDrop": {
+      "k": 133,
+      "n": 45127
+    }
+  },
+  "revisedBlockPotential": {
+    "formulaAndSignChecks": 15360,
+    "residueRows": 16,
+    "witnesses": 48,
+    "signsPerResidue": [
+      "drop",
+      "zero",
+      "growth"
+    ],
+    "independentLog": "checks/block-potential-independent.log",
+    "data": "data/audit_summary.json"
+  },
+  "allowedAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "independentData": [
+    "data/integration-numerical.json",
+    "checks/finite-structure.json",
+    "data/earliest_drops_3_65535.csv",
+    "data/c12_failures_3_65535.csv",
+    "data/small_block_potential_witnesses.csv"
+  ],
+  "notYet": [
+    "global P-drop implies exact weighted Level12 drift",
+    "general non-divisibility cross-cut correction",
+    "uniform global drift",
+    "unconditional Collatz"
+  ],
+  "gate": {
+    "literalObjective": "REFUTED",
+    "mainDeclarations": 418,
+    "mainAxiomReports": 418,
+    "mainIncludesFiniteC13": true,
+    "mainIncludesRevisedBlockPotentialSigns": true,
+    "finiteDeclarations": 271,
+    "finiteAxiomReports": 271,
+    "errors": [],
+    "pass": true
+  }
+}

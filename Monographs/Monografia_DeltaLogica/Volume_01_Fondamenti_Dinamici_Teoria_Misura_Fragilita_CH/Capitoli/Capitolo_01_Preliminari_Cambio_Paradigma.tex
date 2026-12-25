@@ -1,0 +1,2156 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CAPITOLO 1 --- Dalla verità statica ai sistemi dinamici del multiverso
+% ============================================================
+\chapter{Dalla Verità Statica ai Sistemi Dinamici del Multiverso}
+\label{ch:preliminari}
+
+\begin{intuizione}[La fotografia e il film]
+Immagina di voler capire che cosa succede a un enunciato matematico quando il universo in cui lo valuti cambia. Una fotografia ti dà una risposta secca: in quel modello, l'enunciato è vero oppure falso. Un film ti dà qualcosa di più: ti mostra \emph{quante volte}, \emph{quando} e \emph{con quale regolarità} l'enunciato diventa vero lungo una successione di modelli. La $\Delta$-Logica nasce dall'idea che, per enunciati come l'Ipotesi del Continuo, la fotografia sia troppo povera e che il film contenga informazione matematica genuina. Prima di costruire il proiettore, però, dobbiamo capire che cosa sono i fotogrammi: modelli di $\ZFC$, estensioni generiche, ordinali e cardinali. Questo capitolo è il manuale di istruzioni del proiettore.
+\end{intuizione}
+
+\noindent
+Il Capitolo~1 ha un compito dichiaratamente propedeutico. Esso risponde a cinque domande, che corrispondono alle cinque sezioni del capitolo:
+\begin{enumerate}
+  \item che cosa significa, precisamente, che l'Ipotesi del Continuo ($\CH$) è indipendente da $\ZFC$, e perché né il platonismo statico né il relativismo puro rispondono alla domanda dinamica (\S\ref{sec:indecidibilita})?
+  \item quali nozioni di ordinale e di cardinale bisogna avere in mano per non perdersi quando il forcing ``allarga'' il continuo (\S\ref{sec:ordinali-cardinali})?
+  \item che cos'è la $\Delta$-Logica, e come si sostituisce il valore di verità statico $M\models\varphi$ con un'evoluzione $v_T(\varphi,n)$ lungo una traiettoria coerente (\S\ref{sec:idea-delta})?
+  \item come si organizza il multiverso in una gerarchia di strutture $\MetaMultiverse \to \MetaMultiverseTrans \to \SymbolicMultiverse$, e perché l'iniettività della codifica è una condizione di fedeltà (\S\ref{sec:gerarchia})?
+  \item come si svolgono concretamente i conti, con esempi completi, incluso il modello giocattolo sui numeri naturali \leanid{instErgodicNat} (\S\ref{sec:esempi-cap1})?
+\end{enumerate}
+
+Il lettore che ha già familiarità con Gödel, Cohen e i cardinali può leggere la \S\ref{sec:idea-delta} come primo punto di ingresso e tornare indietro quando incontra un simbolo. Il lettore che invece parte da zero troverà nelle prime due sezioni le uniche nozioni di teoria degli insiemi che servono per tutto il volume.
+
+% ------------------------------------------------------------
+\section{Il problema dell'indecidibilità in ZFC e il caso $\CH$}
+\label{sec:indecidibilita}
+
+\subsection{Che cosa significa ``indipendente''?}
+
+Cominciamo da una distinzione che sembra banale ma che è la radice di tutto il libro. Un conto è chiedersi se una frase sia vera \emph{nel mondo}; un altro conto è chiedersi se essa sia \emph{dimostrabile} a partire da un certo elenco di assiomi. La matematica del Novecento ha scoperto che queste due domande non coincidono, e che per l'Ipotesi del Continuo la seconda ha una risposta definitiva: essa non è dimostrabile né refutabile in $\ZFC$, ammesso che $\ZFC$ sia coerente.
+
+\begin{definizione}[Linguaggio, formule, enunciati]
+\label{def:linguaggio}
+Il linguaggio della teoria degli insiemi è il linguaggio del primo ordine con un unico simbolo di relazione binaria $\in$. Le sue \emph{formule} sono costruite a partire dalle formule atomiche $x\in y$ e $x=y$ usando i connettivi logici $\neg,\land,\lor,\to,\leftrightarrow$ e i quantificatori $\forall x,\exists x$. Una formula è un \emph{enunciato} (o \emph{sentence}) se non ha variabili libere. Un \emph{modello} è una coppia $\mathcal{M}=(M,E)$, dove $M$ è un insieme non vuoto e $E\subseteq M\times M$ è una relazione binaria; la scrittura $\mathcal{M}\models\varphi$ significa che $\varphi$ è soddisfatta in $\mathcal{M}$ con $\in$ interpretato da $E$. Quando $E$ è l'appartenenza vera e $M$ è un insieme transitivo, parliamo di \emph{modello transitivo}. Scriviamo $\ZFC\models\varphi$ per indicare che ogni modello di $\ZFC$ soddisfa $\varphi$, e $\ZFC\vdash\varphi$ per indicare che $\varphi$ è derivabile dagli assiomi di $\ZFC$ nel calcolo dei predicati classico.
+\end{definizione}
+
+\begin{intuizione}[Assiomi come regole del gioco]
+Si può pensare a $\ZFC$ come alle regole di un gioco: esse stabiliscono quali mosse sono lecite (quali insiemi esistono, come si formano coppie, unioni, insiemi di parti, immagini di funzioni, sottoinsiemi definiti da formule). Un teorema di $\ZFC$ è una partita che si può vincere seguendo solo quelle mosse. Il teorema di completezza di Gödel ci dice che il gioco assiomatico è completo rispetto alla semantica dei modelli: $\ZFC\vdash\varphi$ se e solo se $\ZFC\models\varphi$. Il teorema di incompletezza ci dice che, se il gioco non è banale, esistono mosse che non sono né vincibili né perdibili con quelle sole regole. L'Ipotesi del Continuo è una di queste mosse.
+\end{intuizione}
+
+\begin{definizione}[Indipendenza]
+\label{def:indipendenza}
+Un enunciato $\varphi$ del linguaggio di $\ZFC$ è \emph{indipendente} da $\ZFC$ se
+\[
+  \ZFC\nvdash\varphi
+  \qquad\text{e}\qquad
+  \ZFC\nvdash\neg\varphi.
+\]
+Equivalentemente, se $\ZFC$ è coerente, esistono almeno un modello di $\ZFC+\varphi$ e almeno un modello di $\ZFC+\neg\varphi$. Le due formulazioni sono equivalenti grazie ai teoremi di completezza e di compattezza della logica del primo ordine.
+\end{definizione}
+
+\begin{esempio}[Un enunciato indipendente più semplice: l'assioma di scelta in ZF]
+\label{es:scelta}
+Per capire la definizione, si pensi a $\mathrm{ZF}$ (senza scelta). L'Assioma di Scelta ($\mathrm{AC}$) è indipendente da $\mathrm{ZF}$: Gödel costruì un modello interno di $\mathrm{ZF}$ in cui $\mathrm{AC}$ vale (l'universo costruibile $L$), mentre Cohen mostrò che da $\mathrm{ZF}$ non si può derivare $\mathrm{AC}$ (i modelli di Fraenkel--Mostowski con atomi, opportunamente adattati). La struttura logica della situazione è la stessa: un elenco di assiomi non determina interamente il proprio universo; esistono modelli che soddisfano l'assioma e modelli che lo negano.
+\end{esempio}
+
+\subsection{L'Ipotesi del Continuo}
+
+\begin{definizione}[L'Ipotesi del Continuo]
+\label{def:CH}
+L'Ipotesi del Continuo ($\CH$) è l'enunciato
+\[
+  2^{\aleph_0} = \aleph_1,
+\]
+dove $2^{\aleph_0}=|\Pcal(\N)|=|\R|$ è la cardinalità dell'insieme delle parti dei numeri naturali (cioè il numero di reali) e $\aleph_1$ è il primo cardinale infinito non numerabile. In $\ZFC$ sono equivalenti a $\CH$ le seguenti formulazioni:
+\begin{enumerate}[label=(\alph*)]
+  \item non esiste un cardinale $\kappa$ tale che $\aleph_0<\kappa<2^{\aleph_0}$;
+  \item ogni sottoinsieme infinito di $\R$ è numerabile oppure ha cardinalità $2^{\aleph_0}$;
+  \item esistono una biiezione tra $\Pcal(\N)$ e $\omega_1$, dove $\omega_1$ è il primo ordinale non numerabile.
+\end{enumerate}
+\end{definizione}
+
+\begin{proof}[Dimostrazione dell'equivalenza delle formulazioni]
+L'equivalenza tra (a) e la definizione segue dalla definizione di $\aleph_1$ come il più piccolo cardinale strettamente maggiore di $\aleph_0$: $2^{\aleph_0}=\aleph_1$ se e solo se non esiste un cardinale compreso strettamente tra $\aleph_0$ e $2^{\aleph_0}$.
+
+Per (b), supponiamo $\CH$ e sia $X\subseteq\R$ infinito. Allora $|X|\ge\aleph_0$, mentre $|X|\le|\R|=2^{\aleph_0}=\aleph_1$. Poiché non ci sono cardinali tra $\aleph_0$ e $\aleph_1$, o $|X|=\aleph_0$ (cioè $X$ è numerabile) oppure $|X|=\aleph_1=2^{\aleph_0}$. Viceversa, supponiamo (b) e supponiamo per assurdo $2^{\aleph_0}>\aleph_1$. Poiché $2^{\aleph_0}\ge\aleph_1$, esiste un sottoinsieme $X\subseteq\R$ di cardinalità $\aleph_1$ (ogni cardinale $\le 2^{\aleph_0}$ è cardinalità di un sottoinsieme di $\R$, per definizione di cardinale e per l'assioma di scelta). Allora $X$ è infinito, non numerabile (ha cardinalità $\aleph_1>\aleph_0$) e ha cardinalità minore di $2^{\aleph_0}$, contraddicendo (b).
+
+Infine, (c) è equivalente alla definizione perché $\omega_1$ è il primo ordinale di cardinalità $\aleph_1$, e quindi $|\Pcal(\N)|=\aleph_1$ se e solo se esiste una biiezione tra $\Pcal(\N)$ e $\omega_1$.
+\end{proof}
+
+\begin{intuizione}[Perché $\aleph_1$ è il ``soffitto'' minimo]
+\label{int:minimo}
+Cantor ha dimostrato che $|\N|<|\Pcal(\N)|$, cioè $\aleph_0<2^{\aleph_0}$. Dunque $2^{\aleph_0}$ è un cardinale strettamente maggiore del primo infinito. Il più piccolo cardinale con questa proprietà è $\aleph_1$. L'Ipotesi del Continuo afferma che il continuo si trovi \emph{esattamente al livello più basso possibile}: non che sia ``piccolo'' in senso assoluto, ma che non ci sia spazio vuoto tra $\aleph_0$ e $2^{\aleph_0}$. È una domanda sulla \emph{completezza} della gerarchia cardinale, non sulla grandezza dei numeri reali.
+\end{intuizione}
+
+\subsection{Gödel: l'universo costruibile $L$ e la consistenza di $\CH$}
+
+La prima metà del risultato di indipendenza è di Kurt Gödel (1938, pubblicato in forma estesa nel 1940). Gödel non costruisce un modello di $\ZFC+\CH$ nel senso ingenua di un ``insieme di oggetti'': costruisce una \emph{classe} interna $L$, l'universo degli insiemi costruibili, e dimostra che se $\ZFC$ ha un modello, allora $L$ ne è un modello in cui vale non solo $\CH$ ma l'Ipotesi Generalizzata del Continuo ($\mathrm{GCH}$): $2^{\aleph_\alpha}=\aleph_{\alpha+1}$ per ogni ordinale $\alpha$.
+
+\begin{definizione}[La gerarchia costruibile]
+\label{def:L}
+Definiamo per ricorsione transfinita:
+\[
+  L_0=\emptyset,\qquad
+  L_{\alpha+1}=\mathrm{Def}(L_\alpha),\qquad
+  L_\lambda=\bigcup_{\alpha<\lambda}L_\alpha\quad(\lambda\text{ limite}),
+\]
+dove $\mathrm{Def}(X)$ è l'insieme dei sottoinsiemi di $X$ definibili su $(X,\in)$ con parametri in $X$: cioè gli insiemi della forma
+\[
+  \{x\in X : (X,\in)\models\varphi(x,p_1,\dots,p_n)\},
+\]
+con $\varphi$ formula del linguaggio degli insiemi e $p_1,\dots,p_n\in X$. L'\emph{universo costruibile} è
+\[
+  L=\bigcup_{\alpha\in\Ord}L_\alpha.
+\]
+Un insieme $x$ è \emph{costruibile} se $x\in L$; il suo \emph{grado} è il minimo $\alpha$ tale che $x\in L_{\alpha+1}$.
+\end{definizione}
+
+\begin{intuizione}[Costruire l'universo dal nulla, un livello alla volta]
+Immagina di dover costruire tutti gli insiemi che puoi, ma senza avere a disposizione alcun insieme se non quello vuoto. Al primo passo hai $\emptyset$. Al secondo puoi formare l'insieme che contiene l'insieme vuoto, $\{\emptyset\}$, e pochi altri oggetti definibili. A ogni passo puoi prendere tutto ciò che hai già costruito e chiederti: quali sottoinsiemi di questo materiale sono definibili con una formula e con parametri già costruiti? Quelli li aggiungi al livello successivo. Al limite, hai preso l'unione di tutti i livelli precedenti. Questo è $L$. La meraviglia è che questa costruzione, così povera di ingredienti, soddisfa tutti gli assiomi di $\ZFC$ e in più ha una struttura così rigida da decidere $\CH$.
+\end{intuizione}
+
+\begin{teorema}[Gödel, 1938--1940]
+\label{thm:godel}
+Se $\ZFC$ è coerente, allora $\ZFC+\CH$ è coerente. Più precisamente, $L$ è una classe transitiva che contiene tutti gli ordinali e
+\[
+  L\models\ZFC+\mathrm{GCH},
+\]
+dove $\mathrm{GCH}$ è l'affermazione $2^{\aleph_\alpha}=\aleph_{\alpha+1}$ per ogni ordinale $\alpha$.
+\end{teorema}
+
+\begin{proof}[Dimostrazione (schema dettagliato)]
+La dimostrazione si articola in quattro passi. I primi due sono la verifica che $L$ è un modello di $\ZFC$; il terzo è la costruzione di un buon ordinamento definibile; il quarto è il calcolo delle cardinalità che dà $\mathrm{GCH}$.
+
+\emph{Passo 1: $L$ è una classe transitiva contenente tutti gli ordinali.} Per induzione sugli ordinali si verifica che ogni $L_\alpha$ è transitivo e che $L_\alpha\subseteq L_\beta$ per $\alpha\le\beta$. Se $x\in L_\alpha$ e $y\in x$, allora $y\in L_\alpha$ per transitività, dunque $L$ è transitiva. Inoltre $\alpha\in L_{\alpha+1}$ per induzione transfinita: se tutti i $\beta<\alpha$ sono in $L_\alpha$, allora $\alpha=\{\beta:\beta<\alpha\}\subseteq L_\alpha$; la formula ``$x$ è un ordinale'' (senza parametri) definisce $\alpha$ in $(L_\alpha,\in)$, perché gli ordinali di $L_\alpha$ sono esattamente quelli minori di $\alpha$. Dunque $\alpha\in L_{\alpha+1}$. Quindi $\Ord\subseteq L$.
+
+\emph{Passo 2: $L\models\ZFC$.} Verifichiamo gli assiomi uno per uno, indicando il punto essenziale.
+\begin{itemize}
+  \item \emph{Estensionalità}: segue dalla transitività e dall'usuale assioma di estensionalità in $V$.
+  \item \emph{Coppia, unione, infinito}: sono operazioni chiuse su $L$: se $x,y\in L_\alpha$, allora $\{x,y\}$ e $\bigcup x$ sono definibili su $L_\alpha$ e appartengono a un livello successivo; l'insieme $\omega$ degli ordinali finiti è in $L_{\omega+1}$.
+  \item \emph{Insieme delle parti}: dato $x\in L_\alpha$, l'insieme $\Pcal(x)\cap L$ è un insieme in $L$. Infatti ogni $y\subseteq x$ con $y\in L$ appartiene a un qualche $L_\beta$; per replacement in $V$ (o per una limitazione uniforme dei gradi, usando il fatto che i parametri stanno in $L_\alpha$), l'insieme dei gradi è limitato da un ordinale $\gamma$, e allora $\Pcal(x)\cap L\subseteq L_\gamma$, dunque $\Pcal(x)\cap L\in L_{\gamma+1}$.
+  \item \emph{Separazione}: se $x\in L_\alpha$ e $\varphi$ è una formula con parametri in $L_\alpha$, allora $\{y\in x:\varphi(y)\}$ è definibile su $L_\alpha$ e appartiene a $L_{\alpha+1}$.
+  \item \emph{Replacement}: se $F$ è una funzione definibile su $L$ con parametri in $L_\alpha$ e dominio $x\in L_\alpha$, allora le immagini $F(y)$ hanno gradi limitati da un ordinale $\gamma$ (per replacement in $V$), e l'immagine è in $L_{\gamma+1}$.
+  \item \emph{Fondazione}: segue dalla fondazione in $V$ e dalla transitività di $L$.
+  \item \emph{Scelta}: vedi Passo 3.
+\end{itemize}
+
+\emph{Passo 3: $L$ ha un buon ordinamento definibile.} Si tratta di una formula che, per ogni $x\in L$, dice quando $x\preceq_L y$. Si ordina prima per grado minimo $\alpha$ (che è un ordinale, dunque ben ordinato), poi, a parità di grado, per la formula minima che definisce l'insieme a partire da parametri, e infine per l'ordine lessicografico dei parametri. Poiché le formule sono numerabili e i parametri sono già ordinati induttivamente, si ottiene un buon ordinamento $\preceq_L$ di $L$ che è definibile in $L$ stesso. In particolare $L$ soddisfa l'Assioma di Scelta: ogni insieme in $L$ può essere ben ordinato da una relazione che appartiene a $L$.
+
+\emph{Passo 4: calcolo delle cardinalità e $\mathrm{GCH}$.} Dimostriamo per induzione sugli ordinali che
+\[
+  |L_\alpha| \le \max(\aleph_0,|\alpha|).
+\]
+Per $\alpha=0$ è banale. Se $\alpha$ è successore, $\gamma+1$, allora $|\mathrm{Def}(L_\gamma)| \le |L_\gamma|\cdot\aleph_0$: una formula è una stringa finita su un alfabeto numerabile, e i parametri sono in $L_\gamma$; per l'ipotesi induttiva e l'aritmetica cardinale, $|L_\gamma|\cdot\aleph_0=\max(\aleph_0,|\gamma|)=\max(\aleph_0,|\gamma+1|)$. Se $\alpha$ è limite, $|L_\alpha|=|\bigcup_{\gamma<\alpha}L_\gamma|\le |\alpha|\cdot\max(\aleph_0,|\alpha|)=\max(\aleph_0,|\alpha|)$.
+
+Ora fissiamo un cardinale infinito $\kappa$ e calcoliamo $2^\kappa$ in $L$. Ogni sottoinsieme $x\subseteq\kappa$ con $x\in L$ appartiene a qualche $L_\alpha$. Un argomento di \emph{condensazione} (il fatto che un modello elementare di $L$ di cardinalità $\kappa$ che contiene $\kappa$ e i parametri che definiscono $x$ è isomorfo a un $L_\gamma$ con $|\gamma|=\kappa$) mostra che si può scegliere $\alpha<\kappa^+$, dunque $x\in L_{\kappa^+}$: si prende un modello elementare di $L$ di cardinalità $\kappa$ contenente $\kappa$ e i parametri che definiscono $x$, e si applica il collasso di Mostowski. Dunque
+\[
+  \Pcal(\kappa)\cap L \subseteq L_{\kappa^+},
+  \qquad\text{e quindi}\qquad
+  |\Pcal(\kappa)\cap L| \le |L_{\kappa^+}| \le \kappa^+.
+\]
+D'altra parte, per il teorema di Cantor applicato in $L$, $2^\kappa\ge\kappa^+$. Quindi in $L$ si ha $2^\kappa=\kappa^+$ per ogni cardinale infinito $\kappa$: cioè $\mathrm{GCH}$. In particolare, per $\kappa=\aleph_0$, $2^{\aleph_0}=\aleph_1$ in $L$, che è $\CH$.
+\end{proof}
+
+\begin{intuizione}[Perché $L$ non decide $\CH$ in $V$]
+\label{int:lnondecide}
+Il teorema di Gödel ci dice che $L$ è un modello di $\ZFC+\CH$. Non ci dice che $V$ sia $L$, né che $V$ soddisfi $\CH$. $L$ è un \emph{sottomodello} di $V$: contiene gli insiemi ``costruibili'', che sono quelli che si possono ottenere con la ricetta definizionista. Ma $V$ può contenere molti altri sottoinsiemi di $\omega$, non costruibili, che aumentano il continuo. È come osservare una stanza dal corridoio: la stanza (L) ha una certa temperatura (CH), ma il corridoio (V) può essere più caldo, perché contiene aria che nella stanza non c'è. Il teorema di Gödel mostra che $\CH$ è compatibile con $\ZFC$; non che sia inevitabile.
+\end{intuizione}
+
+\begin{leanbox}[Modelli, estensioni generiche, traiettorie]
+\label{lean:base}
+In \leanfile{DeltaLog/DeltaLogicBase.lean} il framework non formalizza $\ZFC$ come teoria interna, ma tratta i modelli come un tipo astratto \leanid{Model} e gli enunciati come predicati su quel tipo. Le dichiarazioni di riferimento sono:
+\begin{lstlisting}
+public class MetaMultiverse (Model : Type u) where
+  nonempty_model : Nonempty Model
+  IsGenericExtension : Model -> Model -> Prop
+  ext_refl : forall M, IsGenericExtension M M
+
+public abbrev Sentence (Model : Type u) := Model -> Prop
+notation:50 M " |= " phi => phi M
+
+public structure Trajectory (Model : Type u) [MetaMultiverse Model] where
+  model : Nat -> Model
+  step_valid : forall n : Nat, IsGenericExtension (model n) (model (n + 1))
+\end{lstlisting}
+Qui \leanid{IsGenericExtension M N} è la relazione \(M\sqsubseteq N\) (intuitivamente $N=M[G]$); \leanid{ext_refl} è la riflessività; \leanid{Trajectory} è una successione di modelli con un passo generico a ogni stadio. La scelta di non formalizzare $\ZFC$ dentro il tipo \leanid{Model} è deliberata: il framework studia la \emph{logica delle traiettorie}, non la sintassi di $\ZFC$. Le ipotesi su $\ZFC$ entrano come campi di classe o come ipotesi esplicite dei teoremi.
+\end{leanbox}
+
+\noindent
+Riassumendo: Gödel costruisce un modello interno $L$ in cui $\CH$ vale; il fatto che $L$ sia un sottomodello di $V$ spiega perché questo non chiuda la questione. Per chiudere la questione in senso negativo, cioè per mostrare che $\CH$ non è dimostrabile, serve un metodo per costruire, a partire da un modello di $\ZFC$, un modello in cui $\CH$ fallisce. Questo metodo è il forcing di Cohen.
+\subsection{Cohen: il forcing e la costruzione di un modello di $\neg\CH$}
+
+La seconda metà del risultato è di Paul Cohen (1963--1964). Cohen inventò uno strumento, il \emph{forcing}, che permette di aggiungere a un modello di $\ZFC$ dei nuovi insiemi in modo controllato, ottenendo ancora un modello di $\ZFC$. L'idea è quella di un'approssimazione finita: si specificano a poco a poco le proprietà dell'oggetto che si vuole aggiungere, e si chiede che l'oggetto ``generico'' soddisfi tutte le richieste dense che il modello di partenza può formulare.
+
+\begin{intuizione}[Il forzante come modulo di iscrizione]
+Immagina di voler aggiungere un nuovo sottoinsieme di $\omega$, cioè una successione infinita di $0$ e $1$, a un universo di insiemi che non lo contiene ancora. Non puoi descriverlo tutto in una volta con una formula del vecchio universo, perché allora apparterrebbe già al vecchio universo. Puoi però approssimarlo con frammenti finiti: ``il bit $n$ vale $0$'', ``il bit $m$ vale $1$'', e così via. Ogni frammento è una condizione di forcing. Un filtro generico è una scelta coerente di frammenti che, per ogni richiesta densa (per ogni proprietà che prima o poi deve essere decisa), contiene un frammento che la soddisfa. Il filtro è ``generico'' perché non è definibile nel vecchio universo: è stato scelto attraversando tutte le sue richieste.
+\end{intuizione}
+
+\begin{definizione}[Forcing di Cohen]
+\label{def:cohen-forcing}
+Sia $M$ un modello transitivo numerabile di $\ZFC$ e sia $\kappa$ un cardinale di $M$ con $\kappa\ge\aleph_2^M$. Il \emph{forzante di Cohen} per aggiungere $\kappa$ reali è
+\[
+  \mathbb{P}=\mathrm{Fn}(\kappa\times\omega,2,\aleph_0),
+\]
+l'insieme delle funzioni parziali finite $p:\kappa\times\omega\rightharpoonup 2$. L'ordine è l'inclusione inversa:
+\[
+  p\le q \quad\Longleftrightarrow\quad q\subseteq p.
+\]
+Intuitivamente $p\le q$ significa che $p$ è più informativo di $q$ (estende $q$). Due condizioni $p,q$ sono \emph{compatibili} se esiste $r$ con $r\le p$ e $r\le q$; equivalentemente, $p\cup q$ è una funzione. Un sottoinsieme $D\subseteq\mathbb{P}$ è \emph{denso} se per ogni $p\in\mathbb{P}$ esiste $q\in D$ con $q\le p$. Un filtro $G\subseteq\mathbb{P}$ è \emph{$M$-generico} se:
+\begin{enumerate}[label=(\roman*)]
+  \item $G$ è un filtro: se $p,q\in G$ allora esiste $r\in G$ con $r\le p$, e se $p\in G$ e $p\le q$ allora $q\in G$;
+  \item $G\cap D\neq\emptyset$ per ogni insieme denso $D\in M$.
+\end{enumerate}
+\end{definizione}
+
+\begin{lemma}[Esistenza del filtro generico]
+\label{lem:rasiowa}
+Se $M$ è un modello transitivo numerabile di $\ZFC$ e $\mathbb{P}\in M$, allora esiste un filtro $M$-generico $G\subseteq\mathbb{P}$.
+\end{lemma}
+
+\begin{proof}
+Poiché $M$ è numerabile, l'insieme dei sottoinsiemi densi di $\mathbb{P}$ che appartengono a $M$ è numerabile: enumeriamoli come $D_0,D_1,D_2,\dots$. Costruiamo per ricorsione una successione decrescente $p_0\ge p_1\ge p_2\ge\cdots$ in $\mathbb{P}$ con $p_n\in D_n$. Scegliamo $p_0\in D_0$ arbitrariamente. Dato $p_n$, per densità di $D_{n+1}$ esiste $q\in D_{n+1}$ con $q\le p_n$; poniamo $p_{n+1}=q$. Sia
+\[
+  G=\{p\in\mathbb{P} : \exists n\in\N,\ p_n\le p\}.
+\]
+Allora $G$ è un filtro: se $p_n\le p$ e $p_m\le q$, preso $k=\max(n,m)$ abbiamo $p_k\le p$ e $p_k\le q$, e $p_k\in G$ è un'estensione comune; la chiusura verso l'alto è ovvia. Inoltre $p_n\in D_n$, dunque $G\cap D_n\neq\emptyset$ per ogni $n$. La scelta di $p_{n+1}$ usa l'assioma di scelta in $V$ (metateoria), non in $M$: stiamo costruendo un oggetto esterno a $M$ con un numero numerabile di scelte.
+\end{proof}
+
+\begin{definizione}[Nomi di forcing e interpretazione]
+\label{def:nomi}
+La classe dei $\mathbb{P}$-\emph{nomi} è definita per ricorsione ben fondata:
+\[
+  \tau \text{ è un } \mathbb{P}\text{-nome}
+  \quad\Longleftrightarrow\quad
+  \tau\subseteq \mathbb{P}\times V \text{ ed è un insieme di coppie }(p,\sigma)
+  \text{ con }\sigma\text{ un }\mathbb{P}\text{-nome}.
+\]
+Dato un filtro generico $G$, si definisce l'\emph{interpretazione} $\tau_G$ per ricorsione:
+\[
+  \tau_G=\{\sigma_G : \exists p\in G,\ (p,\sigma)\in\tau\}.
+\]
+L'\emph{estensione generica} è $M[G]=\{\tau_G : \tau\in M \text{ e } \tau \text{ è un }\mathbb{P}\text{-nome}\}$.
+\end{definizione}
+
+\begin{teorema}[Teorema del forcing]
+\label{thm:forcing}
+Sia $M$ un modello transitivo numerabile di $\ZFC$, $\mathbb{P}\in M$, $G$ un filtro $\mathbb{P}$-generico su $M$. Allora:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M[G]$ è un modello transitivo di $\ZFC$ e $M\subseteq M[G]$;
+  \item $M$ e $M[G]$ hanno gli stessi ordinali;
+  \item per ogni formula $\varphi(x_1,\dots,x_n)$ del linguaggio degli insiemi e per ogni $n$-upla di nomi $\tau_1,\dots,\tau_n\in M$, vale
+  \[
+    M[G]\models\varphi(\tau_{1,G},\dots,\tau_{n,G})
+    \quad\Longleftrightarrow\quad
+    \exists p\in G\ \bigl(p\Vdash\varphi(\tau_1,\dots,\tau_n)\bigr),
+  \]
+  dove la relazione di forcing $p\Vdash\varphi$ è definita per ricorsione sulla complessità di $\varphi$ e del nome.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}[Dimostrazione (schema)]
+La dimostrazione è un'induzione simultanea sulla complessità delle formule e sui nomi. Il punto delicato è il quantificatore esistenziale: $p\Vdash\exists x\,\psi(x,\tau)$ se e solo se l'insieme delle condizioni che forzano $\psi(\sigma,\tau)$ per qualche nome $\sigma$ è denso sotto $p$. La verifica dei casi atomici usa il fatto che $G$ è un filtro generico: se $p\Vdash\sigma\in\tau$ e $q\Vdash\sigma\notin\tau$, le due condizioni sono incompatibili e non possono appartenere entrambe a $G$; viceversa, se $G$ contiene una condizione che decide l'appartenenza, la decisione è coerente. Per l'assioma di replacement in $M[G]$ si usa il teorema di forcing per le formule che definiscono funzioni e si sceglie un nome per l'immagine. I dettagli sono lunghi ma meccanici; il punto concettuale è che ogni proprietà di $M[G]$ è decisa da una condizione in $G$, e che la genericità garantisce che le decisioni siano coerenti.
+\end{proof}
+
+\begin{intuizione}[{Che cosa aggiunge $M[G]$?}]
+Il teorema del forcing dice che $M[G]$ è un universo di insiemi più grande di $M$, ma con gli stessi ordinali: il ``tempo'' ordinale non cambia. Le nuove cose sono i valori dei nomi che dipendono da $G$. In particolare, per ogni $\alpha<\kappa$, la funzione
+\[
+  c_\alpha(n) = \text{il valore } i\in\{0,1\}\text{ tale che } \exists p\in G,\ p(\alpha,n)=i
+\]
+è bene definita, perché $G$ è un filtro e decide ogni coordinata; ed è una funzione totale $\omega\to2$, cioè un nuovo reale. Questi $c_\alpha$ sono i \emph{reali di Cohen}.
+\end{intuizione}
+
+\subsection{La condizione della catena numerabile e la preservazione dei cardinali}
+
+Il forzante $\mathbb{P}=\mathrm{Fn}(\kappa\times\omega,2,\aleph_0)$ ha una proprietà tecnica fondamentale: è \emph{ccc}, cioè soddisfa la condizione della catena numerabile. La dimostrazione usa un lemma combinatorio, il lemma del $\Delta$-sistema, che vale per famiglie di insiemi finiti.
+
+\begin{lemma}[Lemma del $\Delta$-sistema]
+\label{lem:delta-system}
+Sia $\mathcal{F}$ una famiglia di insiemi finiti di cardinalità $\aleph_1$ (o più in generale di cardinalità infinita non numerabile). Allora esistono una sottofamiglia $\mathcal{G}\subseteq\mathcal{F}$ di cardinalità $\aleph_1$ e un insieme finito $r$ (la \emph{radice}) tali che per ogni $A\neq B$ in $\mathcal{G}$:
+\[
+  A\cap B=r.
+\]
+\end{lemma}
+
+\begin{proof}
+Si procede per induzione sul massimo $n$ delle cardinalità degli insiemi della famiglia. Se $n=0$, la famiglia ha un solo elemento e non c'è nulla da dimostrare. Supponiamo il lemma vero per $n-1$ e consideriamo una famiglia $\mathcal{F}$ di insiemi di cardinalità al più $n$.
+
+Se $\mathcal{F}$ contiene una sottofamiglia $\mathcal{F}'$ di cardinalità $\aleph_1$ a due a due disgiunta, allora $\mathcal{G}=\mathcal{F}'$ e $r=\emptyset$ funzionano. Altrimenti, scegliamo una sottofamiglia massimale $\mathcal{D}\subseteq\mathcal{F}$ di insiemi a due a due disgiunti. Per ipotesi $\mathcal{D}$ è numerabile. Sia $U=\bigcup\mathcal{D}$; $U$ è unione numerabile di insiemi finiti, dunque è numerabile. Poiché $\mathcal{F}$ ha cardinalità $\aleph_1$, la famiglia $\mathcal{F}\setminus\mathcal{D}$ ha cardinalità $\aleph_1$ e ogni suo elemento deve intersecare $U$ (altrimenti potremmo aggiungerlo a $\mathcal{D}$, contraddicendo la massimalità). Poiché $U$ è numerabile e $\mathcal{F}\setminus\mathcal{D}$ ha cardinalità $\aleph_1$, per il principio dei cassetti generalizzato esiste un elemento $x\in U$ che appartiene a $\aleph_1$ molti insiemi di $\mathcal{F}$. Sia
+\[
+  \mathcal{F}_x=\{A\in\mathcal{F} : x\in A\}.
+\]
+Allora $\mathcal{F}_x$ ha cardinalità $\aleph_1$, e la famiglia $\{A\setminus\{x\} : A\in\mathcal{F}_x\}$ è una famiglia di insiemi di cardinalità al più $n-1$. Per ipotesi induttiva, essa contiene una sottofamiglia di cardinalità $\aleph_1$ che forma un $\Delta$-sistema con radice $r'$. Allora i corrispondenti insiemi $A$ formano un $\Delta$-sistema con radice $r'\cup\{x\}$.
+\end{proof}
+
+\begin{proposizione}[Il forzante di Cohen è ccc]
+\label{prop:ccc}
+$\mathbb{P}=\mathrm{Fn}(\kappa\times\omega,2,\aleph_0)$ soddisfa la condizione della catena numerabile: ogni anticatena (famiglia di condizioni a due a due incompatibili) è numerabile.
+\end{proposizione}
+
+\begin{proof}
+Supponiamo per assurdo che $\{p_\xi : \xi<\omega_1\}$ sia un'anticatena di cardinalità $\aleph_1$. Ogni $p_\xi$ è una funzione finita, dunque il suo dominio $d_\xi=\mathrm{dom}(p_\xi)$ è un insieme finito. Per il lemma del $\Delta$-sistema, possiamo passare a una sottofamiglia di cardinalità $\aleph_1$ i cui domini formano un $\Delta$-sistema con radice $r$: $d_\xi\cap d_\eta=r$ per $\xi\neq\eta$. Restringiamo ogni $p_\xi$ alla radice $r$. Le restrizioni sono funzioni da $r$ a $2$; poiché $r$ è finito, ci sono solo $2^{|r|}$ possibilità. Per il principio dei cassetti, esistono $\xi\neq\eta$ tali che $p_\xi\restriction r = p_\eta\restriction r$. Allora $p_\xi\cup p_\eta$ è una funzione: sul dominio comune $r$ le due funzioni coincidono, e sui domini disgiunti $d_\xi\setminus r$ e $d_\eta\setminus r$ non ci sono conflitti. Dunque $p_\xi$ e $p_\eta$ sono compatibili, contro l'ipotesi che l'anticatena sia formata da elementi a due a due incompatibili.
+\end{proof}
+
+\begin{teorema}[Preservazione dei cardinali]
+\label{thm:preservazione}
+Se $\mathbb{P}$ è ccc e $G$ è $\mathbb{P}$-generico su $M$, allora $M$ e $M[G]$ hanno gli stessi cardinali e le stesse cofinalità. In particolare, per ogni ordinale $\alpha$,
+\[
+  (\aleph_\alpha)^{M[G]}=(\aleph_\alpha)^M.
+\]
+\end{teorema}
+
+\begin{proof}[Dimostrazione (schema)]
+Basta dimostrare che nessun cardinale di $M$ viene ``collassato'', cioè che per ogni cardinale $\kappa\in M$ e ogni $\lambda<\kappa$ non esiste in $M[G]$ una suriezione da $\lambda$ su $\kappa$. Supponiamo per assurdo che $\dot{f}$ sia un nome per una funzione suriettiva da $\lambda$ su $\kappa$, con $\lambda<\kappa$. Per ogni $\alpha<\lambda$, l'insieme
+\[
+  A_\alpha=\{p\in\mathbb{P} : \exists \beta<\kappa,\ p\Vdash \dot{f}(\check{\alpha})=\check{\beta}\}
+\]
+è denso (ogni condizione può essere estesa a decidere il valore di $\dot{f}(\alpha)$). Scegliamo per ogni $\alpha$ una condizione $p_\alpha\in G\cap A_\alpha$ e sia $B_\alpha\subseteq\kappa$ l'insieme dei possibili valori $\beta$ per cui esiste $p\in G$ con $p\Vdash\dot{f}(\alpha)=\beta$. Per la ccc, ogni $B_\alpha$ è numerabile: se $B_\alpha$ avesse cardinalità $\ge\aleph_1$, potremmo scegliere per ogni $\beta\in B_\alpha$ una condizione $p_\beta$ che forza $\dot{f}(\alpha)=\beta$; condizioni che forzano valori diversi sono incompatibili, e così otterremmo un'anticatena di cardinalità $\aleph_1$, contro la ccc. Allora
+\[
+  |\bigcup_{\alpha<\lambda} B_\alpha| \le \lambda\cdot\aleph_0 = \lambda < \kappa,
+\]
+ma la suriettività di $\dot{f}$ richiede che $\bigcup_{\alpha<\lambda}B_\alpha=\kappa$, assurdo. Dunque i cardinali non collassano; lo stesso argomento si applica alle cofinalità.
+\end{proof}
+
+\begin{teorema}[Cohen, 1963--1964]
+\label{thm:cohen}
+Se $\ZFC$ è coerente, allora $\ZFC+\neg\CH$ è coerente.
+\end{teorema}
+
+\begin{proof}[Dimostrazione]
+Assumiamo che $\ZFC$ abbia un modello transitivo numerabile $M$ (vedi la nota seguente sull'ipotesi). Sia $\kappa=\aleph_2^M$ e sia $\mathbb{P}=\mathrm{Fn}(\kappa\times\omega,2,\aleph_0)$. Per il lemma~\ref{lem:rasiowa} esiste un filtro $\mathbb{P}$-generico $G$ su $M$; sia $M[G]$ l'estensione data dal teorema~\ref{thm:forcing}.
+
+Per ogni $\alpha<\kappa$, il reale $c_\alpha$ definito da $c_\alpha(n)=i$ se e solo se esiste $p\in G$ con $p(\alpha,n)=i$ appartiene a $M[G]$. I reali $c_\alpha$ sono a due a due distinti: fissati $\alpha\neq\beta$, l'insieme delle condizioni $p$ che forzano $p(\alpha,n)\neq p(\beta,n)$ per qualche $n$ è denso (data una condizione finita, scegliamo $n$ fuori dal suo dominio e aggiungiamo i due valori opposti). Dunque $G$ contiene una condizione che li distingue, e $c_\alpha\neq c_\beta$. Pertanto in $M[G]$ ci sono almeno $\kappa$ reali:
+\[
+  2^{\aleph_0}\ge\kappa=\aleph_2^M.
+\]
+Per il teorema~\ref{thm:preservazione}, $\mathbb{P}$ è ccc, dunque $\aleph_1^{M[G]}=\aleph_1^M$ e $\aleph_2^{M[G]}=\aleph_2^M=\kappa$. Quindi
+\[
+  (2^{\aleph_0})^{M[G]}\ge \aleph_2^{M[G]}>\aleph_1^{M[G]},
+\]
+cioè $M[G]\models\neg\CH$. Poiché $M[G]\models\ZFC$, abbiamo un modello di $\ZFC+\neg\CH$.
+\end{proof}
+
+\begin{intuizione}[Perché l'ipotesi del modello transitivo numerabile non è un imbroglio]
+\label{int:ctm}
+La dimostrazione sopra assume che $\ZFC$ abbia un modello transitivo numerabile. Questa ipotesi è più forte della sola coerenza di $\ZFC$: non ogni modello di $\ZFC$ è bene fondato, e un modello può non essere transitivo. Tuttavia il risultato di Cohen è un teorema di consistenza relativa: si può formalizzare il forcing come traduzione sintattica (o con modelli a valori booleani) e ottenere che, se $\ZFC$ è coerente, allora $\ZFC+\neg\CH$ è coerente, senza assumere l'esistenza di un modello transitivo numerabile. La presentazione con il ctm è la più trasparente didatticamente, ed è quella che seguiremo quando parleremo di ``traiettoria di modelli''. Il lettore interessato alla versione sintattica può consultare \cite{Kunen2011,Jech2003}.
+\end{intuizione}
+
+\begin{teorema}[Indipendenza di $\CH$]
+\label{thm:indipendenza}
+Se $\ZFC$ è coerente, allora
+\[
+  \ZFC\nvdash\CH
+  \qquad\text{e}\qquad
+  \ZFC\nvdash\neg\CH.
+\]
+\end{teorema}
+
+\begin{proof}
+Supponiamo $\ZFC$ coerente. Per il teorema di Gödel~\ref{thm:godel}, esiste un modello di $\ZFC+\CH$ (prendendo $L$ in un modello di $\ZFC$). Per il teorema di Cohen~\ref{thm:cohen}, esiste un modello di $\ZFC+\neg\CH$. Se $\ZFC\vdash\CH$, per il teorema di correttezza ogni modello di $\ZFC$ soddisferebbe $\CH$, contraddicendo il modello di $\ZFC+\neg\CH$. Analogamente, se $\ZFC\vdash\neg\CH$, ogni modello di $\ZFC$ soddisferebbe $\neg\CH$, contraddicendo il modello di $\ZFC+\CH$. Dunque nessuno dei due enunciati è derivabile.
+\end{proof}
+
+\begin{intuizione}[Il significato epistemico dell'indipendenza]
+\label{int:epistemico}
+Attenzione a non confondere ``indipendente'' con ``indecidibile per noi'' o con ``privo di senso''. L'indipendenza è un fatto sintattico e semantico preciso: gli assiomi di $\ZFC$, se coerenti, non contengono abbastanza informazione per decidere $\CH$. Questo non significa che $\CH$ sia una frase arbitraria, né che tutti i modelli siano equivalenti. Significa che la teoria ha molti modelli, e che per capire che cosa succede a $\CH$ bisogna guardare a \emph{come i modelli sono collegati} mossi dal forcing. È esattamente il punto di partenza della $\Delta$-Logica.
+\end{intuizione}
+
+\subsection{Perché il forcing allarga il continuo senza cancellare i reali già costruiti}
+
+\begin{proposizione}[I reali vecchi restano]
+\label{prop:reali-restano}
+Sia $M$ un modello transitivo numerabile di $\ZFC$ e sia $G$ un filtro $\mathbb{P}$-generico con $\mathbb{P}\in M$. Allora:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M\subseteq M[G]$ e $M$ e $M[G]$ hanno gli stessi ordinali;
+  \item $\omega^M=\omega^{M[G]}$ e, per ogni $a\in M$ con $a\subseteq\omega$ in $M$, si ha $a\in M[G]$ e $a\subseteq\omega$ in $M[G]$;
+  \item in particolare $\Pcal(\omega)^M\subseteq\Pcal(\omega)^{M[G]}$.
+\end{enumerate}
+\end{proposizione}
+
+\begin{proof}
+(1) Ogni $x\in M$ ha un nome canonico $\check{x}\in M$ (definito per ricorsione: $\check{x}=\{(p,\check{y}): y\in x,\ p\in\mathbb{P}\}$), e $\check{x}_G=x$. Quindi $M\subseteq M[G]$. Gli ordinali sono assoluti tra modelli transitivi di $\ZFC$: se $\alpha$ è un ordinale in $M$, lo stesso insieme $\alpha$ è un ordinale in $M[G]$; viceversa, ogni ordinale di $M[G]$ è l'interpretazione di un nome di ordinale, e per il teorema del forcing il suo ordine è isomorfo a un ordinale di $M$. Dunque $\Ord^M=\Ord^{M[G]}$.
+
+(2) $\omega$ è definito come il più piccolo ordinale limite non nullo; poiché gli ordinali sono gli stessi, $\omega^M=\omega^{M[G]}$. Se $a\in M$ e $a\subseteq\omega$ in $M$, allora $a\in M[G]$ per (1); l'appartenenza $a\subseteq\omega$ è una formula limitata con parametri in $M$, quindi assoluta per transitività (i quantificatori su $a$ e su $\omega$ hanno lo stesso significato in $M$ e in $M[G]$). Dunque $a\subseteq\omega$ anche in $M[G]$.
+
+(3) È la riscrittura di (2): ogni sottoinsieme di $\omega$ che apparteneva a $M$ continua a essere un sottoinsieme di $\omega$ in $M[G]$.
+\end{proof}
+
+\begin{intuizione}[Il continuo come edificio in costruzione]
+\label{int:edificio}
+La proposizione~\ref{prop:reali-restano} è il cuore dell'immagine dinamica. Il forcing non ``cancella'' i reali già costruiti: li conserva tutti, come un edificio che aggiunge piani senza demolire quelli di sotto. Ma può aggiungerne di nuovi, e il numero totale di piani (la cardinalità del continuo) può cambiare. In $M$ potevo avere $\CH$; in $M[G]$ ho $\neg\CH$. I reali di $M$ sono ancora lì, ma ora c'è un piano in più. La $\Delta$-Logica studia la frequenza con cui, lungo una successione di ampliamenti, l'edificio soddisfa una certa proprietà.
+\end{intuizione}
+
+\begin{esempio}[{Contare i reali in $M[G]$}]
+\label{es:reali-MG}
+Riprendiamo la costruzione del teorema~\ref{thm:cohen}. Dopo il forcing con $\kappa=\aleph_2^M$ reali di Cohen, in $M[G]$ ci sono almeno $\aleph_2$ reali. Ce ne sono esattamente $\aleph_2$? Il forzante $\mathbb{P}$ ha cardinalità $\kappa$ (infatti $|\mathrm{Fn}(\kappa\times\omega,2,\aleph_0)|=\kappa$ per $\kappa$ infinito), e il numero di nomi ``belli'' per sottoinsiemi di $\omega$ è al più $\kappa^{\aleph_0}$; in $M$, per $\kappa=\aleph_2$, si ha $\kappa^{\aleph_0}\le (2^{\aleph_0})^{\aleph_0}$? Non è necessario calcolarlo qui: per $\neg\CH$ basta il lower bound $\ge\aleph_2$. In un modello di $\ZFC+\neg\CH$ ottenuto con $\mathrm{Add}(\omega,\aleph_2)$ e $\mathrm{GCH}$ in $M$, il continuo vale esattamente $\aleph_2$; il calcolo usa l'ipotesi $\mathrm{GCH}$ e la cardinalità dei nomi. Il punto didattico è che il forcing permette di \emph{controllare} il valore del continuo con precisione, non solo di renderlo grande.
+\end{esempio}
+
+\subsection{Oltre il platonismo e il relativismo}
+
+Siamo ora in grado di formulare con precisione la domanda che motiva la $\Delta$-Logica.
+
+\begin{intuizione}[Tre posizioni, una domanda]
+\label{int:tre-posizioni}
+Il \textbf{platonismo statico} dice: esiste un universo $V$, e in $V$ $\CH$ è vera oppure falsa; il fatto che $\ZFC$ non lo dimostri è un limite epistemico, non ontologico. Il \textbf{relativismo puro} dice: esistono modelli di $\ZFC+\CH$ e modelli di $\ZFC+\neg\CH$; $\CH$ è vero in alcuni e falso in altri, e non c'è altro da dire. La $\Delta$-Logica dice: entrambe le posizioni trascurano la \emph{dinamica}. Se $M\sqsubseteq N$ è un'estensione generica, $M$ e $N$ non sono mondi isolati: c'è una freccia, anzi un grafo di frecce, che li collega. Lungo una traiettoria $M_0\sqsubseteq M_1\sqsubseteq M_2\sqsubseteq\cdots$ l'enunciato $\CH$ produce un segnale $1,1,0,1,0,\dots$. La domanda interessante non è soltanto ``è vero in $M_n$?'', ma ``qual è la frequenza asintotica di questo segnale?''.
+\end{intuizione}
+
+\begin{definizione}[La domanda dinamica]
+\label{def:domanda-dinamica}
+Dato un enunciato $\varphi$ del linguaggio di $\ZFC$, un modello $M$ e una traiettoria $T=(M_n)_{n\in\N}$ di estensioni generiche, la \emph{domanda dinamica} è:
+\[
+  \lim_{N\to\infty}\frac{1}{N}\sum_{n=0}^{N-1}\mathbf{1}_{M_n\models\varphi} \;=\; ?
+\]
+Se il limite esiste, il suo valore $\ell_T(\varphi)\in[0,1]$ è la \emph{frequenza asintotica} di $\varphi$ lungo $T$. La $\Delta$-Logica è lo studio sistematico di questi limiti, delle loro proprietà, delle condizioni che li fanno esistere e del loro significato.
+\end{definizione}
+
+\begin{intuizione}[Perché non è relativismo mascherato]
+\label{int:non-relativismo}
+Un critico potrebbe dire: ``Avete solo inventato un modo più complicato di dire che $\CH$ dipende dal modello''. La risposta è che la frequenza è un'invariante quantitative che \emph{non} dipende dal singolo fotogramma. Due traiettorie completamente diverse possono avere la stessa frequenza; due modelli che differiscono su $\CH$ possono appartenere alla stessa traiettoria. La frequenza è una proprietà globale della traiettoria, non locale del modello. Inoltre, come vedremo nel Capitolo~6, esistono ipotesi strutturali naturali (una soglia fragile, una crescita illimitata della complessità) che costringono la frequenza di $\CH$ a essere $0$ per quasi ogni traiettoria. Questo è un enunciato matematico non banale, che il relativismo puro non può formulare.
+\end{intuizione}
+
+\begin{leanbox}[Che cosa il codice formalizza e che cosa no]
+\label{lean:cosa-formalizza}
+Il codice Lean~4 non formalizza la sintassi di $\ZFC$ né la costruzione di $L$ o del forcing di Cohen. Esso formalizza la \emph{struttura logica} che emerge da quella teoria:
+\begin{itemize}
+  \item un tipo di modelli \leanid{Model} con una relazione di estensione generica \leanid{IsGenericExtension};
+  \item una nozione di enunciato \leanid{Sentence Model := Model -> Prop};
+  \item una nozione di traiettoria \leanid{Trajectory Model};
+  \item una nozione di frequenza asintotica \leanid{Trajectory.HasFrequency};
+  \item una gerarchia di classi che aggiungono, strato dopo strato, transitività, aggiunta di reali, codifica simbolica, iniettività, misura e proprietà ergodiche.
+\end{itemize}
+Chi cerca la formalizzazione di $\ZFC$ in Lean~4 non la troverà in \leanfile{DeltaLogicBase.lean}: la teoria degli insiemi è trattata come \emph{semantica esterna} (i modelli sono tipi), mentre il contenuto formale è la logica dinamica dei modelli. Questo è un punto di onestà metodologica: i teoremi del volume sono teoremi sul framework, non teoremi di $\ZFC$ dimostrati dentro $\ZFC$.
+\end{leanbox}
+% ------------------------------------------------------------
+\section{Richiami essenziali di ordinali e cardinali}
+\label{sec:ordinali-cardinali}
+
+\subsection{Perché due nozioni di numero}
+
+Quando si parla di ``infinito'' in teoria degli insiemi si intrecciano due intuizioni diverse, che nella lingua comune usano la stessa parola ma nella matematica hanno nomi distinti: l'idea di \emph{ordine} (contare uno dopo l'altro, proseguire oltre il finito, raggiungere un limite) e l'idea di \emph{dimensione} (quanto è grande un insieme, indipendentemente da come lo si ordina). Gli \emph{ordinali} catturano la prima intuizione; i \emph{cardinali} catturano la seconda. La $\Delta$-Logica usa entrambi: gli ordinali misurano la complessità e il tempo delle traiettorie; i cardinali misurano la grandezza del continuo.
+
+\begin{intuizione}[Contare e misurare]
+\label{int:contare-misurare}
+Immagina una fila di scatole. Per \emph{contarle} devi scegliere un ordine: prima, seconda, terza, \dots, e poi ``dopo tutte le prime infinite'', la scatola numero $\omega$, poi $\omega+1$, ecc. Questo è il punto di vista ordinale: conta anche \emph{come} gli elementi sono disposti. Per \emph{misurarne la grandezza} puoi invece ignorare l'ordine e chiederti se puoi accoppiare le scatole con i numeri naturali, con i reali, ecc. Questo è il punto di vista cardinale: conta solo la possibilità di una biiezione. Due insiemi possono avere lo stesso cardinale ma ordini diversi: per esempio $\N$ e $\N$ con l'ordine $1<0<2<3<4<\cdots$ hanno la stessa cardinalità $\aleph_0$, ma tipi d'ordine diversi.
+\end{intuizione}
+
+\subsection{Ordinali come tipi d'ordine}
+
+\begin{definizione}[Ordinale di von Neumann]
+\label{def:ordinale}
+Un insieme $\alpha$ è un \emph{ordinale} se:
+\begin{enumerate}[label=(\roman*)]
+  \item $\alpha$ è transitivo: $\forall \beta\in\alpha,\ \beta\subseteq\alpha$;
+  \item $\alpha$ è ben ordinato dalla relazione di appartenenza $\in$: ogni sottoinsieme non vuoto $X\subseteq\alpha$ ha un elemento $\in$-minimo.
+\end{enumerate}
+Scriviamo $\beta<\alpha$ per $\beta\in\alpha$. L'insieme di tutti gli ordinali si indica con $\Ord$.
+\end{definizione}
+
+\begin{esempio}[I primi ordinali]
+\label{es:primi-ordinali}
+Partiamo dal vuoto:
+\[
+  0=\emptyset,\qquad
+  1=\{0\}=\{\emptyset\},\qquad
+  2=\{0,1\}=\{\emptyset,\{\emptyset\}\},\qquad
+  3=\{0,1,2\},\ \dots
+\]
+Poi viene il primo limite:
+\[
+  \omega=\{0,1,2,3,\dots\}=\{\text{tutti gli ordinali finiti}\}.
+\]
+Subito dopo:
+\[
+  \omega+1=\omega\cup\{\omega\}=\{0,1,2,\dots,\omega\},
+  \qquad
+  \omega+2=\omega+1\cup\{\omega+1\},
+\]
+e così via. Ogni ordinale è l'insieme di tutti gli ordinali che lo precedono; questa è la proprietà caratteristica dei von Neumann.
+\end{esempio}
+
+\begin{proposizione}[Fatti elementari sugli ordinali]
+\label{prop:ordinali-elementari}
+Valgono i seguenti fatti:
+\begin{enumerate}[label=(\alph*)]
+  \item se $\alpha$ è un ordinale e $\beta\in\alpha$, allora $\beta$ è un ordinale;
+  \item se $\alpha,\beta\in\Ord$, allora $\alpha\in\beta$ oppure $\alpha=\beta$ oppure $\beta\in\alpha$ (tricotomia);
+  \item se $\alpha,\beta\in\Ord$, allora $\alpha<\beta$ se e solo se $\alpha\subsetneq\beta$;
+  \item nessun ordinale appartiene a se stesso: $\alpha\notin\alpha$.
+\end{enumerate}
+\end{proposizione}
+
+\begin{proof}
+(a) Sia $\beta\in\alpha$. Poiché $\alpha$ è transitivo, $\beta\subseteq\alpha$. Se $X\subseteq\beta$ è non vuoto, allora $X\subseteq\alpha$; sia $x\in X$ l'elemento $\in$-minimo di $X$ in $\alpha$. Poiché $X\subseteq\beta$, $x$ è anche $\in$-minimo di $X$ in $\beta$. Quindi $\beta$ è ben ordinato da $\in$ ed è transitivo: è un ordinale.
+
+(d) Se $\alpha\in\alpha$, allora $\{\alpha\}$ è un sottoinsieme non vuoto di $\alpha$ senza elemento $\in$-minimo (l'unico elemento è $\alpha$ stesso, e $\alpha\in\alpha$), contro il fatto che $\alpha$ è ben ordinato.
+
+(c) Supponiamo $\alpha,\beta\in\Ord$. Se $\alpha\in\beta$, allora $\alpha\subseteq\beta$ per transitività di $\beta$, e $\alpha\neq\beta$ per (d). Viceversa, supponiamo $\alpha\subsetneq\beta$. L'insieme $\beta\setminus\alpha$ è non vuoto; sia $\gamma$ il suo elemento $\in$-minimo. Mostriamo che $\gamma=\alpha$.
+
+Se $\delta\in\gamma$, allora $\delta\in\beta$ per transitività di $\beta$. Se fosse $\delta\notin\alpha$, allora $\delta\in\beta\setminus\alpha$ e $\delta\in\gamma$, contro la minimalità di $\gamma$ (un elemento di $\beta\setminus\alpha$ strettamente minore di $\gamma$). Dunque $\delta\in\alpha$, e questo mostra $\gamma\subseteq\alpha$.
+
+Viceversa, se $\delta\in\alpha$, allora $\delta\in\beta$ per transitività di $\beta$. Se fosse $\gamma\in\delta$ oppure $\gamma=\delta$, per transitività di $\alpha$ avremmo $\gamma\in\alpha$, assurdo. Poiché $\delta,\gamma\in\beta$ e $\beta$ è linearmente ordinato, deve essere $\delta\in\gamma$. Dunque $\alpha\subseteq\gamma$, e quindi $\gamma=\alpha\in\beta$. Questo prova (c).
+
+(b) Siano $\alpha,\beta$ ordinali e supponiamo $\alpha\neq\beta$. Sia $I=\alpha\cap\beta$. Se $I=\alpha$, allora $\alpha\subseteq\beta$ e, poiché $\alpha\neq\beta$, (c) dà $\alpha\in\beta$. Se $I=\beta$, analogamente $\beta\in\alpha$. Supponiamo ora per assurdo $I\subsetneq\alpha$ e $I\subsetneq\beta$. Siano $\alpha_0$ l'elemento $\in$-minimo di $\alpha\setminus I$ e $\beta_0$ l'elemento $\in$-minimo di $\beta\setminus I$. Mostriamo che $\alpha_0=I$. Se $\delta\in\alpha_0$, allora $\delta\in\alpha$ per transitività. Se $\delta\notin I$, allora $\delta\in\alpha\setminus I$ e $\delta\in\alpha_0$, contro la minimalità di $\alpha_0$; dunque $\delta\in I$, e $\alpha_0\subseteq I$. Viceversa, se $\delta\in I$, allora $\delta\in\alpha$; poiché $\delta,\alpha_0\in\alpha$ e $\alpha$ è linearmente ordinato, si ha $\delta\in\alpha_0$, $\delta=\alpha_0$ o $\alpha_0\in\delta$. Le ultime due implicano $\alpha_0\in I$ (per transitività di $\alpha$ o di $I$), contro $\alpha_0\in\alpha\setminus I$. Dunque $\delta\in\alpha_0$, cioè $I\subseteq\alpha_0$. Quindi $\alpha_0=I$. Lo stesso argomento dà $\beta_0=I$. Allora $\alpha_0=\beta_0=I$, ma $\alpha_0\in\alpha\setminus I$ e $\beta_0\in\beta\setminus I$, assurdo. Quindi $I=\alpha$ oppure $I=\beta$, e in entrambi i casi $\alpha$ e $\beta$ sono confrontabili per $\in$.
+\end{proof}
+
+\begin{teorema}[Tipo d'ordine di un buon ordinamento]
+\label{thm:tipo-ordine}
+Sia $(A,<)$ un insieme ben ordinato. Allora esistono un ordinale $\alpha$ e un isomorfismo di ordini $f:(A,<)\to(\alpha,\in)$. L'ordinale $\alpha$ è unico.
+\end{teorema}
+
+\begin{proof}
+Definiamo per ricorsione transfinita una funzione $F$ su $A$:
+\[
+  F(a)=\{F(b): b<a\}.
+\]
+Questo è legittimo perché $<$ è un buon ordine, dunque ogni insieme ha un elemento minimo e la ricorsione ben fondata produce una funzione unica.
+
+Mostriamo che $F$ è iniettiva. Supponiamo $a\neq b$ e, senza perdita di generalità, $a<b$. Allora $F(a)\in F(b)$ per definizione di $F(b)$. Se fosse $F(a)=F(b)$, avremmo $F(a)\in F(a)$, impossibile per la proposizione~\ref{prop:ordinali-elementari}(d) applicata all'ordinale $F(a)$ (che è un ordinale per induzione: se tutti i $F(c)$ con $c<a$ sono ordinali, il loro insieme $F(a)$ è un insieme transitivo di ordinali, dunque un ordinale). Quindi $F$ è iniettiva e preserva l'ordine: $a<b\implies F(a)\in F(b)$.
+
+Sia $B=\{F(a):a\in A\}$. Allora $B$ è un insieme transitivo: se $x\in F(a)$ per qualche $a$, allora $x=F(b)$ per qualche $b<a$, dunque $x\in B$. Inoltre $B$ è un insieme di ordinali, dunque è ben ordinato da $\in$ e linearmente ordinato per la proposizione~\ref{prop:ordinali-elementari}(b). Un insieme transitivo e ben ordinato da $\in$ è un ordinale; quindi $B=\alpha$ è un ordinale. La mappa $F:A\to B=\alpha$ è un isomorfismo di ordini.
+
+Per l'unicità, supponiamo che $f:A\to\alpha$ e $g:A\to\beta$ siano due isomorfismi. Allora $h=g\circ f^{-1}:\alpha\to\beta$ è un isomorfismo di ordini tra ordinali. Mostriamo per induzione su $\xi<\alpha$ che $h(\xi)=\xi$. Se $h(\eta)=\eta$ per tutti i $\eta<\xi$, allora $h(\xi)$ è l'insieme degli $h(\eta)$ con $\eta<\xi$, cioè $\{\eta:\eta<\xi\}=\xi$. Dunque $h$ è l'identità e $\alpha=\beta$.
+\end{proof}
+
+\begin{definizione}[Successore, limite]
+\label{def:successore-limite}
+Per un ordinale $\alpha$, il \emph{successore} è $\alpha+1=\alpha\cup\{\alpha\}$. Un ordinale $\lambda\neq0$ è un \emph{limite} se non è della forma $\alpha+1$ per alcun $\alpha$; equivalentemente, $\lambda=\bigcup_{\beta<\lambda}\beta$ e per ogni $\beta<\lambda$ esiste $\gamma<\lambda$ con $\beta<\gamma$.
+\end{definizione}
+
+\begin{esempio}[$\omega$ è un limite]
+\label{es:omega-limite}
+Per ogni $n<\omega$, $n+1<\omega$; dunque $\omega$ non è un successore. Inoltre $\omega=\bigcup_{n<\omega}n$. Quindi $\omega$ è il primo ordinale limite. I limiti successivi sono $\omega\cdot2$, $\omega^2$, $\omega^\omega$, $\varepsilon_0$ (il più piccolo $\varepsilon$ con $\omega^\varepsilon=\varepsilon$), e così via.
+\end{esempio}
+
+\subsection{Aritmetica ordinale}
+
+L'amoto dell'aritmetica ordinale è che l'ordine conta: concatenare due buoni ordinamenti non produce lo stesso risultato a seconda di quale si mette per primo. Definiamo le operazioni per ricorsione transfinita.
+
+\begin{definizione}[Addizione, moltiplicazione, esponenziazione ordinale]
+\label{def:aritmetica-ordinale}
+Per ordinali $\alpha,\beta$:
+\begin{align*}
+  \alpha+0&=\alpha, &
+  \alpha+(\beta+1)&=(\alpha+\beta)+1, &
+  \alpha+\lambda&=\sup_{\beta<\lambda}(\alpha+\beta)\quad(\lambda\text{ limite});\\
+  \alpha\cdot0&=0, &
+  \alpha\cdot(\beta+1)&=\alpha\cdot\beta+\alpha, &
+  \alpha\cdot\lambda&=\sup_{\beta<\lambda}\alpha\cdot\beta\quad(\lambda\text{ limite});\\
+  \alpha^0&=1, &
+  \alpha^{\beta+1}&=\alpha^\beta\cdot\alpha, &
+  \alpha^\lambda&=\sup_{\beta<\lambda}\alpha^\beta\quad(\lambda\text{ limite}).
+\end{align*}
+Il supremum è preso nell'ordine degli ordinali (cioè l'ordinale più piccolo maggiore o uguale a tutti i valori).
+\end{definizione}
+
+\begin{esempio}[Conti concreti]
+\label{es:conti-ordinali}
+Ecco i conti che si incontrano più spesso, svolti passo dopo passo.
+\begin{enumerate}[label=(\alph*)]
+  \item $1+\omega=\sup_{n<\omega}(1+n)=\omega$. Infatti $1+n$ è l'ordinale finito $n+1$, e il supremum di $\{1,2,3,\dots\}$ è $\omega$.
+  \item $\omega+1\neq\omega$: $\omega+1=\omega\cup\{\omega\}$ contiene $\omega$ come elemento, mentre $\omega$ non contiene se stesso. Quindi l'addizione ordinale non è commutativa: $1+\omega=\omega$ ma $\omega+1>\omega$.
+  \item $2\cdot\omega=\sup_{n<\omega}(2\cdot n)=\sup\{0,2,4,\dots\}=\omega$.
+  \item $\omega\cdot2=\omega+\omega$, che è strettamente maggiore di $\omega$: il primo è un limite con due ``blocchi'' di numeri naturali, il secondo ne ha uno solo. In generale $\omega\cdot n$ è una pila di $n$ copie di $\omega$.
+  \item $\omega^2=\omega\cdot\omega=\sup_{n<\omega}(\omega\cdot n)$: una griglia $\omega\times\omega$ ordinata lessicograficamente.
+  \item $2^\omega=\sup_{n<\omega}2^n=\sup\{1,2,4,8,\dots\}=\omega$: qui l'esponenziazione è \emph{ordinale}, non cardinale. Questo è un punto che genera confusione: nel capitolo useremo $2^{\aleph_0}$ per l'esponenziazione cardinale, che vale $|\Pcal(\N)|$, mentre $2^\omega$ (senza $\aleph$) è l'esponenziazione ordinale e vale $\omega$.
+\end{enumerate}
+\end{esempio}
+
+\begin{proposizione}[Proprietà elementari dell'aritmetica ordinale]
+\label{prop:aritmetica-ordinale}
+Per tutti gli ordinali $\alpha,\beta,\gamma$:
+\begin{enumerate}[label=(\alph*)]
+  \item $(\alpha+\beta)+\gamma=\alpha+(\beta+\gamma)$ (associatività dell'addizione);
+  \item $(\alpha\cdot\beta)\cdot\gamma=\alpha\cdot(\beta\cdot\gamma)$ (associatività della moltiplicazione);
+  \item $\alpha\cdot(\beta+\gamma)=\alpha\cdot\beta+\alpha\cdot\gamma$ (distributività a sinistra);
+  \item $\alpha+(\beta+\gamma)=(\alpha+\beta)+\gamma$, ma in generale $(\alpha+\beta)\cdot\gamma\neq\alpha\cdot\gamma+\beta\cdot\gamma$;
+  \item se $\beta<\gamma$ allora $\alpha+\beta<\alpha+\gamma$ e $\alpha\cdot\beta\le\alpha\cdot\gamma$ (non sempre stretta se $\alpha=0$);
+  \item $0+\alpha=\alpha$, $0\cdot\alpha=0$, $1\cdot\alpha=\alpha$, $\alpha^1=\alpha$, $\alpha^0=1$.
+\end{enumerate}
+\end{proposizione}
+
+\begin{proof}
+(a) Induzione su $\gamma$. Per $\gamma=0$: $(\alpha+\beta)+0=\alpha+\beta=\alpha+(\beta+0)$. Per $\gamma+1$:
+\[
+  (\alpha+\beta)+(\gamma+1)=((\alpha+\beta)+\gamma)+1
+  \overset{\text{ip. ind.}}{=}(\alpha+(\beta+\gamma))+1=\alpha+(\beta+(\gamma+1)).
+\]
+Per $\gamma$ limite:
+\[
+  (\alpha+\beta)+\gamma=\sup_{\delta<\gamma}((\alpha+\beta)+\delta)
+  \overset{\text{ip. ind.}}{=}\sup_{\delta<\gamma}(\alpha+(\beta+\delta))
+  =\alpha+\sup_{\delta<\gamma}(\beta+\delta)=\alpha+(\beta+\gamma),
+\]
+dove si usa che l'addizione a sinistra di un ordinale fisso commuta con i supremum (è continua nel secondo argomento).
+
+(b) e (c) si provano nello stesso modo per induzione su $\gamma$, usando la definizione e l'associatività dell'addizione.
+
+(d) La prima uguaglianza è l'associatività. Per la seconda, basta un controesempio: $(\omega+1)\cdot2=(\omega+1)+(\omega+1)=\omega+1+\omega+1=\omega+\omega+1=\omega\cdot2+1$, mentre $\omega\cdot2+1\cdot2=\omega\cdot2+2$, e $\omega\cdot2+1<\omega\cdot2+2$.
+
+(e) Induzione su $\gamma$: se $\gamma$ è successore, $\alpha+\gamma=\alpha+\delta+1$ e $\alpha+\beta\le\alpha+\delta<\alpha+\delta+1$; se $\gamma$ è limite, $\alpha+\gamma=\sup_{\delta<\gamma}(\alpha+\delta)$ e per ogni $\delta<\gamma$ vale $\alpha+\beta\le\alpha+\delta<\alpha+\gamma$. Per la moltiplicazione, $\alpha\cdot\gamma=\sup_{\delta<\gamma}\alpha\cdot\delta\ge\alpha\cdot\beta$ se $\beta<\gamma$.
+
+(f) Conseguono direttamente dalle definizioni.
+\end{proof}
+
+\begin{intuizione}[Perché l'ordine non è commutativo]
+\label{int:non-comm}
+L'addizione ordinale $\alpha+\beta$ significa: ``prima gli elementi di $\alpha$, poi quelli di $\beta$''. Se $\alpha=1$ e $\beta=\omega$, mettere un elemento davanti a una fila infinita di numeri naturali produce ancora una fila di tipo $\omega$ (l'elemento in più si ``assorbe'' nel primo posto). Se invece metti la fila infinita davanti a un elemento, ottieni $\omega$ seguito da un elemento, che ha un ultimo elemento e quindi è un ordine diverso. La lezione è che l'infinito non è un numero come gli altri: l'ordine in cui si compongono i blocchi conta.
+\end{intuizione}
+
+\subsection{I cardinali come misure di grandezza}
+
+Passiamo ora dall'ordine alla dimensione. L'idea è che due insiemi hanno la stessa grandezza se e solo se esiste una biiezione tra essi. Per poter parlare di ``cardinalità'' come di un oggetto ben definito, usiamo gli ordinali come rappresentanti canonici delle classi di equipotenza.
+
+\begin{definizione}[Equipotenza e cardinale]
+\label{def:cardinale}
+Due insiemi $A,B$ sono \emph{equipotenti}, scritto $A\sim B$, se esiste una biiezione $f:A\to B$. La relazione $\sim$ è un'equivalenza. Un ordinale $\kappa$ è un \emph{cardinale} (o \emph{cardinale iniziale}) se non è equipotente a nessun ordinale minore: per ogni $\alpha<\kappa$, $\alpha\nsim\kappa$. Per l'assioma di scelta (teorema del buon ordinamento), ogni insieme $A$ è equipotente a un unico cardinale, che si chiama \emph{cardinalità} di $A$ e si indica con $|A|$.
+\end{definizione}
+
+\begin{definizione}[La gerarchia degli alef]
+\label{def:aleph}
+Si definisce per ricorsione transfinita:
+\[
+  \aleph_0=\omega,\qquad
+  \aleph_{\alpha+1}=\min\{\kappa\in\mathrm{Card}:\kappa>\aleph_\alpha\},
+  \qquad
+  \aleph_\lambda=\sup_{\alpha<\lambda}\aleph_\alpha\quad(\lambda\text{ limite}).
+\]
+Scriviamo anche $\omega_\alpha=\aleph_\alpha$ quando vogliamo sottolineare che stiamo guardando l'ordinale iniziale. In particolare:
+\begin{gather*}
+  \aleph_0=\omega,\qquad
+  \aleph_1=\omega_1\ \text{(primo ordinale non numerabile)},\\
+  \aleph_2=\omega_2,\ \dots,\qquad
+  \aleph_\omega=\sup_{n<\omega}\aleph_n.
+\end{gather*}
+\end{definizione}
+
+\begin{teorema}[Hartogs, 1915]
+\label{thm:hartogs}
+Per ogni insieme $X$ esiste un ordinale $\aleph(X)$ che non si inietta in $X$. Il più piccolo tale ordinale è il \emph{numero di Hartogs} di $X$.
+\end{teorema}
+
+\begin{proof}
+Consideriamo l'insieme $\mathcal{W}$ di tutte le coppie $(A,R)$ dove $A\subseteq X$ e $R\subseteq A\times A$ è un buon ordinamento di $A$. $\mathcal{W}$ è un insieme (sottoinsieme di $\Pcal(X)\times\Pcal(X\times X)$). Per il teorema~\ref{thm:tipo-ordine}, ogni $(A,R)\in\mathcal{W}$ ha un unico tipo d'ordine $\mathrm{ot}(A,R)$, che è un ordinale. Sia
+\[
+  H=\{\mathrm{ot}(A,R):(A,R)\in\mathcal{W}\}
+\]
+l'insieme dei tipi d'ordine dei buoni ordinamenti su sottoinsiemi di $X$. Per il teorema di sostituzione, $H$ è un insieme di ordinali.
+
+Mostriamo che $H$ è transitivo. Se $\alpha\in H$, allora $\alpha=\mathrm{ot}(A,R)$ per qualche $(A,R)\in\mathcal{W}$. Se $\beta<\alpha$, allora $\beta$ è il tipo d'ordine di un segmento iniziale di $(A,R)$, che è ancora un sottoinsieme di $X$ con un buon ordinamento; dunque $\beta\in H$. Quindi $H$ è un insieme transitivo di ordinali, dunque è esso stesso un ordinale.
+
+Mostriamo che $H$ non si inietta in $X$. Supponiamo per assurdo che esista un'iniezione $f:H\to X$. Allora l'immagine $f(H)\subseteq X$ eredita da $H$ un buon ordinamento $R_f$ definito da $f(\alpha)\,R_f\,f(\beta)\iff \alpha<\beta$. La coppia $(f(H),R_f)$ è in $\mathcal{W}$ e ha tipo d'ordine $H$ (perché $f$ è un isomorfismo tra $(H,<)$ e $(f(H),R_f)$). Dunque $H=\mathrm{ot}(f(H),R_f)\in H$, il che è impossibile per la proposizione~\ref{prop:ordinali-elementari}(d). Quindi $H$ non si inietta in $X$. In particolare, $H$ è un ordinale con la proprietà richiesta; il più piccolo è $\aleph(X)$.
+\end{proof}
+
+\begin{corollario}[$\aleph_1$ è il primo non numerabile]
+\label{cor:aleph1}
+$\aleph_1=\aleph(\omega)$ è il più piccolo ordinale che non si inietta in $\omega$; equivalentemente, è il più piccolo ordinale non numerabile.
+\end{corollario}
+
+\begin{proof}
+Per il teorema di Hartogs, $\aleph(\omega)$ non si inietta in $\omega$, dunque è non numerabile. Se $\alpha<\aleph(\omega)$, per definizione di $\aleph(\omega)$ come minimo ordinale non iniettabile, $\alpha$ si inietta in $\omega$, dunque è numerabile. Quindi $\aleph(\omega)$ è il primo ordinale non numerabile. Per definizione, $\aleph_1$ è il più piccolo cardinale maggiore di $\aleph_0$; poiché ogni ordinale numerabile ha cardinalità $\aleph_0$, il primo ordinale non numerabile è anche il primo cardinale non numerabile, cioè $\aleph_1$.
+\end{proof}
+
+\begin{teorema}[Cantor]
+\label{thm:cantor}
+Per ogni insieme $A$, $|A|<|\Pcal(A)|$. In particolare, non esiste una suriezione $A\to\Pcal(A)$.
+\end{teorema}
+
+\begin{proof}
+La mappa $a\mapsto\{a\}$ è un'iniezione $A\to\Pcal(A)$, dunque $|A|\le|\Pcal(A)|$. Supponiamo per assurdo che esista una suriezione $f:A\to\Pcal(A)$. Definiamo
+\[
+  D=\{a\in A : a\notin f(a)\}\in\Pcal(A).
+\]
+Poiché $f$ è suriettiva, esiste $d\in A$ con $f(d)=D$. Ora:
+\[
+  d\in D \iff d\notin f(d)=D,
+\]
+che è una contraddizione. Quindi non esiste una suriezione; in particolare non esiste una biiezione, e $|A|<|\Pcal(A)|$.
+\end{proof}
+
+\begin{corollario}
+\label{cor:continuo}
+$|\N|=\aleph_0<2^{\aleph_0}=|\Pcal(\N)|=|\R|$.
+\end{corollario}
+
+\begin{proof}
+Per Cantor, $\aleph_0=|\N|<|\Pcal(\N)|$. Resta da vedere che $|\Pcal(\N)|=|\R|$. Mostriamo le due iniezioni e applichiamo Schröder--Bernstein (teorema~\ref{thm:schroeder-bernstein}).
+
+\emph{Iniezione $\Pcal(\N)\hookrightarrow\R$.} A un sottoinsieme $A\subseteq\N$ associamo il numero reale
+\[
+  \sum_{n\in A}3^{-(n+1)}\in[0,1].
+\]
+La mappa è iniettiva: se $A\neq B$ e $n$ è il più piccolo elemento della differenza simmetrica (supponiamo $n\in A\setminus B$), allora la differenza tra le due somme è almeno
+\[
+  3^{-(n+1)}-\sum_{k>n}3^{-(k+1)}
+  =3^{-(n+1)}-\frac{1}{2}3^{-(n+1)}
+  =\frac{1}{2}3^{-(n+1)}>0.
+\]
+
+\emph{Iniezione $\R\hookrightarrow\Pcal(\N)$.} Ogni numero reale $x$ determina il taglio di Dedekind $C_x=\{q\in\Q:q<x\}\subseteq\Q$. La mappa $x\mapsto C_x$ è iniettiva: se $x<y$, esiste un razionale $q$ con $x<q<y$, dunque $q\in C_y\setminus C_x$. Fissiamo una biiezione $\Q\cong\N$ (esiste perché $\Q$ è numerabile); allora $\Pcal(\Q)\cong\Pcal(\N)$, e componendo otteniamo un'iniezione $\R\hookrightarrow\Pcal(\N)$.
+
+Per Schröder--Bernstein, $|\R|=|\Pcal(\N)|=2^{\aleph_0}$.
+\end{proof}
+
+\begin{teorema}[Schröder--Bernstein]
+\label{thm:schroeder-bernstein}
+Se esistono un'iniezione $f:A\to B$ e un'iniezione $g:B\to A$, allora esiste una biiezione $h:A\to B$.
+\end{teorema}
+
+\begin{proof}
+Definiamo l'operatore $\Phi:\Pcal(A)\to\Pcal(A)$ mediante
+\[
+  \Phi(X)=A\setminus g\bigl(B\setminus f(X)\bigr).
+\]
+$\Phi$ è monotono: se $X\subseteq Y$, allora $f(X)\subseteq f(Y)$, quindi $B\setminus f(Y)\subseteq B\setminus f(X)$, quindi $g(B\setminus f(Y))\subseteq g(B\setminus f(X))$, e passando al complemento $\Phi(X)\subseteq\Phi(Y)$.
+
+Sia
+\[
+  C=\bigcup\{X\subseteq A : X\subseteq\Phi(X)\}.
+\]
+Mostriamo che $C$ è un punto fisso di $\Phi$. Per ogni $X$ nella famiglia, $X\subseteq\Phi(X)\subseteq\Phi(C)$ per monotonia, dunque $C\subseteq\Phi(C)$. Applicando $\Phi$ a questa inclusione otteniamo $\Phi(C)\subseteq\Phi(\Phi(C))$, quindi $\Phi(C)$ è uno degli insiemi della famiglia, e per definizione di $C$ abbiamo $\Phi(C)\subseteq C$. Dunque $\Phi(C)=C$.
+
+Per definizione di $\Phi$, $C=A\setminus g(B\setminus f(C))$, cioè
+\[
+  A\setminus C = g(B\setminus f(C)).
+\]
+In particolare, per ogni $x\in A\setminus C$, esiste un unico $y\in B\setminus f(C)$ con $g(y)=x$ (unico perché $g$ è iniettiva). Definiamo $h:A\to B$:
+\[
+  h(x)=
+  \begin{cases}
+    f(x) & \text{se } x\in C,\\
+    g^{-1}(x) & \text{se } x\in A\setminus C.
+  \end{cases}
+\]
+La funzione è bene definita perché $A\setminus C\subseteq g(B)$.
+
+\emph{Iniettività.} Se $x,x'\in C$ e $f(x)=f(x')$, allora $x=x'$ perché $f$ è iniettiva. Se $x,x'\in A\setminus C$ e $g^{-1}(x)=g^{-1}(x')$, allora $x=x'$ perché $g$ è iniettiva. Se $x\in C$, $x'\in A\setminus C$ e $f(x)=g^{-1}(x')$, allora $x'=g(f(x))\in g(f(C))\subseteq g(B\setminus f(C))=A\setminus C$? In realtà $x'\in A\setminus C=g(B\setminus f(C))$, quindi $x'=g(b)$ con $b\in B\setminus f(C)$; ma $x'=g(f(x))$ con $f(x)\in f(C)$, e per iniettività di $g$ segue $b=f(x)\in f(C)\cap(B\setminus f(C))=\emptyset$, contraddizione. Lo stesso scambio di ruoli esclude il caso $x\in A\setminus C$, $x'\in C$.
+
+\emph{Suriettività.} Sia $y\in B$. Allora $g(y)\in A$. Se $g(y)\in C$, allora $y\in f(C)$? Supponiamo $g(y)\in C$. Poiché $C=A\setminus g(B\setminus f(C))$, $g(y)\notin g(B\setminus f(C))$, dunque $y\notin B\setminus f(C)$ (per iniettività di $g$), cioè $y\in f(C)$. Quindi $y=f(x)$ per qualche $x\in C$, e $h(x)=y$. Se invece $g(y)\notin C$, allora $h(g(y))=g^{-1}(g(y))=y$. Dunque $h$ è suriettiva, e quindi biiettiva.
+\end{proof}
+
+\begin{intuizione}[Perché serve Schröder--Bernstein]
+\label{int:sb}
+Per confrontare cardinalità si lavora spesso con iniezioni: è facile costruire una mappa iniettiva in una direzione e una nell'altra, ma è difficile costruire direttamente una biiezione. Schröder--Bernstein dice che due iniezioni bastano: si può ``incollare'' le due direzioni in una biiezione, usando un punto fisso di un operatore monotono. È uno dei teoremi più usati in aritmetica cardinale, e la sua dimostrazione è un piccolo capolavoro di ``back-and-forth''.
+\end{intuizione}
+\subsection{Aritmetica cardinale}
+
+Passiamo ora alle operazioni tra cardinali. L'idea è che sommare, moltiplicare o elevare a potenza cardinali significa contare gli elementi di un'unione disgiunta, di un prodotto cartesiano o di un insieme di funzioni.
+
+\begin{definizione}[Operazioni cardinali]
+\label{def:operazioni-cardinali}
+Per cardinali $\kappa,\lambda$:
+\begin{align*}
+  \kappa+\lambda &= |\kappa\sqcup\lambda| = |(\{0\}\times\kappa)\cup(\{1\}\times\lambda)|,\\
+  \kappa\cdot\lambda &= |\kappa\times\lambda|,\\
+  \kappa^\lambda &= |\{\,f:\lambda\to\kappa\,\}|.
+\end{align*}
+Queste definizioni non dipendono dalla scelta dei rappresentanti: se $\kappa\sim\kappa'$ e $\lambda\sim\lambda'$, allora $\kappa+\lambda\sim\kappa'+\lambda'$, ecc.
+\end{definizione}
+
+\begin{lemma}[Hessenberg]
+\label{lem:hessenberg}
+Per ogni cardinale infinito $\mu$ si ha
+\[
+  \mu+\mu=\mu\cdot\mu=\mu.
+\]
+\end{lemma}
+
+\begin{proof}[Dimostrazione (idea e caso numerabile)]
+Il caso $\mu=\aleph_0$ è dimostrato esplicitamente nell'Esempio~\ref{es:aleph0-aritmetica} con la numerazione diagonale. Per il caso generale si procede per induzione transfinita sull'indice degli alef. Se $\mu=\aleph_{\alpha+1}$, si considera $\mu\times\mu$ con l'ordine ``per massimo coordinata'': $(a,b)\prec(c,d)$ se $\max(a,b)<\max(c,d)$, oppure i massimi coincidono e si confrontano lessicograficamente. Per ogni $\gamma<\mu$, il segmento iniziale $\{(a,b):\max(a,b)<\gamma\}$ ha cardinalità $|\gamma\times\gamma|=|\gamma|<\mu$ per l'ipotesi induttiva (poiché $|\gamma|\le\aleph_\alpha<\mu$). Il tipo d'ordine di $\mu\times\mu$ è dunque il supremum di $\mu$ ordinali minori di $\mu$, che è $\le\mu$; d'altra parte $|\mu\times\mu|\ge\mu$. Quindi $|\mu\times\mu|=\mu$. Il caso limite si ottiene prendendo l'unione dei prodotti sui cardinali $\aleph_\beta<\mu$. Infine $\mu+\mu=|\mu\times2|=\mu$: si ordina $\mu\times2$ disponendo gli elementi in coppie e usando il buon ordinamento di $\mu$.
+\end{proof}
+
+\begin{teorema}[Aritmetica cardinale infinita]
+\label{thm:aritmetica-cardinale}
+Siano $\kappa,\lambda$ cardinali infiniti. Allora:
+\begin{enumerate}[label=(\alph*)]
+  \item $\kappa+\lambda=\kappa\cdot\lambda=\max(\kappa,\lambda)$;
+  \item $\kappa^\lambda\le (2^\kappa)^\lambda = 2^{\kappa\cdot\lambda}$;
+  \item se $2\le\kappa\le\lambda$ e $\lambda$ è infinito, allora $\kappa^\lambda=2^\lambda$;
+  \item $\kappa^{\lambda+\mu}=\kappa^\lambda\cdot\kappa^\mu$ e $(\kappa^\lambda)^\mu=\kappa^{\lambda\cdot\mu}$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) Sia $\mu=\max(\kappa,\lambda)$. Per il lemma~\ref{lem:hessenberg}, $\mu+\mu=\mu$ e $\mu\cdot\mu=\mu$. Allora
+\[
+  \mu\le\kappa+\lambda\le\mu+\mu=\mu,
+  \qquad
+  \mu\le\kappa\cdot\lambda\le\mu\cdot\mu=\mu,
+\]
+dove le disuguaglianze a sinistra seguono dal fatto che $\kappa,\lambda\le\mu$ e $\kappa,\lambda$ sono infiniti. Dunque $\kappa+\lambda=\kappa\cdot\lambda=\mu$.
+
+(b) Ogni funzione $f:\lambda\to\kappa$ è un sottoinsieme di $\lambda\times\kappa$, dunque ${}^\lambda\kappa\subseteq\Pcal(\lambda\times\kappa)$ e $\kappa^\lambda\le 2^{\lambda\cdot\kappa}$. Poiché $\kappa\le 2^\kappa$, si ha $\kappa^\lambda\le(2^\kappa)^\lambda=2^{\kappa\cdot\lambda}$. L'ultima uguaglianza segue da (d).
+
+(c) Se $2\le\kappa\le\lambda$ con $\lambda$ infinito, allora
+\[
+  2^\lambda\le\kappa^\lambda\le\lambda^\lambda\le(2^\lambda)^\lambda=2^{\lambda\cdot\lambda}=2^\lambda,
+\]
+dove $\lambda^\lambda\le(2^\lambda)^\lambda$ perché $\lambda\le2^\lambda$. Dunque $\kappa^\lambda=2^\lambda$.
+
+(d) Una funzione $f:\lambda+\mu\to\kappa$ è equivalente a una coppia di funzioni $f_1:\lambda\to\kappa$ e $f_2:\mu\to\kappa$ (restringendo a ciascun blocco); questo dà la prima uguaglianza. Una funzione $f:\lambda\cdot\mu\to\kappa$ è equivalente a una funzione $\lambda\to{}^\mu\kappa$ (currying: $f(\alpha,\beta)$); questo dà la seconda.
+\end{proof}
+
+\begin{esempio}[$\aleph_0+\aleph_0=\aleph_0$ e $\aleph_0\cdot\aleph_0=\aleph_0$]
+\label{es:aleph0-aritmetica}
+Dietro il teorema ci sono biiezioni esplicite che vale la pena conoscere.
+\begin{enumerate}[label=(\alph*)]
+  \item $\aleph_0+\aleph_0=\aleph_0$: la mappa
+  \[
+    \N\times\{0,1\}\longrightarrow\N,\qquad
+    (n,0)\mapsto 2n,\qquad (n,1)\mapsto 2n+1,
+  \]
+  è una biiezione. Quindi due copie di $\N$ non sono ``più grandi'' di una.
+  \item $\aleph_0\cdot\aleph_0=\aleph_0$: la mappa
+  \[
+    \pi:\N\times\N\longrightarrow\N,\qquad
+    \pi(m,n)=\frac{(m+n)(m+n+1)}{2}+n
+  \]
+  è una biiezione (numerazione diagonale di Cantor). Per verificare la suriettività, dato $k\in\N$, sia $s$ l'unico intero con $\frac{s(s+1)}{2}\le k<\frac{(s+1)(s+2)}{2}$; allora $n=k-\frac{s(s+1)}{2}$ e $m=s-n$ danno $\pi(m,n)=k$. L'iniettività segue dalla stretta monotonia di $s\mapsto\frac{s(s+1)}{2}$ e dalla determinazione di $n$ all'interno della diagonale.
+  \item $\aleph_0+2^{\aleph_0}=2^{\aleph_0}$: poiché $2^{\aleph_0}$ è infinito e $\ge\aleph_0$, il teorema dà $\max(\aleph_0,2^{\aleph_0})=2^{\aleph_0}$.
+\end{enumerate}
+\end{esempio}
+
+\begin{teorema}[König]
+\label{thm:konig}
+Per ogni cardinale infinito $\kappa$, posto $\cf(\kappa)$ la cofinalità di $\kappa$ (il più piccolo ordinale $\lambda$ per cui esiste una funzione non limitata $\lambda\to\kappa$), si ha
+\[
+  \kappa<\kappa^{\cf(\kappa)}.
+\]
+\end{teorema}
+
+\begin{proof}
+Sia $\lambda=\cf(\kappa)$ e sia $\langle A_\alpha:\alpha<\lambda\rangle$ una famiglia crescente di sottoinsiemi di $\kappa$ con $\kappa=\bigcup_{\alpha<\lambda}A_\alpha$ e $|A_\alpha|<\kappa$ per ogni $\alpha$. (Una tale famiglia esiste per definizione di cofinalità: si prendono le immagini di una funzione cofinale.)
+
+Supponiamo per assurdo che esista una suriezione $F:\kappa\to{}^\lambda\kappa$. Vogliamo costruire una funzione $g:\lambda\to\kappa$ che non è nella immagine di $F$. Per ogni $\alpha<\lambda$, l'insieme
+\[
+  \{F(\xi)(\alpha):\xi\in A_\alpha\}
+\]
+ha cardinalità al più $|A_\alpha|<\kappa$. Poiché $\kappa$ è un cardinale, esiste un elemento $g(\alpha)\in\kappa$ che non appartiene a questo insieme. Allora per ogni $\xi<\kappa$, scegliamo $\alpha$ con $\xi\in A_\alpha$ (esiste perché $\kappa=\bigcup_\alpha A_\alpha$); per costruzione $g(\alpha)\neq F(\xi)(\alpha)$, dunque $g\neq F(\xi)$. Quindi $g$ non è nell'immagine di $F$, contro la suriettività. Pertanto nessuna funzione da $\kappa$ verso ${}^\lambda\kappa$ è suriettiva, e $\kappa<|{}^\lambda\kappa|=\kappa^\lambda=\kappa^{\cf(\kappa)}$.
+\end{proof}
+
+\begin{corollario}[Il continuo non ha cofinalità numerabile]
+\label{cor:cf-continuo}
+$\cf(2^{\aleph_0})>\aleph_0$. In particolare, $2^{\aleph_0}\neq\aleph_\omega$.
+\end{corollario}
+
+\begin{proof}
+Applichiamo il teorema~\ref{thm:konig} a $\kappa=2^{\aleph_0}$. Supponiamo $\cf(\kappa)=\aleph_0$. Allora
+\[
+  \kappa^{\cf(\kappa)}=\kappa^{\aleph_0}=(2^{\aleph_0})^{\aleph_0}=2^{\aleph_0\cdot\aleph_0}=2^{\aleph_0}=\kappa,
+\]
+contro $\kappa<\kappa^{\cf(\kappa)}$. Dunque $\cf(2^{\aleph_0})>\aleph_0$. Se fosse $2^{\aleph_0}=\aleph_\omega$, la cofinalità sarebbe $\cf(\aleph_\omega)=\omega=\aleph_0$ (perché $\aleph_\omega=\sup_n\aleph_n$), contraddizione.
+\end{proof}
+
+\begin{intuizione}[Che cosa la teoria degli insiemi può dire sul continuo]
+\label{int:cosa-puo-dire}
+Il teorema di Cantor dà $2^{\aleph_0}\ge\aleph_1$; il teorema di König dà $\cf(2^{\aleph_0})>\aleph_0$. Questi sono vincoli \emph{incondizionati} di $\ZFC$. Essi non determinano $2^{\aleph_0}$: in $\ZFC$ si può avere $2^{\aleph_0}=\aleph_1$ (Gödel), oppure $2^{\aleph_0}=\aleph_2$ (Cohen), oppure $2^{\aleph_0}=\aleph_{\alpha+1}$ per molti $\alpha$, oppure può assumere molti altri valori. Il teorema di König esclude solo la cofinalità $\aleph_0$; il valore esatto dipende dai modelli. La domanda di $\CH$ è precisamente: il lower bound $\aleph_1$ viene raggiunto?
+\end{intuizione}
+
+\subsection{Il continuo come variabile: che cosa fa il forcing ai cardinali}
+
+Riprendiamo il forcing di Cohen e guardiamo con attenzione che cosa succede ai cardinali. Questo punto è essenziale per la $\Delta$-Logica, perché la dinamica degli enunciati come $\CH$ dipende da come cambiano i cardinali da un modello all'altro.
+
+\begin{definizione}[Cardinali in un modello]
+\label{def:cardinali-modello}
+Se $M$ è un modello transitivo di $\ZFC$ e $G$ è $\mathbb{P}$-generico, scriviamo $\aleph_\alpha^M$ e $\aleph_\alpha^{M[G]}$ per i cardinali calcolati internamente a $M$ e a $M[G]$. Poiché $M$ e $M[G]$ hanno gli stessi ordinali, ha senso confrontare $\aleph_\alpha^M$ e $\aleph_\alpha^{M[G]}$ come ordinali. In generale può accadere che $\aleph_\alpha^{M[G]}<\aleph_\alpha^M$: il forcing può \emph{collassare} cardinali, cioè rendere numerabile un cardinale che in $M$ non lo era.
+\end{definizione}
+
+\begin{proposizione}[Preservazione sotto ccc]
+\label{prop:ccc-cardinali}
+Se $\mathbb{P}$ è ccc, allora per ogni ordinale $\alpha$,
+\[
+  \aleph_\alpha^{M[G]}=\aleph_\alpha^M.
+\]
+Inoltre, per ogni cardinale $\kappa\in M$, $\Pcal(\kappa)^M\subseteq\Pcal(\kappa)^{M[G]}$.
+\end{proposizione}
+
+\begin{proof}
+La prima parte è il teorema~\ref{thm:preservazione}. La seconda: se $A\in M$ e $A\subseteq\kappa$ in $M$, allora $A\in M[G]$ per $M\subseteq M[G]$; l'inclusione $A\subseteq\kappa$ è una formula limitata, dunque assoluta tra modelli transitivi. Quindi $A\subseteq\kappa$ anche in $M[G]$.
+\end{proof}
+
+\begin{esempio}[{Da $M\models\CH$ a $M[G]\models\neg\CH$}]
+\label{es:CH-cambia}
+Partiamo da un modello $M\models\ZFC+\CH$ (per esempio $L$) e forziamo con $\mathbb{P}=\mathrm{Fn}(\aleph_2^M\times\omega,2,\aleph_0)$. Allora:
+\begin{itemize}
+  \item $M$ e $M[G]$ hanno gli stessi ordinali;
+  \item $\mathbb{P}$ è ccc, quindi $\aleph_1^{M[G]}=\aleph_1^M$ e $\aleph_2^{M[G]}=\aleph_2^M$;
+  \item in $M[G]$ ci sono almeno $\aleph_2^M$ reali, quindi $2^{\aleph_0}\ge\aleph_2>\aleph_1$;
+  \item $M[G]\models\neg\CH$.
+\end{itemize}
+I reali di $M$ sono tutti ancora presenti (proposizione~\ref{prop:reali-restano}); ciò che è cambiato è che ora ci sono \emph{anche} i reali di Cohen $c_\alpha$, che in $M$ non c'erano. Il continuo si è ``allargato'', non ``sostituito''.
+\end{esempio}
+
+\begin{intuizione}[La metafora dell'albergo]
+\label{int:albergo}
+Immagina un albergo con infinite stanze (i reali di $M$). In $M$ l'albergo ha $\aleph_1$ stanze. Il forcing aggiunge un'ala nuova con $\aleph_2$ stanze, senza chiudere quelle esistenti. L'albergo ora ha $\aleph_2$ stanze. Gli ospiti vecchi sono ancora nelle loro stanze; i nuovi ospiti sono i reali di Cohen. La domanda ``l'albergo ha $\aleph_1$ o $\aleph_2$ stanze?'' non ha una risposta indipendente dall'albergo: dipende da quale albergo stiamo guardando. La $\Delta$-Logica si chiede: se guardiamo una successione di alberghi che si ingrandiscono, con che frequenza l'albergo ha $\aleph_1$ stanze?
+\end{intuizione}
+
+\begin{leanbox}[Ordinali e cardinali in Mathlib]
+\label{lean:ordinali}
+Nel progetto \leanfile{DeltaLog}, gli ordinali compaiono come valori di complessità:
+\begin{lstlisting}
+public structure AdmissibleComplexity (Model : Type u) [SymbolicMultiverse Model] where
+  val : Model -> Ordinal.{u}
+  mono : forall {M N}, IsGenericExtension M N -> val M <= val N
+  strict_of_addsReal : forall {M N}, AddsReal M N -> val M < val N
+  inv_of_trivial : ...
+\end{lstlisting}
+Il tipo \leanid{Ordinal.{u}} è l'ordinale di Mathlib nel universo \leanid{u}. I cardinali di Mathlib sono \leanid{Cardinal}, con \leanid{Cardinal.aleph0}, \leanid{Cardinal.aleph} e \leanid{Cardinal.continuum}. Essi sono usati nella costruzione del modello a torre (\leanfile{DLNonTrivialModel.lean}), dove il continuo al livello $\alpha$ è $\aleph_{1+\alpha}$ e la complessità canonica è $(\aleph_{2+\alpha}).\mathrm{ord}$. Il framework non formalizza la gerarchia degli alef come teoria interna di $\ZFC$: la usa come struttura ordinale esplicita, sufficiente per enunciare i teoremi di soglia e di crescita.
+\end{leanbox}
+% ------------------------------------------------------------
+\section{L'idea fondante della \texorpdfstring{$\Delta$}{Delta}-Logica}
+\label{sec:idea-delta}
+
+\subsection{Dalla verità puntuale al segnale di verità}
+
+Finora abbiamo parlato di modelli e di enunciati come se la verità fosse una proprietà puntuale: in un dato modello $M$, un enunciato $\varphi$ è vero o falso. La $\Delta$-Logica non nega questa nozione; la considera il \emph{fotogramma} di un film. Il film è la traiettoria: una successione di modelli collegati da estensioni generiche. A ogni fotogramma associamo un numero reale, $1$ se l'enunciato è vero e $0$ se è falso. La successione di questi numeri è il \emph{segnale di verità} di $\varphi$ lungo la traiettoria.
+
+\begin{intuizione}[Il segnale di verità]
+\label{int:segnale}
+Pensa a un oscilloscopio collegato a un universo in espansione. A ogni istante $n$ (il passo $n$ della traiettoria) l'oscilloscopio registra $1$ se l'enunciato $\varphi$ vale nel modello $M_n$, e $0$ altrimenti. Il grafico che ne risulta è una successione a valori in $\{0,1\}$. La $\Delta$-Logica studia:
+\begin{itemize}
+  \item la \emph{media} del segnale fino al tempo $N$ (la frequenza empirica);
+  \item il \emph{limite} della media per $N\to\infty$ (la frequenza asintotica);
+  \item la \emph{stabilità} del segnale oltre una soglia (se da un certo punto in poi è costante);
+  \item la \emph{forma} del segnale (robusto, inibito, fragile, emergente, oscillante).
+\end{itemize}
+È la stessa distinzione che in ingegneria dei segnali si fa tra valore istantaneo, valore medio e valore efficace: il valore istantaneo è la verità puntuale; il valore medio è la frequenza; la forma d'onda è il profilo dinamico.
+\end{intuizione}
+
+\begin{definizione}[Enunciato e valore di verità]
+\label{def:sentence-truthvalue}
+Sia $M$ un tipo di modelli. Un \emph{enunciato} (o \emph{sentence}) su $M$ è una funzione
+\[
+  \varphi : M \to \mathrm{Prop},
+\]
+cioè un predicato su $M$. Scriviamo $M\models\varphi$ per $\varphi(M)$. Il \emph{valore di verità reale} di $\varphi$ in $M$ è
+\[
+  \truthValue(\varphi,M)=
+  \begin{cases}
+    1 & \text{se } M\models\varphi,\\
+    0 & \text{se } M\not\models\varphi.
+  \end{cases}
+\]
+In simboli, $\truthValue(\varphi,M)=\mathbf{1}_{\{M:\,\varphi(M)\}}(M)$.
+\end{definizione}
+
+\begin{definizione}[Valutazione booleana e reale]
+\label{def:evalbool-evalreal}
+Un \emph{valutatore booleano} è una funzione
+\[
+  \evalBool : M\to\mathrm{Sentence}(M)\to\mathbb{B},
+  \qquad \mathbb{B}=\{\texttt{true},\texttt{false}\}.
+\]
+Data un valutatore booleano, la \emph{valutazione reale} associata è
+\[
+  \evalReal(\evalBool,M,\varphi)=
+  \begin{cases}
+    1 & \text{se } \evalBool(M,\varphi)=\texttt{true},\\
+    0 & \text{se } \evalBool(M,\varphi)=\texttt{false}.
+  \end{cases}
+\]
+Il valutatore canonico indotto dalla semantica è
+\[
+  \evalBool_{\mathrm{can}}(M,\varphi)=
+  \begin{cases}
+    \texttt{true} & \text{se } M\models\varphi,\\
+    \texttt{false} & \text{se } M\not\models\varphi,
+  \end{cases}
+\]
+e si ha $\truthValue(\varphi,M)=\evalReal(\evalBool_{\mathrm{can}},M,\varphi)$.
+\end{definizione}
+
+\begin{intuizione}[Perché due valutatori]
+\label{int:due-valutatori}
+Si potrebbe pensare che \leanid{evalBool} e \leanid{truthValue} siano la stessa cosa. Non lo sono, e la distinzione è utile. \leanid{truthValue} è già un numero reale ($0$ o $1$): serve per sommare, fare medie, prendere limiti. \leanid{evalBool} è un valutatore astratto a valori in $\mathbb{B}$: serve per enunciare proprietà qualitative (``robusto'', ``fragile'', ``emergente'') che non dipendono dal fatto che l'valutatore sia quello canonico o un altro. In Lean, \leanid{evalReal} è definito rispetto a un \leanid{evalBool} generico; il valutatore canonico si ottiene decidendo la proposizione $\varphi(M)$ con la logica classica. Questa separazione permette di riusare gli stessi teoremi per semantiche diverse (booleane, a tre valori, probabilistiche) senza riscrivere le dimostrazioni.
+\end{intuizione}
+
+\begin{definizione}[Traiettoria]
+\label{def:traiettoria}
+Sia $[ \MetaMultiverse\ M ]$ una struttura di multiverso su $M$. Una \emph{traiettoria} è una successione
+\[
+  T=(M_n)_{n\in\N},\qquad M_n\in M,
+\]
+tale che
+\[
+  M_n\sqsubseteq M_{n+1}\qquad\text{per ogni }n\in\N,
+\]
+dove $\sqsubseteq$ è la relazione \leanid{IsGenericExtension}. Scriviamo $T_n=M_n$, $T_0$ è il \emph{modello di terra} (\leanid{Trajectory.ground}) e
+\[
+  T^{\mathrm{shift}}_n=T_{n+1}
+\]
+è la traiettoria \emph{shiftata} (\leanid{Trajectory.shift}), che scarta il primo fotogramma.
+\end{definizione}
+
+\begin{proposizione}[Lo shift di una traiettoria è una traiettoria]
+\label{prop:shift-traiettoria}
+Se $T$ è una traiettoria, allora $T^{\mathrm{shift}}$ è una traiettoria. Inoltre, per ogni $k\in\N$,
+\[
+  (T^{\mathrm{shift}})^k_n = T_{n+k},
+\]
+dove $(T^{\mathrm{shift}})^k$ indica l'iterazione $k$ volte dello shift.
+\end{proposizione}
+
+\begin{proof}
+Per definizione, $(T^{\mathrm{shift}})_n=T_{n+1}$ e
+\[
+  (T^{\mathrm{shift}})_n=T_{n+1}\sqsubseteq T_{n+2}=(T^{\mathrm{shift}})_{n+1}
+\]
+per la condizione di traiettoria applicata a $n+1$. Dunque $T^{\mathrm{shift}}$ è una traiettoria. L'identità iterata segue per induzione su $k$: per $k=0$ è banale; per $k+1$,
+\[
+  (T^{\mathrm{shift}})^{k+1}_n=((T^{\mathrm{shift}})^k)^{\mathrm{shift}}_n=(T^{\mathrm{shift}})^k_{n+1}=T_{n+1+k}.
+\]
+\end{proof}
+
+\subsection{Somme parziali, frequenze, \texorpdfstring{$\Delta$}{Delta}-verità}
+
+\begin{definizione}[Somma parziale e frequenza parziale]
+\label{def:partialSum}
+Lungo una traiettoria $T$ e per un enunciato $\varphi$, definiamo per $N\in\N$:
+\[
+  S_T(\varphi,N)=\sum_{n=0}^{N-1}\truthValue(\varphi,T_n),
+  \qquad
+  \bar v_T(\varphi,N)=\frac{1}{N}S_T(\varphi,N)\quad(N\ge1).
+\]
+$S_T(\varphi,N)$ è la \emph{somma parziale} (\leanid{Trajectory.partialSum}); $\bar v_T(\varphi,N)$ è la \emph{frequenza parziale} o \emph{media di Cesàro} (\leanid{Trajectory.partialFrequency}). Poiché ogni termine è $0$ o $1$, si ha $0\le S_T(\varphi,N)\le N$ e $0\le\bar v_T(\varphi,N)\le1$.
+\end{definizione}
+
+\begin{definizione}[Frequenza asintotica, $\Delta$-verità, $\Delta$-falsità]
+\label{def:frequenza}
+Diciamo che $\varphi$ ha \emph{frequenza asintotica} $\ell\in\R$ lungo $T$, e scriviamo $\Freq_T(\varphi)=\ell$, se
+\[
+  \lim_{N\to\infty}\bar v_T(\varphi,N)=\ell,
+\]
+cioè se per ogni $\varepsilon>0$ esiste $N_0$ tale che per ogni $N\ge N_0$,
+\[
+  \bigl|\bar v_T(\varphi,N)-\ell\bigr|<\varepsilon.
+\]
+In tal caso:
+\begin{itemize}
+  \item $\varphi$ è \emph{$\Delta$-vero} lungo $T$ se $\Freq_T(\varphi)=1$ (\leanid{Trajectory.DeltaTrue});
+  \item $\varphi$ è \emph{$\Delta$-falso} lungo $T$ se $\Freq_T(\varphi)=0$ (\leanid{Trajectory.DeltaFalse});
+  \item $\varphi$ è \emph{indeterminato} lungo $T$ se $0<\Freq_T(\varphi)<1$, oppure se il limite non esiste.
+\end{itemize}
+La $\Delta$-verità e la $\Delta$-falsità sono proprietà \emph{asintotiche}, non puntuali: non richiedono che $\varphi$ sia vero (o falso) in ogni modello della traiettoria, ma solo che la sua frequenza limite sia $1$ (o $0$).
+\end{definizione}
+
+\begin{definizione}[Stabilità definitiva e attrattore]
+\label{def:eventualmente-stabile}
+Diciamo che $\varphi$ è \emph{definitivamente stabile} con valore $b\in\mathbb{B}$ lungo $T$ se esiste $N_0\in\N$ tale che
+\[
+  \truthValue(\varphi,T_n)=
+  \begin{cases}
+    1 & \text{se } b=\texttt{true},\\
+    0 & \text{se } b=\texttt{false},
+  \end{cases}
+  \qquad\text{per ogni }n\ge N_0.
+\]
+Scriviamo $T.\mathrm{EventuallyStable}(\varphi,b)$. Un \emph{attrattore} per $\varphi$ lungo $T$ è un valore $a\in\mathbb{B}$ tale che
+\[
+  \Freq_T(\varphi)=
+  \begin{cases}
+    1 & \text{se } a=\texttt{true},\\
+    0 & \text{se } a=\texttt{false}.
+  \end{cases}
+\]
+In formule: $T.\mathrm{HasAttractor}(\varphi,a)$; e $\Delta\mathrm{True}$ è $T.\mathrm{HasAttractor}(\varphi,\texttt{true})$, $\Delta\mathrm{False}$ è $T.\mathrm{HasAttractor}(\varphi,\texttt{false})$.
+\end{definizione}
+
+\begin{intuizione}[Stabile non è uguale a $\Delta$-vero]
+\label{int:stabile-deltatrue}
+La stabilità definitiva è una proprietà \emph{puntuale a coda}: da un certo punto in poi il segnale è costante. La $\Delta$-verità è una proprietà \emph{di media}: il segnale può oscillare infinite volte e avere comunque media $1$? No: se il segnale è $0$ infinite volte, la media non può tendere a $1$ (ci sono almeno $N/2$ zeri? Non necessariamente: potrebbe avere zeri sempre più radi). In effetti, un segnale a valori $\{0,1\}$ può avere frequenza $1$ pur avendo infiniti zeri, purché gli zeri siano ``trascurabili'' (densità zero). Per esempio $v_n=0$ se $n$ è un quadrato perfetto, $1$ altrimenti: la frequenza è $1$, ma non è definitivamente vero. Dunque $\Delta$-vero non implica stabile; e $\Delta$-falso non implica definitivamente falso. La stabilità è una nozione più forte, e la useremo come strumento per dimostrare la $\Delta$-verità in casi particolari.
+\end{intuizione}
+
+\begin{teorema}[Stabilizzazione definitiva implica frequenza]
+\label{thm:eventually-stable}
+Sia $T$ una traiettoria, $\varphi$ un enunciato e $b\in\mathbb{B}$. Se $T$ è definitivamente stabile con valore $b$ lungo $T$, allora
+\[
+  \Freq_T(\varphi)=
+  \begin{cases}
+    1 & \text{se } b=\texttt{true},\\
+    0 & \text{se } b=\texttt{false}.
+  \end{cases}
+\]
+In particolare, $T.\mathrm{EventuallyStable}(\varphi,\texttt{true})\implies T.\Delta\mathrm{True}(\varphi)$ e $T.\mathrm{EventuallyStable}(\varphi,\texttt{false})\implies T.\Delta\mathrm{False}(\varphi)$.
+\end{teorema}
+
+\begin{proof}
+Sia $c=1$ se $b=\texttt{true}$, $c=0$ se $b=\texttt{false}$. Per ipotesi esiste $N_0$ con $v_n:= \truthValue(\varphi,T_n)=c$ per ogni $n\ge N_0$. Per $N\ge N_0$:
+\[
+  S_T(\varphi,N)
+  =\sum_{n=0}^{N_0-1}v_n+\sum_{n=N_0}^{N-1}c
+  =S_0+(N-N_0)c,
+\]
+dove $S_0=\sum_{n=0}^{N_0-1}v_n$ è una costante reale indipendente da $N$. Dividendo per $N$ (con $N\ge\max(N_0,1)$):
+\[
+  \bar v_T(\varphi,N)
+  =\frac{S_0+(N-N_0)c}{N}
+  =c+\frac{S_0-N_0c}{N}.
+\]
+Poniamo $C=S_0-N_0c\in\R$. Allora
+\[
+  \bigl|\bar v_T(\varphi,N)-c\bigr|=\frac{|C|}{N}.
+\]
+Dato $\varepsilon>0$, scegliamo $N_1$ con $|C|/N<\varepsilon$ per ogni $N\ge N_1$ (basta $N_1>|C|/\varepsilon$, se $C\neq0$; se $C=0$ va bene $N_1=0$). Allora per ogni $N\ge\max(N_0,1,N_1)$ si ha $|\bar v_T(\varphi,N)-c|<\varepsilon$. Dunque il limite è $c$.
+\end{proof}
+
+\begin{teorema}[Le medie di Cesàro preservano i limiti]
+\label{thm:cesaro}
+Sia $(x_n)_{n\in\N}$ una successione di numeri reali convergente a $L\in\R$. Allora
+\[
+  \lim_{N\to\infty}\frac{1}{N}\sum_{n=0}^{N-1}x_n=L.
+\]
+\end{teorema}
+
+\begin{proof}
+Fissiamo $\varepsilon>0$. Per definizione di convergenza, esiste $N_0\in\N$ tale che
+\[
+  |x_n-L|<\frac{\varepsilon}{2}\qquad\text{per ogni }n\ge N_0.
+\]
+Sia $C=\sum_{n=0}^{N_0-1}|x_n-L|$, una costante finita. Per $N>N_0$:
+\[
+  \left|\frac{1}{N}\sum_{n=0}^{N-1}x_n-L\right|
+  =\left|\frac{1}{N}\sum_{n=0}^{N-1}(x_n-L)\right|
+  \le\frac{1}{N}\sum_{n=0}^{N_0-1}|x_n-L|+\frac{1}{N}\sum_{n=N_0}^{N-1}|x_n-L|.
+\]
+Il primo termine è $C/N$. Il secondo è minore di $\frac{1}{N}\cdot N\cdot\frac{\varepsilon}{2}=\frac{\varepsilon}{2}$. Scegliamo $N_1$ tale che $C/N<\varepsilon/2$ per ogni $N\ge N_1$. Allora per $N\ge\max(N_0+1,N_1)$,
+\[
+  \left|\frac{1}{N}\sum_{n=0}^{N-1}x_n-L\right|
+  <\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
+\]
+Dunque la media di Cesàro converge a $L$.
+\end{proof}
+
+\begin{intuizione}[Il converso è falso: l'oscillazione può avere media]
+\label{int:converso-falso}
+Il teorema~\ref{thm:cesaro} dice che la convergenza puntuale implica la convergenza delle medie di Cesàro. Il converso non vale: la successione
+\[
+  x_n=(-1)^n
+\]
+non converge, ma la sua media di Cesàro converge a $0$ (le somme parziali sono $1$ o $0$, diviso $N$ tende a $0$). Per le successioni a valori in $\{0,1\}$ questo significa che un enunciato può non stabilizzarsi mai (vero, falso, vero, falso, \dots) e avere comunque una frequenza asintotica ben definita, per esempio $1/2$. È esattamente il fenomeno che la $\Delta$-Logica vuole catturare: la frequenza è una nozione \emph{più debole} della convergenza puntuale, ma \emph{più ricca} della semplice verità puntuale.
+\end{intuizione}
+
+\begin{esempio}[La successione alternante $0,1,0,1,\dots$]
+\label{es:alternante}
+Sia $v_n=1$ se $n$ è pari e $v_n=0$ se $n$ è dispari (oppure il contrario; il conto è lo stesso). Calcoliamo la somma parziale:
+\[
+  S_N=\sum_{n=0}^{N-1}v_n=
+  \begin{cases}
+    N/2 & \text{se } N \text{ è pari},\\
+    (N+1)/2 & \text{se } N \text{ è dispari}.
+  \end{cases}
+\]
+In ogni caso, $\lfloor N/2\rfloor\le S_N\le \lceil N/2\rceil$, dunque
+\[
+  \frac{\lfloor N/2\rfloor}{N}\le \frac{S_N}{N}\le \frac{\lceil N/2\rceil}{N}.
+\]
+Per $N$ pari la frazione è $1/2$; per $N$ dispari è $(N+1)/(2N)=1/2+1/(2N)$. In entrambi i casi il limite è $1/2$. Quindi $\Freq_T(\varphi)=1/2$: l'enunciato è indeterminato, e il segnale oscilla senza stabilizzarsi.
+\end{esempio}
+
+\begin{teorema}[Frequenza $0$ non significa falso definitivamente]
+\label{thm:sparse}
+Esiste una successione $v:\N\to\{0,1\}$ con $\lim_{N\to\infty}\frac{1}{N}\sum_{n<N}v_n=0$ ma tale che $v_n=1$ per infiniti $n$.
+\end{teorema}
+
+\begin{proof}
+Sia $v_n=1$ se $n=2^k$ per qualche $k\in\N$, e $v_n=0$ altrimenti. I numeri $1$ sono infiniti (uno per ogni $k$). Contiamo quanti $1$ ci sono tra $0$ e $N-1$: se $2^k<N$, allora $k<\log_2 N$, dunque il numero di tali $k$ è al più $\lfloor\log_2 N\rfloor+1$. Pertanto
+\[
+  0\le\frac{1}{N}\sum_{n=0}^{N-1}v_n\le\frac{\lfloor\log_2 N\rfloor+1}{N}\xrightarrow[N\to\infty]{}0,
+\]
+poiché il logaritmo cresce più lentamente di qualsiasi potenza lineare (si può verificare con la disuguaglianza $2^m\ge m$ per ogni $m$, che dà $\log_2 N\le N$; anzi $\log_2 N/N\to0$). Quindi la frequenza è $0$, ma $v_{2^k}=1$ per ogni $k$: l'enunciato non è definitivamente falso.
+\end{proof}
+
+\begin{intuizione}[Che cosa misura la frequenza]
+\label{int:cosa-misura-frequenza}
+La frequenza misura la \emph{densità asintotica} degli $1$ nel segnale. Un insieme di indici può essere infinito e avere densità zero (i quadrati, le potenze di $2$, i numeri primi: $\pi(N)/N\to0$ per il teorema dei numeri primi, ma basta il fatto elementare che i primi $>2$ sono dispari, quindi $\pi(N)\le N/2+1$). In $\Delta$-Logica, un enunciato può essere $\Delta$-falso pur essendo vero infinite volte. Questo è il motivo per cui la $\Delta$-falsità è una nozione genuinamente asintotica e non una semplice negazione puntuale.
+\end{intuizione}
+
+\subsection{Classificazione qualitativa: robusto, inibito, fragile, emergente}
+
+Oltre alla frequenza, interessa la \emph{forma} del segnale. Particolarmente importanti sono i segnali che cambiano una volta sola, passando da vero a falso o viceversa.
+
+\begin{definizione}[Forme del segnale]
+\label{def:forme-segnale}
+Sia $\evalBool$ un valutatore booleano, $T:\N\to M$ una traiettoria e $\varphi$ un enunciato. Diciamo che $\varphi$ è:
+\begin{itemize}
+  \item \emph{robusto} lungo $T$ (\leanid{RobustAlong}) se $\evalBool(T_n,\varphi)=\texttt{true}$ per ogni $n\in\N$;
+  \item \emph{inibito} lungo $T$ (\leanid{InhibitedAlong}) se $\evalBool(T_n,\varphi)=\texttt{false}$ per ogni $n\in\N$;
+  \item \emph{fragile} lungo $T$ (\leanid{FragileAlongStep}) se esiste $N\in\N$ tale che
+  \[
+    \evalBool(T_n,\varphi)=\texttt{true}\quad(n<N),
+    \qquad
+    \evalBool(T_n,\varphi)=\texttt{false}\quad(n\ge N);
+  \]
+  \item \emph{emergente} lungo $T$ (\leanid{EmergentAlongStep}) se esiste $N\in\N$ tale che
+  \[
+    \evalBool(T_n,\varphi)=\texttt{false}\quad(n<N),
+    \qquad
+    \evalBool(T_n,\varphi)=\texttt{true}\quad(n\ge N).
+  \]
+\end{itemize}
+\end{definizione}
+
+\begin{teorema}[Le forme hanno conseguenze naturali]
+\label{thm:forme-conseguenze}
+Valgono:
+\begin{enumerate}[label=(\alph*)]
+  \item se $\varphi$ è robusto lungo $T$, allora $\evalReal(\evalBool,T_n,\varphi)=1$ per ogni $n$;
+  \item se $\varphi$ è inibito lungo $T$, allora $\evalReal(\evalBool,T_n,\varphi)=0$ per ogni $n$;
+  \item se $\varphi$ è fragile lungo $T$, allora esiste $N$ con $\evalBool(T_n,\varphi)=\texttt{false}$ per ogni $n\ge N$;
+  \item se $\varphi$ è emergente lungo $T$, allora esiste $N$ con $\evalBool(T_n,\varphi)=\texttt{true}$ per ogni $n\ge N$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) Se $\evalBool(T_n,\varphi)=\texttt{true}$, per definizione di $\evalReal$ il valore è $1$. (b) Analogamente, se $\evalBool=\texttt{false}$ il valore è $0$. (c) e (d) sono la clausola ``per $n\ge N$'' della definizione. Ogni passaggio è immediato; il contenuto del teorema è la traduzione tra linguaggio booleano e linguaggio reale.
+\end{proof}
+
+\begin{teorema}[Fragile ed emergente si escludono]
+\label{thm:fragile-emergente}
+Non esistono una traiettoria $T$, un enunciato $\varphi$ e un valutatore booleano $\evalBool$ tali che $\varphi$ sia simultaneamente fragile ed emergente lungo $T$ rispetto a $\evalBool$.
+\end{teorema}
+
+\begin{proof}
+Supponiamo per assurdo che $\varphi$ sia fragile con soglia $N_1$ ed emergente con soglia $N_2$. Sia $k=\max(N_1,N_2)$. Poiché $k\ge N_1$, la fragilità dà $\evalBool(T_k,\varphi)=\texttt{false}$; poiché $k\ge N_2$, l'emergenza dà $\evalBool(T_k,\varphi)=\texttt{true}$. Ma $\texttt{false}\neq\texttt{true}$, contraddizione.
+\end{proof}
+
+\begin{intuizione}[Una formula, cinque destini]
+\label{int:cinque-destini}
+Lungo una traiettoria, un enunciato può: restare sempre vero (robusto), restare sempre falso (inibito), passare da vero a falso una volta per tutte (fragile), passare da falso a vero una volta per tutte (emergente), oppure oscillare indefinitamente (come la parità). Queste cinque categorie non esauriscono tutti i comportamenti possibili (ci sono anche segnali che si stabilizzano dopo un numero finito di oscillazioni, o che hanno frequenza intermedia senza periodicità), ma sono il vocabolario di base. La fragilità di $\CH$ di cui si parla nel titolo del volume è una fragilità \emph{asintotica}, non necessariamente una fragilità a soglia: il Capitolo~6 mostrerà che $\CH$ ha frequenza $0$ quasi ovunque, il che è più debole del ``vero fino a $N$, falso dopo $N$'' ma sufficiente per la conclusione dinamica.
+\end{intuizione}
+
+\begin{leanboxlong}[Valutazione dinamica in \texorpdfstring{\texttt{DeltaLogicBase.lean}}{DeltaLogicBase.lean}]
+\label{lean:valutazione}
+Le definizioni di questa sezione corrispondono alle seguenti dichiarazioni in \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public noncomputable def truthValue {Model : Type u} (phi : Sentence Model) (M : Model) : Real :=
+  by classical exact if M |= phi then (1 : Real) else (0 : Real)
+
+public structure Trajectory (Model : Type u) [MetaMultiverse Model] where
+  model : Nat -> Model
+  step_valid : forall n : Nat, IsGenericExtension (model n) (model (n + 1))
+
+public noncomputable def partialSum (T : Trajectory Model) (phi : Sentence Model) (N : Nat) : Real :=
+  Finset.sum (Finset.range N) (fun n => truthValue phi (T n))
+
+public noncomputable def partialFrequency (T : Trajectory Model) (phi : Sentence Model) (N : Nat) : Real :=
+  (1 / (N : Real)) * T.partialSum phi N
+
+public def HasFrequency (T : Trajectory Model) (phi : Sentence Model) (l : Real) : Prop :=
+  Filter.Tendsto (fun N => T.partialFrequency phi N) Filter.atTop (nhds l)
+
+public def DeltaTrue (T : Trajectory Model) (phi : Sentence Model) : Prop :=
+  T.HasAttractor phi true
+
+public def DeltaFalse (T : Trajectory Model) (phi : Sentence Model) : Prop :=
+  T.HasAttractor phi false
+\end{lstlisting}
+e, nel namespace \texttt{ConcreteDeltaStep3},
+\begin{lstlisting}
+noncomputable def evalReal (evalBool : Model -> Sentence -> Bool) (M : Model) (phi : Sentence) : Real :=
+  if evalBool M phi then 1 else 0
+\end{lstlisting}
+Il teorema~\ref{thm:eventually-stable} corrisponde a \leanid{Trajectory.EventuallyStable.hasFrequency}; il teorema~\ref{thm:fragile-emergente} a \leanid{ConcreteDeltaStep3.not_fragile_and_emergent}. I nomi completi includono il namespace \leanid{DeltaLogic} (per le dichiarazioni di \leanfile{DeltaLogicBase.lean}) e \leanid{ConcreteDeltaStep3} (per \leanid{evalReal} e le forme del segnale).
+\end{leanboxlong}
+% ------------------------------------------------------------
+\section{La gerarchia delle strutture di Multiverso}
+\label{sec:gerarchia}
+
+\subsection{Perché costruire una gerarchia a strati}
+
+Abbiamo definito una traiettoria come una successione di modelli collegati da estensioni generiche. Per fare matematica, però, non basta dire che i modelli sono ``universi insiemistici'': bisogna decidere \emph{quali proprietà} della relazione di estensione si usano in ogni teorema. Il mondo del forcing è ricco di proprietà: riflessività, transitività, esistenza di modelli, aggiunta di reali, codifica in uno spazio simbolico, invarianza per shift, iniettività della codifica, esistenza di una misura invariante, ergodicità, mixing. Se mettessimo tutte queste proprietà in un'unica definizione, ogni teorema assumerebbe ipotesi che non usa, e i modelli concreti dovrebbero soddisfare tutte le proprietà contemporaneamente. La $\Delta$-Logica sceglie invece una \emph{gerarchia a strati}: ogni strato aggiunge una sola proprietà, e ogni teorema dichiara esattamente lo strato di cui ha bisogno.
+
+\begin{intuizione}[L'edificio a strati]
+\label{int:edificio-strati}
+Pensa a un edificio costruito in più fasi. Le fondamenta sono i modelli e la relazione di estensione (livello \leanid{MetaMultiverse}). Poi si aggiungono i muri portanti della transitività (livello \leanid{MetaMultiverseTrans}). Poi l'impianto elettrico della codifica simbolica (livello \leanid{SymbolicMultiverse}). Poi il sistema di sicurezza dell'iniettività (livello \leanid{FaithfulSymbolicMultiverse}). Infine, in capitoli successivi, si aggiungono il riscaldamento della misura invariante (livello \leanid{ErgodicMultiverse}) e il termostato del teorema di Birkhoff (livello \leanid{BirkhoffMultiverse}). Ogni piano funziona solo se quelli sotto sono stabili; ogni teorema abita al piano che gli serve, senza pretendere che l'edificio sia completo.
+\end{intuizione}
+
+\begin{intuizione}[Perché non un'unica classe]
+\label{int:non-unica-classe}
+In Lean, una \emph{classe} è un tipo di struttura i cui campi vengono inferiti automaticamente come istanze. Se definissimo un'unica classe ``MultiversoTotale'' con dieci campi, ogni volta che vogliamo enunciare un lemma elementare dovremmo chiedere al lettore (e a Lean) di fornire tutti e dieci i campi, anche quelli che non servono. Peggio: molti modelli concreti (come il modello giocattolo $\N$ con la misura di Dirac) soddisfano le proprietà di base ma non tutte quelle avanzate; non potremmo nemmeno parlare di loro come ``multiversi''. La gerarchia risolve il problema: \leanid{MetaMultiverse} è il livello minimo, e ogni estensione aggiunge un campo. Un teorema che usa solo la riflessività prende \leanid{[MetaMultiverse Model]}; un teorema che usa la transitività prende \leanid{[MetaMultiverseTrans Model]}; un teorema che usa la codifica prende \leanid{[SymbolicMultiverse Model]}; e così via. Questo è il principio di \emph{ipotesi minime}: ogni risultato dichiara esattamente ciò che assume.
+\end{intuizione}
+
+\subsection{Il livello base: \texorpdfstring{\texttt{MetaMultiverse}}{MetaMultiverse}}
+
+\begin{definizione}[MetaMultiverse]
+\label{def:metamultiverse}
+Un \emph{meta-multiverso} su un tipo $M$ è una struttura con i seguenti campi:
+\begin{enumerate}[label=(\roman*)]
+  \item \leanid{nonempty_model} : $\mathrm{Nonempty}\ M$, cioè esiste almeno un modello in $M$;
+  \item \leanid{IsGenericExtension} : $M\to M\to\mathrm{Prop}$, una relazione binaria che scriviamo $M\sqsubseteq N$;
+  \item \leanid{ext_refl} : $\forall M,\ M\sqsubseteq M$ (riflessività).
+\end{enumerate}
+\end{definizione}
+
+Spieghiamo ogni campo.
+
+\medskip
+\noindent\textbf{\leanid{nonempty_model}.} È un'ipotesi di non vuotezza: il tipo dei modelli non è vuoto. In Lean, un tipo può essere vuoto; se lo fosse, ogni enunciato universale $\forall M,\ \psi(M)$ sarebbe vero per vacuità, e la teoria perderebbe contenuto. Il campo garantisce che possiamo scegliere almeno un modello. Non è una dimostrazione di coerenza di $\ZFC$: è solo un'assunzione meta-teorica che il tipo $M$ sia abitato. Nel commento del codice si legge ``esiste almeno un modello transitivo numerabile'', ma il campo formale è semplicemente \leanid{Nonempty Model}; l'interpretazione insiemistica è fornita dal lettore, non dal tipo.
+
+\medskip
+\noindent\textbf{\leanid{IsGenericExtension}.} È la relazione di estensione generica $M\sqsubseteq N$. L'interpretazione intuitiva è: $N$ si ottiene da $M$ aggiungendo un filtro generico $G$ per un forzante $\mathbb{P}\in M$, cioè $N=M[G]$. La relazione è un parametro della struttura: il framework non fissa \emph{quale} forcing si usi a ogni passo. Questo è deliberato: la $\Delta$-Logica vuole valere per qualunque nozione di estensione generica che soddisfi gli assiomi dichiarati.
+
+\medskip
+\noindent\textbf{\leanid{ext_refl}.} La riflessività dice che $M\sqsubseteq M$: ogni modello è estensione generica di sé stesso. In termini di forcing, è il caso del forzante banale (il filtro generico è $\{\mathbf{1}\}$) oppure $M=M[\emptyset]$. La riflessività serve per trattare i casi base delle induzioni (per esempio $T_m\sqsubseteq T_m$) e per definire la nozione di traiettoria senza dover escludere il primo passo.
+
+\begin{leanbox}[\leanid{MetaMultiverse} in Lean~4]
+\label{lean:metamultiverse}
+La dichiarazione esatta, in \leanfile{DeltaLog/DeltaLogicBase.lean}, è:
+\begin{lstlisting}
+public class MetaMultiverse (Model : Type u) where
+  nonempty_model : Nonempty Model
+  IsGenericExtension : Model -> Model -> Prop
+  ext_refl : forall M, IsGenericExtension M M
+
+export MetaMultiverse (IsGenericExtension)
+\end{lstlisting}
+Si noti che \leanid{MetaMultiverse} \emph{non} contiene \leanid{ext_trans}. La transitività non è un assioma della definizione: è una proprietà del forcing (il forcing prodotto) che aggiungiamo solo quando serve, nella classe \leanid{MetaMultiverseTrans}. Questa è una scelta di ingegneria delle prove: un teorema che non usa la transitività non deve assumerla.
+\end{leanbox}
+
+\begin{esempio}[Un primo meta-multiverso: i naturali con $\le$]
+\label{es:metanat}
+Sul tipo $M=\N$, possiamo definire:
+\[
+  \mathrm{IsGenericExtension}(m,n)\iff m\le n.
+\]
+Allora:
+\begin{itemize}
+  \item \leanid{nonempty_model}: $0\in\N$;
+  \item \leanid{ext_refl}: $m\le m$ per ogni $m$;
+  \item \leanid{IsGenericExtension} è la relazione $\le$.
+\end{itemize}
+Questo è il meta-multiverso \leanid{instMetaNat}. Non pretende di essere un modello di $\ZFC$: è un giocattolo didattico in cui l'ordine dei numeri naturali simula l'ordine delle estensioni. La sua importanza è che tutti i conti si possono fare a mano, e che il modello può essere arricchito fino a diventare un esempio di \leanid{ErgodicMultiverse} (vedi \S\ref{es:instErgodicNat}).
+\end{esempio}
+
+\subsection{Traiettorie e transitività: \texorpdfstring{\texttt{MetaMultiverseTrans}}{MetaMultiverseTrans}}
+
+\begin{definizione}[Traiettoria: definizione formale]
+\label{def:traiettoria-formale}
+Sia $[ \MetaMultiverse\ M ]$. Una \emph{traiettoria} è una struttura con:
+\begin{enumerate}[label=(\roman*)]
+  \item una successione $T_{\bullet}:\N\to M$, scritta $n\mapsto T_n$;
+  \item una prova del fatto che per ogni $n\in\N$, $T_n\sqsubseteq T_{n+1}$.
+\end{enumerate}
+In Lean: \leanid{Trajectory Model}, con campi $\mathrm{model} : \N \to \mathrm{Model}$ e $\mathrm{step\_valid} : \forall n,\ \mathrm{IsGenericExtension}\ (\mathrm{model}\ n)\ (\mathrm{model}\ (n+1))$.
+\end{definizione}
+
+\begin{intuizione}[Perché una traiettoria non è solo una successione]
+\label{int:perche-traiettoria}
+Una successione arbitraria di modelli non è una traiettoria: deve rispettare la relazione di estensione a ogni passo. La condizione \leanid{step_valid} è ciò che rende la successione un \emph{cammino} nel grafo delle estensioni generiche. Senza di essa, potremmo saltare da un modello all'altro senza alcun legame, e la frequenza asintotica non direbbe nulla sulla dinamica del forcing. La traiettoria è un oggetto \emph{coerente}: ogni fotogramma è collegato al successivo da un'estensione generica.
+\end{intuizione}
+
+\begin{definizione}[MetaMultiverseTrans]
+\label{def:metamultiversetrans}
+Un \emph{meta-multiverso transitivo} è una struttura che estende \leanid{MetaMultiverse} con il campo
+\[
+  \leanid{ext_trans} : \forall \{M,N,P\},\ M\sqsubseteq N\ \to\ N\sqsubseteq P\ \to\ M\sqsubseteq P.
+\]
+\end{definizione}
+
+\begin{intuizione}[Perché la transitività è un teorema del forcing]
+\label{int:trans-forcing}
+Nel forcing, se $N=M[G]$ e $P=N[H]$, allora $P$ è un'estensione generica di $M$: basta prendere il forcing prodotto $\mathbb{P}\times\mathbb{Q}$ e il filtro $G\times H$ (opportunamente genericizzato). Quindi la transitività è una proprietà naturale della relazione di estensione generica. Nel framework formale, però, non vogliamo assumerla nella definizione di base, perché alcuni modelli giocattolo potrebbero non soddisfarla; la aggiungiamo come classe separata.
+\end{intuizione}
+
+\begin{teorema}[Raggiungibilità transitiva lungo una traiettoria]
+\label{thm:ext-of-le}
+Sia $[ \MetaMultiverseTrans\ M ]$ e sia $T$ una traiettoria. Per ogni $m,n\in\N$ con $m\le n$,
+\[
+  T_m\sqsubseteq T_n.
+\]
+\end{teorema}
+
+\begin{proof}
+Dimostriamo per induzione su $n$ la seguente affermazione: per ogni $m\le n$, $T_m\sqsubseteq T_n$.
+
+\emph{Base $n=0$.} Se $m\le0$, allora $m=0$; dunque $T_m=T_0\sqsubseteq T_0$ per riflessività (\leanid{ext_refl}).
+
+\emph{Passo $n\to n+1$.} Sia $m\le n+1$. Due casi:
+\begin{itemize}
+  \item se $m\le n$, per ipotesi induttiva $T_m\sqsubseteq T_n$; inoltre $T_n\sqsubseteq T_{n+1}$ per \leanid{step_valid}; applicando \leanid{ext_trans} otteniamo $T_m\sqsubseteq T_{n+1}$;
+  \item se $m=n+1$, allora $T_m=T_{n+1}\sqsubseteq T_{n+1}$ per riflessività.
+\end{itemize}
+In entrambi i casi l'affermazione vale per $n+1$. Per induzione, vale per ogni $n$.
+\end{proof}
+
+\begin{corollario}[Monotonia lungo traiettorie]
+\label{cor:mono-along}
+Sia $[ \MetaMultiverseTrans\ M ]$, sia $T$ una traiettoria e sia $f:M\to\alpha$ una funzione a valori in un preordine $\alpha$ tale che
+\[
+  \forall M,N,\ M\sqsubseteq N\implies f(M)\le f(N).
+\]
+Allora per ogni $m\le n$,
+\[
+  f(T_m)\le f(T_n).
+\]
+\end{corollario}
+
+\begin{proof}
+Per il teorema~\ref{thm:ext-of-le}, $T_m\sqsubseteq T_n$; applicando l'ipotesi di monotonia di $f$ si conclude.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{ext_of_le} e \leanid{mono_along_of_ext}]
+\label{lean:ext-of-le}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public class MetaMultiverseTrans (Model : Type u) extends MetaMultiverse Model where
+  ext_trans : forall {M N P : Model},
+    IsGenericExtension M N -> IsGenericExtension N P -> IsGenericExtension M P
+
+lemma ext_of_le (T : Trajectory Model) {m n : Nat} (h : m <= n) :
+    IsGenericExtension (T m) (T n) := by
+  induction n with
+  | zero => ...
+  | succ k ih => ...
+
+theorem mono_along_of_ext {alpha : Type*} [Preorder alpha]
+    (f : Model -> alpha) (hf : forall {M N : Model}, IsGenericExtension M N -> f M <= f N)
+    (T : Trajectory Model) {m n : Nat} (h : m <= n) : f (T m) <= f (T n) :=
+  hf (ext_of_le T h)
+\end{lstlisting}
+Il lemma \leanid{ext_of_le} è la versione ``forte'' di \leanid{reachable_of_le}: dà direttamente $T_m\sqsubseteq T_n$ invece del solo \leanid{ReflTransGen}. È questa la forma che serve per comporre le estensioni e dedurre la monotonia della complessità (Capitolo~3).
+\end{leanboxlong}
+
+\subsection{Il livello simbolico: \texorpdfstring{\texttt{SymbolicMultiverse}}{SymbolicMultiverse}}
+
+Il livello successivo aggiunge due cose: la relazione \leanid{AddsReal}, che distingue le estensioni che aggiungono almeno un reale, e una \emph{codifica simbolica} delle traiettorie nello spazio di Baire $\Sigma^\omega=\N^\N$.
+
+\begin{definizione}[AddsReal]
+\label{def:addsreal}
+In un multiverso simbolico, \leanid{AddsReal} è una relazione binaria su $M$:
+\[
+  \leanid{AddsReal}\ M\ N
+  \quad\text{``$N$ aggiunge almeno un reale a $M$''.}
+\]
+Il campo \leanid{addsReal_imp_ext} impone che ogni aggiunta di reale sia un'estensione generica:
+\[
+  \leanid{AddsReal}\ M\ N\implies M\sqsubseteq N.
+\]
+\end{definizione}
+
+\begin{intuizione}[Perché distinguere ``aggiunge un reale'' da ``è un'estensione'']
+\label{int:addsreal}
+Non ogni estensione generica aggiunge un reale. Il forzante banale non aggiunge nulla; un forzante countably closed (per esempio l'aggiunta di un sottoinsieme di $\omega_1$ con condizioni numerabili) non aggiunge nuovi sottoinsiemi di $\omega$. In $\ZFC$, l'affermazione ``$N$ aggiunge almeno un reale a $M$'' significa che esiste un $x\subseteq\omega$ con $x\in N\setminus M$. Il framework non formalizza questa definizione interna; la codifica come relazione astratta \leanid{AddsReal} è sufficiente per enunciare i teoremi che usano la crescita stretta della complessità (Capitolo~3). Nel modello giocattolo $\N$, \leanid{AddsReal} sarà la disuguaglianza stretta $m<n$: passare da $m$ a $n>m$ aggiunge ``almeno un'unità di reale''.
+\end{intuizione}
+
+\begin{definizione}[Spazio di Baire e shift]
+\label{def:bairespace}
+Lo \emph{spazio di Baire} è
+\[
+  \Sigma^\omega = \N^\N = \{s:\N\to\N\},
+\]
+dotato della topologia prodotto (ogni fattore $\N$ ha la topologia discreta). Lo \emph{shift unilatero} è
+\[
+  \baireShift(s)(n)=s(n+1).
+\]
+Una \emph{successione costante} è un elemento della forma $\bar a(n)=a$ per ogni $n$.
+\end{definizione}
+
+\begin{intuizione}[Che cosa rappresenta un punto di $\Sigma^\omega$]
+\label{int:baire}
+Un punto $s\in\Sigma^\omega$ è una successione infinita di numeri naturali, cioè una ``sequenza di simboli'' presi dall'alfabeto $\N$. Lo shift $\sigma$ butta via il primo simbolo: $\sigma(s_0,s_1,s_2,\dots)=(s_1,s_2,s_3,\dots)$. Nella codifica delle traiettorie, $s$ sarà il codice di una traiettoria: $s(n)$ è un'etichetta del passo $n$, e $\sigma$ corrisponde a dimenticare il modello di terra $M_0$ e ripartire da $M_1$. La topologia prodotto è quella che rende continue le operazioni di ``leggere una coordinata'': due successioni sono vicine se coincidono su un numero finito di coordinate iniziali. È la topologia giusta per parlare di limiti e di insiemi chiusi di codici.
+\end{intuizione}
+
+\begin{proposizione}[Continuità dello shift]
+\label{prop:shift-continuo}
+La mappa $\baireShift:\Sigma^\omega\to\Sigma^\omega$ è continua.
+\end{proposizione}
+
+\begin{proof}
+La topologia prodotto su $\N^\N$ è generata dagli aperti cilindrici
+\[
+  [\tau]=\{s\in\Sigma^\omega : s\restriction k=\tau\},
+\]
+dove $k\in\N$ e $\tau:k\to\N$ è una funzione finita. Per un cilindro di questo tipo,
+\[
+  \baireShift^{-1}([\tau])
+  =\{s : \baireShift(s)\restriction k=\tau\}
+  =\{s : s(n+1)=\tau(n)\ \text{per }n<k\}
+  =[\tau'],
+\]
+dove $\tau'$ è la funzione finita su $\{1,\dots,k\}$ definita da $\tau'(n+1)=\tau(n)$ (con valore arbitrario in $0$). Dunque la preimmagine di ogni aperto di base è un aperto di base; per la definizione di topologia prodotto, $\baireShift$ è continua.
+\end{proof}
+
+\begin{leanboxlong}[Continuità di \leanid{baireShift}]
+\label{lean:baire}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public abbrev Alphabet := Nat
+public abbrev BaireSpace := Nat -> Alphabet
+
+@[expose] public def baireShift (s : BaireSpace) : BaireSpace :=
+  fun n => s (n + 1)
+
+public theorem baireShift_const (a : Alphabet) :
+    baireShift (fun _ : Nat => a) = fun _ : Nat => a := by
+  funext n
+  rfl
+
+public theorem continuous_baireShift : Continuous baireShift := by
+  refine continuous_pi fun i => ?_
+  exact continuous_apply (i + 1)
+\end{lstlisting}
+La dimostrazione di \leanid{continuous_baireShift} è un esempio di come Lean gestisce la topologia prodotto: \leanid{continuous_pi} riduce la continuità di una mappa a valori in un prodotto alla continuità delle componenti, e \leanid{continuous_apply (i+1)} è la continuità della proiezione sulla coordinata $i+1$.
+\end{leanboxlong}
+
+\begin{intuizione}[Attenzione alla compattezza]
+\label{int:compattezza}
+Lo spazio $\N^\N$ è \emph{non} compatto e \emph{non} localmente compatto: l'alfabeto $\N$ con la topologia discreta non è compatto, e un prodotto infinito di spazi non compatti non è compatto. Questo è un punto importante: un sottoinsieme chiuso di $\N^\N$ non è automaticamente compatto. Se invece l'alfabeto è finito, per esempio $\{0,1\}$, allora $\{0,1\}^\N$ è compatto per il teorema di Tychonoff (o perché è omeomorfo all'insieme di Cantor). Il modello di Bernoulli del Capitolo~8 vive in $\{0,1\}^\N\subset\N^\N$ e sfrutta proprio questa compattezza. Nel Capitolo~2 vedremo la topologia in dettaglio; qui basti ricordare che ``chiuso'' non significa ``compatto'' in $\Sigma^\omega$.
+\end{intuizione}
+
+\begin{definizione}[SymbolicMultiverse]
+\label{def:symbolicmultiverse}
+Un \emph{multiverso simbolico} su $M$ è una struttura che estende \leanid{MetaMultiverse} con:
+\begin{enumerate}[label=(\roman*)]
+  \item \leanid{AddsReal} : $M\to M\to\mathrm{Prop}$;
+  \item \leanid{addsReal_imp_ext} : $\forall \{M,N\},\ \leanid{AddsReal}\ M\ N\implies M\sqsubseteq N$;
+  \item uno spazio ammissibile $\Sscr=\leanid{AdmissibleSpace}\subseteq\Sigma^\omega$;
+  \item \leanid{isClosed_admissible} : $\Sscr$ è chiuso;
+  \item \leanid{shift_invariant} : $\forall s\in\Sscr,\ \baireShift(s)\in\Sscr$;
+  \item una mappa di codifica $\leanid{encode}:\leanid{Trajectory}\ M\to\Sigma^\omega$;
+  \item \leanid{encode_mem} : $\forall T,\ \leanid{encode}(T)\in\Sscr$;
+  \item \leanid{encode_shift} : $\forall T,\ \leanid{encode}(T^{\mathrm{shift}})=\baireShift(\leanid{encode}(T))$.
+\end{enumerate}
+\end{definizione}
+
+Spieghiamo i campi.
+
+\medskip
+\noindent\textbf{\leanid{AddsReal} e \leanid{addsReal_imp_ext}.} La relazione \leanid{AddsReal} isola i passi che aggiungono almeno un reale. L'implicazione \leanid{addsReal_imp_ext} dice che questi passi sono estensioni generiche: non si può ``aggiungere un reale'' con un'operazione che non sia un forcing. Nel modello $\N$, \leanid{AddsReal} sarà $m<n$, mentre $M\sqsubseteq N$ sarà $m\le n$; quindi un passo che aggiunge un reale è un passo strettamente crescente.
+
+\medskip
+\noindent\textbf{\leanid{AdmissibleSpace}.} È l'insieme dei codici ammissibili: i punti di $\Sigma^\omega$ che possono essere la codifica di una traiettoria. La condizione di chiusura serve per la topologia (limiti di codici ammissibili sono ammissibili) e per la compattezza nel caso di alfabeto finito; l'invarianza per shift dice che il codice di una traiettoria shiftata è ancora ammissibile.
+
+\medskip
+\noindent\textbf{\leanid{encode}, \leanid{encode_mem}, \leanid{encode_shift}.} La codifica mappa ogni traiettoria astratta in una successione di numeri naturali. La condizione \leanid{encode_mem} dice che l'immagine della codifica è contenuta in $\Sscr$; \leanid{encode_shift} dice che la codifica commuta con lo shift: il codice della traiettoria shiftata è lo shift del codice. Quest'ultima è la condizione che permette di trasferire la dinamica dello shift da $\Sigma^\omega$ alle traiettorie.
+
+\begin{teorema}[Iterazione dello shift]
+\label{thm:iterate-shift}
+Sia $[ \SymbolicMultiverse\ M ]$, $T$ una traiettoria e $k\in\N$. Allora:
+\begin{enumerate}[label=(\alph*)]
+  \item $\leanid{encode}(T^{\mathrm{shift}^k})=\baireShift^k(\leanid{encode}(T))$;
+  \item se $s\in\Sscr$, allora $\baireShift^k(s)\in\Sscr$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) Per induzione su $k$. Per $k=0$, $T^{\mathrm{shift}^0}=T$ e $\baireShift^0=\mathrm{id}$, dunque l'uguaglianza è banale. Per $k+1$:
+\begin{align*}
+  \leanid{encode}(T^{\mathrm{shift}^{k+1}})
+  &=\leanid{encode}((T^{\mathrm{shift}^k})^{\mathrm{shift}})
+  =\baireShift(\leanid{encode}(T^{\mathrm{shift}^k}))\\
+  &=\baireShift(\baireShift^k(\leanid{encode}(T)))
+  =\baireShift^{k+1}(\leanid{encode}(T)),
+\end{align*}
+dove la seconda uguaglianza usa \leanid{encode_shift} e la terza l'ipotesi induttiva.
+
+(b) Per induzione su $k$. Per $k=0$ è l'ipotesi $s\in\Sscr$. Per $k+1$, se $s\in\Sscr$, allora $\baireShift(s)\in\Sscr$ per \leanid{shift_invariant}; applicando l'ipotesi induttiva a $\baireShift(s)$ si ottiene $\baireShift^k(\baireShift(s))=\baireShift^{k+1}(s)\in\Sscr$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{iterate_shift_mem} e \leanid{encode_iterate_shift}]
+\label{lean:iterate-shift}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{SymbolicMultiverse}:
+\begin{lstlisting}
+lemma iterate_shift_mem {s : BaireSpace}
+    (hs : AdmissibleSpace (Model := Model) s) :
+    forall k : Nat, AdmissibleSpace (Model := Model) ((baireShift^[k]) s) := by
+  intro k
+  induction k with
+  | zero => exact hs
+  | succ n ih =>
+    rw [Function.iterate_succ_apply']
+    exact shift_invariant ih
+
+lemma encode_iterate_shift (T : Trajectory Model) :
+    forall k : Nat, encode (Trajectory.shift^[k] T) = (baireShift^[k]) (encode T) := by
+  ...
+\end{lstlisting}
+Queste due lemmi sono il ponte tra la dinamica astratta delle traiettorie e la dinamica concreta dello shift su $\Sigma^\omega$.
+\end{leanboxlong}
+
+\subsection{La fedeltà della codifica: \texorpdfstring{\texttt{FaithfulSymbolicMultiverse}}{FaithfulSymbolicMultiverse}}
+
+\begin{definizione}[Multiverso simbolico fedele]
+\label{def:faithful}
+Un multiverso simbolico è \emph{fedele} se la codifica è iniettiva:
+\[
+  \leanid{encode_inj}:\forall T_1,T_2,\ \leanid{encode}(T_1)=\leanid{encode}(T_2)\implies T_1=T_2.
+\]
+In Lean: \leanid{FaithfulSymbolicMultiverse extends SymbolicMultiverse} con il campo \leanid{encode_inj : Function.Injective encode}.
+\end{definizione}
+
+\begin{proposizione}[Conseguenze immediate]
+\label{prop:faithful}
+Sia $[ \FaithfulSymbolicMultiverse\ M ]$. Allora:
+\begin{enumerate}[label=(\alph*)]
+  \item se $\leanid{encode}(T_1)=\leanid{encode}(T_2)$, allora $T_1=T_2$;
+  \item se $T_1\neq T_2$, allora $\leanid{encode}(T_1)\neq\leanid{encode}(T_2)$.
+\end{enumerate}
+\end{proposizione}
+
+\begin{proof}
+(a) è esattamente \leanid{encode_inj}. (b) è la contronominale di (a): se fosse $\leanid{encode}(T_1)=\leanid{encode}(T_2)$, allora $T_1=T_2$, contro l'ipotesi.
+\end{proof}
+
+\begin{intuizione}[Che cosa vuol dire fedele]
+\label{int:fedele}
+Una codifica fedele è un \emph{rappresentante unico}: a ogni codice corrisponde al più una traiettoria. Senza iniettività, due traiettorie diverse possono avere lo stesso codice; il codice è allora una ``fotografia sfocata'' che non distingue i soggetti. Questo non è un problema puramente estetico: tutte le nozioni di ``quasi ovunque'' sono formulate su $\Sigma^\omega$ con una misura $\mu$, e la frase ``per $\mu$-quasi ogni codice $s$, ogni traiettoria $T$ con codice $s$ soddisfa $P$'' dipende da quante traiettorie condividono $s$. Con l'iniettività, ogni $s$ ha al più una preimmagine, e la quantificazione sui codici è una quantificazione sulle traiettorie; senza, bisogna specificare che cosa si intende per ``traiettoria generica''.
+\end{intuizione}
+
+\subsection{Perché \texorpdfstring{\texttt{encode\_inj}}{encode\_inj} è indispensabile (e che cosa da sola non garantisce)}
+
+La fedeltà della codifica merita una discussione approfondita, perché il punto è sottile e spesso frainteso. Consideriamo la definizione di proprietà quasi ovunque per traiettorie:
+\[
+  \leanid{AETrajectoryProp}(P)
+  \;:\equiv\;
+  \forall^{\mu}\text{-quasi ogni }s,\ \forall T,\ \leanid{encode}(T)=s\implies P(T).
+\]
+In parole: $P$ vale per $\mu$-quasi ogni codice $s$, e per ogni traiettoria $T$ che ha codice $s$.
+
+\begin{intuizione}[Il problema delle fibre]
+\label{int:fibre}
+Pensa alla mappa $\leanid{encode}:\mathrm{Traiettorie}\to\Sigma^\omega$ come a una mappa tra due spazi. Il codominio $\Sigma^\omega$ ha una misura $\mu$; il dominio no. Per dire ``quasi ogni traiettoria'' si usa la misura dei codici: si chiede che l'insieme dei codici ``buoni'' abbia misura $1$. Se la mappa non è iniettiva, un codice $s$ può avere una fibra $\leanid{encode}^{-1}(s)$ con molti elementi; la proprietà $P$ deve allora valere per \emph{tutta} la fibra, non per una traiettoria scelta a caso. Se la mappa è iniettiva, ogni fibra ha al più un elemento, e la proprietà vale per l'unica traiettoria che ha codice $s$ (quando esiste). In questo senso l'iniettività è la condizione che permette di leggere ``quasi ogni codice'' come ``quasi ogni traiettoria''.
+\end{intuizione}
+
+\begin{proposizione}[Senza iniettività, la codifica può confondere traiettorie]
+\label{prop:non-inj}
+Esistono un multiverso simbolico su un tipo con almeno due modelli e due traiettorie distinte $T_1\neq T_2$ con $\leanid{encode}(T_1)=\leanid{encode}(T_2)$. In tal caso, per ogni proprietà $P$,
+\[
+  \leanid{AETrajectoryProp}(P)\implies P(T_1)\wedge P(T_2)
+\]
+(quando il codice comune ha misura positiva). Dunque la verifica su una sola traiettoria non basta.
+\end{proposizione}
+
+\begin{proof}
+Un esempio concreto è il modello a due elementi $\{0,1\}$ con l'estensione banale ($x\sqsubseteq y$ sempre), $\leanid{encode}$ costante su un punto fisso dello shift, e misura di Dirac su quel punto. Le due traiettorie costanti $T_0\equiv0$ e $T_1\equiv1$ sono distinte ma hanno lo stesso codice; la proprietà quasi ovunque le riguarda entrambe. La verifica è immediata.
+\end{proof}
+
+\begin{intuizione}[Attenzione: iniettività non è la stessa cosa di non-vacuità]
+\label{int:iniett-vs-vacuita}
+C'è un secondo fenomeno, indipendente dal primo: anche se $\leanid{encode}$ è iniettiva, la misura $\mu$ potrebbe dare massa $1$ a un codice che \emph{non è nell'immagine} di $\leanid{encode}$. In tal caso l'implicazione
+\[
+  \forall T,\ \leanid{encode}(T)=s\implies P(T)
+\]
+è vera per vacuità per quel codice, e $\leanid{AETrajectoryProp}(P)$ potrebbe essere vero per ogni $P$, compreso $P=\mathrm{False}$. L'iniettività garantisce che ogni codice abbia al più una preimmagine; non garantisce che i codici di misura piena ne abbiano una. Per la non-vacuità serve anche una condizione di supporto, per esempio $\mu(\mathrm{immagine}(\leanid{encode}))=1$. Nel modello giocattolo $\N$ questa condizione vale perché la misura è concentrata su \leanid{zeroSeq}, che è l'immagine della traiettoria costante nulla; nel modello di Bernoulli del Capitolo~8 l'immagine è un insieme di misura piena. Ma è un punto da verificare caso per caso, non un automatico dell'iniettività.
+\end{intuizione}
+
+\begin{leanbox}[Fedeltà e composizione]
+\label{lean:faithful}
+Le classi di fedeltà sono:
+\begin{lstlisting}
+public class FaithfulSymbolicMultiverse (Model : Type u)
+    extends SymbolicMultiverse Model where
+  encode_inj : Function.Injective encode
+
+class FaithfulSymbolicMultiverseTrans (Model : Type u)
+    extends SymbolicMultiverseTrans Model where
+  encode_inj : Function.Injective encode
+\end{lstlisting}
+Le conseguenze immediate sono:
+\begin{lstlisting}
+theorem eq_of_encode_eq {T1 T2 : Trajectory Model}
+    (h : encode T1 = encode T2) : T1 = T2 :=
+  FaithfulSymbolicMultiverse.encode_inj h
+
+theorem encode_ne_of_ne {T1 T2 : Trajectory Model}
+    (h : Not (T1 = T2)) : Not (encode T1 = encode T2) :=
+  fun heq => h (eq_of_encode_eq heq)
+\end{lstlisting}
+Si noti che \leanid{FaithfulSymbolicMultiverse} estende \leanid{SymbolicMultiverse} ma \emph{non} \leanid{MetaMultiverseTrans}: la fedeltà e la transitività sono proprietà ortogonali. Quando servono entrambe si usa \leanid{FaithfulSymbolicMultiverseTrans}, che estende \leanid{SymbolicMultiverseTrans} e aggiunge \leanid{encode_inj}.
+\end{leanbox}
+
+\subsection{Composizione delle classi e assenza di diamanti}
+
+\begin{intuizione}[Che cos'è un diamante di typeclass]
+\label{int:diamante}
+In Lean, una ``diamante'' (typeclass diamond) si verifica quando una struttura eredita la stessa classe base attraverso due cammini diversi, e i due cammini non sono definizionalmente uguali. Il risolutore di istanze può allora scegliere l'uno o l'altro, e il tipo può diventare inferibile in due modi incompatibili. Per evitare questo problema, la gerarchia è progettata in modo che ogni classe abbia un'unica proiezione canonica verso \leanid{MetaMultiverse}: le classi combinate estendono direttamente la classe più ricca e aggiungono solo il campo mancante. Per esempio \leanid{SymbolicMultiverseTrans} estende \leanid{SymbolicMultiverse} e \leanid{MetaMultiverseTrans}; la parte \leanid{MetaMultiverse} è ereditata da \leanid{SymbolicMultiverse}, e non ci sono due istanze indipendenti da scegliere. Il risultato è una gerarchia lineare a tratti, con un'unica strada verso la base.
+\end{intuizione}
+
+\begin{definizione}[Classi combinate]
+\label{def:classi-combinate}
+\begin{itemize}
+  \item \leanid{SymbolicMultiverseTrans} estende \leanid{SymbolicMultiverse} e \leanid{MetaMultiverseTrans}: un multiverso simbolico in cui vale anche la transitività.
+  \item \leanid{FaithfulSymbolicMultiverseTrans} estende \leanid{SymbolicMultiverseTrans} con \leanid{encode_inj}: un multiverso simbolico transitivo e fedele.
+\end{itemize}
+\end{definizione}
+
+\begin{leanbox}[Perché la stratificazione paga]
+\label{lean:stratificazione}
+Nel codice:
+\begin{lstlisting}
+public class SymbolicMultiverseTrans (Model : Type u)
+    extends SymbolicMultiverse Model, MetaMultiverseTrans Model
+
+class FaithfulSymbolicMultiverseTrans (Model : Type u)
+    extends SymbolicMultiverseTrans Model where
+  encode_inj : Function.Injective encode
+\end{lstlisting}
+I teoremi della Sezione~1.4 sono enunciati con l'ipotesi minima:
+\begin{itemize}
+  \item \leanid{Trajectory.reachable_of_le} usa solo \leanid{[MetaMultiverse Model]};
+  \item \leanid{Trajectory.ext_of_le} e \leanid{mono_along_of_ext} usano \leanid{[MetaMultiverseTrans Model]};
+  \item \leanid{SymbolicMultiverse.encode_iterate_shift} usa \leanid{[SymbolicMultiverse Model]};
+  \item \leanid{SymbolicMultiverse.eq_of_encode_eq} usa \leanid{[FaithfulSymbolicMultiverse Model]}.
+\end{itemize}
+Questa disciplina rende i teoremi riutilizzabili: un modello che non è fedele può comunque soddisfare i teoremi sul solo livello simbolico; un modello che non è transitivo può comunque usare la codifica e lo shift.
+\end{leanbox}
+% ------------------------------------------------------------
+\section{Esempi ed esercizi guidati}
+\label{sec:esempi-cap1}
+
+Questa sezione mette alla prova le definizioni su casi concreti. Ogni esempio è svolto fino in fondo: non ci sono ``lasciato al lettore'' se non negli esercizi finali, dove i suggerimenti indicano il passaggio chiave. Gli esempi sono ordinati per difficoltà crescente: si parte da ordinali e cardinali, si passa al multiverso giocattolo sui naturali, si calcolano frequenze di Cesàro, si arriva al modello \leanid{instErgodicNat} e a un controesempio che mostra i limiti della codifica.
+
+\subsection{Esempio 1: ordinali e cardinali in azione}
+
+\begin{esempio}[Un laboratorio di conti ordinali e cardinali]
+\label{es:lab-ordinali}
+Svolviamo i conti che ricorrono più spesso, giustificando ogni uguaglianza con la definizione~\ref{def:aritmetica-ordinale}.
+
+\medskip
+\noindent\textbf{(1) $1+\omega=\omega$ e $\omega+1>\omega$.}
+Per definizione, $1+\omega=\sup_{n<\omega}(1+n)$. Ora $1+n$ è l'ordinale finito $n+1$, e
+\[
+  \sup\{1,2,3,\dots\}=\omega.
+\]
+Dunque $1+\omega=\omega$. Invece $\omega+1=\omega\cup\{\omega\}$ contiene $\omega$ come elemento, mentre $\omega$ non contiene se stesso (proposizione~\ref{prop:ordinali-elementari}(d)); quindi $\omega+1\neq\omega$. In particolare l'addizione ordinale non è commutativa.
+
+\medskip
+\noindent\textbf{(2) $2\cdot\omega=\omega$ e $\omega\cdot2=\omega+\omega$.}
+Per la moltiplicazione, $2\cdot\omega=\sup_{n<\omega}(2\cdot n)=\sup\{0,2,4,\dots\}=\omega$. Invece
+\[
+  \omega\cdot2=\omega\cdot(1+1)=\omega\cdot1+\omega=\omega+\omega,
+\]
+che è strettamente maggiore di $\omega$: contiene due blocchi di numeri naturali, uno dopo l'altro.
+
+\medskip
+\noindent\textbf{(3) $\omega^2$ e $\omega^\omega$.}
+$\omega^2=\omega\cdot\omega=\sup_{n<\omega}(\omega\cdot n)$: è il tipo d'ordine della griglia $\omega\times\omega$ ordinata per massimo della seconda coordinata e poi per la prima. $\omega^\omega=\sup_{n<\omega}\omega^n$: è il supremum della successione $\omega,\omega^2,\omega^3,\dots$. Tutti questi ordinali sono numerabili, perché unione numerabile di insiemi numerabili.
+
+\medskip
+\noindent\textbf{(4) $\aleph_0+\aleph_0=\aleph_0$.}
+La mappa $f:\N\times\{0,1\}\to\N$ definita da $f(n,0)=2n$ e $f(n,1)=2n+1$ è biiettiva: ogni naturale ha un'unica espressione come $2n$ (pari) o $2n+1$ (dispari). Dunque $|\N\sqcup\N|=|\N|$, cioè $\aleph_0+\aleph_0=\aleph_0$.
+
+\medskip
+\noindent\textbf{(5) $\aleph_0\cdot\aleph_0=\aleph_0$.}
+La mappa $\pi(m,n)=\frac{(m+n)(m+n+1)}{2}+n$ è una biiezione $\N\times\N\to\N$. Verifichiamo i due punti.
+\begin{itemize}
+  \item \emph{Suriettività}: dato $k\in\N$, sia $s$ l'unico naturale con $\frac{s(s+1)}{2}\le k<\frac{(s+1)(s+2)}{2}$. Poniamo $n=k-\frac{s(s+1)}{2}$ e $m=s-n$. Allora $0\le n\le s$ e $\pi(m,n)=\frac{s(s+1)}{2}+n=k$.
+  \item \emph{Iniettività}: se $\pi(m,n)=\pi(m',n')=k$, allora $s=m+n$ e $s'=m'+n'$ sono determinati da $k$ come il più grande intero con $\frac{s(s+1)}{2}\le k$; dunque $s=s'$. Allora $n=k-\frac{s(s+1)}{2}=n'$, e $m=s-n=m'$.
+\end{itemize}
+Quindi $\aleph_0\cdot\aleph_0=\aleph_0$.
+
+\medskip
+\noindent\textbf{(6) $2^{\aleph_0}=|\R|$ e $|\R|^{\aleph_0}=2^{\aleph_0}$.}
+La prima uguaglianza è il corollario~\ref{cor:continuo}. La seconda:
+\[
+  |\R|^{\aleph_0}=(2^{\aleph_0})^{\aleph_0}=2^{\aleph_0\cdot\aleph_0}=2^{\aleph_0},
+\]
+dove si usa il teorema~\ref{thm:aritmetica-cardinale}(d) e il fatto che $\aleph_0\cdot\aleph_0=\aleph_0$.
+
+\medskip
+\noindent\textbf{(7) $\omega_1$ e $\omega_\omega$.}
+$\omega_1=\aleph_1$ è il primo ordinale non numerabile (corollario~\ref{cor:aleph1}). $\omega_\omega=\sup_{n<\omega}\omega_n$ è un ordinale limite di cofinalità $\omega$: è il primo ordinale il cui cardinale è $\aleph_\omega$. Per il corollario~\ref{cor:cf-continuo}, $2^{\aleph_0}\neq\aleph_\omega$.
+\end{esempio}
+
+\begin{intuizione}[Che cosa abbiamo imparato]
+\label{int:lab-ordinali}
+I conti mostrano due cose. Primo: l'aritmetica ordinale non è commutativa, perché l'ordine di composizione conta; l'aritmetica cardinale invece è commutativa e ``assorbe'' i cardinali più piccoli nel più grande ($\kappa+\lambda=\kappa\cdot\lambda=\max(\kappa,\lambda)$). Secondo: l'esponenziazione ordinale e quella cardinale sono diverse: $2^\omega=\omega$ come ordinale, ma $2^{\aleph_0}=|\Pcal(\N)|$ come cardinale. Tenere distinte queste due notazioni è essenziale per non confondere $\CH$ con un'identità ordinale.
+\end{intuizione}
+
+\subsection{Esempio 2: il multiverso giocattolo $(\N,\le)$}
+
+\begin{esempio}[Il modello \leanid{instMetaNat} e la sua codifica]
+\label{es:modello-nat}
+Costruiamo passo dopo passo il multiverso simbolico sui numeri naturali, che è il modello concreto più semplice del framework.
+
+\medskip
+\noindent\textbf{Passo 1: il meta-multiverso.}
+Poniamo $M=\N$ e
+\[
+  \mathrm{IsGenericExtension}(m,n)\iff m\le n.
+\]
+Allora \leanid{instMetaNat} è un'istanza di $\mathrm{MetaMultiverse}\ \N$:
+\begin{itemize}
+  \item \leanid{nonempty_model} = $\langle0\rangle$: $0\in\N$;
+  \item \leanid{IsGenericExtension} = $\le$;
+  \item \leanid{ext_refl} = $\lambda m.\,\mathrm{le\_rfl}$: $m\le m$.
+\end{itemize}
+L'interpretazione intuitiva: il numero $m$ rappresenta il numero di reali aggiunti fino a quel momento; passare da $m$ a $n\ge m$ significa aggiungere $n-m$ reali. Non è un modello di $\ZFC$: è un contatore giocattolo che simula la crescita del continuo.
+
+\medskip
+\noindent\textbf{Passo 2: la struttura simbolica.}
+Definiamo:
+\[
+  \leanid{AddsReal}(m,n)\iff m<n,\qquad
+  \leanid{AdmissibleSpace}=\mathrm{Set.univ}\subseteq\Sigma^\omega,
+\]
+\[
+  \leanid{encode}(T)(n)=T_n.
+\]
+Verifichiamo i campi di $\mathrm{SymbolicMultiverse}\ \N$:
+\begin{itemize}
+  \item \leanid{addsReal_imp_ext}: se $m<n$, allora $m\le n$, cioè $m\sqsubseteq n$;
+  \item \leanid{isClosed_admissible}: $\mathrm{Set.univ}$ è chiuso;
+  \item \leanid{shift_invariant}: ogni $s\in\mathrm{Set.univ}$ ha $\baireShift(s)\in\mathrm{Set.univ}$, banalmente;
+  \item \leanid{encode_mem}: $\leanid{encode}(T)\in\mathrm{Set.univ}$;
+  \item \leanid{encode_shift}: $\leanid{encode}(T^{\mathrm{shift}})(n)=T_{n+1}=(T_{\bullet})_{n+1}=\baireShift(\leanid{encode}(T))(n)$.
+\end{itemize}
+Chiamiamo questa struttura \leanid{natSymbolic}.
+
+\medskip
+\noindent\textbf{Passo 3: la fedeltà.}
+La codifica $\mathrm{encode}:\mathrm{Trajectory}\ \N\to\Sigma^\omega$ è iniettiva. Infatti, se $\leanid{encode}(T)=\leanid{encode}(S)$, allora per ogni $n$,
+\[
+  T_n=\leanid{encode}(T)(n)=\leanid{encode}(S)(n)=S_n.
+\]
+Le traiettorie sono strutture con due campi: \leanid{model} (la successione dei modelli) e \leanid{step_valid} (una prova di proposizione). Due strutture con lo stesso campo \leanid{model} sono uguali perché i campi di tipo \leanid{Prop} sono proof-irrilevanti: la prova di \leanid{step_valid} non porta informazione. In Lean la prova è \leanid{encode_nat_inj}; l'istanza corrispondente è $\mathrm{natFaithful} : \mathrm{FaithfulSymbolicMultiverse}\ \N$.
+
+\medskip
+\noindent\textbf{Passo 4: traiettorie concrete.}
+La traiettoria identità è
+\[
+  \leanid{identityTraj} : T_n=n,\qquad \leanid{step_valid}(n)=\mathrm{Nat.le\_succ}\ n,
+\]
+cioè $n\le n+1$. La traiettoria costante nulla è
+\[
+  \leanid{constZeroTraj} : T_n=0,\qquad \leanid{step_valid}(n)=\mathrm{le\_rfl}.
+\]
+La prima ``aggiunge un reale'' a ogni passo; la seconda non ne aggiunge mai.
+
+\medskip
+\noindent\textbf{Passo 5: che cos'è l'immagine di \leanid{encode}?}
+Una successione $s:\N\to\N$ è nell'immagine di \leanid{encode} se e solo se esiste una traiettoria $T$ con $T_n=s(n)$ per ogni $n$, cioè se e solo se
+\[
+  s(0)\le s(1)\le s(2)\le\cdots.
+\]
+Quindi l'immagine è l'insieme delle successioni non decrescenti. Attenzione: \leanid{natSymbolic} sceglie $\leanid{AdmissibleSpace}=\mathrm{Set.univ}$, che contiene anche successioni non monotone; l'immagine è un sottoinsieme proprio di $\leanid{AdmissibleSpace}$. Questo non viola \leanid{encode_mem} (l'immagine è contenuta in $\mathrm{Set.univ}$), ma mostra che ``spazio ammissibile'' e ``immagine della codifica'' sono nozioni distinte. Nella terminologia del \S\ref{sec:gerarchia}, \leanid{natSymbolic} è simbolico ma non ``suriettivo'' sullo spazio ammissibile; la parte che serve per la non-vacuità è che la misura di Dirac sia concentrata su un punto dell'immagine, come vedremo con \leanid{zeroSeq}.
+\end{esempio}
+
+\begin{intuizione}[Perché questo modello è utile]
+\label{int:perche-nat}
+Il modello $\N$ non è un modello di $\ZFC$ e non pretende di esserlo. È un \emph{banco di prova}: tutte le definizioni del framework (traiettoria, codifica, frequenza, misura di Dirac) si possono verificare a mano, senza l'apparato del forcing. Se una definizione o un lemma fallisse in questo modello, ci sarebbe un errore nel framework. Se funziona qui, possiamo sperare che funzioni anche nei modelli avanzati. Inoltre il modello $\N$ è l'unico che dà un esempio completamente esplicito di \leanid{ErgodicMultiverse} e \leanid{BirkhoffMultiverse}: misureremo il suo limite (la misura è degenere) e lo useremo come base per capire che cosa deve cambiare nel modello di Bernoulli del Capitolo~8.
+\end{intuizione}
+
+\begin{leanboxlong}[Il modello dei naturali in Lean]
+\label{lean:modello-nat}
+Le dichiarazioni sono nel namespace \leanid{DeltaLogic.ParityBridge} di \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public instance instMetaNat : MetaMultiverse Nat where
+  nonempty_model := Nonempty.intro 0
+  IsGenericExtension := fun m n => m <= n
+  ext_refl := fun _ => le_rfl
+
+public abbrev natSymbolic : SymbolicMultiverse Nat where
+  toMetaMultiverse := instMetaNat
+  AddsReal := fun m n => m < n
+  addsReal_imp_ext := fun h => le_of_lt h
+  AdmissibleSpace := Set.univ
+  isClosed_admissible := isClosed_univ
+  shift_invariant := fun _ => Set.mem_univ _
+  encode := fun T n => T.model n
+  encode_mem := fun _ => Set.mem_univ _
+  encode_shift := fun _ => rfl
+
+public lemma encode_nat_inj :
+    Function.Injective (SymbolicMultiverse.encode (Model := Nat)) := ...
+public abbrev natFaithful : FaithfulSymbolicMultiverse Nat where
+  toSymbolicMultiverse := natSymbolic
+  encode_inj := encode_nat_inj
+\end{lstlisting}
+Il lemma \leanid{encode_nat_inj} è la verifica della fedeltà: due traiettorie con la stessa successione di modelli sono uguali, perché il campo \leanid{step_valid} è una proposizione e le prove non contano.
+\end{leanboxlong}
+
+\subsection{Esempio 3: la parità lungo la traiettoria identità}
+
+\begin{esempio}[La frequenza $1/2$ calcolata a mano]
+\label{es:parita}
+Consideriamo il modello $\N$ dell'Esempio~\ref{es:modello-nat}, la traiettoria identità $T_n=n$ e l'enunciato di parità
+\[
+  \leanid{paritySentence}(n)\iff \text{``$n$ è dispari''}.
+\]
+Lungo $T$, il valore di verità al passo $n$ è
+\[
+  v_n=\truthValue(\leanid{paritySentence},T_n)=
+  \begin{cases}
+    1 & \text{se }n\text{ è dispari},\\
+    0 & \text{se }n\text{ è pari}.
+  \end{cases}
+\]
+Calcoliamo la somma parziale $S_N=\sum_{n=0}^{N-1}v_n$. Tra $0$ e $N-1$ ci sono esattamente $\lfloor N/2\rfloor$ numeri dispari: infatti i dispari sono $1,3,5,\dots$, e il numero di dispari minori di $N$ è $\lfloor N/2\rfloor$. Quindi
+\[
+  S_N=\lfloor N/2\rfloor=\frac{N}{2}-\frac{N\bmod 2}{2}.
+\]
+Dividendo per $N$:
+\[
+  \bar v_N=\frac{\lfloor N/2\rfloor}{N}
+  =\frac{1}{2}-\frac{N\bmod2}{2N}.
+\]
+Se $N$ è pari, $\bar v_N=1/2$. Se $N$ è dispari, $\bar v_N=1/2-1/(2N)$. In entrambi i casi
+\[
+  \frac{1}{2}-\frac{1}{2N}\le \bar v_N\le\frac{1}{2}.
+\]
+Per il teorema del confronto (squeeze theorem), $\bar v_N\to1/2$. Quindi
+\[
+  \Freq_T(\leanid{paritySentence})=\frac{1}{2}.
+\]
+L'enunciato di parità è \emph{indeterminato} lungo $T$: non è $\Delta$-vero né $\Delta$-falso. Inoltre non è definitivamente stabile: oscilla tra $0$ e $1$ per sempre.
+\end{esempio}
+
+\begin{leanbox}[La parità in Lean]
+\label{lean:parita}
+Le dichiarazioni corrispondenti sono in \leanid{DeltaLogic.ParityBridge}:
+\begin{lstlisting}
+public abbrev identityTraj : Trajectory Nat where
+  model := fun n => n
+  step_valid := fun n => Nat.le_succ n
+
+public def paritySentence : Sentence Nat := fun n => Odd n
+
+public theorem parity_traj_freq :
+    Trajectory.HasFrequency identityTraj paritySentence (1 / 2) := by
+  ...
+\end{lstlisting}
+Il teorema \leanid{parity_traj_freq} è la versione formale del conto precedente. La sua importanza è storica e concettuale: è il primo esempio di un enunciato del framework che non collassa a $0$ o $1$. Senza di esso, la $\Delta$-Logica potrebbe essere una teoria in cui ogni formula è $\Delta$-vera o $\Delta$-falsa, e la nozione di indeterminazione sarebbe vuota. La parità mostra che il caso intermedio $0<\ell<1$ è reale e calcolabile.
+\end{leanbox}
+\subsection{Esempio 4: il modello \texorpdfstring{\texttt{instErgodicNat}}{instErgodicNat} e la misura di Dirac}
+
+\begin{esempio}[Un multiverso ergodico sui naturali]
+\label{es:instErgodicNat}
+Il modello $\N$ dell'Esempio~\ref{es:modello-nat} può essere arricchito con una misura di probabilità sullo spazio di Baire, ottenendo un'istanza completa di \leanid{ErgodicMultiverse} e \leanid{BirkhoffMultiverse}. La misura è la più semplice possibile: una massa di Dirac concentrata sulla successione nulla.
+
+\medskip
+\noindent\textbf{Passo 1: il punto fisso dello shift.}
+Definiamo
+\[
+  \leanid{zeroSeq}:\Sigma^\omega,\qquad \leanid{zeroSeq}(n)=0\ \text{per ogni }n.
+\]
+Si ha
+\[
+  \baireShift(\leanid{zeroSeq})(n)=\leanid{zeroSeq}(n+1)=0=\leanid{zeroSeq}(n),
+\]
+dunque $\baireShift(\leanid{zeroSeq})=\leanid{zeroSeq}$ (\leanid{baireShift_zeroSeq}); per induzione, $(\baireShift)^n(\leanid{zeroSeq})=\leanid{zeroSeq}$ per ogni $n$ (\leanid{iterate_baireShift_zeroSeq}).
+
+\medskip
+\noindent\textbf{Passo 2: la misura.}
+Sia
+\[
+  \leanid{zeroMeasure}=\mathrm{Measure.dirac}(\leanid{zeroSeq})
+\]
+la misura di Dirac sul punto $\leanid{zeroSeq}$: per un insieme misurabile $A\subseteq\Sigma^\omega$,
+\[
+  \leanid{zeroMeasure}(A)=
+  \begin{cases}
+    1 & \text{se }\leanid{zeroSeq}\in A,\\
+    0 & \text{se }\leanid{zeroSeq}\notin A.
+  \end{cases}
+\]
+È una misura di probabilità (\leanid{isProb}): $\leanid{zeroMeasure}(\Sigma^\omega)=1$.
+
+\medskip
+\noindent\textbf{Passo 3: invarianza per shift.}
+Vogliamo
+\[
+  \mathrm{Measure.map}\ \baireShift\ \leanid{zeroMeasure}=\leanid{zeroMeasure}.
+\]
+Poiché $\baireShift$ è misurabile (\leanid{measurable_baireShift}) e $\baireShift(\leanid{zeroSeq})=\leanid{zeroSeq}$,
+{\small\begin{align*}
+  \mathrm{Measure.map}\ \baireShift\ (\mathrm{Measure.dirac}\ \leanid{zeroSeq})
+  &=\mathrm{Measure.dirac}(\baireShift(\leanid{zeroSeq}))\\
+  &=\mathrm{Measure.dirac}(\leanid{zeroSeq}).
+\end{align*}}
+\noindent (La prima uguaglianza è la formula di cambio di variabile per la misura di Dirac; la seconda usa $\baireShift(\leanid{zeroSeq})=\leanid{zeroSeq}$.)
+Questo è esattamente il campo \leanid{shift_measure_preserving} di \leanid{ErgodicMultiverse}.
+
+\medskip
+\noindent\textbf{Passo 4: ergodicità.}
+Sia $A\subseteq\Sigma^\omega$ misurabile e supponiamo $\baireShift^{-1}(A)=A$. Poiché la misura è una Dirac, ci sono solo due casi:
+\begin{itemize}
+  \item $\leanid{zeroSeq}\in A$: allora $\leanid{zeroMeasure}(A)=1$;
+  \item $\leanid{zeroSeq}\notin A$: allora $\leanid{zeroMeasure}(A)=0$.
+\end{itemize}
+In entrambi i casi la condizione $\mu(A)=0\vee\mu(A)=1$ è soddisfatta. In realtà l'ipotesi di invarianza non viene nemmeno usata: una misura di Dirac su un punto fisso è sempre ergodica, perché non può assegnare a un insieme una misura strettamente tra $0$ e $1$. Questo è un primo segnale del fatto che la misura è degenere.
+
+\medskip
+\noindent\textbf{Passo 5: mixing.}
+Siano $A,B\subseteq\Sigma^\omega$ misurabili. Per ogni $n\in\N$,
+\[
+  \mu\bigl(A\cap(\baireShift^n)^{-1}(B)\bigr)
+  =\mathbf{1}_{\{\leanid{zeroSeq}\in A\cap(\baireShift^n)^{-1}(B)\}}
+  =\mathbf{1}_{\{\leanid{zeroSeq}\in A\}}\cdot\mathbf{1}_{\{\leanid{zeroSeq}\in B\}},
+\]
+perché $(\baireShift^n)(\leanid{zeroSeq})=\leanid{zeroSeq}$, dunque $\leanid{zeroSeq}\in(\baireShift^n)^{-1}(B)$ se e solo se $\leanid{zeroSeq}\in B$. Il membro di destra è $\mu(A)\cdot\mu(B)$. Quindi la successione
+\[
+  n\longmapsto \mu\bigl(A\cap(\baireShift^n)^{-1}(B)\bigr)
+\]
+è costante e uguale a $\mu(A)\mu(B)$; una successione costante converge al proprio valore. Dunque il campo \leanid{mixing} vale.
+
+\medskip
+\noindent\textbf{Passo 6: il teorema di Birkhoff per il modello $\N$.}
+Vogliamo costruire \leanid{instBirkhoffNat} : $\mathrm{BirkhoffMultiverse}\ \N$. Per ogni enunciato $\varphi:\mathrm{Sentence}\ \N$, poniamo
+\[
+  \ell=\truthValue(\varphi,0)\in\{0,1\}.
+\]
+Dobbiamo mostrare che per $\mu$-quasi ogni $s$ e per ogni traiettoria $T$ con $\leanid{encode}(T)=s$, si ha $\Freq_T(\varphi)=\ell$.
+
+Per la misura di Dirac, ``per $\mu$-quasi ogni $s$'' significa ``per $s=\leanid{zeroSeq}$''. Sia dunque $T$ una traiettoria con $\leanid{encode}(T)=\leanid{zeroSeq}$. Per definizione di codifica,
+\[
+  T_n=\leanid{encode}(T)(n)=\leanid{zeroSeq}(n)=0\qquad\text{per ogni }n.
+\]
+Quindi $T$ è la traiettoria costante nulla e
+\[
+  \truthValue(\varphi,T_n)=\truthValue(\varphi,0)=\ell\qquad\text{per ogni }n.
+\]
+La successione dei valori di verità è costante; per il lemma~\ref{lem:hasFrequency-const} (dimostrato qui sotto), la sua frequenza di Cesàro è $\ell$. Dunque $T.\mathrm{HasFrequency}(\varphi,\ell)$ per ogni $T$ con codice $\leanid{zeroSeq}$. Questo è esattamente il campo \leanid{birkhoff} di $\mathrm{BirkhoffMultiverse}\ \N$.
+\end{esempio}
+
+\begin{lemma}[Le successioni costanti hanno frequenza costante]
+\label{lem:hasFrequency-const}
+Sia $T$ una traiettoria, $\varphi$ un enunciato e $c\in\R$. Se $\truthValue(\varphi,T_n)=c$ per ogni $n\in\N$, allora $T.\mathrm{HasFrequency}(\varphi,c)$.
+\end{lemma}
+
+\begin{proof}
+Per ogni $N$,
+\[
+  S_T(\varphi,N)=\sum_{n=0}^{N-1}c=Nc,
+  \qquad
+  \bar v_T(\varphi,N)=\frac{Nc}{N}=c\quad(N\ge1).
+\]
+La successione delle frequenze parziali è costante uguale a $c$ per $N\ge1$; dunque converge a $c$. In formula, per ogni $\varepsilon>0$, preso $N_0=1$, per ogni $N\ge N_0$ si ha $|\bar v_T(\varphi,N)-c|=0<\varepsilon$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{instErgodicNat} e \leanid{instBirkhoffNat}]
+\label{lean:instErgodicNat}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic.ErgodicNat}:
+\begin{lstlisting}
+public def zeroSeq : BaireSpace := fun _ => 0
+
+public lemma baireShift_zeroSeq : baireShift zeroSeq = zeroSeq := by
+  funext n; rfl
+
+public noncomputable abbrev zeroMeasure : Measure BaireSpace := Measure.dirac zeroSeq
+
+public noncomputable instance instErgodicNat : ErgodicMultiverse Nat where
+  mu := zeroMeasure
+  isProb := ...
+  mu_support := ...
+  shift_measure_preserving := ...
+  ergodic := ...
+  mixing := ...
+
+public noncomputable instance instBirkhoffNat : ErgodicMultiverse.BirkhoffMultiverse Nat where
+  toErgodicMultiverse := instErgodicNat
+  birkhoff := ...
+
+public lemma aeTrajectoryProp_iff (P : Trajectory Nat -> Prop) :
+    ErgodicMultiverse.AETrajectoryProp (Model := Nat) P
+      <-> forall T : Trajectory Nat, SymbolicMultiverse.encode (Model := Nat) T = zeroSeq -> P T
+\end{lstlisting}
+Il lemma \leanid{aeTrajectoryProp_iff} dice che, per questa misura, la proprietà quasi ovunque si riduce alla verifica sul singolo codice $\leanid{zeroSeq}$. Insieme al lemma \leanid{encode_nat_inj}, si ottiene che \leanid{AETrajectoryProp P} equivale a $P(\leanid{constZeroTraj})$: la misura è concentrata sull'unica traiettoria nulla.
+\end{leanboxlong}
+
+\begin{intuizione}[Il limite didattico della misura di Dirac]
+\label{int:limite-dirac}
+Il modello \leanid{instErgodicNat} è prezioso perché verifica tutte le definizioni con conti elementari, ma è \emph{degenere}: la misura è concentrata su un solo punto, dunque ``quasi ogni traiettoria'' significa ``l'unica traiettoria con codice zero''. Una misura siffatta non può distinguere tra frequenze diverse di traiettorie diverse, non può modellare un multiverso ricco di possibilità e rende il teorema di Birkhoff quasi banale (la frequenza è quella di una successione costante). Il Capitolo~8 costruirà il modello di Bernoulli, con misura prodotto non degenere su $\{0,1\}^{\N}$, che risolve questi limiti. Il modello di Dirac resta comunque il primo posto in cui si vede che gli assiomi del framework sono coerenti e non vuoti.
+\end{intuizione}
+
+\subsection{Esempio 5: una codifica che non vede l'immagine}
+
+\begin{esempio}[La vacuità di una proprietà quasi ovunque]
+\label{es:vacuita}
+Mostriamo che l'iniettività della codifica non è sufficiente per garantire che una proprietà quasi ovunque sia non banale: serve che la misura ``viva'' sull'immagine della codifica.
+
+\medskip
+\noindent\textbf{Costruzione.} Sia $M=\mathbf{1}$ il tipo con un solo elemento $\star$. Definiamo:
+\[
+  \mathrm{IsGenericExtension}(\star,\star)=\mathrm{True},\qquad
+  \mathrm{AddsReal}(\star,\star)=\mathrm{False},
+\]
+\[
+  \leanid{AdmissibleSpace}=\mathrm{Set.univ},\qquad
+  \leanid{encode}(T)=\leanid{oneSeq}:=(\lambda n.\,1),
+\]
+e sullo spazio di Baire prendiamo la misura $\mu=\mathrm{Measure.dirac}(\leanid{zeroSeq})$ con $\leanid{zeroSeq}=(\lambda n.\,0)$.Verifichiamo che questa è un'istanza di \leanid{ErgodicMultiverse $\mathbf{1}$}:
+\begin{itemize}
+  \item $\leanid{MetaMultiverse}$: l'unico modello è $\star$, e l'estensione è riflessiva;
+  \item $\leanid{SymbolicMultiverse}$: $\leanid{AddsReal}$ è vuota (l'implicazione \leanid{addsReal_imp_ext} è banale), $\leanid{AdmissibleSpace}=\mathrm{Set.univ}$ è chiuso e shift-invariante, $\leanid{encode}$ manda tutto in $\leanid{oneSeq}$, e $\leanid{encode_shift}$ vale perché $\leanid{oneSeq}$ è costante, dunque fisso per shift;
+  \item la misura $\mu$ è la Dirac su $\leanid{zeroSeq}$, che è un punto fisso dello shift; gli argomenti dei Passi~2--5 dell'Esempio~\ref{es:instErgodicNat} si applicano parola per parola.
+\end{itemize}
+Inoltre $\leanid{encode}$ è iniettiva, perché il dominio delle traiettorie ha un solo elemento (al variare di $T$ c'è una sola traiettoria: $\leanid{model}\ n=\star$ per ogni $n$). Quindi il modello è anche \leanid{FaithfulSymbolicMultiverse}.
+
+Ora consideriamo la proprietà $P(T)\equiv\mathrm{False}$. La proprietà quasi ovunque
+\[
+  \leanid{AETrajectoryProp}(P)
+  =\forall^{\mu}\text{-quasi ogni }s,\ \forall T,\ \leanid{encode}(T)=s\implies P(T)
+\]
+è \emph{vera}: per $\mu$-quasi ogni $s$ si ha $s=\leanid{zeroSeq}$, ma nessuna traiettoria $T$ ha $\leanid{encode}(T)=\leanid{zeroSeq}$ (tutte hanno codice $\leanid{oneSeq}$). L'implicazione
+\[
+  \leanid{encode}(T)=\leanid{zeroSeq}\implies \mathrm{False}
+\]
+è vacua. Dunque \leanid{AETrajectoryProp} è vera per $P=\mathrm{False}$: la nozione quasi ovunque è degenere.
+
+\medskip
+\noindent\textbf{Morale.} L'iniettività garantisce che ogni codice abbia al più una preimmagine; non garantisce che il codice di misura piena ne abbia una. Per la non-vacuità serve una condizione di supporto:
+\[
+  \mu\bigl(\leanid{encode}(\mathrm{Trajectory}\ M)\bigr)=1,
+\]
+o almeno che l'intersezione dell'immagine con il supporto abbia misura piena. Nel modello $\N$ questa condizione vale perché $\leanid{zeroSeq}$ è l'immagine di \leanid{constZeroTraj}; nel modello di Bernoulli del Capitolo~8 vale perché l'immagine ha misura piena. Ma è una verifica da fare, non un corollario automatico dell'iniettività.
+\end{esempio}
+
+\begin{intuizione}[Che cosa rimane da fare per una codifica perfetta]
+\label{int:codifica-perfetta}
+Il quadro che emerge è il seguente. Una codifica \emph{fedele} (iniettiva) risolve il problema della \emph{collisione}: due traiettorie distinte non vengono confuse. Una condizione di \emph{suriettività a misura piena} (detta a volte \emph{essenzialmente suriettiva}) risolve il problema della \emph{vacuità}: quasi ogni codice viene da una traiettoria. Una codifica che soddisfi entrambe è un isomorfismo a misura piena tra lo spazio delle traiettorie e lo spazio simbolico; è l'ideale verso cui tende la costruzione del Capitolo~8. Il modello giocattolo $\N$ soddisfa la prima ma non la seconda (la misura è concentrata su un punto dell'immagine, quindi la seconda vale per il solo punto di massa, ma non per tutti i codici); il modello $\mathbf{1}$ non soddisfa nemmeno la seconda. Il modello di Bernoulli soddisfa la seconda e, come vedremo, paga il prezzo di una codifica non iniettiva: la fedeltà e la suriettività a misura piena sono due obiettivi in tensione, e il Capitolo~8 discuterà quale dei due sia più importante per i teoremi principali.
+\end{intuizione}
+
+\subsection{Esercizi proposti}
+
+\begin{enumerate}[label=\textbf{Esercizio 1.\arabic*.},leftmargin=2.2em]
+  \item Dimostrare che se $T$ è una traiettoria, allora $T^{\mathrm{shift}}$ è una traiettoria e che per ogni $k,n\in\N$,
+  \[
+    (T^{\mathrm{shift}})^k_n=T_{n+k}.
+  \]
+  \emph{Suggerimento}: induzione su $k$; il caso $k+1$ usa la definizione di shift.
+
+  \item Dimostrare che per ogni enunciato $\varphi$ e ogni traiettoria $T$,
+  \[
+    \truthValue(\varphi,T^{\mathrm{shift}}_n)=\truthValue(\varphi,T_{n+1}).
+  \]
+  \emph{Suggerimento}: è la definizione di $T^{\mathrm{shift}}_n$, confrontata con \leanid{Trajectory.truthValue_shift}.
+
+  \item Sia $(x_n)$ una successione reale che converge a $L$. Dimostrare che anche la successione delle medie di Cesàro converge a $L$, seguendo la dimostrazione del teorema~\ref{thm:cesaro}. Poi mostrare con un controesempio che il converso è falso.
+  \emph{Suggerimento}: per il controesempio, $x_n=(-1)^n$; per la dimostrazione, spezzare la somma a $N_0$ come nel teorema.
+
+  \item Sia $v_n=1$ se $n$ è un quadrato perfetto e $v_n=0$ altrimenti. Calcolare la frequenza di Cesàro di $(v_n)$ e dire se $v_n$ è definitivamente falsa.
+  \emph{Suggerimento}: il numero di quadrati minori di $N$ è $\lfloor\sqrt{N}\rfloor$; $\sqrt{N}/N\to0$.
+
+  \item Dimostrare che non esistono una traiettoria $T$ e un enunciato $\varphi$ tali che $\varphi$ sia simultaneamente fragile ed emergente lungo $T$ rispetto allo stesso valutatore booleano (teorema~\ref{thm:fragile-emergente}).
+  \emph{Suggerimento}: prendere $k=\max(N_1,N_2)$ e usare le due definizioni.
+
+  \item Nel modello $\N$ dell'Esempio~\ref{es:modello-nat}, descrivere l'immagine di \leanid{encode} e mostrare che è chiusa in $\Sigma^\omega$ e shift-invariante. È uguale a $\leanid{AdmissibleSpace}$?
+  \emph{Suggerimento}: l'immagine è l'insieme delle successioni non decrescenti:
+  \[
+    \{s : \forall n,\ s(n)\le s(n+1)\}=\bigcap_{n\in\N}\{s : s(n)\le s(n+1)\}.
+  \]
+  Ogni insieme $\{s : s(n)\le s(n+1)\}$ è chiuso (è la controimmagine di un chiuso sotto la mappa continua $s\mapsto(s(n),s(n+1))$), dunque l'intersezione è chiusa. L'invarianza per shift è immediata. Non è uguale a $\Sigma^\omega$: per esempio $s=(1,0,1,0,\dots)$ non è non decrescente.
+
+  \item Dimostrare che se $T$ è una traiettoria e $\varphi$ è un enunciato, allora
+  \[
+    T.\mathrm{EventuallyStable}(\varphi,b)\implies T.\Delta\mathrm{True}(\varphi)\ \text{oppure}\ T.\Delta\mathrm{False}(\varphi)
+  \]
+  secondo il valore di $b$, e che il converso è falso.
+  \emph{Suggerimento}: il teorema~\ref{thm:eventually-stable} dà l'implicazione; per il converso, usare la successione $v_n=1$ se $n=2^k$ e $0$ altrimenti (teorema~\ref{thm:sparse}).
+
+  \item Mostrare che nel modello dell'Esempio~\ref{es:vacuita} (tipo $\mathbf{1}$ con $\leanid{encode}$ costante $\leanid{oneSeq}$ e misura di Dirac su $\leanid{zeroSeq}$), la proprietà $\leanid{AETrajectoryProp}(P)$ è vera per $P=\mathrm{False}$ e per $P=\mathrm{True}$. Che cosa implica questo per la nozione di ``quasi ovunque''?
+  \emph{Suggerimento}: per $P=\mathrm{False}$ l'implicazione è vacua perché nessun $T$ ha codice $\leanid{zeroSeq}$; per $P=\mathrm{True}$ è vera banalmente. La morale è che serve una condizione di supporto.
+\end{enumerate}
+
+\subsection{Soluzioni di due esercizi scelti}
+
+\noindent\textbf{Soluzione dell'Esercizio 1.5.} Supponiamo che $\varphi$ sia fragile con soglia $N_1$ ed emergente con soglia $N_2$. Sia $k=\max(N_1,N_2)$. Poiché $k\ge N_1$, la fragilità dice che per ogni $n\ge N_1$ si ha $\evalBool(T_n,\varphi)=\texttt{false}$; in particolare $\evalBool(T_k,\varphi)=\texttt{false}$. Poiché $k\ge N_2$, l'emergenza dice che per ogni $n\ge N_2$ si ha $\evalBool(T_n,\varphi)=\texttt{true}$; in particolare $\evalBool(T_k,\varphi)=\texttt{true}$. Dunque $\texttt{false}=\texttt{true}$, assurdo. $\square$
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 1.6.} L'immagine di \leanid{encode} è l'insieme $I=\{s\in\Sigma^\omega : \forall n,\ s(n)\le s(n+1)\}$. Infatti, se $s=\leanid{encode}(T)$ per una traiettoria $T$, allora $s(n)=T_n$ e la condizione di traiettoria $T_n\sqsubseteq T_{n+1}$ diventa $T_n\le T_{n+1}$, cioè $s(n)\le s(n+1)$. Viceversa, se $s$ è non decrescente, la successione $T_n:=s(n)$ definisce una traiettoria (con \leanid{step_valid} data da $s(n)\le s(n+1)$), e $\leanid{encode}(T)=s$.
+
+Per la chiusura: per ogni $n$, l'insieme $C_n=\{s : s(n)\le s(n+1)\}$ è la preimmagine di $\{(a,b)\in\N\times\N : a\le b\}$ sotto la mappa continua $s\mapsto(s(n),s(n+1))$. L'insieme $\{(a,b):a\le b\}$ è chiuso in $\N\times\N$ (il complemento è l'unione degli aperti $\{(a,b):a>b\}$), dunque $C_n$ è chiuso. Allora $I=\bigcap_n C_n$ è chiuso. L'invarianza per shift è immediata: se $s$ è non decrescente, allora $(\baireShift s)(n)=s(n+1)\le s(n+2)=(\baireShift s)(n+1)$. Infine $I\neq\Sigma^\omega$: la successione $s=(1,0,1,0,\dots)$ non è non decrescente, dunque non appartiene a $I$. $\square$
+
+\begin{intuizione}[Che cosa lasciamo al Capitolo 2]
+\label{int:fine-cap1}
+Il Capitolo~1 ha costruito il vocabolario: modelli, estensioni, traiettorie, codifiche, frequenze, forme del segnale. Il Capitolo~2 entrerà nel dettaglio topologico e dinamico: studierà lo spazio di Baire, la topologia prodotto, la compattezza locale per alfabeti finiti, il subshift chiuso \leanid{AdmissibleSpace}, la continuità dello shift e le prime proprietà di compattezza. Il Capitolo~3 introdurrà la complessità ordinale e le soglie; il Capitolo~4 le medie di Cesàro e gli attrattori; il Capitolo~5 la teoria della misura e l'ergodicità. Il lettore che ha seguito fino a qui ha già in mano tutte le nozioni che verranno utilizzate, e può affrontare i capitoli successivi con la sicurezza di chi sa di che cosa si parla.
+\end{intuizione}

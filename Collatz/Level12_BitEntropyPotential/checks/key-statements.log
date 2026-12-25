@@ -1,0 +1,70 @@
+def Nat.popCount : ℕ → ℕ :=
+fun n => List.count true n.bits
+def CollatzBitPotential.zeroBits : ℕ → ℕ :=
+fun n => n.size - n.popCount
+def CollatzBitPotential.bitPotential : ℕ → ℕ → ℕ → ℕ :=
+fun α β n => α * n.size + β * n.popCount
+def CollatzBitPotential.LinearBitWindowCollatzConjecture : Prop :=
+∃ c, 1 ≤ c ∧ ∀ (n : ℕ), 3 ≤ n → ∃ k, 1 ≤ k ∧ k ≤ c * n.size ∧ 2 * CollatzBitPotential.cycleOdds n k < k
+def CollatzBitPotential.BitPotentialDriftHypothesis : Prop :=
+∃ α β c,
+  1 ≤ α ∧
+    1 ≤ β ∧
+      1 ≤ c ∧
+        ∀ (n : ℕ),
+          3 ≤ n →
+            ∃ k,
+              1 ≤ k ∧
+                k ≤ c * n.size ∧
+                  CollatzBitPotential.bitPotential α β (CollatzBitPotential.acceleratedOrbit n k) <
+                    CollatzBitPotential.bitPotential α β n
+@CollatzBitPotential.popCount_acceleratedStep_of_even : ∀ {n : ℕ},
+  Even n → (CollatzBitPotential.acceleratedStep n).popCount = n.popCount
+@CollatzBitPotential.zeroBits_acceleratedStep_add_one_of_even : ∀ {n : ℕ},
+  2 ≤ n →
+    Even n → CollatzBitPotential.zeroBits (CollatzBitPotential.acceleratedStep n) + 1 = CollatzBitPotential.zeroBits n
+@CollatzBitPotential.zeroBits_orbit_block_le : ∀ {n : ℕ},
+  0 < n →
+    ∀ (k : ℕ),
+      CollatzBitPotential.zeroBits (CollatzBitPotential.acceleratedOrbit n k) +
+            (CollatzBitPotential.acceleratedOrbit n k).popCount +
+          k ≤
+        CollatzBitPotential.zeroBits n + n.popCount + 2 * CollatzBitPotential.cycleOdds n k
+@CollatzBitPotential.initial_even_run_length_bounds : ∀ {n : ℕ},
+  0 < n → padicValNat 2 n ≤ CollatzBitPotential.zeroBits n ∧ CollatzBitPotential.zeroBits n < n.size
+@CollatzBitPotential.trailing_one_block : ∀ {n r m : ℕ},
+  Odd m →
+    1 ≤ r →
+      n + 1 = 2 ^ r * m →
+        (∀ k < r, Odd (CollatzBitPotential.acceleratedOrbit n k)) ∧
+          CollatzBitPotential.acceleratedOrbit n r = 3 ^ r * m - 1 ∧
+            Even (CollatzBitPotential.acceleratedOrbit n r) ∧ n.popCount = (m - 1).popCount + r
+CollatzBitPotential.no_goodTime_27 : ∀ (k : ℕ), ¬CollatzBitPotential.GoodTime 27 k
+CollatzBitPotential.bitWindow_12_16384_false : ¬∀ (n : ℕ),
+    3 ≤ n → n < 16384 → ∃ k, 1 ≤ k ∧ k ≤ 12 * n.size ∧ CollatzBitPotential.GoodTime n k
+CollatzBitPotential.not_linearBitWindowCollatzConjecture : ¬CollatzBitPotential.LinearBitWindowCollatzConjecture
+CollatzBitPotential.zeroBits_orbit_block_le_iff_size_orbit_add_k_le : ∀ (n k : ℕ),
+  CollatzBitPotential.zeroBits (CollatzBitPotential.acceleratedOrbit n k) +
+          (CollatzBitPotential.acceleratedOrbit n k).popCount +
+        k ≤
+      CollatzBitPotential.zeroBits n + n.popCount + 2 * CollatzBitPotential.cycleOdds n k ↔
+    (CollatzBitPotential.acceleratedOrbit n k).size + k ≤ n.size + 2 * CollatzBitPotential.cycleOdds n k
+CollatzBitPotential.acceleratedCollatzConjecture_of_bitPotentialDrift : CollatzBitPotential.BitPotentialDriftHypothesis →
+  CollatzBitPotential.AcceleratedCollatzConjecture
+CollatzBitPotential.standardCollatzConjecture_of_bitPotentialDrift : CollatzBitPotential.BitPotentialDriftHypothesis →
+  CollatzBitPotential.StandardCollatzConjecture
+CollatzBitPotential.carryOverflowNonPersistence_of_bitPotentialDrift : CollatzBitPotential.BitPotentialDriftHypothesis →
+  CollatzBitPotential.CarryOverflowNonPersistence
+CollatzBitPotential.Audit.sparse_size_drop_not_potential_drop_850 : CollatzBitPotential.Audit.acceleratedOrbit 850 3 =
+    319 ∧
+  CollatzBitPotential.Audit.cycleOdds 850 3 = 1 ∧
+    2 * CollatzBitPotential.Audit.cycleOdds 850 3 < 3 ∧
+      3 ≤ 1 * Nat.size 850 ∧
+        (CollatzBitPotential.Audit.acceleratedOrbit 850 3).size < Nat.size 850 ∧
+          Nat.popCount 850 = 5 ∧
+            Nat.popCount 319 = 7 ∧
+              CollatzBitPotential.Audit.bitPotential 2 1 850 = 25 ∧ CollatzBitPotential.Audit.bitPotential 2 1 319 = 25
+'CollatzBitPotential.not_linearBitWindowCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedCollatzConjecture_of_bitPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

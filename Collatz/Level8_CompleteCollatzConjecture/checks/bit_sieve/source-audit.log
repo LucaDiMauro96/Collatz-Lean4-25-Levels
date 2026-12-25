@@ -1,0 +1,4 @@
+PASS: sole import Mathlib
+PASS: warningAsError enabled
+PASS: zero sorry/admit/native_decide/opaque/unsafe/custom axiom declarations after stripping nested comments
+PASS: exactly one acceleratedStep and one acceleratedOrbit definition

@@ -1,0 +1,5 @@
+PASS: 18 axiom reports, sole Mathlib import, warningAsError
+PASS: source forbidden-construct scan and clean compile log
+PASS: 3,194,850-record scan, 64 balanced chunks, independent digest verification
+PASS: 300 mandatory trajectory rows and warning values
+PASS: independent 16,381-row candidate verification report present

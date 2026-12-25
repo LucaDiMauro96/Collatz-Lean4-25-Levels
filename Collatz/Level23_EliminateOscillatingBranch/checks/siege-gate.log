@@ -1,0 +1,4 @@
+PROVED #11. The argument was checked by: lean, model.
+  lean: PASS: build diretta, lake env lean e lake build Collatz, 450/450 assiomi standard, 50/50 controlli e audit degli enunciati
+  compute: PASS: formula di Eulero, code pari, soglie critiche, 13 massimi congiunti e lifting ciclotomico ri-calcolati; frontiere ancora OPEN
+  model: PASS: audit indipendente m8 sul prefisso e le 67 nuove dichiarazioni; nessun gap, massimi non ribelli e frontiere OPEN

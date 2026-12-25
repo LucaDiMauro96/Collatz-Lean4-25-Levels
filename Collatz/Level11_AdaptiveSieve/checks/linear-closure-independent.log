@@ -1,0 +1,33 @@
+def CollatzAdaptiveSieve.Survives24 : ℕ → Prop :=
+fun x => 16 ≤ CollatzAdaptiveSieve.cycleOdds x 24
+def CollatzAdaptiveSieve.TreeSurvives24 : ℕ → Prop :=
+fun x =>
+  CollatzAdaptiveSieve.Survives8 (x % 256) ∧
+    CollatzAdaptiveSieve.Survives16 (x % 65536) ∧ CollatzAdaptiveSieve.Survives24 (x % 16777216)
+def CollatzAdaptiveSieve.LinearBitWindowCollatzConjecture : Prop :=
+∃ c, 1 ≤ c ∧ ∀ (n : ℕ), 3 ≤ n → ∃ k, 1 ≤ k ∧ k ≤ c * n.size ∧ 2 * CollatzAdaptiveSieve.cycleOdds n k < k
+@CollatzAdaptiveSieve.treeSurvives24_of_not_descent_3019 : ∀ {n : ℕ},
+  3019 ≤ n →
+    n ≤ CollatzAdaptiveSieve.orbit n 8 →
+      n ≤ CollatzAdaptiveSieve.orbit n 16 →
+        n ≤ CollatzAdaptiveSieve.orbit n 24 → CollatzAdaptiveSieve.TreeSurvives24 (n % 16777216)
+@CollatzAdaptiveSieve.treeSurvives24_of_not_descent : ∀ {n : ℕ},
+  3 ≤ n →
+    n ≤ CollatzAdaptiveSieve.orbit n 8 →
+      n ≤ CollatzAdaptiveSieve.orbit n 16 →
+        n ≤ CollatzAdaptiveSieve.orbit n 24 → CollatzAdaptiveSieve.TreeSurvives24 (n % 16777216)
+CollatzAdaptiveSieve.treeN24_exact : CollatzAdaptiveSieve.TreeN24 = 559690
+CollatzAdaptiveSieve.treeN24_not_below_three_percent : ¬CollatzAdaptiveSieve.TreeN24 * 100 < 3 * 16777216
+@CollatzAdaptiveSieve.small_value_descent : ∀ {n : ℕ},
+  3 ≤ n → n < 3019 → ∃ k, 1 ≤ k ∧ k ≤ 81 ∧ CollatzAdaptiveSieve.orbit n k < n
+CollatzAdaptiveSieve.exists_even_orbit_le_size : ∀ (n : ℕ), ∃ j ≤ n.size, Even (CollatzAdaptiveSieve.orbit n j)
+CollatzAdaptiveSieve.exists_maximalOddRun : ∀ (n a : ℕ),
+  ∃ r ≤ (CollatzAdaptiveSieve.orbit n a).size,
+    (∀ j < r, Odd (CollatzAdaptiveSieve.orbit n (a + j))) ∧ Even (CollatzAdaptiveSieve.orbit n (a + r))
+@CollatzAdaptiveSieve.size_orbit_add_k_le : ∀ {n : ℕ},
+  0 < n → ∀ (k : ℕ), (CollatzAdaptiveSieve.orbit n k).size + k ≤ n.size + 2 * CollatzAdaptiveSieve.cycleOdds n k
+CollatzAdaptiveSieve.orbitBitBalance : CollatzAdaptiveSieve.OrbitBitBalance
+CollatzAdaptiveSieve.two_mul_cycleOdds_27_ge : ∀ (k : ℕ), k ≤ 2 * CollatzAdaptiveSieve.cycleOdds 27 k
+CollatzAdaptiveSieve.not_linearBitWindowCollatzConjecture : ¬CollatzAdaptiveSieve.LinearBitWindowCollatzConjecture
+'CollatzAdaptiveSieve.treeN24_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdaptiveSieve.not_linearBitWindowCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]

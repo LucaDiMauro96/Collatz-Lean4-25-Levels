@@ -1,0 +1,41 @@
+Exact-integer island semantics audit (not a Lean certificate)
+range: 0 <= n < 16384
+checks per n: Nat.bits-equivalent list, two run implementations,
+  t+n%2=2r, t=0 iff n=0, r=0 iff n=0, t<=2*popCount, t<=size,
+  both low-bit recurrences,
+  and pointwise adjacent testBit identity through the implicit top zero.
+result: ALL CHECKS PASSED
+csv_sha256: eeef54aedd3e8ee2e432355e0f184bdf0164e9301efaf1c1699cee0950de5d49
+csv_rows_excluding_header: 16384
+max_bitIslands: 14 at n=10922
+max_maximalOneRuns: 7 at n=13653
+max_popCount: 14 at n=16383
+
+Selected rows: n, binary, size, popCount, runs, lowBit, islands, islands+lowBit, 2*runs
+0,0,0,0,0,0,0,0,0
+1,1,1,1,1,1,1,2,2
+2,10,2,1,1,0,2,2,2
+3,11,2,2,1,1,1,2,2
+5,101,3,2,2,1,3,4,4
+6,110,3,2,1,0,2,2,2
+7,111,3,3,1,1,1,2,2
+8,1000,4,1,1,0,2,2,2
+9,1001,4,2,2,1,3,4,4
+10,1010,4,2,2,0,4,4,4
+11,1011,4,3,2,1,3,4,4
+12,1100,4,2,1,0,2,2,2
+14,1110,4,3,1,0,2,2,2
+15,1111,4,4,1,1,1,2,2
+16,10000,5,1,1,0,2,2,2
+19,10011,5,3,2,1,3,4,4
+27,11011,5,4,2,1,3,4,4
+31,11111,5,5,1,1,1,2,2
+32,100000,6,1,1,0,2,2,2
+850,1101010010,10,5,4,0,8,8,8
+16383,11111111111111,14,14,1,1,1,2,2
+
+Counterexamples to identifying islands with runs:
+  n=2 (binary 10): islands=2, runs=1 (trailing zero/ even correction).
+  n=5 (binary 101): islands=3, runs=2 (odd correction t=2r-1).
+  n=10 (binary 1010): islands=4, runs=2 (even correction t=2r).
+  n=19: islands=3, runs=2; n=27: islands=3, runs=2; n=850: islands=8, runs=4.

@@ -1,0 +1,12 @@
+.ultramath/smy1f466l/m5/FiniteSupport.lean:97:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (FiniteSupportSet (L + 1) k \ FiniteSupportSet L k).card
+in the target expression
+  (FiniteSupportSet (L + 1) k \ FiniteSupportSet (L + 1 - 1) k).card = 2 ^ (L + 1 - 1)
+
+case succ
+k L : ℕ
+hL : 1 ≤ L + 1
+hLk : L + 1 ≤ k
+hsub : FiniteSupportSet L k ⊆ FiniteSupportSet (L + 1) k
+hLk' : L ≤ k
+⊢ (FiniteSupportSet (L + 1) k \ FiniteSupportSet (L + 1 - 1) k).card = 2 ^ (L + 1 - 1)

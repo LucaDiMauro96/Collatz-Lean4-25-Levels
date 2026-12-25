@@ -1,0 +1,992 @@
+{
+  "declarations": [
+    {
+      "name": "CollatzBitRunSieve.acceleratedStep",
+      "kind": "def",
+      "line": 25,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedOrbit",
+      "kind": "def",
+      "line": 29,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 31,
+      "attributes": "@[simp]",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 33,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedOrbit_succ'",
+      "kind": "theorem",
+      "line": 37,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedOrbit_one",
+      "kind": "theorem",
+      "line": 41,
+      "attributes": "@[simp]",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedOrbit_two",
+      "kind": "theorem",
+      "line": 45,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 49,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 53,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedStep_of_even_mod",
+      "kind": "theorem",
+      "line": 58,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedStep_of_odd_mod",
+      "kind": "theorem",
+      "line": 62,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_le_twelve_iff_lt_4096",
+      "kind": "theorem",
+      "line": 67,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.two_mul_acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 72,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.oddPrefix_data",
+      "kind": "theorem",
+      "line": 82,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.oddPrefix_closedForm",
+      "kind": "theorem",
+      "line": 131,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.oddPrefix_closedForm_pos",
+      "kind": "theorem",
+      "line": 139,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.two_pow_le_add_one_of_oddPrefix",
+      "kind": "theorem",
+      "line": 147,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.oddPrefix_le_size",
+      "kind": "theorem",
+      "line": 157,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.add_one_le_size_of_oddPrefix_through",
+      "kind": "theorem",
+      "line": 167,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.even_of_oddPrefix_of_size_le",
+      "kind": "theorem",
+      "line": 174,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.even_after_oddPrefix_of_eq_size",
+      "kind": "theorem",
+      "line": 189,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.oddPrefix_lt_size_add_one",
+      "kind": "theorem",
+      "line": 197,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.even_of_maximalOddPrefix",
+      "kind": "theorem",
+      "line": 204,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.exists_even_orbit_le_size",
+      "kind": "theorem",
+      "line": 217,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.oddPrefix_of_add_one_eq",
+      "kind": "theorem",
+      "line": 229,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.mersenne_oddPrefix",
+      "kind": "theorem",
+      "line": 263,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_two_pow_sub_one",
+      "kind": "theorem",
+      "line": 270,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.mersenne_attains_size_bound",
+      "kind": "theorem",
+      "line": 287,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_acceleratedStep_add_one_of_even_pos",
+      "kind": "theorem",
+      "line": 296,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedOrbit_two_of_mod_four_eq_zero",
+      "kind": "theorem",
+      "line": 314,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedStep_of_mod_four_eq_two",
+      "kind": "theorem",
+      "line": 323,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedOrbit_two_of_mod_four_eq_one",
+      "kind": "theorem",
+      "line": 328,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedOrbit_two_lt_of_mod_four_eq_one",
+      "kind": "theorem",
+      "line": 337,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_acceleratedOrbit_two_le_of_mod_four_eq_one",
+      "kind": "theorem",
+      "line": 344,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_acceleratedOrbit_two_add_two_of_mod_four_eq_zero",
+      "kind": "theorem",
+      "line": 351,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_acceleratedStep_add_one_of_mod_four_eq_two",
+      "kind": "theorem",
+      "line": 366,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.residue_one_size_descent_counterexample_five",
+      "kind": "theorem",
+      "line": 373,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.residue_one_size_descent_counterexample_thirteen",
+      "kind": "theorem",
+      "line": 380,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.exists_two_step_size_or_value_descent_of_mod_four_ne_three",
+      "kind": "theorem",
+      "line": 391,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.mod_four_eq_three_of_no_two_step_size_or_value_descent",
+      "kind": "theorem",
+      "line": 410,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.mod_four_eq_one_or_three_of_no_two_step_size_descent",
+      "kind": "theorem",
+      "line": 421,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.mod_four_eq_three_of_minimal_eventual_size_descent_counterexample",
+      "kind": "theorem",
+      "line": 448,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.findSizeDescentAux",
+      "kind": "def",
+      "line": 480,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.findSizeDescent",
+      "kind": "def",
+      "line": 487,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.findSizeDescentAux_spec",
+      "kind": "theorem",
+      "line": 491,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.findOneAux",
+      "kind": "def",
+      "line": 514,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.findOne",
+      "kind": "def",
+      "line": 520,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.findOneAux_spec",
+      "kind": "theorem",
+      "line": 523,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_00",
+      "kind": "theorem",
+      "line": 546,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_01",
+      "kind": "theorem",
+      "line": 551,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_02",
+      "kind": "theorem",
+      "line": 556,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_03",
+      "kind": "theorem",
+      "line": 561,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_04",
+      "kind": "theorem",
+      "line": 566,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_05",
+      "kind": "theorem",
+      "line": 571,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_06",
+      "kind": "theorem",
+      "line": 576,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_07",
+      "kind": "theorem",
+      "line": 581,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_08",
+      "kind": "theorem",
+      "line": 586,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_09",
+      "kind": "theorem",
+      "line": 591,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_10",
+      "kind": "theorem",
+      "line": 596,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_11",
+      "kind": "theorem",
+      "line": 601,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_12",
+      "kind": "theorem",
+      "line": 606,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_13",
+      "kind": "theorem",
+      "line": 611,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_14",
+      "kind": "theorem",
+      "line": 616,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_15",
+      "kind": "theorem",
+      "line": 621,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_16",
+      "kind": "theorem",
+      "line": 626,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_17",
+      "kind": "theorem",
+      "line": 631,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_18",
+      "kind": "theorem",
+      "line": 636,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_19",
+      "kind": "theorem",
+      "line": 641,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_20",
+      "kind": "theorem",
+      "line": 646,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_21",
+      "kind": "theorem",
+      "line": 651,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_22",
+      "kind": "theorem",
+      "line": 656,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_23",
+      "kind": "theorem",
+      "line": 661,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_24",
+      "kind": "theorem",
+      "line": 666,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_25",
+      "kind": "theorem",
+      "line": 671,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_26",
+      "kind": "theorem",
+      "line": 676,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_27",
+      "kind": "theorem",
+      "line": 681,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_28",
+      "kind": "theorem",
+      "line": 686,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_29",
+      "kind": "theorem",
+      "line": 691,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_30",
+      "kind": "theorem",
+      "line": 696,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate_31",
+      "kind": "theorem",
+      "line": 701,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_00",
+      "kind": "theorem",
+      "line": 706,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_01",
+      "kind": "theorem",
+      "line": 711,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_02",
+      "kind": "theorem",
+      "line": 716,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_03",
+      "kind": "theorem",
+      "line": 721,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_04",
+      "kind": "theorem",
+      "line": 726,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_05",
+      "kind": "theorem",
+      "line": 731,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_06",
+      "kind": "theorem",
+      "line": 736,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_07",
+      "kind": "theorem",
+      "line": 741,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_08",
+      "kind": "theorem",
+      "line": 746,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_09",
+      "kind": "theorem",
+      "line": 751,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_10",
+      "kind": "theorem",
+      "line": 756,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_11",
+      "kind": "theorem",
+      "line": 761,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_12",
+      "kind": "theorem",
+      "line": 766,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_13",
+      "kind": "theorem",
+      "line": 771,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_14",
+      "kind": "theorem",
+      "line": 776,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_15",
+      "kind": "theorem",
+      "line": 781,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_16",
+      "kind": "theorem",
+      "line": 786,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_17",
+      "kind": "theorem",
+      "line": 791,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_18",
+      "kind": "theorem",
+      "line": 796,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_19",
+      "kind": "theorem",
+      "line": 801,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_20",
+      "kind": "theorem",
+      "line": 806,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_21",
+      "kind": "theorem",
+      "line": 811,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_22",
+      "kind": "theorem",
+      "line": 816,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_23",
+      "kind": "theorem",
+      "line": 821,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_24",
+      "kind": "theorem",
+      "line": 826,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_25",
+      "kind": "theorem",
+      "line": 831,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_26",
+      "kind": "theorem",
+      "line": 836,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_27",
+      "kind": "theorem",
+      "line": 841,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_28",
+      "kind": "theorem",
+      "line": 846,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_29",
+      "kind": "theorem",
+      "line": 851,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_30",
+      "kind": "theorem",
+      "line": 856,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate_31",
+      "kind": "theorem",
+      "line": 861,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_search_certificate",
+      "kind": "theorem",
+      "line": 866,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.reaches_one_search_certificate",
+      "kind": "theorem",
+      "line": 968,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.exists_size_descent_of_three_le_of_lt_4096",
+      "kind": "theorem",
+      "line": 1071,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.exists_reaches_one_bounded_of_one_le_of_lt_4096",
+      "kind": "theorem",
+      "line": 1091,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.exists_reaches_one_of_one_le_of_lt_4096",
+      "kind": "theorem",
+      "line": 1108,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.no_size_descent_27_through_60",
+      "kind": "theorem",
+      "line": 1115,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.size_descent_27_at_65",
+      "kind": "theorem",
+      "line": 1121,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.requested_size_descent_60_is_false",
+      "kind": "theorem",
+      "line": 1126,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.no_size_descent_2223_through_87",
+      "kind": "theorem",
+      "line": 1136,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.no_arrival_3711_through_149",
+      "kind": "theorem",
+      "line": 1142,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedOrbit_add",
+      "kind": "theorem",
+      "line": 1146,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedStep_pos",
+      "kind": "theorem",
+      "line": 1152,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.acceleratedOrbit_pos",
+      "kind": "theorem",
+      "line": 1163,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.lt_of_size_lt",
+      "kind": "theorem",
+      "line": 1172,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.CarryOverflowNonPersistence",
+      "kind": "def",
+      "line": 1179,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.WindowedBitLengthDescent",
+      "kind": "def",
+      "line": 1186,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.sizeDescent_of_carry",
+      "kind": "theorem",
+      "line": 1194,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.exists_windowed_of_carry",
+      "kind": "theorem",
+      "line": 1229,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.exists_windowed_iff_carry",
+      "kind": "theorem",
+      "line": 1250,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.bounded_window_of_finite_certificate",
+      "kind": "theorem",
+      "line": 1261,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.no_size_descent_27_le_60",
+      "kind": "theorem",
+      "line": 1271,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.descent_27_at_65",
+      "kind": "theorem",
+      "line": 1282,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.no_size_descent_2223_le_87",
+      "kind": "theorem",
+      "line": 1288,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.descent_2223_at_88",
+      "kind": "theorem",
+      "line": 1298,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.not_windowed_87_on_size_le_twelve",
+      "kind": "theorem",
+      "line": 1303,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.not_windowed_60_on_size_le_twelve",
+      "kind": "theorem",
+      "line": 1311,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.window_88_on_size_le_twelve",
+      "kind": "theorem",
+      "line": 1321,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.window_88_below_4096",
+      "kind": "theorem",
+      "line": 1330,
+      "attributes": "",
+      "protected": false
+    },
+    {
+      "name": "CollatzBitRunSieve.orbit_27_60",
+      "kind": "theorem",
+      "line": 1339,
+      "attributes": "",
+      "protected": false
+    }
+  ],
+  "private_count": 0
+}

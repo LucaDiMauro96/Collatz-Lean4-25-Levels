@@ -1,0 +1,268 @@
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:211:34: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:213:75: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 2
+  3 ≤ a ≤ 4095
+  0 ≤ a ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑⟨↑n % 256, ⋯⟩
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:217:36: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  3 ≤ a ≤ 4095
+  0 ≤ a ≤ 255
+where
+ a := ↑↑n
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:223:36: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 1
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:229:36: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 2
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:235:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 3
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:241:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 4
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:247:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 5
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:253:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 6
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:259:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 7
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:265:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 8
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:271:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 9
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:277:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 10
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:283:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 11
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:289:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 12
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:295:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 13
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:301:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 14
+  3 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:317:34: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:319:78: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  1 ≤ a ≤ 4095
+  0 ≤ a ≤ 255
+where
+ a := ↑↑n
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:323:36: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  1 ≤ a ≤ 4095
+  0 ≤ a ≤ 255
+where
+ a := ↑↑n
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:329:36: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 1
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:335:36: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 2
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:341:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 3
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:347:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 4
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:353:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 5
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:359:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 6
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:365:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 7
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:371:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 8
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:377:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 9
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:383:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 10
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:389:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 11
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:395:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 12
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:401:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 13
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+Collatz/Level8_CompleteCollatzConjecture/work/bit_sieve/components/FiniteCertificates.lean:407:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 14
+  1 ≤ a ≤ 4095
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑↑n
+ b := ↑↑n / 256
+'BitRunSieve.size_descent_88_finite' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BitRunSieve.reachesOne_finite' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,4462 @@
+{
+  "source": "Collatz/Level10_SurvivorTree16/CollatzSurvivorTree16.lean",
+  "module": "Collatz.Level10_SurvivorTree16.CollatzSurvivorTree16",
+  "declarations": [
+    {
+      "name": "CollatzSurvivorTree16.acceleratedStep",
+      "kind": "def",
+      "line": 23,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit",
+      "kind": "def",
+      "line": 27,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleOdds",
+      "kind": "def",
+      "line": 30,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleCorrection",
+      "kind": "def",
+      "line": 35,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 42,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 44,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_succ'",
+      "kind": "theorem",
+      "line": 48,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": true
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_add",
+      "kind": "theorem",
+      "line": 52,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_one",
+      "kind": "theorem",
+      "line": 57,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 61,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 65,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.two_mul_acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 70,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.two_mul_acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 75,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleOdds_zero",
+      "kind": "theorem",
+      "line": 83,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleOdds_succ",
+      "kind": "theorem",
+      "line": 85,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleCorrection_zero",
+      "kind": "theorem",
+      "line": 89,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleCorrection_succ",
+      "kind": "theorem",
+      "line": 91,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleOdds_add",
+      "kind": "theorem",
+      "line": 98,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleCorrection_add",
+      "kind": "theorem",
+      "line": 110,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.affine_two_block",
+      "kind": "theorem",
+      "line": 127,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.affine_identity",
+      "kind": "theorem",
+      "line": 147,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.affine_identity_add",
+      "kind": "theorem",
+      "line": 183,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleOdds_le",
+      "kind": "theorem",
+      "line": 192,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedStep_modEq",
+      "kind": "theorem",
+      "line": 200,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_modEq_full",
+      "kind": "theorem",
+      "line": 222,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_modEq_of_le",
+      "kind": "theorem",
+      "line": 234,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_parity_eq",
+      "kind": "theorem",
+      "line": 241,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleOdds_eq_of_modEq",
+      "kind": "theorem",
+      "line": 248,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleCorrection_eq_of_modEq",
+      "kind": "theorem",
+      "line": 264,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_eq_add_of_affine",
+      "kind": "theorem",
+      "line": 280,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_eq_residue_add",
+      "kind": "theorem",
+      "line": 294,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit8_fiber",
+      "kind": "theorem",
+      "line": 310,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit8_fiber_mod",
+      "kind": "theorem",
+      "line": 330,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit8_mod256_of_mod65536",
+      "kind": "theorem",
+      "line": 341,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit8_fiber_zmod",
+      "kind": "theorem",
+      "line": 350,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.three_pow_sixty_four_zmod",
+      "kind": "theorem",
+      "line": 359,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit8_fiber_quotient_zmod",
+      "kind": "theorem",
+      "line": 364,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Survives8",
+      "kind": "def",
+      "line": 386,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Survives16",
+      "kind": "def",
+      "line": 389,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.TreeSurvives16",
+      "kind": "def",
+      "line": 392,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.treeSurvives16_implies_survives8",
+      "kind": "theorem",
+      "line": 395,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.survives16_not_survives8_counterexample",
+      "kind": "theorem",
+      "line": 399,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.survives8Decidable",
+      "kind": "instance",
+      "line": 404,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.survives16Decidable",
+      "kind": "instance",
+      "line": 407,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.treeSurvives16Decidable",
+      "kind": "instance",
+      "line": 410,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.cycleOdds_le",
+      "kind": "theorem",
+      "line": 436,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.cycleCorrection_add_two_pow_le",
+      "kind": "theorem",
+      "line": 452,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.cycleCorrection16_sharp",
+      "kind": "theorem",
+      "line": 497,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.descent_of_base",
+      "kind": "theorem",
+      "line": 503,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.correctionRatioBound",
+      "kind": "theorem",
+      "line": 512,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.baseCertificate16",
+      "kind": "theorem",
+      "line": 525,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.survives_of_not_descent_573",
+      "kind": "theorem",
+      "line": 538,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.correctionRatioBound_attained",
+      "kind": "theorem",
+      "line": 563,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.uniform_base_cutoff_cannot_be_572",
+      "kind": "theorem",
+      "line": 571,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.baseCertificate8",
+      "kind": "theorem",
+      "line": 579,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.survives8_of_not_descent_130",
+      "kind": "theorem",
+      "line": 585,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.smallCertificate8",
+      "kind": "theorem",
+      "line": 608,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.survives8_of_not_descent",
+      "kind": "theorem",
+      "line": 616,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.counterexample_25",
+      "kind": "theorem",
+      "line": 627,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.smallCertificate16",
+      "kind": "theorem",
+      "line": 633,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.survives16_of_not_descent",
+      "kind": "theorem",
+      "line": 641,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.counterexample_2",
+      "kind": "theorem",
+      "line": 656,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.exceptionCertificate16",
+      "kind": "theorem",
+      "line": 663,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.smallCertificateBoth",
+      "kind": "theorem",
+      "line": 671,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.survives8_and_survives16_of_not_descent_573",
+      "kind": "theorem",
+      "line": 680,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.survives8_and_survives16_of_not_descent",
+      "kind": "theorem",
+      "line": 696,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.survives16_of_not_descent_affine",
+      "kind": "theorem",
+      "line": 714,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.survives8_and_survives16_of_not_descent_573_affine",
+      "kind": "theorem",
+      "line": 722,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.survives8_and_survives16_of_not_descent_affine",
+      "kind": "theorem",
+      "line": 735,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.counterexample_both_2",
+      "kind": "theorem",
+      "line": 748,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.small_descent_chunk_0",
+      "kind": "theorem",
+      "line": 756,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.small_descent_chunk_73",
+      "kind": "theorem",
+      "line": 761,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.small_descent_chunk_146",
+      "kind": "theorem",
+      "line": 766,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.small_descent_chunk_219",
+      "kind": "theorem",
+      "line": 771,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.small_descent_chunk_292",
+      "kind": "theorem",
+      "line": 776,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.small_descent_chunk_365",
+      "kind": "theorem",
+      "line": 781,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.small_descent_chunk_438",
+      "kind": "theorem",
+      "line": 786,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.small_descent_chunk_511",
+      "kind": "theorem",
+      "line": 791,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.small_descent_fin",
+      "kind": "theorem",
+      "line": 798,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Threshold.small_value_descent",
+      "kind": "theorem",
+      "line": 840,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 861,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 863,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedOrbit_add",
+      "kind": "theorem",
+      "line": 867,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedOrbit_one",
+      "kind": "theorem",
+      "line": 872,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 876,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 880,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.two_mul_acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 885,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.two_mul_acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 890,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.cycleOdds_zero",
+      "kind": "theorem",
+      "line": 898,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.cycleOdds_succ",
+      "kind": "theorem",
+      "line": 900,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.cycleCorrection_zero",
+      "kind": "theorem",
+      "line": 904,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.cycleCorrection_succ",
+      "kind": "theorem",
+      "line": 906,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.affine_identity",
+      "kind": "theorem",
+      "line": 913,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.treeSurvives16_mod_iff",
+      "kind": "theorem",
+      "line": 949,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.CriticalDescentAt",
+      "kind": "def",
+      "line": 956,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.criticalDescentAt_iff_orbit_lt",
+      "kind": "theorem",
+      "line": 961,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.HighOddDensityResidue16Conjecture",
+      "kind": "def",
+      "line": 996,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.SurvivorValueDescent16",
+      "kind": "def",
+      "line": 1001,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.highOddDensity16_iff_survivorValueDescent",
+      "kind": "theorem",
+      "line": 1005,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.HighOddDensityResidue256Conjecture",
+      "kind": "def",
+      "line": 1016,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.SixteenStepDescentCertificate",
+      "kind": "def",
+      "line": 1022,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.SmallDescentCertificate",
+      "kind": "def",
+      "line": 1027,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.sixteenStepDescentCertificate_of_nonDescent",
+      "kind": "theorem",
+      "line": 1034,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.large_value_descent_of_highOddDensity16",
+      "kind": "theorem",
+      "line": 1049,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.CarryOverflowNonPersistence",
+      "kind": "def",
+      "line": 1061,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.AcceleratedCollatzConjecture",
+      "kind": "def",
+      "line": 1067,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.carryOverflowNonPersistence_of_highOddDensity16",
+      "kind": "theorem",
+      "line": 1071,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.lt_of_size_lt",
+      "kind": "theorem",
+      "line": 1084,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.StrictNumericalDescent",
+      "kind": "def",
+      "line": 1090,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.strictNumericalDescent_of_carry",
+      "kind": "theorem",
+      "line": 1093,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedStep_pos",
+      "kind": "theorem",
+      "line": 1104,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedOrbit_pos",
+      "kind": "theorem",
+      "line": 1114,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedCollatz_of_carry",
+      "kind": "theorem",
+      "line": 1123,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedCollatz_of_highOddDensity16",
+      "kind": "theorem",
+      "line": 1140,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.carryOverflowNonPersistence_of_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1149,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.carryOverflowNonPersistence_iff_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1161,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.highOddDensity16_of_acceleratedCollatz_any_cutoff",
+      "kind": "theorem",
+      "line": 1169,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.highOddDensity16_of_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1189,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.highOddDensity256_of_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1195,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.highOddDensity256_of_highOddDensity16",
+      "kind": "theorem",
+      "line": 1211,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.highOddDensity16_iff_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1221,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.CriticalDescentAt",
+      "kind": "abbrev",
+      "line": 1235,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.HighOddDensityResidue16Conjecture",
+      "kind": "abbrev",
+      "line": 1236,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.SurvivorValueDescent16",
+      "kind": "abbrev",
+      "line": 1238,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.HighOddDensityResidue256Conjecture",
+      "kind": "abbrev",
+      "line": 1239,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.SixteenStepDescentCertificate",
+      "kind": "abbrev",
+      "line": 1241,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.SmallDescentCertificate",
+      "kind": "abbrev",
+      "line": 1243,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.CarryOverflowNonPersistence",
+      "kind": "abbrev",
+      "line": 1244,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.AcceleratedCollatzConjecture",
+      "kind": "abbrev",
+      "line": 1245,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.StrictNumericalDescent",
+      "kind": "abbrev",
+      "line": 1246,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.criticalDescentAt_iff_orbit_lt",
+      "kind": "theorem",
+      "line": 1248,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.treeSurvives16_mod_iff",
+      "kind": "theorem",
+      "line": 1252,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.highOddDensity16_iff_survivorValueDescent",
+      "kind": "theorem",
+      "line": 1257,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.sixteenStepDescentCertificate_of_nonDescent",
+      "kind": "theorem",
+      "line": 1261,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.affine_identity8_residue",
+      "kind": "theorem",
+      "line": 1269,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.affine_identity16_residue",
+      "kind": "theorem",
+      "line": 1283,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.correctionRatioBound_attained",
+      "kind": "theorem",
+      "line": 1296,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.uniform_base_cutoff_cannot_be_572",
+      "kind": "theorem",
+      "line": 1300,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.survives8_and_survives16_of_not_descent_573",
+      "kind": "theorem",
+      "line": 1305,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.survives8_and_survives16_of_not_descent",
+      "kind": "theorem",
+      "line": 1312,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.counterexample_2",
+      "kind": "theorem",
+      "line": 1318,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.counterexample_both_2",
+      "kind": "theorem",
+      "line": 1322,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.sixteenStepDescentCertificate_573",
+      "kind": "theorem",
+      "line": 1328,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.sixteenStepDescentCertificate_3",
+      "kind": "theorem",
+      "line": 1334,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.smallDescentCertificate_573",
+      "kind": "theorem",
+      "line": 1339,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.smallDescentCertificate_3",
+      "kind": "theorem",
+      "line": 1345,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.sixteenStepDescentCertificate_2",
+      "kind": "theorem",
+      "line": 1351,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.smallDescentCertificate_2",
+      "kind": "theorem",
+      "line": 1359,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.not_sixteenStepDescentCertificate_0",
+      "kind": "theorem",
+      "line": 1364,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.not_sixteenStepDescentCertificate_1",
+      "kind": "theorem",
+      "line": 1371,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.large_value_descent_of_highOddDensity16",
+      "kind": "theorem",
+      "line": 1378,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.carryOverflowNonPersistence_of_highOddDensity16",
+      "kind": "theorem",
+      "line": 1384,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedCollatz_of_carry",
+      "kind": "theorem",
+      "line": 1390,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedCollatz_of_highOddDensity16",
+      "kind": "theorem",
+      "line": 1393,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.carryOverflowNonPersistence_of_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1399,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.carryOverflowNonPersistence_iff_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1403,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.highOddDensity16_of_acceleratedCollatz_any_cutoff",
+      "kind": "theorem",
+      "line": 1408,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.highOddDensity16_of_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1413,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.highOddDensity256_of_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1417,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.highOddDensity256_of_highOddDensity16",
+      "kind": "theorem",
+      "line": 1421,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.highOddDensity16_iff_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1427,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedCollatz_of_highOddDensity16_2",
+      "kind": "theorem",
+      "line": 1436,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.highOddDensity16_iff_acceleratedCollatz_2",
+      "kind": "theorem",
+      "line": 1441,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.LiteralHighOddDensityResidue16Conjecture",
+      "kind": "def",
+      "line": 1448,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.LiteralSurvivorValueDescent16",
+      "kind": "def",
+      "line": 1453,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.literalHighOddDensity16_iff_survivorValueDescent",
+      "kind": "theorem",
+      "line": 1457,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.highOddDensity16_of_literalHighOddDensity16",
+      "kind": "theorem",
+      "line": 1469,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.literalHighOddDensity16_of_highOddDensity16",
+      "kind": "theorem",
+      "line": 1477,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.literalHighOddDensity16_iff_highOddDensity16",
+      "kind": "theorem",
+      "line": 1487,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedCollatz_of_literalHighOddDensity16",
+      "kind": "theorem",
+      "line": 1495,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.highOddDensity256_of_literalHighOddDensity16",
+      "kind": "theorem",
+      "line": 1504,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.literalHighOddDensity16_of_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1515,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.literalHighOddDensity16_iff_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1535,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedCollatz_of_highOddDensity16_573",
+      "kind": "theorem",
+      "line": 1544,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.carryOverflowNonPersistence_of_highOddDensity16_573",
+      "kind": "theorem",
+      "line": 1549,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.highOddDensity256_of_highOddDensity16_573",
+      "kind": "theorem",
+      "line": 1554,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.highOddDensity16_iff_acceleratedCollatz_573",
+      "kind": "theorem",
+      "line": 1559,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedCollatz_of_literalHighOddDensity16_573",
+      "kind": "theorem",
+      "line": 1565,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.literalHighOddDensity16_iff_acceleratedCollatz_573",
+      "kind": "theorem",
+      "line": 1571,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedCollatz_of_highOddDensity16_exact",
+      "kind": "theorem",
+      "line": 1580,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.highOddDensity16_iff_acceleratedCollatz_exact",
+      "kind": "theorem",
+      "line": 1585,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.acceleratedStep",
+      "kind": "def",
+      "line": 1601,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.acceleratedOrbit",
+      "kind": "def",
+      "line": 1605,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.ResidueProfile",
+      "kind": "structure",
+      "line": 1608,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.residueProfile",
+      "kind": "def",
+      "line": 1615,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.cycleOdds",
+      "kind": "def",
+      "line": 1625,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.cycleOdds_eq_profile",
+      "kind": "theorem",
+      "line": 1632,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.forwardCycleOdds",
+      "kind": "def",
+      "line": 1642,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.acceleratedOrbit_succ_reverse",
+      "kind": "theorem",
+      "line": 1647,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.cycleOdds_add",
+      "kind": "theorem",
+      "line": 1652,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.cycleOdds_eq_forward",
+      "kind": "theorem",
+      "line": 1666,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.affineCorrection",
+      "kind": "def",
+      "line": 1681,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.Survives8",
+      "kind": "def",
+      "line": 1684,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.Survives16",
+      "kind": "def",
+      "line": 1687,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.survives8Decidable",
+      "kind": "instance",
+      "line": 1689,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.survives16Decidable",
+      "kind": "instance",
+      "line": 1692,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.survives16b",
+      "kind": "def",
+      "line": 1696,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.counterexample_73",
+      "kind": "theorem",
+      "line": 1699,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.not_survives16_implies_survives8",
+      "kind": "theorem",
+      "line": 1703,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.TreeSurvives16",
+      "kind": "def",
+      "line": 1709,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.treeSurvives16Decidable",
+      "kind": "instance",
+      "line": 1711,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.treeSurvives16_implies_survives8",
+      "kind": "theorem",
+      "line": 1715,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.treeSurvives16_implies_survives16",
+      "kind": "theorem",
+      "line": 1719,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.countBlocks",
+      "kind": "def",
+      "line": 1723,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.countBlocks_eq",
+      "kind": "theorem",
+      "line": 1727,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount",
+      "kind": "def",
+      "line": 1739,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.raw_count_eq_chunks",
+      "kind": "theorem",
+      "line": 1743,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentResidues",
+      "kind": "def",
+      "line": 1749,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parent_filter_eq",
+      "kind": "theorem",
+      "line": 1755,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parent_count",
+      "kind": "theorem",
+      "line": 1760,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_0",
+      "kind": "theorem",
+      "line": 1764,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_1",
+      "kind": "theorem",
+      "line": 1766,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_2",
+      "kind": "theorem",
+      "line": 1768,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_3",
+      "kind": "theorem",
+      "line": 1770,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_4",
+      "kind": "theorem",
+      "line": 1772,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_5",
+      "kind": "theorem",
+      "line": 1774,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_6",
+      "kind": "theorem",
+      "line": 1776,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_7",
+      "kind": "theorem",
+      "line": 1778,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_8",
+      "kind": "theorem",
+      "line": 1780,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_9",
+      "kind": "theorem",
+      "line": 1782,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_10",
+      "kind": "theorem",
+      "line": 1784,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_11",
+      "kind": "theorem",
+      "line": 1786,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_12",
+      "kind": "theorem",
+      "line": 1788,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_13",
+      "kind": "theorem",
+      "line": 1790,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_14",
+      "kind": "theorem",
+      "line": 1792,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_15",
+      "kind": "theorem",
+      "line": 1794,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_16",
+      "kind": "theorem",
+      "line": 1796,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_17",
+      "kind": "theorem",
+      "line": 1798,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_18",
+      "kind": "theorem",
+      "line": 1800,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_19",
+      "kind": "theorem",
+      "line": 1802,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_20",
+      "kind": "theorem",
+      "line": 1804,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_21",
+      "kind": "theorem",
+      "line": 1806,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_22",
+      "kind": "theorem",
+      "line": 1808,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_23",
+      "kind": "theorem",
+      "line": 1810,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_24",
+      "kind": "theorem",
+      "line": 1812,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_25",
+      "kind": "theorem",
+      "line": 1814,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_26",
+      "kind": "theorem",
+      "line": 1816,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_27",
+      "kind": "theorem",
+      "line": 1818,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_28",
+      "kind": "theorem",
+      "line": 1820,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_29",
+      "kind": "theorem",
+      "line": 1822,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_30",
+      "kind": "theorem",
+      "line": 1824,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_31",
+      "kind": "theorem",
+      "line": 1826,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_32",
+      "kind": "theorem",
+      "line": 1828,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_33",
+      "kind": "theorem",
+      "line": 1830,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_34",
+      "kind": "theorem",
+      "line": 1832,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_35",
+      "kind": "theorem",
+      "line": 1834,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_36",
+      "kind": "theorem",
+      "line": 1836,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_37",
+      "kind": "theorem",
+      "line": 1838,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_38",
+      "kind": "theorem",
+      "line": 1840,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_39",
+      "kind": "theorem",
+      "line": 1842,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_40",
+      "kind": "theorem",
+      "line": 1844,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_41",
+      "kind": "theorem",
+      "line": 1846,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_42",
+      "kind": "theorem",
+      "line": 1848,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_43",
+      "kind": "theorem",
+      "line": 1850,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_44",
+      "kind": "theorem",
+      "line": 1852,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_45",
+      "kind": "theorem",
+      "line": 1854,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_46",
+      "kind": "theorem",
+      "line": 1856,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_47",
+      "kind": "theorem",
+      "line": 1858,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_48",
+      "kind": "theorem",
+      "line": 1860,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_49",
+      "kind": "theorem",
+      "line": 1862,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_50",
+      "kind": "theorem",
+      "line": 1864,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_51",
+      "kind": "theorem",
+      "line": 1866,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_52",
+      "kind": "theorem",
+      "line": 1868,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_53",
+      "kind": "theorem",
+      "line": 1870,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_54",
+      "kind": "theorem",
+      "line": 1872,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_55",
+      "kind": "theorem",
+      "line": 1874,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_56",
+      "kind": "theorem",
+      "line": 1876,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_57",
+      "kind": "theorem",
+      "line": 1878,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_58",
+      "kind": "theorem",
+      "line": 1880,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_59",
+      "kind": "theorem",
+      "line": 1882,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_60",
+      "kind": "theorem",
+      "line": 1884,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_61",
+      "kind": "theorem",
+      "line": 1886,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_62",
+      "kind": "theorem",
+      "line": 1888,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_63",
+      "kind": "theorem",
+      "line": 1890,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_64",
+      "kind": "theorem",
+      "line": 1892,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_65",
+      "kind": "theorem",
+      "line": 1894,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_66",
+      "kind": "theorem",
+      "line": 1896,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_67",
+      "kind": "theorem",
+      "line": 1898,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_68",
+      "kind": "theorem",
+      "line": 1900,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_69",
+      "kind": "theorem",
+      "line": 1902,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_70",
+      "kind": "theorem",
+      "line": 1904,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_71",
+      "kind": "theorem",
+      "line": 1906,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_72",
+      "kind": "theorem",
+      "line": 1908,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_73",
+      "kind": "theorem",
+      "line": 1910,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_74",
+      "kind": "theorem",
+      "line": 1912,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_75",
+      "kind": "theorem",
+      "line": 1914,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_76",
+      "kind": "theorem",
+      "line": 1916,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_77",
+      "kind": "theorem",
+      "line": 1918,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_78",
+      "kind": "theorem",
+      "line": 1920,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_79",
+      "kind": "theorem",
+      "line": 1922,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_80",
+      "kind": "theorem",
+      "line": 1924,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_81",
+      "kind": "theorem",
+      "line": 1926,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_82",
+      "kind": "theorem",
+      "line": 1928,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_83",
+      "kind": "theorem",
+      "line": 1930,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_84",
+      "kind": "theorem",
+      "line": 1932,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_85",
+      "kind": "theorem",
+      "line": 1934,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_86",
+      "kind": "theorem",
+      "line": 1936,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_87",
+      "kind": "theorem",
+      "line": 1938,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_88",
+      "kind": "theorem",
+      "line": 1940,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_89",
+      "kind": "theorem",
+      "line": 1942,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_90",
+      "kind": "theorem",
+      "line": 1944,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_91",
+      "kind": "theorem",
+      "line": 1946,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_92",
+      "kind": "theorem",
+      "line": 1948,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_93",
+      "kind": "theorem",
+      "line": 1950,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_94",
+      "kind": "theorem",
+      "line": 1952,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_95",
+      "kind": "theorem",
+      "line": 1954,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_96",
+      "kind": "theorem",
+      "line": 1956,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_97",
+      "kind": "theorem",
+      "line": 1958,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_98",
+      "kind": "theorem",
+      "line": 1960,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_99",
+      "kind": "theorem",
+      "line": 1962,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_100",
+      "kind": "theorem",
+      "line": 1964,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_101",
+      "kind": "theorem",
+      "line": 1966,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_102",
+      "kind": "theorem",
+      "line": 1968,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_103",
+      "kind": "theorem",
+      "line": 1970,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_104",
+      "kind": "theorem",
+      "line": 1972,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_105",
+      "kind": "theorem",
+      "line": 1974,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_106",
+      "kind": "theorem",
+      "line": 1976,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_107",
+      "kind": "theorem",
+      "line": 1978,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_108",
+      "kind": "theorem",
+      "line": 1980,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_109",
+      "kind": "theorem",
+      "line": 1982,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_110",
+      "kind": "theorem",
+      "line": 1984,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_111",
+      "kind": "theorem",
+      "line": 1986,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_112",
+      "kind": "theorem",
+      "line": 1988,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_113",
+      "kind": "theorem",
+      "line": 1990,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_114",
+      "kind": "theorem",
+      "line": 1992,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_115",
+      "kind": "theorem",
+      "line": 1994,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_116",
+      "kind": "theorem",
+      "line": 1996,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_117",
+      "kind": "theorem",
+      "line": 1998,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_118",
+      "kind": "theorem",
+      "line": 2000,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_119",
+      "kind": "theorem",
+      "line": 2002,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_120",
+      "kind": "theorem",
+      "line": 2004,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_121",
+      "kind": "theorem",
+      "line": 2006,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_122",
+      "kind": "theorem",
+      "line": 2008,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_123",
+      "kind": "theorem",
+      "line": 2010,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_124",
+      "kind": "theorem",
+      "line": 2012,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_125",
+      "kind": "theorem",
+      "line": 2014,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_126",
+      "kind": "theorem",
+      "line": 2016,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_127",
+      "kind": "theorem",
+      "line": 2018,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_128",
+      "kind": "theorem",
+      "line": 2020,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_129",
+      "kind": "theorem",
+      "line": 2022,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_130",
+      "kind": "theorem",
+      "line": 2024,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_131",
+      "kind": "theorem",
+      "line": 2026,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_132",
+      "kind": "theorem",
+      "line": 2028,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_133",
+      "kind": "theorem",
+      "line": 2030,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_134",
+      "kind": "theorem",
+      "line": 2032,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_135",
+      "kind": "theorem",
+      "line": 2034,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_136",
+      "kind": "theorem",
+      "line": 2036,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_137",
+      "kind": "theorem",
+      "line": 2038,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_138",
+      "kind": "theorem",
+      "line": 2040,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_139",
+      "kind": "theorem",
+      "line": 2042,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_140",
+      "kind": "theorem",
+      "line": 2044,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_141",
+      "kind": "theorem",
+      "line": 2046,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_142",
+      "kind": "theorem",
+      "line": 2048,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_143",
+      "kind": "theorem",
+      "line": 2050,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_144",
+      "kind": "theorem",
+      "line": 2052,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_145",
+      "kind": "theorem",
+      "line": 2054,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_146",
+      "kind": "theorem",
+      "line": 2056,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_147",
+      "kind": "theorem",
+      "line": 2058,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_148",
+      "kind": "theorem",
+      "line": 2060,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_149",
+      "kind": "theorem",
+      "line": 2062,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_150",
+      "kind": "theorem",
+      "line": 2064,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_151",
+      "kind": "theorem",
+      "line": 2066,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_152",
+      "kind": "theorem",
+      "line": 2068,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_153",
+      "kind": "theorem",
+      "line": 2070,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_154",
+      "kind": "theorem",
+      "line": 2072,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_155",
+      "kind": "theorem",
+      "line": 2074,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_156",
+      "kind": "theorem",
+      "line": 2076,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_157",
+      "kind": "theorem",
+      "line": 2078,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_158",
+      "kind": "theorem",
+      "line": 2080,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_159",
+      "kind": "theorem",
+      "line": 2082,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_160",
+      "kind": "theorem",
+      "line": 2084,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_161",
+      "kind": "theorem",
+      "line": 2086,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_162",
+      "kind": "theorem",
+      "line": 2088,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_163",
+      "kind": "theorem",
+      "line": 2090,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_164",
+      "kind": "theorem",
+      "line": 2092,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_165",
+      "kind": "theorem",
+      "line": 2094,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_166",
+      "kind": "theorem",
+      "line": 2096,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_167",
+      "kind": "theorem",
+      "line": 2098,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_168",
+      "kind": "theorem",
+      "line": 2100,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_169",
+      "kind": "theorem",
+      "line": 2102,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_170",
+      "kind": "theorem",
+      "line": 2104,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_171",
+      "kind": "theorem",
+      "line": 2106,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_172",
+      "kind": "theorem",
+      "line": 2108,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_173",
+      "kind": "theorem",
+      "line": 2110,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_174",
+      "kind": "theorem",
+      "line": 2112,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_175",
+      "kind": "theorem",
+      "line": 2114,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_176",
+      "kind": "theorem",
+      "line": 2116,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_177",
+      "kind": "theorem",
+      "line": 2118,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_178",
+      "kind": "theorem",
+      "line": 2120,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_179",
+      "kind": "theorem",
+      "line": 2122,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_180",
+      "kind": "theorem",
+      "line": 2124,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_181",
+      "kind": "theorem",
+      "line": 2126,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_182",
+      "kind": "theorem",
+      "line": 2128,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_183",
+      "kind": "theorem",
+      "line": 2130,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_184",
+      "kind": "theorem",
+      "line": 2132,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_185",
+      "kind": "theorem",
+      "line": 2134,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_186",
+      "kind": "theorem",
+      "line": 2136,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_187",
+      "kind": "theorem",
+      "line": 2138,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_188",
+      "kind": "theorem",
+      "line": 2140,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_189",
+      "kind": "theorem",
+      "line": 2142,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_190",
+      "kind": "theorem",
+      "line": 2144,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_191",
+      "kind": "theorem",
+      "line": 2146,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_192",
+      "kind": "theorem",
+      "line": 2148,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_193",
+      "kind": "theorem",
+      "line": 2150,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_194",
+      "kind": "theorem",
+      "line": 2152,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_195",
+      "kind": "theorem",
+      "line": 2154,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_196",
+      "kind": "theorem",
+      "line": 2156,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_197",
+      "kind": "theorem",
+      "line": 2158,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_198",
+      "kind": "theorem",
+      "line": 2160,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_199",
+      "kind": "theorem",
+      "line": 2162,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_200",
+      "kind": "theorem",
+      "line": 2164,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_201",
+      "kind": "theorem",
+      "line": 2166,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_202",
+      "kind": "theorem",
+      "line": 2168,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_203",
+      "kind": "theorem",
+      "line": 2170,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_204",
+      "kind": "theorem",
+      "line": 2172,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_205",
+      "kind": "theorem",
+      "line": 2174,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_206",
+      "kind": "theorem",
+      "line": 2176,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_207",
+      "kind": "theorem",
+      "line": 2178,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_208",
+      "kind": "theorem",
+      "line": 2180,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_209",
+      "kind": "theorem",
+      "line": 2182,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_210",
+      "kind": "theorem",
+      "line": 2184,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_211",
+      "kind": "theorem",
+      "line": 2186,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_212",
+      "kind": "theorem",
+      "line": 2188,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_213",
+      "kind": "theorem",
+      "line": 2190,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_214",
+      "kind": "theorem",
+      "line": 2192,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_215",
+      "kind": "theorem",
+      "line": 2194,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_216",
+      "kind": "theorem",
+      "line": 2196,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_217",
+      "kind": "theorem",
+      "line": 2198,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_218",
+      "kind": "theorem",
+      "line": 2200,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_219",
+      "kind": "theorem",
+      "line": 2202,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_220",
+      "kind": "theorem",
+      "line": 2204,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_221",
+      "kind": "theorem",
+      "line": 2206,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_222",
+      "kind": "theorem",
+      "line": 2208,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_223",
+      "kind": "theorem",
+      "line": 2210,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_224",
+      "kind": "theorem",
+      "line": 2212,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_225",
+      "kind": "theorem",
+      "line": 2214,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_226",
+      "kind": "theorem",
+      "line": 2216,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_227",
+      "kind": "theorem",
+      "line": 2218,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_228",
+      "kind": "theorem",
+      "line": 2220,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_229",
+      "kind": "theorem",
+      "line": 2222,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_230",
+      "kind": "theorem",
+      "line": 2224,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_231",
+      "kind": "theorem",
+      "line": 2226,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_232",
+      "kind": "theorem",
+      "line": 2228,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_233",
+      "kind": "theorem",
+      "line": 2230,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_234",
+      "kind": "theorem",
+      "line": 2232,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_235",
+      "kind": "theorem",
+      "line": 2234,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_236",
+      "kind": "theorem",
+      "line": 2236,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_237",
+      "kind": "theorem",
+      "line": 2238,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_238",
+      "kind": "theorem",
+      "line": 2240,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_239",
+      "kind": "theorem",
+      "line": 2242,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_240",
+      "kind": "theorem",
+      "line": 2244,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_241",
+      "kind": "theorem",
+      "line": 2246,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_242",
+      "kind": "theorem",
+      "line": 2248,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_243",
+      "kind": "theorem",
+      "line": 2250,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_244",
+      "kind": "theorem",
+      "line": 2252,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_245",
+      "kind": "theorem",
+      "line": 2254,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_246",
+      "kind": "theorem",
+      "line": 2256,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_247",
+      "kind": "theorem",
+      "line": 2258,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_248",
+      "kind": "theorem",
+      "line": 2260,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_249",
+      "kind": "theorem",
+      "line": 2262,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_250",
+      "kind": "theorem",
+      "line": 2264,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_251",
+      "kind": "theorem",
+      "line": 2266,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_252",
+      "kind": "theorem",
+      "line": 2268,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_253",
+      "kind": "theorem",
+      "line": 2270,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_254",
+      "kind": "theorem",
+      "line": 2272,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.rawChunkCount_255",
+      "kind": "theorem",
+      "line": 2274,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.raw_count_exact",
+      "kind": "theorem",
+      "line": 2277,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.N16_card",
+      "kind": "theorem",
+      "line": 2284,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.raw_not_below_nine_percent",
+      "kind": "theorem",
+      "line": 2289,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.raw_density_counterexample",
+      "kind": "theorem",
+      "line": 2295,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount",
+      "kind": "def",
+      "line": 2299,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.TreeN16",
+      "kind": "def",
+      "line": 2303,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_27",
+      "kind": "theorem",
+      "line": 2305,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_31",
+      "kind": "theorem",
+      "line": 2307,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_41",
+      "kind": "theorem",
+      "line": 2309,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_47",
+      "kind": "theorem",
+      "line": 2311,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_54",
+      "kind": "theorem",
+      "line": 2313,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_55",
+      "kind": "theorem",
+      "line": 2315,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_62",
+      "kind": "theorem",
+      "line": 2317,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_63",
+      "kind": "theorem",
+      "line": 2319,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_71",
+      "kind": "theorem",
+      "line": 2321,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_82",
+      "kind": "theorem",
+      "line": 2323,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_83",
+      "kind": "theorem",
+      "line": 2325,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_91",
+      "kind": "theorem",
+      "line": 2327,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_103",
+      "kind": "theorem",
+      "line": 2329,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_111",
+      "kind": "theorem",
+      "line": 2331,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_121",
+      "kind": "theorem",
+      "line": 2333,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_126",
+      "kind": "theorem",
+      "line": 2335,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_127",
+      "kind": "theorem",
+      "line": 2337,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_137",
+      "kind": "theorem",
+      "line": 2339,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_155",
+      "kind": "theorem",
+      "line": 2341,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_159",
+      "kind": "theorem",
+      "line": 2343,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_167",
+      "kind": "theorem",
+      "line": 2345,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_169",
+      "kind": "theorem",
+      "line": 2347,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_191",
+      "kind": "theorem",
+      "line": 2349,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_206",
+      "kind": "theorem",
+      "line": 2351,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_207",
+      "kind": "theorem",
+      "line": 2353,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_222",
+      "kind": "theorem",
+      "line": 2355,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_223",
+      "kind": "theorem",
+      "line": 2357,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_225",
+      "kind": "theorem",
+      "line": 2359,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_231",
+      "kind": "theorem",
+      "line": 2361,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_233",
+      "kind": "theorem",
+      "line": 2363,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_235",
+      "kind": "theorem",
+      "line": 2365,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_239",
+      "kind": "theorem",
+      "line": 2367,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_251",
+      "kind": "theorem",
+      "line": 2369,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_252",
+      "kind": "theorem",
+      "line": 2371,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_253",
+      "kind": "theorem",
+      "line": 2373,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_254",
+      "kind": "theorem",
+      "line": 2375,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.parentFiberCount_255",
+      "kind": "theorem",
+      "line": 2377,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.treeN16_exact",
+      "kind": "theorem",
+      "line": 2380,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.treeN16_below_nine_percent",
+      "kind": "theorem",
+      "line": 2388,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.raw_tree_count_difference",
+      "kind": "theorem",
+      "line": 2393,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.count_eq_sum_mod_fibers",
+      "kind": "theorem",
+      "line": 2396,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.treeN16_eq_finset_parent",
+      "kind": "theorem",
+      "line": 2444,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.treeFiber_eq_zero_of_not_parent",
+      "kind": "theorem",
+      "line": 2452,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.treeFiber_eq_parentFiberCount",
+      "kind": "theorem",
+      "line": 2462,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.tree_count_eq_treeN16",
+      "kind": "theorem",
+      "line": 2473,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.treeN16_card",
+      "kind": "theorem",
+      "line": 2495,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.Kernel.raw_count_sub_tree_count",
+      "kind": "theorem",
+      "line": 2500,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleOdds_front_succ",
+      "kind": "theorem",
+      "line": 2513,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.kernel_cycleOdds_eq",
+      "kind": "theorem",
+      "line": 2525,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.kernel_survives8_iff",
+      "kind": "theorem",
+      "line": 2539,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.kernel_survives16_iff",
+      "kind": "theorem",
+      "line": 2544,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.kernel_treeSurvives16_iff",
+      "kind": "theorem",
+      "line": 2549,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.raw_count_exact_canonical",
+      "kind": "theorem",
+      "line": 2555,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzSurvivorTree16.tree_count_exact_canonical",
+      "kind": "theorem",
+      "line": 2565,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.acceleratedStep",
+      "kind": "def",
+      "line": 2591,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.acceleratedOrbit",
+      "kind": "def",
+      "line": 2595,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.cycleOdds",
+      "kind": "def",
+      "line": 2598,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.cycleCorrection",
+      "kind": "def",
+      "line": 2603,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.Survives8",
+      "kind": "def",
+      "line": 2610,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.Survives16",
+      "kind": "def",
+      "line": 2613,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.TreeSurvives16",
+      "kind": "def",
+      "line": 2616,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.treeSurvives16_implies_survives8",
+      "kind": "theorem",
+      "line": 2619,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.hierarchy_counterexample",
+      "kind": "theorem",
+      "line": 2623,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.hierarchy_counterexample'",
+      "kind": "theorem",
+      "line": 2628,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": true
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.literal_hierarchy_false",
+      "kind": "theorem",
+      "line": 2632,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.literal_N16_as_binomial_sum",
+      "kind": "theorem",
+      "line": 2639,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.literal_density_not_below_nine_percent",
+      "kind": "theorem",
+      "line": 2644,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.tree_density_below_nine_percent",
+      "kind": "theorem",
+      "line": 2648,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.counterexample_count_arithmetic",
+      "kind": "theorem",
+      "line": 2652,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.survivor_parent_table_arithmetic",
+      "kind": "theorem",
+      "line": 2657,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.uniform_ratio_attained",
+      "kind": "theorem",
+      "line": 2665,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.uniform_cutoff_573_sharp",
+      "kind": "theorem",
+      "line": 2671,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.good16_nondescent_below_26",
+      "kind": "theorem",
+      "line": 2678,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.joint_nondescent_below_26",
+      "kind": "theorem",
+      "line": 2685,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.level9_exceptions_descend_at_16",
+      "kind": "theorem",
+      "line": 2693,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level10.SurvivorTree16.Audit.joint_cutoff_lower_witness",
+      "kind": "theorem",
+      "line": 2700,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    }
+  ],
+  "private_count": 0,
+  "standalone_attributes": [],
+  "apostrophe_declarations": [
+    "CollatzSurvivorTree16.acceleratedOrbit_succ'",
+    "Collatz.Level10.SurvivorTree16.Audit.hierarchy_counterexample'"
+  ],
+  "attributed_declarations": [
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.acceleratedOrbit_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.cycleCorrection_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.acceleratedOrbit_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzSurvivorTree16.Bridge.cycleCorrection_zero",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ]
+}

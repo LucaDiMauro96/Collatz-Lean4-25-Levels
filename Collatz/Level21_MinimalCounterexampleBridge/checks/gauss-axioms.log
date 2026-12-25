@@ -1,0 +1,7 @@
+'CollatzMinimalBridge.three_pow_mul_gcdA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzMinimalBridge.gaussCanonicalResidue_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzMinimalBridge.gaussCanonicalResidue_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzMinimalBridge.gaussCanonicalResidue_parityWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzMinimalBridge.minimalCounterexample_gauss_shell_and_high_bits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

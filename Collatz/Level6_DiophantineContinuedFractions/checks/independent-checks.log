@@ -1,0 +1,17 @@
+Level 6 independent finite recomputation
+Python 3.12.14; exact integer arithmetic plus 90/160-digit decimal log comparisons
+PASS small periods: 1776 nontrivial cases, 1800 positive cases; returns=[(1, 2), (1, 4), (1, 6), (1, 8), (1, 10), (1, 12), (2, 2), (2, 4), (2, 6), (2, 8), (2, 10), (2, 12)]
+PASS correction ratio: 43 admissible exponent pairs; maximum 1944/13 at (k,S)=(8, 5), below 150
+PASS bit balance: 2176 prefixes and 17408 individual steps; 813 all-overflow and 310 no-overflow prefixes; zero counterexample confirmed
+PASS corrections: 8191 parity words; 91 sharp odd-suffix words and 8100 strict words; 169 exact suffix identities; actual C=20 prefix checked
+PASS continued fractions: theta=0.63092975357145743709952711434276085429958564013188...
+PASS convergents: 0, 1, 1/2, 2/3, 5/8, 12/19, 41/65, 53/84, 306/485, 665/1054, 15601/24727
+PASS exact power brackets: 3^15601 < 2^24727 and 2^50508 < 3^31867
+  PowerLegendre (k,S)=(1, 0): False, lhs/rhs=1.820478453254E+0
+  PowerLegendre (k,S)=(2, 1): False, lhs/rhs=1.213652302169E+0
+  PowerLegendre (k,S)=(65, 41): False, lhs/rhs=1.364221710041E+0
+  PowerLegendre (k,S)=(8, 5): True, lhs/rhs=7.791348112691E-1
+  PowerLegendre (k,S)=(485, 306): True, lhs/rhs=9.030291693916E-1
+  PowerLegendre (k,S)=(24727, 15601): True, lhs/rhs=8.190363136359E-1
+PASS countermodels: (n,k,S,C)=(2,4,2,14), (1,8,4,175), and abstract (12,5,3,60); numerator-one/minimality inferences rejected
+PASS TOTAL: 59879 assertions; all scheduled checks completed

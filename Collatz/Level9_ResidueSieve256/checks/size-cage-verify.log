@@ -1,0 +1,3 @@
+PASS: SizeCage.lean compiles warning-as-error; 23 declarations audited
+axioms used: Classical.choice, Quot.sound, propext
+sole import: Mathlib; forbidden-token scan: clean

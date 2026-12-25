@@ -1,0 +1,17 @@
+'CollatzPenultimateDiophantine.cycleLogForm_lt_unifiedCycleUpper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzPenultimateDiophantine.cycleLogForm_lt_unifiedCycleUpper_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzPenultimateDiophantine.abstract_countermodel_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzPenultimateDiophantine.abstract_countermodel_baker_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzPenultimateDiophantine.abstract_countermodel_unified_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzPenultimateDiophantine.abstract_countermodel_no_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzPenultimateDiophantine.abstract_family_log_form' depends on axioms: [propext, Classical.choice, Quot.sound]

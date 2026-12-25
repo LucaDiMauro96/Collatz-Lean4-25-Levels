@@ -1,0 +1,23 @@
+.ultramath/smy0fiec6/m3/OrbitWordInfrastructure.lean:114:53: error: unsolved goals
+n k : ℕ
+j : Fin (parityWord n k).length
+⊢ (List.ofFn fun j => parityVector n ↑j).get j = parityVector n ↑j
+.ultramath/smy0fiec6/m3/OrbitWordInfrastructure.lean:115:20: error: This simp argument is unused:
+  List.get_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [parityWord]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smy0fiec6/m3/OrbitWordInfrastructure.lean:131:12: error: Possibly looping simp theorem: `Nat.add_succ`
+
+Note: Possibly caused by: `Nat.succ_eq_add_one` and `add_zero`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+.ultramath/smy0fiec6/m3/OrbitWordInfrastructure.lean:131:6: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+.ultramath/smy0fiec6/m3/OrbitWordInfrastructure.lean:153:2: error: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`

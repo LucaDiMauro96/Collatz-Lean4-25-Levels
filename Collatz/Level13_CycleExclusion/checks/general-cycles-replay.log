@@ -1,0 +1,32 @@
+'CollatzCycleExclusion.two_pow_mul_orbit_eq_three_pow_mul_add_correctionZ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCycleExclusion.natCast_cycleCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.cycleOdds_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.cycle_eq_subZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.cycle_eq_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.cycle_eq_sub_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.cycle_exp_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.cycle_log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.cycleOdds_pos_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.trivial_cycle_from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.trivial_cycle_from_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.two_mul_acceleratedStep_castZ_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.two_mul_acceleratedStep_castZ_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.trivial_cycle_one_odd_step_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.trivial_cycle_two_odd_step_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.cycleCorrection_pos_of_nontrivial_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCycleExclusion.three_pow_lt_two_pow_of_nontrivial_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCycleExclusion.cycle_start_eq_correction_div_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.shortCycle_arithmetic_table' depends on axioms: [propext]
+'CollatzCycleExclusion.ne_orbit_of_shortCycleScan_eq_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.shortCycleChunk_000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.shortCycleChunk_127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.shortCycleChunk_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.no_shortCycle_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.no_acceleratedCycle_of_le_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusion.acceleratedOrbit_ne_of_le_32' depends on axioms: [propext, Classical.choice, Quot.sound]

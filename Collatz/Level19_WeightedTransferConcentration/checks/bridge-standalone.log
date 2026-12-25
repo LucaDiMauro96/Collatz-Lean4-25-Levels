@@ -1,0 +1,20 @@
+.ultramath/smy1bzuor/m8/BridgeStandalone.lean:1139:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Subsingleton (Fin (0 + 1))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.ultramath/smy1bzuor/m8/BridgeStandalone.lean:1195:35: error: failed to synthesize
+  Decidable (BridgeNonincreasing 4 1)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+.ultramath/smy1bzuor/m8/BridgeStandalone.lean:1196:12: error: failed to synthesize
+  Decidable ¬BridgeRebel 1 (cycleOdds 4 1)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+.ultramath/smy1bzuor/m8/BridgeStandalone.lean:1206:35: error: failed to synthesize
+  Decidable (BridgePairwiseNonincreasing 4 1)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+.ultramath/smy1bzuor/m8/BridgeStandalone.lean:1207:12: error: failed to synthesize
+  Decidable ¬BridgeRebel 1 (cycleOdds 4 1)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

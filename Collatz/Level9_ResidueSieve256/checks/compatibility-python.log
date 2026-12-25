@@ -1,0 +1,9 @@
+PASS: independent exact-integer audit
+  affine_identity: 4608
+  affine_transport: 2044
+  mod64_counterexample: 1
+  orbit_modulus: 68985
+  residue_restriction: 4096
+  survivor_crosscheck: 256
+  word_and_profile: 9216
+  survivors=37, good=219

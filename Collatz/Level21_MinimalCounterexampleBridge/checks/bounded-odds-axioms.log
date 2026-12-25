@@ -1,0 +1,9 @@
+'CollatzMinimalBridge.bounded_odds_forces_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzMinimalBridge.minimal_counterexample_no_bounded_odds_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzMinimalBridge.exists_descent_of_bounded_cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzMinimalBridge.tendsto_cycleOdds_of_no_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzMinimalBridge.tendsto_cycleOdds_minimalCounterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

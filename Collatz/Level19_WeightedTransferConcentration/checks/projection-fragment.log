@@ -1,0 +1,46 @@
+.ultramath/smy1bzuor/m6/ProjectionFragment.lean:38:22: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m6/ProjectionFragment.lean:40:28: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m6/ProjectionFragment.lean:44:35: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m6/ProjectionFragment.lean:49:35: error: unexpected token 'λ'; expected '_' or identifier
+.ultramath/smy1bzuor/m6/ProjectionFragment.lean:54:29: error: Function expected at
+  normalizedFactor
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  1
+
+Hint: The identifier `normalizedFactor` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+.ultramath/smy1bzuor/m6/ProjectionFragment.lean:55:12: error: Invalid argument: Variable `normalizedFactor` is not a proposition or let-declaration
+.ultramath/smy1bzuor/m6/ProjectionFragment.lean:54:55: error: unsolved goals
+x✝ : Sort u_1
+normalizedFactor : x✝
+⊢ sorry () = 1
+.ultramath/smy1bzuor/m6/ProjectionFragment.lean:57:38: error: Function expected at
+  normalizedFactor
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (3 / 2)
+
+Hint: The identifier `normalizedFactor` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+.ultramath/smy1bzuor/m6/ProjectionFragment.lean:58:12: error: Invalid argument: Variable `normalizedFactor` is not a proposition or let-declaration
+.ultramath/smy1bzuor/m6/ProjectionFragment.lean:57:74: error: unsolved goals
+x✝ : Sort u_1
+normalizedFactor : x✝
+⊢ sorry () = 0
+.ultramath/smy1bzuor/m6/ProjectionFragment.lean:60:29: error: Function expected at
+  normalizedFactor
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  2
+
+Hint: The identifier `normalizedFactor` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+.ultramath/smy1bzuor/m6/ProjectionFragment.lean:61:12: error: Invalid argument: Variable `normalizedFactor` is not a proposition or let-declaration
+.ultramath/smy1bzuor/m6/ProjectionFragment.lean:60:59: error: unsolved goals
+x✝ : Sort u_1
+normalizedFactor : x✝
+⊢ sorry () = 0

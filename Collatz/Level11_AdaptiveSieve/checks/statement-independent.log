@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "fixed24_counterexample": {
+    "n": 27,
+    "orbit": 668,
+    "odds": 18
+  },
+  "fixed24_non_descents_3_to_3018": 243,
+  "fixed24_non_descent_odd_histogram": {
+    "16": 152,
+    "17": 65,
+    "18": 18,
+    "19": 6,
+    "20": 2
+  },
+  "low_odd_non_descents_below_3019": [
+    0,
+    1,
+    2
+  ],
+  "zero_bit_balance_counterexample": true,
+  "k_one_iff_even_checked_through": 255,
+  "mersenne_prefix_and_even_endpoint_checked_through_K": 12,
+  "survivor_only_lookup_counterexamples": [
+    {
+      "parent": 1,
+      "parent_odds": 8,
+      "fiber_count": 1
+    },
+    {
+      "parent": 39,
+      "parent_odds": 9,
+      "fiber_count": 9
+    },
+    {
+      "parent": 97,
+      "parent_odds": 10,
+      "fiber_count": 37
+    }
+  ],
+  "sharp_correction": 7329863168,
+  "sharp_gap": 2428309,
+  "sharp_unrestricted_ratio_cutoff": 3019,
+  "three_percent_bound_for_count_559690": false
+}

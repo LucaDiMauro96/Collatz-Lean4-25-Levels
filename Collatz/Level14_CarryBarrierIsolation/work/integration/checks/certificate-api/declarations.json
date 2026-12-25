@@ -1,0 +1,291 @@
+{
+  "source": "components/CertificateAPI.lean",
+  "module": "CertificateAPI",
+  "declarations": [
+    {
+      "name": "CollatzCarryBarrier.acceleratedStep",
+      "kind": "def",
+      "line": 16,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit",
+      "kind": "def",
+      "line": 20,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount",
+      "kind": "def",
+      "line": 28,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands",
+      "kind": "def",
+      "line": 36,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 39,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 42,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.testBit_bitIslands_xor",
+      "kind": "theorem",
+      "line": 46,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.testBit_eq_bits_getI",
+      "kind": "theorem",
+      "line": 50,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_zero",
+      "kind": "theorem",
+      "line": 53,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_bit0",
+      "kind": "theorem",
+      "line": 55,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_bit1",
+      "kind": "theorem",
+      "line": 61,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_zero",
+      "kind": "theorem",
+      "line": 65,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_one",
+      "kind": "theorem",
+      "line": 68,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_le_size",
+      "kind": "theorem",
+      "line": 71,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.OrbitWitness",
+      "kind": "structure",
+      "line": 76,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.ValidOrbitWitness",
+      "kind": "def",
+      "line": 82,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.checkOrbitWitness",
+      "kind": "def",
+      "line": 87,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.checkOrbitWitness_eq_true",
+      "kind": "theorem",
+      "line": 91,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.ValidContractionWitness",
+      "kind": "def",
+      "line": 96,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.checkContractionWitness",
+      "kind": "def",
+      "line": 100,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.checkContractionWitness_eq_true",
+      "kind": "theorem",
+      "line": 104,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.checkContractionChunk",
+      "kind": "def",
+      "line": 110,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.checkContractionChunk_sound",
+      "kind": "theorem",
+      "line": 116,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.mem_witness_of_map_eq_range",
+      "kind": "theorem",
+      "line": 123,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.checkedChunk_has_decrease",
+      "kind": "theorem",
+      "line": 131,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    }
+  ],
+  "private_count": 0,
+  "standalone_attributes": [],
+  "apostrophe_declarations": [],
+  "attributed_declarations": [
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_succ",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.testBit_bitIslands_xor",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_bit0",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_bit1",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.checkOrbitWitness_eq_true",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.checkContractionWitness_eq_true",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ]
+}

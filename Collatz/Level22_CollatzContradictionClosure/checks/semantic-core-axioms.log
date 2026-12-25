@@ -1,0 +1,8 @@
+'CollatzContradictionClosure.affine_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussCanonicalResidue_parityWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.reachesOne_of_orbit_lt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.exists_pos_orbit_lt_of_reachesOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

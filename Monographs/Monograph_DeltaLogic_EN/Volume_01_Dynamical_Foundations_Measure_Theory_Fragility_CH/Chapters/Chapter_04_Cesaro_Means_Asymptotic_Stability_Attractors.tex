@@ -1,0 +1,1407 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CHAPTER 4 --- Cesàro means, asymptotic stability and logical attractors
+% ============================================================
+\chapter{Cesàro Means, Asymptotic Stability and Logical Attractors}
+\label{ch:medie}
+
+\begin{intuizione}[The level meter and the low-pass filter]
+Imagine having a signal that at every instant is worth $0$ or $1$: it is the truth value of a statement along a trajectory of models. At first sight the signal may look chaotic: on and off, oscillations, long periods of quiet. But if you pass it through a \emph{low-pass filter} --- that is, if you take the mean of the values up to that moment --- the chaos is tamed. The Cesàro mean is exactly this filter: one does not ask that the signal converge point by point, but that its \emph{time mean} converge. A signal that oscillates forever between $0$ and $1$ can have a well-defined mean, for example $1/2$; a signal that stabilises at $1$ has mean $1$; a signal that switches off definitively has mean $0$. Chapter~4 builds the theory of this filter, applies it to truth signals and classifies the possible asymptotic behaviours: robust, inhibited, fragile, emergent, oscillating.
+\end{intuizione}
+
+\noindent
+Chapter~3 supplied the ordinal ruler $C$ and showed that a fragile threshold, together with unbounded growth, produces an eventual stabilisation. Chapter~4 changes perspective: instead of looking at complexity, it looks directly at the \emph{truth signal}
+\[
+  v_T(\varphi,n)\in\{0,1\},
+\]
+and studies its time mean. The questions of the chapter are:
+\begin{enumerate}
+  \item what the Cesàro mean of a real succession is, and which regularisation properties it has (\S\ref{sec:cesaro})?
+  \item how, along a trajectory $T$, the partial sums \leanid{partialSum} and the empirical frequencies \leanid{partialFrequency} are computed (\S\ref{sec:partial-frequency})?
+  \item what eventual stability, asymptotic truth and asymptotic falsity mean (\S\ref{sec:stabilita})?
+  \item what the basic theorems are: mutual exclusion of opposite stabilisations, uniqueness of the stabilisation value, relation between convergence of the mean and Boolean stabilisation (\S\ref{sec:teoremi-base})?
+  \item what a logical attractor is, and how formulas are classified into robust, inhibited, fragile, emergent and oscillating (\S\ref{sec:attrattori})?
+  \item how the computations run by hand on convergent successions, with transient delay and oscillating with frequency $1/2$ (\S\ref{sec:esempi-cap4})?
+\end{enumerate}
+
+The chapter is the bridge between the ordinal part and the measure-theoretic part. The successions of real numbers that we shall study are nothing but the successions $n\mapsto\truthValue(\varphi,T_n)$ of Chapter~1, seen through the eyes of real analysis. The notion of frequency that will emerge from them is the one that in Chapter~5 will become an almost-everywhere limit with respect to a measure on Baire space.
+
+% ------------------------------------------------------------
+\section{Cesàro means and regularisation of signals}
+\label{sec:cesaro}
+
+\subsection{The temporal mean}
+
+Let us start with a succession of real numbers $x=(x_n)_{n\in\N}$. We think of $x_n$ as the value of a signal at time $n$. The instantaneous value $x_n$ can be complicated; the \emph{mean} of the first $N$ values is instead a more regular object.
+
+\begin{definizione}[Partial sum and Cesàro mean]
+\label{def:cesaro}
+For a real succession $x:\N\to\R$ and an integer $N\ge1$, the \emph{partial sum} is
+\[
+  S_N(x)=\sum_{n=0}^{N-1}x_n,
+\]
+and the \emph{Cesàro mean} (or \emph{time mean}) is
+\[
+  A_N(x)=\frac{1}{N}\sum_{n=0}^{N-1}x_n=\frac{S_N(x)}{N}.
+\]
+In Lean, in \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{ConcreteDeltaStep4}:
+\[
+  \leanid{cesaroSum}\ f\ N=\sum_{n\in\leanid{Finset.range}\ N}f(n),
+  \qquad
+  \leanid{cesaroMean}\ f\ N=\frac{\leanid{cesaroSum}\ f\ N}{N}.
+\]
+For $N=0$ Lean's convention is $\leanid{cesaroMean}\ f\ 0=0$ (division by zero); since we are interested in the limit as $N\to\infty$, this initial value has no effect. In the text we shall write $A_N$ for $N\ge1$.
+\end{definizione}
+
+\begin{intuizione}[Why a mean and not a pointwise limit]
+\label{int:media-non-limite}
+The Cesàro mean is a weaker notion than pointwise convergence, but a more robust one. For example, the succession $x_n=(-1)^n$ does not converge: it oscillates between $1$ and $-1$. Its Cesàro mean, instead, converges to $0$:
+\[
+  A_N=\frac{1}{N}\sum_{n=0}^{N-1}(-1)^n=
+  \begin{cases}
+    0 & \text{se }N\text{ è pari},\\
+    1/N & \text{se }N\text{ è dispari},
+  \end{cases}
+  \qquad A_N\longrightarrow0.
+\]
+In signal engineering this is called a \emph{low-pass filter}: the mean cancels the high-frequency oscillations and lets the slow component through. In mathematics it is called \emph{regularisation}: even if the signal has no limit, its mean can have one. $\Delta$-Logic exploits exactly this possibility: a statement can oscillate along a trajectory and still have a well-defined asymptotic frequency.
+\end{intuizione}
+
+\begin{intuizione}[The physical meaning of the mean]
+\label{int:media-fisica}
+If $x_n\in\{0,1\}$ is the truth value of a statement at step $n$, then $A_N$ is the \emph{percentage of time} (in units of discrete steps) during which the statement was true in the first $N$ steps. For example, $A_N=1/2$ means that, in the first $N$ steps, the statement was true about half of the time. The limit $A_N\to\ell$ is the \emph{asymptotic frequency} of the statement: its time density. This interpretation is the bridge between logic and ergodic theory: the frequency of an event along a trajectory is the analogue of the measure of a set in a probability space (Birkhoff's ergodic theorem, Chapter~5).
+\end{intuizione}
+
+\subsection{Elementary properties}
+
+Let us see the basic properties of the Cesàro mean. They are all elementary consequences of the definition, but it is worth stating them because they will be used continually.
+
+\begin{proposizione}[Linearity]
+\label{prop:cesaro-linearita}
+For every $x,y:\N\to\R$, every $a,b\in\R$ and every $N\ge1$,
+\[
+  A_N(ax+by)=aA_N(x)+bA_N(y).
+\]
+\end{proposizione}
+
+\begin{proof}
+By definition,
+\[
+  A_N(ax+by)=\frac1N\sum_{n=0}^{N-1}(ax_n+by_n)
+  =a\frac1N\sum_{n=0}^{N-1}x_n+b\frac1N\sum_{n=0}^{N-1}y_n
+  =aA_N(x)+bA_N(y).
+\]
+\end{proof}
+
+\begin{proposizione}[The constant sequences]
+\label{prop:cesaro-costanti}
+If $x_n=c$ for every $n$, then $A_N(x)=c$ for every $N\ge1$.
+\end{proposizione}
+
+\begin{proof}
+$\sum_{n=0}^{N-1}c=Nc$, hence $A_N=Nc/N=c$.
+\end{proof}
+
+\begin{proposizione}[Invariance under finite modifications]
+\label{prop:cesaro-modifiche-finite}
+Let $x,y:\N\to\R$ be two successions that coincide eventually: there exists $N_0$ such that $x_n=y_n$ for every $n\ge N_0$. Then
+\[
+  A_N(x)-A_N(y)=O\left(\frac{1}{N}\right),
+\]
+and in particular $A_N(x)$ converges to $L$ if and only if $A_N(y)$ converges to $L$.
+\end{proposizione}
+
+\begin{proof}
+For $N\ge N_0$,
+\[
+  \sum_{n=0}^{N-1}(x_n-y_n)=\sum_{n=0}^{N_0-1}(x_n-y_n),
+\]
+because the terms with $n\ge N_0$ are zero. Setting $K=\sum_{n=0}^{N_0-1}(x_n-y_n)$, one has
+\[
+  A_N(x)-A_N(y)=\frac{K}{N}.
+\]
+Since $K$ is a real constant, $|K|/N\to0$. Hence the two means differ by a quantity that tends to zero; they have the same limit (and one converges if and only if the other converges).
+\end{proof}
+
+\begin{intuizione}[Why finite modifications do not count]
+\label{int:modifiche-finite}
+Proposition~\ref{prop:cesaro-modifiche-finite} is the mathematical version of a principle that in physics is called ``irrelevance of the initial transient'': changing the first $N_0$ values of a signal does not change its asymptotic frequency, because $N_0$ is finite and the denominator $N$ grows. This is why, in the study of frequencies, we can ignore the first steps of a trajectory and concentrate on the long-term behaviour. In the code, the decomposition of the sum into an initial block and a tail is the lemma \leanid{cesaroSum_split}.
+\end{intuizione}
+
+\begin{leanbox}[\leanid{cesaroSum}, \leanid{cesaroMean}, \leanid{cesaroSum_split}]
+\label{lean:cesaro-def}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{ConcreteDeltaStep4}:
+\begin{lstlisting}
+noncomputable def cesaroSum (f : Nat → Real) (N : Nat) : Real :=
+  ∑ n ∈ Finset.range N, f n
+
+noncomputable def cesaroMean (f : Nat → Real) (N : Nat) : Real :=
+  (cesaroSum f N) / (N : Real)
+
+lemma cesaroSum_split {f : Nat → Real} {N0 N : Nat} (hN : N0 ≤ N) :
+    cesaroSum f N = cesaroSum f N0 + ∑ n ∈ Finset.Ico N0 N, f n := by
+  unfold cesaroSum
+  rw [← Finset.sum_range_add_sum_Ico f hN]
+\end{lstlisting}
+The lemma \leanid{cesaroSum_split} is the telescoping of the sum: summing up to $N$ is equivalent to summing up to $N_0$ and then summing the block $[N_0,N)$. It is the building block with which all the stabilisation properties are proved.
+\end{leanbox}
+
+\subsection{Regularisation: the fundamental theorem}
+
+The most important theorem of the section is that the Cesàro mean of a convergent succession converges to the same limit. It is a fact of regularisation: the mean does not change the limit, but exists even when the pointwise limit does not.
+
+\begin{teorema}[The Cesàro mean preserves limits]
+\label{thm:cesaro-limite}
+Let $(x_n)$ be a real succession converging to $L\in\R$. Then
+\[
+  \lim_{N\to\infty}A_N(x)=L.
+\]
+\end{teorema}
+
+\begin{proof}
+Fix $\varepsilon>0$. By the convergence of $x_n$ to $L$, there exists $N_0\in\N$ such that
+\[
+  |x_n-L|<\frac{\varepsilon}{2}\qquad\text{per ogni }n\ge N_0.
+\]
+For $N>N_0$, we split the sum with the lemma~\leanid{cesaroSum_split} and estimate:
+\[
+\begin{aligned}
+  |A_N(x)-L|
+  &=\left|\frac1N\sum_{n=0}^{N-1}(x_n-L)\right|\\
+  &\le\frac1N\sum_{n=0}^{N_0-1}|x_n-L|+\frac1N\sum_{n=N_0}^{N-1}|x_n-L|\\
+  &\le\frac{C}{N}+\frac{N-N_0}{N}\cdot\frac{\varepsilon}{2}
+  \le\frac{C}{N}+\frac{\varepsilon}{2},
+\end{aligned}
+\]
+where $C=\sum_{n=0}^{N_0-1}|x_n-L|$ is a finite constant. We choose $N_1$ such that $C/N<\varepsilon/2$ for every $N\ge N_1$. Then for $N\ge\max(N_0+1,N_1)$,
+\[
+  |A_N(x)-L|<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
+\]
+Hence $A_N(x)\to L$.
+\end{proof}
+
+\begin{intuizione}[Why the theorem holds]
+\label{int:perche-cesaro-limite}
+The proof is the archetype of all Cesàro proofs: one splits the sum into a \emph{finite head} (the first $N_0$ terms), whose contribution is crushed by the factor $1/N$, and a \emph{tail} (the terms from $N_0$ onwards), whose terms are all close to $L$ by construction. The head disappears in the limit; the tail contributes $L$. This argument works for every convergent succession and will be reused when the reference succession is the empirical frequency.
+\end{intuizione}
+
+\begin{teorema}[The converse is false]
+\label{thm:converso-falso}
+There exists a succession $(x_n)$ that does not converge, but whose Cesàro mean converges. In particular, $x_n=(-1)^n$ does not converge, whereas $A_N(x)\to0$.
+\end{teorema}
+
+\begin{proof}
+The succession $x_n=(-1)^n$ is worth $1$ for even $n$ and $-1$ for odd $n$. Its partial sum is
+\[
+  S_N=\sum_{n=0}^{N-1}(-1)^n=
+  \begin{cases}
+    0 & \text{se }N\text{ è pari},\\
+    1 & \text{se }N\text{ è dispari}.
+  \end{cases}
+\]
+Hence $A_N=S_N/N$ is worth $0$ if $N$ is even and $1/N$ if $N$ is odd; in every case $A_N\to0$. The succession $x_n$ does not converge, because its even and odd subsequences converge to $1$ and $-1$ respectively. Therefore the Cesàro mean can converge even when the succession does not converge.
+\end{proof}
+
+\begin{intuizione}[The low-pass filter at work]
+\label{int:filtro}
+Theorem~\ref{thm:converso-falso} is the mathematical version of the low-pass filter: the succession $(-1)^n$ oscillates at maximum frequency (an alternation at every step), and the mean annihilates it completely. A periodic signal of period $2$ with values $0$ and $1$ has mean $1/2$: it is exactly the case of parity, which we shall meet in Section~\ref{sec:esempi-cap4}. More generally, a periodic signal of period $p$ has mean equal to the mean of the values over one period, because the mean over $N$ steps is a mean of almost complete blocks of the period.
+\end{intuizione}
+
+\begin{proposizione}[Periodic signals]
+\label{prop:periodici}
+Let $x:\N\to\R$ be periodic of period $p\ge1$: $x_{n+p}=x_n$ for every $n$. Then
+\[
+  \lim_{N\to\infty}A_N(x)=\frac{1}{p}\sum_{j=0}^{p-1}x_j.
+\]
+\end{proposizione}
+
+\begin{proof}
+Let us write $N=qp+r$ with $0\le r<p$. Then
+\[
+  \sum_{n=0}^{N-1}x_n=q\sum_{j=0}^{p-1}x_j+\sum_{j=0}^{r-1}x_j.
+\]
+Dividing by $N=qp+r$:
+\[
+  A_N=\frac{q}{qp+r}\sum_{j=0}^{p-1}x_j+\frac{1}{qp+r}\sum_{j=0}^{r-1}x_j.
+\]
+The first coefficient tends to $1/p$ because $q/(qp+r)\to1/p$; the second term tends to $0$ because the numerator is bounded and the denominator tends to infinity. Hence $A_N\to\frac1p\sum_{j=0}^{p-1}x_j$.
+\end{proof}
+
+\begin{intuizione}[Why periodic sequences are the simplest case]
+\label{int:periodici-semplici}
+For a periodic succession, the frequency is simply the mean of the values over one period. If the period is $2$ and the values are $0$ and $1$, the frequency is $1/2$; if the period is $3$ and the values are $1,1,0$, the frequency is $2/3$. This is why parity is the prototypical example of intermediate frequency: it is periodic of period $2$. Proposition~\ref{prop:periodici} generalises the parity computation and will be useful in the examples.
+\end{intuizione}
+
+\subsection{Links with real analysis: upper and lower limits}
+
+For a bounded succession, even when $A_N$ does not converge, it makes sense to consider the upper limit and the lower limit of the mean. These objects are the protagonists of ergodic theory (Birkhoff's theorem) and of the classification of attractors.
+
+\begin{definizione}[Upper and lower frequency]
+\label{def:freq-sup-inf}
+For a bounded succession $x:\N\to\R$, we define
+\[
+  \limsup_{N\to\infty}A_N(x)=\inf_{N_0\ge1}\sup_{N\ge N_0}A_N(x),
+  \qquad
+  \liminf_{N\to\infty}A_N(x)=\sup_{N_0\ge1}\inf_{N\ge N_0}A_N(x).
+\]
+If $\limsup=\liminf=\ell$, then the mean converges to $\ell$. In general one has $\liminf\le\limsup$.
+\end{definizione}
+
+\begin{intuizione}[Why limsup and liminf are needed]
+\label{int:limsup-liminf}
+In real analysis, when a bounded succession has no limit, one can still study its asymptotic behaviour through the upper and lower limits. For the Cesàro means of successions with values in $\{0,1\}$, these two numbers lie between $0$ and $1$ and measure respectively the ``maximal asymptotic density'' and the ``minimal asymptotic density'' of the $1$'s. In Chapter~5, Birkhoff's ergodic theorem will say that for almost every trajectory with respect to an ergodic measure, the limit exists and is constant: it is the probabilistic version of the convergence of the mean.
+\end{intuizione}
+
+\begin{leanboxlong}[\leanid{cesaroMean_bounds}]
+\label{lean:cesaro-bounds}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{ConcreteDeltaStep4}:
+\begin{lstlisting}
+lemma cesaroMean_bounds {f : Nat → Real}
+    (h0 : forall n, 0 ≤ f n) (h1 : forall n, f n ≤ 1) {N : Nat} (hN : 0 < N) :
+    0 ≤ cesaroMean f N ∧ cesaroMean f N ≤ 1 := by
+  unfold cesaroMean cesaroSum
+  have hpos : (0 : Real) < (N : Real) := Nat.cast_pos.mpr hN
+  have hsum0 : 0 ≤ ∑ n ∈ Finset.range N, f n :=
+    Finset.sum_nonneg fun n _ => h0 n
+  have hsum1 : ∑ n ∈ Finset.range N, f n ≤ (N : Real) := by
+    calc ∑ n ∈ Finset.range N, f n
+        ≤ ∑ _n ∈ Finset.range N, (1 : Real) :=
+          Finset.sum_le_sum fun n _ => h1 n
+      _ = (N : Real) := by simp [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+  constructor
+  · exact div_nonneg hsum0 hpos.le
+  · rw [div_le_one hpos]
+    exact hsum1
+\end{lstlisting}
+The lemma says that the mean of a succession with values in $[0,1]$ stays in $[0,1]$. It is the analytic counterpart of the fact that a frequency is a percentage: it can be neither negative nor exceed $100\%$.
+\end{leanboxlong}
+
+\subsection{The sum stabilisation lemmas}
+
+The two following lemmas are the technical version of the principle ``the transient does not count''. They are used in the code to prove the stabilisation theorem and are a good example of how finite sums are manipulated in Lean.
+
+\begin{lemma}[Sum of a sequence eventually equal to $1$]
+\label{lem:sum-eventually-one}
+Let $f:\N\to\R$ and let $N_0\in\N$ be such that $f(n)=1$ for every $n\ge N_0$. Then for every $N\ge N_0$,
+\[
+  \sum_{n=0}^{N-1}f(n)=\sum_{n=0}^{N_0-1}f(n)+(N-N_0).
+\]
+\end{lemma}
+
+\begin{proof}
+For $N\ge N_0$, the lemma~\leanid{cesaroSum_split} gives
+\[
+  \sum_{n=0}^{N-1}f(n)=\sum_{n=0}^{N_0-1}f(n)+\sum_{n=N_0}^{N-1}f(n).
+\]
+In the second sum there are $N-N_0$ terms, and each is worth $1$ by hypothesis. Hence the second sum is $N-N_0$. The thesis follows.
+\end{proof}
+
+\begin{lemma}[Sum of a sequence eventually equal to $0$]
+\label{lem:sum-eventually-zero}
+Let $f:\N\to\R$ and let $N_0\in\N$ be such that $f(n)=0$ for every $n\ge N_0$. Then for every $N\ge N_0$,
+\[
+  \sum_{n=0}^{N-1}f(n)=\sum_{n=0}^{N_0-1}f(n).
+\]
+\end{lemma}
+
+\begin{proof}
+Again by \leanid{cesaroSum_split},
+\[
+  \sum_{n=0}^{N-1}f(n)=\sum_{n=0}^{N_0-1}f(n)+\sum_{n=N_0}^{N-1}f(n).
+\]
+The second sum is $0$, because all its terms are $0$ by hypothesis. Hence the thesis.
+\end{proof}
+
+\begin{corollario}[Constant tails give constant frequencies]
+\label{cor:code-costanti}
+If $f(n)=1$ eventually, then $A_N(f)\to1$. If $f(n)=0$ eventually, then $A_N(f)\to0$.
+\end{corollario}
+
+\begin{proof}
+If $f(n)=1$ for $n\ge N_0$, the lemma~\ref{lem:sum-eventually-one} gives, for $N\ge N_0$,
+\[
+  A_N(f)=\frac{S_{N_0}+(N-N_0)}{N}=1+\frac{S_{N_0}-N_0}{N}\longrightarrow1.
+\]
+If $f(n)=0$ for $n\ge N_0$, the lemma~\ref{lem:sum-eventually-zero} gives
+\[
+  A_N(f)=\frac{S_{N_0}}{N}\longrightarrow0.
+\]
+\end{proof}
+
+\begin{proof}[Proof of the lemma \leanid{cesaroMean_bounds}]
+Let $0\le f(n)\le1$ for every $n$ and $N\ge1$. Then
+\[
+  0=\sum_{n=0}^{N-1}0\le\sum_{n=0}^{N-1}f(n)\le\sum_{n=0}^{N-1}1=N.
+\]
+Dividing by $N>0$ one obtains $0\le A_N(f)\le1$.
+\end{proof}
+
+\begin{intuizione}[Why these lemmas are useful in Lean]
+\label{int:lemmi-utili}
+In Lean, the proof of \leanid{cesaroSum_eventually_one} is nothing but \leanid{Finset.sum_congr} (to replace $f(n)$ by $1$ on the tail) followed by \leanid{Finset.sum_const} and \leanid{Nat.card_Ico}. These passages are the formal translation of the computation ``there are $N-N_0$ terms all equal to $1$''. The reader who has already written a few proofs in Lean will recognise the recurring motif: one reduces an analytic problem to an identity of finite sums, and lets \leanid{simp} and \leanid{omega} do the rest.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Partial sums and empirical frequencies along a trajectory}
+\label{sec:partial-frequency}
+
+\subsection{From the truth signal to the empirical frequency}
+
+We fix a trajectory $T=(T_n)_{n\in\N}$ and a statement $\varphi$. The truth signal is
+\[
+  v_n=\truthValue(\varphi,T_n)\in\{0,1\}.
+\]
+The partial sum and the empirical frequency are exactly the sum and the Cesàro mean of this signal.
+
+\begin{definizione}[Partial sum and empirical frequency]
+\label{def:partial-sum}
+Along a trajectory $T$ and for a statement $\varphi$, we define for $N\in\N$:
+\[
+  S_T(\varphi,N)=\sum_{n=0}^{N-1}\truthValue(\varphi,T_n),
+  \qquad
+  \bar v_T(\varphi,N)=\frac{1}{N}S_T(\varphi,N)\quad(N\ge1).
+\]
+In Lean: \leanid{Trajectory.partialSum} and \leanid{Trajectory.partialFrequency}.
+\end{definizione}
+
+\begin{proposizione}[Agreement with Cesàro means]
+\label{prop:partial-cesaro}
+For every trajectory $T$, statement $\varphi$ and $N\in\N$,
+\[
+  S_T(\varphi,N)=\leanid{cesaroSum}\bigl(n\mapsto\truthValue(\varphi,T_n)\bigr)(N),
+\]
+and for $N\ge1$,
+\[
+  \bar v_T(\varphi,N)=\leanid{cesaroMean}\bigl(n\mapsto\truthValue(\varphi,T_n)\bigr)(N).
+\]
+\end{proposizione}
+
+\begin{proof}
+The first identity is the definition of \leanid{cesaroSum}: the sum over $\leanid{Finset.range}\ N$ of the values $f(n)=\truthValue(\varphi,T_n)$ is exactly $S_T(\varphi,N)$. The second follows by dividing by $N$: in Lean, \leanid{partialFrequency} uses $(N:\R)^{-1}\cdot S_T(\varphi,N)$, which for $N\ge1$ coincides with $S_T(\varphi,N)/N$.
+\end{proof}
+
+\begin{intuizione}[Why two names for the same thing]
+\label{int:due-nomi}
+The code uses two different names for the same mathematical construction. \leanid{ConcreteDeltaStep4.cesaroSum} and \leanid{ConcreteDeltaStep4.cesaroMean} are generic definitions for an arbitrary real succession $f:\N\to\R$; \leanid{Trajectory.partialSum} and \leanid{Trajectory.partialFrequency} are the specialisations to the truth signal of a trajectory. The distinction is useful because it allows the Cesàro lemmas to be proved once and for all, for arbitrary successions, and then applied to truth signals. Proposition~\ref{prop:partial-cesaro} is the formal bridge between the two worlds.
+\end{intuizione}
+
+\begin{proposizione}[The empirical frequency is a percentage]
+\label{prop:partial-bounds}
+For every $N\ge1$,
+\[
+  0\le\bar v_T(\varphi,N)\le1.
+\]
+\end{proposizione}
+
+\begin{proof}
+Every term $\truthValue(\varphi,T_n)$ is $0$ or $1$, hence lies between $0$ and $1$. Applying the lemma~\leanid{cesaroMean_bounds} to the succession $f(n)=\truthValue(\varphi,T_n)$ one obtains $0\le\leanid{cesaroMean}\ f\ N\le1$ for $N>0$. By proposition~\ref{prop:partial-cesaro}, this is $0\le\bar v_T(\varphi,N)\le1$.
+\end{proof}
+
+\begin{definizione}[Asymptotic frequency]
+\label{def:hasfrequency}
+We say that $\varphi$ has \emph{asymptotic frequency} $\ell\in\R$ along $T$, and we write $\mathrm{Trajectory.HasFrequency}\ T\ \varphi\ \ell$, if
+\[
+  \lim_{N\to\infty}\bar v_T(\varphi,N)=\ell.
+\]
+In Lean:
+\begin{gather*}
+  \leanid{HasFrequency}\ T\ \varphi\ \ell\\
+  :\Longleftrightarrow\quad
+  \leanid{Filter.Tendsto}\ (\lambda N.\ \leanid{partialFrequency}\ T\ \varphi\ N)\ \leanid{Filter.atTop}\ (\leanid{nhds}\ \ell).
+\end{gather*}
+\end{definizione}
+
+\begin{intuizione}[Why use filters and not the $\varepsilon$-$N$ definition]
+\label{int:filtri}
+In Lean, the convergence of a succession is expressed with \emph{filters}: $\leanid{Filter.Tendsto}\ u\ \leanid{Filter.atTop}\ (\leanid{nhds}\ \ell)$ means that $u(N)$ tends to $\ell$ as $N\to\infty$. It is an abstract formulation of the $\varepsilon$-$N$ definition, but it has the advantage of working in every topological space and of composing well with the continuity theorems. In the text we shall use the notation $\lim_{N\to\infty}$ and the $\varepsilon$-$N$ definition; the reader who opens the code finds \leanid{Tendsto} and can translate it with the lemma \leanid{tendsto_iff_forall_eventually_mem} or the like.
+\end{intuizione}
+
+\begin{proposizione}[The frequency, if it exists, lies between $0$ and $1$]
+\label{prop:freq-bounds}
+If $T.\mathrm{HasFrequency}(\varphi,\ell)$, then $0\le\ell\le1$.
+\end{proposizione}
+
+\begin{proof}
+Since $0\le\bar v_T(\varphi,N)\le1$ for every $N\ge1$ and $\bar v_T(\varphi,N)\to\ell$, the sign-preservation theorem for limits gives $0\le\ell\le1$: if $\ell<0$, for large $N$ one would have $\bar v_T(\varphi,N)<\ell/2<0$, against the lower bound; if $\ell>1$, for large $N$ one would have $\bar v_T(\varphi,N)>\ell+1/2>1$, against the upper bound.
+\end{proof}
+
+\subsection{The frequency is invariant under the shift}
+
+The asymptotic frequency does not depend on the first frame: if one discards the ground model and starts from $T_1$, the frequency does not change. This is an important fact for the dynamics: the shift is the natural operator on the time of the trajectory.
+
+\begin{proposizione}[Invariance under the shift]
+\label{prop:freq-shift}
+For every trajectory $T$ and every statement $\varphi$,
+\[
+  T.\mathrm{HasFrequency}(\varphi,\ell)
+  \quad\Longleftrightarrow\quad
+  T^{\mathrm{shift}}.\mathrm{HasFrequency}(\varphi,\ell).
+\]
+\end{proposizione}
+
+\begin{proof}
+We write $v_n=\truthValue(\varphi,T_n)$ and $w_n=\truthValue(\varphi,T^{\mathrm{shift}}_n)=v_{n+1}$. Then
+\[
+  S_{N+1}(v)=\sum_{n=0}^{N}v_n=v_0+\sum_{n=0}^{N-1}v_{n+1}=v_0+S_N(w).
+\]
+Hence
+\[
+  \frac{S_N(w)}{N}
+  =\frac{S_{N+1}(v)-v_0}{N}
+  =\frac{N+1}{N}\cdot\frac{S_{N+1}(v)}{N+1}-\frac{v_0}{N}.
+\]
+If $S_{N+1}(v)/(N+1)\to\ell$, then also $(N+1)/N\cdot S_{N+1}(v)/(N+1)\to\ell$ (product of a succession tending to $1$ and one tending to $\ell$) and $v_0/N\to0$; therefore $S_N(w)/N\to\ell$. The converse is obtained by applying the same formula backwards (or by observing that the relation is symmetric under exchanging $v$ and $w$ and noting that $S_{N+1}(v)=v_0+S_N(w)$).
+\end{proof}
+
+\begin{leanbox}[\leanid{partialSum}, \leanid{partialFrequency}, \leanid{HasFrequency}]
+\label{lean:partial-frequency}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Trajectory}:
+\begin{lstlisting}
+public noncomputable def partialSum (T : Trajectory Model) (φ : Sentence Model) (N : Nat) : Real :=
+  ∑ n ∈ Finset.range N, truthValue φ (T n)
+
+public noncomputable def partialFrequency (T : Trajectory Model) (φ : Sentence Model) (N : Nat) : Real :=
+  1 / (N : Real) * T.partialSum φ N
+
+public def HasFrequency (T : Trajectory Model) (φ : Sentence Model) (ℓ : Real) : Prop :=
+  Filter.Tendsto (fun N => T.partialFrequency φ N) Filter.atTop (nhds ℓ)
+\end{lstlisting}
+The definition of \leanid{partialFrequency} uses the inverse $(N:\R)^{-1}$ instead of division; for $N\ge1$ the two notions coincide, for $N=0$ the inverse of zero is zero in Lean. The limit is taken as $N\to\infty$, so the value at $N=0$ does not count.
+\end{leanbox}
+
+\subsection{The partial sum as an asymptotic quantity}
+
+The frequency $\bar v_T(\varphi,N)$ is the ratio $S_T(\varphi,N)/N$. Saying that the frequency tends to $\ell$ is equivalent to saying that the partial sum grows like $\ell N$ up to an error $o(N)$.
+
+\begin{proposizione}[Asymptotic expansion of the partial sum]
+\label{prop:partial-asymptotic}
+If $T.\mathrm{HasFrequency}(\varphi,\ell)$, then
+\[
+  S_T(\varphi,N)=N\ell+o(N)\qquad(N\to\infty).
+\]
+In other words, for every $\varepsilon>0$ there exists $N_0$ such that for every $N\ge N_0$,
+\[
+  |S_T(\varphi,N)-N\ell|\le\varepsilon N.
+\]
+\end{proposizione}
+
+\begin{proof}
+By definition of frequency, $\bar v_T(\varphi,N)=S_T(\varphi,N)/N\to\ell$. Hence for every $\varepsilon>0$ there exists $N_0$ such that for every $N\ge N_0$,
+\[
+  \left|\frac{S_T(\varphi,N)}{N}-\ell\right|<\varepsilon.
+\]
+Multiplying by $N>0$ one obtains $|S_T(\varphi,N)-N\ell|<\varepsilon N$, which is the thesis.
+\end{proof}
+
+\begin{intuizione}[What $S_N=N\ell+o(N)$ means]
+\label{int:SN-asymptotic}
+Proposition~\ref{prop:partial-asymptotic} says that, if the frequency is $\ell$, the number of steps in which the statement is true grows linearly with slope $\ell$: $S_N\approx\ell N$. For example, if $\ell=1/2$, the number of $1$'s among the first $N$ steps is about $N/2$; if $\ell=0$, the number of $1$'s grows more slowly than $N$ (it can be infinite, but of density zero); if $\ell=1$, the number of $0$'s grows more slowly than $N$. This is the quantitative version of frequency, and it will be useful when we want to estimate the speed of convergence or compare different trajectories.
+\end{intuizione}
+
+\begin{esempio}[Parity: $S_N=\lfloor N/2\rfloor$]
+\label{es:parita-partial}
+Let us return to the model $\N$ with the identity trajectory $T_n=n$ and the parity statement $\varphi(n)\iff n$ is odd. Then
+\[
+  v_n=\truthValue(\varphi,T_n)=
+  \begin{cases}
+    1 & \text{se }n\text{ è dispari},\\
+    0 & \text{se }n\text{ è pari},
+  \end{cases}
+\]
+and the partial sum is
+\[
+  S_T(\varphi,N)=\sum_{n=0}^{N-1}v_n=\lfloor N/2\rfloor.
+\]
+Indeed between $0$ and $N-1$ there are exactly $\lfloor N/2\rfloor$ odd numbers. The frequency is
+\[
+  \bar v_T(\varphi,N)=\frac{\lfloor N/2\rfloor}{N}
+  =\frac12-\frac{N\bmod2}{2N},
+\]
+which tends to $1/2$. Hence $T.\mathrm{HasFrequency}(\varphi,1/2)$. Moreover $S_T(\varphi,N)=N/2+O(1)$, consistent with proposition~\ref{prop:partial-asymptotic}.
+\end{esempio}
+
+\begin{leanbox}[\leanid{countOdd} and \leanid{parity_traj_freq}]
+\label{lean:parity-freq}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic.ParityBridge}:
+\begin{lstlisting}
+public def countOdd (N : Nat) : Nat := ((Finset.range N).filter Odd).card
+
+public lemma countOdd_eq (N : Nat) : countOdd N = N / 2
+
+public lemma partialSum_identity (N : Nat) :
+    Trajectory.partialSum identityTraj paritySentence N = ((countOdd N : Nat) : Real)
+
+public theorem parity_traj_freq :
+    Trajectory.HasFrequency identityTraj paritySentence (1 / 2) := ...
+\end{lstlisting}
+The lemma \leanid{countOdd_eq} is the elementary fact that between $0$ and $N-1$ there are $N/2$ odd numbers (integer division). Proposition~\ref{prop:partial-cesaro} and the computation above are the prose version of the theorem \leanid{parity_traj_freq}.
+\end{leanbox}
+% ------------------------------------------------------------
+\section{Eventual stability, asymptotic truth and falsity}
+\label{sec:stabilita}
+
+\subsection{The definitions}
+
+We have defined frequency as the limit of the Cesàro mean. The simplest case in which the limit exists is that in which the signal stabilises eventually: from some point onwards all values are equal. In this case the frequency is immediately the stabilised value.
+
+\begin{definizione}[Eventual stability]
+\label{def:eventually-stable}
+Let $T$ be a trajectory and $\varphi$ a statement. We say that $\varphi$ is \emph{eventually stable} with value $b\in\mathbb{B}$ along $T$ if there exists $N_0\in\N$ such that
+\[
+  \truthValue(\varphi,T_n)=
+  \begin{cases}
+    1 & \text{se }b=\texttt{true},\\
+    0 & \text{se }b=\texttt{false},
+  \end{cases}
+  \qquad\text{per ogni }n\ge N_0.
+\]
+We write $T.\mathrm{EventuallyStable}(\varphi,b)$.
+\end{definizione}
+
+\begin{definizione}[Asymptotic truth and falsity]
+\label{def:delta-true-false}
+We say that $\varphi$ is \emph{$\Delta$-true} along $T$, written $T.\Delta\mathrm{True}(\varphi)$, if
+\[
+  T.\mathrm{HasFrequency}(\varphi,1).
+\]
+We say that $\varphi$ is \emph{$\Delta$-false} along $T$, written $T.\Delta\mathrm{False}(\varphi)$, if
+\[
+  T.\mathrm{HasFrequency}(\varphi,0).
+\]
+\end{definizione}
+
+\begin{definizione}[Logical attractor]
+\label{def:hasattractor}
+A value $a\in\mathbb{B}$ is an \emph{attractor} for $\varphi$ along $T$ if the frequency of $\varphi$ along $T$ is $1$ when $a=\texttt{true}$ and $0$ when $a=\texttt{false}$. In Lean:
+\[
+  \leanid{HasAttractor}\ T\ \varphi\ a
+  \quad:\Longleftrightarrow\quad
+  T.\mathrm{HasFrequency}\ \varphi\ (\mathrm{if}\ a\ \mathrm{then}\ 1\ \mathrm{else}\ 0).
+\]
+With this notation,
+\begin{gather*}
+  T.\Delta\mathrm{True}(\varphi)\iff T.\mathrm{HasAttractor}(\varphi,\texttt{true}),\\
+  T.\Delta\mathrm{False}(\varphi)\iff T.\mathrm{HasAttractor}(\varphi,\texttt{false}).
+\end{gather*}
+\end{definizione}
+
+\begin{intuizione}[Why ``attractor'']
+\label{int:attrattore}
+The term \emph{attractor} comes from the theory of dynamical systems: an attractor is a set towards which trajectories tend. Here the attractor is a truth value, $0$ or $1$: saying that $0$ is an attractor for $\varphi$ means that, along the trajectory, the proportion of models in which $\varphi$ is true tends to zero. It is not a pointwise attraction (the signal can oscillate), but an attraction \emph{in the mean}: the frequency tends to the value. It is the same distinction as between pointwise convergence and convergence of the Cesàro mean.
+\end{intuizione}
+
+\begin{leanbox}[\leanid{EventuallyStable}, \leanid{HasAttractor}, \leanid{DeltaTrue}, \leanid{DeltaFalse}]
+\label{lean:stable-attractor}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Trajectory}:
+\begin{lstlisting}
+public def EventuallyStable (T : Trajectory Model) (φ : Sentence Model) (b : Bool) : Prop :=
+  ∃ N : Nat, ∀ n : Nat, N ≤ n → truthValue φ (T n) = (bif b then (1 : Real) else 0)
+
+public def HasAttractor (T : Trajectory Model) (φ : Sentence Model) (a : Bool) : Prop :=
+  T.HasFrequency φ (bif a then (1 : Real) else 0)
+
+public def DeltaTrue (T : Trajectory Model) (φ : Sentence Model) : Prop :=
+  T.HasAttractor φ true
+
+public def DeltaFalse (T : Trajectory Model) (φ : Sentence Model) : Prop :=
+  T.HasAttractor φ false
+\end{lstlisting}
+The definition of \leanid{EventuallyStable} uses Lean's operator \leanid{bif}: \leanid{bif b then (1 : Real) else 0}. The definition of \leanid{HasAttractor} is the same thing at the level of frequency. \leanid{DeltaTrue} and \leanid{DeltaFalse} are simply the two attractors.
+\end{leanbox}
+
+\subsection{Eventual stabilisation implies the frequency}
+
+\begin{teorema}[Eventual stabilisation $\Rightarrow$ frequency]
+\label{thm:eventually-stable-frequency}
+Let $T$ be a trajectory, $\varphi$ a statement and $b\in\mathbb{B}$. If $T.\mathrm{EventuallyStable}(\varphi,b)$, then
+\[
+  T.\mathrm{HasFrequency}\bigl(\varphi,\ c(b)\bigr),
+  \qquad
+  c(b)=
+  \begin{cases}
+    1 & \text{se }b=\texttt{true},\\
+    0 & \text{se }b=\texttt{false}.
+  \end{cases}
+\]
+In particolare,
+\begin{gather*}
+  T.\mathrm{EventuallyStable}(\varphi,\texttt{true})\implies T.\Delta\mathrm{True}(\varphi),\\
+  T.\mathrm{EventuallyStable}(\varphi,\texttt{false})\implies T.\Delta\mathrm{False}(\varphi).
+\end{gather*}
+\end{teorema}
+
+\begin{proof}
+Let $c=c(b)$ and let $N_0$ be such that $v_n:=\truthValue(\varphi,T_n)=c$ for every $n\ge N_0$. For $N\ge N_0$,
+\[
+  S_T(\varphi,N)=\sum_{n=0}^{N-1}v_n
+  =\sum_{n=0}^{N_0-1}v_n+\sum_{n=N_0}^{N-1}c
+  =S_0+(N-N_0)c,
+\]
+where $S_0=S_T(\varphi,N_0)$. Dividing by $N$ (with $N\ge\max(N_0,1)$):
+\[
+  \bar v_T(\varphi,N)
+  =\frac{S_0+(N-N_0)c}{N}
+  =c+\frac{S_0-N_0c}{N}.
+\]
+The number $C=S_0-N_0c$ is a real constant independent of $N$. Hence
+\[
+  |\bar v_T(\varphi,N)-c|=\frac{|C|}{N}\xrightarrow[N\to\infty]{}0.
+\]
+Therefore $\bar v_T(\varphi,N)\to c$, that is, $T.\mathrm{HasFrequency}(\varphi,c)$. The two particular cases are $c=1$ and $c=0$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{EventuallyStable.hasFrequency}]
+\label{lean:eventually-stable-frequency}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Trajectory}:
+\begin{lstlisting}
+theorem EventuallyStable.hasFrequency
+    {T : Trajectory Model} {φ : Sentence Model} {b : Bool}
+    (h : T.EventuallyStable φ b) :
+    T.HasFrequency φ (bif b then (1 : Real) else 0) := by
+  obtain ⟨N0, hN0⟩ := h
+  set c : Real := bif b then (1 : Real) else 0
+  set S : Real := ∑ n ∈ Finset.range N0, truthValue φ (T n)
+  have hsum : forall N : Nat, N0 ≤ N →
+      T.partialSum φ N = S + ((N - N0 : Nat) : Real) * c := by
+    ...
+  have hfreq : forall N : Nat, max N0 1 ≤ N →
+      T.partialFrequency φ N = c + (S - (N0 : Real) * c) / (N : Real) := by
+    ...
+  have hlim : Filter.Tendsto (fun N : Nat => c + (S - (N0 : Real) * c) / (N : Real))
+      Filter.atTop (nhds c) := by
+    ...
+\end{lstlisting}
+The proof in the code is the translation of the computation above: one decomposes the sum with \leanid{Finset.sum_range_add}, factors out $c$ and uses the fact that $(S-N_0c)/N\to0$. The technical details are a good exercise in \leanid{field_simp} and \leanid{ring}.
+\end{leanboxlong}
+
+\begin{intuizione}[Stabilisation and frequency: one direction only]
+\label{int:una-direzione}
+Theorem~\ref{thm:eventually-stable-frequency} says that eventual stabilisation implies convergence of the frequency. The converse is false: a signal can have frequency $0$ or $1$ without stabilising eventually. For example, the succession that is worth $1$ only at powers of $2$ has frequency $0$ (the $1$'s are too sparse) but is not eventually false: there are infinitely many $n$ with $v_n=1$. This is why $\Delta$-falsity is a genuinely asymptotic notion, weaker than eventual falsity. We shall take this up again in Section~\ref{sec:esempi-cap4}.
+\end{intuizione}
+
+\subsection{The $0/1$ dichotomy}
+
+If the frequency exists and is $0$ or $1$, then the statement is $\Delta$-false or $\Delta$-true. This is a simple corollary of the definition, but it is useful to state it as a theorem because it will be used in the trichotomy of Chapter~5.
+
+\begin{teorema}[The $0/1$ dichotomy]
+\label{thm:dicotomia-01}
+Let $T$ be a trajectory, $\varphi$ a statement and $\ell\in\R$. If $T.\mathrm{HasFrequency}(\varphi,\ell)$ and $\ell=0$ or $\ell=1$, then
+\[
+  T.\Delta\mathrm{True}(\varphi)\quad\vee\quad T.\Delta\mathrm{False}(\varphi).
+\]
+\end{teorema}
+
+\begin{proof}
+If $\ell=1$, then $T.\mathrm{HasFrequency}(\varphi,1)$, that is, $T.\Delta\mathrm{True}(\varphi)$. If $\ell=0$, then $T.\mathrm{HasFrequency}(\varphi,0)$, that is, $T.\Delta\mathrm{False}(\varphi)$. In both cases the disjunction is true.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{deltaTrue_or_deltaFalse}]
+\label{lean:dicotomia}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Trajectory}:
+\begin{lstlisting}
+theorem deltaTrue_or_deltaFalse
+    {T : Trajectory Model} {φ : Sentence Model} {ℓ : Real}
+    (h : T.HasFrequency φ ℓ) (h0 : ℓ = 0 ∨ ℓ = 1) :
+    T.DeltaTrue φ ∨ T.DeltaFalse φ := by
+  rcases h0 with h0 | h1
+  · right
+    change T.HasFrequency φ 0
+    rw [← h0]; exact h
+  · left
+    change T.HasFrequency φ 1
+    rw [← h1]; exact h
+\end{lstlisting}
+The proof is a trivial rewriting: if $\ell=0$ one chooses the right branch, if $\ell=1$ the left branch. The interest of the theorem is that together with an existence theorem for the limit (Chapter~5, Birkhoff's theorem) it gives the trichotomy: intermediate frequency, $\Delta$-true, $\Delta$-false.
+\end{leanboxlong}
+
+\begin{intuizione}[Why the dichotomy is not obvious]
+\label{int:dicotomia-non-ovvia}
+At first sight theorem~\ref{thm:dicotomia-01} looks like a tautology: if the limit is $0$ or $1$, then it is $0$ or $1$. But its content becomes interesting when combined with an existence theorem for the limit: if we know that for almost every trajectory the limit exists, then for almost every trajectory either the limit is intermediate, or the statement is $\Delta$-true, or it is $\Delta$-false. It is the \emph{dynamical trichotomy} that we shall study in Chapter~5. Moreover, the theorem is useful for translating qualitative statements (``$\varphi$ is $\Delta$-false'') into quantitative statements (``$\mathrm{freq}=0$''), and vice versa.
+\end{intuizione}
+
+\subsection{Stable and unstable: first observations}
+
+\begin{proposizione}[A constant signal is stable and has a frequency]
+\label{prop:costante}
+If $\truthValue(\varphi,T_n)=c$ for every $n\in\N$, with $c\in\{0,1\}$, then $T.\mathrm{EventuallyStable}(\varphi,b)$ with $b=\texttt{true}$ if $c=1$ and $b=\texttt{false}$ if $c=0$; and $T.\mathrm{HasFrequency}(\varphi,c)$.
+\end{proposizione}
+
+\begin{proof}
+Stability is immediate by taking $N_0=0$. The frequency follows from theorem~\ref{thm:eventually-stable-frequency} (or directly from the fact that the mean of a constant succession is the constant itself).
+\end{proof}
+
+\begin{proposizione}[Eventual stability excludes infinite oscillation]
+\label{prop:stabilita-esclude}
+If $T$ is eventually stable at true, then there exists no $N'$ such that $\truthValue(\varphi,T_n)=0$ for every $n\ge N'$. In particular, stability at false cannot hold at the same time.
+\end{proposizione}
+
+\begin{proof}
+If $\truthValue(\varphi,T_n)=1$ for every $n\ge N_0$ and $\truthValue(\varphi,T_n)=0$ for every $n\ge N_1$, then for $n\ge\max(N_0,N_1)$ one would have $1=0$, impossible. Hence the two stabilisations exclude each other.
+\end{proof}
+
+\begin{intuizione}[Stable, almost stable, oscillating]
+\label{int:stabile-quasi}
+A signal can be:
+\begin{itemize}
+  \item \emph{eventually stable}: from some point onwards it is constant;
+  \item \emph{stable in frequency}: the Cesàro mean converges to a limit $\ell$, but the signal can continue to oscillate (for example parity with $\ell=1/2$);
+  \item \emph{oscillating}: the mean does not converge, or converges to an intermediate value.
+\end{itemize}
+Eventual stability is the strongest case; convergence of the frequency is weaker; oscillation is the most general case. The classification of Section~\ref{sec:attrattori} will refine this first distinction into five categories (robust, inhibited, fragile, emergent, oscillating).
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Basic theorems: mutual exclusion and uniqueness}
+\label{sec:teoremi-base}
+
+\subsection{Mutual exclusion of opposite stabilisations}
+
+The first basic theorem says that a statement cannot stabilise eventually at true and at the same time at false. It is an immediate consequence of the definition, but it is the prototype of all the mutual exclusion theorems that we shall meet.
+
+\begin{teorema}[Mutual exclusion of stabilisations]
+\label{thm:mutually-exclusive}
+Let $T$ be a trajectory and $\varphi$ a statement. Then it is not possible that
+\[
+  T.\mathrm{EventuallyStable}(\varphi,\texttt{false})
+  \quad\land\quad
+  T.\mathrm{EventuallyStable}(\varphi,\texttt{true}).
+\]
+In formule:
+\[
+  \neg\Bigl(T.\mathrm{EventuallyStable}(\varphi,\texttt{false})\ \land\ T.\mathrm{EventuallyStable}(\varphi,\texttt{true})\Bigr).
+\]
+\end{teorema}
+
+\begin{proof}
+Suppose for contradiction that both stabilisations hold. Then there exist $N_0,N_1\in\N$ such that
+\[
+  \truthValue(\varphi,T_n)=0\quad(n\ge N_0),
+  \qquad
+  \truthValue(\varphi,T_n)=1\quad(n\ge N_1).
+\]
+Let $k=\max(N_0,N_1)$. Then $k\ge N_0$ and $k\ge N_1$, hence
+\[
+  0=\truthValue(\varphi,T_k)=1,
+\]
+absurd. Therefore the two stabilisations cannot coexist.
+\end{proof}
+
+\begin{leanbox}[\leanid{mutually_exclusive_stability}]
+\label{lean:mutually-exclusive}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic}:
+\begin{lstlisting}
+theorem mutually_exclusive_stability {Model : Type u} [SymbolicMultiverse Model]
+    {T : Trajectory Model} {φ : Sentence Model} :
+    ¬ (Trajectory.EventuallyStable T φ false ∧ eventuallyTrueAlong T φ) := by
+  rintro ⟨hFalse, hTrue⟩
+  exact not_eventuallyTrue_of_eventuallyFalse hFalse hTrue
+\end{lstlisting}
+Here \leanid{eventuallyTrueAlong} is defined as \leanid{Trajectory.EventuallyStable} applied to $\varphi$ and to the value \leanid{true}. The proof uses the lemma \leanid{not_eventuallyTrue_of_eventuallyFalse}, which is the same proof as theorem~\ref{thm:mutually-exclusive} written with the names of the code.
+\end{leanbox}
+
+\begin{intuizione}[Why mutual exclusion matters]
+\label{int:mutua-esclusione}
+Mutual exclusion looks obvious, but it has an important technical role: it guarantees that, when a formula stabilises, the stabilisation value is \emph{unique}. Without this property, the notion of ``limit value'' would not be well defined. Moreover, the same idea applies at the level of frequencies: if a succession has a limit, the limit is unique, so it cannot have frequency $1$ and frequency $0$ at the same time. This is why the $0/1$ dichotomy is a true dichotomy and not an overlap.
+\end{intuizione}
+
+\subsection{Uniqueness of stabilisation}
+
+\begin{teorema}[Uniqueness of the stabilisation value]
+\label{thm:eventually-bool-unique}
+Let $T:\N\to M$ be a succession of models, let $\leanid{evalAt}:M\to\leanid{Sentence}\to\mathrm{Bool}$ be a Boolean evaluator and let $\varphi$ be a statement. If $\leanid{EventuallyBool}\ \leanid{evalAt}\ T\ \varphi\ b_1$ and $\leanid{EventuallyBool}\ \leanid{evalAt}\ T\ \varphi\ b_2$, then $b_1=b_2$.
+\end{teorema}
+
+\begin{proof}
+By definition, there exist $N_1,N_2$ such that
+\[
+  \leanid{evalAt}(T_n,\varphi)=b_1\quad(n\ge N_1),
+  \qquad
+  \leanid{evalAt}(T_n,\varphi)=b_2\quad(n\ge N_2).
+\]
+Let $k=\max(N_1,N_2)$. Then
+\[
+  b_1=\leanid{evalAt}(T_k,\varphi)=b_2.
+\]
+Hence $b_1=b_2$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{eventually_bool_unique}]
+\label{lean:eventually-bool-unique}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{ConcreteDeltaStep2}:
+\begin{lstlisting}
+def EventuallyBool (evalAt : Model → Sentence → Bool) (T : Nat → Model)
+    (φ : Sentence) (b : Bool) : Prop :=
+  ∃ N : Nat, ∀ n ≥ N, evalAt (T n) φ = b
+
+lemma eventually_bool_unique
+    (evalAt : Model → Sentence → Bool) (T : Nat → Model) {φ : Sentence}
+    {b1 b2 : Bool}
+    (h1 : EventuallyBool evalAt T φ b1)
+    (h2 : EventuallyBool evalAt T φ b2) : b1 = b2 := by
+  obtain ⟨N1, p1⟩ := h1
+  obtain ⟨N2, p2⟩ := h2
+  let k := max N1 N2
+  have hk1 : N1 ≤ k := le_max_left N1 N2
+  have hk2 : N2 ≤ k := le_max_right N1 N2
+  have e1 : evalAt (T k) φ = b1 := p1 k hk1
+  have e2 : evalAt (T k) φ = b2 := p2 k hk2
+  exact e1.symm.trans e2
+\end{lstlisting}
+The lemma is the Boolean version of theorem~\ref{thm:eventually-bool-unique}; the proof chooses the point $k$ at which both stabilisations are active and compares the two values.
+\end{leanboxlong}
+
+\begin{intuizione}[Why a generic Boolean evaluator is needed]
+\label{int:evalbool-generico}
+In the code, \leanid{EventuallyBool} is formulated for an arbitrary Boolean evaluator \leanid{evalAt} and for a succession $T:\N\to M$, not necessarily a trajectory with the canonical evaluator \leanid{truthValue}. This generality is useful because it allows the lemma to be applied to:
+\begin{itemize}
+  \item the canonical evaluator $M\mapsto\varphi(M)$ (deciding the proposition with classical logic);
+  \item multi-valued evaluators, for example three-valued ones (true, false, undefined);
+  \item probabilistic or fuzzy evaluators, provided they take values in a finite set.
+\end{itemize}
+The proof uses nothing of the evaluator: it uses only the fact that the values are comparable and that the succession is total. It is an example of how stratification and abstraction make lemmas reusable.
+\end{intuizione}
+
+\subsection{Convergence of the mean and Boolean stabilisation}
+
+Let us now see the precise relation between convergence of the Cesàro mean and Boolean stabilisation. The link is given by two results:
+\begin{enumerate}[label=(\roman*)]
+  \item if the Boolean evaluator stabilises eventually at $b$, then the Cesàro mean of the real values $\evalReal$ converges to $1$ (if $b=\texttt{true}$) or to $0$ (if $b=\texttt{false}$);
+  \item the converse is false: the mean can converge even if the evaluator does not stabilise.
+\end{enumerate}
+
+\begin{teorema}[Boolean stabilisation $\Rightarrow$ convergence of the mean]
+\label{thm:bool-to-mean}
+Let $\leanid{evalBool}:M\to\leanid{Sentence}\to\mathrm{Bool}$ be a Boolean evaluator, let $T:\N\to M$ be a succession and let $\varphi$ be a statement. If $\leanid{EventuallyBool}\ \leanid{evalBool}\ T\ \varphi\ b$, then
+\[
+  \lim_{N\to\infty}\frac{1}{N}\sum_{n=0}^{N-1}\leanid{evalReal}\ \leanid{evalBool}\ (T_n)\ \varphi
+  =
+  \begin{cases}
+    1 & \text{se }b=\texttt{true},\\
+    0 & \text{se }b=\texttt{false}.
+  \end{cases}
+\]
+\end{teorema}
+
+\begin{proof}
+Let $c=1$ if $b=\texttt{true}$ and $c=0$ if $b=\texttt{false}$. By definition of \leanid{EventuallyBool}, there exists $N_0$ such that $\leanid{evalBool}(T_n,\varphi)=b$ for every $n\ge N_0$. By definition of \leanid{evalReal}, this means
+\[
+  \leanid{evalReal}\ \leanid{evalBool}\ (T_n)\ \varphi=c\qquad(n\ge N_0).
+\]
+The real succession $x_n=\leanid{evalReal}\ \leanid{evalBool}\ (T_n)\ \varphi$ is therefore eventually constant equal to $c$. By proposition~\ref{prop:cesaro-costanti} applied to the tail (or by theorem~\ref{thm:eventually-stable-frequency}), its Cesàro mean converges to $c$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{evalReal} and \leanid{evalReal_one_of_robust}]
+\label{lean:evalreal}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{ConcreteDeltaStep3}:
+\begin{lstlisting}
+noncomputable def evalReal (evalBool : Model → Sentence → Bool)
+    (M : Model) (φ : Sentence) : Real :=
+  if evalBool M φ then 1 else 0
+
+lemma evalReal_one_of_robust (evalBool : Model → Sentence → Bool)
+    {T : Nat → Model} {φ : Sentence} (hR : RobustAlong evalBool T φ) :
+    ∀ n : Nat, evalReal evalBool (T n) φ = 1 := by
+  intro n
+  simp [evalReal, hR n]
+
+lemma evalReal_zero_of_inhibited (evalBool : Model → Sentence → Bool)
+    {T : Nat → Model} {φ : Sentence} (hI : InhibitedAlong evalBool T φ) :
+    ∀ n : Nat, evalReal evalBool (T n) φ = 0 := by
+  intro n
+  simp [evalReal, hI n]
+\end{lstlisting}
+The function \leanid{evalReal} is the Boolean indicator: it turns \leanid{true} into $1$ and \leanid{false} into $0$. The two lemmas say that a robust formula has real evaluation $1$ at every step, and an inhibited formula has real evaluation $0$ at every step.
+\end{leanboxlong}
+
+\begin{teorema}[The converse is false: the mean may converge without stabilising]
+\label{thm:mean-not-stable}
+There exist a Boolean evaluator, a succession and a statement for which the Cesàro mean of the real values converges, but the Boolean evaluator does not stabilise eventually.
+\end{teorema}
+
+\begin{proof}
+Let $M=\N$, and let $\varphi$ be the parity statement. The succession of real values is $x_n=1$ if $n$ is odd, $0$ if $n$ is even. The Cesàro mean converges to $1/2$ (Example~\ref{es:parita-partial}), but the succession is not eventually constant: $x_n$ oscillates between $0$ and $1$ forever. Hence convergence of the mean does not imply Boolean stabilisation.
+\end{proof}
+
+\begin{intuizione}[The mean is weaker information]
+\label{int:media-piu-debole}
+Theorem~\ref{thm:mean-not-stable} shows that the Cesàro mean is a weaker notion than stabilisation: we can have convergence of the mean without pointwise convergence. This is exactly the phenomenon that $\Delta$-Logic wants to capture: a statement can be ``indeterminate'' (frequency $1/2$) while having a perfectly regular asymptotic behaviour in the mean. Weakness is an advantage, not a defect: it allows frequencies to be spoken of even when the signal oscillates.
+\end{intuizione}
+
+\subsection{Uniqueness of the frequency limit}
+
+\begin{proposizione}[$\Delta$-true and $\Delta$-false exclude each other]
+\label{prop:delta-esclusive}
+For every trajectory $T$ and every statement $\varphi$,
+\[
+  \neg\bigl(T.\Delta\mathrm{True}(\varphi)\ \land\ T.\Delta\mathrm{False}(\varphi)\bigr).
+\]
+\end{proposizione}
+
+\begin{proof}
+Suppose $T.\Delta\mathrm{True}(\varphi)$ and $T.\Delta\mathrm{False}(\varphi)$. Then the succession $\bar v_T(\varphi,N)$ has limit $1$ and limit $0$. By the uniqueness of the limit in $\R$, two limits of the same succession must coincide: $1=0$, impossible.
+\end{proof}
+
+\begin{intuizione}[Why uniqueness of the limit matters]
+\label{int:unicita-limite}
+Proposition~\ref{prop:delta-esclusive} is the analogue, for frequencies, of theorem~\ref{thm:mutually-exclusive} for stabilisations. Both are applications of the principle of uniqueness of the limit. In Chapter~5, when we prove that almost every trajectory admits a frequency limit, this uniqueness will guarantee that the trichotomy $(\ell=0,\ \ell=1,\ 0<\ell<1)$ is a well-defined partition: there are no overlaps between the three cases.
+\end{intuizione}
+
+\subsection{Stabilisation and finite modifications}
+
+\begin{proposizione}[Eventual stability is invariant under finite modifications]
+\label{prop:stabilita-finite}
+Let $T,T'$ be two trajectories and $\varphi$ a statement such that $\truthValue(\varphi,T_n)=\truthValue(\varphi,T'_n)$ for every $n\ge N_0$. Then
+\[
+  T.\mathrm{EventuallyStable}(\varphi,b)
+  \quad\Longleftrightarrow\quad
+  T'.\mathrm{EventuallyStable}(\varphi,b).
+\]
+\end{proposizione}
+
+\begin{proof}
+If $T$ is eventually stable from $N$ onwards, then $T'$, which coincides with $T$ for $n\ge N_0$, is eventually stable from $\max(N,N_0)$ onwards. The converse is symmetric.
+\end{proof}
+
+\begin{intuizione}[What is not invariant]
+\label{int:non-invariante}
+Eventual stability is invariant under finite modifications of the signal, but \emph{robustness} ({\em always true}) is not: a modification at one point can destroy robustness. The same holds for inhibition. This shows that the classification of Section~\ref{sec:attrattori} depends on different properties: stability is a tail property, robustness a global property. The two things must be kept distinct.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Logical attractors and dynamical classification of formulas}
+\label{sec:attrattori}
+
+\subsection{The attractors}
+
+We have already defined an attractor for a statement $\varphi$ along a trajectory $T$ as a value $a\in\mathbb{B}$ such that the frequency of $\varphi$ is $1$ (if $a=\texttt{true}$) or $0$ (if $a=\texttt{false}$). In this section we study attractors as dynamical objects: what happens to a statement when its frequency tends to $0$ or to $1$? And what happens when it tends to neither?
+
+\begin{definizione}[Logical attractor]
+\label{def:attrattore}
+Let $T$ be a trajectory and $\varphi$ a statement. We say that $a\in\mathbb{B}$ is an \emph{attractor} for $\varphi$ along $T$ if
+\[
+  T.\mathrm{HasAttractor}(\varphi,a).
+\]
+Esplicitamente:
+\[
+  T.\mathrm{HasAttractor}(\varphi,\texttt{true})
+  \iff T.\mathrm{HasFrequency}(\varphi,1)
+  \iff T.\Delta\mathrm{True}(\varphi),
+\]
+\[
+  T.\mathrm{HasAttractor}(\varphi,\texttt{false})
+  \iff T.\mathrm{HasFrequency}(\varphi,0)
+  \iff T.\Delta\mathrm{False}(\varphi).
+\]
+\end{definizione}
+
+\begin{intuizione}[Attracting is not stabilising]
+\label{int:attrarre-non-stabilizzare}
+An attractor is a value towards which the \emph{frequency} tends, not necessarily a value that the signal reaches and maintains. For example, the succession that is worth $1$ at powers of $2$ and $0$ elsewhere has frequency $0$, hence $0$ is an attractor; but the signal does not stabilise at $0$, because there are infinitely many $1$'s. The attractor is a property of the mean; stabilisation is a property of the tail. Keeping the two notions distinct is essential in order to understand the richness of the classification.
+\end{intuizione}
+
+\subsection{The five shapes of the signal}
+
+The code \leanfile{DeltaLogicBase.lean}, namespace \leanid{ConcreteDeltaStep3}, defines four forms of signal along a succession of models (with a generic Boolean evaluator): robust, inhibited, fragile, emergent. To these we add a fifth form, oscillation, which has no definition in the code but is the typical case of intermediate frequency.
+
+\begin{definizione}[Robust, inhibited, fragile, emergent]
+\label{def:forme}
+Let $\leanid{evalBool}:M\to\leanid{Sentence}\to\mathrm{Bool}$ be a Boolean evaluator, let $T:\N\to M$ be a succession and let $\varphi$ be a statement. We say that $\varphi$ is:
+\begin{itemize}
+  \item \emph{robust} along $T$ (\leanid{RobustAlong}) if $\leanid{evalBool}(T_n,\varphi)=\texttt{true}$ for every $n\in\N$;
+  \item \emph{inhibited} along $T$ (\leanid{InhibitedAlong}) if $\leanid{evalBool}(T_n,\varphi)=\texttt{false}$ for every $n\in\N$;
+  \item \emph{fragile} along $T$ (\leanid{FragileAlongStep}) if there exists $N\in\N$ such that
+  \[
+    \leanid{evalBool}(T_n,\varphi)=\texttt{true}\quad(n<N),
+    \qquad
+    \leanid{evalBool}(T_n,\varphi)=\texttt{false}\quad(n\ge N);
+  \]
+  \item \emph{emergent} along $T$ (\leanid{EmergentAlongStep}) if there exists $N\in\N$ such that
+  \[
+    \leanid{evalBool}(T_n,\varphi)=\texttt{false}\quad(n<N),
+    \qquad
+    \leanid{evalBool}(T_n,\varphi)=\texttt{true}\quad(n\ge N).
+  \]
+\end{itemize}
+The same notions apply to the canonical evaluator $\leanid{evalBool}(M,\varphi)=(M\models\varphi)$ and hence to the statements of the framework.
+\end{definizione}
+
+\begin{definizione}[Oscillating formulas]
+\label{def:oscillanti}
+We shall say that $\varphi$ is \emph{oscillating} along $T$ if it is not eventually stable and its asymptotic frequency exists and is strictly intermediate:
+\[
+  \exists \ell\in\R,\quad 0<\ell<1\quad\land\quad T.\mathrm{HasFrequency}(\varphi,\ell).
+\]
+In particular, an oscillation with frequency $1/2$ is the simplest case: the signal alternates $0$ and $1$ without stabilising, but the mean tends to $1/2$.
+\end{definizione}
+
+\begin{intuizione}[The shapes are not exhaustive]
+\label{int:forme-non-esaustive}
+The five categories (robust, inhibited, fragile, emergent, oscillating) do not exhaust all possible behaviours. For example, a signal can be fragile after a finite number of initial oscillations, or can have frequency $0$ without being either inhibited or fragile (the powers of $2$). The classification is a basic vocabulary, not a complete partition. In Chapter~5 we shall see that, under ergodic hypotheses, almost every trajectory has a well-defined frequency, but not necessarily one of the simple forms.
+\end{intuizione}
+
+\subsection{The consequences of the shapes}
+
+\begin{teorema}[Robust $\Rightarrow$ $\Delta$-true; inhibited $\Rightarrow$ $\Delta$-false]
+\label{thm:robust-inhibited}
+Let $T$ be a trajectory and $\varphi$ a statement.
+\begin{enumerate}[label=(\alph*)]
+  \item If $\varphi$ is robust along $T$ (in the sense of \leanid{Trajectory.RobustAlong}: $\varphi(T_n)$ for every $n$), then $T.\Delta\mathrm{True}(\varphi)$.
+  \item If $\varphi$ is inhibited along $T$ (in the sense of \leanid{Trajectory.InhibitedAlong}: $\neg\varphi(T_n)$ for every $n$), then $T.\Delta\mathrm{False}(\varphi)$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) If $\varphi(T_n)$ for every $n$, then $\truthValue(\varphi,T_n)=1$ for every $n$. The succession of truth values is constant $1$; by proposition~\ref{prop:costante} (or theorem~\ref{thm:eventually-stable-frequency}), the frequency is $1$, that is, $T.\Delta\mathrm{True}(\varphi)$.
+
+(b) If $\neg\varphi(T_n)$ for every $n$, then $\truthValue(\varphi,T_n)=0$ for every $n$; the frequency is $0$, that is, $T.\Delta\mathrm{False}(\varphi)$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{Trajectory.RobustAlong.deltaTrue} and \leanid{InhibitedAlong.deltaFalse}]
+\label{lean:robust-inhibited}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Trajectory}:
+\begin{lstlisting}
+def RobustAlong (T : Trajectory Model) (φ : Sentence Model) : Prop :=
+  ∀ n, φ (T n)
+
+def InhibitedAlong (T : Trajectory Model) (φ : Sentence Model) : Prop :=
+  ∀ n, ¬ φ (T n)
+
+theorem RobustAlong.deltaTrue {T : Trajectory Model} {φ : Sentence Model}
+    (h : T.RobustAlong φ) : T.DeltaTrue φ := by
+  apply EventuallyStable.deltaTrue
+  refine ⟨0, fun n _ => ?_⟩
+  simp [truthValue, h n]
+
+theorem InhibitedAlong.deltaFalse {T : Trajectory Model} {φ : Sentence Model}
+    (h : T.InhibitedAlong φ) : T.DeltaFalse φ := by
+  apply EventuallyStable.deltaFalse
+  refine ⟨0, fun n _ => ?_⟩
+  simp [truthValue, h n]
+\end{lstlisting}
+These are the versions for the canonical evaluator \leanid{truthValue}; the generic versions for an arbitrary \leanid{evalBool} are in \leanid{ConcreteDeltaStep3} and use \leanid{evalReal}. The two formulations are coherent: choosing $\mathrm{evalBool}\ M\ \varphi := \mathrm{decide}(\varphi\ M)$ one obtains \leanid{truthValue}.
+\end{leanboxlong}
+
+\begin{teorema}[Fragile $\Rightarrow$ $\Delta$-false; emergent $\Rightarrow$ $\Delta$-true]
+\label{thm:fragile-emergent}
+Let $T$ be a trajectory and $\varphi$ a statement.
+\begin{enumerate}[label=(\alph*)]
+  \item If $\varphi$ is fragile along $T$ with threshold $N$ (that is, $\varphi(T_n)$ for $n<N$ and $\neg\varphi(T_n)$ for $n\ge N$), then $T$ is eventually stable with value false and hence $T.\Delta\mathrm{False}(\varphi)$.
+  \item If $\varphi$ is emergent along $T$ with threshold $N$ (that is, $\neg\varphi(T_n)$ for $n<N$ and $\varphi(T_n)$ for $n\ge N$), then $T$ is eventually stable with value true and hence $T.\Delta\mathrm{True}(\varphi)$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(a) By definition of fragile, for every $n\ge N$ one has $\neg\varphi(T_n)$, hence $\truthValue(\varphi,T_n)=0$. Therefore $T$ is eventually stable with value false; by theorem~\ref{thm:eventually-stable-frequency}, $T.\Delta\mathrm{False}(\varphi)$.
+
+(b) By definition of emergent, for every $n\ge N$ one has $\varphi(T_n)$, hence $\truthValue(\varphi,T_n)=1$. Therefore $T$ is eventually stable with value true; by theorem~\ref{thm:eventually-stable-frequency}, $T.\Delta\mathrm{True}(\varphi)$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{evalReal_one_of_robust}, \leanid{eventually_false_of_fragile}, \leanid{not_fragile_and_emergent}]
+\label{lean:forms}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{ConcreteDeltaStep3}:
+\begin{lstlisting}
+lemma evalReal_one_of_robust (evalBool : Model → Sentence → Bool)
+    {T : Nat → Model} {φ : Sentence} (hR : RobustAlong evalBool T φ) :
+    ∀ n : Nat, evalReal evalBool (T n) φ = 1 := by
+  intro n
+  simp [evalReal, hR n]
+
+lemma eventually_false_of_fragile (evalBool : Model → Sentence → Bool)
+    {T : Nat → Model} {φ : Sentence} (hF : FragileAlongStep evalBool T φ) :
+    ∃ N : Nat, ∀ n ≥ N, evalBool (T n) φ = false := by
+  obtain ⟨N, _, hFalse⟩ := hF
+  exact ⟨N, hFalse⟩
+
+theorem not_fragile_and_emergent (evalBool : Model → Sentence → Bool)
+    {T : Nat → Model} {φ : Sentence}
+    (hF : FragileAlongStep evalBool T φ)
+    (hE : EmergentAlongStep evalBool T φ) : False := by
+  obtain ⟨N1, _, hFalse⟩ := hF
+  obtain ⟨N2, _, hTrue⟩ := hE
+  let k := max N1 N2
+  have hk1 : N1 ≤ k := le_max_left N1 N2
+  have hk2 : N2 ≤ k := le_max_right N1 N2
+  have hf : evalBool (T k) φ = false := hFalse k hk1
+  have ht : evalBool (T k) φ = true := hTrue k hk2
+  rw [hf] at ht
+  cases ht
+\end{lstlisting}
+The theorem \leanid{not_fragile_and_emergent} says that a formula cannot be simultaneously fragile and emergent along the same succession: the proof takes $k=\max(N_1,N_2)$ and obtains a Boolean contradiction. It is the same argument as theorem~\ref{thm:mutually-exclusive}, but for the fragility and emergence thresholds.
+\end{leanboxlong}
+
+\begin{intuizione}[Fragile and emergent are not negations]
+\label{int:fragile-emergent-negazioni}
+Fragile and emergent are two opposite but not complementary behaviours: a formula can be neither fragile nor emergent, for example oscillating or with intermediate frequency. Even a $\Delta$-false formula need not be fragile: the succession with $1$ at powers of $2$ has frequency $0$ (hence is $\Delta$-false) but is not eventually false, hence is not fragile. Fragility is a threshold property, stronger than $\Delta$-falsity; emergence is a threshold property, stronger than $\Delta$-truth.
+\end{intuizione}
+
+\subsection{The intermediate frequency}
+
+\begin{teorema}[Intermediate frequencies are distinct from $0$ and $1$]
+\label{thm:intermediate}
+For every $\ell\in\R$, if $0<\ell<1$ then
+\[
+  \ell\neq0\quad\land\quad\ell\neq1.
+\]
+\end{teorema}
+
+\begin{proof}
+From $0<\ell$ it follows that $\ell\neq0$ (if $\ell=0$, one would have $0<0$, impossible). From $\ell<1$ it follows that $\ell\neq1$ (if $\ell=1$, one would have $1<1$, impossible).
+\end{proof}
+
+\begin{leanbox}[\leanid{intermediate_freq_ne_zero_and_one}]
+\label{lean:intermediate}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{ConcreteDeltaStep3}:
+\begin{lstlisting}
+theorem intermediate_freq_ne_zero_and_one {ℓ : Real} (h0 : 0 < ℓ) (h1 : ℓ < 1) :
+    ℓ ≠ 0 ∧ ℓ ≠ 1 :=
+  ⟨ne_of_gt h0, ne_of_lt h1⟩
+\end{lstlisting}
+The theorem is trivial, but its role is to guarantee that a strictly intermediate frequency cannot be confused with an attractor $0$ or $1$. In the trichotomy of Chapter~5, the intermediate case is the third branch, distinct from the two cases $\Delta$-true and $\Delta$-false.
+\end{leanbox}
+
+\begin{intuizione}[The frequency $1/2$ as a flagship case]
+\label{int:freq-mezzo}
+The frequency $1/2$ is the simplest case of intermediate frequency: it is obtained every time the signal alternates two values periodically with period $2$. Parity in the model $\N$ is the prototypical example. In physics, $1/2$ is the typical value of a system that spends half of the time in one state and half in the other; in probability, it is the expected value of a symmetric Bernoulli variable. In $\Delta$-Logic, $1/2$ is the sign that a statement has no attractor $0$ or $1$: its truth is genuinely indeterminate at the level of frequency.
+\end{intuizione}
+
+\subsection{The classification in a table}
+
+Let us summarise the classification of the forms of the signal in a table.
+
+\begin{center}
+\begin{tabular}{lcccl}
+\hline
+\textbf{Form} & \textbf{Stable?} & \textbf{Frequency} & \textbf{Attr.} & \textbf{Example} \\
+\hline
+Robust & yes, from $0$ & $1$ & $1$ & $\varphi$ true in every model \\
+Inhibited & yes, from $0$ & $0$ & $0$ & $\varphi$ false in every model \\
+Fragile & yes, from $N$ & $0$ & $0$ & true for $n<5$, false after \\
+Emergent & yes, from $N$ & $1$ & $1$ & false for $n<5$, true after \\
+Oscillating & no & $\ell\in(0,1)$ & none & parity, frequency $1/2$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{intuizione}[Reading the table]
+\label{int:leggere-tabella}
+The table is to be read row by row. The first two rows (robust, inhibited) are cases of immediate eventual stability. The two middle rows (fragile, emergent) are cases of eventual stability after a threshold. The last row (oscillating) is the case in which the frequency exists but is not an attractor $0/1$. There are also cases not appearing in the table: for example, a signal can be $\Delta$-false without being fragile (frequency $0$ but with infinitely many $1$'s), or can have frequency $1$ without being emergent (infinitely many $0$'s of density zero). The table classifies the \emph{simple} forms, not all possible signals.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Examples computed by hand}
+\label{sec:esempi-cap4}
+
+In this section we carry out the computations in full on six emblematic successions. Each example is chosen to illustrate a different notion: pointwise convergence, transient, delay, oscillation, density zero, finite modification of the prefix. The computations are elementary but must be followed to the end, because they are the laboratory in which abstract definitions become concrete.
+
+\subsection{Example 1: a convergent sequence}
+
+\begin{esempio}[$x_n=1-2^{-n}$]
+\label{es:convergente}
+Let us consider the succession
+\[
+  x_n=1-\frac{1}{2^n}\qquad(n\in\N).
+\]
+Clearly $x_n\to1$. Let us compute the Cesàro mean. For $N\ge1$,
+\[
+  \sum_{n=0}^{N-1}2^{-n}=\frac{1-2^{-N}}{1-1/2}=2(1-2^{-N}).
+\]
+Hence
+\[
+  S_N(x)=\sum_{n=0}^{N-1}\left(1-\frac{1}{2^n}\right)
+  =N-2(1-2^{-N})
+  =N-2+2^{1-N}.
+\]
+Dividing by $N$:
+\[
+  A_N(x)=1-\frac{2}{N}+\frac{2^{1-N}}{N}.
+\]
+The term $2/N\to0$ and the term $2^{1-N}/N\to0$; hence $A_N(x)\to1$. The result is consistent with theorem~\ref{thm:cesaro-limite}: the mean of a succession converging to $1$ converges to $1$. In this case the convergence of the mean is slower than that of the succession: $x_n$ approaches $1$ exponentially, whereas $A_N$ approaches $1$ like $1-2/N$.
+\end{esempio}
+
+\begin{intuizione}[Why the mean converges more slowly]
+\label{int:convergenza-lenta}
+The Cesàro mean keeps memory of all past terms; this is why its convergence is typically slower than that of the succession itself. In the preceding case, $x_n$ is already at distance $2^{-n}$ from $1$, but the mean must ``dispose of'' the first terms, which are far from $1$; the contribution of these terms is $O(1/N)$, which is slower than $2^{-N}$. This phenomenon is general: the Cesàro mean is a low-pass filter with long memory.
+\end{intuizione}
+
+\subsection{Example 2: a transient delay}
+
+\begin{esempio}[$v_n=1$ for $n<5$, $v_n=0$ for $n\ge5$]
+\label{es:transiente}
+Let us consider the Boolean signal
+\[
+  v_n=
+  \begin{cases}
+    1 & \text{se }n<5,\\
+    0 & \text{se }n\ge5.
+  \end{cases}
+\]
+The partial sum is
+\[
+  S_N=\sum_{n=0}^{N-1}v_n=
+  \begin{cases}
+    N & \text{se }N\le5,\\
+    5 & \text{se }N\ge5.
+  \end{cases}
+\]
+Hence for $N\ge5$, $\bar v_N=5/N\to0$. The signal is fragile with threshold $N=5$: true for $n<5$, false for $n\ge5$. It is eventually stable at false from $5$ onwards, hence it is $\Delta$-false. It is not robust (it is false after $5$) and not inhibited (it is true before $5$). The frequency is $0$: the initial transient does not contribute to the limit, because it is divided by $N$.
+\end{esempio}
+
+\begin{intuizione}[The transient is irrelevant]
+\label{int:transiente-irrilevante}
+Example~\ref{es:transiente} is the simplest version of the principle of invariance under finite modifications: changing the first $5$ values of the signal does not change the limit frequency. The signal is true for a finite number of steps, then switches off; the mean tends to $0$ like $5/N$. The same would happen with $5000$ transient steps: the limit would still be $0$, only the speed of convergence would change.
+\end{intuizione}
+
+\subsection{Example 3: delay and asymptotic approach}
+
+\begin{esempio}[$x_n=0$ for $n<10$, $x_n=1-1/(n-9)$ for $n\ge10$]
+\label{es:ritardo}
+Consideriamo
+\[
+  x_n=
+  \begin{cases}
+    0 & \text{se }n<10,\\
+    1-\dfrac{1}{n-9} & \text{se }n\ge10.
+  \end{cases}
+\]
+The succession is not eventually constant: for $n\ge10$ does it oscillate? No, it is strictly increasing and tends to $1$, but never reaches $1$ (for $n=10$ it is worth $0$, for $n=11$ it is worth $1/2$, for $n=12$ it is worth $2/3$, etc.). Let us compute the mean for $N\ge10$. We set $m=N-10$; then
+\[
+  S_N=\sum_{n=10}^{N-1}\left(1-\frac{1}{n-9}\right)
+  =m-\sum_{j=1}^{m}\frac{1}{j}
+  =m-H_m,
+\]
+where $H_m=\sum_{j=1}^m 1/j$ is the harmonic number. Dividing by $N=m+10$:
+\[
+  A_N=\frac{m-H_m}{m+10}
+  =\frac{m}{m+10}-\frac{H_m}{m+10}.
+\]
+The first term tends to $1$; the second tends to $0$ because $H_m=O(\log m)$ and $m+10\sim m$. Hence $A_N\to1$. The succession is $\Delta$-true but not eventually stable: it is not emergent (it is never exactly $1$ for $n\ge10$), and it is not fragile. This example shows that $\Delta$-true does not imply eventual stability.
+\end{esempio}
+
+\begin{intuizione}[Why $H_m/m\to0$]
+\label{int:armonica}
+The harmonic number $H_m$ grows like $\log m$, hence $H_m/m\to0$. The precise asymptotic formula for $H_m$ is not needed: the elementary estimate suffices
+\[
+  H_m\le 1+\sum_{j=2}^{m}\frac{1}{j}\le 1+\int_1^m\frac{dx}{x}=1+\log m,
+\]
+and $\log m/m\to0$. This is an example of how elementary estimates suffice for Cesàro limits.
+\end{intuizione}
+
+\subsection{Example 4: oscillation at frequency $1/2$}
+
+\begin{esempio}[Parity]
+\label{es:parita-cap4}
+Let us return to the succession
+\[
+  v_n=
+  \begin{cases}
+    1 & \text{se }n\text{ è dispari},\\
+    0 & \text{se }n\text{ è pari}.
+  \end{cases}
+\]
+We have already computed (Example~\ref{es:parita-partial}) that
+\[
+  S_N=\lfloor N/2\rfloor,
+  \qquad
+  \bar v_N=\frac{\lfloor N/2\rfloor}{N}
+  =\frac12-\frac{N\bmod2}{2N}\longrightarrow\frac12.
+\]
+The succession does not converge and is not eventually stable: it oscillates between $0$ and $1$ forever. The frequency exists and is $1/2$, hence $\varphi$ is oscillating in the sense of Definition~\ref{def:oscillanti}. It is neither $\Delta$-true nor $\Delta$-false; it is the intermediate case of the trichotomy.
+\end{esempio}
+
+\begin{intuizione}[Why $1/2$ is the expected value]
+\label{int:meta}
+In a period of $2$ steps, the signal is worth $0$ once and $1$ once; the mean over one period is $(0+1)/2=1/2$. The mean over $N$ steps is a mean of almost complete blocks of the period, plus a possible remainder of one step, whose contribution is $O(1/N)$. This is the content of proposition~\ref{prop:periodici} in the case $p=2$.
+\end{intuizione}
+
+\subsection{Example 5: zero density but infinitely many $1$s}
+
+\begin{esempio}[The powers of $2$]
+\label{es:potenze-2}
+Sia
+\[
+  v_n=
+  \begin{cases}
+    1 & \text{se }n=2^k\text{ per qualche }k\in\N,\\
+    0 & \text{altrimenti}.
+  \end{cases}
+\]
+The terms equal to $1$ are infinitely many: $1,2,4,8,\dots$. But how many are there between $0$ and $N-1$? If $2^k<N$, then $k<\log_2 N$; hence the number of such $k$ is at most $\lfloor\log_2 N\rfloor+1$. Therefore
+\[
+  0\le S_N\le\lfloor\log_2 N\rfloor+1,
+  \qquad
+  0\le\bar v_N\le\frac{\lfloor\log_2 N\rfloor+1}{N}\longrightarrow0.
+\]
+Hence the frequency is $0$: the signal is $\Delta$-false. However it is not eventually false, because $v_{2^k}=1$ for every $k$. It is not fragile (there is no threshold after which it is always $0$); it is not inhibited; it is not oscillating (the frequency is $0$, not intermediate). It is an example of a signal that is $\Delta$-false but not eventually false.
+\end{esempio}
+
+\begin{intuizione}[Density is a finer notion than infinitude]
+\label{int:densita-fine}
+Example~\ref{es:potenze-2} shows that ``infinitely many $1$'s'' does not imply ``positive frequency'': an infinite set can have density zero. In number theory, the squares, the primes and the powers of $2$ all have density zero; in $\Delta$-Logic, this means that a statement can be true infinitely many times along a trajectory and still have $\Delta$-falsity $0$. Frequency measures \emph{density}, not \emph{presence}.
+\end{intuizione}
+
+\subsection{Example 6: finite prefix and oscillation}
+
+\begin{esempio}[A prefix of $0$s followed by parity]
+\label{es:prefisso-parita}
+Let $v_n=0$ for $n<3$, and for $n\ge3$ let $v_n=1$ if $n$ is odd, $0$ if $n$ is even. Then for $N\ge3$,
+\[
+  S_N=\sum_{n=3}^{N-1}v_n=\lfloor N/2\rfloor-1
+\]
+(because the odd numbers between $0$ and $N-1$ are $\lfloor N/2\rfloor$, and among these $1$ is the only one less than $3$). Hence
+\[
+  \bar v_N=\frac{\lfloor N/2\rfloor-1}{N}\longrightarrow\frac12.
+\]
+The frequency is still $1/2$: the prefix of $3$ zeros does not change the limit. The succession is not eventually stable: after $3$ it continues to oscillate. It is an example of a finite modification of a periodic signal: the limit remains $1/2$, but the shape of the signal has changed.
+\end{esempio}
+
+\begin{intuizione}[The prefix is noise]
+\label{int:prefisso-rumore}
+Example~\ref{es:prefisso-parita} shows that frequency is a property of the asymptotic tail, not of the prefix. In terms of signals, the prefix is a ``switch-on noise'' that is forgotten by the low-pass filter. This is why, in Chapter~5, we shall be able to allow a trajectory to have an anomalous behaviour for a finite number of steps without this changing the frequency almost everywhere.
+\end{intuizione}
+
+\subsection{Proposed exercises}
+
+\begin{enumerate}[label=\textbf{Exercise 4.\arabic*.},leftmargin=2.2em]
+  \item Compute the Cesàro mean of $x_n=2^{-n}$ and verify that it converges to $0$. Then compute that of $x_n=1+2^{-n}$ and verify that it converges to $1$.
+  \emph{Hint}: $\sum_{n=0}^{N-1}2^{-n}=2(1-2^{-N})$; divide by $N$.
+
+  \item Prove that if $x_n\to L$ then also $A_N(x)\to L$, using the head-and-tail decomposition of theorem~\ref{thm:cesaro-limite}. Where is the boundedness of the head used? Where the convergence of the tail?
+  \emph{Hint}: the head is finite, so its contribution is $O(1/N)$; the tail is small by definition of limit.
+
+  \item Construct a succession $v_n\in\{0,1\}$ with frequency $1$ but not eventually true. (Hint: put $0$ on perfect squares and $1$ elsewhere; show that $\sqrt{N}/N\to0$.)
+  \item Construct a succession $v_n\in\{0,1\}$ with frequency $1/2$ that is not periodic. (Hint: alternate blocks of $1$'s and $0$'s of increasing lengths, for example $1,0,1,1,0,0,1,1,1,0,0,0,\dots$; compute the limits of the partial means.)
+  \item Prove Proposition~\ref{prop:freq-shift}: the frequency is invariant under shift.
+  \emph{Hint}: $S_{N+1}(v)=v_0+S_N(\sigma v)$; divide by $N$ and let $N\to\infty$.
+
+  \item Prove that if $T.\mathrm{EventuallyStable}(\varphi,b)$, then $T.\mathrm{HasAttractor}(\varphi,b)$; and that the converse is false.
+  \emph{Hint}: theorem~\ref{thm:eventually-stable-frequency}; for the converse, use the succession with $1$ at powers of $2$ (frequency $0$ but not stably false).
+
+  \item Prove that $\neg(T.\Delta\mathrm{True}(\varphi)\land T.\Delta\mathrm{False}(\varphi))$ using the uniqueness of the limit (Proposition~\ref{prop:delta-esclusive}).
+  \item Compute the frequency of a periodic succession of period $3$ with values $1,1,0$ and verify the formula of Proposition~\ref{prop:periodici}.
+\end{enumerate}
+
+\subsection{Solutions to two selected exercises}
+
+\noindent\textbf{Solution of Exercise 4.3.} Let $v_n=0$ if $n$ is a perfect square and $v_n=1$ otherwise. Between $0$ and $N-1$ there are at most $\lfloor\sqrt{N}\rfloor$ perfect squares (the squares $k^2<N$ have $k<\sqrt N$). Hence
+\[
+  S_N=\sum_{n=0}^{N-1}v_n\ge N-\lfloor\sqrt N\rfloor,
+  \qquad
+  \bar v_N=1-\frac{\lfloor\sqrt N\rfloor}{N}.
+\]
+Since $\sqrt N/N=1/\sqrt N\to0$, one has $\bar v_N\to1$. The succession is not eventually true, because $v_{k^2}=0$ for every $k$. Hence the frequency is $1$ but the succession is not eventually true.
+
+\medskip
+\noindent\textbf{Solution of Exercise 4.4.} Let us consider the block succession
+\[
+  1,0,\ 1,1,0,0,\ 1,1,1,0,0,0,\ \dots
+\]
+where the $k$-th block consists of $k$ ones followed by $k$ zeros. The total length of the first $m$ blocks is
+\[
+  L_m=2(1+2+\cdots+m)=m(m+1).
+\]
+In the first $L_m$ terms there are exactly $1+2+\cdots+m=m(m+1)/2$ ones, hence the partial frequency at time $L_m$ is $1/2$. Let now $L_{m-1}\le N<L_m$: then $N$ falls in block $m$, which has $m$ ones followed by $m$ zeros. The number of ones in excess with respect to half the length is at most $m/2$, hence
+\[
+  \left|A_N-\frac12\right|\le\frac{m/2}{N}\le\frac{m/2}{L_{m-1}}=\frac{1}{2(m-1)}\xrightarrow[m\to\infty]{}0.
+\]
+Hence $A_N\to1/2$. The succession is not periodic, because the length of the blocks grows with $m$: a period would have to repeat with the same pattern, whereas here the number of consecutive ones increases. Hence the frequency is $1/2$ but the signal is neither periodic nor eventually stable.
+
+\begin{intuizione}[Towards Chapter 5]
+\label{int:verso-cap5}
+Chapter~4 has built the Cesàro filter, has defined the empirical and asymptotic frequencies and has classified the simple forms of the signal. Chapter~5 will add the missing piece: a probability measure on the space of codes of trajectories. Thanks to that measure, we shall be able to say that ``almost every trajectory'' has a well-defined frequency, and Birkhoff's ergodic theorem will turn the convergence of the Cesàro mean into an almost-everywhere existence theorem for the limit. The notions of attractor, $\Delta$-truth and $\Delta$-falsity that we have studied here will become the three branches of the dynamical trichotomy.
+\end{intuizione}

@@ -1,0 +1,7 @@
+.ultramath/smy1f466l/m7/CountAssembly.standalone.lean:252:25: error: This simp argument is unused:
+  Finset.Icc_eq_empty_of_lt (by omega : (0 : ℕ) < 1)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RebelCount_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

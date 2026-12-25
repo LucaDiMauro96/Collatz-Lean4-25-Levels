@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "starts_checked": 16381,
+  "candidate_times_evaluated": 3194850,
+  "all_csv_witnesses_are_earliest": true,
+  "lean_chunk_count": 127,
+  "lean_chunk_lengths": {
+    "129": 125,
+    "128": 2
+  },
+  "lean_entries_match_csv_and_cover_3_through_16383": true,
+  "mandatory_full_trajectories_rechecked": {
+    "19": 75,
+    "27": 75,
+    "850": 150
+  },
+  "maximum_orbit_value_seen": {
+    "value": 13557212,
+    "start": 9663,
+    "time": 26
+  },
+  "sha256": {
+    "lean": "5f1766aba3ba936319ddbe2c360bbb2fe0a7feab82dbbb1550ce817b04224a77",
+    "all_starts_csv": "61f74bcf3bbe999257aedea1af3315d36ec03a6dee980fcce67db85b6b4f9e7d",
+    "mandatory_csv": "ec89df4fa51eb2b1b06f4dced4cc05b8f3695903470ff01b2f75bdf73716238f"
+  }
+}

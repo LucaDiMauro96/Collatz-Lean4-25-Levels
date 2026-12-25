@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 6969860096,
+  "elapsed_seconds": 2.487152967019938,
+  "exit_code": 0,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 13000000000,
+  "sampled_peak_rss_bytes": 6970130432,
+  "source": "Collatz/Level22_CollatzContradictionClosure/work/SemanticCoreAxioms.lean"
+}

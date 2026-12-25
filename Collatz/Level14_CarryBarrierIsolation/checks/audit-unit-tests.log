@@ -1,0 +1,9 @@
+test_axiom_log_whitelist_and_apostrophe_coverage (__main__.ReleaseAuditTests.test_axiom_log_whitelist_and_apostrophe_coverage) ... ok
+test_duplicate_and_unparsed_declarations_fail_closed (__main__.ReleaseAuditTests.test_duplicate_and_unparsed_declarations_fail_closed) ... ok
+test_forbidden_constructs_and_release_settings (__main__.ReleaseAuditTests.test_forbidden_constructs_and_release_settings) ... ok
+test_public_manifest_attributes_and_apostrophe (__main__.ReleaseAuditTests.test_public_manifest_attributes_and_apostrophe) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+OK

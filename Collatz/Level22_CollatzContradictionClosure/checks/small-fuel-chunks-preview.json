@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 7736975360,
+  "elapsed_seconds": 23.775047555973288,
+  "exit_code": 0,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 13000000000,
+  "sampled_peak_rss_bytes": 7737057280,
+  "source": "Collatz/Level22_CollatzContradictionClosure/work/SmallFuelChunksPreview.lean"
+}

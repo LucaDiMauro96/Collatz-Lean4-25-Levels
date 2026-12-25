@@ -1,0 +1,4 @@
+REFUTED #12. The argument was checked by: lean, model.
+  lean: PASS: build diretta e Lake, 321 rapporti standard, 41 controlli pubblici e audit statico; proiezione non contrattiva e contrazione supplementare distinte
+  compute: PASS: sette audit esterni rieseguiti e controllo deterministico di release, inclusi controesempi, tasso 39/40 e risorse
+  model: PASS: audit indipendente dello swarm su componenti e scope; collasso C verificato dal coordinatore dopo riparazione, nessuna affermazione Collatz globale

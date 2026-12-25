@@ -1,0 +1,129 @@
+{
+  "source": "Collatz/Level12_BitEntropyPotential/CollatzBitPotential.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": [],
+  "public_declarations": 187,
+  "private_declarations": 5,
+  "apostrophe_declarations": [],
+  "attributed_declarations": [
+    {
+      "name": "Nat.popCount_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.standardOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStep_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStep_two",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_two",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_two_mul",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_two_mul_add_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_add_popCount",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.popCount_acceleratedStep_of_even",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStep_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_bit",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_bit_false",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_bit_true",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.scan_zero",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ],
+  "standalone_attribute_commands": []
+}

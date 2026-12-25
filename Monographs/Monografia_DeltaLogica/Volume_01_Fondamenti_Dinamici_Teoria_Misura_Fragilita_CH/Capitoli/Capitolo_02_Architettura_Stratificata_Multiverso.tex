@@ -1,0 +1,1498 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CAPITOLO 2 --- L'architettura stratificata del multiverso
+% ============================================================
+\chapter{L'Architettura Stratificata del Multiverso}
+\label{ch:architettura}
+
+\begin{intuizione}[Il palazzo a strati]
+Immagina di dover costruire un palazzo che ospiterà matematica di ogni tipo: al piano terra i modelli e le relazioni di estensione; al primo piano la transitività; al secondo la codifica simbolica; al terzo la fedeltà della codifica; ai piani superiori la misura, l'ergodicità, il teorema di Birkhoff. Ogni piano poggia su quelli sottostanti, ma non ha bisogno di sapere che cosa succederà ai piani di sopra. Se un teorema abita al secondo piano, non deve assumere che il terzo sia già costruito. Questo è il principio dell'\emph{architettura stratificata}: ogni strato aggiunge una sola capacità, e ogni teorema dichiara esattamente gli strati che usa. Nel Capitolo~1 abbiamo visto perché una logica dinamica è necessaria; qui costruiamo il palazzo, piano per piano, con la stessa cura con cui un ingegnere progetta i carichi e i vincoli.
+\end{intuizione}
+
+\noindent
+Il Capitolo~1 ha introdotto le idee: l'indipendenza di $\CH$, gli ordinali e i cardinali, la valutazione dinamica, la gerarchia dei multiversi. Il Capitolo~2 riprende quelle idee e le trasforma in un'architettura formale precisa. Esso risponde a sei domande:
+\begin{enumerate}
+  \item perché costruire una gerarchia di classi invece di un'unica struttura onnipotente, e che cosa sono i ``diamanti di typeclass'' (\S\ref{sec:design-modulare})?
+  \item che cosa rappresenta il livello base \leanid{MetaMultiverse}, e quali proprietà delle traiettorie si possono già dimostrare con i suoi soli assiomi (\S\ref{sec:metamultiverse})?
+  \item che cosa aggiungono la transitività (\leanid{MetaMultiverseTrans}) e la relazione di aggiunta di reali (\leanid{AddsReal}), e che cosa distingue un forcing banale da un forcing che espande il continuo (\S\ref{sec:trans-addsreal})?
+  \item come si definisce lo spazio di Baire $\Sigma^\omega=\N^\N$, che cos'è lo shift $\sigma$, perché è continuo, e che cosa succede alla compattezza (\S\ref{sec:baire})?
+  \item che cos'è la codifica simbolica delle traiettorie (\leanid{SymbolicMultiverse}) e perché l'iniettività (\leanid{FaithfulSymbolicMultiverse}) è una condizione di fedeltà, con i suoi limiti (\S\ref{sec:symbolic-faithful})?
+  \item come si svolgono concretamente i conti sul multiverso giocattolo $(\N,\le,<)$ e sul subshift chiuso \leanid{admissibleSpace} = $\{0,1\}^{\N}$, e che cosa si può imparare da un modello di forcing reale come \leanid{TransZFModel} (\S\ref{sec:esempi-cap2})?
+\end{enumerate}
+
+Il capitolo è scritto per essere letto in due modi. Il lettore che vuole capire la filosofia del design può leggere le sezioni~\ref{sec:design-modulare} e~\ref{sec:symbolic-faithful}; il lettore che vuole vedere i conti può partire dalla sezione~\ref{sec:baire} e tornare indietro quando incontra un simbolo. I riquadri \textsf{Lean~4} indicano sempre il nome esatto della dichiarazione e il punto del modulo \leanfile{DeltaLog/DeltaLogicBase.lean} (o di \leanfile{DLNonTrivialModel.lean}, \leanfile{DLForcingNames.lean}) in cui essa vive.
+
+% ------------------------------------------------------------
+\section{Perché una gerarchia a strati: design modulare e assenza di diamanti}
+\label{sec:design-modulare}
+
+\subsection{Il problema di una struttura onnipotente}
+
+Cominciamo con una domanda di ingegneria matematica. Supponiamo di voler descrivere il ``multiverso'' con un'unica struttura che contenga \emph{tutte} le proprietà che ci interessano: esistenza di modelli, relazione di estensione generica, riflessività, transitività, aggiunta di reali, spazio ammissibile, codifica, invarianza per shift, iniettività, misura di probabilità, invarianza della misura, ergodicità, mixing, soglie di complessità. Che cosa succederebbe?
+
+\begin{intuizione}[La trappola della classe onnipotente]
+\label{int:classe-onnipotente}
+Una classe con venti campi sembra comoda: un solo nome, una sola ipotesi, un solo tipo di argomento per tutti i teoremi. In realtà è una trappola. Primo: ogni lemma elementare sarebbe costretto a chiedere tutti e venti i campi, anche se ne usa uno solo; il lettore non capirebbe quali ipotesi sono davvero necessarie. Secondo: molti modelli concreti soddisfano alcune proprietà ma non tutte; per esempio il modello $\N$ con la misura di Dirac è ergodico ma non ha una misura non degenere; il modello di Bernoulli è non degenere ma la sua codifica non è iniettiva. Con una classe onnipotente, questi modelli non sarebbero nemmeno ``multiversi'', e non potremmo usarli come esempi o controesempi. Terzo: le dimostrazioni diventerebbero fragili; se un giorno cambiassimo un dettaglio di una proprietà avanzata, tutti i teoremi elementari smetterebbero di compilare.
+\end{intuizione}
+
+La soluzione è la \emph{stratificazione}: una catena di classi, ciascuna delle quali estende la precedente aggiungendo un campo o un piccolo gruppo di campi coerenti. In Lean~4 una tale catena si scrive con la parola chiave \texttt{extends}:
+
+\begin{leanbox}[Classi che estendono classi]
+\label{lean:extends}
+\begin{lstlisting}
+public class MetaMultiverse (Model : Type u) where
+  nonempty_model : Nonempty Model
+  IsGenericExtension : Model -> Model -> Prop
+  ext_refl : forall M, IsGenericExtension M M
+
+public class MetaMultiverseTrans (Model : Type u) extends MetaMultiverse Model where
+  ext_trans : forall {M N P : Model},
+    IsGenericExtension M N -> IsGenericExtension N P -> IsGenericExtension M P
+\end{lstlisting}
+Quando una classe $C$ estende una classe $B$, Lean genera automaticamente una proiezione (una ``coercizione'') da un'istanza di $C$ a un'istanza di $B$. Se $M$ è un tipo con \leanid{[MetaMultiverseTrans M]}, allora \leanid{[MetaMultiverse M]} è disponibile automaticamente, senza doverlo dichiarare di nuovo. Questo è il meccanismo che rende la stratificazione comoda: si scrivono i campi una volta sola, e ogni estensione li eredita.
+\end{leanbox}
+
+\begin{definizione}[Gerarchia delle classi di multiverso]
+\label{def:gerarchia-classi}
+Chiamiamo \emph{gerarchia dei multiversi} la seguente catena di classi, tutte parametrizzate da un tipo di modelli $M$:
+\[
+\begin{aligned}
+  &\MetaMultiverse \longrightarrow \MetaMultiverseTrans,\\
+  &\MetaMultiverse \longrightarrow \SymbolicMultiverse \longrightarrow \FaithfulSymbolicMultiverse,\\
+  &\SymbolicMultiverse,\ \MetaMultiverseTrans \longrightarrow \SymbolicMultiverseTrans\\
+  &\qquad\qquad \longrightarrow \FaithfulSymbolicMultiverseTrans.
+\end{aligned}
+\]
+Le frecce indicano ``estende'': ogni classe a destra eredita i campi di quelle a sinistra e aggiunge i propri. La classe \leanid{SymbolicMultiverseTrans} combina transitività e codifica simbolica; \leanid{FaithfulSymbolicMultiverseTrans} aggiunge l'iniettività della codifica.
+\end{definizione}
+
+\begin{intuizione}[Che cosa vuol dire ``minimo'']
+\label{int:minimo-cap2}
+Un teorema scritto con l'ipotesi \leanid{[MetaMultiverse M]} vale per \emph{tutti} i tipi $M$ che hanno solo i campi di base: è più generale di un teorema scritto con \leanid{[MetaMultiverseTrans M]}, che vale solo per i tipi che hanno anche la transitività. In Lean, l'ipotesi di tipo è un argomento implicito: il compilatore la cerca nel contesto. Scrivere l'ipotesi più debole possibile è una forma di rigore: il teorema dice esattamente di che cosa ha bisogno, e chi lo usa sa che può applicarlo a un numero massimo di modelli. È lo stesso principio per cui in analisi si enuncia un teorema con ``$f$ continua'' e non con ``$f$ derivabile con derivata continua'', se la continuità basta.
+\end{intuizione}
+
+\subsection{Che cos'è un ``diamante di typeclass''}
+
+La stratificazione ha un rischio tecnico: se una classe eredita la stessa classe base attraverso due cammini diversi e i due percorsi non sono definizionalmente uguali, il risolutore di istanze di Lean può trovarsi in imbarazzo. È il fenomeno dei \emph{diamanti di typeclass}.
+
+\begin{definizione}[Diamante di typeclass]
+\label{def:diamante}
+Siano $A,B,C,D$ classi con $B$ e $C$ che estendono $A$, e $D$ che estende sia $B$ sia $C$. Allora $D$ ha due proiezioni verso $A$: una attraverso $B$ e una attraverso $C$. Se le due proiezioni non sono definizionalmente uguali, il tipo $D$ può avere due ``istanze di $A$'' diverse. Il risolutore di Lean, che cerca un'istanza unica, può scegliere l'una o l'altra a seconda dell'ordine di ricerca, con errori difficili da diagnosticare:
+\[
+\begin{array}{ccccc}
+  & & D & & \\
+  & \nearrow & & \nwarrow & \\
+  B & & \longrightarrow & & C\\
+  & \nwarrow & & \nearrow & \\
+  & & A & &
+\end{array}
+\]
+\end{definizione}
+
+\begin{intuizione}[Perché i diamanti sono pericolosi]
+\label{int:diamanti-pericolosi}
+Immagina che due uffici diversi di un'azienda rilascino due tessere di accesso allo stesso edificio, con numeri diversi. Alla portineria, il sistema potrebbe accettare una tessera e rifiutare l'altra, anche se entrambe sono valide. In Lean, un diamante di typeclass è come due tessere diverse per lo stesso edificio: le due istanze di $A$ sono entrambe corrette in teoria, ma non sono riconosciute come uguali dal compilatore. Le prove che usano l'una non si combinano con quelle che usano l'altra.
+\end{intuizione}
+
+Come evita la nostra gerarchia il problema? Con una regola di progettazione semplice: \emph{le classi combinate estendono direttamente la classe più ricca e aggiungono solo il campo mancante; non ridefiniscono i campi già presenti}. Per esempio, \leanid{SymbolicMultiverseTrans} estende \leanid{SymbolicMultiverse} e \leanid{MetaMultiverseTrans}; la parte \leanid{MetaMultiverse} è ereditata da \leanid{SymbolicMultiverse}, e non ci sono due istanze indipendenti da scegliere. Analogamente, \leanid{FaithfulSymbolicMultiverseTrans} estende \leanid{SymbolicMultiverseTrans} e aggiunge solo \leanid{encode_inj}. La gerarchia è dunque un albero con una sola strada canonica verso la radice \leanid{MetaMultiverse} per ogni classe.
+
+\begin{leanbox}[Le classi combinate]
+\label{lean:combinate}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public class SymbolicMultiverseTrans (Model : Type u)
+    extends SymbolicMultiverse Model, MetaMultiverseTrans Model
+
+public class FaithfulSymbolicMultiverse (Model : Type u)
+    extends SymbolicMultiverse Model where
+  encode_inj : Function.Injective encode
+
+class FaithfulSymbolicMultiverseTrans (Model : Type u)
+    extends SymbolicMultiverseTrans Model where
+  encode_inj : Function.Injective encode
+\end{lstlisting}
+Si noti che \leanid{FaithfulSymbolicMultiverseTrans} non estende \leanid{FaithfulSymbolicMultiverse} e \leanid{SymbolicMultiverseTrans} separatamente: estende direttamente \leanid{SymbolicMultiverseTrans} e aggiunge il campo \leanid{encode_inj}. In questo modo c'è un solo cammino per la fedeltà e un solo cammino per la transitività.
+\end{leanbox}
+
+\begin{intuizione}[Il principio di ipotesi minime]
+\label{int:ipotesi-minime}
+Riassumiamo il design in cinque principi, che useremo come criteri di qualità in tutto il volume:
+\begin{enumerate}[label=(P\arabic*)]
+  \item \textbf{Minimalità}: ogni teorema assume solo le classi che gli servono.
+  \item \textbf{Estensione monotona}: ogni classe nuova eredita le precedenti senza ridefinirle.
+  \item \textbf{Assenza di diamanti}: le classi combinate hanno un'unica proiezione canonica verso la base.
+  \item \textbf{Modelli concreti prima dei teoremi}: ogni strato deve avere almeno un modello di controllo (spesso giocattolo) che permetta di verificare le definizioni.
+  \item \textbf{Trasparenza}: ogni ipotesi strutturale è un campo di classe visibile, non un assioma nascosto nel contesto.
+\end{enumerate}
+Questi principi spiegano anche perché la gerarchia non sia ``lineare'' ma ``a più rami'': la transitività e la codifica sono proprietà ortogonali; la fedeltà e la transitività sono ortogonali; la misura e la codifica sono ortogonali. Un albero è più flessibile di una catena.
+\end{intuizione}
+
+\begin{esempio}[Un modello che vive solo al piano terra]
+\label{es:solo-piano-terra}
+Per capire il valore della stratificazione, considera un tipo $M$ con un solo elemento $\star$ e la relazione di estensione banale $x\sqsubseteq y$ sempre vera. Questo tipo soddisfa \leanid{MetaMultiverse}: c'è un modello, la relazione è riflessiva. Non soddisfa \leanid{MetaMultiverseTrans} in modo interessante? La transitività vale banalmente (se tutto è vero, anche la conclusione è vera), quindi in realtà soddisfa anche quella. Ma non soddisfa \leanid{SymbolicMultiverse} in modo non banale: potremmo definire una codifica costante, ma non avremmo un'aggiunta di reali significativa. Questo esempio mostra che ``soddisfare una classe'' non è un giudizio di valore: un modello può vivere al piano terra e essere perfettamente utile per verificare i lemmi di base, senza dover salire ai piani superiori.
+\end{esempio}
+
+\begin{intuizione}[Perché non definire tutto in un file unico]
+\label{int:file-unico}
+La stratificazione non è solo una questione di classi; è anche una questione di organizzazione del codice. In \leanfile{DeltaLog/DeltaLogicBase.lean} le classi di base e i lemmi sulle traiettorie stanno insieme; i modelli concreti (il modello $\N$, la parità, la misura di Dirac) stanno in sezioni successive; il modello di Bernoulli e la torre cardinale stanno in \leanfile{DLNonTrivialModel.lean}; i nomi di forcing e i modelli transitivi stanno in \leanfile{DLForcingNames.lean}. Ogni file può importare i precedenti senza conoscerne i successivi. Questa è la stessa disciplina dei ``layer'' di un sistema operativo: ogni livello espone un'interfaccia stabile e non dipende dai livelli superiori.
+\end{intuizione}
+
+\subsection{Perché la gerarchia è un fatto matematico, non solo informatico}
+
+Potrebbe sembrare che la stratificazione sia un artificio di Lean. Non lo è. La stessa idea si trova in matematica ogni volta che si distinguono ipotesi di diversa forza:
+\begin{itemize}
+  \item un \emph{ordine} è una relazione riflessiva e transitiva; un \emph{preordine} è riflessivo e transitivo ma non necessariamente antisimmetrico; un \emph{ordine parziale} è un preordine antisimmetrico. Le proprietà si aggiungono una alla volta, e i teoremi dichiarano quale usano.
+  \item Uno \emph{spazio topologico} ha aperti chiusi per unioni e intersezioni finite; uno \emph{spazio di Hausdorff} aggiunge la separazione; uno \emph{spazio compatto} aggiunge la proprietà di sotto-copertura finita; uno \emph{spazio di Banach} aggiunge completezza e norma. Nessuno definirebbe uno ``spazio onnipotente'' che è contemporaneamente tutto.
+  \item In teoria della misura, uno \emph{spazio misurabile} ha una $\sigma$-algebra; uno \emph{spazio di probabilità} aggiunge $\mu(X)=1$; uno \emph{spazio ergodico} aggiunge l'invarianza e l'ergodicità. Ogni teorema dichiara lo spazio in cui vive.
+\end{itemize}
+La gerarchia dei multiversi è la stessa idea applicata alla logica dinamica. Il fatto che Lean la realizzi con \texttt{class} e \texttt{extends} è solo la traduzione formale di un principio matematico antico: \emph{non assumere ciò che non usi}.
+% ------------------------------------------------------------
+\section{Il livello base: \texorpdfstring{\leanid{MetaMultiverse}}{MetaMultiverse}}
+\label{sec:metamultiverse}
+
+\subsection{La struttura dei modelli e delle estensioni}
+
+Il livello più basso dell'architettura risponde a una domanda minimale: che cosa serve per parlare di una \emph{traiettoria di modelli}? Non serve ancora sapere che cosa sia un reale, né che cosa sia una misura, né come si codifichi una traiettoria in una successione di numeri. Serve soltanto:
+\begin{enumerate}[label=(\roman*)]
+  \item un tipo di modelli non vuoto;
+  \item una relazione binaria di ``estensione generica'' tra modelli;
+  \item la riflessività di quella relazione.
+\end{enumerate}
+Questi tre ingredienti sono raccolti nella classe \leanid{MetaMultiverse}.
+
+\begin{definizione}[MetaMultiverse]
+\label{def:metamultiverse-cap2}
+Sia $M$ un tipo (in Lean, un tipo in un universo $\mathrm{Type}\ u$). Un \emph{meta-multiverso} su $M$ è una struttura con i campi:
+\begin{enumerate}[label=(\roman*)]
+  \item $\leanid{nonempty_model} : \mathrm{Nonempty}\ M$;
+  \item $\leanid{IsGenericExtension} : M \to M \to \mathrm{Prop}$, che scriviamo $N \sqsubseteq P$ o $M \sqsubseteq N$;
+  \item $\leanid{ext_refl} : \forall M,\ M \sqsubseteq M$.
+\end{enumerate}
+La relazione $\sqsubseteq$ è la relazione di \emph{estensione generica}: intuitivamente $N \sqsubseteq P$ significa che $P$ si ottiene da $N$ aggiungendo un filtro generico per un forzante interno a $N$, cioè $P=N[G]$. Il campo \leanid{ext_refl} dice che $M$ è estensione generica di sé stesso: è il caso del forzante banale.
+\end{definizione}
+
+Spieghiamo i tre campi con attenzione.
+
+\medskip
+\noindent\textbf{\leanid{nonempty_model}.} È un'ipotesi di abitabilità: il tipo $M$ contiene almeno un elemento. In Lean, un tipo può essere vuoto; se $M$ fosse vuoto, ogni affermazione universale $\forall x:M,\ \psi(x)$ sarebbe vera per vacuità, e la teoria perderebbe contenuto. Il campo \leanid{nonempty_model} è una prova di $\mathrm{Nonempty}\ M$, cioè una coppia $(m_0, \text{prova che }m_0\in M)$. Nel framework non è una dimostrazione di coerenza di $\ZFC$: è un'assunzione meta-teorica che il tipo dei modelli sia abitato. Il commento nel codice parla di ``modello transitivo numerabile'', ma il campo formale è più modesto: dice solo che $M$ non è vuoto.
+
+\medskip
+\noindent\textbf{\leanid{IsGenericExtension}.} È un parametro della struttura: il framework non fissa \emph{quale} nozione di estensione generica si usi. In un modello di forcing, $\sqsubseteq$ sarà l'inclusione tra modelli transitivi o la relazione $N=M[G]$; in un modello giocattolo, sarà una relazione qualsiasi che soddisfi gli assiomi. Questa libertà è essenziale: permette di studiare la logica delle traiettorie senza legarsi a una particolare costruzione di forcing. La relazione è a valori in $\mathrm{Prop}$, non in $\mathrm{Bool}$: non stiamo calcolando un valore di verità, stiamo affermando una proposizione.
+
+\medskip
+\noindent\textbf{\leanid{ext_refl}.} È la riflessività: $\forall M,\ M\sqsubseteq M$. Serve per i casi base delle induzioni (per esempio $T_m\sqsubseteq T_m$ quando $m=n$) e per includere il forzante banale. Senza riflessività, la relazione sarebbe un ordine stretto e molte formule diventerebbero più complicate da enunciare; con la riflessività, possiamo scrivere ``$T_m\sqsubseteq T_n$ per $m\le n$'' senza dover distinguere il caso $m=n$.
+
+\begin{leanbox}[\leanid{MetaMultiverse} in Lean 4]
+\label{lean:metamultiverse-cap2}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public class MetaMultiverse (Model : Type u) where
+  nonempty_model : Nonempty Model
+  IsGenericExtension : Model -> Model -> Prop
+  ext_refl : forall M, IsGenericExtension M M
+
+export MetaMultiverse (IsGenericExtension)
+\end{lstlisting}
+Il comando \leanid{export} rende disponibile il nome \leanid{IsGenericExtension} anche fuori dal namespace della classe, così che si possa scrivere \leanid{IsGenericExtension M N} senza il prefisso \leanid{MetaMultiverse}. I tre campi sono esattamente quelli della Definizione~\ref{def:metamultiverse-cap2}; non c'è nulla di nascosto.
+\end{leanbox}
+
+\begin{intuizione}[Perché non c'è la transitività]
+\label{int:perche-non-trans}
+Un lettore abituato al forcing potrebbe chiedersi: perché non includere subito la transitività in \leanid{MetaMultiverse}? La risposta è di ingegneria matematica: la transitività non è un assioma della definizione di ``estensione generica''; è un teorema del forcing (il forcing prodotto). Alcuni modelli giocattolo potrebbero non soddisfarla, e i teoremi che non la usano non devono assumerla. La transitività arriva al piano successivo, \leanid{MetaMultiverseTrans}, come vedremo nella Sezione~\ref{sec:trans-addsreal}. Questa scelta permette, per esempio, di dimostrare il lemma \leanid{Trajectory.reachable_of_le} usando solo \leanid{MetaMultiverse}: la raggiungibilità è una chiusura riflessiva e transitiva generata passo per passo, non richiede che la relazione sia già transitiva.
+\end{intuizione}
+
+\subsection{Traiettorie e loro proprietà elementari}
+
+\begin{definizione}[Traiettoria]
+\label{def:traiettoria-cap2}
+Sia $[ \MetaMultiverse\ M ]$. Una \emph{traiettoria} in $M$ è una struttura con:
+\begin{enumerate}[label=(\roman*)]
+  \item una successione $T_{\bullet}:\N\to M$, scritta $n\mapsto T_n$;
+  \item una prova del fatto che per ogni $n\in\N$,
+  \[
+    T_n\sqsubseteq T_{n+1}.
+  \]
+\end{enumerate}
+In Lean: \leanid{Trajectory Model}, con campi $\mathrm{model} : \N \to \mathrm{Model}$ e $\mathrm{step\_valid} : \forall n,\ \mathrm{IsGenericExtension}\ (\mathrm{model}\ n)\ (\mathrm{model}\ (n+1))$. Scriviamo $T_n$ per \leanid{T.model n} grazie alla coercizione \leanid{CoeFun}.
+\end{definizione}
+
+\begin{intuizione}[Una traiettoria è un cammino]
+
+Una successione arbitraria di modelli non è una traiettoria: deve rispettare la relazione di estensione a ogni passo. La condizione \leanid{step_valid} è ciò che rende la successione un \emph{cammino} nel grafo delle estensioni generiche. Senza di essa, potremmo saltare da un modello all'altro senza alcun legame, e la frequenza asintotica non direbbe nulla sulla dinamica del forcing. La traiettoria è un oggetto \emph{coerente}: ogni fotogramma è collegato al successivo da un'estensione generica.
+\end{intuizione}
+
+\begin{definizione}[Modello di terra e shift]
+\label{def:ground-shift}
+Per una traiettoria $T$:
+\begin{itemize}
+  \item il \emph{modello di terra} (\leanid{Trajectory.ground}) è $T_0$, il punto di partenza della traiettoria;
+  \item lo \emph{shift} (\leanid{Trajectory.shift}) è la traiettoria $T^{\mathrm{shift}}$ definita da
+  \[
+    (T^{\mathrm{shift}})_n = T_{n+1}\qquad(n\in\N).
+  \]
+\end{itemize}
+Lo shift ``butta via'' il primo fotogramma e riparte dal secondo. È l'operazione che corrisponde, nello spazio simbolico, allo shift unilatero $\sigma$ che studieremo nella Sezione~\ref{sec:baire}.
+\end{definizione}
+
+\begin{proposizione}[Lo shift di una traiettoria è una traiettoria]
+\label{prop:shift-traiettoria-cap2}
+Sia $T$ una traiettoria. Allora $T^{\mathrm{shift}}$ è una traiettoria. Inoltre, per ogni $k\in\N$ e ogni $n\in\N$,
+\[
+  (T^{\mathrm{shift}})^k_n = T_{n+k},
+\]
+dove $(T^{\mathrm{shift}})^k$ indica l'iterazione $k$ volte dello shift.
+\end{proposizione}
+
+\begin{proof}
+Per definizione, $(T^{\mathrm{shift}})_n=T_{n+1}$. La condizione di traiettoria per $T$, applicata all'indice $n+1$, dà
+\[
+  T_{n+1}\sqsubseteq T_{n+2},
+\]
+cioè
+\[
+  (T^{\mathrm{shift}})_n\sqsubseteq (T^{\mathrm{shift}})_{n+1}.
+\]
+Dunque $T^{\mathrm{shift}}$ soddisfa \leanid{step_valid} e è una traiettoria.
+
+Per l'identità iterata, procediamo per induzione su $k$. Per $k=0$, $(T^{\mathrm{shift}})^0_n=T_n=T_{n+0}$. Supponiamo l'identità vera per $k$ e per ogni $n$; allora
+\[
+  (T^{\mathrm{shift}})^{k+1}_n
+  =\bigl((T^{\mathrm{shift}})^k\bigr)^{\mathrm{shift}}_n
+  =(T^{\mathrm{shift}})^k_{n+1}
+  =T_{(n+1)+k}
+  =T_{n+(k+1)},
+\]
+dove la seconda uguaglianza è la definizione di shift applicata a $(T^{\mathrm{shift}})^k$ e la terza è l'ipotesi induttiva.
+\end{proof}
+
+\begin{leanbox}[\leanid{Trajectory.ground} e \leanid{Trajectory.shift}]
+\label{lean:ground-shift}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public structure Trajectory (Model : Type u) [MetaMultiverse Model] where
+  model : Nat -> Model
+  step_valid : forall n : Nat, IsGenericExtension (model n) (model (n + 1))
+
+public def ground (T : Trajectory Model) : Model := T 0
+
+@[expose] public def shift (T : Trajectory Model) : Trajectory Model where
+  model n := T (n + 1)
+  step_valid n := T.step_valid (n + 1)
+\end{lstlisting}
+Il campo \leanid{step_valid} di \leanid{shift} è semplicemente \leanid{T.step_valid (n+1)}: la validità del passo $n+1$ di $T$ è la validità del passo $n$ della traiettoria shiftata. Non c'è nulla da dimostrare: la definizione è strutturale.
+\end{leanbox}
+
+\begin{proposizione}[La valutazione di verità commuta con lo shift]
+\label{prop:truthvalue-shift}
+Per ogni enunciato $\varphi$ e ogni traiettoria $T$,
+\[
+  \truthValue(\varphi,T^{\mathrm{shift}}_n)=\truthValue(\varphi,T_{n+1}).
+\]
+\end{proposizione}
+
+\begin{proof}
+Per definizione, $T^{\mathrm{shift}}_n=T_{n+1}$; sostituendo, i due membri sono identici. In Lean è il lemma \leanid{Trajectory.truthValue_shift}, che si dimostra con \leanid{simp [Trajectory.shift]}.
+\end{proof}
+
+\begin{intuizione}[Perché lo shift conta]
+\label{int:perche-shift}
+Lo shift è il ponte tra la dinamica delle traiettorie e la dinamica simbolica. Se una proprietà $P(T)$ dipende solo dal ``futuro'' della traiettoria, allora $P(T)$ e $P(T^{\mathrm{shift}})$ sono strettamente imparentate. Le frequenze asintotiche sono invarianti per shift: la media di Cesàro di una successione e quella della successione shiftata hanno lo stesso limite, se esiste. Questo è il motivo per cui la codifica simbolica richiederà \leanid{encode_shift}: il codice della traiettoria shiftata deve essere lo shift del codice. Ne parleremo nella Sezione~\ref{sec:symbolic-faithful}.
+\end{intuizione}
+
+\subsection{Raggiungibilità senza transitività}
+
+Un primo esempio di teorema che usa solo \leanid{MetaMultiverse} è la raggiungibilità lungo una traiettoria. Anche se la relazione $\sqsubseteq$ non è transitiva, una catena finita di passi generatori della lunghezza $n-m$ dà una relazione di raggiungibilità riflessiva e transitiva.
+
+\begin{definizione}[Raggiungibilità]
+\label{def:raggiungibilita}
+Sia $\sqsubseteq$ una relazione binaria su $M$. La \emph{chiusura riflessiva e transitiva} $\sqsubseteq^*$ è la più piccola relazione che contiene $\sqsubseteq$ ed è riflessiva e transitiva. In Lean è \leanid{Relation.ReflTransGen IsGenericExtension}.
+\end{definizione}
+
+\begin{teorema}[Raggiungibilità lungo una traiettoria]
+\label{thm:reachable-of-le}
+Sia $[ \MetaMultiverse\ M ]$ e sia $T$ una traiettoria. Per ogni $m,n\in\N$ con $m\le n$,
+\[
+  T_m\sqsubseteq^* T_n.
+\]
+\end{teorema}
+
+\begin{proof}
+Dimostriamo per induzione su $n$ l'affermazione: per ogni $m\le n$, $T_m\sqsubseteq^* T_n$.
+
+\emph{Base $n=0$.} Se $m\le0$, allora $m=0$; dunque $T_m=T_0$ e $T_0\sqsubseteq^* T_0$ per riflessività di $\sqsubseteq^*$.
+
+\emph{Passo $n\to n+1$.} Sia $m\le n+1$. Due casi:
+\begin{itemize}
+  \item se $m\le n$, per ipotesi induttiva $T_m\sqsubseteq^* T_n$; d'altra parte $T_n\sqsubseteq T_{n+1}$ per \leanid{step_valid}, dunque $T_n\sqsubseteq^* T_{n+1}$; per transitività di $\sqsubseteq^*$ si conclude $T_m\sqsubseteq^* T_{n+1}$;
+  \item se $m=n+1$, allora $T_m=T_{n+1}\sqsubseteq^* T_{n+1}$ per riflessività.
+\end{itemize}
+In entrambi i casi l'affermazione vale per $n+1$; per induzione, vale per ogni $n$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{Trajectory.reachable_of_le}]
+\label{lean:reachable}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+lemma reachable_of_le (T : Trajectory Model) {m n : Nat} (h : m <= n) :
+    Relation.ReflTransGen IsGenericExtension (T m) (T n) := by
+  induction n with
+  | zero =>
+    have hm : m = 0 := by omega
+    subst hm
+    exact Relation.ReflTransGen.refl
+  | succ k ih =>
+    by_cases hmk : m <= k
+    · exact Relation.ReflTransGen.tail (ih hmk) (T.step_valid k)
+    · have h_eq : m = k + 1 := by omega
+      subst h_eq
+      exact Relation.ReflTransGen.refl
+\end{lstlisting}
+Il caso \leanid{zero} usa \leanid{omega} per dedurre $m=0$ da $m\le0$; il caso successore usa \leanid{by_cases} per distinguere $m\le k$ da $m=k+1$. È un esempio di dimostrazione ``a mano'' che non ha bisogno di alcuna ipotesi di transitività: la transitività è fornita dalla chiusura \leanid{ReflTransGen}.
+\end{leanboxlong}
+
+\begin{intuizione}[Raggiungibilità vs transitività]
+\label{int:reach-vs-trans}
+La differenza tra \leanid{reachable_of_le} (che usa solo \leanid{MetaMultiverse}) e \leanid{ext_of_le} (che usa \leanid{MetaMultiverseTrans}) è sottile ma importante. La prima dice che esiste una catena di passi generici da $T_m$ a $T_n$; la seconda dice che $T_m\sqsubseteq T_n$ direttamente, cioè che la relazione stessa contiene la coppia. La prima è sempre disponibile; la seconda richiede che la relazione sia transitiva. Nei capitoli sulla complessità useremo la seconda per dedurre la monotonia di una funzione lungo la traiettoria; ma nei teoremi che non ne hanno bisogno, la prima basta.
+\end{intuizione}
+
+\subsection{Un primo esempio: il meta-multiverso dei naturali}
+
+\begin{esempio}[Il meta-multiverso \leanid{instMetaNat}]
+\label{es:metanat-cap2}
+Sul tipo $M=\N$, definiamo
+\[
+  \mathrm{IsGenericExtension}(m,n)\iff m\le n.
+\]
+Allora \leanid{instMetaNat} è un'istanza di $\mathrm{MetaMultiverse}\ \N$:
+\begin{itemize}
+  \item \leanid{nonempty_model} = \leanid{Nonempty.intro 0} (il modello $0$);
+  \item \leanid{IsGenericExtension} = $\le$;
+  \item \leanid{ext_refl} = $\lambda m.\,\mathrm{le\_rfl}$ (riflessività di $\le$).
+\end{itemize}
+Le traiettorie in questo multiverso sono le successioni non decrescenti:
+\[
+  T_0\le T_1\le T_2\le\cdots.
+\]
+Per esempio:
+\begin{itemize}
+  \item la traiettoria identità $T_n=n$, con \leanid{step_valid n := Nat.le_succ n};
+  \item la traiettoria costante nulla $T_n=0$, con \leanid{step_valid n := le_rfl}.
+\end{itemize}
+Questo modello non è un modello di $\ZFC$: è un contatore giocattolo che simula la crescita del continuo. La sua importanza è che tutti i conti si possono fare a mano, e che il modello può essere arricchito fino a diventare un \leanid{ErgodicMultiverse} (Come vedremo nel Capitolo~5). Il fatto che $\le$ sia anche transitiva non è richiesto dalla definizione di \leanid{MetaMultiverse}: se volessimo, potremmo registrare l'istanza $\mathrm{MetaMultiverseTrans}\ \N$ con \leanid{ext_trans := le_trans}, ma il file di base non ne ha bisogno per i teoremi sul modello $\N$.
+\end{esempio}
+
+\begin{leanbox}[\leanid{instMetaNat}]
+\label{lean:instmetanat}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic.ParityBridge}:
+\begin{lstlisting}
+public instance instMetaNat : MetaMultiverse Nat where
+  nonempty_model := Nonempty.intro 0
+  IsGenericExtension := fun m n => m <= n
+  ext_refl := fun _ => le_rfl
+\end{lstlisting}
+Il namespace \leanid{DeltaLogic.ParityBridge} è quello in cui vive il modello della parità; \leanid{instMetaNat} è la sua base meta-teorica.
+\end{leanbox}
+
+\begin{intuizione}[Che cosa abbiamo già imparato]
+\label{int:cosa-imparato-metamultiverse}
+Con i soli tre campi di \leanid{MetaMultiverse} abbiamo già:
+\begin{itemize}
+  \item la nozione di traiettoria e di shift;
+  \item la proposizione che lo shift di una traiettoria è una traiettoria;
+  \item la commutazione tra valutazione di verità e shift;
+  \item la raggiungibilità riflessiva e transitiva lungo una traiettoria.
+\end{itemize}
+Questi risultati non usano né la transitività di $\sqsubseteq$, né l'aggiunta di reali, né la codifica simbolica, né la misura. Sono il ``piano terra'' del palazzo: solidi, generali, riutilizzabili. Nei prossimi capitoli li useremo continuamente, spesso senza più citarli.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Transitività e aggiunta di reali}
+\label{sec:trans-addsreal}
+
+\subsection{Il livello \texorpdfstring{\leanid{MetaMultiverseTrans}}{MetaMultiverseTrans}}
+
+Al piano terra la relazione $\sqsubseteq$ è solo riflessiva. Il primo piano aggiunge la transitività: se $N$ è un'estensione generica di $M$ e $P$ è un'estensione generica di $N$, allora $P$ è un'estensione generica di $M$. Nel forcing questa proprietà è un teorema: si prende il forcing prodotto.
+
+\begin{intuizione}[Comporre due forzanti]
+\label{int:comporre-forzanti}
+Supponiamo che $N=M[G]$ sia un'estensione generica di $M$ per un forzante $\mathbb{P}\in M$, e che $P=N[H]$ sia un'estensione generica di $N$ per un forzante $\mathbb{Q}\in N$. Allora $P$ si ottiene da $M$ con il forzante prodotto $\mathbb{P}\times\mathbb{Q}$ (opportunamente interpretato in $M$) e con il filtro $G\times H$. In parole: aggiungere prima $G$ e poi $H$ equivale ad aggiungerli insieme. È la proprietà che in algebra si chiama ``composizione delle estensioni''; per il forcing è il teorema del forcing prodotto. La transitività di $\sqsubseteq$ è dunque una proprietà naturale della relazione di estensione generica, non un'ipotesi arbitraria.
+\end{intuizione}
+
+\begin{definizione}[MetaMultiverseTrans]
+\label{def:metamultiversetrans-cap2}
+Un \emph{meta-multiverso transitivo} è una struttura che estende \leanid{MetaMultiverse} con il campo
+\[
+  \leanid{ext_trans}:\quad
+  \forall \{M,N,P\},\ M\sqsubseteq N\ \to\ N\sqsubseteq P\ \to\ M\sqsubseteq P.
+\]
+In Lean: \leanid{public class MetaMultiverseTrans (Model : Type u) extends MetaMultiverse Model}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{MetaMultiverseTrans}]
+\label{lean:metamultiversetrans-cap2}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public class MetaMultiverseTrans (Model : Type u) extends MetaMultiverse Model where
+  ext_trans : forall {M N P : Model},
+    IsGenericExtension M N -> IsGenericExtension N P -> IsGenericExtension M P
+\end{lstlisting}
+Si noti che \leanid{ext_trans} non è un assioma globale: è un campo della classe. Un teorema che usa la transitività prende \leanid{[MetaMultiverseTrans Model]}; un teorema che non la usa prende solo \leanid{[MetaMultiverse Model]}. Il lettore può sempre controllare quale delle due ipotesi compare nella firma.
+\end{leanbox}
+
+\begin{teorema}[Raggiungibilità diretta lungo una traiettoria]
+\label{thm:ext-of-le-cap2}
+Sia $[ \MetaMultiverseTrans\ M ]$ e sia $T$ una traiettoria. Per ogni $m,n\in\N$ con $m\le n$,
+\[
+  T_m\sqsubseteq T_n.
+\]
+\end{teorema}
+
+\begin{proof}
+Dimostriamo per induzione su $n$ l'affermazione: per ogni $m\le n$, $T_m\sqsubseteq T_n$.
+
+\emph{Base $n=0$.} Se $m\le0$, allora $m=0$; dunque $T_m=T_0$ e $T_0\sqsubseteq T_0$ per \leanid{ext_refl}.
+
+\emph{Passo $n\to n+1$.} Sia $m\le n+1$. Due casi:
+\begin{itemize}
+  \item se $m\le n$, per ipotesi induttiva $T_m\sqsubseteq T_n$; inoltre $T_n\sqsubseteq T_{n+1}$ per \leanid{step_valid}; applicando \leanid{ext_trans} otteniamo $T_m\sqsubseteq T_{n+1}$;
+  \item se $m=n+1$, allora $T_m=T_{n+1}\sqsubseteq T_{n+1}$ per \leanid{ext_refl}.
+\end{itemize}
+In entrambi i casi l'affermazione vale per $n+1$. Per induzione, vale per ogni $n$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{Trajectory.ext_of_le}]
+\label{lean:ext-of-le-cap2}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+lemma ext_of_le (T : Trajectory Model) {m n : Nat} (h : m <= n) :
+    IsGenericExtension (T m) (T n) := by
+  induction n with
+  | zero =>
+    have hm : m = 0 := by omega
+    subst hm
+    exact MetaMultiverse.ext_refl (T 0)
+  | succ k ih =>
+    by_cases hmk : m <= k
+    · exact MetaMultiverseTrans.ext_trans (ih hmk) (T.step_valid k)
+    · have h_eq : m = k + 1 := by omega
+      subst h_eq
+      exact MetaMultiverse.ext_refl (T (k + 1))
+\end{lstlisting}
+La differenza rispetto a \leanid{reachable_of_le} (Teorema~\ref{thm:reachable-of-le}) è che qui il risultato è direttamente $T_m\sqsubseteq T_n$, non una catena \leanid{ReflTransGen}. La transitività è usata esattamente nel caso $m\le k$: per comporre l'ipotesi induttiva $T_m\sqsubseteq T_k$ con il passo $T_k\sqsubseteq T_{k+1}$.
+\end{leanboxlong}
+
+\begin{corollario}[Monotonia lungo traiettorie]
+\label{cor:mono-along-cap2}
+Sia $[ \MetaMultiverseTrans\ M ]$, sia $T$ una traiettoria e sia $f:M\to\alpha$ una funzione a valori in un preordine $\alpha$ tale che
+\[
+  \forall M,N,\ M\sqsubseteq N\implies f(M)\le f(N).
+\]
+Allora per ogni $m\le n$,
+\[
+  f(T_m)\le f(T_n).
+\]
+\end{corollario}
+
+\begin{proof}
+Per il Teorema~\ref{thm:ext-of-le-cap2}, $T_m\sqsubseteq T_n$; applicando l'ipotesi di monotonia di $f$ si conclude.
+\end{proof}
+
+\begin{leanbox}[\leanid{mono_along_of_ext}]
+\label{lean:mono-along-cap2}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+theorem mono_along_of_ext {alpha : Type*} [Preorder alpha]
+    (f : Model -> alpha) (hf : forall {M N : Model}, IsGenericExtension M N -> f M <= f N)
+    (T : Trajectory Model) {m n : Nat} (h : m <= n) : f (T m) <= f (T n) :=
+  hf (ext_of_le T h)
+\end{lstlisting}
+Questo corollario sarà la base della monotonia della complessità nel Capitolo~3: la funzione $f$ sarà $C:\mathrm{Model}\to\mathrm{Ordinal}$, e l'ipotesi \leanid{hf} sarà il campo \leanid{mono} di \leanid{AdmissibleComplexity}. La transitività di $\sqsubseteq$ è ciò che rende la monotonia lungo traiettorie una conseguenza della monotonia puntuale, e non un assioma separato.
+\end{leanbox}
+
+\begin{intuizione}[Perché la monotonia è importante]
+\label{int:monotonia-importante}
+La monotonia lungo traiettorie è il primo esempio di come gli strati lavorino insieme. Al piano terra abbiamo definito le traiettorie; al primo piano abbiamo aggiunto la transitività; il corollario~\ref{cor:mono-along-cap2} combina i due strati e produce un fatto nuovo: una funzione monotona rispetto a $\sqsubseteq$ cresce lungo ogni traiettoria. Senza la transitività, avremmo solo una catena di disuguaglianze locali, non una disuguaglianza globale. Nei capitoli successivi, questa monotonia globale sarà ciò che permette di parlare di ``soglie'' e di ``complessità'' senza dover verificare ogni passo.
+\end{intuizione}
+
+\subsection{L'aggiunta di reali: \texorpdfstring{\leanid{AddsReal}}{AddsReal}}
+
+Il primo piano non basta a descrivere il fenomeno che ci interessa: un'estensione generica può aggiungere o non aggiungere nuovi reali. Il forcing banale non aggiunge nulla; il forcing di Cohen aggiunge un nuovo sottoinsieme di $\omega$; un forcing countably closed può non aggiungere nuovi reali pur aggiungendo altri insiemi. Per catturare questa distinzione introduciamo una relazione binaria \leanid{AddsReal}.
+
+\begin{definizione}[Relazione di aggiunta di reali]
+\label{def:addsreal-cap2}
+Sia $M$ un tipo di modelli. Una relazione binaria
+\[
+  \leanid{AddsReal}:M\to M\to\mathrm{Prop}
+\]
+si interpreta come ``$N$ aggiunge almeno un reale a $M$'', cioè esiste un sottoinsieme di $\omega$ che appartiene a $N$ ma non a $M$. La compatibilità con l'estensione generica è il campo
+\[
+  \leanid{addsReal_imp_ext}:\quad
+  \forall \{M,N\},\ \leanid{AddsReal}\ M\ N\implies M\sqsubseteq N.
+\]
+In parole: ogni passo che aggiunge un reale è un'estensione generica.
+\end{definizione}
+
+\begin{intuizione}[Aggiungere un reale non è la stessa cosa che estendere]
+\label{int:addsreal-vs-ext}
+Perché due relazioni distinte? Perché nella matematica del forcing le due nozioni non coincidono. Un'estensione generica può essere ``innocua'' dal punto di vista dei reali: per esempio il forzante banale $M=M[\emptyset]$ non aggiunge nulla; un forzante countably closed (come l'aggiunta di un sottoinsieme di $\omega_1$ con condizioni numerabili) non aggiunge nuovi sottoinsiemi di $\omega$. Viceversa, l'aggiunta di un reale è tipicamente un'estensione generica, ma la relazione ``aggiunge un reale'' da sola non dice che $M$ è un sottomodello di $N$: potrebbe essere una relazione tra modelli che non sono collegati da un forcing. Ecco perché \leanid{AddsReal} è accompagnata dal campo \leanid{addsReal_imp_ext}: la relazione è un raffinamento di $\sqsubseteq$, non un concetto indipendente.
+\end{intuizione}
+
+\begin{definizione}[Multiverso con aggiunta di reali]
+\label{def:multiverso-addsreal}
+Un \emph{multiverso con aggiunta di reali} è una struttura che estende \leanid{MetaMultiverse} con una relazione \leanid{AddsReal} e una prova di \leanid{addsReal_imp_ext}. Nel codice, questa struttura non è una classe separata: \leanid{AddsReal} e \leanid{addsReal_imp_ext} sono campi di \leanid{SymbolicMultiverse}, che aggiunge anche lo spazio ammissibile e la codifica (Sezione~\ref{sec:symbolic-faithful}). In questa sezione studiamo il livello ``solo aggiunta di reali'', perché è utile per capire che cosa aggiunge il livello simbolico.
+\end{definizione}
+
+\begin{intuizione}[Forcing banale e forcing che espande il continuo]
+\label{int:banale-vs-espande}
+Nel forcing, il forzante banale $\mathbb{P}=\{\mathbf{1}\}$ ha un unico filtro generico $G=\{\mathbf{1}\}$ e l'estensione $M[G]$ coincide con $M$: non aggiunge alcun reale. Il forzante di Cohen $\mathbb{P}=\mathrm{Fn}(\omega,2,\aleph_0)$ aggiunge un nuovo sottoinsieme di $\omega$: il filtro generico $G$ definisce una funzione $c:\omega\to2$, $c(n)=i$ se esiste $p\in G$ con $p(n)=i$; questa funzione non appartiene a $M$ (altrimenti il filtro non sarebbe generico), dunque $M[c]$ è un'estensione che aggiunge un reale. In termini della nostra relazione: $\neg\,\leanid{AddsReal}\ M\ M$ nel modello concreto (perché $M$ non ha reali nuovi), mentre $\leanid{AddsReal}\ M\ M[c]$ vale. La relazione \leanid{AddsReal} distingue questi due casi.
+\end{intuizione}
+
+\begin{esempio}[Il modello dei naturali: aggiungere un'unità]
+\label{es:addsreal-nat}
+Nel modello $\N$ dell'Esempio~\ref{es:metanat-cap2}, definiamo
+\[
+  \leanid{AddsReal}(m,n)\iff m<n.
+\]
+Allora:
+\begin{itemize}
+  \item se $m<n$, allora $m\le n$, cioè $m\sqsubseteq n$: vale \leanid{addsReal_imp_ext};
+  \item $m\not<m$: nessun modello aggiunge ``un'unità di reale'' a sé stesso;
+  \item la traiettoria identità $T_n=n$ ha $\leanid{AddsReal}\ T_n\ T_{n+1}$ per ogni $n$: ogni passo aggiunge un'unità;
+  \item la traiettoria costante nulla non ha nessun passo di aggiunta: $\neg\,\leanid{AddsReal}\ 0\ 0$.
+\end{itemize}
+Naturalmente ``un'unità di reale'' è una metafora: nel modello $\N$ non ci sono veri sottoinsiemi di $\omega$. Il modello serve a verificare la coerenza delle definizioni, non a costruire un forcing reale.
+\end{esempio}
+
+\begin{leanbox}[\leanid{AddsReal} in \leanid{natSymbolic}]
+\label{lean:addsreal-nat}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic.ParityBridge}:
+\begin{lstlisting}
+public abbrev natSymbolic : SymbolicMultiverse Nat where
+  toMetaMultiverse := instMetaNat
+  AddsReal := fun m n => m < n
+  addsReal_imp_ext := fun h => le_of_lt h
+  AdmissibleSpace := Set.univ
+  isClosed_admissible := isClosed_univ
+  shift_invariant := fun _ => Set.mem_univ _
+  encode := fun T n => T.model n
+  encode_mem := fun _ => Set.mem_univ _
+  encode_shift := fun _ => rfl
+\end{lstlisting}
+Qui \leanid{AddsReal} è la disuguaglianza stretta, mentre \leanid{IsGenericExtension} è $\le$. La prova \leanid{addsReal_imp_ext} è semplicemente \leanid{le_of_lt}. Si noti che \leanid{natSymbolic} contiene anche i campi di codifica: li studieremo nella Sezione~\ref{sec:symbolic-faithful}.
+\end{leanbox}
+
+\subsection{Un modello di forcing reale: \texorpdfstring{\leanid{TransZFModel}}{TransZFModel}}
+
+Il modello $\N$ è un giocattolo. Per vedere come la gerarchia funziona su un modello matematicamente serio, possiamo guardare al modulo \leanfile{DLForcingNames.lean}, che costruisce un multiverso sui modelli transitivi di $\mathrm{ZF}$ rappresentati come insiemi di \leanid{ZFSet}. Non è necessario seguire tutti i dettagli tecnici del forcing per capire l'architettura; basta vedere come i campi delle classi vengono istanziati.
+
+\begin{definizione}[TransZFModel]
+\label{def:transzfmodel}
+Un \emph{modello transitivo di $\mathrm{ZF}$} è una struttura con:
+\begin{itemize}
+  \item un carrier $M\subseteq \mathrm{ZFSet}$;
+  \item la transitività: se $x\in M$ e $y\in x$, allora $y\in M$;
+  \item la chiusura per le operazioni di base: $\omega\in M$, coppia, unione, separazione, insieme delle parti.
+\end{itemize}
+In Lean: \leanid{TransZFStabilizationAndCanon.TransZFModel}. L'estensione tra due tali modelli è l'inclusione dei carrier:
+\[
+  \leanid{TransExt}\ M\ N \iff M.\mathrm{carrier}\subseteq N.\mathrm{carrier}.
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{TransZFModel} e \leanid{TransExt}]
+\label{lean:transzf}
+In \leanfile{ImproveModel.lean}, namespace \leanid{TransZFStabilizationAndCanon}:
+\begin{lstlisting}
+public structure TransZFModel : Type (u + 1) where
+  carrier : Set ZFSet.{u}
+  transitive : forall {x y : ZFSet.{u}}, x ∈ carrier -> y ∈ x -> y ∈ carrier
+  omega_mem : ZFSet.omega ∈ carrier
+  pair_mem : ...
+  union_mem : ...
+  sep_mem : ...
+  powerset_mem : ...
+
+@[expose] public def TransExt (M N : TransZFModel.{u}) : Prop := M.carrier ⊆ N.carrier
+\end{lstlisting}
+Il campo \leanid{transitive} è la transitività insiemistica; \leanid{omega_mem} garantisce che $\omega$ sia nel modello; gli altri campi dicono che il modello è chiuso per le operazioni di base. L'inclusione \leanid{TransExt} è riflessiva e transitiva: \leanid{transExt_refl} e \leanid{transExt_trans} sono le prove corrispondenti.
+\end{leanbox}
+
+\begin{definizione}[AddsRealExt]
+\label{def:addsrealext}
+Per due modelli transitivi $M,N$, la relazione \leanid{AddsRealExt} dice che $N$ aggiunge un reale a $M$ \emph{e} che $M\subseteq N$:
+\[
+  \leanid{AddsRealExt}\ M\ N
+  \quad\Longleftrightarrow\quad
+  \bigl(\exists r\subseteq\omega,\ r\in N\setminus M\bigr)\ \land\ M\subseteq N.
+\]
+In Lean è una struttura con due campi: \leanid{addsReal} (un nuovo sottoinsieme di $\omega$) e \leanid{ext} (l'inclusione).
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{AddsRealExt} e l'istanza simbolica]
+\label{lean:addsrealext}
+In \leanfile{DLForcingNames.lean}, namespace \leanid{DeltaForcing}:
+\begin{lstlisting}
+public structure AddsRealExt (M N : TransZFModel.{u}) : Prop where
+  addsReal : TransZFStabilizationAndCanon.AddsReal M N
+  ext : TransExt M N
+
+public instance instMetaMultiverseTrans : MetaMultiverseTrans.{u + 1} TransZFModel.{u} where
+  nonempty_model := ⟨fullTransZFModel⟩
+  IsGenericExtension := TransExt
+  ext_refl := transExt_refl
+  ext_trans := fun h1 h2 => transExt_trans h1 h2
+
+public instance instSymbolicMultiverseTrans :
+    SymbolicMultiverseTrans.{u + 1} TransZFModel.{u} where
+  ...
+  AddsReal := AddsRealExt
+  addsReal_imp_ext := fun h => h.ext
+  AdmissibleSpace := Set.univ
+  isClosed_admissible := isClosed_univ
+  shift_invariant := fun _ => Set.mem_univ _
+  encode := fun _ _ => 0
+  encode_mem := fun _ => Set.mem_univ _
+  encode_shift := fun _ => (baireShift_const 0).symm
+\end{lstlisting}
+Due dettagli meritano attenzione. Primo: \leanid{AddsRealExt} contiene sia il nuovo reale sia l'inclusione \leanid{ext}; senza il secondo campo, la relazione \leanid{AddsReal} di \leanfile{ImproveModel.lean} non potrebbe alimentare \leanid{addsReal_imp_ext}, perché non dice che $M$ è un sottomodello di $N$. Secondo: la codifica \leanid{encode := fun _ _ => 0} è costante, dunque non iniettiva; il modello è un \leanid{SymbolicMultiverseTrans} ma non un \leanid{FaithfulSymbolicMultiverse}. Lo discuteremo nella Sezione~\ref{sec:symbolic-faithful}: la fedeltà è una condizione aggiuntiva, non un corollario dell'essere un multiverso simbolico.
+\end{leanboxlong}
+
+\begin{intuizione}[Che cosa impariamo da \leanid{TransZFModel}]
+\label{int:transzf-lezione}
+Il modello \leanid{TransZFModel} mostra che la gerarchia non è un giocattolo: essa può ospitare un modello di forcing reale, con modelli transitivi di $\mathrm{ZF}$, inclusione tra carrier, aggiunta di reali e codifica simbolica. Mostra anche due cose importanti:
+\begin{enumerate}[label=(\arabic*)]
+  \item la relazione \leanid{AddsReal} da sola non basta a garantire \leanid{addsReal_imp_ext}; bisogna \emph{incapsulare} l'inclusione nel dato, come fa \leanid{AddsRealExt};
+  \item la codifica simbolica può essere banale (costante) pur soddisfacendo tutti i campi di \leanid{SymbolicMultiverse}; la fedeltà è un livello ulteriore, che va verificato a parte.
+\end{enumerate}
+Questi due punti sono la moralità della Sezione~\ref{sec:trans-addsreal}: ogni campo di una classe corrisponde a un'ipotesi matematica precisa, e toglierlo o indebolirlo cambia il significato del modello.
+\end{intuizione}
+
+\begin{esempio}[Un forcing che aggiunge un reale: il forzante di Cohen, in miniatura]
+\label{es:cohen-miniatura}
+Per fissare l'idea, consideriamo il forzante di Cohen $\mathbb{P}=\mathrm{Fn}(\omega,2,\aleph_0)$ su un modello transitivo numerabile $M$ di $\mathrm{ZF}$. Le condizioni sono funzioni parziali finite $p:\omega\rightharpoonup2$, ordinate per inclusione inversa. Un filtro $M$-generico $G$ decide ogni coordinata $n$: esiste un unico $i\in\{0,1\}$ con $p(n)=i$ per qualche $p\in G$. La funzione
+\[
+  c(n)=i\iff \exists p\in G,\ p(n)=i
+\]
+è un sottoinsieme di $\omega$ che non appartiene a $M$ (se $c\in M$, il filtro non potrebbe essere generico rispetto all'insieme denso delle condizioni che differiscono da $c$ su qualche coordinata). Dunque $M[c]$ è un'estensione con $\leanid{AddsRealExt}\ M\ M[c]$. Questo è l'archetipo di tutti i passi che aggiungono reali: il forzante decide un nuovo sottoinsieme di $\omega$, e l'estensione lo contiene.
+\end{esempio}
+
+\begin{intuizione}[Perché il forcing prodotto dà la transitività]
+\label{int:forcing-prodotto}
+Torniamo alla transitività. Se $N=M[G]$ con $G$ generico per $\mathbb{P}\in M$, e $P=N[H]$ con $H$ generico per $\mathbb{Q}\in N$, allora $P=M[G\times H]$ con il forzante $\mathbb{P}*\mathbb{Q}$ (iterazione) o $\mathbb{P}\times\mathbb{Q}$ (prodotto, se $\mathbb{Q}$ è in $M$). La transitività di $\sqsubseteq$ è quindi la traduzione della composizione dei forzanti. Nel framework formale non dimostriamo il teorema del forcing prodotto: lo assumiamo come campo \leanid{ext_trans} di \leanid{MetaMultiverseTrans}. Chi costruisce un modello concreto di \leanid{MetaMultiverseTrans} deve fornire una prova di \leanid{ext_trans}; per \leanid{TransZFModel} è \leanid{transExt_trans}, che è semplicemente la transitività dell'inclusione tra insiemi.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Lo spazio di Baire, lo shift e la topologia prodotto}
+\label{sec:baire}
+
+\subsection{Che cos'è lo spazio di Baire}
+
+Abbiamo bisogno di un luogo geometrico in cui codificare le traiettorie. Il luogo naturale è lo spazio di tutte le successioni infinite di numeri naturali, dotato della topologia prodotto.
+
+\begin{definizione}[Alfabeto e spazio di Baire]
+\label{def:bairespace-cap2}
+L'\emph{alfabeto} è $\Sigma=\N$. Lo \emph{spazio di Baire} è l'insieme delle successioni infinite a valori in $\N$:
+\[
+  \Sigma^\omega=\N^\N=\{s:\N\to\N\}.
+\]
+La \emph{topologia prodotto} su $\N^\N$ è la più piccola topologia in cui tutte le proiezioni
+\[
+  \pi_n:\N^\N\to\N,\qquad \pi_n(s)=s(n)
+\]
+sono continue, quando ogni fattore $\N$ è dotato della topologia discreta.
+\end{definizione}
+
+\begin{intuizione}[Perché $\N^\N$ e non $\{0,1\}^\N$]
+\label{int:perche-baire}
+Si potrebbe pensare che una traiettoria si codifichi con una successione di $0$ e $1$: un bit per ogni passo. In effetti, in molti modelli concreti (come la torre cardinale del Capitolo~8) il codice vive in $\{0,1\}^\N$. Ma il framework generale deve poter rappresentare anche codifiche più ricche: a ogni passo può servire un'etichetta presa da un insieme numerabile, non solo un bit. Per questo lo spazio ambiente è $\N^\N$, l'alfabeto numerabile; $\{0,1\}^\N$ è un suo sottospazio compatto, non l'intero spazio. La scelta di $\N$ come alfabeto è la più generale possibile per una successione numerabile di etichette: ogni successione di simboli numerabili è un punto di $\N^\N$.
+\end{intuizione}
+
+\begin{definizione}[Cilindri]
+\label{def:cilindri}
+Sia $F\subseteq\N$ un insieme finito e sia $\tau:F\to\N$ una funzione. Il \emph{cilindro} determinato da $(F,\tau)$ è
+\[
+  [\tau]=\{s\in\N^\N : \forall n\in F,\ s(n)=\tau(n)\}.
+\]
+Equivalentemente, se $\sigma$ è una successione finita di lunghezza $k$ (cioè $\sigma:\{0,\dots,k-1\}\to\N$), il cilindro di base $\sigma$ è
+\[
+  [\sigma]=\{s\in\N^\N : s\restriction k=\sigma\}.
+\]
+I cilindri sono gli aperti di base della topologia prodotto: ogni aperto è unione di cilindri, e ogni intersezione finita di cilindri è ancora un cilindro (eventualmente vuoto).
+\end{definizione}
+
+\begin{proposizione}[I cilindri sono chiusi e aperti]
+\label{prop:cilindri-clopen}
+Ogni cilindro $[\sigma]$ è contemporaneamente aperto e chiuso in $\N^\N$.
+\end{proposizione}
+
+\begin{proof}
+Per definizione di topologia prodotto, $[\sigma]$ è un'intersezione finita di preimmagini
+\[
+  [\sigma]=\bigcap_{i<k}\pi_i^{-1}(\{\sigma(i)\}),
+\]
+e ogni $\pi_i^{-1}(\{\sigma(i)\})$ è aperto perché $\pi_i$ è continua e $\{\sigma(i)\}$ è aperto nella topologia discreta. Dunque $[\sigma]$ è aperto.
+
+Per la chiusura, supponiamo $s\notin[\sigma]$. Allora esiste $i<k$ con $s(i)\neq\sigma(i)$. Il cilindro
+\[
+  [\sigma']=\{t : t(i)=s(i),\ t(j)=\sigma(j)\text{ per }j<k,\ j\neq i\}
+\]
+è un aperto che contiene $s$ e che non interseca $[\sigma]$ (perché i suoi punti hanno coordinata $i$ uguale a $s(i)\neq\sigma(i)$). Dunque il complemento di $[\sigma]$ è aperto, cioè $[\sigma]$ è chiuso.
+\end{proof}
+
+\begin{intuizione}[La topologia prodotto in parole]
+\label{int:topologia-parole}
+Due successioni $s,t\in\N^\N$ sono ``vicine'' se coincidono su un numero finito di coordinate iniziali. Un cilindro $[\sigma]$ fissa le prime $k$ coordinate: è un intorno di tutte le successioni che cominciano come $\sigma$. Più $k$ è grande, più il cilindro è ``piccolo''. La topologia prodotto è la topologia della convergenza coordinata a coordinata: una successione $s^{(m)}$ converge a $s$ se e solo se, per ogni $n$, $s^{(m)}(n)=s(n)$ definitivamente. Questo è esattamente ciò che serve per parlare di limiti di codici di traiettorie.
+\end{intuizione}
+
+\begin{proposizione}[Metrica di Baire]
+\label{prop:metrica-baire}
+La funzione $d:\N^\N\times\N^\N\to\R$ definita da
+\[
+  d(s,t)=
+  \begin{cases}
+    0 & \text{se }s=t,\\
+    2^{-k} & \text{se }k=\min\{n\in\N : s(n)\neq t(n)\}
+  \end{cases}
+\]
+è una metrica ultrametrica che induce la topologia prodotto. Lo spazio $(\N^\N,d)$ è completo e separabile.
+\end{proposizione}
+
+\begin{proof}
+\emph{Ultrametrica.} Se $s=t$ o $t=u$ non c'è nulla da dimostrare. Altrimenti, sia $k$ il primo indice in cui $s$ e $u$ differiscono. Allora per ogni $j<k$, $s(j)=u(j)$; se $t(j)$ coincide con $s(j)$ per tutti i $j<k$, allora $t$ coincide con $s$ e con $u$ fino a $k-1$, dunque $d(s,u)=2^{-k}\le\max(d(s,t),d(t,u))$ (anzi, almeno uno dei due è $2^{-k}$). Se invece $t$ differisce da $s$ a un indice $j<k$, allora $d(s,t)=2^{-j}\ge2^{-k}=d(s,u)$, e la disuguaglianza vale. In ogni caso
+\[
+  d(s,u)\le\max(d(s,t),d(t,u)),
+\]
+che è la disuguaglianza ultrametrica, più forte di quella triangolare.
+
+\emph{Topologia.} Le palle aperte di raggio $2^{-k}$ sono esattamente i cilindri che fissano le prime $k$ coordinate (a meno di includere il bordo). Dunque la topologia indotta da $d$ coincide con la topologia prodotto, che ha per base i cilindri.
+
+\emph{Completezza.} Sia $(s^{(m)})$ una successione di Cauchy. Per ogni $n$, esiste $M_n$ tale che per $m,m'\ge M_n$, $d(s^{(m)},s^{(m')})<2^{-(n+1)}$; questo implica $s^{(m)}(j)=s^{(m')}(j)$ per ogni $j\le n$. In particolare, per ogni $n$ la successione $(s^{(m)}(n))_m$ è definitivamente costante; sia $s(n)$ questo valore limite. Allora $s^{(m)}\to s$ nella metrica: dato $k$, per $m\ge M_k$ si ha $s^{(m)}(j)=s(j)$ per $j<k$, dunque $d(s^{(m)},s)\le2^{-k}$. Quindi ogni successione di Cauchy converge.
+
+\emph{Separabilità.} L'insieme delle successioni definitivamente nulle è numerabile: è unione numerabile, su $k\in\N$, degli insiemi finiti $\{s : \forall n\ge k,\ s(n)=0\}$? Attenzione: per un $k$ fissato, le prime $k$ coordinate sono arbitrarie in $\N$, dunque l'insieme è numerabile (unione numerabile di prodotti finiti di $\N$). L'unione su $k$ è numerabile. Data $s\in\N^\N$ e $k$, la successione $s^{(k)}$ definita da $s^{(k)}(j)=s(j)$ per $j<k$ e $0$ per $j\ge k$ appartiene a questo insieme e ha $d(s,s^{(k)})\le2^{-k}$. Dunque le successioni definitivamente nulle sono dense; lo spazio è separabile.
+\end{proof}
+
+\begin{intuizione}[Perché la metrica ultrametrica è utile]
+\label{int:ultrametrica}
+La disuguaglianza ultrametrica dice che ogni triangolo è isoscele con il lato lungo uguale ad almeno uno degli altri due. In termini di successioni: se due successioni coincidono fino a un certo punto, e la terza coincide con una di esse fino a un certo punto, allora coincide con entrambe fino al minimo dei due punti. Questa proprietà rende la topologia di Baire molto ``rigida'' e facile da maneggiare: le palle sono cilindri, i cilindri sono chiusi e aperti, e i limiti si calcolano coordinata per coordinata. È il motivo per cui lo spazio di Baire è il luogo naturale della dinamica simbolica.
+\end{intuizione}
+
+\subsection{Lo shift unilatero}
+
+\begin{definizione}[Shift]
+\label{def:shift}
+Lo \emph{shift unilatero} è la mappa
+\[
+  \sigma:\N^\N\to\N^\N,\qquad
+  \sigma(s)(n)=s(n+1).
+\]
+In Lean: \leanid{baireShift}.
+\end{definizione}
+
+\begin{teorema}[Continuità dello shift]
+\label{thm:continuous-shift}
+La mappa $\sigma$ è continua.
+\end{teorema}
+
+\begin{proof}
+Per la definizione di topologia prodotto, una mappa $f:X\to\N^\N$ è continua se e solo se ogni componente $f_n:X\to\N$, $f_n(x)=f(x)(n)$, è continua. Le componenti di $\sigma$ sono
+\[
+  \sigma_n(s)=\sigma(s)(n)=s(n+1)=\pi_{n+1}(s),
+\]
+che sono proiezioni, dunque continue. Per il teorema sulla continuità delle mappe a valori in un prodotto (la proprietà universale del prodotto), $\sigma$ è continua.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{baireShift} e \leanid{continuous_baireShift}]
+\label{lean:baire-shift}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public abbrev Alphabet := Nat
+public abbrev BaireSpace := Nat -> Alphabet
+
+@[expose] public def baireShift (s : BaireSpace) : BaireSpace :=
+  fun n => s (n + 1)
+
+public theorem baireShift_const (a : Alphabet) :
+    baireShift (fun _ : Nat => a) = fun _ : Nat => a := by
+  funext n
+  rfl
+
+public theorem continuous_baireShift : Continuous baireShift := by
+  refine continuous_pi fun i => ?_
+  exact continuous_apply (i + 1)
+\end{lstlisting}
+La dimostrazione di \leanid{continuous_baireShift} segue esattamente il ragionamento del Teorema~\ref{thm:continuous-shift}: \leanid{continuous_pi} riduce la continuità di una mappa a valori in un prodotto alla continuità delle componenti, e \leanid{continuous_apply (i+1)} è la continuità della proiezione sulla coordinata $i+1$.
+\end{leanboxlong}
+
+\begin{proposizione}[Lo shift è suriettivo ma non iniettivo]
+\label{prop:shift-surj}
+La mappa $\sigma:\N^\N\to\N^\N$ è suriettiva e non iniettiva.
+\end{proposizione}
+
+\begin{proof}
+\emph{Suriettività.} Data $s\in\N^\N$, definiamo $t\in\N^\N$ ponendo $t(0)=0$ e $t(n+1)=s(n)$ per ogni $n$. Allora $\sigma(t)(n)=t(n+1)=s(n)$ per ogni $n$, cioè $\sigma(t)=s$.
+
+\emph{Non iniettività.} Sia $s$ la successione nulla. Le successioni $t_0=(0,0,0,\dots)$ e $t_1=(1,0,0,\dots)$ sono distinte, ma
+\[
+  \sigma(t_0)=(0,0,\dots)=\sigma(t_1).
+\]
+Quindi $\sigma$ non è iniettiva.
+\end{proof}
+
+\begin{intuizione}[Shift unilaterale vs bilaterale]
+\label{int:shift-unilaterale}
+Lo shift unilaterale dimentica il primo simbolo e non ha memoria di ciò che è stato perso: per questo non è invertibile. Lo shift \emph{bilaterale} su $\N^\Z$ (successioni indicizzate da $\Z$) è invece un omeomorfismo: $\sigma(s)(n)=s(n+1)$ ha inverso $\sigma^{-1}(s)(n)=s(n-1)$. Nel nostro framework usiamo solo lo shift unilaterale perché il tempo delle traiettorie è $\N=\{0,1,2,\dots\}$, non $\Z$: non c'è un ``passo $-1$'' prima del modello di terra. La perdita di informazione è il prezzo dell'avere un inizio del tempo.
+\end{intuizione}
+
+\begin{proposizione}[Punti fissi e punti periodici]
+\label{prop:punti-periodici}
+Per ogni $a\in\N$, la successione costante $\bar a(n)=a$ è un punto fisso di $\sigma$. Più in generale, per ogni $p\ge1$ e ogni successione $s$ periodica di periodo $p$ (cioè $s(n+p)=s(n)$ per ogni $n$), si ha $\sigma^p(s)=s$.
+\end{proposizione}
+
+\begin{proof}
+Per la successione costante, $\sigma(\bar a)(n)=\bar a(n+1)=a=\bar a(n)$ per ogni $n$, dunque $\sigma(\bar a)=\bar a$. Per una successione periodica di periodo $p$, $\sigma^p(s)(n)=s(n+p)=s(n)$ per ogni $n$, dunque $\sigma^p(s)=s$.
+\end{proof}
+
+\begin{leanbox}[\leanid{baireShift_const} e le iterazioni]
+\label{lean:baire-iterate}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public theorem baireShift_const (a : Alphabet) :
+    baireShift (fun _ : Nat => a) = fun _ : Nat => a := by
+  funext n
+  rfl
+\end{lstlisting}
+e in \leanfile{DLNonTrivialModel.lean}, namespace \leanid{DeltaLogic.NonTrivial}:
+\begin{lstlisting}
+public lemma baireShift_iterate_apply (n : Nat) (s : BaireSpace) (k : Nat) :
+    ((baireShift : BaireSpace -> BaireSpace)^[n]) s k = s (k + n) := by
+  induction n generalizing k with
+  | zero => simp
+  | succ m ih =>
+    rw [Function.iterate_succ_apply']
+    simp only [baireShift, ih]
+    ring_nf
+\end{lstlisting}
+L'identità dice che iterare lo shift $n$ volte equivale a leggere la successione a partire dall'indice $n$: $(\sigma^n s)(k)=s(k+n)$.
+\end{leanbox}
+
+\begin{proposizione}[Formula esplicita per le iterazioni]
+\label{prop:baire-iterate}
+Per ogni $n,k\in\N$ e ogni $s\in\N^\N$,
+\[
+  (\sigma^n(s))(k)=s(k+n).
+\]
+\end{proposizione}
+
+\begin{proof}
+Induzione su $n$. Per $n=0$, $\sigma^0(s)=s$, dunque $(\sigma^0(s))(k)=s(k)=s(k+0)$. Per $n+1$,
+\[
+  (\sigma^{n+1}(s))(k)
+  =(\sigma(\sigma^n(s)))(k)
+  =(\sigma^n(s))(k+1)
+  =s((k+1)+n)
+  =s(k+(n+1)).
+\]
+\end{proof}
+
+\subsection{Compattezza: che cosa è compatto e che cosa non lo è}
+
+Qui bisogna essere particolarmente chiari, perché la parola ``compattezza'' viene spesso associata automaticamente agli spazi di successioni. Lo spazio $\N^\N$ \emph{non} è compatto, e non è nemmeno localmente compatto. La compattezza compare quando l'alfabeto è finito, per esempio in $\{0,1\}^\N$.
+
+\begin{teorema}[Criterio di compattezza per sottoinsiemi chiusi di $\N^\N$]
+\label{thm:compattezza-criterio}
+Sia $K\subseteq\N^\N$ un sottoinsieme chiuso. Allora $K$ è compatto se e solo se, per ogni $n\in\N$, l'insieme delle proiezioni
+\[
+  \pi_n(K)=\{s(n):s\in K\}\subseteq\N
+\]
+è finito.
+\end{teorema}
+
+\begin{proof}
+\emph{($\Rightarrow$)} Supponiamo $K$ compatto. Per ogni $n$, la proiezione $\pi_n:\N^\N\to\N$ è continua; dunque $\pi_n(K)$ è un sottoinsieme compatto di $\N$ (immagine continua di compatto). Ma $\N$ ha la topologia discreta: un sottoinsieme compatto di uno spazio discreto è finito (la copertura per punti singoli non ha sotto-coperture finite se l'insieme è infinito). Quindi $\pi_n(K)$ è finito.
+
+\emph{($\Leftarrow$)} Supponiamo che ogni $\pi_n(K)$ sia finito. Allora
+\[
+  K\subseteq \prod_{n\in\N}\pi_n(K),
+\]
+dove il prodotto è dotato della topologia prodotto. Per il teorema di Tychonoff, un prodotto di spazi compatti è compatto; ogni $\pi_n(K)$, essendo finito e discreto, è compatto. Dunque $\prod_n\pi_n(K)$ è compatto. Poiché $K$ è chiuso in $\N^\N$ e $\prod_n\pi_n(K)$ è chiuso in $\N^\N$ (intersezione di preimmagini di chiusi), $K$ è chiuso nel compatto $\prod_n\pi_n(K)$; un sottoinsieme chiuso di un compatto è compatto. Quindi $K$ è compatto.
+\end{proof}
+
+\begin{corollario}[$\{0,1\}^\N$ è compatto]
+\label{cor:cantor-compatto}
+L'insieme $\{0,1\}^\N=\{s\in\N^\N : \forall n,\ s(n)\le1\}$ è chiuso in $\N^\N$ e compatto. Più in generale, se $A\subseteq\N$ è finito, allora $A^\N$ è chiuso e compatto.
+\end{corollario}
+
+\begin{proof}
+Per $A=\{0,1\}$, poniamo $C_n=\{s : s(n)\le1\}$. L'insieme $\{x\in\N:x\le1\}=\{0,1\}$ è finito, dunque chiuso nella topologia discreta; $C_n=\pi_n^{-1}(\{0,1\})$ è chiuso; quindi
+\[
+  \{0,1\}^\N=\bigcap_{n\in\N}C_n
+\]
+è chiuso (intersezione di chiusi). Le proiezioni $\pi_n(\{0,1\}^\N)\subseteq\{0,1\}$ sono finite; per il Teorema~\ref{thm:compattezza-criterio}, $\{0,1\}^\N$ è compatto. Lo stesso argomento vale per ogni $A$ finito.
+\end{proof}
+
+\begin{corollario}[$\N^\N$ non è compatto né localmente compatto]
+\label{cor:non-compatto}
+Lo spazio $\N^\N$ non è compatto. Inoltre nessun cilindro non vuoto è compatto, e $\N^\N$ non è localmente compatto.
+\end{corollario}
+
+\begin{proof}
+\emph{Non compatto.} Per il Teorema~\ref{thm:compattezza-criterio}, $\N^\N$ sarebbe compatto se tutte le proiezioni $\pi_n(\N^\N)=\N$ fossero finite; ma $\N$ è infinito. Dunque $\N^\N$ non è compatto.
+
+\emph{Nessun cilindro è compatto.} Un cilindro non vuoto $[\sigma]$ ha, per ogni coordinata $n$ fuori dal dominio di $\sigma$, proiezione $\pi_n([\sigma])=\N$, che è infinito. Per il criterio, $[\sigma]$ non è compatto.
+
+\emph{Non localmente compatto.} Supponiamo che un punto $s\in\N^\N$ abbia un intorno $U$ la cui chiusura è compatta. Poiché i cilindri formano una base di intorni, esiste un cilindro $[\sigma]$ con $s\in[\sigma]\subseteq U$. Il cilindro $[\sigma]$ è chiuso (Proposizione~\ref{prop:cilindri-clopen}); dunque è un sottoinsieme chiuso di $\overline{U}$, che è compatto. Un chiuso di un compatto è compatto, quindi $[\sigma]$ sarebbe compatto, contro quanto appena dimostrato. Dunque nessun punto ha un intorno a chiusura compatta: $\N^\N$ non è localmente compatto.
+\end{proof}
+
+\begin{intuizione}[Il punto delicato sulla compattezza]
+\label{int:compattezza-delicata}
+L'indice dettagliato del volume parla di ``continuità di $\sigma$, compattezza locale'' per lo spazio di Baire. È un punto su cui vale la pena essere precisi: $\N^\N$ \emph{non} è localmente compatto, perché l'alfabeto $\N$ non è compatto. La compattezza locale compare invece in due situazioni vicine:
+\begin{enumerate}[label=(\arabic*)]
+  \item quando si restringe l'alfabeto a un insieme finito, per esempio $\{0,1\}$: allora $\{0,1\}^\N$ è compatto (per Tychonoff) e ogni suo sottoinsieme chiuso è compatto;
+  \item quando si considera un \emph{subshift} chiuso contenuto in un prodotto di alfabeti finiti, come \leanid{admissibleSpace} = $\{0,1\}^\N$ del modello di Bernoulli.
+\end{enumerate}
+Nel framework generale, l'ipotesi su \leanid{AdmissibleSpace} è solo la chiusura in $\N^\N$ (campo \leanid{isClosed_admissible}); la compattezza non è un campo della classe, perché non vale per tutti i multiversi simbolici. È un'ipotesi aggiuntiva che si aggiunge nei modelli concreti (per esempio nel Capitolo~8) e che serve per la teoria della misura. Tenere distinte le due nozioni --- ``chiuso'' e ``compatto'' --- è essenziale per non attribuire al framework generale proprietà che appartengono solo ai modelli a misura piena.
+\end{intuizione}
+
+\begin{leanboxlong}[Chiusura e invarianza del subshift ammissibile]
+\label{lean:admissible-space}
+In \leanfile{DLNonTrivialModel.lean}, namespace \leanid{DeltaLogic.NonTrivial}:
+\begin{lstlisting}
+public def admissibleSpace : Set BaireSpace := {s : BaireSpace | forall n : Nat, s n <= 1}
+
+public lemma admissibleSpace_eq_iInter :
+    admissibleSpace = iInter n : Nat, {s : BaireSpace | s n <= 1} := by
+  ext s; simp [admissibleSpace]
+
+public lemma isClosed_admissibleSpace : IsClosed admissibleSpace := by
+  rw [admissibleSpace_eq_iInter]
+  refine isClosed_iInter fun n => ?_
+  have hclosed : IsClosed {x : Nat | x <= 1} :=
+    Set.Finite.isClosed (Set.toFinite ({x : Nat | x <= 1} : Set Nat))
+  have hcont : Continuous (fun s : BaireSpace => s n) := continuous_apply n
+  exact IsClosed.preimage hcont hclosed
+
+public lemma shift_mem_admissibleSpace {s : BaireSpace} (hs : s ∈ admissibleSpace) :
+    baireShift s ∈ admissibleSpace := by
+  intro n
+  exact hs (n + 1)
+\end{lstlisting}
+La dimostrazione di \leanid{isClosed_admissibleSpace} è esattamente quella del Corollario~\ref{cor:cantor-compatto}: \leanid{admissibleSpace} è l'intersezione dei chiusi $\{s : s(n)\le1\}$, ciascuno preimmagine del chiuso finito $\{0,1\}$ sotto la proiezione continua $\pi_n$. La prova di \leanid{shift_mem_admissibleSpace} è una riga: se tutte le coordinate di $s$ sono $\le1$, anche le coordinate di $s(n+1)$ lo sono.
+\end{leanboxlong}
+
+\begin{intuizione}[Perché la chiusura di \leanid{AdmissibleSpace} è un assioma]
+\label{int:chiusura-assioma}
+Perché il framework richiede che \leanid{AdmissibleSpace} sia chiuso? La ragione è topologica: vogliamo che i limiti di codici ammissibili siano ancora ammissibili. Se una successione di codici $s^{(m)}\in\Sscr$ converge a $s$ in $\N^\N$, la convergenza è coordinata per coordinata; se $\Sscr$ è chiuso, allora $s\in\Sscr$. Questa proprietà è importante per i teoremi di esistenza (per esempio, i limiti di misure o di punti periodici) e per la compattezza nei modelli a misura piena. Inoltre, un subshift chiuso è un oggetto classico della dinamica simbolica: è l'insieme delle successioni che soddisfano un insieme di vincoli locali (per esempio ``nessun $1$ dopo un $1$''), e la sua chiusura garantisce che i vincoli si propaghino ai limiti.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{La codifica simbolica e la fedeltà}
+\label{sec:symbolic-faithful}
+
+\subsection{Perché codificare le traiettorie}
+
+Al piano precedente avevamo una relazione di estensione, eventualmente transitiva, e una relazione di aggiunta di reali. Ma le traiettorie sono ancora oggetti astratti: una successione di modelli $T_0\sqsubseteq T_1\sqsubseteq\cdots$. Per applicare la teoria della misura, la topologia e la dinamica simbolica, abbiamo bisogno di trasformare ogni traiettoria in un oggetto concreto: una successione di numeri naturali, cioè un punto dello spazio di Baire. Questa trasformazione è la \emph{codifica simbolica}.
+
+\begin{intuizione}[Il codice come carta d'identità]
+\label{int:codice-carta}
+Pensa a una traiettoria come a una persona e al suo codice come a una carta d'identità. La carta deve contenere abbastanza informazione per identificare la persona (almeno per i nostri scopi), e deve essere leggibile da un sistema automatico (lo spazio di Baire). Se la carta è troppo povera, due persone diverse finiscono con lo stesso codice: è il problema della \emph{collisione}. Se la carta è troppo ricca, lo spazio dei codici diventa difficile da misurare: è il problema della \emph{complessità}. La codifica simbolica è il compromesso: una mappa
+\[
+  \leanid{encode}:\mathrm{Traiettorie}\to\Sigma^\omega
+\]
+che rispetta la dinamica dello shift e che, quando possibile, è iniettiva.
+\end{intuizione}
+
+\begin{definizione}[SymbolicMultiverse]
+\label{def:symbolicmultiverse-cap2}
+Un \emph{multiverso simbolico} su un tipo $M$ è una struttura che estende \leanid{MetaMultiverse} con i seguenti campi:
+\begin{enumerate}[label=(\roman*)]
+  \item una relazione $\leanid{AddsReal}:M\to M\to\mathrm{Prop}$ e una prova
+  \[
+    \leanid{addsReal_imp_ext}:\forall \{M,N\},\ \leanid{AddsReal}\ M\ N\implies M\sqsubseteq N;
+  \]
+  \item un insieme $\Sscr=\leanid{AdmissibleSpace}\subseteq\Sigma^\omega$;
+  \item una prova \leanid{isClosed_admissible} che $\Sscr$ è chiuso in $\Sigma^\omega$;
+  \item una prova \leanid{shift_invariant} che $\forall s\in\Sscr,\ \sigma(s)\in\Sscr$;
+  \item una mappa $\leanid{encode}:\leanid{Trajectory}\ M\to\Sigma^\omega$;
+  \item una prova \leanid{encode_mem} che $\leanid{encode}(T)\in\Sscr$ per ogni traiettoria $T$;
+  \item una prova \leanid{encode_shift} che $\leanid{encode}(T^{\mathrm{shift}})=\sigma(\leanid{encode}(T))$ per ogni $T$.
+\end{enumerate}
+\end{definizione}
+
+Spieghiamo i campi uno per uno.
+
+\medskip
+\noindent\textbf{\leanid{AddsReal} e \leanid{addsReal_imp_ext}.} Sono gli stessi della Sezione~\ref{sec:trans-addsreal}: la relazione dice che un'estensione aggiunge almeno un reale, e l'implicazione dice che ogni aggiunta di reale è un'estensione generica. Nel codice, \leanid{AddsReal} è un campo di \leanid{SymbolicMultiverse}, non una classe separata; questo raggruppa in un'unica struttura tutte le proprietà del ``livello simbolico''.
+
+\medskip
+\noindent\textbf{\leanid{AdmissibleSpace}.} È l'insieme dei codici ammissibili: i punti di $\Sigma^\omega$ che possono essere la codifica di una traiettoria. La condizione di chiusura (\leanid{isClosed_admissible}) e l'invarianza per shift (\leanid{shift_invariant}) dicono che $\Sscr$ è un \emph{subshift chiuso}: un sottoinsieme chiuso e stabile sotto l'azione dello shift. È l'oggetto classico della dinamica simbolica. Nei modelli concreti, $\Sscr$ può essere tutto $\Sigma^\omega$ (come in \leanid{natSymbolic}) oppure un insieme più piccolo, per esempio $\{0,1\}^\N$ (come in \leanid{DLNonTrivialModel}).
+
+\medskip
+\noindent\textbf{\leanid{encode}, \leanid{encode_mem}, \leanid{encode_shift}.} La codifica mappa ogni traiettoria in una successione infinita di numeri naturali. La condizione \leanid{encode_mem} dice che l'immagine della codifica è contenuta in $\Sscr$; la condizione \leanid{encode_shift} dice che la codifica commuta con lo shift:
+\[
+  \leanid{encode}(T^{\mathrm{shift}})=\sigma(\leanid{encode}(T)).
+\]
+Questa è la condizione che permette di trasferire la dinamica delle traiettorie nella dinamica dello shift su $\Sigma^\omega$: se la traiettoria fa un passo avanti, il codice fa un passo avanti.
+
+\begin{leanbox}[\leanid{SymbolicMultiverse}]
+\label{lean:symbolicmultiverse-cap2}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public class SymbolicMultiverse (Model : Type u) extends MetaMultiverse Model where
+  AddsReal : Model -> Model -> Prop
+  addsReal_imp_ext : forall {M N}, AddsReal M N -> IsGenericExtension M N
+  AdmissibleSpace : Set BaireSpace
+  isClosed_admissible : IsClosed AdmissibleSpace
+  shift_invariant : forall {s}, s ∈ AdmissibleSpace -> baireShift s ∈ AdmissibleSpace
+  encode : Trajectory Model -> BaireSpace
+  encode_mem : forall T : Trajectory Model, encode T ∈ AdmissibleSpace
+  encode_shift : forall T : Trajectory Model, encode T.shift = baireShift (encode T)
+\end{lstlisting}
+I campi sono esattamente quelli della Definizione~\ref{def:symbolicmultiverse-cap2}. Si noti che \leanid{encode} è una mappa dalle traiettorie allo spazio di Baire, non viceversa: la codifica va dalle traiettorie ai codici. Una mappa inversa, se esiste, sarebbe una ``decodifica''; nella Sezione~\ref{sec:symbolic-faithful} vedremo che l'iniettività è la condizione che permette di parlare di decodifica unica.
+\end{leanbox}
+
+\begin{intuizione}[Che cosa significa ``simbolico'']
+\label{int:simbolico}
+Il termine \emph{simbolico} si riferisce al fatto che le traiettorie vengono rappresentate da successioni di simboli (numeri naturali). È la stessa idea della dinamica simbolica in topologia: un sistema dinamico continuo viene studiato attraverso una partizione in simboli e una successione di simboli che registra quale regione visita l'orbita. Qui la ``regione'' è il modello $T_n$ o una sua proprietà, e il simbolo è un'etichetta numerica. La codifica \leanid{encode} è la mappa che associa a ogni orbita la sua sequenza di simboli.
+\end{intuizione}
+
+\subsection{Le due leggi di compatibilità}
+
+La codifica deve rispettare due leggi: l'immagine sta in $\Sscr$ e la codifica commuta con lo shift. Vediamo le conseguenze.
+
+\begin{proposizione}[Invarianza della codifica sotto iterazioni dello shift]
+\label{prop:encode-iterate}
+Sia $M$ un tipo dotato di una struttura di \leanid{SymbolicMultiverse} e sia $T$ una traiettoria. Per ogni $k\in\N$,
+\[
+  \leanid{encode}(T^{\mathrm{shift}^k})=\sigma^k(\leanid{encode}(T)).
+\]
+\end{proposizione}
+
+\begin{proof}
+Induzione su $k$. Per $k=0$, $T^{\mathrm{shift}^0}=T$ e $\sigma^0=\mathrm{id}$, dunque l'uguaglianza è banale. Per $k+1$:
+\[
+\begin{aligned}
+  \leanid{encode}(T^{\mathrm{shift}^{k+1}})
+  &=\leanid{encode}\bigl((T^{\mathrm{shift}^k})^{\mathrm{shift}}\bigr)\\
+  &=\sigma\bigl(\leanid{encode}(T^{\mathrm{shift}^k})\bigr)
+  &&\text{(per \leanid{encode_shift})}\\
+  &=\sigma\bigl(\sigma^k(\leanid{encode}(T))\bigr)
+  &&\text{(per ipotesi induttiva)}\\
+  &=\sigma^{k+1}(\leanid{encode}(T)).
+\end{aligned}
+\]
+\end{proof}
+
+\begin{proposizione}[Il codice di una traiettoria shiftata è ancora ammissibile]
+\label{prop:iterate-shift-mem}
+Sia $[ \SymbolicMultiverse\ M ]$. Se $s\in\Sscr$, allora $\sigma^k(s)\in\Sscr$ per ogni $k\in\N$.
+\end{proposizione}
+
+\begin{proof}
+Induzione su $k$. Per $k=0$ è l'ipotesi $s\in\Sscr$. Per $k+1$, se $s\in\Sscr$, allora $\sigma(s)\in\Sscr$ per \leanid{shift_invariant}; applicando l'ipotesi induttiva a $\sigma(s)$ si ottiene $\sigma^k(\sigma(s))=\sigma^{k+1}(s)\in\Sscr$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{iterate_shift_mem} e \leanid{encode_iterate_shift}]
+\label{lean:iterate-shift-cap2}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{SymbolicMultiverse}:
+\begin{lstlisting}
+lemma iterate_shift_mem {s : BaireSpace} (hs : s ∈ AdmissibleSpace (Model := Model)) :
+    forall k : Nat, (baireShift^[k]) s ∈ AdmissibleSpace (Model := Model) := by
+  intro k
+  induction k with
+  | zero => exact hs
+  | succ n ih =>
+    rw [Function.iterate_succ_apply']
+    exact shift_invariant ih
+
+lemma encode_iterate_shift (T : Trajectory Model) :
+    forall k : Nat, encode (Trajectory.shift^[k] T) = (baireShift^[k]) (encode T) := by
+  intro k
+  induction k with
+  | zero => rfl
+  | succ n ih =>
+    calc
+      encode (Trajectory.shift^[n + 1] T)
+          = encode (Trajectory.shift (Trajectory.shift^[n] T)) := by
+            rw [Function.iterate_succ_apply']
+      _ = baireShift (encode (Trajectory.shift^[n] T)) := encode_shift _
+      _ = baireShift ((baireShift^[n]) (encode T)) := by rw [ih]
+      _ = (baireShift^[n + 1]) (encode T) := by
+            rw [Function.iterate_succ_apply']
+\end{lstlisting}
+Le due dimostrazioni sono induzioni di una riga o poco più. La prima usa solo \leanid{shift_invariant}; la seconda usa \leanid{encode_shift} e l'ipotesi induttiva. Esse mostrano che la codifica è un \emph{morfismo dinamico}: commuta con l'azione del monoide $\N$ generato dallo shift.
+\end{leanboxlong}
+
+\begin{intuizione}[Perché serve la commutazione con lo shift]
+\label{int:commutazione-shift}
+Senza \leanid{encode_shift}, la codifica sarebbe una mappa arbitraria dalle traiettorie a $\Sigma^\omega$; non ci sarebbe modo di trasferire proprietà dinamiche (frequenze, attrattori, ergodicità) dallo spazio dei codici allo spazio delle traiettorie. Con \leanid{encode_shift}, invece, il codice della traiettoria shiftata è lo shift del codice: se una proprietà è invariante per shift sullo spazio dei codici, essa si trasferisce a una proprietà invariante per shift sulle traiettorie. Questo è il ponte che useremo in tutti i capitoli sulla misura.
+\end{intuizione}
+
+\subsection{La fedeltà: \texorpdfstring{\leanid{FaithfulSymbolicMultiverse}}{FaithfulSymbolicMultiverse}}
+
+\begin{definizione}[Multiverso simbolico fedele]
+\label{def:faithful-cap2}
+Un multiverso simbolico è \emph{fedele} se la codifica è iniettiva:
+\[
+  \leanid{encode_inj}:\quad
+  \forall T_1,T_2,\ \leanid{encode}(T_1)=\leanid{encode}(T_2)\implies T_1=T_2.
+\]
+In Lean: \leanid{FaithfulSymbolicMultiverse extends SymbolicMultiverse} con il campo \leanid{encode_inj : Function.Injective encode}.
+\end{definizione}
+
+\begin{proposizione}[Conseguenze immediate della fedeltà]
+\label{prop:faithful-conseguenze}
+Sia $M$ un tipo dotato di una struttura di \leanid{FaithfulSymbolicMultiverse}. Allora:
+\begin{enumerate}[label=(\alph*)]
+  \item se $\leanid{encode}(T_1)=\leanid{encode}(T_2)$, allora $T_1=T_2$;
+  \item se $T_1\neq T_2$, allora $\leanid{encode}(T_1)\neq\leanid{encode}(T_2)$.
+\end{enumerate}
+\end{proposizione}
+
+\begin{proof}
+(a) è esattamente \leanid{encode_inj}. (b) è la contronominale di (a): se fosse $\leanid{encode}(T_1)=\leanid{encode}(T_2)$, allora $T_1=T_2$, contro l'ipotesi.
+\end{proof}
+
+\begin{leanbox}[\leanid{FaithfulSymbolicMultiverse} e le sue conseguenze]
+\label{lean:faithful-cap2}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public class FaithfulSymbolicMultiverse (Model : Type u)
+    extends SymbolicMultiverse Model where
+  encode_inj : Function.Injective encode
+
+theorem eq_of_encode_eq {T1 T2 : Trajectory Model}
+    (h : encode T1 = encode T2) : T1 = T2 :=
+  FaithfulSymbolicMultiverse.encode_inj h
+
+theorem encode_ne_of_ne {T1 T2 : Trajectory Model}
+    (h : Not (T1 = T2)) : Not (encode T1 = encode T2) :=
+  fun heq => h (eq_of_encode_eq heq)
+\end{lstlisting}
+Le due conseguenze sono immediate; il loro interesse è che permettono di tradurre una disuguaglianza tra codici in una disuguaglianza tra traiettorie e viceversa.
+\end{leanbox}
+
+\subsection{Perché l'iniettività è una condizione di fedeltà}
+
+Abbiamo già discusso questo punto nel Capitolo~1; qui lo approfondiamo con la nozione di fibra e con il predicato \leanid{AETrajectoryProp}.
+
+\begin{definizione}[Fibra di un codice]
+\label{def:fibra}
+Sia $[\SymbolicMultiverse\ M]$ e sia $s\in\Sigma^\omega$. La \emph{ fibra} di $s$ è l'insieme delle traiettorie che hanno codice $s$:
+\[
+  \leanid{encode}^{-1}(s)=\{T:\leanid{encode}(T)=s\}.
+\]
+La codifica è iniettiva se e solo se ogni fibra ha al più un elemento.
+\end{definizione}
+
+\begin{intuizione}[Fibre e ``quasi ovunque'']
+\label{int:fibre-quasi-ovunque}
+Supponiamo di voler enunciare una proprietà ``per quasi ogni traiettoria''. Non avendo una misura sullo spazio astratto delle traiettorie, la formuliamo sullo spazio dei codici, che ha una misura $\mu$:
+\[
+  \leanid{AETrajectoryProp}(P)
+  \quad:\equiv\quad
+  \forall^{\mu}\text{-quasi ogni }s,\ \forall T,\ \leanid{encode}(T)=s\implies P(T).
+\]
+Se la codifica è iniettiva, ogni fibra ha al più un elemento: la quantificazione ``per ogni $T$ nella fibra'' è una quantificazione su una singola traiettoria (quando esiste). Se la codifica non è iniettiva, una fibra può contenere molte traiettorie; la proprietà $P$ deve allora valere per \emph{tutte} le traiettorie della fibra, e non è chiaro quale sia il ``peso'' di ciascuna. In questo senso l'iniettività è la condizione che rende la parola ``quasi ovunque'' riferita alle traiettorie, non solo ai codici.
+\end{intuizione}
+
+\begin{proposizione}[Iniettività e fibre]
+\label{prop:fibre}
+Sia $[ \FaithfulSymbolicMultiverse\ M ]$. Allora per ogni $s\in\Sigma^\omega$ la fibra $\leanid{encode}^{-1}(s)$ ha al più un elemento.
+\end{proposizione}
+
+\begin{proof}
+Se $T_1,T_2\in\leanid{encode}^{-1}(s)$, allora $\leanid{encode}(T_1)=s=\leanid{encode}(T_2)$; per \leanid{encode_inj}, $T_1=T_2$. Dunque la fibra non può contenere due elementi distinti.
+\end{proof}
+
+\begin{intuizione}[Attenzione: iniettività non basta per la non-vacuità]
+\label{int:iniett-vacuita-cap2}
+L'iniettività risolve il problema delle fibre troppo grandi, ma non garantisce che le fibre esistano per quasi ogni codice. Se la misura $\mu$ è concentrata su un codice $s$ che non è nell'immagine di \leanid{encode}, allora l'implicazione
+\[
+  \forall T,\ \leanid{encode}(T)=s\implies P(T)
+\]
+è vera per vacuità, e \leanid{AETrajectoryProp}(P) può essere vera per ogni $P$, compreso $P=\mathrm{False}$. Questo è il fenomeno che abbiamo visto nel Capitolo~1 con il modello a un solo elemento e la misura di Dirac su un codice esterno all'immagine. Per la non-vacuità serve una condizione di supporto, per esempio
+\[
+  \mu\bigl(\leanid{encode}(\mathrm{Trajectory}\ M)\bigr)=1,
+\]
+o almeno che l'intersezione dell'immagine con il supporto di $\mu$ abbia misura piena. L'iniettività e la non-vacuità sono due condizioni ortogonali: la prima riguarda le fibre, la seconda riguarda l'immagine.
+\end{intuizione}
+
+\begin{esempio}[Una codifica non iniettiva: \leanid{TransZFModel}]
+\label{es:transzf-nonfaithful}
+Nel modello \leanid{TransZFModel} della Sezione~\ref{sec:trans-addsreal}, l'istanza \leanid{instSymbolicMultiverseTrans} definisce
+\[
+  \leanid{encode}:\mathrm{Trajectory}\ \mathrm{TransZFModel}\to\Sigma^\omega,\qquad
+  \leanid{encode}(T)(n)=0\quad\text{per ogni }n.
+\]
+La codifica è costante: tutte le traiettorie hanno lo stesso codice $0^\infty$. Non è iniettiva (a meno che ci sia una sola traiettoria, e non è così: ci sono almeno le traiettorie costanti su modelli diversi). Questo non impedisce al modello di essere un \leanid{SymbolicMultiverseTrans}: la classe non richiede l'iniettività. La fedeltà è un livello ulteriore, che quel modello non soddisfa.
+\end{esempio}
+
+\begin{esempio}[Una codifica non iniettiva ma non banale: la torre cardinale]
+\label{es:tower-nonfaithful}
+Nel modello \leanid{CardinalTowerModel} di \leanfile{DLNonTrivialModel.lean}, la codifica
+\[
+  \leanid{towerEncode}(T)(k)=
+  \begin{cases}
+    1 & \text{se }\leanid{towerJump}(T_k)\le T_{k+1},\\
+    0 & \text{altrimenti},
+  \end{cases}
+\]
+registra se il passo $k$ è un ``salto'' abbastanza grande nella torre dei cardinali. La codifica è shift-equivariante e vive in $\{0,1\}^\N$, ma non è iniettiva: le traiettorie costanti a livello $0$ e a livello $1$ hanno entrambe codice $0^\infty$. Il teorema \leanid{encode_not_injective} dello stesso modulo dimostra questo fatto. Eppure il teorema principale \leanid{tower_ch_fragile_ae} si dimostra senza fedeltà: la non-iniettività non impedisce di parlare della frequenza di $\CH$ lungo quasi ogni codice, perché la proprietà di fragilità è abbastanza robusta da valere per tutte le traiettorie che condividono un codice buono. Questo mostra che la fedeltà è una condizione di \emph{qualità della rappresentazione}, non una necessità per tutti i teoremi.
+\end{esempio}
+
+\begin{intuizione}[Che cosa si guadagna e che cosa si perde]
+\label{int:guadagno-perdita}
+Riassumiamo il bilancio. Con la fedeltà:
+\begin{itemize}
+  \item \textbf{si guadagna}: ogni codice identifica al più una traiettoria; la misura sui codici si può leggere come misura sulle traiettorie (se il supporto è nell'immagine); le proprietà quasi ovunque sono proprietà di traiettorie, non di classi di equivalenza.
+  \item \textbf{si perde}: alcuni modelli naturali, come la torre cardinale, non sono fedeli; la fedeltà può essere incompatibile con la ricchezza della dinamica (iniettare tutte le traiettorie in $\{0,1\}^\N$ può essere impossibile per ragioni di cardinalità).
+\end{itemize}
+La scelta del framework è di non imporre la fedeltà a tutti i modelli: si definisce \leanid{SymbolicMultiverse} senza iniettività, e si aggiunge \leanid{FaithfulSymbolicMultiverse} solo dove serve. È un esempio del principio di ipotesi minime: la fedeltà è un'ipotesi forte, e chi non la usa non deve pagarne il prezzo.
+\end{intuizione}
+
+\subsection{Classi combinate: transitività e fedeltà}
+
+\begin{definizione}[SymbolicMultiverseTrans e FaithfulSymbolicMultiverseTrans]
+\label{def:combined-cap2}
+\begin{itemize}
+  \item \leanid{SymbolicMultiverseTrans} estende \leanid{SymbolicMultiverse} e \leanid{MetaMultiverseTrans}: un multiverso simbolico in cui vale anche la transitività di $\sqsubseteq$.
+  \item \leanid{FaithfulSymbolicMultiverseTrans} estende \leanid{SymbolicMultiverseTrans} con \leanid{encode_inj}: un multiverso simbolico transitivo e fedele.
+\end{itemize}
+\end{definizione}
+
+\begin{leanbox}[Le classi combinate in Lean]
+\label{lean:combined-cap2}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}:
+\begin{lstlisting}
+public class SymbolicMultiverseTrans (Model : Type u)
+    extends SymbolicMultiverse Model, MetaMultiverseTrans Model
+
+class FaithfulSymbolicMultiverseTrans (Model : Type u)
+    extends SymbolicMultiverseTrans Model where
+  encode_inj : Function.Injective encode
+\end{lstlisting}
+La combinazione è fatta in modo da avere una sola proiezione canonica verso \leanid{MetaMultiverse}: \leanid{SymbolicMultiverseTrans} eredita la parte simbolica da \leanid{SymbolicMultiverse} e la transitività da \leanid{MetaMultiverseTrans}, ma entrambe condividono la stessa base \leanid{MetaMultiverse}. Non ci sono due istanze indipendenti della base da scegliere.
+\end{leanbox}
+
+\begin{intuizione}[Un modello che soddisfa tutto]
+\label{int:modello-tutto}
+Se un modello soddisfa \leanid{FaithfulSymbolicMultiverseTrans}, allora soddisfa in particolare \leanid{SymbolicMultiverseTrans}, \leanid{FaithfulSymbolicMultiverse}, \leanid{SymbolicMultiverse}, \leanid{MetaMultiverseTrans} e \leanid{MetaMultiverse}. La catena di coercizioni di Lean permette di usare il modello in tutti i teoremi che richiedono una qualsiasi delle classi inferiori. È il vantaggio della stratificazione: un modello ``ricco'' può essere usato ovunque, mentre un modello ``povero'' può essere usato solo dove le sue proprietà bastano. Il compilatore controlla che le ipotesi siano soddisfatte, e il lettore può vedere nella firma del teorema quale livello è richiesto.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Esempi svolti ed esercizi}
+\label{sec:esempi-cap2}
+
+In questa sezione mettiamo alla prova l'architettura su due modelli concreti: il multiverso giocattolo $(\N,\le,<)$ e il subshift chiuso $\{0,1\}^{\N}$ del modello di Bernoulli. Poi proponiamo alcuni esercizi, con sugerimenti e due soluzioni svolte.
+
+\subsection{Esempio 1: il multiverso giocattolo $(\N,\le,<)$}
+
+\begin{esempio}[Tutti i campi verificati a mano]
+\label{es:nat-completo}
+Riprendiamo il tipo $M=\N$ e verifichiamo, campo per campo, che esso è un \leanid{FaithfulSymbolicMultiverse} (e anche un \leanid{FaithfulSymbolicMultiverseTrans}, se aggiungiamo la transitività).
+
+\medskip
+\noindent\textbf{Livello \leanid{MetaMultiverse}.} Poniamo
+\[
+  \mathrm{IsGenericExtension}(m,n)\iff m\le n.
+\]
+Allora:
+\begin{itemize}
+  \item \leanid{nonempty_model}: $0\in\N$;
+  \item \leanid{IsGenericExtension}: la relazione $\le$;
+  \item \leanid{ext_refl}: $m\le m$ per ogni $m$.
+\end{itemize}
+Questo è \leanid{instMetaNat}.
+
+\medskip
+\noindent\textbf{Livello \leanid{SymbolicMultiverse}.} Poniamo
+\begin{gather*}
+  \leanid{AddsReal}(m,n)\iff m<n,\\
+  \leanid{AdmissibleSpace}=\mathrm{Set.univ}\subseteq\Sigma^\omega,\\
+  \leanid{encode}(T)(n)=T_n.
+\end{gather*}
+Verifichiamo:
+\begin{itemize}
+  \item \leanid{addsReal_imp_ext}: se $m<n$, allora $m\le n$;
+  \item \leanid{isClosed_admissible}: $\mathrm{Set.univ}$ è chiuso;
+  \item \leanid{shift_invariant}: ogni $s$ ha $\sigma(s)\in\mathrm{Set.univ}$;
+  \item \leanid{encode_mem}: $\leanid{encode}(T)\in\mathrm{Set.univ}$;
+  \item \leanid{encode_shift}: $\leanid{encode}(T^{\mathrm{shift}})(n)=T_{n+1}=\sigma(\leanid{encode}(T))(n)$.
+\end{itemize}
+Questo è \leanid{natSymbolic}.
+
+\medskip
+\noindent\textbf{Livello \leanid{FaithfulSymbolicMultiverse}.} Supponiamo $\leanid{encode}(T)=\leanid{encode}(S)$. Allora per ogni $n$,
+\[
+  T_n=\leanid{encode}(T)(n)=\leanid{encode}(S)(n)=S_n.
+\]
+Le traiettorie sono strutture con due campi: \leanid{model} e \leanid{step_valid}. Il campo \leanid{step_valid} è una proposizione, e le prove di proposizioni sono proof-irrilevanti: due strutture con lo stesso \leanid{model} sono uguali. Dunque $T=S$, e \leanid{encode} è iniettiva. Questo è \leanid{natFaithful}.
+
+\medskip
+\noindent\textbf{L'immagine di \leanid{encode}.} Una successione $s:\N\to\N$ appartiene all'immagine di \leanid{encode} se e solo se esiste una traiettoria $T$ con $T_n=s(n)$ per ogni $n$. Per definizione di traiettoria, questo accade se e solo se
+\[
+  s(0)\le s(1)\le s(2)\le\cdots.
+\]
+Dunque
+\[
+  \mathrm{Im}(\leanid{encode})=\{s\in\Sigma^\omega : \forall n,\ s(n)\le s(n+1)\}.
+\]
+Chiamiamo $I$ questo insieme. $I$ è chiuso in $\Sigma^\omega$: è l'intersezione sugli $n$ degli insiemi
+\[
+  C_n=\{s : s(n)\le s(n+1)\},
+\]
+e $C_n$ è la preimmagine dell'insieme chiuso $\{(a,b)\in\N\times\N:a\le b\}$ sotto la mappa continua $s\mapsto(s(n),s(n+1))$. Inoltre $I$ è shift-invariante: se $s$ è non decrescente, allora $(\sigma s)(n)=s(n+1)\le s(n+2)=(\sigma s)(n+1)$. Infine $I\neq\Sigma^\omega$: per esempio $s=(1,0,1,0,\dots)$ non è non decrescente.
+
+\medskip
+\noindent\textbf{Spazio ammissibile e immagine.} In \leanid{natSymbolic} lo spazio ammissibile è $\Sigma^\omega$, che contiene strettamente $I$. Questo non è un errore: il campo \leanid{encode_mem} richiede solo che l'immagine sia contenuta in $\leanid{AdmissibleSpace}$, non che coincida. Se volessimo un modello in cui l'immagine coincida con lo spazio ammissibile, potremmo definire una variante di \leanid{natSymbolic} con $\leanid{AdmissibleSpace}:=I$. Le verifiche sono le stesse:
+\begin{itemize}
+  \item $I$ è chiuso (appena dimostrato);
+  \item $I$ è shift-invariante (appena dimostrato);
+  \item \leanid{encode_mem} vale perché l'immagine è $I$ per definizione;
+  \item \leanid{encode_shift} vale come prima.
+\end{itemize}
+Questa variante ``minimale'' sarebbe ancora un \leanid{FaithfulSymbolicMultiverse}, e l'immagine coinciderebbe con lo spazio ammissibile. La differenza tra le due versioni è solo nella scelta di $\leanid{AdmissibleSpace}$: il framework permette entrambe.
+\end{esempio}
+
+\begin{leanboxlong}[La fedeltà di \leanid{natFaithful}]
+\label{lean:natfaithful}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic.ParityBridge}:
+\begin{lstlisting}
+public lemma encode_nat_inj :
+    Function.Injective (SymbolicMultiverse.encode (Model := Nat)) := by
+  intro T1 T2 h
+  have hseq : forall n, T1.model n = T2.model n := fun n => congrFun h n
+  obtain ⟨m1, s1⟩ := T1
+  obtain ⟨m2, s2⟩ := T2
+  have hm : m1 = m2 := funext hseq
+  subst hm
+  rfl
+
+public abbrev natFaithful : FaithfulSymbolicMultiverse Nat where
+  toSymbolicMultiverse := natSymbolic
+  encode_inj := encode_nat_inj
+\end{lstlisting}
+La prova di \leanid{encode_nat_inj} è istruttiva: si estraggono i campi delle due strutture con \leanid{obtain}, si usa \leanid{funext} per uguagliare i campi \leanid{model}, e si conclude con \leanid{rfl} perché il campo \leanid{step_valid} è una proposizione e non conta. È un esempio di come la proof-irrelevance di Lean semplifichi le uguaglianze tra strutture.
+\end{leanboxlong}
+
+\begin{intuizione}[Che cosa impariamo dal modello $\N$]
+\label{int:lezione-nat}
+Il modello $\N$ mostra che l'architettura funziona anche nel caso più semplice possibile. In particolare:
+\begin{enumerate}[label=(\arabic*)]
+  \item la fedeltà può essere verificata a mano, senza teoria della misura;
+  \item l'immagine della codifica può essere un sottoinsieme proprio dello spazio ammissibile;
+  \item la scelta dello spazio ammissibile è un grado di libertà del modello, non una conseguenza degli assiomi;
+  \item il modello $\N$ è anche un \leanid{ErgodicMultiverse} con la misura di Dirac (Capitolo~5), ma la sua misura è degenere: lo spazio ammissibile è grande, ma la misura è concentrata su un punto.
+\end{enumerate}
+Il prossimo esempio mostra che cosa succede quando l'alfabeto si restringe a $\{0,1\}$ e la misura diventa una misura prodotto non degenere.
+\end{intuizione}
+
+\subsection{Esempio 2: il subshift chiuso $\{0,1\}^{\N}$}
+
+\begin{esempio}[Il modello di Bernoulli come multiverso simbolico]
+\label{es:bernoulli-symbolic}
+Nel modulo \leanfile{DLNonTrivialModel.lean} si costruisce un modello simbolico su \leanid{CardinalTowerModel} (i livelli ordinali della torre cardinale). Lo spazio ammissibile è
+\[
+  \leanid{admissibleSpace}=\{s\in\Sigma^\omega : \forall n,\ s(n)\le1\}=\{0,1\}^\N.
+\]
+Verifichiamo le proprietà topologiche e dinamiche:
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Chiusura.} $\leanid{admissibleSpace}=\bigcap_{n\in\N}\{s:s(n)\le1\}$, e ogni insieme $\{s:s(n)\le1\}$ è la preimmagine del chiuso finito $\{0,1\}\subseteq\N$ sotto la proiezione continua $\pi_n$. Dunque l'intersezione è chiusa (\leanid{isClosed_admissibleSpace}).
+  \item \textbf{Invarianza per shift.} Se $s(n)\le1$ per ogni $n$, allora $(\sigma s)(n)=s(n+1)\le1$ per ogni $n$ (\leanid{shift_mem_admissibleSpace}).
+  \item \textbf{Compattezza.} Per il Corollario~\ref{cor:cantor-compatto}, $\{0,1\}^\N$ è compatto. Quindi il subshift è un compatto chiuso e shift-invariante.
+  \item \textbf{Misura piena.} La misura di Bernoulli $\mu=\bigotimes_{n\in\N}(\frac12\delta_0+\frac12\delta_1)$ assegna misura $1$ a $\{0,1\}^\N$ (\leanid{measure_admissibleSpace}); questo sarà il punto di partenza del Capitolo~8.
+  \item \textbf{Codifica.} La codifica \leanid{towerEncode} registra i salti tra i livelli della torre:
+  \[
+    \leanid{towerEncode}(T)(k)=
+    \begin{cases}
+      1 & \text{se }\leanid{towerJump}(T_k)\le T_{k+1},\\
+      0 & \text{altrimenti}.
+    \end{cases}
+    \]
+    Valgono \leanid{towerEncode_mem} (l'immagine sta in $\{0,1\}^\N$) e \leanid{towerEncode_shift} (compatibilità con lo shift).
+  \item \textbf{Non iniettività.} La codifica non è iniettiva: \leanid{encode_not_injective} dimostra che le traiettorie costanti a livello $0$ e a livello $1$ hanno lo stesso codice $0^\infty$. Quindi il modello è un \leanid{SymbolicMultiverseTrans} (la transitività vale perché i livelli sono ordinali e l'ordine è transitivo), ma non un \leanid{FaithfulSymbolicMultiverse}.
+\end{enumerate}
+Questo esempio è importante perché è il primo modello in cui lo spazio ammissibile è un vero subshift chiuso compatto, con una misura non degenere. È il laboratorio in cui si prova che la fragilità di $\CH$ non è un artefatto della misura di Dirac.
+\end{esempio}
+
+\begin{leanbox}[Il subshift $\{0,1\}^\N$ in Lean]
+\label{lean:subshift}
+In \leanfile{DLNonTrivialModel.lean}, namespace \leanid{DeltaLogic.NonTrivial}:
+\begin{lstlisting}
+public def admissibleSpace : Set BaireSpace := {s : BaireSpace | forall n : Nat, s n <= 1}
+
+public lemma isClosed_admissibleSpace : IsClosed admissibleSpace := ...
+
+public lemma shift_mem_admissibleSpace {s : BaireSpace} (hs : s ∈ admissibleSpace) :
+    baireShift s ∈ admissibleSpace := by
+  intro n
+  exact hs (n + 1)
+
+public lemma measure_admissibleSpace : bernoulli admissibleSpace = 1 := ...
+\end{lstlisting}
+La chiusura è un caso particolare del criterio di compattezza (\ref{thm:compattezza-criterio}); l'invarianza per shift è una riga; la misura piena è un conto di prodotto che useremo nel Capitolo~8.
+\end{leanbox}
+
+\subsection{Esempio 3: il subshift della media aurea}
+
+\begin{esempio}[Un subshift chiuso proprio]
+\label{es:golden-mean}
+Consideriamo l'insieme delle successioni binarie senza due $1$ consecutivi:
+\[
+  X=\{s\in\{0,1\}^\N : \forall n\in\N,\ \neg(s(n)=1\land s(n+1)=1)\}.
+\]
+Verifichiamo che $X$ è un subshift chiuso:
+\begin{itemize}
+  \item \textbf{Chiusura.} Per ogni $n$, l'insieme $X_n=\{s\in\Sigma^\omega : s(n)\le1,\ s(n+1)\le1,\ \neg(s(n)=1\land s(n+1)=1)\}$ è chiuso (è la preimmagine di un sottoinsieme finito di $\N\times\N$ sotto la mappa continua $s\mapsto(s(n),s(n+1))$). Dunque $X=\bigcap_n X_n$ è chiuso.
+  \item \textbf{Invarianza per shift.} Se $s$ non ha due $1$ consecutivi, allora anche $\sigma(s)$ non ne ha: $\sigma(s)(n)=s(n+1)$ e $\sigma(s)(n+1)=s(n+2)$, e la condizione su $s$ si applica all'indice $n+1$.
+  \item \textbf{Compattezza.} $X$ è un sottoinsieme chiuso di $\{0,1\}^\N$, che è compatto; dunque $X$ è compatto.
+  \item \textbf{Non vuoto.} La successione $0^\infty$ appartiene a $X$; anche la successione periodica $1010\cdots$ appartiene a $X$ e ha periodo $2$.
+\end{itemize}
+Questo subshift è un esempio classico di dinamica simbolica: rappresenta le configurazioni di un sistema con la regola ``niente $11$''. La sua entropia topologica è $\log\varphi$, dove $\varphi=(1+\sqrt5)/2$ è la sezione aurea; non ci serve qui, ma è un buon esercizio di conteggio delle parole ammesse.
+\end{esempio}
+
+\begin{intuizione}[Perché i subshift chiusi sono importanti]
+\label{int:subshift-importanti}
+Un subshift chiuso è un sistema dinamico compatto con una regola locale. La compattezza garantisce l'esistenza di misure invarianti (teorema di Krylov--Bogoliubov, per sistemi dinamici su compatti) e di punti periodici per molte classi di subshift. La chiusura garantisce che i limiti di configurazioni ammesse siano ancora ammessi: è la versione topologica del principio di coerenza. Nel nostro framework, \leanid{AdmissibleSpace} è un subshift chiuso per definizione; i modelli concreti come $\{0,1\}^\N$ e $X$ mostrano che la definizione non è vuota e che esistono esempi ricchi.
+\end{intuizione}
+
+\subsection{Esercizi proposti}
+
+\begin{enumerate}[label=\textbf{Esercizio 2.\arabic*.},leftmargin=2.2em]
+  \item Dimostrare che se $T$ è una traiettoria, allora per ogni $k$ la traiettoria $T^{\mathrm{shift}^k}$ ha modello al passo $n$ uguale a $T_{n+k}$.
+  \emph{Suggerimento}: induzione su $k$, come nella Proposizione~\ref{prop:shift-traiettoria-cap2}.
+
+  \item Dimostrare che $\sigma:\N^\N\to\N^\N$ è aperta, cioè che l'immagine di ogni aperto è aperta. È un omeomorfismo? Perché?
+  \emph{Suggerimento}: basta verificarlo sui cilindri: l'immagine di un cilindro di lunghezza $k\ge1$ è un cilindro di lunghezza $k-1$; l'immagine di un cilindro di lunghezza $0$ è tutto lo spazio. Non è iniettiva, quindi non è un omeomorfismo; è un fattore (factor map).
+
+  \item Dimostrare che ogni successione periodica di periodo $p$ è un punto periodico di $\sigma$ e che il suo periodo divide $p$. Dare un esempio di successione con periodo esattamente $2$ e una con periodo esattamente $3$.
+  \emph{Suggerimento}: usare la formula $(\sigma^n s)(k)=s(k+n)$; per il periodo esatto, scegliere una parola primitiva di lunghezza $p$ e ripeterla.
+
+  \item Dimostrare che un sottoinsieme chiuso $K\subseteq\N^\N$ è compatto se e solo se ogni proiezione $\pi_n(K)$ è finita (Teorema~\ref{thm:compattezza-criterio}). Dove si usa la compattezza di $\prod_n\pi_n(K)$? Dove si usa la chiusura di $K$?
+  \emph{Suggerimento}: Tychonoff per il prodotto di finiti; la chiusura di $K$ nel prodotto serve per ereditare la compattezza.
+
+  \item Dimostrare che l'insieme $I$ delle successioni non decrescenti (Esempio~\ref{es:nat-completo}) è un subshift chiuso di $\Sigma^\omega$ e che la sua immagine sotto $\pi_0$ è tutto $\N$. È compatto? Perché?
+  \emph{Suggerimento}: $I$ è chiuso e shift-invariante; per la compattezza, applicare il criterio: $\pi_n(I)=\N$ è infinito per ogni $n$ (per esempio, la successione costante $n$ è in $I$), dunque $I$ non è compatto. Questo mostra che ``chiuso'' non implica ``compatto'' in $\N^\N$.
+
+  \item Dimostrare che il subshift $X$ della media aurea (Esempio~\ref{es:golden-mean}) contiene esattamente $F_{n+2}$ parole ammesse di lunghezza $n$, dove $F_0=0,F_1=1,F_{k+2}=F_{k+1}+F_k$ sono i numeri di Fibonacci. (Suggerimento: una parola ammessa di lunghezza $n$ o termina con $0$ e si ottiene da una parola di lunghezza $n-1$, oppure termina con $01$ e si ottiene da una parola di lunghezza $n-2$.)
+
+  \item Dimostrare che se $[ \SymbolicMultiverse\ M ]$ e $T$ è una traiettoria, allora $\leanid{encode}(T)\in\leanid{AdmissibleSpace}$ e $\leanid{encode}(T^{\mathrm{shift}^k})=\sigma^k(\leanid{encode}(T))$ per ogni $k$. (Sono le Proposizioni~\ref{prop:encode-iterate} e~\ref{prop:iterate-shift-mem}.)
+
+  \item Nel modello $\mathbf{1}$ (un solo elemento) con $\leanid{encode}$ costante su un punto fisso $1^\infty$ e misura di Dirac su $0^\infty$, verificare che \leanid{AETrajectoryProp}(P) è vera per ogni $P$, e spiegare perché questo non contraddice l'iniettività di \leanid{encode}. (Suggerimento: l'immagine è $\{1^\infty\}$, la misura è concentrata su $0^\infty$; l'iniettività è vera perché il dominio ha un solo elemento, ma la misura non vede l'immagine.)
+\end{enumerate}
+
+\subsection{Soluzioni di due esercizi scelti}
+
+\noindent\textbf{Soluzione dell'Esercizio 2.2.} Verifichiamo che $\sigma$ è aperta sui cilindri. Sia $[\tau]$ un cilindro non vuoto, con $\tau$ definita su $F\subseteq\N$ finito. Se $F=\emptyset$, $[\tau]=\Sigma^\omega$ e $\sigma([\tau])=\Sigma^\omega$ è aperto. Se $F\neq\emptyset$, sia $F'=\{n-1:n\in F,\ n\ge1\}$ e definiamo $\tau'(n-1)=\tau(n)$ per $n\in F$, $n\ge1$. Allora
+\[
+  \sigma([\tau])=[\tau']
+\]
+(infatti $\sigma(s)(n-1)=s(n)=\tau(n)$ per $n\in F$, e viceversa ogni successione che coincide con $\tau'$ su $F'$ è l'immagine di una successione che coincide con $\tau$ su $F$). Dunque l'immagine di un cilindro è un cilindro, quindi aperta. Poiché ogni aperto è unione di cilindri e l'immagine di un'unione è l'unione delle immagini, $\sigma$ è aperta. Non è un omeomorfismo perché non è iniettiva (Proposizione~\ref{prop:shift-surj}); è una mappa continua, suriettiva e aperta, cioè una mappa quoziente.
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 2.5.} L'insieme $I$ delle successioni non decrescenti è
+\[
+  I=\bigcap_{n\in\N}\{s\in\Sigma^\omega : s(n)\le s(n+1)\}.
+\]
+Ogni insieme $C_n=\{s:s(n)\le s(n+1)\}$ è chiuso perché è la preimmagine del chiuso $\{(a,b)\in\N\times\N:a\le b\}$ sotto la mappa continua $s\mapsto(s(n),s(n+1))$. Dunque $I$ è chiuso. È shift-invariante: se $s\in I$, allora $(\sigma s)(n)=s(n+1)\le s(n+2)=(\sigma s)(n+1)$, dunque $\sigma s\in I$. Per la compattezza, osserviamo che per ogni $n$ la proiezione $\pi_n(I)$ contiene tutte le successioni costanti $s\equiv m$ con $m\in\N$; dunque $\pi_n(I)=\N$ è infinito. Per il criterio del Teorema~\ref{thm:compattezza-criterio}, $I$ non è compatto. Questo è coerente con il fatto che $\N^\N$ non è compatto: un sottoinsieme chiuso di uno spazio non compatto può essere non compatto.
+
+\begin{intuizione}[Verso il Capitolo 3]
+\label{int:verso-cap3}
+Abbiamo costruito il palazzo fino al terzo piano: modelli, estensioni, transitività, aggiunta di reali, spazio di Baire, codifica, fedeltà. Il prossimo capitolo aggiunge il quarto piano: la \emph{complessità ordinale}. La domanda sarà: come misurare la ``ricchezza'' di un modello con un ordinale $C(M)$, in modo che $C$ cresca lungo le estensioni generiche e cresca strettamente quando si aggiunge un reale? I campi di \leanid{MetaMultiverseTrans} e \leanid{SymbolicMultiverse} che abbiamo studiato qui sono esattamente le ipotesi che renderanno possible quella costruzione. In particolare, la monotonia lungo traiettorie (Corollario~\ref{cor:mono-along-cap2}) e la codifica simbolica (Sezione~\ref{sec:symbolic-faithful}) saranno gli strumenti tecnici del Capitolo~3.
+\end{intuizione}

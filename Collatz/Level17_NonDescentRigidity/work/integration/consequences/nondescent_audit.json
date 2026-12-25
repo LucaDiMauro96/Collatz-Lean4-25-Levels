@@ -1,0 +1,81 @@
+{
+  "criterion_prefixes_checked": 575,
+  "edge_cases": {
+    "n0_k1_ratio_denominator_counterexample": {
+      "C": 0,
+      "S": 0,
+      "k": 1,
+      "n": 0,
+      "nonstrict": false,
+      "rational_ratio": "1 (using c/0=0)",
+      "x": 0
+    },
+    "n1_k2_cycle_counterexample": {
+      "C": 1,
+      "S": 1,
+      "k": 2,
+      "n": 1,
+      "nat_requested_shape_nonstrict": false,
+      "nat_requested_shape_rhs": 3,
+      "nonstrict": true,
+      "periodic_shift_checked_through_j": 20,
+      "rational_ratio": "4",
+      "strict": false,
+      "x": 1
+    },
+    "n3_k0_strict_counterexample": {
+      "C": 0,
+      "S": 0,
+      "k": 0,
+      "n": 3,
+      "nonstrict": true,
+      "rational_ratio": "1",
+      "strict": false,
+      "x": 3
+    },
+    "n3_k1_strict_growth_example": {
+      "C": 1,
+      "S": 1,
+      "k": 1,
+      "n": 3,
+      "rational_ratio": "10/3",
+      "strict": true,
+      "x": 5
+    }
+  },
+  "fragment_audit": {
+    "compiled": false,
+    "def_declarations": 1,
+    "delimiters_balanced": true,
+    "depends_on_direction_A": [
+      "acceleratedStep",
+      "acceleratedOrbit",
+      "cycleOdds",
+      "cycleCorrection",
+      "two_pow_mul_orbit_eq_three_pow_mul_add_correction"
+    ],
+    "forbidden_tokens_present": [],
+    "header_free": true,
+    "namespace_balanced": true,
+    "path": "Consequences.inc.lean",
+    "sha256": "2a8cac92e27ca290fe6a07b21562c16253ef99986e2e1a65a23357b90b401ecc",
+    "theorem_declarations": 39
+  },
+  "generic_affine_tuples_checked": 3505,
+  "natural_division_extra_tuples_checked": 81120,
+  "nondescent_prefixes_checked": 277,
+  "open_literal_subclaim": "For every n>=3 and k>=1, non-descent plus the affine identity implies the strict rational correction-ratio inequality. This would exclude nontrivial positive accelerated-Collatz cycles and is not proved here.",
+  "source_audit": {
+    "compiled": false,
+    "forbidden_tokens_present": [],
+    "imports": [
+      "import Mathlib"
+    ],
+    "note": "Static audit only; swarm instructions prohibit invoking Lean/Lake.",
+    "path": "NonDescentCore.lean",
+    "sha256": "37b36eb513591d7b0d1d6848bed7facdca8fb536f35cbaa242ec5e837d979723",
+    "theorem_declarations": 26,
+    "warningAsError": true
+  },
+  "trajectory_prefixes_checked": 1625
+}

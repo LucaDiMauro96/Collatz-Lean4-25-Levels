@@ -1,0 +1,63 @@
+{
+  "all_python_checks_passed": true,
+  "api_audit": {
+    "entries": {
+      "Nat.find": {
+        "kind": "def",
+        "module": "Mathlib.Data.Nat.Find",
+        "type": "Nat.find {p : \u2115 \u2192 Prop} [DecidablePred p] (H : \u2203 n, p n) : \u2115"
+      },
+      "Nat.find_le": {
+        "kind": "theorem",
+        "module": "Mathlib.Data.Nat.Find",
+        "type": "Nat.find_le {n : \u2115} {p : \u2115 \u2192 Prop} [DecidablePred p] {h : \u2203 n, p n} (hn : p n) : Nat.find h \u2264 n"
+      },
+      "Nat.find_spec": {
+        "kind": "theorem",
+        "module": "Mathlib.Data.Nat.Find",
+        "type": "Nat.find_spec {p : \u2115 \u2192 Prop} [DecidablePred p] (H : \u2203 n, p n) : p (Nat.find H)"
+      },
+      "Nat.lt_of_not_ge": {
+        "kind": "theorem",
+        "module": "Init.Data.Nat.Basic",
+        "type": "Nat.lt_of_not_ge {a b : \u2115} : \u00acb \u2265 a \u2192 b < a"
+      }
+    },
+    "found": 4,
+    "reference": "/opt/nucleus/docs/decls-full.tsv"
+  },
+  "component": "abstract first-descent specification and bounded search",
+  "lean_or_lake_invoked": false,
+  "python": "3.12.14",
+  "script_sha256": "5f76dd6401bcbfb3d940d472b78c922c08e15a18c71c60e0dc155e3c0167b00a",
+  "semantic_audit": {
+    "accelerated_inputs": "0 <= n <= 1407, bounds 0,1,2,10,59,60,81,100",
+    "anchors": {
+      "1407": 81,
+      "27": 59,
+      "703": 81
+    },
+    "checks_passed": 187083,
+    "edge_assertions": {
+      "n0": null,
+      "n1": null,
+      "n2": 1
+    },
+    "exhaustive_sequences": 4096,
+    "sequence_values_and_length": "all functions from 0..5 to 0..3"
+  },
+  "source_audit": {
+    "forbidden_hits": [],
+    "imports": [
+      "Mathlib"
+    ],
+    "kernel_status": "not checked; coordinator elaboration required",
+    "namespaces_balanced": true,
+    "required_generic_declarations": 13,
+    "required_wrapper_declarations": 8,
+    "rss": "not measured",
+    "wrapper_has_no_import_or_options": true
+  },
+  "source_sha256": "58da9938412bd0d68cdb28ba04f9d463ac4cadc409d1ad612b9f7f5f1a224d9f",
+  "wrapper_sha256": "a10675e07e3779114142926164753b2ac3553137d7b0c227f977b8805e205d70"
+}

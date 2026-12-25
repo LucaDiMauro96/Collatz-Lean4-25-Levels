@@ -1,0 +1,141 @@
+{
+  "modular": {
+    "base_quotient": 1,
+    "boundaries": [
+      {
+        "exponent": 1,
+        "holds": true,
+        "k": 0
+      },
+      {
+        "exponent": 1,
+        "holds": true,
+        "k": 1
+      },
+      {
+        "exponent": 1,
+        "holds": false,
+        "k": 2
+      },
+      {
+        "exponent": 2,
+        "holds": true,
+        "k": 3
+      }
+    ],
+    "family": [
+      {
+        "exponent": 2,
+        "k": 3,
+        "residue": 1
+      },
+      {
+        "exponent": 4,
+        "k": 4,
+        "residue": 1
+      },
+      {
+        "exponent": 8,
+        "k": 5,
+        "residue": 1
+      },
+      {
+        "exponent": 16,
+        "k": 6,
+        "residue": 1
+      },
+      {
+        "exponent": 32,
+        "k": 7,
+        "residue": 1
+      },
+      {
+        "exponent": 64,
+        "k": 8,
+        "residue": 1
+      },
+      {
+        "exponent": 128,
+        "k": 9,
+        "residue": 1
+      },
+      {
+        "exponent": 256,
+        "k": 10,
+        "residue": 1
+      },
+      {
+        "exponent": 512,
+        "k": 11,
+        "residue": 1
+      },
+      {
+        "exponent": 1024,
+        "k": 12,
+        "residue": 1
+      },
+      {
+        "exponent": 2048,
+        "k": 13,
+        "residue": 1
+      },
+      {
+        "exponent": 4096,
+        "k": 14,
+        "residue": 1
+      },
+      {
+        "exponent": 8192,
+        "k": 15,
+        "residue": 1
+      },
+      {
+        "exponent": 16384,
+        "k": 16,
+        "residue": 1
+      },
+      {
+        "exponent": 32768,
+        "k": 17,
+        "residue": 1
+      },
+      {
+        "exponent": 65536,
+        "k": 18,
+        "residue": 1
+      },
+      {
+        "exponent": 131072,
+        "k": 19,
+        "residue": 1
+      },
+      {
+        "exponent": 262144,
+        "k": 20,
+        "residue": 1
+      }
+    ],
+    "generic_lift_premises_checked": 218,
+    "maximum_k": 20
+  },
+  "source": {
+    "declaration_count": 5,
+    "declarations": [
+      "odd_pow_modEq_two_pow_succ",
+      "three_sq_modEq_eight",
+      "three_pow_two_pow_sub_two_modEq",
+      "three_pow_two_pow_sub_two_not_modEq_two",
+      "wordCorrection_snoc"
+    ],
+    "fragment_sha256": "ff4d0638cff3bc93a00b846366ebd4154a802c1acc9a9cbd795c14a6bb993ac7",
+    "lean_or_lake_invoked": false,
+    "level22_api_reused": "CollatzContradictionClosure.wordCorrection_snoc",
+    "level22_sha256": "f815606575a3eb1107439d7f68a328c744a862bc4dfcb3231c5b4ef4813bef32"
+  },
+  "status": "pass",
+  "words": {
+    "checked_snocs": 16382,
+    "checked_words": 8191,
+    "maximum_depth": 12
+  }
+}

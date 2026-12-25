@@ -1,0 +1,312 @@
+{
+  "arithmetic": {
+    "critical_range": [
+      3,
+      20
+    ],
+    "critical_rows": [
+      {
+        "k": 3,
+        "lhs_mod": 3,
+        "rhs_mod": 5
+      },
+      {
+        "k": 4,
+        "lhs_mod": 9,
+        "rhs_mod": 9
+      },
+      {
+        "k": 5,
+        "lhs_mod": 17,
+        "rhs_mod": 17
+      },
+      {
+        "k": 6,
+        "lhs_mod": 33,
+        "rhs_mod": 33
+      },
+      {
+        "k": 7,
+        "lhs_mod": 65,
+        "rhs_mod": 65
+      },
+      {
+        "k": 8,
+        "lhs_mod": 129,
+        "rhs_mod": 129
+      },
+      {
+        "k": 9,
+        "lhs_mod": 257,
+        "rhs_mod": 257
+      },
+      {
+        "k": 10,
+        "lhs_mod": 513,
+        "rhs_mod": 513
+      },
+      {
+        "k": 11,
+        "lhs_mod": 1025,
+        "rhs_mod": 1025
+      },
+      {
+        "k": 12,
+        "lhs_mod": 2049,
+        "rhs_mod": 2049
+      },
+      {
+        "k": 13,
+        "lhs_mod": 4097,
+        "rhs_mod": 4097
+      },
+      {
+        "k": 14,
+        "lhs_mod": 8193,
+        "rhs_mod": 8193
+      },
+      {
+        "k": 15,
+        "lhs_mod": 16385,
+        "rhs_mod": 16385
+      },
+      {
+        "k": 16,
+        "lhs_mod": 32769,
+        "rhs_mod": 32769
+      },
+      {
+        "k": 17,
+        "lhs_mod": 65537,
+        "rhs_mod": 65537
+      },
+      {
+        "k": 18,
+        "lhs_mod": 131073,
+        "rhs_mod": 131073
+      },
+      {
+        "k": 19,
+        "lhs_mod": 262145,
+        "rhs_mod": 262145
+      },
+      {
+        "k": 20,
+        "lhs_mod": 524289,
+        "rhs_mod": 524289
+      }
+    ],
+    "generic_helper_implications_checked": 30,
+    "integer_factorizations_checked": 480,
+    "k3_counterexample": {
+      "congruent": false,
+      "lhs": 3,
+      "modulus": 8,
+      "rhs": 5
+    },
+    "order_rows": [
+      {
+        "distinct": 2,
+        "k": 3,
+        "period": 2
+      },
+      {
+        "distinct": 4,
+        "k": 4,
+        "period": 4
+      },
+      {
+        "distinct": 8,
+        "k": 5,
+        "period": 8
+      },
+      {
+        "distinct": 16,
+        "k": 6,
+        "period": 16
+      },
+      {
+        "distinct": 32,
+        "k": 7,
+        "period": 32
+      },
+      {
+        "distinct": 64,
+        "k": 8,
+        "period": 64
+      },
+      {
+        "distinct": 128,
+        "k": 9,
+        "period": 128
+      },
+      {
+        "distinct": 256,
+        "k": 10,
+        "period": 256
+      },
+      {
+        "distinct": 512,
+        "k": 11,
+        "period": 512
+      },
+      {
+        "distinct": 1024,
+        "k": 12,
+        "period": 1024
+      },
+      {
+        "distinct": 2048,
+        "k": 13,
+        "period": 2048
+      },
+      {
+        "distinct": 4096,
+        "k": 14,
+        "period": 4096
+      },
+      {
+        "distinct": 8192,
+        "k": 15,
+        "period": 8192
+      },
+      {
+        "distinct": 16384,
+        "k": 16,
+        "period": 16384
+      },
+      {
+        "distinct": 32768,
+        "k": 17,
+        "period": 32768
+      },
+      {
+        "distinct": 65536,
+        "k": 18,
+        "period": 65536
+      },
+      {
+        "distinct": 131072,
+        "k": 19,
+        "period": 131072
+      },
+      {
+        "distinct": 262144,
+        "k": 20,
+        "period": 262144
+      }
+    ],
+    "successor_branch_rows": [
+      {
+        "high_high": 2,
+        "high_low": 0,
+        "low_high": 0,
+        "low_low": 2,
+        "q": 2,
+        "successor_modulus_exponent": 4
+      },
+      {
+        "high_high": 4,
+        "high_low": 0,
+        "low_high": 0,
+        "low_low": 4,
+        "q": 4,
+        "successor_modulus_exponent": 5
+      },
+      {
+        "high_high": 8,
+        "high_low": 0,
+        "low_high": 0,
+        "low_low": 8,
+        "q": 8,
+        "successor_modulus_exponent": 6
+      },
+      {
+        "high_high": 16,
+        "high_low": 0,
+        "low_high": 0,
+        "low_low": 16,
+        "q": 16,
+        "successor_modulus_exponent": 7
+      },
+      {
+        "high_high": 32,
+        "high_low": 0,
+        "low_high": 0,
+        "low_low": 32,
+        "q": 32,
+        "successor_modulus_exponent": 8
+      },
+      {
+        "high_high": 64,
+        "high_low": 0,
+        "low_high": 0,
+        "low_low": 64,
+        "q": 64,
+        "successor_modulus_exponent": 9
+      },
+      {
+        "high_high": 128,
+        "high_low": 0,
+        "low_high": 0,
+        "low_low": 128,
+        "q": 128,
+        "successor_modulus_exponent": 10
+      },
+      {
+        "high_high": 256,
+        "high_low": 0,
+        "low_high": 0,
+        "low_low": 256,
+        "q": 256,
+        "successor_modulus_exponent": 11
+      },
+      {
+        "high_high": 512,
+        "high_low": 0,
+        "low_high": 0,
+        "low_low": 512,
+        "q": 512,
+        "successor_modulus_exponent": 12
+      },
+      {
+        "high_high": 1024,
+        "high_low": 0,
+        "low_high": 0,
+        "low_low": 1024,
+        "q": 1024,
+        "successor_modulus_exponent": 13
+      }
+    ]
+  },
+  "source": {
+    "bytes": 8439,
+    "declarations": [
+      "odd_pow_critical_modEq_two_pow_succ",
+      "three_pow_critical_modEq",
+      "three_pow_two_pow_sub_three_modEq",
+      "three_pow_critical_not_modEq_three",
+      "three_pow_inj_mod_pow2_modEq",
+      "three_pow_inj_mod_pow2",
+      "three_pow_inj_mod_pow2_mod",
+      "three_pow_not_modEq_one_of_pos_of_lt",
+      "three_pow_maximal_order_mod_pow2",
+      "three_pow_critical_not_modEq_one"
+    ],
+    "forbidden_hits": {
+      "\\badmit\\b": [],
+      "\\baxiom\\b": [],
+      "\\bnative_decide\\b": [],
+      "\\bopaque\\b": [],
+      "\\bpartial\\b": [],
+      "\\bset_option\\s+debug\\.skipKernelTC\\b": [],
+      "\\bset_option\\s+maxHeartbeats\\b": [],
+      "\\bsorry\\b": [],
+      "\\bunsafe\\b": [],
+      "\u03bb": []
+    },
+    "lean_or_lake_invoked": false,
+    "sha256": "ada7769928f35c99c5634202f8a5203cf7851fc35461d50cdd8f03b2a4de5a6d",
+    "sole_namespace": "CollatzGaussEulerAssault"
+  }
+}

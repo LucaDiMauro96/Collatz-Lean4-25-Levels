@@ -1,0 +1,218 @@
+DIRECT_TREE_N24 559690 DENSITY_INEQUALITY False
+{
+  "candidate_traces": {
+    "stage8": 256,
+    "stage16": 9472,
+    "stage24": 1056512
+  },
+  "parent_counts": {
+    "survives8": 37,
+    "tree_survives16": 4127
+  },
+  "parent16_odds_histogram": {
+    "11": 2184,
+    "12": 1302,
+    "13": 504,
+    "14": 120,
+    "15": 16,
+    "16": 1
+  },
+  "parity_word_contributions": {
+    "11": {
+      "parents": 2184,
+      "required_suffix_odds": 5,
+      "surviving_words_per_parent": 93,
+      "children": 203112
+    },
+    "12": {
+      "parents": 1302,
+      "required_suffix_odds": 4,
+      "surviving_words_per_parent": 163,
+      "children": 212226
+    },
+    "13": {
+      "parents": 504,
+      "required_suffix_odds": 3,
+      "surviving_words_per_parent": 219,
+      "children": 110376
+    },
+    "14": {
+      "parents": 120,
+      "required_suffix_odds": 2,
+      "surviving_words_per_parent": 247,
+      "children": 29640
+    },
+    "15": {
+      "parents": 16,
+      "required_suffix_odds": 1,
+      "surviving_words_per_parent": 255,
+      "children": 4080
+    },
+    "16": {
+      "parents": 1,
+      "required_suffix_odds": 0,
+      "surviving_words_per_parent": 256,
+      "children": 256
+    }
+  },
+  "treeN24_direct": 559690,
+  "treeN24_parity_words": 559690,
+  "treeN24_exact_percent": "55969000/16777216",
+  "density_inequality": {
+    "lhs": 55969000,
+    "rhs": 50331648,
+    "holds": false
+  },
+  "global24_correction_bounds": [
+    {
+      "odds": 0,
+      "max_correction": 0,
+      "gap": 16777215,
+      "max_class_cutoff": 1
+    },
+    {
+      "odds": 1,
+      "max_correction": 8388608,
+      "gap": 16777213,
+      "max_class_cutoff": 1
+    },
+    {
+      "odds": 2,
+      "max_correction": 20971520,
+      "gap": 16777207,
+      "max_class_cutoff": 2
+    },
+    {
+      "odds": 3,
+      "max_correction": 39845888,
+      "gap": 16777189,
+      "max_class_cutoff": 3
+    },
+    {
+      "odds": 4,
+      "max_correction": 68157440,
+      "gap": 16777135,
+      "max_class_cutoff": 5
+    },
+    {
+      "odds": 5,
+      "max_correction": 110624768,
+      "gap": 16776973,
+      "max_class_cutoff": 7
+    },
+    {
+      "odds": 6,
+      "max_correction": 174325760,
+      "gap": 16776487,
+      "max_class_cutoff": 11
+    },
+    {
+      "odds": 7,
+      "max_correction": 269877248,
+      "gap": 16775029,
+      "max_class_cutoff": 17
+    },
+    {
+      "odds": 8,
+      "max_correction": 413204480,
+      "gap": 16770655,
+      "max_class_cutoff": 25
+    },
+    {
+      "odds": 9,
+      "max_correction": 628195328,
+      "gap": 16757533,
+      "max_class_cutoff": 38
+    },
+    {
+      "odds": 10,
+      "max_correction": 950681600,
+      "gap": 16718167,
+      "max_class_cutoff": 57
+    },
+    {
+      "odds": 11,
+      "max_correction": 1434411008,
+      "gap": 16600069,
+      "max_class_cutoff": 87
+    },
+    {
+      "odds": 12,
+      "max_correction": 2160005120,
+      "gap": 16245775,
+      "max_class_cutoff": 133
+    },
+    {
+      "odds": 13,
+      "max_correction": 3248396288,
+      "gap": 15182893,
+      "max_class_cutoff": 214
+    },
+    {
+      "odds": 14,
+      "max_correction": 4880983040,
+      "gap": 11994247,
+      "max_class_cutoff": 407
+    },
+    {
+      "odds": 15,
+      "max_correction": 7329863168,
+      "gap": 2428309,
+      "max_class_cutoff": 3019
+    }
+  ],
+  "sharp_global24_threshold": 3019,
+  "extremal_global24_residue": 16776704,
+  "extremal_global24_correction": 7329863168,
+  "sharp_stage_leaders": {
+    "8": {
+      "cutoff": 130,
+      "x": 248,
+      "odds": 5,
+      "correction": 1688,
+      "gap": 13
+    },
+    "16": {
+      "cutoff": 75,
+      "x": 55548,
+      "odds": 10,
+      "correction": 481700,
+      "gap": 6487
+    },
+    "24": {
+      "cutoff": 65,
+      "x": 7676156,
+      "odds": 15,
+      "correction": 155516588,
+      "gap": 2428309
+    }
+  },
+  "sharp_joint_prefix_threshold": 130,
+  "small_descents": 3016,
+  "small_descent_max_time": 81,
+  "small_descent_worst": {
+    "n": 703,
+    "time": 81,
+    "value": 628
+  },
+  "small_descent_all_worst": [
+    {
+      "n": 703,
+      "time": 81,
+      "value": 628
+    },
+    {
+      "n": 1407,
+      "time": 81,
+      "value": 1256
+    }
+  ],
+  "global_good24_non_descents_below_3019": [
+    0,
+    1,
+    2
+  ],
+  "joint_prefix_good24_non_descents_below_threshold": [],
+  "elapsed_seconds": 4.86602891801158,
+  "status": "PASS"
+}

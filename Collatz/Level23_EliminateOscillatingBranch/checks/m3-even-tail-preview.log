@@ -1,0 +1,7 @@
+'CollatzEliminateOscillating.affine_identity_evenTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.orbit_lt_evenTail_iff_affine_numerator_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.audit_genuine_even_tail_distinguishes_criteria' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

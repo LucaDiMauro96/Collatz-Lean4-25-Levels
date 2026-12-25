@@ -1,0 +1,48 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "declarations": 435,
+  "deferred_to_coordinator": [
+    "Lean 4.33.1 kernel elaboration and zero errors/warnings",
+    "unused simp-argument linter and every other compiler linter",
+    "peak RSS <= 13 GB",
+    "real #print axioms for every declaration",
+    "exact finite certificate computation and semantic soundness",
+    "PROVED/OPEN documentation review"
+  ],
+  "explicit_e_limitations_required": true,
+  "failures": [],
+  "finite_input_cover": "sixteen_exact_256_chunks",
+  "propositional_abbrevs": [
+    "CompensatedOscillatingBranch",
+    "DefinitiveRebelBranch",
+    "FiniteSupportNonTrapping",
+    "IsMinimalCounterexample",
+    "IsRebelWord",
+    "NeverReachesOne",
+    "NonreachingFromThree",
+    "OscillatingNonCompensation",
+    "ReachesOne"
+  ],
+  "required_theorems": [
+    "collatz_reaches_one_of_bridge",
+    "finiteSupportNonTrapping_iff_decomposition12",
+    "finite_support_compatibility_12",
+    "highShell_vacuousTail12",
+    "minimalCounterexample_4097_le",
+    "minimalCounterexample_thirteen_le_size",
+    "minimal_counterexample_dichotomy",
+    "no_definitive_rebel_branch_of_nonTrapping",
+    "no_minimal_counterexample_of_bridge",
+    "no_nonvacuousCutoff_high",
+    "oscillatingNonCompensationOn_4096_vacuous",
+    "oscillatingNonCompensation_iff_large_residual",
+    "reachesOne_of_pos_of_le_4096"
+  ],
+  "sha256": "c2df3e01b1bd445d5cab5f6065db5fd59986b3de34a8e816e5bfa06c2b74bf06",
+  "source": ".ultramath/smy1jwl6f/m8/IntegratedReleaseComplete.lean",
+  "status": "PASS_STATIC_ONLY"
+}

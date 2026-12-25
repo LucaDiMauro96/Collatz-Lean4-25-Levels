@@ -1,0 +1,6 @@
+.ultramath/smy1bzuor/m1/ExactBinomialTail.lean:11:0: error: Definition `growthWitness` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+.ultramath/smy1bzuor/m1/ExactBinomialTail.lean:258:10: error: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`

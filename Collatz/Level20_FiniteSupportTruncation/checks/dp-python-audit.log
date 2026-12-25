@@ -1,0 +1,4 @@
+PASS: 78 shell/Rebel pairs, k=0..12
+PASS: 30 empty pairs; 8191 residues checked twice
+PASS: inverse-prefix leaves, direct orbits, shell partition, decomposition, and binomial totals agree
+runtime_seconds=0.068749 peak_rss_kib=22320

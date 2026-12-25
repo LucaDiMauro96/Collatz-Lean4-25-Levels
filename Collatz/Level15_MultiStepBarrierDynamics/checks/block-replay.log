@@ -1,0 +1,29 @@
+'CollatzBarrierDynamics.barrierPotential_odd_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.barrierPotential_div_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.acceleratedOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.acceleratedOrbit_step_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.acceleratedOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.acceleratedOrbit_fixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.acceleratedOrbit_odd_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.acceleratedOrbit_two_pow_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.acceleratedOrbit_odd_then_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.blockPotentialChange_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.blockPotentialChange_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.scaled_block_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.acceleratedOrbit_odd_then_even_scaled_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.smallBlockTable_length' does not depend on any axioms
+'CollatzBarrierDynamics.smallBlockTable_valid' depends on axioms: [propext]
+'CollatzBarrierDynamics.smallBlockTable_complete' depends on axioms: [propext, Quot.sound]
+'CollatzBarrierDynamics.smallBlock_dvd_iff_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.acceleratedOrbit_smallBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.smallBlock_residue_all_potential_signs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.smallBlock_zero_counterexample' depends on axioms: [propext]
+'CollatzBarrierDynamics.blockPotentialChange_zero_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.smallBlock_wrong_residue_counterexample' depends on axioms: [propext]

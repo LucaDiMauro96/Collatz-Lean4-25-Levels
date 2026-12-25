@@ -1,0 +1,37 @@
+CollatzCarryBarrier.positional_cut (n p : ℕ) : n = n / 2 ^ p * 2 ^ p + n % 2 ^ p
+CollatzCarryBarrier.carry_le_two {p lo : ℕ} (hlo : lo < 2 ^ p) : CollatzCarryBarrier.carry p lo ≤ 2
+CollatzCarryBarrier.carry_mem_zero_one_two {p lo : ℕ} (hlo : lo < 2 ^ p) : CollatzCarryBarrier.carry p lo ∈ {0, 1, 2}
+CollatzCarryBarrier.odd_positional_cut {n p : ℕ} (_hp : 1 ≤ p) (_hn : Odd n) :
+  n = n / 2 ^ p * 2 ^ p + n % 2 ^ p ∧
+    3 * n + 1 = (3 * (n / 2 ^ p) + CollatzCarryBarrier.carry p (n % 2 ^ p)) * 2 ^ p + (3 * (n % 2 ^ p) + 1) % 2 ^ p ∧
+      CollatzCarryBarrier.carry p (n % 2 ^ p) ∈ {0, 1, 2}
+CollatzCarryBarrier.double_zero_blocks_carry_cascade {n p : ℕ} (_hn : Odd n) (_hp : 1 ≤ p) (hzero : n / 2 ^ p % 4 = 0) :
+  (3 * (n / 2 ^ p) + (3 * (n % 2 ^ p) + 1) / 2 ^ p) / 4 = 3 * (n / 2 ^ p / 4) ∧
+    ∀ (j : ℕ), p + 2 ≤ j → (3 * n + 1).testBit j = (3 * (n / 2 ^ p / 4)).testBit (j - (p + 2))
+CollatzCarryBarrier.double_zero_high_testBit_independent {n m p j : ℕ} (hn : Odd n) (hm : Odd m) (hp : 1 ≤ p)
+  (hzeron : n / 2 ^ p % 4 = 0) (hzerom : m / 2 ^ p % 4 = 0) (hq : n / 2 ^ p / 4 = m / 2 ^ p / 4) (hj : p + 2 ≤ j) :
+  (3 * n + 1).testBit j = (3 * m + 1).testBit j
+CollatzCarryBarrier.bitIslands_eq_zero_iff (n : ℕ) : CollatzCarryBarrier.bitIslands n = 0 ↔ n = 0
+CollatzCarryBarrier.bitIslands_add_mod_two (n : ℕ) :
+  CollatzCarryBarrier.bitIslands n + n % 2 = 2 * CollatzCarryBarrier.maximalOneRuns n
+CollatzCarryBarrier.finite_barrier_contraction_below_16384 (n : ℕ) (hn : 3 ≤ n) (hN : n < 16384) :
+  ∃ k,
+    1 ≤ k ∧
+      k ≤ 15 * n.size ∧
+        CollatzCarryBarrier.barrierPotential (CollatzCarryBarrier.acceleratedOrbit n k) <
+          CollatzCarryBarrier.barrierPotential n
+CollatzCarryBarrier.test_19 :
+  CollatzCarryBarrier.GoodAt 19 4 ∧
+    CollatzCarryBarrier.acceleratedOrbit 19 4 = 11 ∧
+      CollatzCarryBarrier.barrierPotential 19 = 11 ∧ CollatzCarryBarrier.barrierPotential 11 = 10
+CollatzCarryBarrier.test_27 :
+  CollatzCarryBarrier.GoodAt 27 3 ∧
+    CollatzCarryBarrier.acceleratedOrbit 27 3 = 31 ∧
+      CollatzCarryBarrier.barrierPotential 27 = 12 ∧ CollatzCarryBarrier.barrierPotential 31 = 11
+CollatzCarryBarrier.test_850 :
+  CollatzCarryBarrier.GoodAt 850 1 ∧
+    CollatzCarryBarrier.acceleratedOrbit 850 1 = 425 ∧
+      CollatzCarryBarrier.barrierPotential 850 = 23 ∧ CollatzCarryBarrier.barrierPotential 425 = 21
+CollatzCarryBarrier.collatzConjectures_of_barrierPotentialDrift
+  (hdrift : CollatzCarryBarrier.UniformNegativeDrift CollatzCarryBarrier.barrierPotential) :
+  CollatzCarryBarrier.AcceleratedCollatzConjecture ∧ CollatzCarryBarrier.StandardCollatzConjecture

@@ -1,0 +1,1827 @@
+{
+  "source": ".ultramath/smxz2k2j1/m4/release/Collatz/Level12_BitEntropyPotential/CollatzBitPotential.lean",
+  "module": "Collatz.Level12_BitEntropyPotential.CollatzBitPotential",
+  "declarations": [
+    {
+      "name": "Nat.popCount",
+      "kind": "def",
+      "line": 17,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_zero",
+      "kind": "theorem",
+      "line": 19,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_one",
+      "kind": "theorem",
+      "line": 22,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_two",
+      "kind": "theorem",
+      "line": 25,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_two_mul",
+      "kind": "theorem",
+      "line": 28,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_two_mul_add_one",
+      "kind": "theorem",
+      "line": 34,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_le_size",
+      "kind": "theorem",
+      "line": 41,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_bit",
+      "kind": "theorem",
+      "line": 45,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_bit_false",
+      "kind": "theorem",
+      "line": 50,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_bit_true",
+      "kind": "theorem",
+      "line": 55,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_mul_two_pow",
+      "kind": "theorem",
+      "line": 59,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_pos",
+      "kind": "theorem",
+      "line": 67,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.size_mul_two_pow",
+      "kind": "theorem",
+      "line": 82,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_two_pow_mul_sub_one",
+      "kind": "theorem",
+      "line": 88,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.size_two_pow_mul_sub_one",
+      "kind": "theorem",
+      "line": 105,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStep",
+      "kind": "def",
+      "line": 128,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit",
+      "kind": "def",
+      "line": 132,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds",
+      "kind": "def",
+      "line": 135,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits",
+      "kind": "def",
+      "line": 140,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.bitPotential",
+      "kind": "def",
+      "line": 143,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.LinearBitWindowCollatzConjecture",
+      "kind": "def",
+      "line": 147,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.BitPotentialDriftHypothesis",
+      "kind": "def",
+      "line": 154,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.AcceleratedCollatzConjecture",
+      "kind": "def",
+      "line": 160,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.CarryOverflowNonPersistence",
+      "kind": "def",
+      "line": 164,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.standardStep",
+      "kind": "def",
+      "line": 169,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.standardOrbit",
+      "kind": "def",
+      "line": 173,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.StandardCollatzConjecture",
+      "kind": "def",
+      "line": 176,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 179,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.standardOrbit_zero",
+      "kind": "theorem",
+      "line": 181,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds_zero",
+      "kind": "theorem",
+      "line": 183,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 185,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.standardOrbit_succ",
+      "kind": "theorem",
+      "line": 189,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_add",
+      "kind": "theorem",
+      "line": 193,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds_succ",
+      "kind": "theorem",
+      "line": 198,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStep_one",
+      "kind": "theorem",
+      "line": 202,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStep_two",
+      "kind": "theorem",
+      "line": 205,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStep_pos",
+      "kind": "theorem",
+      "line": 209,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_pos",
+      "kind": "theorem",
+      "line": 220,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.orbit_27_prefix_anchor",
+      "kind": "theorem",
+      "line": 229,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds_27_finite_prefix",
+      "kind": "theorem",
+      "line": 235,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.orbit_27_tail",
+      "kind": "theorem",
+      "line": 240,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.two_mul_cycleOdds_27_ge",
+      "kind": "theorem",
+      "line": 268,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.not_linearBitWindowCollatzConjecture",
+      "kind": "theorem",
+      "line": 283,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.small_potential_drift_3_to_7",
+      "kind": "theorem",
+      "line": 291,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.suggested_size_inequality_iff",
+      "kind": "theorem",
+      "line": 303,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.suggested_size_four_counterexample",
+      "kind": "theorem",
+      "line": 308,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.odd_step_potential_increase_three",
+      "kind": "theorem",
+      "line": 313,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedCollatzConjecture_of_bitPotentialDrift",
+      "kind": "theorem",
+      "line": 320,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.exists_standardOrbit_eq_acceleratedOrbit",
+      "kind": "theorem",
+      "line": 352,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.standardCollatzConjecture_of_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 373,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.standardCollatzConjecture_of_bitPotentialDrift",
+      "kind": "theorem",
+      "line": 381,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.carryOverflowNonPersistence_of_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 389,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.carryOverflowNonPersistence_of_bitPotentialDrift",
+      "kind": "theorem",
+      "line": 403,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.potential_drop_not_same_k_carry",
+      "kind": "theorem",
+      "line": 411,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_add_popCount",
+      "kind": "theorem",
+      "line": 420,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds_succ_of_even",
+      "kind": "theorem",
+      "line": 425,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds_succ_of_odd",
+      "kind": "theorem",
+      "line": 430,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.two_mul_acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 436,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.two_mul_acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 441,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.size_acceleratedStep_add_one_of_even",
+      "kind": "theorem",
+      "line": 451,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.size_acceleratedStep_le_add_one_of_odd",
+      "kind": "theorem",
+      "line": 466,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.popCount_acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 480,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_acceleratedStep_add_one_of_even",
+      "kind": "theorem",
+      "line": 490,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 501,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.size_orbit_add_k_le",
+      "kind": "theorem",
+      "line": 509,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_orbit_block_le",
+      "kind": "theorem",
+      "line": 528,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_orbit_block_le_iff_size_orbit_add_k_le",
+      "kind": "theorem",
+      "line": 534,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.bit_edge_values",
+      "kind": "theorem",
+      "line": 542,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zero_even_step_counterexample",
+      "kind": "theorem",
+      "line": 549,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.one_two_step_values",
+      "kind": "theorem",
+      "line": 555,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zero_block_counterexample",
+      "kind": "theorem",
+      "line": 563,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.small_block_checks",
+      "kind": "theorem",
+      "line": 569,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.popCount_of_add_one_eq_two_pow_mul",
+      "kind": "theorem",
+      "line": 581,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.odd_acceleratedOrbit_of_add_one_eq_two_pow_mul",
+      "kind": "theorem",
+      "line": 658,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_of_add_one_eq_two_pow_mul",
+      "kind": "theorem",
+      "line": 667,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.even_acceleratedOrbit_of_add_one_eq_two_pow_mul",
+      "kind": "theorem",
+      "line": 674,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.size_of_add_one_eq_two_pow_mul",
+      "kind": "theorem",
+      "line": 680,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_of_add_one_eq_two_pow_mul",
+      "kind": "theorem",
+      "line": 688,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.bitPotential_of_add_one_eq_two_pow_mul",
+      "kind": "theorem",
+      "line": 698,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.initial_trailing_one_variation_r1",
+      "kind": "theorem",
+      "line": 708,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.initial_trailing_one_variation_r2",
+      "kind": "theorem",
+      "line": 721,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.initial_trailing_one_variation_r3",
+      "kind": "theorem",
+      "line": 734,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.initial_trailing_one_variation_r4",
+      "kind": "theorem",
+      "line": 747,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.no_uniform_endpoint_zeroBits_variation_r1",
+      "kind": "theorem",
+      "line": 760,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.no_uniform_endpoint_zeroBits_variation_r2",
+      "kind": "theorem",
+      "line": 776,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.no_uniform_endpoint_zeroBits_variation_r3",
+      "kind": "theorem",
+      "line": 793,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.no_uniform_endpoint_zeroBits_variation_r4",
+      "kind": "theorem",
+      "line": 810,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.small_r_two_one_potential_values",
+      "kind": "theorem",
+      "line": 827,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.small_r_two_one_potential_not_dropping",
+      "kind": "theorem",
+      "line": 835,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.trailing_one_block",
+      "kind": "theorem",
+      "line": 843,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_zero",
+      "kind": "theorem",
+      "line": 858,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_one",
+      "kind": "theorem",
+      "line": 860,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_lt_size",
+      "kind": "theorem",
+      "line": 862,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_mul_two_pow",
+      "kind": "theorem",
+      "line": 868,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStep_zero",
+      "kind": "theorem",
+      "line": 875,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStep_two_mul",
+      "kind": "theorem",
+      "line": 878,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_succ_shift",
+      "kind": "theorem",
+      "line": 881,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_succ_apply",
+      "kind": "theorem",
+      "line": 885,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_two_mul",
+      "kind": "theorem",
+      "line": 889,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_two_pow_mul",
+      "kind": "theorem",
+      "line": 894,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_two_pow_mul_of_le",
+      "kind": "theorem",
+      "line": 905,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.even_two_pow_mul",
+      "kind": "theorem",
+      "line": 916,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_padicValNat_two",
+      "kind": "theorem",
+      "line": 923,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.odd_divMaxPow_two",
+      "kind": "theorem",
+      "line": 932,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.even_acceleratedOrbit_of_lt_padicValNat_two",
+      "kind": "theorem",
+      "line": 937,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.odd_acceleratedOrbit_padicValNat_two",
+      "kind": "theorem",
+      "line": 948,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.initial_even_run_eq_padicValNat_two",
+      "kind": "theorem",
+      "line": 954,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.initial_even_run_iff",
+      "kind": "theorem",
+      "line": 967,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_zero_input",
+      "kind": "theorem",
+      "line": 978,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.size_eq_endpoint_add_padicValNat_two",
+      "kind": "theorem",
+      "line": 984,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_eq_endpoint_add_padicValNat_two",
+      "kind": "theorem",
+      "line": 999,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.padicValNat_two_le_zeroBits",
+      "kind": "theorem",
+      "line": 1014,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.initial_even_run_length_bounds",
+      "kind": "theorem",
+      "line": 1020,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.edge_one",
+      "kind": "theorem",
+      "line": 1025,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.edge_one_strict",
+      "kind": "theorem",
+      "line": 1029,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.edge_two",
+      "kind": "theorem",
+      "line": 1032,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.edge_zero_not_strict",
+      "kind": "theorem",
+      "line": 1042,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.edge_zero",
+      "kind": "theorem",
+      "line": 1045,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.scan",
+      "kind": "def",
+      "line": 1057,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.GoodTime",
+      "kind": "def",
+      "line": 1063,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.FastGoodTime",
+      "kind": "def",
+      "line": 1067,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.fastGoodTimeDecidable",
+      "kind": "instance",
+      "line": 1070,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.scan_zero",
+      "kind": "theorem",
+      "line": 1073,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.scan_succ",
+      "kind": "theorem",
+      "line": 1075,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.scan_fst",
+      "kind": "theorem",
+      "line": 1080,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds_eq_scan",
+      "kind": "theorem",
+      "line": 1088,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds_eq_count",
+      "kind": "theorem",
+      "line": 1095,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.fastGoodTime_iff",
+      "kind": "theorem",
+      "line": 1102,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.findGoodFrom",
+      "kind": "def",
+      "line": 1105,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.findGood",
+      "kind": "def",
+      "line": 1111,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.findGoodFrom_some",
+      "kind": "theorem",
+      "line": 1114,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.findGoodFrom_none",
+      "kind": "theorem",
+      "line": 1129,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.findGood_some",
+      "kind": "theorem",
+      "line": 1146,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.findGoodFrom_some_before",
+      "kind": "theorem",
+      "line": 1152,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.findGood_none",
+      "kind": "theorem",
+      "line": 1171,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.findGood_some_first",
+      "kind": "theorem",
+      "line": 1177,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.chunkCertified",
+      "kind": "def",
+      "line": 1184,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.chunkCertified_sound",
+      "kind": "theorem",
+      "line": 1188,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.chunkCertified_sound_union",
+      "kind": "theorem",
+      "line": 1199,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.scan_27_70",
+      "kind": "theorem",
+      "line": 1208,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.orbit_27_70",
+      "kind": "theorem",
+      "line": 1211,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds_27_70",
+      "kind": "theorem",
+      "line": 1214,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds_27_71",
+      "kind": "theorem",
+      "line": 1217,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.cycle_27",
+      "kind": "theorem",
+      "line": 1222,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds_27_initial",
+      "kind": "theorem",
+      "line": 1251,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.no_goodTime_27",
+      "kind": "theorem",
+      "line": 1257,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.chunk_3_7",
+      "kind": "theorem",
+      "line": 1278,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.chunk_7_11",
+      "kind": "theorem",
+      "line": 1281,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.chunk_11_15",
+      "kind": "theorem",
+      "line": 1284,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.chunk_15_19",
+      "kind": "theorem",
+      "line": 1287,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.chunk_19_23",
+      "kind": "theorem",
+      "line": 1290,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.chunk_23_27",
+      "kind": "theorem",
+      "line": 1293,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.bitWindow_12_below_27",
+      "kind": "theorem",
+      "line": 1296,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.no_window_27",
+      "kind": "theorem",
+      "line": 1309,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.bitWindow_12_16384_false",
+      "kind": "theorem",
+      "line": 1315,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.linearBitWindowCollatzConjecture_false",
+      "kind": "theorem",
+      "line": 1323,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.worst_success_witness_15929",
+      "kind": "theorem",
+      "line": 1334,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStepDuration",
+      "kind": "def",
+      "line": 1341,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedTime",
+      "kind": "def",
+      "line": 1344,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedTime_zero",
+      "kind": "theorem",
+      "line": 1346,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedTime_succ",
+      "kind": "theorem",
+      "line": 1349,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.iterate_sum_durations",
+      "kind": "theorem",
+      "line": 1355,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.standardOrbit_acceleratedStepDuration",
+      "kind": "theorem",
+      "line": 1365,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.standardOrbit_acceleratedTime",
+      "kind": "theorem",
+      "line": 1378,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStepDuration_eq",
+      "kind": "theorem",
+      "line": 1385,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedTime_eq_add_cycleOdds",
+      "kind": "theorem",
+      "line": 1397,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.standardOrbit_add_cycleOdds",
+      "kind": "theorem",
+      "line": 1406,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds_le",
+      "kind": "theorem",
+      "line": 1410,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedTime_lower_bound",
+      "kind": "theorem",
+      "line": 1417,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedTime_upper_bound",
+      "kind": "theorem",
+      "line": 1421,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.exists_standardOrbit_eq_one_of_accelerated",
+      "kind": "theorem",
+      "line": 1426,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.StandardView",
+      "kind": "def",
+      "line": 1433,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.exists_standardView",
+      "kind": "theorem",
+      "line": 1439,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.exists_acceleratedOrbit_eq_one_of_standard",
+      "kind": "theorem",
+      "line": 1468,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedCollatz_iff_standardCollatz",
+      "kind": "theorem",
+      "line": 1477,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.exact_time_anchors",
+      "kind": "theorem",
+      "line": 1490,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.acceleratedStep",
+      "kind": "def",
+      "line": 1506,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.acceleratedOrbit",
+      "kind": "def",
+      "line": 1510,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.cycleOdds",
+      "kind": "def",
+      "line": 1513,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.zeroBits",
+      "kind": "def",
+      "line": 1518,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.bitPotential",
+      "kind": "def",
+      "line": 1521,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.UniformBlockDrop",
+      "kind": "def",
+      "line": 1526,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.UniformBlockNonDrop",
+      "kind": "def",
+      "line": 1531,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.not_uniformBlockDrop_of_witness",
+      "kind": "theorem",
+      "line": 1536,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.not_uniformBlockNonDrop_of_witness",
+      "kind": "theorem",
+      "line": 1543,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.popCount_api_anchors",
+      "kind": "theorem",
+      "line": 1551,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.edge_zero",
+      "kind": "theorem",
+      "line": 1558,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.edge_one",
+      "kind": "theorem",
+      "line": 1564,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.edge_two",
+      "kind": "theorem",
+      "line": 1570,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.zeroBits_strict_fails_at_zero",
+      "kind": "theorem",
+      "line": 1577,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.dropping_block_rows",
+      "kind": "theorem",
+      "line": 1582,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.dropping_block_bit_values",
+      "kind": "theorem",
+      "line": 1594,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.trailing_one_input_formula_anchors",
+      "kind": "theorem",
+      "line": 1608,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.trailing_one_wrong_popcount_formula",
+      "kind": "theorem",
+      "line": 1621,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.trailing_one_wrong_size_formula",
+      "kind": "theorem",
+      "line": 1626,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.uniformBlockDrop_one_false",
+      "kind": "theorem",
+      "line": 1631,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.uniformBlockNonDrop_one_false",
+      "kind": "theorem",
+      "line": 1635,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.uniformBlockDrop_two_false",
+      "kind": "theorem",
+      "line": 1639,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.uniformBlockNonDrop_two_false",
+      "kind": "theorem",
+      "line": 1643,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.uniformBlockDrop_three_false",
+      "kind": "theorem",
+      "line": 1647,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.uniformBlockNonDrop_three_false",
+      "kind": "theorem",
+      "line": 1651,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.uniformBlockDrop_four_false",
+      "kind": "theorem",
+      "line": 1655,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.uniformBlockNonDrop_four_false",
+      "kind": "theorem",
+      "line": 1659,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.potential_drop_not_same_time_carry_19",
+      "kind": "theorem",
+      "line": 1665,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.potential_drop_not_same_time_carry_35",
+      "kind": "theorem",
+      "line": 1674,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.suggested_size_inequality_iff",
+      "kind": "theorem",
+      "line": 1682,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzBitPotential.Audit.sparse_size_drop_not_potential_drop_850",
+      "kind": "theorem",
+      "line": 1690,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    }
+  ],
+  "private_count": 5,
+  "standalone_attributes": [],
+  "apostrophe_declarations": [],
+  "attributed_declarations": [
+    {
+      "name": "Nat.popCount_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_two",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_two_mul",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_two_mul_add_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_bit",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_bit_false",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_bit_true",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.standardOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStep_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStep_two",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_add_popCount",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.popCount_acceleratedStep_of_even",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.zeroBits_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedStep_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.scan_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzBitPotential.acceleratedTime_zero",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ]
+}

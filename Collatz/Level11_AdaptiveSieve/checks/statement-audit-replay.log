@@ -1,0 +1,26 @@
+'CollatzAdaptiveSieve.StatementAudit.fixed24_small_descent_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdaptiveSieve.StatementAudit.not_fixed24_small_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdaptiveSieve.StatementAudit.zero_bit_balance_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdaptiveSieve.StatementAudit.zero_strict_descent_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdaptiveSieve.StatementAudit.size_lt_of_bit_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdaptiveSieve.StatementAudit.strict_odd_count_at_one_iff_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdaptiveSieve.StatementAudit.three_percent_bound_is_false_for_count_559690' does not depend on any axioms
+'CollatzAdaptiveSieve.StatementAudit.sharp_threshold_arithmetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdaptiveSieve.StatementAudit.sharp_extremal_residue_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdaptiveSieve.StatementAudit.survivor_suffix_table_requires_parent_hypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

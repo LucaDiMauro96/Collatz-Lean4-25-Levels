@@ -1,0 +1,12 @@
+{
+  "declarations": 1879,
+  "reports": 1879,
+  "coverage": "1879/1879",
+  "allowed_axioms_seen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unexpected_axioms": [],
+  "private_declarations_checked_by_module_build": 10
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "step_dynamics_checks": 256,
+  "single_point_window_checks": 2560,
+  "coherent_stabilization_checks": 2560,
+  "explicit_orbit_collision_checks": 16,
+  "successor_unbounded_window_checks": 9,
+  "zero_bit_support": "empty"
+}

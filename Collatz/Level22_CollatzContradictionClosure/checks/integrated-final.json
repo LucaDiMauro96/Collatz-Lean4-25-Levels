@@ -1,0 +1,61 @@
+{
+  "bridge_predicates_are_abbrev_not_theorems": true,
+  "covered_start_range": [
+    1,
+    4096
+  ],
+  "final_reaches_statement_has_positive_premise": true,
+  "forbidden_constructs": [],
+  "fuel_chunks_exact": [
+    1,
+    257,
+    513,
+    769,
+    1025,
+    1281,
+    1537,
+    1793,
+    2049,
+    2305,
+    2561,
+    2817,
+    3073,
+    3329,
+    3585,
+    3841
+  ],
+  "fuel_per_start": 150,
+  "global_or_joint_consistency_declaration": false,
+  "monolithic_universe_tokens": [],
+  "not_checked_by_python": [
+    "Lean elaboration and name resolution",
+    "zero warnings, including unused simp arguments",
+    "kernel axiom dependencies",
+    "peak RSS and final-build success",
+    "semantic adequacy beyond the checked source/data invariants"
+  ],
+  "required_theorems_present": [
+    "minimal_counterexample_dichotomy",
+    "no_definitive_rebel_branch_of_nonTrapping",
+    "no_minimal_counterexample_of_bridge",
+    "collatz_reaches_one_of_bridge",
+    "reachesOne_of_pos_of_le_4096",
+    "minimalCounterexample_4097_le",
+    "minimalCounterexample_thirteen_le_size",
+    "finiteSupportCompatibilityThrough12",
+    "gaussRebelWordSet_nonempty_at_twelve_of_five_le"
+  ],
+  "schema": 1,
+  "shell_count_nonzero_entries": 48,
+  "shell_count_zero_entries": 30,
+  "shell_counts_exact": 78,
+  "sole_import": "Mathlib",
+  "sources": [
+    {
+      "bytes": 105217,
+      "path": "Collatz/Level22_CollatzContradictionClosure/CollatzContradictionClosure.lean",
+      "sha256": "f815606575a3eb1107439d7f68a328c744a862bc4dfcb3231c5b4ef4813bef32"
+    }
+  ],
+  "status": "PASS_STATIC_AND_EXACT_DATA_ONLY"
+}

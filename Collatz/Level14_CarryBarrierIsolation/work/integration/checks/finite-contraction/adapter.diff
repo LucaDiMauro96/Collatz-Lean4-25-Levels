@@ -1,0 +1,11 @@
+--- ../m3/results/Collatz/Level14_CarryBarrierIsolation/CollatzCarryBarrier.lean	2026-12-23 11:36:08.986169742 +0000
++++ components/FiniteContraction.lean	2026-12-23 11:40:00.306282626 +0000
+@@ -33,7 +33,7 @@
+   1 ≤ k ∧ k ≤ 15 * Nat.size n ∧
+     barrierPotential (acceleratedOrbit n k) < barrierPotential n
+ 
+-instance (n k : Nat) : Decidable (GoodAt n k) := by
++instance decidableGoodAt (n k : Nat) : Decidable (GoodAt n k) := by
+   unfold GoodAt
+   infer_instance
+ 

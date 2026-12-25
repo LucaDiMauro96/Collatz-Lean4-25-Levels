@@ -1,0 +1,4 @@
+assembler_idempotence=PASS
+assembly_log_replay_identical=PASS
+9612e7b57dafc17c6241b2fd3b425bdc65afddfe6440b366fbff154b5c6b39ff  build/CollatzNonDescentRigidity.lean
+efb77a003c8934dc3fd615abcd2f0bad679eb811d1175166f57bfeb2ce6dc69e  checks/assembly-smoke.json

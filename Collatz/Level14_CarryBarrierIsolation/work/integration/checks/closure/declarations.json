@@ -1,0 +1,202 @@
+{
+  "source": "components/Closure.lean",
+  "module": "Closure",
+  "declarations": [
+    {
+      "name": "CollatzCarryBarrier.acceleratedStep",
+      "kind": "def",
+      "line": 9,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit",
+      "kind": "def",
+      "line": 13,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardStep",
+      "kind": "def",
+      "line": 17,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardOrbit",
+      "kind": "def",
+      "line": 21,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.AcceleratedConverges",
+      "kind": "def",
+      "line": 25,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.StandardConverges",
+      "kind": "def",
+      "line": 30,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.StandardReaches",
+      "kind": "def",
+      "line": 34,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.AcceleratedCollatzConjecture",
+      "kind": "def",
+      "line": 38,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.StandardCollatzConjecture",
+      "kind": "def",
+      "line": 42,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.UniformNegativeDrift",
+      "kind": "def",
+      "line": 47,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_zero",
+      "kind": "lemma",
+      "line": 52,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_succ",
+      "kind": "lemma",
+      "line": 55,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_add",
+      "kind": "lemma",
+      "line": 59,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardOrbit_zero",
+      "kind": "lemma",
+      "line": 65,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardOrbit_add",
+      "kind": "lemma",
+      "line": 68,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedStep_pos",
+      "kind": "lemma",
+      "line": 73,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_pos",
+      "kind": "lemma",
+      "line": 82,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardReaches_refl",
+      "kind": "lemma",
+      "line": 90,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardReaches_trans",
+      "kind": "lemma",
+      "line": 93,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardReaches_acceleratedStep",
+      "kind": "lemma",
+      "line": 102,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardReaches_acceleratedOrbit",
+      "kind": "lemma",
+      "line": 115,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardConverges_of_acceleratedConverges",
+      "kind": "theorem",
+      "line": 125,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedCollatzConjecture_of_uniformNegativeDrift",
+      "kind": "theorem",
+      "line": 134,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.collatzConjectures_of_uniformNegativeDrift",
+      "kind": "theorem",
+      "line": 160,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    }
+  ],
+  "private_count": 0,
+  "standalone_attributes": [],
+  "apostrophe_declarations": [],
+  "attributed_declarations": []
+}

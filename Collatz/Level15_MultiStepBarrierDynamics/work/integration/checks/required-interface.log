@@ -1,0 +1,20 @@
+Required single-file interface: Collatz/Level15_MultiStepBarrierDynamics/CollatzBarrierDynamics.lean
+sha256: d5865436ab7d10e5a94e55dc3a2e61c9f42ed59ade117c30e86d6a923cf5aa7b
+imports: import Mathlib
+1017:def blockPotentialChange (r e m : Nat) : Int :=
+1029:theorem blockPotentialChange_eq {r e m : Nat}
+1056:theorem blockPotentialChange_sign {r e m : Nat}
+1166:def smallBlockDropWitness : Nat → Nat → Nat
+1186:def smallBlockZeroWitness : Nat → Nat → Nat
+1206:def smallBlockGrowthWitness : Nat → Nat → Nat
+1228:theorem smallBlock_residue_all_potential_signs {r e : Nat}
+69047:theorem finite_c13 : ∀ n ∈ Finset.Icc 3 65535, DropWithin 13 n := by
+69326:theorem finite_c13_isLeast {c : Nat}
+audit chunks: 256
+public axiom targets: 418
+canonical def bitIslands: 1
+canonical def barrierPotential: 1
+canonical def acceleratedStep: 1
+canonical def acceleratedOrbit: 1
+canonical def Nat.popCount: 1
+build: ELAPSED=1217.07 MAXRSS_KB=14717812 EXIT=0

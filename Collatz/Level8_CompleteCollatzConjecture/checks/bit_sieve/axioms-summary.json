@@ -1,0 +1,12 @@
+{
+  "declarations": 141,
+  "reports": 141,
+  "coverage": "141/141",
+  "allowed_axioms_seen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unexpected_axioms": [],
+  "private_declarations_checked_by_module_build": 0
+}

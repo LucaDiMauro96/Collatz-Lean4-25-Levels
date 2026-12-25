@@ -1,0 +1,10 @@
+[PASS] A preimages: 127 (K,r) rows; exactly one even and one odd lift; 4318 exact periodicity formula cases (K=0 included as boundary).
+[REFUTED] The assertion that both preimages reduce modulo 2^K to r is false whenever K>=1; 126 table rows witness the failure.
+[PASS] B exact duality: 10922 basis pairs plus 7 dense signed rational vectors; transferOp K (fun _ => 1) = (fun _ => 1) for K=0..6.
+[REFUTED] C truncTransfer identity / every-mu-stationary: K=1, mu=(1,0) maps to (1/2,1/2). The same e_0 witness is nonstationary for every K=1..6.
+[PASS] C actual mass, positivity and bistochasticity checks passed (127 rows); normalized uniform is stationary for K=0..6.
+[PASS] C actual finite-time mixing: for every K=0..6 and every basis vector e_j, T^K e_j has every entry 1/2^K. Hence T^K annihilates every mean-zero vector.
+[REFUTED] C requested nonunique-stationary and no-mixing clauses: T^K is the uniform-mass projection, so a stationary mu equals (sum mu)/2^K in every coordinate; uniform is unique among probability states.
+[PASS] C one-step noncontraction is separately true: for K=4,6, v=(+1 at 1,4; -1 at 3,10) is nonzero mean-zero and preserves l1, l2 and linf norms exactly (ratio 1), while T^K v=0.
+[PASS] D expected odds: all 127 parity-word fibers for k=0..6 are singletons, every coordinate is balanced, and exact expectations are k/2 (total k*2^(k-1) for k>=1).
+[PASS] E support: 120 positive (K,n) pairs for K=0..6; n<2^K, unique Fin representative, and all testBit positions from Nat.size n through K-1 are false.

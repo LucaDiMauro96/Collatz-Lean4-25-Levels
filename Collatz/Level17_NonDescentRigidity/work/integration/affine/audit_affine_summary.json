@@ -1,0 +1,143 @@
+{
+  "cases": 2418,
+  "scaled_and_direct_equalities": 294,
+  "equalities_with_an_odd_step": 131,
+  "abstract_word_cases": 8191,
+  "abstract_word_equalities": 91,
+  "abstract_word_strict_cases": 8100,
+  "max_C_over_RHS_when_RHS_positive": {
+    "C": "1",
+    "RHS": "1",
+    "n": 1,
+    "k": 1
+  },
+  "selected_edges": [
+    {
+      "n": 0,
+      "k": 0,
+      "s": 0,
+      "c": 0,
+      "rhs": 0,
+      "suffix": true,
+      "equality": true
+    },
+    {
+      "n": 0,
+      "k": 1,
+      "s": 0,
+      "c": 0,
+      "rhs": 0,
+      "suffix": true,
+      "equality": true
+    },
+    {
+      "n": 0,
+      "k": 32,
+      "s": 0,
+      "c": 0,
+      "rhs": 0,
+      "suffix": true,
+      "equality": true
+    },
+    {
+      "n": 1,
+      "k": 0,
+      "s": 0,
+      "c": 0,
+      "rhs": 0,
+      "suffix": true,
+      "equality": true
+    },
+    {
+      "n": 1,
+      "k": 1,
+      "s": 1,
+      "c": 1,
+      "rhs": 1,
+      "suffix": true,
+      "equality": true
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "s": 2,
+      "c": 5,
+      "rhs": 5,
+      "suffix": true,
+      "equality": true
+    },
+    {
+      "n": 8,
+      "k": 3,
+      "s": 0,
+      "c": 0,
+      "rhs": 0,
+      "suffix": true,
+      "equality": true
+    }
+  ],
+  "equality_witness_n3_k2": {
+    "n": 3,
+    "k": 2,
+    "s": 2,
+    "c": 5,
+    "rhs": 5,
+    "suffix": true,
+    "equality": true
+  },
+  "strict_witness_n3_k3": {
+    "n": 3,
+    "k": 3,
+    "s": 2,
+    "c": 5,
+    "rhs": 10,
+    "suffix": false,
+    "equality": false
+  },
+  "extremal_prefixes": [
+    {
+      "n": 27,
+      "k": 70,
+      "orbit_end": 1,
+      "S": 41,
+      "C_decimal": "195820718533800070543",
+      "bound_decimal": "19581289647792755358524506112",
+      "identity_remainder": 0,
+      "bound_slack_decimal": "19581289451972036824724435569"
+    },
+    {
+      "n": 703,
+      "k": 100,
+      "orbit_end": 26,
+      "S": 60,
+      "C_decimal": "3157931338456973368365296799473",
+      "bound_decimal": "46609571437225369924104534531470104985600",
+      "identity_remainder": 0,
+      "bound_slack_decimal": "46609571434067438585647561163104808186127"
+    },
+    {
+      "n": 6171,
+      "k": 100,
+      "orbit_end": 71,
+      "S": 59,
+      "C_decimal": "2804580044084556877362278487239",
+      "bound_decimal": "31073047624394363082660279887147835588608",
+      "identity_remainder": 0,
+      "bound_slack_decimal": "31073047621589783038575723009785557101369"
+    }
+  ],
+  "source_sha256": "3c4fcdcec3da97bfdbc5471febd9aa60f3753e9483ac765ff32b3869f148c44a",
+  "audit_sha256": "b44ca52cfb72e4d501063839f8722d2164c34580f7f962acb9080b0e009f753e",
+  "checks": [
+    "recursive C equals zero-based odd-step sum",
+    "2^k*orbit = 3^S*n+C",
+    "C>0 iff S>0",
+    "S<=k",
+    "scaled bound",
+    "C+2^k bound",
+    "requested truncated-Nat bound",
+    "equality exactly for odd suffix in audited finite cases"
+  ],
+  "lean_run": false,
+  "resource_claim": "No Lean process was run; no Lean RSS claim is made."
+}

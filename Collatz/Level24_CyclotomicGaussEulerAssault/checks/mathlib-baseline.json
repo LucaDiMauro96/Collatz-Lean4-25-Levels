@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 6908813312,
+  "elapsed_seconds": 3.7627503059920855,
+  "exit_code": 0,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 13000000000,
+  "sampled_peak_rss_bytes": 6908784640,
+  "source": "Collatz/Level24_CyclotomicGaussEulerAssault/checks/MathlibBaseline.lean"
+}

@@ -1,0 +1,8 @@
+{
+  "max_rss_kib_linux": 18932,
+  "note": "Timing/RSS are local observations, not reproducible data hashes or Lean kernel estimates.",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+  "primitive_elapsed_seconds": 0.29605948500102386,
+  "python": "3.12.14",
+  "whole_audit_elapsed_seconds": 0.3055452720145695
+}

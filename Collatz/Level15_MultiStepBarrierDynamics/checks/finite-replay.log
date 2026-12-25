@@ -1,0 +1,8 @@
+'even_step_bitIslands_invariance_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'even_step_potential_drop_one_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'n31_no_drop_within_c12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'n31_first_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finite_c12_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'global_c12_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finite_c13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finite_c13_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

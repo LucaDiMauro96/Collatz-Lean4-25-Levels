@@ -1,0 +1,66 @@
+{
+  "source": "components/DoubleZeroFinal.lean",
+  "module": "DoubleZeroFinal",
+  "declarations": [
+    {
+      "name": "Collatz.Level14.affine_carry_le_two",
+      "kind": "theorem",
+      "line": 16,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level14.affine_low_block_lt",
+      "kind": "theorem",
+      "line": 26,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level14.affine_positional_cut",
+      "kind": "theorem",
+      "line": 39,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level14.affine_high_div_four",
+      "kind": "theorem",
+      "line": 55,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level14.double_zero_blocks_carry_cascade",
+      "kind": "theorem",
+      "line": 73,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level14.double_zero_blocks_carry_cascade_shifted",
+      "kind": "theorem",
+      "line": 106,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Collatz.Level14.double_zero_high_testBit_independent",
+      "kind": "theorem",
+      "line": 114,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    }
+  ],
+  "private_count": 0,
+  "standalone_attributes": [],
+  "apostrophe_declarations": [],
+  "attributed_declarations": []
+}

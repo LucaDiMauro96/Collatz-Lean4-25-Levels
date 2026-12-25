@@ -1,0 +1,1491 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CAPITOLO 6 — Logica modale dinamica e semantica di Kripke
+% ============================================================
+\chapter{Logica Modale Dinamica e Semantica di Kripke}
+\label{ch:modal-kripke}
+
+\begin{intuizione}[Dal frame alla logica]
+Il Capitolo~5 si è chiuso con un oggetto: il frame di Kripke del forcing, \leanid{transZFKripke}, i cui stati sono i modelli transitivi interni, la cui accessibilità atomica è l'estensione generica $M \hookrightarrow_t N$ e il cui predicato di tipicità è la soglia $\alpha \le C_{\mathrm{canon}}(M)$. Un frame non è ancora una logica: occorre dire quali \emph{programmi} descrivono le transizioni, quali \emph{formule} si scrivono su di essi, che cosa significa che una formula è vera in uno stato e quale calcolo assiomatico genera le formule valide. Questo capitolo costruisce i quattro pezzi per la logica $\Delta\mathrm{ML\text{-}D}$, la $\Delta$-Logica Modale Dinamica del forcing.
+\end{intuizione}
+
+\noindent
+Il Capitolo~5 ha introdotto la struttura \leanid{KripkeForcingModel} e ha mostrato che il frame del forcing ne è un'istanza (Proposizione~\ref{prop:cap5-transzf-kripke}). Il presente capitolo ne studia la teoria: la grammatica dei programmi di forcing, la sintassi delle formule dinamico-modali, la semantica di Kripke, il calcolo di Hilbert--Segerberg, il teorema di correttezza, la riduzione della completezza a due ipotesi, la lettura modale di $CH$ e il teorema ergodico di completezza.
+
+Il capitolo risponde a sei domande.
+\begin{enumerate}
+  \item Quali programmi e quali formule descrivono il forcing (\S\ref{sec:cap6-prog})?
+  \item Che cosa significa che una formula è vera in un modello (\S\ref{sec:cap6-semantica})?
+  \item Quali assiomi generano la logica (\S\ref{sec:cap6-calcolo})?
+  \item La logica è corretta rispetto alla semantica (\S\ref{sec:cap6-correttezza})?
+  \item Fino a che punto la sua completezza è dimostrata in Lean~4 (\S\ref{sec:cap6-completezza})?
+  \item Che cosa diventano l'ipotesi del continuo e la tipicità asintotica in questa lingua (\S\ref{sec:cap6-ch} e \S\ref{sec:cap6-ergodica})?
+\end{enumerate}
+
+\noindent
+Il capitolo è il sesto del Volume~II. Esso chiude la parte modale del volume e prepara il Capitolo~7, dedicato agli operatori quantitativi e alla sintesi automatica di programmi. Le convenzioni tipografiche sono quelle dei capitoli precedenti: intuizione, definizione, esempio, teorema con dimostrazione, riquadro \textsf{Lean~4}. Salvo diversa indicazione, tutte le dichiarazioni citate vivono nel modulo \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamic}; il calcolo proposizionale e la semantica sono nella \leanid{public section} che apre il modulo, le estensioni ergodica, \leanid{CHModal}, \leanid{Quantitative} e \leanid{Synthesis} in namespace dedicati.
+
+% ------------------------------------------------------------
+\section{Dalla logica dinamica dei programmi al forcing}
+\label{sec:cap6-prog}
+
+\subsection{Programmi come azioni}
+
+La logica dinamica proposizionale nasce da un'idea semplice: un programma non è una formula, è un'azione che trasforma lo stato di un sistema. Nella presentazione di Fischer e Ladner \cite{FischerLadner1979}, e nella assiomatizzazione di Segerberg \cite{Segerberg1982}, i programmi sono espressioni regolari costruite a partire da azioni atomiche mediante tre operazioni: la composizione sequenziale, la scelta non deterministica e l'iterazione finita. Le formule sono ``dinamiche'' perché contengono operatori modali indicizzati da un programma: $[\alpha]\varphi$ significa che ogni esecuzione di $\alpha$ termina in uno stato in cui vale $\varphi$; la sua duale $\langle\alpha\rangle\varphi := \neg[\alpha]\neg\varphi$ significa che esiste una esecuzione di $\alpha$ che termina in uno stato in cui vale $\varphi$. La logica dinamica non parla di ``tempo'' ma di ``azioni'': ogni operatore modale è una relazione su stati, e i costruttori del programma sono le clausole di composizione di quelle relazioni.
+
+Nel nostro contesto le azioni atomiche sono i \emph{forcings}: l'atomo \leanid{ForcingAtom.cohen} rappresenta l'aggiunta di un reale di Cohen, l'atomo \leanid{ForcingAtom.collapse} il collasso di un cardinale; gli stati sono i modelli (o, più in astratto, i mondi di un modello di Kripke). L'operazione di composizione sequenziale dice che due forzings si eseguono uno dopo l'altro; la scelta non deterministica dice che si può seguire l'uno o l'altro; la stella dice che il forzing può essere iterato un numero finito di volte, incluso zero. È la stessa struttura dei programmi regolari della PDL, con una sorta di parametri in più.
+
+\begin{definizione}[Programmi di forcing]
+\label{def:cap6-forcingprog}
+Sia $\mathrm{AtomP}$ un tipo di atomi di programma. I \emph{programmi di forcing} su $\mathrm{AtomP}$ sono i termini generati dai costruttori
+\[
+  \alpha ::= p \mid \alpha \mathbin{;} \beta \mid \alpha \mathbin{\sqcup} \beta \mid \alpha^{\star},
+  \qquad p : \mathrm{AtomP},
+\]
+dove $;$ è la composizione sequenziale, $\sqcup$ la scelta non deterministica e $(-)^{\star}$ l'iterazione finita. In Lean la composizione si scrive con il doppio punto e virgola, la scelta con il simbolo di supremo binario e l'iterazione con il postfisso \leanid{star}; le precedenze sono \texttt{60} per la composizione, \texttt{55} per la scelta e massima per la stella.
+\end{definizione}
+
+\begin{leanbox}[\leanid{ForcingProg}]
+\label{lean:forcingprog}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamic}:
+\begin{lstlisting}
+public inductive ForcingProg (AtomP : Type u) : Type u where
+  | atom : AtomP → ForcingProg AtomP
+  | seq : ForcingProg AtomP → ForcingProg AtomP → ForcingProg AtomP
+  | choice : ForcingProg AtomP → ForcingProg AtomP → ForcingProg AtomP
+  | star : ForcingProg AtomP → ForcingProg AtomP
+  deriving DecidableEq, Repr
+
+infixl:60 " ;; " => ForcingProg.seq
+infixl:55 " ⨆ " => ForcingProg.choice
+postfix:max " star" => ForcingProg.star
+\end{lstlisting}
+I quattro costruttori corrispondono alle quattro operazioni della grammatica: \leanid{atom}, \leanid{seq}, \leanid{choice}, \leanid{star}. La derivazione \leanid{DecidableEq, Repr} rende i programmi confrontabili e stampabili: è un dettaglio tecnico, non una ipotesi matematica.
+\end{leanbox}
+
+\medskip
+\noindent\textbf{Osservazione (Perché non c'è il test).}\label{oss:cap6-test}
+La PDL completa ha un quinto costruttore, il \emph{test} $\varphi?$, che esegue una transizione solo se $\varphi$ è vera. Nel linguaggio \leanid{ForcingProg} il test non c'è: i programmi sono generati soltanto da atomi, composizione, scelta e stella. Questa scelta tiene il linguaggio minimale e sufficiente per gli assiomi di Segerberg; il prezzo è che non si possono scrivere programmi condizionali dipendenti da formule. Per il forcing, che è un'azione incondizionata di estensione del modello, la restrizione è naturale.
+
+\subsection{Formule dinamico-modali}
+
+\begin{definizione}[Formule di $\Delta\mathrm{ML\text{-}D}$]
+\label{def:cap6-dynformula}
+Siano $\mathrm{AtomF}$ e $\mathrm{AtomP}$ due tipi di atomi (enunciativi e di programma). Le \emph{formule dinamico-modali} su $\mathrm{AtomF}$ e $\mathrm{AtomP}$ sono generate da
+\[
+  \varphi ::= a \mid \bot \mid \varphi \to \psi \mid \varphi \wedge \psi \mid \varphi \leftrightarrow \psi \mid [\alpha]\varphi \mid \Box_{\mathrm{as}}\varphi ,
+\]
+con $a : \mathrm{AtomF}$ e $\alpha : \mathrm{ForcingProg}\ \mathrm{AtomP}$.
+Il costruttore $[\alpha]$ è l'operatore modale del programma $\alpha$; $\Box_{\mathrm{as}}$ è l'operatore di necessità asintotica, che quantifica sugli stati tipici.
+\end{definizione}
+
+\begin{leanbox}[\leanid{DynModalFormula}]
+\label{lean:dynformula}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamic}:
+\begin{lstlisting}
+public inductive DynModalFormula (AtomF AtomP : Type u) : Type u where
+  | atom : AtomF → DynModalFormula AtomF AtomP
+  | bot : DynModalFormula AtomF AtomP
+  | imp : DynModalFormula AtomF AtomP → DynModalFormula AtomF AtomP →
+      DynModalFormula AtomF AtomP
+  | andDyn : DynModalFormula AtomF AtomP → DynModalFormula AtomF AtomP →
+      DynModalFormula AtomF AtomP
+  | iffDyn : DynModalFormula AtomF AtomP → DynModalFormula AtomF AtomP →
+      DynModalFormula AtomF AtomP
+  | boxProg : ForcingProg AtomP → DynModalFormula AtomF AtomP →
+      DynModalFormula AtomF AtomP
+  | boxAs : DynModalFormula AtomF AtomP → DynModalFormula AtomF AtomP
+  deriving DecidableEq, Repr
+
+infixr:25 " ⇒ " => DynModalFormula.imp
+prefix:75 "[ " => fun α => DynModalFormula.boxProg α
+\end{lstlisting}
+I nomi dei costruttori sono \leanid{atom}, \leanid{bot}, \leanid{imp}, \leanid{andDyn}, \leanid{iffDyn}, \leanid{boxProg}, \leanid{boxAs}. Le due notazioni dichiarate in coda al blocco introducono l'implicazione e il prefisso per l'operatore di programma.
+\end{leanbox}
+
+\medskip
+\noindent\textbf{Osservazione (Due sorti di atomi).}\label{oss:cap6-due-sorti}
+La formula è parametrica in due tipi: gli atomi enunciativi $a : \mathrm{AtomF}$, che sono proposizioni valutate sugli stati, e gli atomi di programma $p : \mathrm{AtomP}$, che sono indici di relazioni binarie. I due tipi vivono nello stesso universo $u$, perché la definizione induttiva li tratta allo stesso livello. Questa separazione è ciò che permette di istanziare il linguaggio con $\mathrm{AtomP} = \{\mathrm{cohen}, \mathrm{collapse}\}$ e $\mathrm{AtomF} = \{\mathrm{ch}, \mathrm{notCh}\}$ nel \S\ref{sec:cap6-ch}.
+
+\subsection{Le abbreviazioni classiche}
+
+Il linguaggio primitivo ha soltanto $\bot$, $\to$, $\wedge$, $\leftrightarrow$, $[\alpha]$ e $\Box_{\mathrm{as}}$. Le altre connettività si definiscono:
+
+\begin{definizione}[Abbreviazioni]
+\label{def:cap6-abbreviazioni}
+Nel namespace \leanid{DynModalFormula} si pone
+\[
+  \top := \bot \to \bot, \qquad
+  \neg\varphi := \varphi \to \bot, \qquad
+  \varphi \vee \psi := \neg\varphi \to \psi, \qquad
+  \varphi \wedge_{\mathrm{dyn}} \psi := \varphi \wedge \psi .
+\]
+Le definizioni di \leanid{and} e \leanid{iff} coincidono con i costruttori \leanid{andDyn} e \leanid{iffDyn}; \leanid{or} è la disgiunzione classica definita per implicazione e falso.
+\end{definizione}
+
+\begin{leanbox}[\leanid{DynModalFormula.top}, \leanid{neg}, \leanid{and}, \leanid{or}, \leanid{iff}]
+\label{lean:abbreviazioni}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DynModalFormula}:
+\begin{lstlisting}
+def top : DynModalFormula AtomF AtomP := bot ⇒ bot
+
+def neg (φ : DynModalFormula AtomF AtomP) : DynModalFormula AtomF AtomP := φ ⇒ bot
+
+def and (φ ψ : DynModalFormula AtomF AtomP) : DynModalFormula AtomF AtomP :=
+  andDyn φ ψ
+
+def or (φ ψ : DynModalFormula AtomF AtomP) : DynModalFormula AtomF AtomP :=
+  neg φ ⇒ ψ
+
+def iff (φ ψ : DynModalFormula AtomF AtomP) : DynModalFormula AtomF AtomP :=
+  iffDyn φ ψ
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{Lettura degli operatori}
+
+La lettura intuitiva delle formule è quella della logica modale dinamica: $[\alpha]\varphi$ afferma che \emph{tutte} le transizioni etichettate $\alpha$ portano in stati in cui vale $\varphi$; la duale $\langle\alpha\rangle\varphi$, definita come $\neg[\alpha]\neg\varphi$, afferma che \emph{esiste} una transizione $\alpha$ verso uno stato in cui vale $\varphi$. Il connettivo $\Box_{\mathrm{as}}\varphi$ afferma che $\varphi$ vale in tutti gli stati \emph{asintoticamente tipici}: è il quantificatore che nel Volume~I codificava la verità quasi ovunque lungo una traiettoria di modelli, e che qui diventa un operatore modale a tutti gli effetti.
+
+Tre punti meritano di essere fissati subito.
+
+\begin{enumerate}
+  \item \textbf{Il programma non è un termine del linguaggio oggetto.} Non ci sono variabili di programma né quantificazione sui programmi: $\alpha$ è un indice sintattico dell'operatore modale $[\alpha]$. I costruttori di $\alpha$ non hanno una semantica operazionale separata; la loro semantica è la relazione binaria che essi denotano sul modello (\S\ref{sec:cap6-semantica}).
+  \item \textbf{La negazione è classica.} Il calcolo contiene lo schema di eliminazione della doppia negazione (\leanid{PropTautology.dne}, \S\ref{sec:cap6-calcolo}); la logica è quindi classica, non intuizionistica.
+  \item \textbf{$\Box_{\mathrm{as}}$ non è definibile da $[\alpha]$.} A meno di rendere tipico ogni stato, $\Box_{\mathrm{as}}$ quantifica su un insieme di stati che non è necessariamente l'insieme di tutti gli stati raggiungibili; è un operatore primitivo, con la sua regola di necessitazione e il suo assioma di invarianza (\S\ref{sec:cap6-calcolo}).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Osservazione (Perché una logica a due sorti).}\label{oss:cap6-due-sorti-2}
+La scelta di parametrizzare il linguaggio su due tipi di atomi non è un vezzo formale. Se gli atomi di programma e gli atomi enunciativi fossero lo stesso tipo, nulla vieterebbe di confondere una proposizione con un'azione; il fatto che \leanid{DynModalFormula} prenda due parametri $\mathrm{AtomF}$ e $\mathrm{AtomP}$ rende impossibile questa confusione già a livello di tipi. Nel prosieguo useremo sempre tipi distinti, e nel \S\ref{sec:cap6-ch} sceglieremo i due tipi minimi necessari per leggere $CH$.
+
+% ------------------------------------------------------------
+\section{Semantica di Kripke}
+\label{sec:cap6-semantica}
+
+\subsection{Il modello dinamico-modale}
+
+La semantica di Kripke per $\Delta\mathrm{ML\text{-}D}$ è una variante della semantica relazionale standard: a ogni atomo di programma si associa una relazione binaria sugli stati, e a ogni atomo enunciativo un predicato sugli stati. Ciò che distingue il nostro modello è la presenza di un predicato di tipicità \leanid{asTypical} e di una condizione di invarianza lungo le transizioni atomiche.
+
+\begin{definizione}[Modello dinamico-modale]
+\label{def:cap6-modello}
+Un \emph{modello dinamico-modale} (o \emph{modello di Kripke--Forcing}) su uno spazio di stati $\mathrm{State}$ e su due tipi di atomi $\mathrm{AtomF}$ e $\mathrm{AtomP}$ è una struttura con quattro campi:
+\begin{enumerate}
+  \item una relazione binaria $\mathrm{relAtom} : \mathrm{AtomP} \to \mathrm{State} \to \mathrm{State} \to \mathrm{Prop}$;
+  \item una valutazione $\mathrm{satAtom} : \mathrm{AtomF} \to \mathrm{State} \to \mathrm{Prop}$;
+  \item un predicato di tipicità $\mathrm{asTypical} : \mathrm{State} \to \mathrm{Prop}$;
+  \item una condizione di invarianza: se $w$ è tipico e $w$ è in relazione atomica con $v$, allora $v$ è tipico.
+\end{enumerate}
+In Lean: \leanid{KripkeForcingModel}. È la stessa struttura della Definizione~\ref{def:cap5-kripke-model}, che qui richiamiamo come dato di partenza.
+\end{definizione}
+
+\begin{leanbox}[\leanid{KripkeForcingModel}]
+\label{lean:kripke-model-cap6}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamic}:
+\begin{lstlisting}
+structure KripkeForcingModel (State AtomF AtomP : Type u) : Type (u + 1) where
+  relAtom : AtomP → State → State → Prop
+  satAtom : AtomF → State → Prop
+  asTypical : State → Prop
+  as_invariant_atom : ∀ {p : AtomP} {w v : State},
+    asTypical w → relAtom p w v → asTypical v
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent\textbf{Osservazione (Il campo \leanid{as_invariant_atom}).}\label{oss:cap6-invarianza}
+Il quarto campo non è una proprietà derivata: è un'ipotesi costitutiva del modello. La sua forma dice che l'insieme degli stati tipici è chiuso verso l'alto lungo le relazioni atomiche: se si parte da uno stato tipico e si compie un passo atomico, si rimane tipici. È la condizione astratta che rende valido l'assioma \leanid{boxAsInvAtom} del \S\ref{sec:cap6-calcolo}. Nel frame del forcing \leanid{transZFKripke} essa è conseguenza della monotonia di $C_{\mathrm{canon}}$ (Proposizione~\ref{prop:cap5-transzf-kripke}).
+
+\subsection{La valutazione dei programmi}
+
+Un programma $\alpha$ non è costruito per ricorsione su una formula, ma su un termine di \leanid{ForcingProg}; la sua semantica è una relazione binaria su $\mathrm{State}$, definita per ricorsione strutturale su $\alpha$.
+
+\begin{definizione}[Valutazione di un programma]
+\label{def:cap6-evalprog}
+Dato un modello $M$ su $\mathrm{State}$, si definisce $\mathrm{evalProg}\ M : \mathrm{ForcingProg}\ \mathrm{AtomP} \to \mathrm{State} \to \mathrm{State} \to \mathrm{Prop}$ per ricorsione:
+\[
+\begin{gathered}
+  \mathrm{evalProg}\ M\ (\mathrm{atom}\ p) = M.\mathrm{relAtom}\ p, \\
+  \mathrm{evalProg}\ M\ (\alpha \mathbin{\texttt{;;}} \beta) = \mathrm{evalProg}\ M\ \alpha \circ \mathrm{evalProg}\ M\ \beta, \\
+  \mathrm{evalProg}\ M\ (\alpha \mathbin{\sqcup} \beta) = \mathrm{evalProg}\ M\ \alpha \cup \mathrm{evalProg}\ M\ \beta, \\
+  \mathrm{evalProg}\ M\ (\alpha^{\star}) = (\mathrm{evalProg}\ M\ \alpha)^{*},
+\end{gathered}
+\]
+dove $\circ$ è la composizione relazionale, $\cup$ l'unione di relazioni e $(-)^{*}$ la chiusura riflessiva e transitiva.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{evalProg}]
+\label{lean:evalprog}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamic}:
+\begin{lstlisting}
+def evalProg {State AtomP : Type u} (M : KripkeForcingModel State AtomF AtomP) :
+    ForcingProg AtomP → State → State → Prop
+  | .atom p => M.relAtom p
+  | .seq α β => Relation.Comp (evalProg M α) (evalProg M β)
+  | .choice α β => fun w v => evalProg M α w v ∨ evalProg M β w v
+  | .star α => Relation.ReflTransGen (evalProg M α)
+\end{lstlisting}
+La composizione è \leanid{Relation.Comp}, che in Mathlib si legge $\exists u,\ r\ a\ u \wedge s\ u\ c$; la stella è \leanid{Relation.ReflTransGen}, la più piccola relazione riflessiva e transitiva che contiene il passo.
+\end{leanboxlong}
+
+\begin{proposizione}[Clausole di \leanid{evalProg}]
+\label{prop:cap6-evalprog}
+Per ogni modello $M$ e ogni coppia di stati $w, v$:
+\begin{enumerate}
+  \item $\mathrm{evalProg}\ M\ (\mathrm{atom}\ p)\ w\ v \iff M.\mathrm{relAtom}\ p\ w\ v$;
+  \item $\mathrm{evalProg}\ M\ (\alpha \mathbin{\texttt{;;}} \beta)\ w\ v \iff \exists u,\ \mathrm{evalProg}\ M\ \alpha\ w\ u \wedge \mathrm{evalProg}\ M\ \beta\ u\ v$;
+  \item $\mathrm{evalProg}\ M\ (\alpha \mathbin{\sqcup} \beta)\ w\ v \iff \mathrm{evalProg}\ M\ \alpha\ w\ v \vee \mathrm{evalProg}\ M\ \beta\ w\ v$;
+  \item $\mathrm{evalProg}\ M\ (\alpha^{\star})\ w\ v$ se e solo se $v$ si raggiunge da $w$ con un numero finito di passi $\alpha$ (eventualmente zero).
+\end{enumerate}
+\end{proposizione}
+
+\begin{proof}
+Le prime tre clausole sono la definizione: per la (2) si usa la versione di \leanid{Relation.Comp} in Mathlib, cioè $\exists u,\ r\ w\ u \wedge s\ u\ v$; per la (3) è l'unione di relazioni. La (4) è la caratterizzazione induttiva di \leanid{Relation.ReflTransGen}: i costruttori sono la riflessività (\leanid{refl}) e il passaggio ``un passo in coda'' (\leanid{tail}); da essi seguono la chiusura transitiva e la proprietà di induzione usata nel \S\ref{sec:cap6-correttezza}.
+\end{proof}
+
+\subsection{La soddisfazione}
+
+\begin{definizione}[Soddisfazione]
+\label{def:cap6-satisfies}
+Dato un modello $M$ e uno stato $w$, la relazione $M, w \models \varphi$ (in Lean: $\leanid{Satisfies}\ M\ w\ \varphi$) è definita per ricorsione sulla formula:
+\[
+\begin{aligned}
+  M, w \models a &\iff M.\mathrm{satAtom}\ a\ w, &
+  M, w \models \bot &\iff \bot, \\
+  M, w \models \varphi \to \psi &\iff (M, w \models \varphi \Rightarrow M, w \models \psi), \\
+  M, w \models \varphi \wedge \psi &\iff (M, w \models \varphi \wedge M, w \models \psi), \\
+  M, w \models \varphi \leftrightarrow \psi &\iff (M, w \models \varphi \leftrightarrow M, w \models \psi), \\
+  M, w \models [\alpha]\varphi &\iff \forall v,\ \mathrm{evalProg}\ M\ \alpha\ w\ v \Rightarrow M, v \models \varphi, \\
+  M, w \models \Box_{\mathrm{as}}\varphi &\iff \forall v,\ M.\mathrm{asTypical}\ v \Rightarrow M, v \models \varphi .
+\end{aligned}
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{Satisfies}]
+\label{lean:satisfies}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamic}:
+\begin{lstlisting}
+def Satisfies {State AtomF AtomP : Type u} (M : KripkeForcingModel State AtomF AtomP)
+    (w : State) : DynModalFormula AtomF AtomP → Prop
+  | .atom a => M.satAtom a w
+  | .bot => False
+  | .imp φ ψ => Satisfies M w φ → Satisfies M w ψ
+  | .andDyn φ ψ => Satisfies M w φ ∧ Satisfies M w ψ
+  | .iffDyn φ ψ => Satisfies M w φ ↔ Satisfies M w ψ
+  | .boxProg α φ => ∀ v : State, evalProg M α w v → Satisfies M v φ
+  | .boxAs φ => ∀ v : State, M.asTypical v → Satisfies M v φ
+\end{lstlisting}
+La definizione è ricorsiva sulla formula e usa \leanid{evalProg} nella clausola per \leanid{boxProg}. Si noti che \leanid{imp} e \leanid{iffDyn} sono interpretati con l'implicazione e la biimplicazione di \leanid{Prop}, cioè con la logica classica di Lean.
+\end{leanboxlong}
+
+\begin{definizione}[Validità]
+\label{def:cap6-validon}
+Una formula $\varphi$ è \emph{valida} sul modello $M$, e si scrive $\leanid{ValidOn}\ M\ \varphi$, se $M, w \models \varphi$ per ogni stato $w$:
+\[
+  \mathrm{ValidOn}\ M\ \varphi \;:\Longleftrightarrow\; \forall w : \mathrm{State},\ M, w \models \varphi.
+\]
+\end{definizione}
+
+\medskip
+\noindent\textbf{Osservazione (Dalla soddisfazione locale alla validità globale).}\label{oss:cap6-validita}
+La differenza tra \leanid{Satisfies} e \leanid{ValidOn} è la differenza tra ``vero in uno stato'' e ``vero in tutti gli stati''. I teoremi del \S\ref{sec:cap6-completezza} riguardano la validità sul modello canonico; il teorema di correttezza del \S\ref{sec:cap6-correttezza} afferma invece la validità su \emph{ogni} modello. La distinzione è la stessa che in logica modale separa le formule valide in un frame da quelle valide in una classe di frame.
+
+\subsection{Il frame del forcing come modello}
+
+La Definizione~\ref{def:cap6-modello} è soddisfatta dal frame del Capitolo~5: si prendono $\mathrm{State} = \mathrm{TransZFModel}$, $\mathrm{relAtom}\ p\ M\ N := M \hookrightarrow_t N$ per ogni atomo $p$, $\mathrm{satAtom}\ a\ M := \mathrm{val}\ a\ M$, e $\mathrm{asTypical}\ M := \alpha \le C_{\mathrm{canon}}(M)$. La condizione di invarianza è la monotonia di $C_{\mathrm{canon}}$ lungo le estensioni:
+
+\begin{proposizione}[Il frame del forcing è un modello dinamico-modale]
+\label{prop:cap6-transzf-modello}
+Per ogni ordinale $\alpha$, ogni coppia di tipi $\mathrm{AtomF}, \mathrm{AtomP}$ e ogni valutazione $\mathrm{val} : \mathrm{AtomF} \to \mathrm{TransZFModel} \to \mathrm{Prop}$, la struttura \leanid{transZFKripke} è un \leanid{KripkeForcingModel} sugli stati \leanid{TransZFModel}.
+\end{proposizione}
+
+\begin{proof}
+È la Proposizione~\ref{prop:cap5-transzf-kripke}: il campo \leanid{as_invariant_atom} si dimostra applicando \leanid{Ccanon_mono} all'estensione $M \hookrightarrow_t N$ e componendo con la soglia $\alpha \le C_{\mathrm{canon}}(M)$.
+\end{proof}
+
+\medskip
+\noindent\textbf{Osservazione (Un solo programma atomico).}\label{oss:cap6-un-solo}
+Nel frame \leanid{transZFKripke} tutti gli atomi di programma sono interpretati dalla stessa relazione $M \hookrightarrow_t N$: il frame non distingue \leanid{ForcingAtom.cohen} da \leanid{ForcingAtom.collapse}. La distinzione tra i due forzings richiede un modello in cui i due atomi abbiano relazioni diverse; è quello che faremo nel \S\ref{sec:cap6-ch} con i modelli di \leanid{CHModal}, che sono modelli astratti e non il frame concreto del Capitolo~5.
+% ------------------------------------------------------------
+\section{Il calcolo di Hilbert--Segerberg}
+\label{sec:cap6-calcolo}
+
+La semantica del \S\ref{sec:cap6-semantica} dice che cosa significa che una formula è vera in un modello; il calcolo che ora presentiamo dice quali formule sono \emph{derivabili} senza guardare ai modelli. È un calcolo alla Hilbert: pochi schemi di assioma e due regole di inferenza, il \emph{modus ponens} e la necessitazione. La parte modale è l'assiomatizzazione di Segerberg della logica dinamica proposizionale \cite{Segerberg1982,Harel2000}; ad essa si aggiungono due regole per l'operatore $\Box_{\mathrm{as}}$.
+
+\subsection{Le tautologie proposizionali}
+
+\begin{definizione}[Schemi di tautologia proposizionale]
+\label{def:cap6-proptaut}
+La famiglia \leanid{PropTautology} delle formule dichiarate tautologiche è generata da tre schemi:
+\[
+  \varphi \to (\psi \to \varphi), \qquad
+  (\varphi \to (\psi \to \chi)) \to ((\varphi \to \psi) \to (\varphi \to \chi)), \qquad
+  ((\varphi \to \bot) \to \bot) \to \varphi .
+\]
+Il primo è l'assioma $K$ del calcolo proposizionale, il secondo l'assioma $S$, il terzo l'eliminazione della doppia negazione. Con il \emph{modus ponens} essi generano tutta la logica proposizionale classica.
+\end{definizione}
+
+\begin{leanbox}[\leanid{PropTautology}]
+\label{lean:proptaut}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamic}:
+\begin{lstlisting}
+inductive PropTautology {AtomF AtomP : Type u} :
+    DynModalFormula AtomF AtomP → Prop where
+  | ax1 (φ ψ : DynModalFormula AtomF AtomP) :
+      PropTautology (φ ⇒ (ψ ⇒ φ))
+  | ax2 (φ ψ χ : DynModalFormula AtomF AtomP) :
+      PropTautology ((φ ⇒ (ψ ⇒ χ)) ⇒ ((φ ⇒ ψ) ⇒ (φ ⇒ χ)))
+  | dne (φ : DynModalFormula AtomF AtomP) :
+      PropTautology ((((φ ⇒ .bot) ⇒ .bot) ⇒ φ))
+\end{lstlisting}
+I tre costruttori si chiamano \leanid{ax1}, \leanid{ax2} e \leanid{dne}. La formula $\bot$ si scrive \leanid{.bot}, con il punto che indica il costruttore del tipo induttivo.
+\end{leanbox}
+
+\subsection{Il calcolo deduttivo}
+
+\begin{definizione}[Derivabilità]
+\label{def:cap6-derivable}
+La relazione \leanid{Derivable} è la più piccola famiglia di formule chiusa per le seguenti regole:
+\begin{itemize}
+  \item \textbf{tautologie:} se $\varphi$ è una tautologia proposizionale, allora $\vdash \varphi$;
+  \item \textbf{modus ponens:} da $\vdash \varphi \to \psi$ e $\vdash \varphi$ segue $\vdash \psi$;
+  \item \textbf{$K$:} $\vdash [\alpha](\varphi \to \psi) \to ([\alpha]\varphi \to [\alpha]\psi)$;
+  \item \textbf{necessitazione:} da $\vdash \varphi$ segue $\vdash [\alpha]\varphi$;
+  \item \textbf{composizione:} $\vdash [\alpha ; \beta]\varphi \leftrightarrow [\alpha][\beta]\varphi$;
+  \item \textbf{scelta:} $\vdash [\alpha \sqcup \beta]\varphi \leftrightarrow ([\alpha]\varphi \wedge [\beta]\varphi)$;
+  \item \textbf{svolgimento:} $\vdash [\alpha^{\star}]\varphi \leftrightarrow (\varphi \wedge [\alpha][\alpha^{\star}]\varphi)$;
+  \item \textbf{induzione:} $\vdash (\varphi \wedge [\alpha^{\star}](\varphi \to [\alpha]\varphi)) \to [\alpha^{\star}]\varphi$;
+  \item \textbf{necessitazione asintotica:} da $\vdash \varphi$ segue $\vdash \Box_{\mathrm{as}}\varphi$;
+  \item \textbf{invarianza atomica:} $\vdash \Box_{\mathrm{as}}\varphi \to \Box_{\mathrm{as}}[p]\varphi$ per ogni atomo $p : \mathrm{AtomP}$.
+\end{itemize}
+Si scrive $\vdash \varphi$ per $\leanid{Derivable}\ \varphi$; l'infisso è dichiarato nel modulo e nel testo si usa il simbolo $\vdash$.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{Derivable}]
+\label{lean:derivable}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamic}:
+\begin{lstlisting}
+public inductive Derivable {AtomF AtomP : Type u} :
+    DynModalFormula AtomF AtomP → Prop where
+  | propTaut {φ : DynModalFormula AtomF AtomP} :
+      PropTautology φ → Derivable φ
+  | mp {φ ψ : DynModalFormula AtomF AtomP} :
+      Derivable (φ ⇒ ψ) → Derivable φ → Derivable ψ
+  | boxK (α : ForcingProg AtomP) (φ ψ : DynModalFormula AtomF AtomP) :
+      Derivable (DynModalFormula.boxProg α (φ ⇒ ψ) ⇒
+        (DynModalFormula.boxProg α φ ⇒ DynModalFormula.boxProg α ψ))
+  | necBox (α : ForcingProg AtomP) {φ : DynModalFormula AtomF AtomP} :
+      Derivable φ → Derivable (DynModalFormula.boxProg α φ)
+  | pdlComp (α β : ForcingProg AtomP) (φ : DynModalFormula AtomF AtomP) :
+      Derivable (DynModalFormula.iff
+        (DynModalFormula.boxProg (α ;; β) φ)
+        (DynModalFormula.boxProg α (DynModalFormula.boxProg β φ)))
+  | pdlChoice (α β : ForcingProg AtomP) (φ : DynModalFormula AtomF AtomP) :
+      Derivable (DynModalFormula.iff
+        (DynModalFormula.boxProg (α ⨆ β) φ)
+        (DynModalFormula.and (DynModalFormula.boxProg α φ) (DynModalFormula.boxProg β φ)))
+  | pdlUnfold (α : ForcingProg AtomP) (φ : DynModalFormula AtomF AtomP) :
+      Derivable (DynModalFormula.iff
+        (DynModalFormula.boxProg α.star φ)
+        (DynModalFormula.and φ (DynModalFormula.boxProg α (DynModalFormula.boxProg α.star φ))))
+  | pdlInduction (α : ForcingProg AtomP) (φ : DynModalFormula AtomF AtomP) :
+      Derivable (DynModalFormula.and φ
+        (DynModalFormula.boxProg α.star (φ ⇒ DynModalFormula.boxProg α φ)) ⇒
+        DynModalFormula.boxProg α.star φ)
+  | necBoxAs {φ : DynModalFormula AtomF AtomP} :
+      Derivable φ → Derivable (DynModalFormula.boxAs φ)
+  | boxAsInvAtom (p : AtomP) (φ : DynModalFormula AtomF AtomP) :
+      Derivable (DynModalFormula.boxAs φ ⇒ DynModalFormula.boxAs (DynModalFormula.boxProg (.atom p) φ))
+
+infix:20 " ⊢ " => Derivable
+\end{lstlisting}
+\end{leanboxlong}
+
+\subsection{Che cosa dicono gli assiomi}
+
+Ciascun costruttore di \leanid{Derivable} corrisponde a una proprietà semantica dei programmi o dell'operatore asintotico. Vale la pena leggerli uno per uno, perché è da questa lettura che nasce la dimostrazione di correttezza del \S\ref{sec:cap6-correttezza}.
+
+\medskip
+\noindent\textbf{Assioma $K$ e necessitazione.}\label{oss:cap6-K}
+Lo schema \leanid{boxK} è l'assioma normale per ciascuna modalità $[\alpha]$: se da ogni stato $\alpha$-raggiungibile segue $\psi$ da $\varphi$, allora dall'essere $\varphi$ vero in tutti gli stati $\alpha$-raggiungibili segue che $\psi$ è vero in tutti. La regola \leanid{necBox} è la necessitazione: un teorema vale in ogni stato, dunque vale in particolare in ogni stato $\alpha$-raggiungibile. Insieme, essi dicono che ogni $[\alpha]$ è un operatore modale normale.
+
+\medskip
+\noindent\textbf{Composizione.}\label{oss:cap6-comp}
+Lo schema \leanid{pdlComp} traduce la definizione di $\mathrm{evalProg}$ per la composizione: una transizione $\alpha ; \beta$ è una coppia di transizioni $\alpha$ e $\beta$ in successione. L'equivalenza $[\alpha ; \beta]\varphi \leftrightarrow [\alpha][\beta]\varphi$ è esattamente l'associatività della quantificazione universale sulla composizione relazionale: $\forall v\,(\exists u\,(R_\alpha w u \wedge R_\beta u v) \to \varphi(v))$ equivale a $\forall u\,(R_\alpha w u \to \forall v\,(R_\beta u v \to \varphi(v)))$.
+
+\medskip
+\noindent\textbf{Scelta.}\label{oss:cap6-choice}
+Lo schema \leanid{pdlChoice} dice che $[\alpha \sqcup \beta]\varphi$ equivale alla congiunzione di $[\alpha]\varphi$ e $[\beta]\varphi$: una scelta non deterministica è ``universale'' nel senso che la formula deve valere in tutte le alternative. La duale è che $\langle\alpha \sqcup \beta\rangle\varphi$ equivale a $\langle\alpha\rangle\varphi \vee \langle\beta\rangle\varphi$: esiste un ramo che soddisfa $\varphi$.
+
+\medskip
+\noindent\textbf{Svolgimento e induzione.}\label{oss:cap6-star}
+Lo schema \leanid{pdlUnfold} è lo svolgimento della stella: $[\alpha^{\star}]\varphi$ equivale a $\varphi \wedge [\alpha][\alpha^{\star}]\varphi$. La direzione da destra a sinistra è il principio di induzione sui cammini; la direzione da sinistra a destra è la proprietà di chiusura. Lo schema \leanid{pdlInduction} è l'assioma di induzione di Segerberg: se $\varphi$ vale allo stato iniziale e si propaga lungo ogni passo $\alpha$, allora vale in tutti gli stati raggiungibili da un numero finito di passi $\alpha$. È l'analogo modale del principio di induzione sui naturali, con $\alpha^{\star}$ nel ruolo del successore.
+
+\medskip
+\noindent\textbf{Necessitazione asintotica.}\label{oss:cap6-necas}
+La regola \leanid{necBoxAs} dice che un teorema vale in tutti gli stati, dunque in particolare in tutti gli stati tipici: $\Box_{\mathrm{as}}\varphi$ è una necessitazione rispetto al predicato \leanid{asTypical}.
+
+\medskip
+\noindent\textbf{Invarianza atomica.}\label{oss:cap6-invatom}
+Lo schema \leanid{boxAsInvAtom} è l'unico assioma che collega $\Box_{\mathrm{as}}$ con i programmi: se $\varphi$ vale in tutti gli stati tipici, allora in ogni stato tipico vale $[p]\varphi$ per ogni atomo di programma $p$. La validità di questo schema è esattamente il contenuto del campo \leanid{as_invariant_atom} del modello: da $u$ tipico e $u \mathrel{R_p} z$ segue $z$ tipico, e quindi $\varphi$ vale in $z$.
+
+\medskip
+\noindent\textbf{Osservazione (Un assioma per costruttore).}\label{oss:cap6-uno-per-costruttore}
+I primi otto schemi (dal $K$ all'induzione) sono quelli di Segerberg per la PDL \cite{Segerberg1982}; gli ultimi due aggiungono il trattamento della tipicità asintotica. Non ci sono assiomi per $\langle\alpha\rangle$: la possibilità dinamica è definita come $\neg[\alpha]\neg\varphi$, dunque non introduce un nuovo connettivo primitivo. Né ci sono assiomi per il test, che il linguaggio non ha (Osservazione~``Perché non c'è il test'').
+
+% ------------------------------------------------------------
+\section{Correttezza}
+\label{sec:cap6-correttezza}
+
+\begin{intuizione}[Che cosa vuol dire correttezza]
+Il calcolo del \S\ref{sec:cap6-calcolo} è un dispositivo sintattico: produce formule a partire da assiomi. La semantica del \S\ref{sec:cap6-semantica} è un dispositivo indipendente: assegna a ogni formula un insieme di stati in cui essa è vera. Il teorema di correttezza dice che i due dispositivi non si contraddicono: tutto ciò che il calcolo produce è semanticamente valido su ogni modello. È la metà ``facile'' del teorema di completezza; la metà difficile è la conversa, discussa nel \S\ref{sec:cap6-completezza}.
+\end{intuizione}
+
+La dimostrazione procede in tre passi: la correttezza delle tautologie proposizionali, il principio di induzione per la stella, e l'induzione strutturale sulla derivazione.
+
+\begin{lemma}[Correttezza delle tautologie proposizionali]
+\label{lem:cap6-proptaut-sound}
+Per ogni modello $M$ e ogni formula $\varphi$, se $\varphi$ è una tautologia proposizionale allora $\varphi$ è valida su $M$:
+\[
+  \mathrm{PropTautology}\ \varphi \;\Longrightarrow\; \mathrm{ValidOn}\ M\ \varphi.
+\]
+\end{lemma}
+
+\begin{proof}
+Per induzione sui tre schemi di \leanid{PropTautology}. Per \leanid{ax1}, $\varphi \to (\psi \to \varphi)$, dato $w$ e $M, w \models \varphi$ si restituisce la stessa ipotesi. Per \leanid{ax2}, dato $w$ e date le due ipotesi $M, w \models \varphi \to (\psi \to \chi)$ e $M, w \models \varphi \to \psi$, si applica la prima a $M, w \models \varphi$ e poi la seconda. Per \leanid{dne}, dato $w$ e $M, w \models (\varphi \to \bot) \to \bot$, si fa il caso su $M, w \models \varphi$: se vale si conclude, altrimenti si applica l'ipotesi al caso negativo e si ottiene $\bot$. Il caso negativo usa la classicità del ragionamento per casi su \leanid{Prop}.
+\end{proof}
+
+\begin{leanbox}[\leanid{propTautology_sound}]
+\label{lean:proptaut-sound}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamic}:
+\begin{lstlisting}
+lemma propTautology_sound {State AtomF AtomP : Type u}
+    (M : KripkeForcingModel State AtomF AtomP) {φ : DynModalFormula AtomF AtomP}
+    (h : PropTautology φ) : ValidOn M φ := by
+  induction h with
+  | ax1 φ ψ => intro w hφ _; exact hφ
+  | ax2 φ ψ χ => intro w h1 h2 hw; exact h1 hw (h2 hw)
+  | dne φ =>
+    intro w hnn
+    by_cases hφ : Satisfies M w φ
+    · exact hφ
+    · exact False.elim (hnn hφ)
+\end{lstlisting}
+\end{leanbox}
+
+\begin{lemma}[Induzione lungo la stella]
+\label{lem:cap6-pdlind-aux}
+Siano $M$ un modello, $\alpha$ un programma, $\varphi$ una formula e $w, v$ stati. Se
+\begin{enumerate}
+  \item $\mathrm{evalProg}\ M\ \alpha^{\star}\ w\ v$;
+  \item per ogni $u$ con $\mathrm{evalProg}\ M\ \alpha^{\star}\ w\ u$, se $M, u \models \varphi$ allora $M, z \models \varphi$ per ogni $z$ con $\mathrm{evalProg}\ M\ \alpha\ u\ z$;
+  \item $M, w \models \varphi$,
+\end{enumerate}
+allora $M, v \models \varphi$.
+\end{lemma}
+
+\begin{proof}
+Per induzione sulla derivazione di $\mathrm{evalProg}\ M\ \alpha^{\star}\ w\ v$ in \leanidb{Relation.ReflTransGen}: il caso \leanid{refl} è l'ipotesi (3); il caso \leanid{tail} applica l'ipotesi induttiva al cammino fino a $u$ e poi l'ipotesi (2) all'ultimo passo $u \to z$.
+\end{proof}
+
+\begin{leanbox}[\leanid{pdlInduction_aux}]
+\label{lean:pdlind-aux}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamic}:
+\begin{lstlisting}
+lemma pdlInduction_aux {State AtomF AtomP : Type u}
+    (M : KripkeForcingModel State AtomF AtomP)
+    {α : ForcingProg AtomP} {φ : DynModalFormula AtomF AtomP}
+    {w v : State}
+    (hStar : evalProg M α.star w v)
+    (hInv : ∀ u : State, evalProg M α.star w u →
+      (Satisfies M u φ → ∀ z : State, evalProg M α u z → Satisfies M z φ))
+    (hwφ : Satisfies M w φ) :
+    Satisfies M v φ := by
+  induction hStar with
+  | refl =>
+    exact hwφ
+  | tail hPrevStep hLastStep ih =>
+    exact hInv _ hPrevStep ih _ hLastStep
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Correttezza di $\Delta\mathrm{ML\text{-}D}$]
+\label{thm:cap6-soundness}
+Per ogni modello $M$ e ogni formula $\varphi$,
+\[
+  \mathrm{Derivable}\ \varphi \;\Longrightarrow\; \mathrm{ValidOn}\ M\ \varphi .
+\]
+In Lean: \leanid{soundness}.
+\end{teorema}
+
+\begin{proof}
+Per induzione sulla derivazione $\mathrm{Derivable}\ \varphi$. Elenchiamo i casi.
+
+\begin{itemize}
+  \item \leanid{propTaut}: si applica il Lemma~\ref{lem:cap6-proptaut-sound}.
+  \item \leanid{mp}: dal fatto che $M, w \models \varphi \to \psi$ per ogni $w$ e che $M, w \models \varphi$ per ogni $w$ si conclude $M, w \models \psi$.
+  \item \leanid{boxK}: dati $w$, $M, w \models [\alpha](\varphi \to \psi)$ e $M, w \models [\alpha]\varphi$, per ogni $v$ con $\mathrm{evalProg}\ M\ \alpha\ w\ v$ si applica la prima ipotesi a $v$ e poi la seconda.
+  \item \leanid{necBox}: se $\varphi$ è valida, allora è vera in ogni $v$, dunque in ogni $v$ $\alpha$-raggiungibile da $w$.
+  \item \leanid{pdlComp}: si scompone la quantificazione su \leanid{Relation.Comp}: la direzione da $[\alpha ; \beta]\varphi$ a $[\alpha][\beta]\varphi$ usa il testimone della composizione, la conversa applica la quantificazione annidata.
+  \item \leanid{pdlChoice}: equivalenza tra ``per ogni $v$ con $R_\alpha \vee R_\beta$'' e ``per ogni $v$ con $R_\alpha$ e per ogni $v$ con $R_\beta$''.
+  \item \leanid{pdlUnfold}: la direzione da $[\alpha^{\star}]\varphi$ a $\varphi \wedge [\alpha][\alpha^{\star}]\varphi$ usa \leanid{ReflTransGen.refl} per il primo congiunto e \leanid{ReflTransGen.single} seguito da \leanid{ReflTransGen.trans} per il secondo; la conversa usa \leanid{ReflTransGen.cases_head} per spezzare il cammino in un passo iniziale e un cammino residuo.
+  \item \leanid{pdlInduction}: si applica il Lemma~\ref{lem:cap6-pdlind-aux} all'ipotesi di stella.
+  \item \leanid{necBoxAs}: se $\varphi$ è valida, è vera in ogni stato, dunque in ogni stato tipico.
+  \item \leanid{boxAsInvAtom}: dato $w$ con $M, w \models \Box_{\mathrm{as}}\varphi$, e dato $u$ tipico con un passo atomico $u \to z$ in $\mathrm{AtomP}$, l'invarianza \leanid{as_invariant_atom} dà che $z$ è tipico, e quindi $M, z \models \varphi$ per l'ipotesi.
+\end{itemize}
+Ciascun caso corrisponde esattamente a un costruttore di \leanid{Derivable}, elencato nel riquadro \textsf{Lean~4} del \S\ref{sec:cap6-calcolo}.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{soundness}]
+\label{lean:soundness}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamic}:
+\begin{lstlisting}
+theorem soundness {State AtomF AtomP : Type u}
+    (M : KripkeForcingModel State AtomF AtomP) {φ : DynModalFormula AtomF AtomP}
+    (h : Derivable φ) : ValidOn M φ := by
+  induction h with
+  | propTaut ht =>
+    exact propTautology_sound M ht
+  | mp _ _ ihImp ihPhi =>
+    intro w
+    exact ihImp w (ihPhi w)
+  | boxK α φ ψ =>
+    intro w hImp hPhi v hv
+    exact hImp v hv (hPhi v hv)
+  | necBox α _ ih =>
+    intro w _ hv
+    exact ih _
+  | pdlComp α β φ =>
+    intro w
+    unfold Satisfies
+    unfold evalProg
+    constructor
+    · rintro hSeq v hv u hu
+      exact hSeq u ⟨v, hv, hu⟩
+    · rintro hNested v ⟨u, hu, hv⟩
+      exact hNested u hu v hv
+  | pdlChoice α β φ =>
+    intro w
+    unfold Satisfies
+    unfold evalProg
+    constructor
+    · intro hBoth
+      constructor
+      · intro v hv
+        exact hBoth v (Or.inl hv)
+      · intro v hv
+        exact hBoth v (Or.inr hv)
+    · rintro ⟨hL, hR⟩ v hv
+      cases hv with
+      | inl hvα => exact hL v hvα
+      | inr hvβ => exact hR v hvβ
+  | pdlUnfold α φ =>
+    intro w
+    unfold Satisfies
+    unfold evalProg
+    constructor
+    · intro hStar
+      constructor
+      · exact hStar w Relation.ReflTransGen.refl
+      · intro u hu z hz
+        exact hStar z ((Relation.ReflTransGen.single hu).trans hz)
+    · rintro ⟨hwφ, hStep⟩ z hStarZ
+      rcases (Relation.ReflTransGen.cases_head hStarZ) with hEq | ⟨u, hu, hRest⟩
+      · subst hEq
+        exact hwφ
+      · exact hStep u hu z hRest
+  | pdlInduction α φ =>
+    intro w
+    unfold Satisfies
+    rintro ⟨hwφ, hStep⟩ z hStarZ
+    exact pdlInduction_aux M hStarZ hStep hwφ
+  | necBoxAs _ ih =>
+    intro w v _
+    exact ih v
+  | boxAsInvAtom p φ =>
+    intro w hBoxAs u hu z hz
+    exact hBoxAs z (M.as_invariant_atom hu hz)
+\end{lstlisting}
+Il teorema è incondizionato: non ha ipotesi residue. Ogni modello $M$ di \leanid{KripkeForcingModel} è un modello di $\Delta\mathrm{ML\text{-}D}$.
+\end{leanboxlong}
+
+\subsection{Correttezza della derivabilità da ipotesi}
+
+Il calcolo del \S\ref{sec:cap6-calcolo} deriva formule da nessuna ipotesi. Per la completezza canonica del \S\ref{sec:cap6-completezza} serve la versione relativa: la derivabilità da un insieme di ipotesi $\Gamma$.
+
+\begin{definizione}[Derivabilità da ipotesi]
+\label{def:cap6-derives}
+Per un insieme $\Gamma$ di formule, la relazione $\Gamma \vdash \varphi$ ($\leanid{Derives}\ \Gamma\ \varphi$) è la più piccola relazione chiusa per:
+\begin{itemize}
+  \item \textbf{ipotesi:} se $\varphi \in \Gamma$, allora $\Gamma \vdash \varphi$;
+  \item \textbf{assioma:} se $\vdash \varphi$, allora $\Gamma \vdash \varphi$;
+  \item \textbf{modus ponens:} da $\Gamma \vdash \varphi \to \psi$ e $\Gamma \vdash \varphi$ segue $\Gamma \vdash \psi$.
+\end{itemize}
+\end{definizione}
+
+\begin{teorema}[Correttezza della derivabilità da ipotesi]
+\label{thm:cap6-derives-sound}
+Siano $M$ un modello, $w$ uno stato, $\Gamma$ un insieme di formule tale che $M, w \models \psi$ per ogni $\psi \in \Gamma$. Allora, per ogni $\varphi$,
+\[
+  \mathrm{Derives}\ \Gamma\ \varphi \;\Longrightarrow\; M, w \models \varphi .
+\]
+In Lean: \leanid{derives_sound}.
+\end{teorema}
+
+\begin{proof}
+Per induzione sulla derivazione. Il caso \leanid{hyp} è l'ipotesi su $\Gamma$; il caso \leanid{axm} applica il teorema di correttezza \leanid{soundness} allo stato $w$; il caso \leanid{mp} applica l'ipotesi induttiva alle due premesse.
+\end{proof}
+
+\begin{leanbox}[\leanid{derives_sound}]
+\label{lean:derives-sound}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, sezione \leanid{CanonicalCompleteness}:
+\begin{lstlisting}
+theorem derives_sound {State AtomF AtomP : Type u}
+    (M : KripkeForcingModel State AtomF AtomP) {Γ : Set (DynModalFormula AtomF AtomP)}
+    {w : State} (hΓ : ∀ ψ : DynModalFormula AtomF AtomP, ψ ∈ Γ → Satisfies M w ψ)
+    {φ : DynModalFormula AtomF AtomP} (h : Derives Γ φ) : Satisfies M w φ := by
+  induction h with
+  | hyp hφ => exact hΓ _ hφ
+  | axm hd => exact soundness M hd w
+  | mp _ _ ihImp ihPhi => exact ihImp ihPhi
+\end{lstlisting}
+\end{leanbox}
+
+\begin{corollario}[Correttezza sul frame del forcing]
+\label{cor:cap6-transzf-soundness}
+Per ogni ordinale $\alpha$, ogni coppia di tipi $\mathrm{AtomF}, \mathrm{AtomP}$, ogni valutazione $\mathrm{val}$ e ogni formula $\varphi$,
+\[
+  \mathrm{Derivable}\ \varphi \;\Longrightarrow\;
+  \mathrm{ValidOn}\ (\mathrm{transZFKripke}\ \alpha\ \mathrm{AtomF}\ \mathrm{AtomP}\ \mathrm{val})\ \varphi .
+\]
+In Lean: \leanid{transZF_soundness}.
+\end{corollario}
+
+\begin{proof}
+È l'istanziazione del Teorema~\ref{thm:cap6-soundness} al modello \leanid{transZFKripke}, che è un \leanid{KripkeForcingModel} per la Proposizione~\ref{prop:cap6-transzf-modello}. È il contenuto del Teorema~\ref{thm:cap5-transzf-soundness} del Capitolo~5.
+\end{proof}
+
+\begin{intuizione}[Perché la correttezza è incondizionata]
+Il teorema \leanid{soundness} non ha ipotesi oltre al modello: non assume la finitezza degli stati, né la decidibilità delle relazioni, né che il modello sia il frame del forcing. È una proprietà puramente sintattica della definizione di \leanid{Satisfies}: le clausole semantiche sono state scritte in modo da rendere validi tutti gli assiomi. Il prezzo di questa generalità è che la correttezza da sola non dice nulla sulla \emph{completezza}: un calcolo corretto può essere anche molto debole. Per questo il \S\ref{sec:cap6-completezza} si occupa della direzione opposta.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Completezza canonica}
+\label{sec:cap6-completezza}
+
+\begin{intuizione}[La direzione difficile]
+La correttezza del \S\ref{sec:cap6-correttezza} dice che $\mathrm{Derivable}\ \varphi \Rightarrow \mathrm{ValidOn}\ M\ \varphi$. La \emph{completezza} dice la conversa: se $\varphi$ è valida in tutti i modelli, allora $\varphi$ è derivabile. È la direzione difficile, perché occorre costruire un modello a partire dalla sintassi: il \emph{modello canonico}, i cui stati sono gli insiemi massimali consistenti di formule. Il progetto Lean~4 non dimostra la completezza in modo incondizionato: la riduce a due ipotesi residue, il lemma di verità sul modello canonico e la completezza degli insiemi massimali consistenti. In questo capitolo presentiamo la riduzione e le definizioni che la rendono possibile.
+\end{intuizione}
+
+Il metodo canonico ha una struttura fissa, che risale a Henkin e Lindenbaum e che nel caso modale si deve alla tradizione di Segerberg \cite{Segerberg1982} e di Kozen e Parikh \cite{KozenParikh1981}. Si sceglie un insieme finito di formule rilevanti (la \emph{chiusura} di Fischer--Ladner); si considerano gli insiemi massimali consistenti relativi a quella chiusura; si costruisce su di essi un modello in cui l'appartenenza di una formula a un insieme coincide con la sua soddisfazione. Il teorema di completezza è allora un corollario del lemma di verità.
+
+\subsection{La chiusura sintattica}
+
+\begin{definizione}[Insieme di chiusura]
+\label{def:cap6-closureset}
+Un \emph{insieme di chiusura} su $\mathrm{AtomF}$ e $\mathrm{AtomP}$ è una struttura con un insieme $\mathrm{carrier}$ di formule, chiuso per le sottoformule di implicazione, per la formula interna a un operatore di programma e per la formula interna a $\Box_{\mathrm{as}}$:
+\[
+\begin{aligned}
+  (\varphi \to \psi) \in C &\;\Longrightarrow\; \varphi \in C \wedge \psi \in C,\\
+  [\alpha]\varphi \in C &\;\Longrightarrow\; \varphi \in C,\\
+  \Box_{\mathrm{as}}\varphi \in C &\;\Longrightarrow\; \varphi \in C.
+\end{aligned}
+\]
+In Lean: \leanid{ClosureSet}.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{ClosureSet}]
+\label{lean:closureset}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, sezione \leanid{CanonicalCompleteness}:
+\begin{lstlisting}
+structure ClosureSet (AtomF AtomP : Type u) where
+  carrier : Set (DynModalFormula AtomF AtomP)
+  closed_imp : ∀ {φ ψ : DynModalFormula AtomF AtomP},
+    (φ ⇒ ψ) ∈ carrier → φ ∈ carrier ∧ ψ ∈ carrier
+  closed_boxProg : ∀ {α : ForcingProg AtomP} {φ : DynModalFormula AtomF AtomP},
+    DynModalFormula.boxProg α φ ∈ carrier → φ ∈ carrier
+  closed_boxAs : ∀ {φ : DynModalFormula AtomF AtomP},
+    DynModalFormula.boxAs φ ∈ carrier → φ ∈ carrier
+\end{lstlisting}
+Le tre clausole di chiusura sono esattamente quelle che servono per far funzionare l'induzione sulla complessità delle formule nel lemma di verità: per trattare $\varphi \to \psi$ si devono poter trattare separatamente $\varphi$ e $\psi$; per trattare $[\alpha]\varphi$ e $\Box_{\mathrm{as}}\varphi$ si deve poter trattare $\varphi$.
+\end{leanboxlong}
+
+\begin{definizione}[Consistenza sintattica]
+\label{def:cap6-consistent}
+Un insieme $\Gamma$ di formule è \emph{sintatticamente consistente} se non deriva $\bot$:
+\[
+  \mathrm{SyntacticallyConsistent}\ \Gamma \;:\Longleftrightarrow\; \neg\, (\Gamma \vdash \bot).
+\]
+In Lean: \leanid{SyntacticallyConsistent}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{SyntacticallyConsistent}]
+\label{lean:syntacticallyconsistent}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, sezione \leanid{CanonicalCompleteness}:
+\begin{lstlisting}
+def SyntacticallyConsistent (Γ : Set (DynModalFormula AtomF AtomP)) : Prop :=
+  ¬ Derives Γ .bot
+\end{lstlisting}
+\end{leanbox}
+
+\begin{lemma}[Consistenza e assenza di contraddizioni]
+\label{lem:cap6-not-bot}
+Se $\Gamma$ è sintatticamente consistente, $\varphi \in \Gamma$ e $(\varphi \to \bot) \in \Gamma$, allora $\bot$.
+\end{lemma}
+
+\begin{proof}
+Per \leanid{Derives.hyp} si ha $\Gamma \vdash \varphi$ e $\Gamma \vdash \varphi \to \bot$; per \leanid{Derives.mp} si ottiene $\Gamma \vdash \bot$, contro la consistenza.
+\end{proof}
+
+\begin{leanbox}[\leanid{not_mem_bot_imp_of_consistent}]
+\label{lean:not-bot}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, sezione \leanid{CanonicalCompleteness}:
+\begin{lstlisting}
+theorem not_mem_bot_imp_of_consistent {Γ : Set (DynModalFormula AtomF AtomP)}
+    (h : SyntacticallyConsistent Γ) {φ : DynModalFormula AtomF AtomP}
+    (hφ : φ ∈ Γ) (himp : (φ ⇒ .bot) ∈ Γ) : False :=
+  h (Derives.mp (Derives.hyp himp) (Derives.hyp hφ))
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{Gli insiemi massimali consistenti}
+
+\begin{definizione}[Insieme massimale consistente]
+\label{def:cap6-mcs}
+Un insieme $\Gamma$ è \emph{massimale consistente in $C$} se:
+\begin{enumerate}
+  \item $\Gamma \subseteq C.\mathrm{carrier}$;
+  \item $\Gamma$ è sintatticamente consistente;
+  \item per ogni $\Delta \subseteq C.\mathrm{carrier}$ sintatticamente consistente, se $\Gamma \subseteq \Delta$ allora $\Delta \subseteq \Gamma$.
+\end{enumerate}
+In Lean: $\leanid{MaximalConsistentIn}\ C\ \Gamma$.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{MaximalConsistentIn}]
+\label{lean:mcs}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, sezione \leanid{CanonicalCompleteness}:
+\begin{lstlisting}
+structure MaximalConsistentIn (C : ClosureSet AtomF AtomP)
+    (Γ : Set (DynModalFormula AtomF AtomP)) : Prop where
+  subset_closure : Γ ⊆ C.carrier
+  consistent : SyntacticallyConsistent Γ
+  maximal : ∀ Δ : Set (DynModalFormula AtomF AtomP),
+    Δ ⊆ C.carrier → SyntacticallyConsistent Δ → Γ ⊆ Δ → Δ ⊆ Γ
+\end{lstlisting}
+La clausola \leanid{maximal} è formulata in modo relativo alla chiusura $C$: non dice che $\Gamma$ è massimale tra tutti gli insiemi consistenti, ma solo tra quelli contenuti in $C.\mathrm{carrier}$. È la forma utile per il lemma di verità, perché le formule che interessano sono tutte in $C.\mathrm{carrier}$.
+\end{leanboxlong}
+
+\subsection{Il modello canonico}
+
+\begin{definizione}[Modello canonico]
+\label{def:cap6-canonical}
+Siano $C$ un insieme di chiusura, $\mathrm{asTyp}$ un predicato sugli insiemi massimali consistenti in $C$ e
+\[
+  \mathrm{asTypInv} : \forall \{p\}\ \{\Gamma_1, \Gamma_2\},\
+    \mathrm{asTyp}\ \Gamma_1 \to
+    (\forall \varphi,\ [p]\varphi \in \Gamma_1 \to \varphi \in \Gamma_2) \to
+    \mathrm{asTyp}\ \Gamma_2
+\]
+una ipotesi di invarianza. Il \emph{modello canonico} di $C$, $\mathrm{asTyp}$, $\mathrm{asTypInv}$ ha per stati gli insiemi massimali consistenti in $C$ (come sottotipo di $\mathrm{Set}$) e:
+\[
+\begin{aligned}
+  \mathrm{relAtom}\ p\ \Gamma_1\ \Gamma_2 &\;:\Longleftrightarrow\; \forall \varphi,\ [p]\varphi \in \Gamma_1 \to \varphi \in \Gamma_2,\\
+  \mathrm{satAtom}\ a\ \Gamma &\;:\Longleftrightarrow\; a \in \Gamma,\\
+  \mathrm{asTypical}\ \Gamma &\;:\Longleftrightarrow\; \mathrm{asTyp}\ \Gamma .
+\end{aligned}
+\]
+In Lean: \leanid{canonicalModel}.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{canonicalModel}]
+\label{lean:canonical}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, sezione \leanid{CanonicalCompleteness}:
+\begin{lstlisting}
+def canonicalModel (C : ClosureSet AtomF AtomP)
+    (asTyp : {Γ : Set (DynModalFormula AtomF AtomP)} → MaximalConsistentIn C Γ → Prop)
+    (asTypInv : ∀ {p : AtomP}
+      {Γ₁ Γ₂ : {Γ : Set (DynModalFormula AtomF AtomP) // MaximalConsistentIn C Γ}},
+      asTyp Γ₁.2 → (∀ φ, DynModalFormula.boxProg (.atom p) φ ∈ Γ₁.1 → φ ∈ Γ₂.1) →
+      asTyp Γ₂.2) :
+    KripkeForcingModel {Γ : Set (DynModalFormula AtomF AtomP) // MaximalConsistentIn C Γ}
+      AtomF AtomP where
+  relAtom := fun p Γ₁ Γ₂ =>
+    ∀ φ : DynModalFormula AtomF AtomP,
+      DynModalFormula.boxProg (.atom p) φ ∈ Γ₁.1 → φ ∈ Γ₂.1
+  satAtom := fun a Γ =>
+    DynModalFormula.atom a ∈ Γ.1
+  asTypical := fun Γ => asTyp Γ.2
+  as_invariant_atom := by
+    intro p Γ₁ Γ₂ hTyp hRel
+    exact asTypInv hTyp hRel
+\end{lstlisting}
+La definizione è totale: il campo \leanid{as_invariant_atom} si dimostra applicando l'ipotesi \leanid{asTypInv} all'ipotesi di tipicità e alla relazione atomica. Il modello canonico è dunque un \leanid{KripkeForcingModel} a tutti gli effetti.
+\end{leanboxlong}
+
+\begin{teorema}[Riduzione della completezza al lemma di verità]
+\label{thm:cap6-completezza}
+Siano $C$ un insieme di chiusura, $\mathrm{asTyp}$ e $\mathrm{asTypInv}$ come nella Definizione~\ref{def:cap6-canonical}. Supponiamo che valgano due ipotesi:
+\begin{enumerate}
+  \item \textbf{lemma di verità canonico} (\leanid{hTruth}): per ogni formula $\varphi$ e ogni insieme massimale consistente $\Gamma$,
+  \[
+    \mathrm{Satisfies}\ (\mathrm{canonicalModel}\ C\ \mathrm{asTyp}\ \mathrm{asTypInv})\ \Gamma\ \varphi
+    \;\longleftrightarrow\; \varphi \in \Gamma;
+  \]
+  \item \textbf{completezza dei massimali consistenti} (\leanid{hCompleteMCS}): per ogni $\varphi \in C.\mathrm{carrier}$, se $\varphi \in \Gamma$ per ogni $\Gamma$ massimale consistente in $C$, allora $\vdash \varphi$.
+\end{enumerate}
+Allora, per ogni $\varphi \in C.\mathrm{carrier}$,
+\[
+  \mathrm{ValidOn}\ (\mathrm{canonicalModel}\ C\ \mathrm{asTyp}\ \mathrm{asTypInv})\ \varphi
+  \;\Longrightarrow\; \mathrm{Derivable}\ \varphi .
+\]
+In Lean: \leanid{completeness_from_canonical_truthLemma}.
+\end{teorema}
+
+\begin{proof}
+Sia $\varphi \in C.\mathrm{carrier}$ e sia $\mathrm{ValidOn}\ (\mathrm{canonicalModel}\ C\ \mathrm{asTyp}\ \mathrm{asTypInv})\ \varphi$. Per l'ipotesi (2) basta mostrare che $\varphi \in \Gamma$ per ogni insieme massimale consistente $\Gamma$. Fissato $\Gamma$, la validità dà $\mathrm{Satisfies}\ (\mathrm{canonicalModel}\ C\ \mathrm{asTyp}\ \mathrm{asTypInv})\ \Gamma\ \varphi$; per l'ipotesi (1), nella direzione ``soddisfazione implica appartenenza'', si conclude $\varphi \in \Gamma$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{completeness_from_canonical_truthLemma}]
+\label{lean:completeness}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, sezione \leanid{CanonicalCompleteness}:
+\begin{lstlisting}
+theorem completeness_from_canonical_truthLemma
+    (C : ClosureSet AtomF AtomP)
+    (asTyp : {Γ : Set (DynModalFormula AtomF AtomP)} → MaximalConsistentIn C Γ → Prop)
+    (asTypInv : ∀ {p : AtomP}
+      {Γ₁ Γ₂ : {Γ : Set (DynModalFormula AtomF AtomP) // MaximalConsistentIn C Γ}},
+      asTyp Γ₁.2 → (∀ φ, DynModalFormula.boxProg (.atom p) φ ∈ Γ₁.1 → φ ∈ Γ₂.1) →
+      asTyp Γ₂.2)
+    (hTruth : ∀ (φ : DynModalFormula AtomF AtomP)
+      (Γ : {Γ : Set (DynModalFormula AtomF AtomP) // MaximalConsistentIn C Γ}),
+      Satisfies (canonicalModel C asTyp asTypInv) Γ φ ↔ φ ∈ Γ.1)
+    (hCompleteMCS : ∀ φ : DynModalFormula AtomF AtomP, φ ∈ C.carrier →
+      (∀ Γ : {Γ : Set (DynModalFormula AtomF AtomP) // MaximalConsistentIn C Γ},
+        φ ∈ Γ.1) → Derivable φ)
+    {φ : DynModalFormula AtomF AtomP} (hφC : φ ∈ C.carrier)
+    (hValidCanon : ValidOn (canonicalModel C asTyp asTypInv) φ) :
+    Derivable φ := by
+  apply hCompleteMCS φ hφC
+  intro Γ
+  exact (hTruth φ Γ).mp (hValidCanon Γ)
+\end{lstlisting}
+\end{leanboxlong}
+
+\subsection{Le due ipotesi residue}
+
+Il teorema \leanid{completeness_from_canonical_truthLemma} è una riduzione, non una dimostrazione di completezza. Le due ipotesi \leanid{hTruth} e \leanid{hCompleteMCS} compaiono nel tipo del teorema come parametri, non come risultati.
+
+\medskip\noindent\textbf{Aggiornamento.} Questa riduzione è completata nel caso finito dal modulo autonomo \leanfile{Standalone/PDLFiniteCompleteness.lean}: la chiusura di Fischer--Ladner, l'estensione di Lindenbaum e il lemma di verità canonico vi sono dimostrati (\leanid{flClosure_complete}, \leanid{canonical_truth_lemma}), e il \S\ref{sec:cap6-fl} e l'Appendice~\ref{sec:app2-standalone-pdl} presentano il risultato. La riduzione qui sopra resta la formulazione del modulo \leanfile{DLModalDynamic.lean}.
+
+\begin{itemize}
+  \item \textbf{Il lemma di verità canonico} (\leanid{hTruth}). Nella dimostrazione classica si prova per induzione sulla struttura di $\varphi$: il caso atomico è la definizione di \leanid{satAtom}; il caso dell'implicazione usa la massimalità; il caso $[\alpha]\varphi$ usa la definizione di \leanid{relAtom} per gli atomi e la chiusura per i programmi composti; il caso $\Box_{\mathrm{as}}\varphi$ usa la definizione di \leanid{asTypical}. Nel progetto Lean~4 questa induzione non è formalizzata: è assunta come ipotesi.
+  \item \textbf{La completezza dei massimali consistenti} (\leanid{hCompleteMCS}). È il lemma di Lindenbaum: ogni insieme consistente si estende a un insieme massimale consistente. La dimostrazione classica enumera le formule di $C.\mathrm{carrier}$ e aggiunge una formula alla volta, mantenendo la consistenza; la finitezza di $C.\mathrm{carrier}$ rende l'enumerazione finita. Nel progetto Lean~4 anche questa costruzione è assunta come ipotesi.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Osservazione (Un nome sbagliato che circola).}\label{oss:cap6-completeness-reduction}
+In alcune bozze e nell'indice del volume la completezza modale compare con il nome \leanid{completeness_reduction}. Quel nome \emph{non esiste} nel modulo \leanfile{DeltaLog/DLModalDynamic.lean}: la dichiarazione reale è \leanid{completeness_from_canonical_truthLemma}. La parola ``riduzione'' descrive bene il contenuto del teorema, ma il nome da citare è quello vero.
+
+\medskip
+\noindent\textbf{Osservazione (Che cosa manca per una completezza incondizionata).}\label{oss:cap6-manca}
+Per chiudere la completezza in modo incondizionato occorrerebbe: (i) definire la chiusura di Fischer--Ladner per una formula data e dimostrarne la finitezza; (ii) dimostrare il lemma di Lindenbaum per insiemi massimali consistenti in $C$; (iii) dimostrare il lemma di verità per induzione sulla complessità delle formule, con i casi $\Box_{\mathrm{as}}$ e $[\alpha]$ per i programmi composti. Nessuno dei tre passi è oggi nel progetto. La riduzione del Teorema~\ref{thm:cap6-completezza} isola esattamente ciò che manca: la parte sintattica e la parte semantica sono già dimostrate, resta il ponte tra esse.
+
+% ------------------------------------------------------------
+\section{La lettura modale dell'ipotesi del continuo}
+\label{sec:cap6-ch}
+
+\begin{intuizione}[Due atomi di programma, due atomi enunciativi]
+Il linguaggio del \S\ref{sec:cap6-prog} è parametrico in due tipi di atomi. Per leggere l'ipotesi del continuo basta scegliere i due tipi minimi: come atomi di programma, i due forzings che il Capitolo~5 ha studiato, cioè Cohen e il collasso di Lévy; come atomi enunciativi, le due proposizioni $CH$ e $\neg CH$. Il namespace \leanid{DeltaModalDynamic.CHModal} raccoglie queste scelte e i teoremi che ne seguono.
+\end{intuizione}
+
+\begin{definizione}[Il linguaggio modale di $CH$]
+\label{def:cap6-chmodal}
+Si pongono
+\[
+  \mathrm{ForcingAtom} := \{\mathrm{cohen}, \mathrm{collapse}\}, \qquad
+  \mathrm{CHModalAtom} := \{\mathrm{ch}, \mathrm{notCh}\},
+\]
+e si abbreviano
+\[
+\begin{gathered}
+  \mathrm{CHProg} := \mathrm{ForcingProg}\ \mathrm{ForcingAtom},\\
+  \mathrm{CHFormula} := \mathrm{DynModalFormula}\ \mathrm{CHModalAtom}\ \mathrm{ForcingAtom}.
+\end{gathered}
+\]
+I programmi atomici sono
+\[
+  \mathrm{progCohen} := \mathrm{atom}\ \mathrm{cohen}, \qquad
+  \mathrm{progCollapse} := \mathrm{atom}\ \mathrm{collapse},
+\]
+e le formule atomiche
+\[
+  \mathrm{formCH} := \mathrm{atom}\ \mathrm{ch}, \qquad
+  \mathrm{formNotCH} := \mathrm{atom}\ \mathrm{notCh}.
+\]
+Infine, per un programma $\alpha$ e una formula $\varphi$,
+\[
+  \langle\alpha\rangle\varphi \;:=\; \neg[\alpha]\neg\varphi,
+\]
+che in Lean è $\leanid{diamondProg}\ \alpha\ \varphi$.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{ForcingAtom}, \leanid{CHModalAtom}, \leanid{diamondProg}]
+\label{lean:chmodal}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamic.CHModal}:
+\begin{lstlisting}
+public inductive ForcingAtom : Type u where
+  | cohen : ForcingAtom
+  | collapse : ForcingAtom
+  deriving DecidableEq, Repr
+
+public inductive CHModalAtom : Type u where
+  | ch : CHModalAtom
+  | notCh : CHModalAtom
+  deriving DecidableEq, Repr
+
+public abbrev CHProg := ForcingProg ForcingAtom.{u}
+public abbrev CHFormula := DynModalFormula CHModalAtom.{u} ForcingAtom.{u}
+
+public def progCohen : CHProg := ForcingProg.atom ForcingAtom.cohen
+public def progCollapse : CHProg := ForcingProg.atom ForcingAtom.collapse
+
+public def formCH : CHFormula := DynModalFormula.atom CHModalAtom.ch
+public def formNotCH : CHFormula := DynModalFormula.atom CHModalAtom.notCh
+
+def diamondProg (α : CHProg) (φ : CHFormula) : CHFormula :=
+  DynModalFormula.neg (DynModalFormula.boxProg α (DynModalFormula.neg φ))
+\end{lstlisting}
+I due tipi di atomi sono tipi induttivi minimi, con due soli costruttori ciascuno. Le abbreviazioni \leanid{CHProg} e \leanid{CHFormula} fissano i parametri del linguaggio; \leanid{diamondProg} traduce la possibilità dinamica $\langle\alpha\rangle\varphi$.
+\end{leanboxlong}
+
+\begin{proposizione}[Semantica della possibilità dinamica]
+\label{prop:cap6-diamond}
+Per ogni modello $M$, stato $w$, programma $\alpha$ e formula $\varphi$,
+\[
+  M, w \models \langle\alpha\rangle\varphi
+  \;\longleftrightarrow\;
+  \exists v,\ \mathrm{evalProg}\ M\ \alpha\ w\ v \wedge M, v \models \varphi .
+\]
+\end{proposizione}
+
+\begin{proof}
+Per definizione $\langle\alpha\rangle\varphi$ è $\neg[\alpha]\neg\varphi$. Svolgendo la Definizione~\ref{def:cap6-satisfies},
+\[
+  M, w \models \neg[\alpha]\neg\varphi
+  \iff \neg\bigl(\forall v,\ \mathrm{evalProg}\ M\ \alpha\ w\ v \to \neg (M, v \models \varphi)\bigr).
+\]
+Per la classicità della logica, $\neg\forall v\,(A(v) \to \neg B(v))$ equivale a $\exists v\,(A(v) \wedge B(v))$. Si conclude.
+\end{proof}
+
+\subsection{La fragilità di \texorpdfstring{$CH$}{CH} in forma modale}
+
+\begin{teorema}[Fragilità asintotica di $CH$]
+\label{thm:cap6-boxas-diamond}
+Sia $M$ un modello sul linguaggio di $CH$. Se ogni stato asintoticamente tipico $v$ ammette un successore in \leanid{progCohen.star} in cui vale \leanid{formNotCH},
+\[
+  \forall v,\ M.\mathrm{asTypical}\ v \to
+    \exists u,\ \mathrm{evalProg}\ M\ \mathrm{progCohen}^{\star}\ v\ u \wedge M, u \models \mathrm{formNotCH},
+\]
+allora
+\[
+  \mathrm{ValidOn}\ M\ \bigl(\Box_{\mathrm{as}} \langle \mathrm{progCohen}^{\star}\rangle \mathrm{formNotCH}\bigr).
+\]
+In Lean: \leanid{boxAs_diamond_cohenStar_notCH_of_reach}.
+\end{teorema}
+
+\begin{proof}
+Sia $w$ uno stato e sia $v$ uno stato tipico. Per l'ipotesi esiste $u$ con $\mathrm{evalProg}\ M\ \mathrm{progCohen}^{\star}\ v\ u$ e $M, u \models \mathrm{formNotCH}$. Per la Proposizione~\ref{prop:cap6-diamond}, $M, v \models \langle\mathrm{progCohen}^{\star}\rangle\mathrm{formNotCH}$. Poiché $v$ è tipico e ciò vale per ogni $v$ tipico, $M, w \models \Box_{\mathrm{as}}\langle\mathrm{progCohen}^{\star}\rangle\mathrm{formNotCH}$.
+\end{proof}
+
+\begin{teorema}[Raggiungibilità locale di $CH$]
+\label{thm:cap6-diamond-collapse}
+Sia $M$ un modello sul linguaggio di $CH$. Se da $w$ si raggiunge $u$ in \leanid{progCollapse.star} e in $u$ vale \leanid{formCH}, allora
+\[
+  M, w \models \langle\mathrm{progCollapse}^{\star}\rangle \mathrm{formCH}.
+\]
+In Lean: \leanid{diamond_collapseStar_ch_of_reachable}.
+\end{teorema}
+
+\begin{proof}
+È la Proposizione~\ref{prop:cap6-diamond} applicata al programma $\mathrm{progCollapse}^{\star}$ e alla formula $\mathrm{formCH}$, con testimone $u$.
+\end{proof}
+
+\begin{teorema}[Non-necessità asintotica di $CH$]
+\label{thm:cap6-not-boxas-ch}
+Sia $M$ un modello sul linguaggio di $CH$. Se esiste uno stato asintoticamente tipico $v_0$ in cui $CH$ non vale, allora per ogni stato $w$
+\[
+  \neg\, (M, w \models \Box_{\mathrm{as}} \mathrm{formCH}).
+\]
+In Lean: \leanid{not_boxAs_ch_of_typical_counterexample}.
+\end{teorema}
+
+\begin{proof}
+Se $M, w \models \Box_{\mathrm{as}}\mathrm{formCH}$, applicando la clausola di $\Box_{\mathrm{as}}$ allo stato tipico $v_0$ si ottiene $M, v_0 \models \mathrm{formCH}$, contro l'ipotesi.
+\end{proof}
+
+\begin{teorema}[Le tre letture modali di $CH$]
+\label{thm:cap6-ch-conj}
+Sia $M$ un modello sul linguaggio di $CH$, siano $w, u, v_0$ stati e supponiamo che:
+\begin{enumerate}
+  \item $v_0$ è asintoticamente tipico e $M, v_0 \not\models \mathrm{formCH}$;
+  \item per ogni $v$ tipico esiste $z$ con $\mathrm{evalProg}\ M\ \mathrm{progCohen}^{\star}\ v\ z$ e $M, z \models \mathrm{formNotCH}$;
+  \item $\mathrm{evalProg}\ M\ \mathrm{progCollapse}^{\star}\ w\ u$ e $M, u \models \mathrm{formCH}$.
+\end{enumerate}
+Allora
+\[
+\begin{gathered}
+  M, w \models \Box_{\mathrm{as}}\langle\mathrm{progCohen}^{\star}\rangle\mathrm{formNotCH}
+  \;\wedge\; M, w \models \langle\mathrm{progCollapse}^{\star}\rangle\mathrm{formCH}\\
+  \wedge\; \neg\,(M, w \models \Box_{\mathrm{as}}\mathrm{formCH}).
+\end{gathered}
+\]
+In Lean: \leanid{ch_fragility_reach_conj}.
+\end{teorema}
+
+\begin{proof}
+I tre congiunti sono rispettivamente il Teorema~\ref{thm:cap6-boxas-diamond}, il Teorema~\ref{thm:cap6-diamond-collapse} e il Teorema~\ref{thm:cap6-not-boxas-ch}, applicati alle ipotesi (1)--(3).
+\end{proof}
+
+\begin{leanboxlong}[\leanid{ch_fragility_reach_conj}]
+\label{lean:ch-conj}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamic.CHModal}:
+\begin{lstlisting}
+theorem ch_fragility_reach_conj
+    {State : Type u} (M : KripkeForcingModel State CHModalAtom.{u} ForcingAtom.{u})
+    {w u v₀ : State} (hv₀ : M.asTypical v₀)
+    (hReachCohen : ∀ v : State, M.asTypical v →
+      ∃ z : State, evalProg M progCohen.star v z ∧ Satisfies M z formNotCH)
+    (huCollapse : evalProg M progCollapse.star w u)
+    (huCH : Satisfies M u formCH)
+    (hNotCHv₀ : ¬ Satisfies M v₀ formCH) :
+    Satisfies M w (DynModalFormula.boxAs (diamondProg progCohen.star formNotCH)) ∧
+      Satisfies M w (diamondProg progCollapse.star formCH) ∧
+      ¬ Satisfies M w (DynModalFormula.boxAs formCH) := by
+  refine ⟨boxAs_diamond_cohenStar_notCH_of_reach M hReachCohen w,
+    diamond_collapseStar_ch_of_reachable M huCollapse huCH,
+    not_boxAs_ch_of_typical_counterexample M hv₀ hNotCHv₀ w⟩
+\end{lstlisting}
+\end{leanboxlong}
+
+\subsection{Che cosa dice davvero il teorema}
+
+I tre teoremi del \S\ref{sec:cap6-ch} sono \emph{schemi su un modello arbitrario}: leggono le tre proprietà di $CH$ che il Capitolo~5 ha discusso in termini di forcing, ma le prendono come ipotesi di raggiungibilità sul modello. Il teorema \leanid{ch_fragility_reach_conj} non afferma che, nel frame del forcing, esista davvero un modello in cui valgono le ipotesi (1)--(3): afferma che \emph{se} esse valgono, allora valgono le tre conclusioni modali.
+
+Il contenuto matematico che collega le ipotesi ai fatti di forcing è distribuito in tre luoghi del Capitolo~5: la fragilità asintotica di $CH$ è il teorema \leanidb{transZF_ch_deltaFalse_of_lt_kappa} (\S\ref{sec:cap5-ccanon}); la raggiungibilità di $CH$ tramite collasso è il teorema \leanidb{levy_collapse_refutes_ch_internal} (\S\ref{sec:cap5-levy}); l'assenza di necessità asintotica è la lettura della $\Delta$-falsità come frequenza $0$. Il presente capitolo dà a quei fatti la loro veste modale: $\Box_{\mathrm{as}}\langle\mathrm{progCohen}^{\star}\rangle\neg CH$ è la fragilità; $\langle\mathrm{progCollapse}^{\star}\rangle CH$ è la raggiungibilità locale; $\neg\Box_{\mathrm{as}} CH$ è la non-necessità.
+
+% ------------------------------------------------------------
+\section{Completezza ergodica}
+\label{sec:cap6-ergodica}
+
+\begin{intuizione}[La tipicità come quasi-certezza]
+Nel Volume~I la verità quasi ovunque di un enunciato lungo una traiettoria era espressa da una frequenza limite $1$ o da una misura $1$. Nel linguaggio di questo capitolo la stessa idea è affidata all'operatore $\Box_{\mathrm{as}}$: $M, w \models \Box_{\mathrm{as}}\varphi$ significa che $\varphi$ vale in tutti gli stati tipici. Se gli stati tipici sono quelli che appartengono a un insieme di misura $1$, allora $\Box_{\mathrm{as}}\varphi$ è la versione modale del ``quasi ovunque''. Il teorema di completezza ergodica dice che, per un insieme $A$ che soddisfa la legge $0$--$1$, esiste una formula $\Box_{\mathrm{as}}\psi$ il cui insieme di soddisfazione coincide con $A$ a meno di un insieme di misura nulla.
+\end{intuizione}
+
+\subsection{L'insieme di soddisfazione di \texorpdfstring{$\Box_{\mathrm{as}}\psi$}{Box-as psi}}
+
+\begin{definizione}[Insieme di soddisfazione]
+\label{def:cap6-boxasset}
+Per un modello $M$ e una formula $\psi$, si pone
+\[
+  \mathrm{boxAsSet}\ M\ \psi := \{\, w : \mathrm{State} \mid M, w \models \Box_{\mathrm{as}}\psi \,\}.
+\]
+In Lean: \leanid{boxAsSet}, definito sia nel namespace \leanid{DeltaModalDynamic} (sezione \leanid{ErgodicCompleteness}) sia nel namespace \leanid{DeltaModalDynamicErgodic}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{boxAsSet}]
+\label{lean:boxasset}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamicErgodic}:
+\begin{lstlisting}
+def boxAsSet (M : KripkeForcingModel State AtomF AtomP)
+    (ψ : DynModalFormula AtomF AtomP) : Set State :=
+  {w : State | Satisfies M w (.boxAs ψ)}
+\end{lstlisting}
+La stessa definizione compare, con lo stesso nome, nella sezione \leanid{ErgodicCompleteness} del namespace \leanid{DeltaModalDynamic}: i due nomi sono distinti perché i namespace sono distinti.
+\end{leanbox}
+
+\begin{lemma}[$\Box_{\mathrm{as}}\bot$ non è mai soddisfatto]
+\label{lem:cap6-not-boxas-bot}
+Se $M$ ha almeno uno stato asintoticamente tipico $v_0$, allora per ogni stato $w$
+\[
+  \neg\,(M, w \models \Box_{\mathrm{as}}\bot).
+\]
+In Lean: \leanid{not_satisfies_boxAs_bot}.
+\end{lemma}
+
+\begin{proof}
+Se $M, w \models \Box_{\mathrm{as}}\bot$, applicando la clausola allo stato tipico $v_0$ si ottiene $M, v_0 \models \bot$, che è falso.
+\end{proof}
+
+\begin{leanbox}[\leanid{not_satisfies_boxAs_bot}]
+\label{lean:not-boxas-bot}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamicErgodic}:
+\begin{lstlisting}
+lemma not_satisfies_boxAs_bot (M : KripkeForcingModel State AtomF AtomP)
+    {v₀ : State} (hv₀ : M.asTypical v₀) (w : State) :
+    ¬ Satisfies M w (.boxAs DynModalFormula.bot) := by
+  intro hBox
+  exact hBox v₀ hv₀
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{La legge \texorpdfstring{$0$--$1$}{0-1} e la differenza simmetrica}
+
+\begin{teorema}[Completezza del linguaggio invariante]
+\label{thm:cap6-ergodic}
+Sia $M$ un modello su uno spazio di probabilità $(\mathrm{State}, \mu)$ con almeno uno stato tipico $v_0$. Sia $A$ un insieme misurabile tale che
+\[
+  \mu(A) = 0 \;\vee\; \mu(A) = 1.
+\]
+Allora esiste una formula $\psi$ (in particolare $\psi = \bot$ oppure $\psi = \top$) con
+\[
+  \mu\bigl(A \mathbin{\triangle} \mathrm{boxAsSet}\ M\ \psi\bigr) = 0,
+\]
+dove $\triangle$ è la differenza simmetrica. In Lean: \leanid{ergodic_invariant_language_completeness}.
+\end{teorema}
+
+\begin{proof}
+Due casi.
+\begin{itemize}
+  \item Se $\mu(A) = 0$, si prende $\psi = \bot$. Per il Lemma~\ref{lem:cap6-not-boxas-bot}, $\mathrm{boxAsSet}\ M\ \bot = \emptyset$; dunque $A \triangle \emptyset = A$ ha misura $0$.
+  \item Se $\mu(A) = 1$, si prende $\psi = \top$. Poiché $\mathrm{Satisfies}\ M\ w\ \top$ per ogni $w$, si ha $\mathrm{boxAsSet}\ M\ \top = \mathrm{State}$; dunque $A \triangle \mathrm{State} = A^{c}$ ha misura $1 - \mu(A) = 0$ per la formula della misura del complementare.
+\end{itemize}
+\end{proof}
+
+\begin{leanboxlong}[\leanid{ergodic_invariant_language_completeness}]
+\label{lean:ergodic-completezza}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanid{DeltaModalDynamicErgodic}:
+\begin{lstlisting}
+theorem ergodic_invariant_language_completeness
+    (M : KripkeForcingModel State AtomF AtomP)
+    (μ : Measure State) [IsProbabilityMeasure μ]
+    {v₀ : State} (hv₀ : M.asTypical v₀)
+    (A : Set State) (hA : MeasurableSet A)
+    (hZeroOne : μ A = 0 ∨ μ A = 1) :
+    ∃ ψ : DynModalFormula AtomF AtomP,
+      μ (symmDiff A (boxAsSet M ψ)) = 0 := by
+  rcases hZeroOne with hZero | hOne
+  · refine ⟨DynModalFormula.bot, ?_⟩
+    have hEmpty : boxAsSet M DynModalFormula.bot = ∅ := by
+      ext w
+      simp [boxAsSet, not_satisfies_boxAs_bot M hv₀ w]
+    rw [hEmpty]
+    simpa [symmDiff] using hZero
+  · refine ⟨DynModalFormula.top, ?_⟩
+    have hUniv : boxAsSet M DynModalFormula.top = Set.univ := by
+      ext w
+      simp [boxAsSet, Satisfies, DynModalFormula.top]
+    rw [hUniv]
+    simp [symmDiff]
+    rw [← Set.compl_eq_univ_sdiff A]
+    rw [measure_compl hA (measure_ne_top μ A), hOne, measure_univ]
+    simp
+\end{lstlisting}
+\end{leanboxlong}
+
+I due lemmi ausiliari del modulo rendono esplicito il contenuto dei due casi:
+
+\begin{leanbox}[\leanid{symmDiff_measure_zero_of_one} e \leanid{symmDiff_measure_zero_of_zero}]
+\label{lean:symmdiff}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, sezione \leanid{ErgodicCompleteness}:
+\begin{lstlisting}
+lemma symmDiff_measure_zero_of_one
+    (M : KripkeForcingModel State AtomF AtomP)
+    (μ : Measure State) [IsProbabilityMeasure μ]
+    (A : Set State) (hA : MeasurableSet A) (hμA : μ A = 1) :
+    μ (symmDiff A (boxAsSet M DynModalFormula.top)) = 0
+
+lemma symmDiff_measure_zero_of_zero
+    (M : KripkeForcingModel State AtomF AtomP)
+    (μ : Measure State) [IsProbabilityMeasure μ]
+    {v₀ : State} (hv₀ : M.asTypical v₀)
+    (A : Set State) (_hA : MeasurableSet A) (hμA : μ A = 0) :
+    μ (symmDiff A (boxAsSet M DynModalFormula.bot)) = 0
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Completezza ergodica e correttezza insieme]
+\label{thm:cap6-ergodic-soundness}
+Nelle ipotesi del Teorema~\ref{thm:cap6-ergodic}, per ogni formula derivabile $\varphi$ vale $\mathrm{ValidOn}\ M\ \varphi$ e vale la conclusione del teorema stesso:
+\[
+\begin{gathered}
+  \bigl(\exists \psi,\ \mu(A \triangle \mathrm{boxAsSet}\ M\ \psi) = 0\bigr)
+  \;\wedge\; \mathrm{ValidOn}\ M\ \varphi .
+\end{gathered}
+\]
+In Lean: \leanid{ergodic_and_soundness}.
+\end{teorema}
+
+\begin{proof}
+Il primo congiunto è il Teorema~\ref{thm:cap6-ergodic}; il secondo è il teorema di correttezza \leanid{soundness} (Teorema~\ref{thm:cap6-soundness}).
+\end{proof}
+
+\medskip
+\noindent\textbf{Osservazione (Che cosa è ipotesi e che cosa è conclusione).}\label{oss:cap6-ergodic-ipotesi}
+Il teorema \leanid{ergodic_invariant_language_completeness} prende come ipotesi la dicotomia $\mu(A) = 0 \vee \mu(A) = 1$; non la deduce da una nozione di ergodicità. La parola ``ergodico'' nel nome del namespace si riferisce al fatto che, nella teoria ergodica, gli insiemi invarianti di un sistema ergodico hanno misura $0$ o $1$ (la legge $0$--$1$ di Birkhoff): chi ha in mano quella legge può applicare il teorema. Il progetto Lean~4 non formalizza la legge $0$--$1$ né la nozione di sistema ergodico: formalizza il passaggio dalla dicotomia alla conclusione modale. La ``completezza'' del titolo è dunque una completezza condizionata alla dicotomia: il linguaggio delle formule $\Box_{\mathrm{as}}\psi$ con $\psi \in \{\top, \bot\}$ approssima ogni insieme $0$--$1$ a meno di un insieme di misura nulla.
+% ------------------------------------------------------------
+\section{Bilancio della formalizzazione}
+\label{sec:cap6-bilancio}
+
+Il capitolo ha attraversato quattro livelli: la sintassi dei programmi e delle formule, la semantica di Kripke, il calcolo di Hilbert--Segerberg con il teorema di correttezza, e le due applicazioni modali (la lettura di $CH$ e la completezza ergodica). È utile fare il punto su che cosa il progetto Lean~4 dimostra e che cosa assume.
+
+\subsection{Che cosa è formalizzato}
+
+Le dichiarazioni del modulo \leanfile{DeltaLog/DLModalDynamic.lean} che questo capitolo ha usato sono:
+\begin{itemize}
+  \item \textbf{sintassi}: \leanid{ForcingProg}, \leanid{DynModalFormula} e le abbreviazioni \leanid{DynModalFormula.top}, \leanid{neg}, \leanid{and}, \leanid{or}, \leanid{iff};
+  \item \textbf{semantica}: \leanid{KripkeForcingModel}, \leanid{evalProg}, \leanid{Satisfies}, \leanid{ValidOn};
+  \item \textbf{calcolo}: \leanid{PropTautology}, \leanid{Derivable}, e la derivabilità da ipotesi \leanid{Derives} con la consistenza \leanid{SyntacticallyConsistent};
+  \item \textbf{correttezza}: \leanid{propTautology_sound}, \leanid{pdlInduction_aux}, \leanid{soundness}, \leanid{derives_sound};
+  \item \textbf{completezza canonica}: \leanid{ClosureSet}, \leanid{not_mem_bot_imp_of_consistent},\newline \leanid{MaximalConsistentIn}, \leanid{canonicalModel}, \leanid{completeness_from_canonical_truthLemma};
+  \item \textbf{lettura di $CH$}: \leanid{ForcingAtom}, \leanid{CHModalAtom}, \leanid{CHProg}, \leanid{CHFormula}, \leanid{progCohen}, \leanid{progCollapse}, \leanid{formCH}, \leanid{formNotCH}, \leanid{diamondProg}, \leanidb{boxAs_diamond_cohenStar_notCH_of_reach}, \leanidb{diamond_collapseStar_ch_of_reachable}, \leanidb{not_boxAs_ch_of_typical_counterexample}, \leanidb{ch_fragility_reach_conj};
+  \item \textbf{completezza ergodica}: \leanid{boxAsSet}, \leanidb{not_satisfies_boxAs_bot}, \leanidb{symmDiff_measure_zero_of_one}, \leanidb{symmDiff_measure_zero_of_zero}, \leanidb{ergodic_invariant_language_completeness}, \leanid{ergodic_and_soundness}.
+\end{itemize}
+
+\subsection{Che cosa non è formalizzato}
+
+\begin{enumerate}
+  \item \textbf{Il lemma di verità canonico.} L'ipotesi \leanid{hTruth} del Teorema~\ref{thm:cap6-completezza} afferma che la soddisfazione nel modello canonico coincide con l'appartenenza all'insieme massimale consistente. È un'assunzione nel modulo \leanfile{DeltaLog/DLModalDynamic.lean}: la sua dimostrazione per induzione sulla complessità delle formule non è in quel modulo. Nel modulo autonomo \leanfile{Standalone/PDLFiniteCompleteness.lean} il lemma è invece dimostrato come \leanid{canonical_truth_lemma}, al prezzo dell'ipotesi \leanid{hBoxAs} sul solo operatore $\Box_{\mathrm{as}}$ (\S\ref{sec:cap6-fl}, Appendice~\ref{sec:app2-standalone-pdl}).
+  \item \textbf{La completezza dei massimali consistenti.} L'ipotesi \leanid{hCompleteMCS} del Teorema~\ref{thm:cap6-completezza} è il lemma di Lindenbaum: ogni formula che appartiene a tutti i massimali consistenti è derivabile. Anche questa costruzione è assunta in \leanfile{DLModalDynamic.lean}; nel modulo autonomo \leanfile{Standalone/PDLFiniteCompleteness.lean} è dimostrata da \leanid{finite_mcs_with_background} e \leanid{complete_mcs_of_finite_closure} (\S\ref{sec:cap6-fl}).
+  \item \textbf{La riduzione completa.} Non esiste nel modulo una dichiarazione chiamata \leanidb{completeness_reduction}: il nome corretto è \leanidb{completeness_from_canonical_truthLemma}, e il suo contenuto è la riduzione della completezza alle due ipotesi precedenti (Osservazione~``Un nome sbagliato che circola'').
+  \item \textbf{La legge $0$--$1$ ergodica.} Il teorema \leanidb{ergodic_invariant_language_completeness} prende come ipotesi la dicotomia $\mu(A) = 0 \vee \mu(A) = 1$; non la deriva dalla nozione di sistema ergodico, che non è formalizzata.
+  \item \textbf{Le ipotesi di raggiungibilità di $CH$Modal.} I teoremi del \S\ref{sec:cap6-ch} sono schemi condizionali: prendono come ipotesi l'esistenza di successori $\mathrm{progCohen}^{\star}$ o $\mathrm{progCollapse}^{\star}$ con certe proprietà. Non dimostrano che il frame \leanid{transZFKripke} le soddisfi, né costruiscono un modello concreto in cui valgano.
+  \item \textbf{La relazione di forcing.} La relazione $p \Vdash \varphi$ del Capitolo~4 non è formalizzata: il capitolo presente lavora interamente al livello del modello di Kripke, non dei $M[G]$.
+  \item \textbf{Le modalità quantitative.} Gli operatori $\Box_{>p}$ e $\Box_{\ge p}$, il namespace \leanidb{DeltaModalDynamic.Quantitative} e la sintesi \leanidb{DeltaModalDynamic.Synthesis} appartengono al Capitolo~7 e non sono usati qui.
+\end{enumerate}
+
+\begin{leanbox}[Stato della formalizzazione]
+\label{lean:bilancio-cap6}
+In sintesi: le definizioni sintattiche e semantiche sono complete; il calcolo \leanid{Derivable} è definito con tutti i suoi assiomi; il teorema di correttezza \leanid{soundness} è dimostrato incondizionatamente; la completezza è ridotta a \leanid{hTruth} e \leanid{hCompleteMCS}; la lettura modale di $CH$ è dimostrata a partire dalle ipotesi di raggiungibilità; la completezza ergodica è dimostrata a partire dalla legge $0$--$1$. Nessun file Lean è stato modificato per scrivere questo capitolo.
+\end{leanbox}
+
+\medskip
+\noindent\textbf{Osservazione (Perché una riduzione è già un risultato).}\label{oss:cap6-riduzione}
+Si potrebbe pensare che un teorema di completezza ``ridotto a due ipotesi'' valga meno di una dimostrazione completa. In realtà la riduzione isola con precisione il confine tra ciò che è stato verificato e ciò che resta da verificare: chi vuole completare la formalizzazione sa esattamente quali due enunciati deve dimostrare, e sa che tutto il resto — le definizioni del modello canonico, la consistenza sintattica, il passaggio finale — è già stato controllato da Lean. È la stessa strategia che il Capitolo~4 ha adottato per il lemma di verità del forcing: dichiarare le ipotesi nel tipo del teorema, invece di nasconderle.
+
+% ------------------------------------------------------------
+\section{Esempi, esercizi e riepilogo}
+\label{sec:cap6-esempi}
+
+\subsection{Esempi guidati}
+
+\begin{esempio}[Il modello a un punto]
+\label{es:cap6-un-punto}
+Sia $\mathrm{State} = \{*\}$ un insieme singleton, e si ponga $\mathrm{relAtom}\ p\ *\ * := \top$ per ogni atomo $p$, $\mathrm{satAtom}\ a\ * := \top$ per ogni atomo $a$, $\mathrm{asTypical}\ * := \top$. La condizione di invarianza è banale. In questo modello, per ogni programma $\alpha$ si ha
+\[
+  \mathrm{evalProg}\ M\ \alpha\ *\ * \;=\; \top,
+\]
+per induzione su $\alpha$: il caso atomico è vero per definizione; per la composizione basta il testimone $*$; per la scelta basta $\mathrm{or}$; per la stella basta la riflessività di \leanid{Relation.ReflTransGen}. Di conseguenza $[\alpha]\varphi$ e $\Box_{\mathrm{as}}\varphi$ sono entrambi equivalenti a $\varphi$ in $*$: il modello a un punto non distingue i programmi fra loro e non distingue $\Box_{\mathrm{as}}$ da $[\alpha]$.
+\end{esempio}
+
+\begin{esempio}[Due stati e l'iterazione]
+\label{es:cap6-due-stati}
+Sia $\mathrm{State} = \{\mathbf{0}, \mathbf{1}\}$, con $\mathrm{relAtom}\ p\ \mathbf{0}\ \mathbf{1} := \top$ e $\mathrm{relAtom}\ p\ x\ y := \bot$ altrimenti. Allora
+\[
+  \mathrm{evalProg}\ M\ p^{\star}\ \mathbf{0}\ \mathbf{1} \quad\text{e}\quad
+  \mathrm{evalProg}\ M\ p^{\star}\ \mathbf{1}\ \mathbf{1},
+\]
+mentre $\neg\,\mathrm{evalProg}\ M\ p^{\star}\ \mathbf{1}\ \mathbf{0}$. Infatti da $\mathbf{0}$ si va a $\mathbf{1}$ con un passo (\leanid{ReflTransGen.single}), da $\mathbf{1}$ si resta in $\mathbf{1}$ per riflessività, e da $\mathbf{1}$ non si esce. Dunque $[\alpha]\varphi$ con $\alpha = p^{\star}$ vale in $\mathbf{0}$ se e solo se $\varphi$ vale in $\mathbf{0}$ e in $\mathbf{1}$: la stella cattura la chiusura riflessiva e transitiva del passo.
+\end{esempio}
+
+\begin{esempio}[Un principio di induzione in azione]
+\label{es:cap6-induzione}
+Sia $M$ un modello, $\alpha$ un programma e $\varphi$ una formula. Supponiamo che $\varphi$ valga in uno stato $w$ e che per ogni $u$ con $\mathrm{evalProg}\ M\ \alpha^{\star}\ w\ u$, se $M, u \models \varphi$ allora $M, z \models \varphi$ per ogni $z$ con $\mathrm{evalProg}\ M\ \alpha\ u\ z$. Allora, per il Lemma~\ref{lem:cap6-pdlind-aux}, $M, v \models \varphi$ per ogni $v$ con $\mathrm{evalProg}\ M\ \alpha^{\star}\ w\ v$. In particolare, se $\varphi$ è invariante lungo $\alpha$ a partire da $w$, essa è invariante lungo tutto $\alpha^{\star}$: è il contenuto operativo dell'assioma \leanid{pdlInduction}, letto come regola di induzione sulla chiusura riflessiva e transitiva.
+\end{esempio}
+
+\begin{esempio}[Consistenza e derivabilità]
+\label{es:cap6-consistenza}
+Sia $\Gamma = \{\mathrm{atom}\ a\}$. Allora $\Gamma \vdash \mathrm{atom}\ a$ per \leanid{Derives.hyp}. Sia invece $\Gamma' = \Gamma \cup \{\mathrm{atom}\ a \to \bot\}$: per \leanid{Derives.mp} applicato alle due ipotesi si ottiene $\Gamma' \vdash \bot$, dunque $\Gamma'$ non è sintatticamente consistente. Il Lemma~\ref{lem:cap6-not-bot} dice che, d'altra parte, un insieme consistente non può contenere contemporaneamente $\varphi$ e $\varphi \to \bot$ per nessuna $\varphi$.
+\end{esempio}
+
+\begin{esempio}[Un modello per le tre letture di $CH$]
+\label{es:cap6-ch-modello}
+Sia $\mathrm{State} = \{\mathbf{0}, \mathbf{1}\}$. Si ponga:
+\begin{itemize}
+  \item $\mathrm{asTypical}\ \mathbf{1} := \top$ e $\mathrm{asTypical}\ \mathbf{0} := \bot$;
+  \item $\mathrm{relAtom}\ \mathrm{cohen}\ \mathbf{1}\ \mathbf{1} := \top$ e $\mathrm{relAtom}\ \mathrm{cohen}$ falso altrove;
+  \item $\mathrm{relAtom}\ \mathrm{collapse}\ \mathbf{0}\ \mathbf{0} := \top$ e $\mathrm{relAtom}\ \mathrm{collapse}\ \mathbf{1}\ \mathbf{1} := \top$;
+  \item $\mathrm{satAtom}\ \mathrm{ch}\ \mathbf{0} := \top$, $\mathrm{satAtom}\ \mathrm{ch}\ \mathbf{1} := \bot$, $\mathrm{satAtom}\ \mathrm{notCh}\ \mathbf{1} := \top$.
+\end{itemize}
+Le ipotesi del Teorema~\ref{thm:cap6-ch-conj} sono soddisfatte con $w = \mathbf{0}$, $u = \mathbf{0}$, $v_0 = \mathbf{1}$: $\mathbf{1}$ è tipico e $CH$ vi è falsa; da $\mathbf{1}$ si raggiunge $\mathbf{1}$ in $\mathrm{progCohen}^{\star}$ (per riflessività) dove vale $\mathrm{notCh}$; da $\mathbf{0}$ si raggiunge $\mathbf{0}$ in $\mathrm{progCollapse}^{\star}$ (per riflessività) dove vale $CH$. Le tre conclusioni modali valgono dunque in $\mathbf{0}$: la fragilità asintotica, la raggiungibilità locale e la non-necessità di $CH$.
+\end{esempio}
+
+\begin{esempio}[La differenza simmetrica con $\top$ e $\bot$]
+\label{es:cap6-symmdiff}
+Su uno spazio di probabilità $(\mathrm{State}, \mu)$ con almeno uno stato tipico, si ha $\mathrm{boxAsSet}\ M\ \top = \mathrm{State}$ e $\mathrm{boxAsSet}\ M\ \bot = \emptyset$. Dunque, per un insieme misurabile $A$:
+\[
+  A \triangle \mathrm{boxAsSet}\ M\ \top = A^{c}, \qquad
+  A \triangle \mathrm{boxAsSet}\ M\ \bot = A .
+\]
+Se $\mu(A) = 1$ la prima differenza ha misura $0$; se $\mu(A) = 0$ la seconda ha misura $0$. È esattamente il calcolo dei due casi del Teorema~\ref{thm:cap6-ergodic}.
+\end{esempio}
+
+\begin{intuizione}[Che cosa gli esempi insegnano]
+Gli esempi mostrano tre cose. (1) La semantica dei programmi è interamente determinata dalla composizione relazionale: \leanid{evalProg} non aggiunge nulla alle clausole di $\mathrm{relAtom}$. (2) L'operatore $\Box_{\mathrm{as}}$ non è riducibile a $[\alpha]$: dipende dal predicato di tipicità, e un modello a un punto con tipicità universale è l'unico caso in cui i due coincidono. (3) Le tre letture modali di $CH$ sono soddisfacibili in un modello finito: la loro forza è di essere \emph{condizionali} a ipotesi di raggiungibilità, non di asserire fatti sul frame del forcing.
+\end{intuizione}
+
+\subsection{Esercizi}
+
+\begin{enumerate}[label=\textbf{Esercizio 6.\arabic*.},leftmargin=2.2em]
+  \item Dimostrare che $\mathrm{Satisfies}\ M\ w\ (\mathrm{DynModalFormula.or}\ \varphi\ \psi)$ se e solo se $\mathrm{Satisfies}\ M\ w\ \varphi$ oppure $\mathrm{Satisfies}\ M\ w\ \psi$.
+  \item Dimostrare che se $\mathrm{evalProg}\ M\ \alpha\ w\ v$ allora $\mathrm{evalProg}\ M\ \alpha^{\star}\ w\ v$.
+  \item Dimostrare che $\mathrm{Satisfies}\ M\ w\ (\Box_{\mathrm{as}}\top)$ per ogni $w$.
+  \item Dimostrare che la struttura \leanid{canonicalModel} soddisfa il campo \leanid{as_invariant_atom} (è immediato dalla definizione).
+  \item Dimostrare che se $\mathrm{evalProg}\ M\ \alpha^{\star}\ w\ u$ e $\mathrm{evalProg}\ M\ \alpha^{\star}\ u\ v$, allora $\mathrm{evalProg}\ M\ \alpha^{\star}\ w\ v$.
+  \item Dimostrare che $\mathrm{Satisfies}\ M\ w\ ([\alpha]\top)$ per ogni $w$ e ogni $\alpha$.
+  \item Dimostrare la Proposizione~\ref{prop:cap6-diamond}: $\mathrm{Satisfies}\ M\ w\ (\mathrm{diamondProg}\ \alpha\ \varphi)$ se e solo se esiste $v$ con $\mathrm{evalProg}\ M\ \alpha\ w\ v$ e $\mathrm{Satisfies}\ M\ v\ \varphi$.
+  \item Dimostrare che se $\vdash \varphi$ allora $\vdash \Box_{\mathrm{as}}\varphi$ (usare \leanid{necBoxAs}).
+  \item Dimostrare che se $\mu(A) = 1$ e $A$ è misurabile, allora $\mu(A \triangle \mathrm{boxAsSet}\ M\ \top) = 0$.
+  \item Dimostrare che, se esiste uno stato tipico $v_0$, allora $\neg\,\mathrm{Satisfies}\ M\ w\ (\Box_{\mathrm{as}}\bot)$ per ogni $w$ (Lemma~\ref{lem:cap6-not-boxas-bot}).
+\end{enumerate}
+
+\subsection{Soluzioni di tre esercizi scelti}
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 6.1.} Per definizione $\mathrm{or}\ \varphi\ \psi$ è $\neg\varphi \to \psi$, cioè $(\varphi \to \bot) \to \psi$. Svolgendo \leanid{Satisfies}:
+\[
+\begin{aligned}
+  \mathrm{Satisfies}\ M\ w\ ((\varphi \to \bot) \to \psi)
+  &\iff \bigl(\mathrm{Satisfies}\ M\ w\ (\varphi \to \bot) \to \mathrm{Satisfies}\ M\ w\ \psi\bigr)\\
+  &\iff (\neg\,\mathrm{Satisfies}\ M\ w\ \varphi \to \mathrm{Satisfies}\ M\ w\ \psi),
+\end{aligned}
+\]
+che è equivalente a $\mathrm{Satisfies}\ M\ w\ \varphi \vee \mathrm{Satisfies}\ M\ w\ \psi$ per la classicità di \leanid{Prop}. Si noti che la disgiunzione del linguaggio è definita, non primitiva: la sua semantica è recuperata dal calcolo proposizionale classico.
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 6.5.} Si usa l'induzione su $\leanid{evalProg}\ M\ \alpha^{\star}\ w\ u$. Caso \leanid{refl}: $u = w$, e $\mathrm{evalProg}\ M\ \alpha^{\star}\ w\ v$ è l'ipotesi. Caso \leanid{tail}: si ha un cammino da $w$ a un intermedio $w'$ e un passo $w' \to u$; per l'ipotesi induttiva, concatenando il cammino da $w'$ a $u$ con quello da $u$ a $v$ si ha un cammino da $w'$ a $v$; estendendo con il passo $w \to \cdots$ si conclude. In Lean la conclusione è \leanid{Relation.ReflTransGen.trans}.
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 6.7.} Per definizione $\mathrm{diamondProg}\ \alpha\ \varphi$ è $\neg[\alpha]\neg\varphi$, cioè $([\alpha](\varphi \to \bot)) \to \bot$. Svolgendo le clausole:
+\[
+  \mathrm{Satisfies}\ M\ w\ (\neg[\alpha]\neg\varphi)
+  \iff \neg\bigl(\forall v,\ \mathrm{evalProg}\ M\ \alpha\ w\ v \to \neg\,\mathrm{Satisfies}\ M\ v\ \varphi\bigr),
+\]
+e per la classicità $\neg\forall v\,(A(v) \to \neg B(v)) \iff \exists v\,(A(v) \wedge B(v))$. Si ottiene la tesi.
+
+\subsection{Riepilogo del Capitolo 6}
+
+La Tabella~\ref{tab:v2-cap6-map} raccoglie le dichiarazioni Lean usate nel capitolo. Il modulo è sempre \textbf{MD} = \leanfile{DeltaLog/DLModalDynamic.lean}. Lo stato \texttt{[P]} segna i teoremi incondizionati, \texttt{[C]} i teoremi condizionati a ipotesi esplicite (strutturali o semantiche), \texttt{def} le definizioni e \texttt{[H]} i campi di struttura.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.40\textwidth} p{0.38\textwidth} c c@{}}
+\caption{Le dichiarazioni del Capitolo 6.}\label{tab:v2-cap6-map}\\
+\toprule
+\textbf{Dichiarazione} & \textbf{Contenuto} & \textbf{Stato} & \textbf{Mod.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Dichiarazione} & \textbf{Contenuto} & \textbf{Stato} & \textbf{Mod.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanidb{ForcingProg} & programmi di forcing (atomo, seq, scelta, stella) & def & MD \\
+\leanidb{DynModalFormula} & formule dinamico-modali & def & MD \\
+\leanidb{DynModalFormula.top} & abbreviazione $\top$ & def & MD \\
+\leanidb{DynModalFormula.neg} & abbreviazione $\neg$ & def & MD \\
+\leanidb{DynModalFormula.or} & abbreviazione $\vee$ & def & MD \\
+\leanidb{KripkeForcingModel} & modello dinamico-modale & def & MD \\
+\leanidb{evalProg} & valutazione dei programmi & def & MD \\
+\leanidb{Satisfies} & soddisfazione $M,w \models \varphi$ & def & MD \\
+\leanidb{ValidOn} & validità globale & def & MD \\
+\leanidb{PropTautology} & schemi di tautologia proposizionale & def & MD \\
+\leanidb{Derivable} & calcolo di Hilbert--Segerberg & def & MD \\
+\leanidb{propTautology_sound} & correttezza delle tautologie & [P] & MD \\
+\leanidb{pdlInduction_aux} & induzione lungo la stella & [P] & MD \\
+\leanidb{soundness} & correttezza di $\Delta\mathrm{ML\text{-}D}$ & [P] & MD \\
+\leanidb{ClosureSet} & chiusura di Fischer--Ladner & def & MD \\
+\leanidb{Derives} & derivabilità da ipotesi & def & MD \\
+\leanidb{SyntacticallyConsistent} & consistenza sintattica & def & MD \\
+\leanidb{not_mem_bot_imp_of_consistent} & consistenza e contraddizione & [P] & MD \\
+\leanidb{derives_sound} & correttezza da ipotesi & [P] & MD \\
+\leanidb{MaximalConsistentIn} & insiemi massimali consistenti & def & MD \\
+\leanidb{canonicalModel} & modello canonico & def & MD \\
+\leanidb{completeness_from_canonical_truthLemma} & riduzione della completezza a \leanid{hTruth}, \leanid{hCompleteMCS} & [C] & MD \\
+\leanidb{boxAsSet} & insieme di soddisfazione di $\Box_{\mathrm{as}}$ & def & MD \\
+\leanidb{not_satisfies_boxAs_bot} & $\Box_{\mathrm{as}}\bot$ insoddisfacibile & [P] & MD \\
+\leanidb{symmDiff_measure_zero_of_one} & differenza simmetrica con $\top$ & [P] & MD \\
+\leanidb{symmDiff_measure_zero_of_zero} & differenza simmetrica con $\bot$ & [P] & MD \\
+\leanidb{ergodic_invariant_language_completeness} & completezza ergodica condizionata alla legge $0$--$1$ & [C] & MD \\
+\leanidb{ergodic_and_soundness} & completezza ergodica e correttezza insieme & [C] & MD \\
+\leanidb{ForcingAtom} & atomi di programma per $CH$ & def & MD \\
+\leanidb{CHModalAtom} & atomi enunciativi per $CH$ & def & MD \\
+\leanidb{CHProg} & abbreviazione dei programmi di $CH$ & def & MD \\
+\leanidb{CHFormula} & abbreviazione delle formule di $CH$ & def & MD \\
+\leanidb{progCohen} & il programma $\mathrm{cohen}$ & def & MD \\
+\leanidb{progCollapse} & il programma $\mathrm{collapse}$ & def & MD \\
+\leanidb{formCH} & la formula $CH$ & def & MD \\
+\leanidb{formNotCH} & la formula $\neg CH$ & def & MD \\
+\leanidb{diamondProg} & possibilità dinamica $\langle\alpha\rangle\varphi$ & def & MD \\
+\leanidb{boxAs_diamond_cohenStar_notCH_of_reach} & fragilità asintotica di $CH$ & [C] & MD \\
+\leanidb{diamond_collapseStar_ch_of_reachable} & raggiungibilità locale di $CH$ & [C] & MD \\
+\leanidb{not_boxAs_ch_of_typical_counterexample} & non-necessità asintotica di $CH$ & [C] & MD \\
+\leanidb{ch_fragility_reach_conj} & le tre letture modali di $CH$ & [C] & MD \\
+\end{longtable}
+}
+
+\begin{intuizione}[Verso le modalità quantitative]
+Il capitolo ha costruito la logica modale del forcing nella sua forma qualitativa: gli operatori $[\alpha]$ e $\Box_{\mathrm{as}}$, il calcolo di Hilbert--Segerberg, la correttezza e la riduzione della completezza. Il Capitolo~7 aggiunge la dimensione quantitativa. Nel namespace \leanid{DeltaModalDynamic.Quantitative} compaiono gli operatori di soglia $\Box_{>p}\varphi$ e $\Box_{\ge p}\varphi$, con la semantica $\mu\{v \mid \varphi\} > p$ e $\ge p$; nel namespace \leanid{DeltaModalDynamic.Synthesis} compare la sintesi automatica di programmi di forcing a partire da specifiche $\Pi^1_2$; nel namespace \leanid{DeltaModalDynamic.QuantitativeAxioms} il calcolo dei pesi con la monotonia e l'additività finita. La logica modale qualitativa di questo capitolo è il caso limite in cui le soglie sono $0$ e $1$: $\Box_{\mathrm{as}}\varphi$ è $\Box_{>p}\varphi$ per ogni $p < 1$ quando vale la legge $0$--$1$ (teorema \leanid{ergodic_zero_one_collapse_boxGt_boxGe1}). Il lettore che ha seguito il percorso vede ora il disegno completo: i modelli transitivi interni sono gli stati, l'estensione generica è l'accessibilità, i programmi di forcing sono le modalità, e le soglie quantitative misurano quanto spesso la verità ricorre lungo una traiettoria.
+\end{intuizione}
+
+% ------------------------------------------------------------
+\section{La completezza finita di Fischer--Ladner nel modulo standalone}
+\label{sec:cap6-fl}
+
+Il \S\ref{sec:cap6-completezza} ha ridotto la completezza di $\Delta\mathrm{ML\text{-}D}$ a due ipotesi residue, \leanid{hTruth} e \leanid{hCompleteMCS}. Un secondo sviluppo, tutto interno a Mathlib e indipendente da \leanfile{DeltaLog}, scioglie quelle due ipotesi in costruzioni esplicite: il modulo \leanfile{Standalone/PDLFiniteCompleteness.lean} (4602 righe, namespace \leanid{PDLFiniteCompleteness}) costruisce la chiusura di Fischer--Ladner di una formula e dimostra il lemma di verità canonico e l'estensione di Lindenbaum.
+
+\subsection{La chiusura di Fischer--Ladner}
+
+\begin{definizione}[Chiusura finita; \leanid{FiniteClosureSet}]
+\label{def:cap6-finclosure}
+Una \emph{chiusura finita} raccoglie i sottoformule di una formula $\varphi$ e i programmi che vi compaiono, chiusi per implicazione, congiunzione, equivalenza, negazione, $[\alpha]$, $\Box_{\mathrm{as}}$ e per le operazioni sui programmi (sequenza, scelta, stella). In Lean è la struttura \leanid{FiniteClosureSet}, con il campo \leanid{carrier}; la chiusura di $\varphi$ si costruisce con \leanid{flClosure}, a partire dalle liste \leanid{flList} e \leanid{flbList}. Il teorema \leanid{flClosure_mem_self} dice che $\varphi$ appartiene alla propria chiusura.
+\end{definizione}
+
+\subsection{Lindenbaum e il lemma di verità}
+
+\begin{teorema}[Estensione di Lindenbaum; \leanid{finite_mcs_with_background}]
+\label{thm:cap6-lindenbaum}
+Per ogni chiusura finita $C$ e ogni insieme consistente $T$ esiste un insieme massimale consistente $D$ (rispetto a $C$) che estende $T$ sulla chiusura: \leanid{finite_mcs_with_background}. Il corollario \leanid{complete_mcs_of_finite_closure} ne deduce che, se $\varphi$ appartiene a $C$ e a ogni massimale consistente in $C$, allora $\varphi$ è derivabile.
+\end{teorema}
+
+\begin{teorema}[Lemma di verità canonico; \leanid{canonical_truth_lemma}]
+\label{thm:cap6-truthlemma}
+Sia $C$ una chiusura finita e sia $\Box_{\mathrm{as}}$ soddisfatto nel modello canonico secondo l'ipotesi \leanid{hBoxAs}. Allora per ogni $\varphi \in C$ e ogni insieme massimale consistente $\Gamma$,
+\[
+  \mathrm{Satisfies}\ M_\Gamma\ \varphi \;\longleftrightarrow\; \varphi \in \Gamma .
+\]
+La dimostrazione è per induzione sulla struttura di $\varphi$; il caso $\Box_{\mathrm{as}}$ è esattamente l'ipotesi \leanid{hBoxAs}.
+\end{teorema}
+
+\begin{teorema}[Completezza per chiusura finita; \leanid{complete_of_finite_closure} e \leanid{flClosure_complete}]
+\label{thm:cap6-flcomplete}
+Se $\varphi$ è valida sul modello canonico costruito a partire dalla chiusura di Fischer--Ladner di $\varphi$, allora $\varphi$ è derivabile in $\Delta\mathrm{ML\text{-}D}$: è \leanid{flClosure_complete}, corollario di \leanid{complete_of_finite_closure}.
+\end{teorema}
+
+
+\medskip\noindent
+\textbf{Osservazione.} \label{oss:cap6-fl-ipotesi}
+Il teorema \leanid{flClosure_complete} non è incondizionato: nel suo tipo compaiono ancora le ipotesi \leanid{asTyp}, \leanid{asTypInv} (invarianza della tipicità asintotica), \leanid{hBoxAs} (il caso $\Box_{\mathrm{as}}$ del lemma di verità) e \leanid{hValid} (validità sul modello canonico). Ciò che è cambiato rispetto a \leanid{completeness_from_canonical_truthLemma} è che \leanid{hTruth} e \leanid{hCompleteMCS} non sono più parametri: sono dimostrati, rispettivamente, da \leanid{canonical_truth_lemma} e da \leanid{complete_mcs_of_finite_closure}. Restano le tre ipotesi strutturali sul solo operatore $\Box_{\mathrm{as}}$ e sulla nozione di tipicità.
+
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.42\textwidth} p{0.42\textwidth} c@{}}
+\toprule
+\textbf{Dichiarazione} & \textbf{Contenuto} & \textbf{Stato} \\
+\midrule
+\leanid{FiniteClosureSet} & chiusura finita di Fischer--Ladner & def \\
+\leanid{flClosure} & chiusura di una formula & def \\
+\leanid{flClosure_mem_self} & $\varphi \in \mathrm{flClosure}\ \varphi$ & [P] \\
+\leanid{lindenbaum_extension} & estensione di Lindenbaum & [P] \\
+\leanid{finite_mcs_with_background} & massimalità consistente su chiusura finita & [P] \\
+\leanid{complete_mcs_of_finite_closure} & completezza dei massimali consistenti & [P] \\
+\leanid{canonical_truth_lemma} & lemma di verità canonico & [C] \\
+\leanid{complete_of_finite_closure} & completezza per chiusura finita & [C] \\
+\leanid{flClosure_complete} & completezza per $\varphi$ & [C] \\
+\bottomrule
+\end{tabular}
+\caption{Le dichiarazioni principali del modulo \leanfile{Standalone/PDLFiniteCompleteness.lean}.}\label{tab:cap6-fl}
+\end{table}
+
+\begin{intuizione}[Due ipotesi in meno]
+La riduzione del \S\ref{sec:cap6-completezza} diceva: \emph{se} il lemma di verità e Lindenbaum valgono, \emph{allora} la completezza vale. Il modulo standalone dimostra le due premesse e lascia al lettore solo le ipotesi che riguardano l'operatore asintotico $\Box_{\mathrm{as}}$: la finitezza della chiusura non è più un'ipotesi ma una costruzione.
+\end{intuizione}

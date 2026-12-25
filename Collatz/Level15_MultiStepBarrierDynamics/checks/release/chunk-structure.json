@@ -1,0 +1,1578 @@
+{
+  "source": "CollatzBarrierDynamics.lean",
+  "sha256": "d5865436ab7d10e5a94e55dc3a2e61c9f42ed59ade117c30e86d6a923cf5aa7b",
+  "originSourceSha256BeforeGeneratedAxiomReports": "8f9012388f47ccc350bba5d3e520971b724db940229bb6aa169432c584c8f1fa",
+  "imports": [
+    "Mathlib"
+  ],
+  "publicDeclarationCount": 418,
+  "publicAxiomPrintCount": 418,
+  "missingPublicAxiomPrints": [],
+  "attributes": [
+    "reducible",
+    "simp"
+  ],
+  "apostropheDeclarationNames": [],
+  "originRelationship": "integrated main certificate; pinned origin and least-c extension",
+  "leastConstantExtensionSeparatelyAudited": true,
+  "chunks": [
+    {
+      "chunk": 0,
+      "first": 3,
+      "last": 255,
+      "entries": 253
+    },
+    {
+      "chunk": 1,
+      "first": 256,
+      "last": 511,
+      "entries": 256
+    },
+    {
+      "chunk": 2,
+      "first": 512,
+      "last": 767,
+      "entries": 256
+    },
+    {
+      "chunk": 3,
+      "first": 768,
+      "last": 1023,
+      "entries": 256
+    },
+    {
+      "chunk": 4,
+      "first": 1024,
+      "last": 1279,
+      "entries": 256
+    },
+    {
+      "chunk": 5,
+      "first": 1280,
+      "last": 1535,
+      "entries": 256
+    },
+    {
+      "chunk": 6,
+      "first": 1536,
+      "last": 1791,
+      "entries": 256
+    },
+    {
+      "chunk": 7,
+      "first": 1792,
+      "last": 2047,
+      "entries": 256
+    },
+    {
+      "chunk": 8,
+      "first": 2048,
+      "last": 2303,
+      "entries": 256
+    },
+    {
+      "chunk": 9,
+      "first": 2304,
+      "last": 2559,
+      "entries": 256
+    },
+    {
+      "chunk": 10,
+      "first": 2560,
+      "last": 2815,
+      "entries": 256
+    },
+    {
+      "chunk": 11,
+      "first": 2816,
+      "last": 3071,
+      "entries": 256
+    },
+    {
+      "chunk": 12,
+      "first": 3072,
+      "last": 3327,
+      "entries": 256
+    },
+    {
+      "chunk": 13,
+      "first": 3328,
+      "last": 3583,
+      "entries": 256
+    },
+    {
+      "chunk": 14,
+      "first": 3584,
+      "last": 3839,
+      "entries": 256
+    },
+    {
+      "chunk": 15,
+      "first": 3840,
+      "last": 4095,
+      "entries": 256
+    },
+    {
+      "chunk": 16,
+      "first": 4096,
+      "last": 4351,
+      "entries": 256
+    },
+    {
+      "chunk": 17,
+      "first": 4352,
+      "last": 4607,
+      "entries": 256
+    },
+    {
+      "chunk": 18,
+      "first": 4608,
+      "last": 4863,
+      "entries": 256
+    },
+    {
+      "chunk": 19,
+      "first": 4864,
+      "last": 5119,
+      "entries": 256
+    },
+    {
+      "chunk": 20,
+      "first": 5120,
+      "last": 5375,
+      "entries": 256
+    },
+    {
+      "chunk": 21,
+      "first": 5376,
+      "last": 5631,
+      "entries": 256
+    },
+    {
+      "chunk": 22,
+      "first": 5632,
+      "last": 5887,
+      "entries": 256
+    },
+    {
+      "chunk": 23,
+      "first": 5888,
+      "last": 6143,
+      "entries": 256
+    },
+    {
+      "chunk": 24,
+      "first": 6144,
+      "last": 6399,
+      "entries": 256
+    },
+    {
+      "chunk": 25,
+      "first": 6400,
+      "last": 6655,
+      "entries": 256
+    },
+    {
+      "chunk": 26,
+      "first": 6656,
+      "last": 6911,
+      "entries": 256
+    },
+    {
+      "chunk": 27,
+      "first": 6912,
+      "last": 7167,
+      "entries": 256
+    },
+    {
+      "chunk": 28,
+      "first": 7168,
+      "last": 7423,
+      "entries": 256
+    },
+    {
+      "chunk": 29,
+      "first": 7424,
+      "last": 7679,
+      "entries": 256
+    },
+    {
+      "chunk": 30,
+      "first": 7680,
+      "last": 7935,
+      "entries": 256
+    },
+    {
+      "chunk": 31,
+      "first": 7936,
+      "last": 8191,
+      "entries": 256
+    },
+    {
+      "chunk": 32,
+      "first": 8192,
+      "last": 8447,
+      "entries": 256
+    },
+    {
+      "chunk": 33,
+      "first": 8448,
+      "last": 8703,
+      "entries": 256
+    },
+    {
+      "chunk": 34,
+      "first": 8704,
+      "last": 8959,
+      "entries": 256
+    },
+    {
+      "chunk": 35,
+      "first": 8960,
+      "last": 9215,
+      "entries": 256
+    },
+    {
+      "chunk": 36,
+      "first": 9216,
+      "last": 9471,
+      "entries": 256
+    },
+    {
+      "chunk": 37,
+      "first": 9472,
+      "last": 9727,
+      "entries": 256
+    },
+    {
+      "chunk": 38,
+      "first": 9728,
+      "last": 9983,
+      "entries": 256
+    },
+    {
+      "chunk": 39,
+      "first": 9984,
+      "last": 10239,
+      "entries": 256
+    },
+    {
+      "chunk": 40,
+      "first": 10240,
+      "last": 10495,
+      "entries": 256
+    },
+    {
+      "chunk": 41,
+      "first": 10496,
+      "last": 10751,
+      "entries": 256
+    },
+    {
+      "chunk": 42,
+      "first": 10752,
+      "last": 11007,
+      "entries": 256
+    },
+    {
+      "chunk": 43,
+      "first": 11008,
+      "last": 11263,
+      "entries": 256
+    },
+    {
+      "chunk": 44,
+      "first": 11264,
+      "last": 11519,
+      "entries": 256
+    },
+    {
+      "chunk": 45,
+      "first": 11520,
+      "last": 11775,
+      "entries": 256
+    },
+    {
+      "chunk": 46,
+      "first": 11776,
+      "last": 12031,
+      "entries": 256
+    },
+    {
+      "chunk": 47,
+      "first": 12032,
+      "last": 12287,
+      "entries": 256
+    },
+    {
+      "chunk": 48,
+      "first": 12288,
+      "last": 12543,
+      "entries": 256
+    },
+    {
+      "chunk": 49,
+      "first": 12544,
+      "last": 12799,
+      "entries": 256
+    },
+    {
+      "chunk": 50,
+      "first": 12800,
+      "last": 13055,
+      "entries": 256
+    },
+    {
+      "chunk": 51,
+      "first": 13056,
+      "last": 13311,
+      "entries": 256
+    },
+    {
+      "chunk": 52,
+      "first": 13312,
+      "last": 13567,
+      "entries": 256
+    },
+    {
+      "chunk": 53,
+      "first": 13568,
+      "last": 13823,
+      "entries": 256
+    },
+    {
+      "chunk": 54,
+      "first": 13824,
+      "last": 14079,
+      "entries": 256
+    },
+    {
+      "chunk": 55,
+      "first": 14080,
+      "last": 14335,
+      "entries": 256
+    },
+    {
+      "chunk": 56,
+      "first": 14336,
+      "last": 14591,
+      "entries": 256
+    },
+    {
+      "chunk": 57,
+      "first": 14592,
+      "last": 14847,
+      "entries": 256
+    },
+    {
+      "chunk": 58,
+      "first": 14848,
+      "last": 15103,
+      "entries": 256
+    },
+    {
+      "chunk": 59,
+      "first": 15104,
+      "last": 15359,
+      "entries": 256
+    },
+    {
+      "chunk": 60,
+      "first": 15360,
+      "last": 15615,
+      "entries": 256
+    },
+    {
+      "chunk": 61,
+      "first": 15616,
+      "last": 15871,
+      "entries": 256
+    },
+    {
+      "chunk": 62,
+      "first": 15872,
+      "last": 16127,
+      "entries": 256
+    },
+    {
+      "chunk": 63,
+      "first": 16128,
+      "last": 16383,
+      "entries": 256
+    },
+    {
+      "chunk": 64,
+      "first": 16384,
+      "last": 16639,
+      "entries": 256
+    },
+    {
+      "chunk": 65,
+      "first": 16640,
+      "last": 16895,
+      "entries": 256
+    },
+    {
+      "chunk": 66,
+      "first": 16896,
+      "last": 17151,
+      "entries": 256
+    },
+    {
+      "chunk": 67,
+      "first": 17152,
+      "last": 17407,
+      "entries": 256
+    },
+    {
+      "chunk": 68,
+      "first": 17408,
+      "last": 17663,
+      "entries": 256
+    },
+    {
+      "chunk": 69,
+      "first": 17664,
+      "last": 17919,
+      "entries": 256
+    },
+    {
+      "chunk": 70,
+      "first": 17920,
+      "last": 18175,
+      "entries": 256
+    },
+    {
+      "chunk": 71,
+      "first": 18176,
+      "last": 18431,
+      "entries": 256
+    },
+    {
+      "chunk": 72,
+      "first": 18432,
+      "last": 18687,
+      "entries": 256
+    },
+    {
+      "chunk": 73,
+      "first": 18688,
+      "last": 18943,
+      "entries": 256
+    },
+    {
+      "chunk": 74,
+      "first": 18944,
+      "last": 19199,
+      "entries": 256
+    },
+    {
+      "chunk": 75,
+      "first": 19200,
+      "last": 19455,
+      "entries": 256
+    },
+    {
+      "chunk": 76,
+      "first": 19456,
+      "last": 19711,
+      "entries": 256
+    },
+    {
+      "chunk": 77,
+      "first": 19712,
+      "last": 19967,
+      "entries": 256
+    },
+    {
+      "chunk": 78,
+      "first": 19968,
+      "last": 20223,
+      "entries": 256
+    },
+    {
+      "chunk": 79,
+      "first": 20224,
+      "last": 20479,
+      "entries": 256
+    },
+    {
+      "chunk": 80,
+      "first": 20480,
+      "last": 20735,
+      "entries": 256
+    },
+    {
+      "chunk": 81,
+      "first": 20736,
+      "last": 20991,
+      "entries": 256
+    },
+    {
+      "chunk": 82,
+      "first": 20992,
+      "last": 21247,
+      "entries": 256
+    },
+    {
+      "chunk": 83,
+      "first": 21248,
+      "last": 21503,
+      "entries": 256
+    },
+    {
+      "chunk": 84,
+      "first": 21504,
+      "last": 21759,
+      "entries": 256
+    },
+    {
+      "chunk": 85,
+      "first": 21760,
+      "last": 22015,
+      "entries": 256
+    },
+    {
+      "chunk": 86,
+      "first": 22016,
+      "last": 22271,
+      "entries": 256
+    },
+    {
+      "chunk": 87,
+      "first": 22272,
+      "last": 22527,
+      "entries": 256
+    },
+    {
+      "chunk": 88,
+      "first": 22528,
+      "last": 22783,
+      "entries": 256
+    },
+    {
+      "chunk": 89,
+      "first": 22784,
+      "last": 23039,
+      "entries": 256
+    },
+    {
+      "chunk": 90,
+      "first": 23040,
+      "last": 23295,
+      "entries": 256
+    },
+    {
+      "chunk": 91,
+      "first": 23296,
+      "last": 23551,
+      "entries": 256
+    },
+    {
+      "chunk": 92,
+      "first": 23552,
+      "last": 23807,
+      "entries": 256
+    },
+    {
+      "chunk": 93,
+      "first": 23808,
+      "last": 24063,
+      "entries": 256
+    },
+    {
+      "chunk": 94,
+      "first": 24064,
+      "last": 24319,
+      "entries": 256
+    },
+    {
+      "chunk": 95,
+      "first": 24320,
+      "last": 24575,
+      "entries": 256
+    },
+    {
+      "chunk": 96,
+      "first": 24576,
+      "last": 24831,
+      "entries": 256
+    },
+    {
+      "chunk": 97,
+      "first": 24832,
+      "last": 25087,
+      "entries": 256
+    },
+    {
+      "chunk": 98,
+      "first": 25088,
+      "last": 25343,
+      "entries": 256
+    },
+    {
+      "chunk": 99,
+      "first": 25344,
+      "last": 25599,
+      "entries": 256
+    },
+    {
+      "chunk": 100,
+      "first": 25600,
+      "last": 25855,
+      "entries": 256
+    },
+    {
+      "chunk": 101,
+      "first": 25856,
+      "last": 26111,
+      "entries": 256
+    },
+    {
+      "chunk": 102,
+      "first": 26112,
+      "last": 26367,
+      "entries": 256
+    },
+    {
+      "chunk": 103,
+      "first": 26368,
+      "last": 26623,
+      "entries": 256
+    },
+    {
+      "chunk": 104,
+      "first": 26624,
+      "last": 26879,
+      "entries": 256
+    },
+    {
+      "chunk": 105,
+      "first": 26880,
+      "last": 27135,
+      "entries": 256
+    },
+    {
+      "chunk": 106,
+      "first": 27136,
+      "last": 27391,
+      "entries": 256
+    },
+    {
+      "chunk": 107,
+      "first": 27392,
+      "last": 27647,
+      "entries": 256
+    },
+    {
+      "chunk": 108,
+      "first": 27648,
+      "last": 27903,
+      "entries": 256
+    },
+    {
+      "chunk": 109,
+      "first": 27904,
+      "last": 28159,
+      "entries": 256
+    },
+    {
+      "chunk": 110,
+      "first": 28160,
+      "last": 28415,
+      "entries": 256
+    },
+    {
+      "chunk": 111,
+      "first": 28416,
+      "last": 28671,
+      "entries": 256
+    },
+    {
+      "chunk": 112,
+      "first": 28672,
+      "last": 28927,
+      "entries": 256
+    },
+    {
+      "chunk": 113,
+      "first": 28928,
+      "last": 29183,
+      "entries": 256
+    },
+    {
+      "chunk": 114,
+      "first": 29184,
+      "last": 29439,
+      "entries": 256
+    },
+    {
+      "chunk": 115,
+      "first": 29440,
+      "last": 29695,
+      "entries": 256
+    },
+    {
+      "chunk": 116,
+      "first": 29696,
+      "last": 29951,
+      "entries": 256
+    },
+    {
+      "chunk": 117,
+      "first": 29952,
+      "last": 30207,
+      "entries": 256
+    },
+    {
+      "chunk": 118,
+      "first": 30208,
+      "last": 30463,
+      "entries": 256
+    },
+    {
+      "chunk": 119,
+      "first": 30464,
+      "last": 30719,
+      "entries": 256
+    },
+    {
+      "chunk": 120,
+      "first": 30720,
+      "last": 30975,
+      "entries": 256
+    },
+    {
+      "chunk": 121,
+      "first": 30976,
+      "last": 31231,
+      "entries": 256
+    },
+    {
+      "chunk": 122,
+      "first": 31232,
+      "last": 31487,
+      "entries": 256
+    },
+    {
+      "chunk": 123,
+      "first": 31488,
+      "last": 31743,
+      "entries": 256
+    },
+    {
+      "chunk": 124,
+      "first": 31744,
+      "last": 31999,
+      "entries": 256
+    },
+    {
+      "chunk": 125,
+      "first": 32000,
+      "last": 32255,
+      "entries": 256
+    },
+    {
+      "chunk": 126,
+      "first": 32256,
+      "last": 32511,
+      "entries": 256
+    },
+    {
+      "chunk": 127,
+      "first": 32512,
+      "last": 32767,
+      "entries": 256
+    },
+    {
+      "chunk": 128,
+      "first": 32768,
+      "last": 33023,
+      "entries": 256
+    },
+    {
+      "chunk": 129,
+      "first": 33024,
+      "last": 33279,
+      "entries": 256
+    },
+    {
+      "chunk": 130,
+      "first": 33280,
+      "last": 33535,
+      "entries": 256
+    },
+    {
+      "chunk": 131,
+      "first": 33536,
+      "last": 33791,
+      "entries": 256
+    },
+    {
+      "chunk": 132,
+      "first": 33792,
+      "last": 34047,
+      "entries": 256
+    },
+    {
+      "chunk": 133,
+      "first": 34048,
+      "last": 34303,
+      "entries": 256
+    },
+    {
+      "chunk": 134,
+      "first": 34304,
+      "last": 34559,
+      "entries": 256
+    },
+    {
+      "chunk": 135,
+      "first": 34560,
+      "last": 34815,
+      "entries": 256
+    },
+    {
+      "chunk": 136,
+      "first": 34816,
+      "last": 35071,
+      "entries": 256
+    },
+    {
+      "chunk": 137,
+      "first": 35072,
+      "last": 35327,
+      "entries": 256
+    },
+    {
+      "chunk": 138,
+      "first": 35328,
+      "last": 35583,
+      "entries": 256
+    },
+    {
+      "chunk": 139,
+      "first": 35584,
+      "last": 35839,
+      "entries": 256
+    },
+    {
+      "chunk": 140,
+      "first": 35840,
+      "last": 36095,
+      "entries": 256
+    },
+    {
+      "chunk": 141,
+      "first": 36096,
+      "last": 36351,
+      "entries": 256
+    },
+    {
+      "chunk": 142,
+      "first": 36352,
+      "last": 36607,
+      "entries": 256
+    },
+    {
+      "chunk": 143,
+      "first": 36608,
+      "last": 36863,
+      "entries": 256
+    },
+    {
+      "chunk": 144,
+      "first": 36864,
+      "last": 37119,
+      "entries": 256
+    },
+    {
+      "chunk": 145,
+      "first": 37120,
+      "last": 37375,
+      "entries": 256
+    },
+    {
+      "chunk": 146,
+      "first": 37376,
+      "last": 37631,
+      "entries": 256
+    },
+    {
+      "chunk": 147,
+      "first": 37632,
+      "last": 37887,
+      "entries": 256
+    },
+    {
+      "chunk": 148,
+      "first": 37888,
+      "last": 38143,
+      "entries": 256
+    },
+    {
+      "chunk": 149,
+      "first": 38144,
+      "last": 38399,
+      "entries": 256
+    },
+    {
+      "chunk": 150,
+      "first": 38400,
+      "last": 38655,
+      "entries": 256
+    },
+    {
+      "chunk": 151,
+      "first": 38656,
+      "last": 38911,
+      "entries": 256
+    },
+    {
+      "chunk": 152,
+      "first": 38912,
+      "last": 39167,
+      "entries": 256
+    },
+    {
+      "chunk": 153,
+      "first": 39168,
+      "last": 39423,
+      "entries": 256
+    },
+    {
+      "chunk": 154,
+      "first": 39424,
+      "last": 39679,
+      "entries": 256
+    },
+    {
+      "chunk": 155,
+      "first": 39680,
+      "last": 39935,
+      "entries": 256
+    },
+    {
+      "chunk": 156,
+      "first": 39936,
+      "last": 40191,
+      "entries": 256
+    },
+    {
+      "chunk": 157,
+      "first": 40192,
+      "last": 40447,
+      "entries": 256
+    },
+    {
+      "chunk": 158,
+      "first": 40448,
+      "last": 40703,
+      "entries": 256
+    },
+    {
+      "chunk": 159,
+      "first": 40704,
+      "last": 40959,
+      "entries": 256
+    },
+    {
+      "chunk": 160,
+      "first": 40960,
+      "last": 41215,
+      "entries": 256
+    },
+    {
+      "chunk": 161,
+      "first": 41216,
+      "last": 41471,
+      "entries": 256
+    },
+    {
+      "chunk": 162,
+      "first": 41472,
+      "last": 41727,
+      "entries": 256
+    },
+    {
+      "chunk": 163,
+      "first": 41728,
+      "last": 41983,
+      "entries": 256
+    },
+    {
+      "chunk": 164,
+      "first": 41984,
+      "last": 42239,
+      "entries": 256
+    },
+    {
+      "chunk": 165,
+      "first": 42240,
+      "last": 42495,
+      "entries": 256
+    },
+    {
+      "chunk": 166,
+      "first": 42496,
+      "last": 42751,
+      "entries": 256
+    },
+    {
+      "chunk": 167,
+      "first": 42752,
+      "last": 43007,
+      "entries": 256
+    },
+    {
+      "chunk": 168,
+      "first": 43008,
+      "last": 43263,
+      "entries": 256
+    },
+    {
+      "chunk": 169,
+      "first": 43264,
+      "last": 43519,
+      "entries": 256
+    },
+    {
+      "chunk": 170,
+      "first": 43520,
+      "last": 43775,
+      "entries": 256
+    },
+    {
+      "chunk": 171,
+      "first": 43776,
+      "last": 44031,
+      "entries": 256
+    },
+    {
+      "chunk": 172,
+      "first": 44032,
+      "last": 44287,
+      "entries": 256
+    },
+    {
+      "chunk": 173,
+      "first": 44288,
+      "last": 44543,
+      "entries": 256
+    },
+    {
+      "chunk": 174,
+      "first": 44544,
+      "last": 44799,
+      "entries": 256
+    },
+    {
+      "chunk": 175,
+      "first": 44800,
+      "last": 45055,
+      "entries": 256
+    },
+    {
+      "chunk": 176,
+      "first": 45056,
+      "last": 45311,
+      "entries": 256
+    },
+    {
+      "chunk": 177,
+      "first": 45312,
+      "last": 45567,
+      "entries": 256
+    },
+    {
+      "chunk": 178,
+      "first": 45568,
+      "last": 45823,
+      "entries": 256
+    },
+    {
+      "chunk": 179,
+      "first": 45824,
+      "last": 46079,
+      "entries": 256
+    },
+    {
+      "chunk": 180,
+      "first": 46080,
+      "last": 46335,
+      "entries": 256
+    },
+    {
+      "chunk": 181,
+      "first": 46336,
+      "last": 46591,
+      "entries": 256
+    },
+    {
+      "chunk": 182,
+      "first": 46592,
+      "last": 46847,
+      "entries": 256
+    },
+    {
+      "chunk": 183,
+      "first": 46848,
+      "last": 47103,
+      "entries": 256
+    },
+    {
+      "chunk": 184,
+      "first": 47104,
+      "last": 47359,
+      "entries": 256
+    },
+    {
+      "chunk": 185,
+      "first": 47360,
+      "last": 47615,
+      "entries": 256
+    },
+    {
+      "chunk": 186,
+      "first": 47616,
+      "last": 47871,
+      "entries": 256
+    },
+    {
+      "chunk": 187,
+      "first": 47872,
+      "last": 48127,
+      "entries": 256
+    },
+    {
+      "chunk": 188,
+      "first": 48128,
+      "last": 48383,
+      "entries": 256
+    },
+    {
+      "chunk": 189,
+      "first": 48384,
+      "last": 48639,
+      "entries": 256
+    },
+    {
+      "chunk": 190,
+      "first": 48640,
+      "last": 48895,
+      "entries": 256
+    },
+    {
+      "chunk": 191,
+      "first": 48896,
+      "last": 49151,
+      "entries": 256
+    },
+    {
+      "chunk": 192,
+      "first": 49152,
+      "last": 49407,
+      "entries": 256
+    },
+    {
+      "chunk": 193,
+      "first": 49408,
+      "last": 49663,
+      "entries": 256
+    },
+    {
+      "chunk": 194,
+      "first": 49664,
+      "last": 49919,
+      "entries": 256
+    },
+    {
+      "chunk": 195,
+      "first": 49920,
+      "last": 50175,
+      "entries": 256
+    },
+    {
+      "chunk": 196,
+      "first": 50176,
+      "last": 50431,
+      "entries": 256
+    },
+    {
+      "chunk": 197,
+      "first": 50432,
+      "last": 50687,
+      "entries": 256
+    },
+    {
+      "chunk": 198,
+      "first": 50688,
+      "last": 50943,
+      "entries": 256
+    },
+    {
+      "chunk": 199,
+      "first": 50944,
+      "last": 51199,
+      "entries": 256
+    },
+    {
+      "chunk": 200,
+      "first": 51200,
+      "last": 51455,
+      "entries": 256
+    },
+    {
+      "chunk": 201,
+      "first": 51456,
+      "last": 51711,
+      "entries": 256
+    },
+    {
+      "chunk": 202,
+      "first": 51712,
+      "last": 51967,
+      "entries": 256
+    },
+    {
+      "chunk": 203,
+      "first": 51968,
+      "last": 52223,
+      "entries": 256
+    },
+    {
+      "chunk": 204,
+      "first": 52224,
+      "last": 52479,
+      "entries": 256
+    },
+    {
+      "chunk": 205,
+      "first": 52480,
+      "last": 52735,
+      "entries": 256
+    },
+    {
+      "chunk": 206,
+      "first": 52736,
+      "last": 52991,
+      "entries": 256
+    },
+    {
+      "chunk": 207,
+      "first": 52992,
+      "last": 53247,
+      "entries": 256
+    },
+    {
+      "chunk": 208,
+      "first": 53248,
+      "last": 53503,
+      "entries": 256
+    },
+    {
+      "chunk": 209,
+      "first": 53504,
+      "last": 53759,
+      "entries": 256
+    },
+    {
+      "chunk": 210,
+      "first": 53760,
+      "last": 54015,
+      "entries": 256
+    },
+    {
+      "chunk": 211,
+      "first": 54016,
+      "last": 54271,
+      "entries": 256
+    },
+    {
+      "chunk": 212,
+      "first": 54272,
+      "last": 54527,
+      "entries": 256
+    },
+    {
+      "chunk": 213,
+      "first": 54528,
+      "last": 54783,
+      "entries": 256
+    },
+    {
+      "chunk": 214,
+      "first": 54784,
+      "last": 55039,
+      "entries": 256
+    },
+    {
+      "chunk": 215,
+      "first": 55040,
+      "last": 55295,
+      "entries": 256
+    },
+    {
+      "chunk": 216,
+      "first": 55296,
+      "last": 55551,
+      "entries": 256
+    },
+    {
+      "chunk": 217,
+      "first": 55552,
+      "last": 55807,
+      "entries": 256
+    },
+    {
+      "chunk": 218,
+      "first": 55808,
+      "last": 56063,
+      "entries": 256
+    },
+    {
+      "chunk": 219,
+      "first": 56064,
+      "last": 56319,
+      "entries": 256
+    },
+    {
+      "chunk": 220,
+      "first": 56320,
+      "last": 56575,
+      "entries": 256
+    },
+    {
+      "chunk": 221,
+      "first": 56576,
+      "last": 56831,
+      "entries": 256
+    },
+    {
+      "chunk": 222,
+      "first": 56832,
+      "last": 57087,
+      "entries": 256
+    },
+    {
+      "chunk": 223,
+      "first": 57088,
+      "last": 57343,
+      "entries": 256
+    },
+    {
+      "chunk": 224,
+      "first": 57344,
+      "last": 57599,
+      "entries": 256
+    },
+    {
+      "chunk": 225,
+      "first": 57600,
+      "last": 57855,
+      "entries": 256
+    },
+    {
+      "chunk": 226,
+      "first": 57856,
+      "last": 58111,
+      "entries": 256
+    },
+    {
+      "chunk": 227,
+      "first": 58112,
+      "last": 58367,
+      "entries": 256
+    },
+    {
+      "chunk": 228,
+      "first": 58368,
+      "last": 58623,
+      "entries": 256
+    },
+    {
+      "chunk": 229,
+      "first": 58624,
+      "last": 58879,
+      "entries": 256
+    },
+    {
+      "chunk": 230,
+      "first": 58880,
+      "last": 59135,
+      "entries": 256
+    },
+    {
+      "chunk": 231,
+      "first": 59136,
+      "last": 59391,
+      "entries": 256
+    },
+    {
+      "chunk": 232,
+      "first": 59392,
+      "last": 59647,
+      "entries": 256
+    },
+    {
+      "chunk": 233,
+      "first": 59648,
+      "last": 59903,
+      "entries": 256
+    },
+    {
+      "chunk": 234,
+      "first": 59904,
+      "last": 60159,
+      "entries": 256
+    },
+    {
+      "chunk": 235,
+      "first": 60160,
+      "last": 60415,
+      "entries": 256
+    },
+    {
+      "chunk": 236,
+      "first": 60416,
+      "last": 60671,
+      "entries": 256
+    },
+    {
+      "chunk": 237,
+      "first": 60672,
+      "last": 60927,
+      "entries": 256
+    },
+    {
+      "chunk": 238,
+      "first": 60928,
+      "last": 61183,
+      "entries": 256
+    },
+    {
+      "chunk": 239,
+      "first": 61184,
+      "last": 61439,
+      "entries": 256
+    },
+    {
+      "chunk": 240,
+      "first": 61440,
+      "last": 61695,
+      "entries": 256
+    },
+    {
+      "chunk": 241,
+      "first": 61696,
+      "last": 61951,
+      "entries": 256
+    },
+    {
+      "chunk": 242,
+      "first": 61952,
+      "last": 62207,
+      "entries": 256
+    },
+    {
+      "chunk": 243,
+      "first": 62208,
+      "last": 62463,
+      "entries": 256
+    },
+    {
+      "chunk": 244,
+      "first": 62464,
+      "last": 62719,
+      "entries": 256
+    },
+    {
+      "chunk": 245,
+      "first": 62720,
+      "last": 62975,
+      "entries": 256
+    },
+    {
+      "chunk": 246,
+      "first": 62976,
+      "last": 63231,
+      "entries": 256
+    },
+    {
+      "chunk": 247,
+      "first": 63232,
+      "last": 63487,
+      "entries": 256
+    },
+    {
+      "chunk": 248,
+      "first": 63488,
+      "last": 63743,
+      "entries": 256
+    },
+    {
+      "chunk": 249,
+      "first": 63744,
+      "last": 63999,
+      "entries": 256
+    },
+    {
+      "chunk": 250,
+      "first": 64000,
+      "last": 64255,
+      "entries": 256
+    },
+    {
+      "chunk": 251,
+      "first": 64256,
+      "last": 64511,
+      "entries": 256
+    },
+    {
+      "chunk": 252,
+      "first": 64512,
+      "last": 64767,
+      "entries": 256
+    },
+    {
+      "chunk": 253,
+      "first": 64768,
+      "last": 65023,
+      "entries": 256
+    },
+    {
+      "chunk": 254,
+      "first": 65024,
+      "last": 65279,
+      "entries": 256
+    },
+    {
+      "chunk": 255,
+      "first": 65280,
+      "last": 65535,
+      "entries": 256
+    }
+  ],
+  "chunkCount": 256,
+  "chunkSizeMin": 253,
+  "chunkSizeMax": 256,
+  "dispatchCoversAllChunksInOrder": true,
+  "witnessesIndependentlyReplayed": 65533,
+  "allWitnessesEarliestAndWithinC13": true,
+  "c12Failures": [
+    31
+  ],
+  "leastIntegerC": 13,
+  "maximumFirstDrop": {
+    "k": 133,
+    "nValues": [
+      45127
+    ]
+  },
+  "maximumRatio": {
+    "n": 31,
+    "k": 62,
+    "size": 5
+  },
+  "scope": "Finite source/data audit only; no global drift or convergence claim"
+}

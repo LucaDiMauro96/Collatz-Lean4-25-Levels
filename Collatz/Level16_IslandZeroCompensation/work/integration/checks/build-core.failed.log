@@ -1,0 +1,251 @@
+Collatz/Level16_IslandZeroCompensation/CollatzIslandCompensation.lean:202:2: error: No goals to be solved
+'CollatzIslandCompensation.testBit_transition' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.bitIslands_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.Nat.popCount_le_size' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.zeroBits_add_popCount' depends on axioms: [propext, Quot.sound]
+'Nat.popCount' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.zeroBits' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.bitIslands' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.barrierPotential' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.regPotential' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.Nat.popCount_le_size' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.Nat.popCount_bit' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.zeroBits_bit' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.bitIslands_bit_add_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.testBit_transition' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.bitIslands_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.bitIslands_add_bodd_le_two_popCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.bitIslands_le_two_popCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.bitIslands_le_two_zeroBits_add_bodd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.bitIslands_le_two_zeroBits_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.bitIslands_le_two_zeroBits_add_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.exists_internal_double_zero_of_zeroBits_ge_bitIslands' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.exists_internal_double_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.double_zero_at_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.internal_pigeonhole_requires_nonzero' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.internal_pigeonhole_hypothesis_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.alternating_sharpness_examples' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.double_zero_iff_testBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.standardStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.standardOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.AcceleratedConverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.StandardConverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.StandardReaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.AcceleratedCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.StandardCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.BoundedPotentialDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.PotentialDriftHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.RegularizedPotentialDriftHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.standardOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.acceleratedOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.acceleratedOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.standardOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.acceleratedStep_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.acceleratedStep_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.acceleratedStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.acceleratedOrbit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.standardReaches_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.standardReaches_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.standardOrbit_acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.standardReaches_acceleratedStep_one_or_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.standardReaches_acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.standardReaches_acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.standardConverges_of_acceleratedConverges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.acceleratedCollatzConjecture_of_boundedPotentialDrop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.standardCollatzConjecture_of_boundedPotentialDrop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.collatzConjectures_of_boundedPotentialDrop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.acceleratedCollatzConjecture_of_potentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.standardCollatzConjecture_of_potentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.collatzConjectures_of_regularizedPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.popCount_zero' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.popCount_bit' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.xor_shiftRight_one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.bitIslands_zero' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.bitIslands_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.popCount_two_mul' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.bitIslands_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.size_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.regPotential_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.regPotential_div_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.regPotential_acceleratedStep_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.regPotential_acceleratedStep_even_drop_cases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.regPotential_acceleratedStep_even_drop_at_least' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.regPotential_acceleratedStep_even_drop_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.RequestedRegularizedEvenDrop' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.requestedRegularizedEvenDrop_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.regPotential_div_two_zero_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.regPotential_even_counterexample_values' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.hasDoubleZeroAt' depends on axioms: [propext]
+'CollatzIslandCompensation.HasInternalDoubleZero' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.hasDoubleZeroAt_iff_testBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.zero_leading_zero_edge' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.one_leading_zero_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.powers_and_alternating_edge_values' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.bitIslands_le_two_zeroBits_refuted' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.internal_double_zero_without_strict_excess' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.internal_double_zero_does_not_imply_zero_dominance' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.regularized_31_61_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.unguarded_regularized_even_recurrence_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.regularized_w_sub_one_equality_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.one_step_regularized_global_drift_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Nat.popCount_zero' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_one' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_le_size' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.blockStart' depends on axioms: [propext]
+'CollatzIslandCompensation.blockEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.smallBlockGrowthWitness' does not depend on any axioms
+'CollatzIslandCompensation.sizeChange' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.popCountChange' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.zeroBitsChange' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.bitIslandsChange' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.barrierPotentialChange' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.regPotentialChange' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.blockPotentialChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.blockRegPotentialChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.zeroBits_add_popCount' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.barrierPotentialChange_eq' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.regPotentialChange_eq' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.sizeChange_eq_zeroBitsChange_add_popCountChange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.barrierPotentialChange_zero_pop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.regPotentialChange_zero_pop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.barrierPotentialChange_of_islands_plus_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.regPotentialChange_of_islands_plus_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.barrierPotential_growth_iff_of_islands_plus_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.regPotential_growth_iff_of_islands_plus_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.RequestedOneStepIslandZeroCompensation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.RequestedBlockIslandZeroCompensation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.RequestedGrowthWitnessIslandZeroCompensation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.counterexample_35_53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.OneStepPlusTwoCompensationFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.oneStep_counterexample_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.requestedOneStepIslandZeroCompensation_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.requestedBlockIslandZeroCompensation_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.smallBlockGrowthWitness_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.smallBlockGrowthWitness_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.growthWitness_plusTwo_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.growthWitness_plusTwo_zero_outcomes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.requestedGrowthWitnessIslandZeroCompensation_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.named_growth_case_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.named_growth_case_alleged_values_refuted' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.blockPotentialChange_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.blockPotentialChange_zero_pop_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.blockRegPotentialChange_zero_pop_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.bitsBeforeDoubleZero' depends on axioms: [propext]
+'CollatzIslandCompensation.internalDoubleZeroPrefix' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.internalDoubleZeroPrefixLength' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.bitsValueMSB' does not depend on any axioms
+'CollatzIslandCompensation.internalDoubleZeroPrefixValue' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.prefixShortens' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.decidablePrefixShortens' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.regularizedBlockChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.RequestedRegularizedDescentOrPrefixShortening' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.smallBlockGrowthRegValues' does not depend on any axioms
+'CollatzIslandCompensation.smallBlockGrowthPrefixLengths' does not depend on any axioms
+'CollatzIslandCompensation.smallBlockGrowthDisjunctionFailures' does not depend on any axioms
+'CollatzIslandCompensation.RequestedGrowthWitnessDescentOrPrefixShortening' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.prefix_edge_examples' depends on axioms: [propext, Quot.sound]
+'CollatzIslandCompensation.smallBlockGrowth_regularized_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.smallBlockGrowth_prefix_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.smallBlockGrowth_descent_or_prefixShortening_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.growthWitness_2_2_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzIslandCompensation.requestedGrowthWitnessDescentOrPrefixShortening_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.regularized_growth_and_prefix_lengthening_79_202' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.requestedRegularizedDescentOrPrefixShortening_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.named_growth_case_canonical_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzIslandCompensation.named_growth_case_claimed_values_refuted' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,10 @@
+7^11=1977326743 < 2^31=2147483648
+N=1: prefix bijection and no-descent/high-frequency implication passed
+N=2: prefix bijection and no-descent/high-frequency implication passed
+N=3: prefix bijection and no-descent/high-frequency implication passed
+N=4: prefix bijection and no-descent/high-frequency implication passed
+N=5: prefix bijection and no-descent/high-frequency implication passed
+N=6: prefix bijection and no-descent/high-frequency implication passed
+N=7: prefix bijection and no-descent/high-frequency implication passed
+N=8: prefix bijection and no-descent/high-frequency implication passed
+All finite checks passed for N=1..8.

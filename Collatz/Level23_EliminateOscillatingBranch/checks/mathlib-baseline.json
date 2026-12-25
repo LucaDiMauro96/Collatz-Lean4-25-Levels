@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 6908882944,
+  "elapsed_seconds": 2.0987357609556057,
+  "exit_code": 0,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 13000000000,
+  "sampled_peak_rss_bytes": 6908932096,
+  "source": "Collatz/Level23_EliminateOscillatingBranch/checks/MathlibBaseline.lean"
+}

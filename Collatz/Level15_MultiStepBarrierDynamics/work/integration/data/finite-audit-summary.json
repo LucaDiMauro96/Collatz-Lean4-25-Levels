@@ -1,0 +1,74 @@
+{
+  "definitions": {
+    "size": "n.bit_length() (Nat.size for nonnegative n)",
+    "popCount": "n.bit_count()",
+    "bitIslands": "(n XOR (n >> 1)).bit_count()",
+    "barrierPotential": "size + popCount + bitIslands",
+    "acceleratedStep": "n//2 if even else (3*n+1)//2",
+    "first_drop": "least positive k with P(orbit(n,k)) < P(n)"
+  },
+  "range": {
+    "min_n": 3,
+    "max_n_exclusive": 65536,
+    "count": 65533
+  },
+  "search_cap": 10000,
+  "cross_check": {
+    "potential_implementations_equal_through_n_exclusive": 1048576
+  },
+  "c12": {
+    "valid": false,
+    "failure_count": 1,
+    "first_failure": 31,
+    "last_failure": 31,
+    "failure_counts_by_size": {
+      "5": 1
+    },
+    "max_failure_ratio": {
+      "n": 31,
+      "k": 62,
+      "size": 5
+    }
+  },
+  "n31": {
+    "size": 5,
+    "initial_P": 11,
+    "no_drop_through_k": 61,
+    "c12_bound": 60,
+    "first_drop_k": 62,
+    "orbit_at_drop": 10,
+    "P_at_drop": 10
+  },
+  "maximum_first_drop": {
+    "k": 133,
+    "n_values": [
+      45127
+    ]
+  },
+  "maximum_k_over_size": {
+    "n": 31,
+    "k": 62,
+    "size": 5,
+    "decimal": 12.4
+  },
+  "least_integer_c_for_this_range": 13,
+  "c_minus_1_failure_count": 1,
+  "c_minus_1_failures": [
+    31
+  ],
+  "scope_warning": "Finite audit only. This asserts no uniform/global drift and no Collatz convergence.",
+  "files": {
+    "earliest_drops_3_65535.csv": {
+      "bytes": 1679914,
+      "sha256": "26c4d81ee31456f947f206b164bf9ed8e90a366003c08628db9fd89e06b9eb84"
+    },
+    "c12_failures_3_65535.csv": {
+      "bytes": 100,
+      "sha256": "aaf080034860eaebe9bbd4d226f1c3ad725914842542030d9a1c4e48c169dad8"
+    },
+    "n31_candidates_through_75.json": {
+      "bytes": 5264,
+      "sha256": "b77e044078ff28b13a5b2b03554d4716d6aefca4334e3ce9182bd4c5cc8c0e28"
+    }
+  }
+}

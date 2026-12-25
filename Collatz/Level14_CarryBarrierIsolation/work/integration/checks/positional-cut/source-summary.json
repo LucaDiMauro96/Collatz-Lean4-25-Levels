@@ -1,0 +1,15 @@
+{
+  "source": "components/PositionalCut.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": [],
+  "public_declarations": 12,
+  "private_declarations": 0,
+  "apostrophe_declarations": [],
+  "attributed_declarations": [],
+  "standalone_attribute_commands": [],
+  "decide_sites": []
+}

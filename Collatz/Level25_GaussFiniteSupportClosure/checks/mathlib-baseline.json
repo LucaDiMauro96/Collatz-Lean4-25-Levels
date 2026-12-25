@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 6906777600,
+  "elapsed_seconds": 2.1180778539855964,
+  "exit_code": 0,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 13000000000,
+  "sampled_peak_rss_bytes": 6903676928,
+  "source": "Collatz/Level25_GaussFiniteSupportClosure/checks/MathlibBaseline.lean"
+}

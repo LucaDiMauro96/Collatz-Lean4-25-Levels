@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 8684683264,
+  "elapsed_seconds": 21.413604902045336,
+  "exit_code": 0,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 11500000000,
+  "sampled_peak_rss_bytes": 8684765184,
+  "source": "Collatz/Level21_MinimalCounterexampleBridge/work/IntegrationCore.lean"
+}

@@ -1,0 +1,4 @@
+PASS: 78 natural counts equal 78 independently computed signed-Gauss word counts
+PASS: sharp vanishing tails (2,4), (3,7), (4,8), with positive prior triangles
+PASS: every count 5<=L<=k<=12 is positive; cutoff 13 is explicitly vacuous
+Wrote FiniteCompatibilityCertificates.inc.lean and finite_compatibility_audit.json

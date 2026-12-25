@@ -1,0 +1,50 @@
+.scratch/level21/GaussDirectAxioms.lean:130:47: error: This simp argument is unused:
+  wordCorrection
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cycleCorrection, parityWord]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.scratch/level21/GaussDirectAxioms.lean:152:2: error: Tactic `decide` failed for proposition
+  gaussCanonicalResidue [] = 0
+because its `Decidable` instance
+  instDecidableEqNat (gaussCanonicalResidue []) 0
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+  match h : (gaussCanonicalResidue []).beq 0 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+.scratch/level21/GaussDirectAxioms.lean:181:52: error: unsolved goals
+a m C : ℕ
+hc : a.Coprime m
+hm : m ≠ 0
+hmi : 0 < ↑m
+hnonneg : 0 ≤ -a.gcdA m * ↑C % ↑m
+hcast : ↑((-a.gcdA m * ↑C).natMod ↑m) = -a.gcdA m * ↑C % ↑m
+hgcd1 : a.gcd m = 1
+hgcd : ↑a * a.gcdA m ≡ 1 [ZMOD ↑m]
+h : (↑a * a.gcdA m - 1) * ↑C ≡ (1 - 1) * ↑C [ZMOD ↑m]
+⊢ -(↑a * a.gcdA m * ↑C) + ↑C = ↑a * a.gcdA m * ↑C - ↑C
+.scratch/level21/GaussDirectAxioms.lean:212:43: error: This simp argument is unused:
+  wordCorrection
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [parityWord]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CollatzMinimalBridge.parityWord_dividend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzMinimalBridge.gaussCanonicalResidue_parityWord_mod' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CollatzMinimalBridge.gaussCanonicalResidue_parityWord_of_size' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

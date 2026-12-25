@@ -1,0 +1,4 @@
+PROVED #6. The argument was checked by: lean, model.
+  lean: PASS: compilazione diretta warningAsError, lake build Collatz 8715 job, lake build 8727 job, audit completo 141/141 con soli propext, Classical.choice, Quot.sound
+  compute: PASS: ricomputazione indipendente di tutti i 4093 casi discesa e 4095 arrivo, massimi 88/150, formule odd-prefix e modulo 4, frontiere e controesempio 27/60
+  model: PASS: lettura model del candidato m8 e audit avversario indipendente m5; quantificatori, casi, indici, ipotesi e limiti di scope controllati, nessun gap

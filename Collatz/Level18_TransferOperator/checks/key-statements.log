@@ -1,0 +1,74 @@
+CollatzTransferOperator.acceleratedStep_mod_of_modEq {K n m : ℕ} (h : n ≡ m [MOD 2 ^ (K + 1)]) :
+  CollatzTransferOperator.acceleratedStep n % 2 ^ K = CollatzTransferOperator.acceleratedStep m % 2 ^ K
+CollatzTransferOperator.exists_unique_even_preimage (K : ℕ) (r : Fin (2 ^ K)) :
+  ∃! x, Even ↑x ∧ CollatzTransferOperator.acceleratedStep ↑x % 2 ^ K = ↑r
+CollatzTransferOperator.exists_unique_odd_preimage (K : ℕ) (r : Fin (2 ^ K)) :
+  ∃! x, Odd ↑x ∧ CollatzTransferOperator.acceleratedStep ↑x % 2 ^ K = ↑r
+CollatzTransferOperator.preimage_iff {K : ℕ} {r : Fin (2 ^ K)} (x : Fin (2 ^ (K + 1))) :
+  CollatzTransferOperator.acceleratedStep ↑x % 2 ^ K = ↑r ↔
+    x = CollatzTransferOperator.evenPreimage K r ∨ x = CollatzTransferOperator.oddPreimage K r
+CollatzTransferOperator.koopman_transfer_duality (K : ℕ) (f : CollatzTransferOperator.Obs K)
+  (ρ : CollatzTransferOperator.Obs (K + 1)) :
+  ∑ x, CollatzTransferOperator.koopmanOp K f x * ρ x = 2 * ∑ r, f r * CollatzTransferOperator.transferOp K ρ r
+CollatzTransferOperator.transferOp_koopmanOp (K : ℕ) (μ : CollatzTransferOperator.Obs K) :
+  CollatzTransferOperator.transferOp K (CollatzTransferOperator.koopmanOp K μ) = μ
+CollatzTransferOperator.truncTransfer_eq_transfer_periodic (K : ℕ) (μ : CollatzTransferOperator.Obs K) :
+  CollatzTransferOperator.truncTransfer K μ =
+    CollatzTransferOperator.transferOp K (CollatzTransferOperator.periodicExtend K μ)
+CollatzTransferOperator.mass_periodicExtend (K : ℕ) (μ : CollatzTransferOperator.Obs K) :
+  CollatzTransferOperator.mass (CollatzTransferOperator.periodicExtend K μ) = 2 * CollatzTransferOperator.mass μ
+CollatzTransferOperator.mass_transferOp (K : ℕ) (ρ : CollatzTransferOperator.Obs (K + 1)) :
+  CollatzTransferOperator.mass (CollatzTransferOperator.transferOp K ρ) = 1 / 2 * CollatzTransferOperator.mass ρ
+CollatzTransferOperator.mass_truncTransfer (K : ℕ) (μ : CollatzTransferOperator.Obs K) :
+  CollatzTransferOperator.mass (CollatzTransferOperator.truncTransfer K μ) = CollatzTransferOperator.mass μ
+CollatzTransferOperator.truncTransfer_nonneg (K : ℕ) (μ : CollatzTransferOperator.Obs K)
+  (hμ : ∀ (r : Fin (2 ^ K)), 0 ≤ μ r) (r : Fin (2 ^ K)) : 0 ≤ CollatzTransferOperator.truncTransfer K μ r
+CollatzTransferOperator.truncTransfer_pos (K : ℕ) (μ : CollatzTransferOperator.Obs K)
+  (hμ : ∀ (r : Fin (2 ^ K)), 0 < μ r) (r : Fin (2 ^ K)) : 0 < CollatzTransferOperator.truncTransfer K μ r
+CollatzTransferOperator.truncTransfer_norm_le (K : ℕ) (μ : CollatzTransferOperator.Obs K) :
+  ‖CollatzTransferOperator.truncTransfer K μ‖ ≤ ‖μ‖
+CollatzTransferOperator.uniform_stationary_truncTransfer (K : ℕ) :
+  CollatzTransferOperator.truncTransfer K (CollatzTransferOperator.uniform K) = CollatzTransferOperator.uniform K
+CollatzTransferOperator.truncTransfer_one_ne_id : CollatzTransferOperator.truncTransfer 1 ≠ id
+CollatzTransferOperator.truncMatrix_pow_four :
+  CollatzTransferOperator.truncMatrix 4 ^ 4 = CollatzTransferOperator.uniformMatrix 4
+CollatzTransferOperator.truncMatrix_pow_six :
+  CollatzTransferOperator.truncMatrix 6 ^ 6 = CollatzTransferOperator.uniformMatrix 6
+CollatzTransferOperator.truncMatrix_pow_three_ne_uniform_four :
+  CollatzTransferOperator.truncMatrix 4 ^ 3 ≠ CollatzTransferOperator.uniformMatrix 4
+CollatzTransferOperator.truncMatrix_pow_five_ne_uniform_six :
+  CollatzTransferOperator.truncMatrix 6 ^ 5 ≠ CollatzTransferOperator.uniformMatrix 6
+CollatzTransferOperator.truncTransfer_pow_uniform_four (μ : CollatzTransferOperator.Obs 4) :
+  (CollatzTransferOperator.truncTransfer 4)^[4] μ =
+    CollatzTransferOperator.mass μ • CollatzTransferOperator.uniformProb 4
+CollatzTransferOperator.truncTransfer_pow_uniform_six (μ : CollatzTransferOperator.Obs 6) :
+  (CollatzTransferOperator.truncTransfer 6)^[6] μ =
+    CollatzTransferOperator.mass μ • CollatzTransferOperator.uniformProb 6
+CollatzTransferOperator.stationary_uniform_four {μ : CollatzTransferOperator.Obs 4}
+  (h : CollatzTransferOperator.truncTransfer 4 μ = μ) :
+  μ = CollatzTransferOperator.mass μ • CollatzTransferOperator.uniformProb 4
+CollatzTransferOperator.stationary_uniform_six {μ : CollatzTransferOperator.Obs 6}
+  (h : CollatzTransferOperator.truncTransfer 6 μ = μ) :
+  μ = CollatzTransferOperator.mass μ • CollatzTransferOperator.uniformProb 6
+CollatzTransferOperator.meanZero_vanishes_four {μ : CollatzTransferOperator.Obs 4}
+  (hμ : CollatzTransferOperator.mass μ = 0) : (CollatzTransferOperator.truncTransfer 4)^[4] μ = 0
+CollatzTransferOperator.meanZero_vanishes_six {μ : CollatzTransferOperator.Obs 6}
+  (hμ : CollatzTransferOperator.mass μ = 0) : (CollatzTransferOperator.truncTransfer 6)^[6] μ = 0
+CollatzTransferOperator.no_meanZero_one_step_contraction_4 {c : ℝ} (hc : c < 1) :
+  CollatzTransferOperator.mass CollatzTransferOperator.contractionWitness4 = 0 ∧
+    CollatzTransferOperator.contractionWitness4 ≠ 0 ∧
+      ¬‖CollatzTransferOperator.truncTransfer 4 CollatzTransferOperator.contractionWitness4‖ ≤
+          c * ‖CollatzTransferOperator.contractionWitness4‖
+CollatzTransferOperator.no_meanZero_one_step_contraction_6 {c : ℝ} (hc : c < 1) :
+  CollatzTransferOperator.mass CollatzTransferOperator.contractionWitness6 = 0 ∧
+    CollatzTransferOperator.contractionWitness6 ≠ 0 ∧
+      ¬‖CollatzTransferOperator.truncTransfer 6 CollatzTransferOperator.contractionWitness6‖ ≤
+          c * ‖CollatzTransferOperator.contractionWitness6‖
+CollatzTransferOperator.expected_cycleOdds_eq_half (k : ℕ) :
+  (∑ n, ↑(CollatzTransferOperator.cycleOdds (↑n) k)) / 2 ^ k = ↑k / 2
+CollatzTransferOperator.expected_cycleOdds_eq_half_mul (k : ℕ) :
+  1 / 2 ^ k * ∑ n, ↑(CollatzTransferOperator.cycleOdds (↑n) k) = ↑k / 2
+CollatzTransferOperator.finiteSupport_exists_unique {K n : ℕ} (_hn : 0 < n) (hK : n.size ≤ K) :
+  ∃! x, ↑x = n ∧ ∀ (i : ℕ), n.size ≤ i → i < K → (↑x).testBit i = false
+CollatzTransferOperator.finiteSupport_eq_residue (K n : ℕ) (hK : n.size ≤ K) :
+  CollatzTransferOperator.finiteSupport K n hK = CollatzTransferOperator.residue K n

@@ -1,0 +1,8 @@
+'CollatzGaussEulerAssault.acceleratedOrbit_two_pow_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzGaussEulerAssault.gaussCanonicalResidue_replicate_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzGaussEulerAssault.gaussCanonicalResidue_replicate_true_ge_two_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzGaussEulerAssault.uniform_all_true_escape_for_any_L' depends on axioms: [propext, Classical.choice, Quot.sound]

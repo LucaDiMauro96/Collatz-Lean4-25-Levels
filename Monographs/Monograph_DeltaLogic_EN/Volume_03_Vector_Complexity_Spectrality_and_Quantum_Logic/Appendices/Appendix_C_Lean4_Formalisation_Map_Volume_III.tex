@@ -1,0 +1,945 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  APPENDICE C — Mappa completa ai moduli Lean 4 del Volume III
+% ============================================================
+\setcounter{chapter}{2}
+\chapter{Complete Map to the Lean 4 Modules of Volume III}
+\label{app:lean-map-vol3}
+
+\begin{intuizione}[The map of Volume III]
+Volume~I closed with Appendix~A, Volume~II with Appendix~B; this appendix closes Volume~III and, with it, the trilogy. The six chapters have traversed five layers: the spectral analysis of limit frequencies, dynamic entropy and Markov chains, vector complexity and $2\times 2$ chirality, the finite-dimensional chiral hierarchy, Weyl systems on Hilbert spaces, the open Lindblad dynamics. Appendix~C is the topographic map of that territory: it says where each declaration lives, what has been proved, what is assumed as a hypothesis, and how to verify everything in person.
+\end{intuizione}
+
+\noindent
+Volume~III uses five modules of the \leanfile{DeltaLog} project: \leanfile{DLSpectralALM.lean}, \leanfile{DeltaLogicBase.lean}, \leanfile{ImproveModel.lean}, \leanfile{DLHilbertian.lean} and \leanfile{DLQuantumComplete.lean}. They contain the definitions and theorems that the chapters have cited in the \textsf{Lean~4} boxes: observables and spectral decomposition, Shannon entropy and two-state Markov chains, vector complexity and Pauli chirality, the Gell-Mann matrices and the complementary projector, the unitary Weyl system with the finite-dimensional obstruction and the clock-and-shift pair, the Lindblad generator and the dephasing semigroup. The appendix is organised in three parts.
+\begin{enumerate}
+  \item \textbf{Architecture} (\S\ref{sec:app3-moduli}--\S\ref{sec:app3-dlquantum}): the modules, the import chain, the namespaces, the legend of the statuses, the internal structure of each module.
+  \item \textbf{Complete map} (\S\ref{sec:app3-tabella}): the master table of declarations, ordered by chapter, with the Lean~4 identifier, the mathematical content, the status and the module.
+  \item \textbf{Balance, verification and synthesis} (\S\ref{sec:app3-bilancio}--\S\ref{sec:app3-sintesi}): the balance of hypotheses and limits, the practical guide to compilation and to the audit of axioms, the synoptic table of the three phases of undecidability that closes the trilogy.
+\end{enumerate}
+
+% ------------------------------------------------------------
+\section{The modules of Volume III}
+\label{sec:app3-moduli}
+
+The project is the Lake package \leanid{DeltaLog}, version \leanid{0.1.0}. The file \leanfile{lean-toolchain} fixes the version \leanid{leanprover/lean4:v4.33.1}; the \leanfile{lakefile.toml} declares eight roots, among them the five modules of Volume~III. Table~\ref{tab:app3-moduli} lists them with the number of lines, the content and the chapters that use them.
+
+\begin{longtable}{@{}p{0.25\textwidth} r p{0.41\textwidth} p{0.16\textwidth}@{}}
+\caption{The modules of Volume~III.}\label{tab:app3-moduli}\\
+\toprule
+\textbf{Module} & \textbf{Lines} & \textbf{Content} & \textbf{Chapters} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Module} & \textbf{Lines} & \textbf{Content} & \textbf{Chapters} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanfile{DLSpectralALM.lean} & 1009 & \leanidb{DeltaLogic.SpectralALM}, \leanidb{CHSignature}, \leanidb{Density}, \leanidb{MarkovSpectral}, \leanidb{CylinderAndMarkovBridge}, \leanidb{Conjecture5Framework} & ch.~1--2 \\
+\leanfile{DeltaLogicBase.lean} & 4594 & part of Volume~III: \leanidb{AdmissibleComplexity}, \leanidb{VectorComplexity}, \leanidb{Step1_VectorAIR_To_AOT}--\leanidb{Step5_ChiralBridge}, \leanidb{SetModelInstantiation}, \leanidb{SetModelAdmissible}, \leanidb{SetModelTrajectory}, \leanidb{SetModelStabilization} & ch.~3--4 \\
+\leanfile{ImproveModel.lean} & 1355 & \leanidb{SetModelQuantumN3}, \leanidb{SetModelQuantumN4}, \leanidb{SetModelQuantumN}, \leanidb{SetModelQuantumAlignment4}, \leanidb{SetModelFiniteQuantumInterface} & ch.~4 \\
+\leanfile{DLHilbertian.lean} & 1266 & \leanidb{DeltaQuantumHilbert.WeylForcingSystem}, root (Koopman, dephasing, classical limit), \leanidb{DeltaQuantumHilbert.SpectralAndLindblad}, \leanidb{DeltaQuantumHilbert.CategoricalHoTT}, \leanidb{DeltaQuantumHilbert.DissipativeLifting} & ch.~5--6 \\
+\leanfile{DLQuantumComplete.lean} & 1378 & \leanidb{DeltaQuantumComplete}: finite-dimensional obstruction, clock-and-shift, Lindblad semigroup, unitary category & ch.~5--6 \\
+\end{longtable}
+
+\noindent
+The five modules of Volume~III rest on Mathlib~4 and, for \leanfile{ImproveModel.lean}, \leanfile{DLHilbertian.lean} and \leanfile{DLQuantumComplete.lean}, on the base module \leanfile{DeltaLogicBase.lean} (4594 lines), which belongs to Volume~I and which Volume~III uses for the chiral part and for the concrete model \leanid{SetModel}. The other three modules of the project remain outside Volume~III: \leanfile{DLNonTrivialModel.lean} (1775 lines) is from Volume~I, \leanfile{DLForcingNames.lean} (2042 lines) and \leanfile{DLModalDynamic.lean} (5407 lines) from Volume~II.
+
+\subsection{The import chain}
+
+The dependency graph is acyclic and has a simple shape.
+\begin{itemize}
+  \item \leanid{DLSpectralALM} imports only Mathlib modules: measure (\leanidb{Mathlib.MeasureTheory.Measure.MeasureSpace}, \leanidb{...Measure.Dirac}, \leanidb{...Measure.MutuallySingular}), $L^p$ spaces and simple functions (\leanidb{Mathlib.MeasureTheory.Function.LpSpace.Basic}, \leanidb{...Function.SimpleFunc}), logarithm, complex trigonometry, matrix notation, real and complex numbers, algebra of finite sums. It does not depend on any other module of the project.
+  \item \leanid{DeltaLogicBase} imports only Mathlib: topology, set theory (cardinals, ordinals, \leanid{ZFC}), measures and probability, matrices and trace.
+  \item \leanid{ImproveModel} imports \leanid{DeltaLogicBase} and some Mathlib modules (complex numbers, matrices, trace, tactics, \leanidb{Mathlib.SetTheory.ZFC.Basic}, \leanidb{Mathlib.SetTheory.Cardinal.Ordinal}).
+  \item \leanid{DLHilbertian} imports \leanid{DeltaLogicBase} and \leanid{ImproveModel}, plus the Mathlib modules for Hilbert spaces\newline (\leanidb{Mathlib.Analysis.InnerProductSpace.Basic}, \leanidb{...InnerProductSpace.Adjoint}), trigonometry, derivatives (\leanidb{Mathlib.Analysis.Calculus.Deriv.Basic}, \leanidb{...Deriv.Mul}, \leanidb{...Deriv.Add}), exponential (\leanidb{Mathlib.Analysis.SpecialFunctions.ExpDeriv}), $L^2$ spaces (\leanidb{Mathlib.MeasureTheory.Function.L2Space}) and invariant measures (\leanidb{Mathlib.Dynamics.Ergodic.MeasurePreserving}).
+  \item \leanid{DLQuantumComplete} imports \leanid{ImproveModel} and \leanid{DLHilbertian} (with \leanid{import all}), plus Mathlib for permutations and permutation matrices (\leanidb{Mathlib.GroupTheory.Perm.Fin}, \leanidb{Mathlib.LinearAlgebra.Matrix.Permutation}), the matrix norm, derivatives of product functions and category theory (\leanidb{Mathlib.CategoryTheory.Category.Basic}, \leanidb{...Functor.Basic}).
+\end{itemize}
+
+\noindent
+In short: \leanid{DeltaLogicBase} $\to$ \leanid{ImproveModel} $\to$ \leanid{DLHilbertian} $\to$ \leanid{DLQuantumComplete}, with \leanid{DLSpectralALM} standing on its own. The command \leanid{lake build} compiles all eight roots and reports \leanid{Build completed successfully (3607 jobs)}.
+
+\subsection{The perimeter of Volume III inside \texorpdfstring{\texttt{DeltaLogicBase.lean}}{DeltaLogicBase.lean}}
+
+\leanfile{DeltaLogicBase.lean} has 4594 lines and contains much material from Volume~I (the twenty-five stages \leanid{ConcreteDeltaStep1}--\leanid{ConcreteDeltaStep25}, the multiverses, the trajectories). Volume~III uses two blocks of it:
+\begin{itemize}
+  \item lines 209--337, with \leanid{AdmissibleComplexity} (line 209), \leanid{VectorComplexity} (280), \leanid{VectorComplexity.IsIndependent} (287), \leanid{IsOrthogonalExtension} (299), \leanid{IsOrthogonalExtension.refl} (308) and \leanid{IsIndependent.has_orthogonal_extension} (317): it is the abstract vector complexity of \S\ref{sec:cap3-vettoriale};
+  \item lines 2946--4296, with the namespaces \leanidb{Step1_VectorAIR_To_AOT} (2946), \leanidb{Step2_WeylChirality} (2990), \leanidb{Step3_UniquenessACH} (3083), \leanidb{Step4_ChiralGroundStateCH} (3139), \leanidb{SetModelInstantiation} (3615),\newline \leanidb{SetModelAdmissible} (3659), \leanidb{SetModelTrajectory} (3755), \leanidb{SetModelStabilization} (3820), \leanidb{SetModelDeltaBridge} (3882), \leanidb{SetModelClassBridge} (3934) and \leanidb{Step5_ChiralBridge} (4096): it is the $2\times 2$ chirality of Chapter~3 and the concrete model \leanid{SetModel} that Chapter~4 uses.
+\end{itemize}
+Between the two blocks and after them the file contains the \leanid{ConcreteDeltaStep} of Volume~I: a reader looking for a name of Volume~III must know that it coexists with much material from other volumes. The \leanid{public section} sections of the file begin at lines 68, 2988, 3613, 4094 and 4297: outside them only the declarations marked \leanid{public} one by one are public.
+
+% ------------------------------------------------------------
+\section{How to read the map}
+\label{sec:app3-leggere}
+
+The following table fixes the meaning of the four statuses used in the master table, plus the symbol $\dagger$. The convention is that of the chapters of Volume~III.
+
+\begin{center}
+\begin{tabular}{@{}c p{0.74\textwidth}@{}}
+\hline
+\textbf{Status} & \textbf{Meaning} \\
+\hline
+\textbf{[P]} & \emph{Proved}: theorem proved; the possible hypotheses are ordinary mathematical conditions (probability measure, measurability, $0 < \varepsilon$, $\sin\theta \ne 0$, etc.). \\
+\textbf{[C]} & \emph{Conditional}: the type of the declaration contains an explicit non-ordinary hypothesis: Conjecture~5, the simple approximation structure, a density assumption. \\
+\textbf{[H]} & \emph{Structural hypothesis}: field of a structure or predicate assumed as a working hypothesis (for example the fields of \leanid{VectorAIR}, of \leanid{WeylForcingSystem} or of \leanid{SpectralDecomposition}). \\
+\textbf{def} & Definition, abbreviation, structure or inductive type (not a theorem). \\
+$\dagger$ & \emph{Internal declaration}: appears in the source but is not exported by the module; to call it from an external file one must first make it \leanid{public}. \\
+\hline
+\end{tabular}
+\end{center}
+
+\medskip
+\noindent
+\textbf{Convention on names.} In the master table the identifiers are written without the namespace prefix when this is clear from the chapter; the complete namespaces are listed in Table~\ref{tab:app3-namespace}. For example \leanid{chiCL_eq_neg_sigmaY} is \leanidb{Step2_WeylChirality.chiCL_eq_neg_sigmaY}, \leanid{weyl_det_constraint} is \leanidb{DeltaQuantumComplete.weyl_det_constraint}, \leanid{dephaseMat} is \leanidb{dephaseMat} (root namespace of \leanfile{DLHilbertian.lean}).
+
+{\footnotesize\begin{longtable}{@{}p{0.44\textwidth} p{0.08\textwidth} p{0.40\textwidth}@{}}
+\caption{The main namespaces of Volume~III.}\label{tab:app3-namespace}\\
+\toprule
+\textbf{Namespace} & \textbf{Module} & \textbf{Content} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Namespace} & \textbf{Module} & \textbf{Content} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanidb{DeltaLogic.SpectralALM} & DLS & observables, spectrum, Shannon entropy, non-reconstructibility \\
+\leanidb{DeltaLogic.SpectralALM.CHSignature} & DLS & spectral signature of $CH$ \\
+\leanidb{DeltaLogic.SpectralALM.Density} & DLS & density and measures \\
+\leanidb{DeltaLogic.SpectralALM.MarkovSpectral} & DLS & correlation parameter, autocorrelation, Poisson density \\
+\texttt{...MarkovSpectral.\allowbreak TwoStateMarkovProcess} & DLS & \leanid{pi0}, \leanid{pi1}, \leanid{transMat}, \leanid{statVec} \\
+\leanidb{DeltaLogic.SpectralALM.CylinderAndMarkovBridge} & DLS & prefix cylinders, simple functions, geometric sum \\
+\leanidb{DeltaLogic.SpectralALM.Conjecture5Framework} & DLS & statement of Conjecture~5 \\
+\leanidb{DeltaLogic} & DLB & \leanid{AdmissibleComplexity}, \leanid{VectorComplexity}, \leanid{IsOrthogonalExtension} \\
+\leanidb{Step1_VectorAIR_To_AOT} & DLB & \leanid{LexLt}, \leanid{VectorComplexityPair}, \leanid{VectorAIR}, steps of Type A and B \\
+\leanidb{Step2_WeylChirality} & DLB & \leanid{M2}, \leanid{sigmaX}, \leanid{sigmaY}, \leanid{sigmaZ}, \leanid{chiCL} \\
+\leanidb{Step3_UniquenessACH} & DLB & \leanid{entries_of_anticomm_pauli}, \leanid{real_eq_one_of_sq_eq_one_and_pos} \\
+\leanidb{Step4_ChiralGroundStateCH} & DLB & \leanid{chiDiag}, \leanid{H_Q}, \leanid{rhoGround}, \leanid{energy_gap_eq_two} \\
+\leanidb{Step5_ChiralBridge} & DLB & \leanid{IsOrientation}, \leanid{H}, \leanid{P_CH}, \leanid{groundProj_unique}, \leanid{air_imp_ground_ch} \\
+\leanidb{SetModelInstantiation} & DLB & \leanid{SetModel}, \leanid{CH_set}, \leanid{Ccanon_set}, \leanid{ch_set_iff_canon} \\
+\leanidb{SetModelAdmissible} & DLB & \leanid{Ext} ($\hookrightarrow_{\mathrm{e}}$), \leanid{AddsReal}, \leanid{canonAdmissible} \\
+\leanidb{SetModelTrajectory} & DLB & \leanid{SetTrajectory}, \leanid{not_ch_at_step_of_addsReal} \\
+\leanidb{SetModelStabilization} & DLB & \leanid{NoNewRealsFrom}, \leanid{canon_stabilizes_from}, \leanid{ch_set_iff_from} \\
+\leanidb{SetModelQuantumN3} & IMP & \leanid{LexLt3}, \leanid{VectorAIR3}, \leanid{gellMann1}, \leanid{chiCL3}, \leanid{n3_ground_trace} \\
+\leanidb{SetModelQuantumN4} & IMP & \leanid{LexLt4}, \leanid{VectorAIR4}, \leanid{opX4}, \leanid{chiCL4}, \leanid{n4_ground_trace} \\
+\leanidb{SetModelQuantumN} & IMP & \leanid{LexLtN}, \leanid{VectorAIRN}, \leanid{projComplementN}, \leanid{chiCLN}, \leanid{nxn_ground_trace} \\
+\leanidb{SetModelQuantumAlignment4} & IMP & the five $4\times 4$ alignment lemmas \\
+\leanidb{SetModelFiniteQuantumInterface} & IMP & \leanid{FiniteStateObs}, \leanid{expectation}, \leanid{groundStateChiObs} \\
+\leanidb{DeltaQuantumHilbert} & HLB & \leanid{WeylForcingSystem} \\
+\leanidb{DeltaQuantumHilbert.WeylForcingSystem} & HLB & \leanid{W}, \leanid{chi}, \leanid{weyl_chi_selfAdjoint}, \leanid{commutator_eq_smul} \\
+\leanidb{DeltaQuantumHilbert.SpectralAndLindblad} & HLB & \leanid{SpectralProjector}, \leanid{lindbladGenerator}, \leanid{trace_lindbladGenerator_zero}, \leanid{popZeroTrajectory} \\
+\leanidb{DeltaQuantumHilbert.CategoricalHoTT} & HLB & \leanid{QForObj}, \leanid{HoTTTypeObj}, \leanid{transportPath}, \leanid{conjugateLinearMap} \\
+\leanidb{DeltaQuantumHilbert.DissipativeLifting} & HLB & \leanid{liftQubitMapOnPair}, \leanid{liftLindbladBaireQubit} \\
+root of \leanfile{DLHilbertian.lean} & HLB & \leanid{koopmanBaire}, \leanid{BaireL2}, \leanid{dephaseMat}, \leanid{PartialCollapseFrame}, \leanid{gradino4_gap_decoherence_conj}, \leanid{coherence_conj} \\
+\leanidb{DeltaQuantumComplete} & QCM & \leanid{weyl_det_constraint}, \leanid{clockMatrix}, \leanid{lindbladEvol}, \leanid{UnitaryHilbertObj}, \leanid{unitaryHilbertToHoTT} \\
+\end{longtable}
+}
+
+\medskip
+\noindent
+\textbf{Public declarations and internal declarations.} Lean~4.33's module system distinguishes exported declarations (\leanid{public} or inside a \leanid{public section}) from those internal to the module. Out of 381 rows of the master table, 32 are internal and carry the symbol $\dagger$: 22 in Chapter~1 (the structure \leanid{SpectralDecomposition}, \leanid{LimitFrequencySpectrum} and their fields, the spectral theorems of rows 63--140, the entropic structure \leanid{DynamicEntropyProfile} with its theorems of rows 210--232, the two non-reconstructibility theorems of rows 281--289, the four declarations of \leanid{CHSignature}), 9 in Chapter~2 (the three theorems on \leanid{binaryShannonEntropy}, the entropic profile with three theorems, the two non-reconstructibility theorems) and 1 in Chapter~3 (only \leanid{VectorComplexity.IsOrthogonalExtension.refl}). The other 349 are exported. The \leanid{VectorComplexity} block of \leanfile{DeltaLogicBase.lean} and the three theorems of \leanid{SetModelTrajectoryBridge} and \leanid{SetModelQuantumTrajectoryBridge} in \leanfile{ImproveModel.lean} were exported in December 2026: their rows no longer carry the symbol $\dagger$. If a name is not found by \texttt{\#check} in an external file, the cause may be visibility or the lack of the namespace: Table~\ref{tab:app3-namespace} and the symbol $\dagger$ allow the two cases to be distinguished.
+
+\medskip
+\noindent
+\textbf{Why so many internal declarations.} The module \leanfile{DLSpectralALM.lean} opens the \leanid{public section} only from line 368 onwards: the first part of the file (observables, spectrum, entropy) was written before adopting the discipline of public sections, and its theorems remained internal. The \leanid{VectorComplexity} block of \leanfile{DeltaLogicBase.lean} was instead exported in December 2026 (together with the other declarations cited by Volume~III); only \leanid{VectorComplexity.IsOrthogonalExtension.refl} remains internal. It is not a choice of merit: an internal declaration can be made public with a line of \leanid{public}; the table flags it so that a reader who wishes to use it in an external file knows that they must do so.
+% ------------------------------------------------------------
+\section{Architecture of \texorpdfstring{\texttt{DLSpectralALM.lean}}{DLSpectralALM.lean}}
+\label{sec:app3-dls}
+
+The file \leanfile{DLSpectralALM.lean} has 1009 lines and gathers the analytic and spectral layer of Volume~III: the observables on the space of trajectories, the Lebesgue spectral decomposition, Shannon entropy, non-reconstructibility, two-state Markov chains and the Poisson kernel. It is organised in seven blocks, listed in Table~\ref{tab:app3-arch-dls}. The \leanid{public section} sections of the file begin at lines 368, 525, 832 and 960: the first three blocks (lines 26--358) are outside them, and their declarations are exported only if marked \leanid{public} (for example \leanid{binaryShannonEntropy}, \leanid{MeanObservable}, \leanid{PolarizedMean}, \leanid{non_reconstructible_half_mean_from_polarized}).
+
+\begin{longtable}{@{}p{0.19\textwidth} p{0.11\textwidth} p{0.51\textwidth} p{0.08\textwidth}@{}}
+\caption{Architecture of \leanfile{DLSpectralALM.lean}.}\label{tab:app3-arch-dls}\\
+\toprule
+\textbf{Block} & \textbf{Lines} & \textbf{Main declarations} & \textbf{Ch.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Block} & \textbf{Lines} & \textbf{Main declarations} & \textbf{Ch.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Spectrum and limit frequency & 26--144 & \leanidb{SpectralDecomposition}, \leanidb{LimitFrequencySpectrum}, \leanidb{spectralMeasureFromLimit}, \leanidb{cont_mass_eq_zero_of_freq_in_zero_one}, \leanidb{cont_mass_pos_of_freq_in_open_unit}, \leanidb{pureDiscreteDecomposition}, \leanidb{mixed_spectrum_has_atom_and_cont}, \leanidb{freq_in_zero_one_iff_cont_mass_zero}, \leanidb{oscillatingDecomposition} & 1 \\
+Shannon entropy & 146--243 & \leanidb{binaryShannonEntropy}, \leanidb{binaryShannonEntropy_zero}, \leanidb{binaryShannonEntropy_one}, \leanidb{binaryShannonEntropy_nonneg}, \leanidb{DynamicEntropyProfile}, \leanidb{hDyn_le_logTwo}, \leanidb{hDyn_eq_zero_of_freq_in_zero_one}, \leanidb{freq_not_in_zero_one_of_pos_hDyn} & 2 \\
+Non-reconstructibility & 245--303 & \leanidb{MeanObservable}, \leanidb{PolarizedMean}, \leanidb{non_reconstructible_half_mean_from_polarized}, \leanidb{entropy_invariance_obstruction}, \leanidb{spectral_entropic_nonreconstructibility_conj} & 1--2 \\
+Signature of $CH$ & 305--358 & \leanidb{chFragileZeroSpectrum}, \leanidb{chFragile_cont_mass_zero}, \leanidb{chFragile_entropy_zero}, \leanidb{ch_spectral_entropic_conj} & 1 \\
+Trajectories and cylinders & 360--515 & \leanidb{TrajSpace}, \leanidb{sigmaStep}, \leanidb{iterSigma}, \leanidb{obsSymbol}, \leanidb{koopmanPow}, \leanidb{cylinder}, \leanidb{cylinderIndicator}, \leanidb{AsymptoticTruthAlgebra}, \leanidb{cylinderIndicator_factorization}, \leanidb{CylinderSimpleApprox}, \leanidb{algebra_dense_in_L1}, \leanidb{density_vs_nonreconstructibility_contrast} & 1 \\
+Spectral Markov & 517--820 & \leanidb{TwoStateMarkovProcess}, \leanidb{pi0}, \leanidb{pi1}, \leanidb{transMat}, \leanidb{statVec}, \leanidb{pi0_add_pi1}, \leanidb{statVec_mulVec}, \leanidb{corrParam}, \leanidb{parityAutocorr}, \leanidb{poissonDenom}, \leanidb{paritySpectralDensity}, \leanidb{poissonDenom_ge_sq_one_sub_abs}, \leanidb{poissonDenom_pos}, \leanidb{paritySpectralDensity_pos}, \leanidb{parityAutocorr_decay_formula}, \leanidb{parityAutocorr_tendsto_sq_half}, \leanidb{markovEntropyRate}, \leanidb{markovEntropyRate_symmetric}, \leanidb{half_symmetric_profile} & 2 \\
+Cylinder--Markov bridge & 822--951 & \leanidb{prefixCylinder}, \leanidb{mem_prefixCylinder_iff}, \leanidb{twoValuedSimpleFunc}, \leanidb{geom_sum_complex_sub_one}, \leanidb{geom_sum_complex_one_sub}, \leanidb{poissonDenom_zero}, \leanidb{cylinder_geomSum_entropy_conj} & 1--2 \\
+Conjecture 5 & 953--1009 & \leanidb{SpectralExpressibilityClass}, \leanidb{ModalSpectralProfile}, \leanidb{Conjecture5Statement}, \leanidb{finitary_implies_non_ac_under_conj5} & 1 \\
+\end{longtable}
+
+\noindent
+The file also contains the algebraic bridge between the complex geometric series and the Poisson kernel: \leanid{poissonComplexTerm}, \leanid{norm_poissonComplexTerm_lt_one}, \leanid{tsum_poissonComplexTerm}, \leanid{two_re_inv_one_sub_sub_one_eq_poisson} (lines 699--765). The structure of the file is layered: first the spectral decomposition and its theorems (lines 26--144), then entropy (146--243) and non-reconstructibility (245--303), then the spectral signature of $CH$ (305--358), then the concrete model of Baire space with cylinders (360--515), the Markov chain with the Poisson density (517--820), the bridge between the two (822--951) and Conjecture~5 (953--1009).
+
+% ------------------------------------------------------------
+\section{The part of Volume III of \texorpdfstring{\texttt{DeltaLogicBase.lean}}{DeltaLogicBase.lean}}
+\label{sec:app3-dlb}
+
+\leanfile{DeltaLogicBase.lean} has 4594 lines; Volume~III uses the blocks listed in Table~\ref{tab:app3-arch-dlb}. The first is the abstract vector complexity of \S\ref{sec:cap3-vettoriale}; the second is the $2\times 2$ chirality and the concrete model \leanid{SetModel} of Chapters~3--4.
+
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.32\textwidth} p{0.09\textwidth} p{0.43\textwidth} p{0.05\textwidth}@{}}
+\caption{Architecture of the part of Volume~III of \leanfile{DeltaLogicBase.lean}.}\label{tab:app3-arch-dlb}\\
+\toprule
+\textbf{Namespace or block} & \textbf{Lines} & \textbf{Main declarations} & \textbf{Ch.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Namespace or block} & \textbf{Lines} & \textbf{Main declarations} & \textbf{Ch.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanidb{DeltaLogic} (scalar complexity) & 209--275 & \leanidb{AdmissibleComplexity} & 3 \\
+\leanidb{DeltaLogic} (vector complexity) & 280--337 & \leanidb{VectorComplexity}, \leanidb{VectorComplexity.IsIndependent}, \leanidb{IsOrthogonalExtension}, \leanidb{VectorComplexity.IsOrthogonalExtension.refl}, \leanidb{VectorComplexity.IsIndependent.has_orthogonal_extension} & 3 \\
+\leanidb{Step1_VectorAIR_To_AOT} & 2946--2981 & \leanidb{LexLt}, \leanidb{VectorComplexityPair}, \leanidb{vecVal}, \leanidb{VectorAIR}, \leanidb{IsTypeAStep}, \leanidb{IsTypeBStep}, \leanidb{lexLt_of_typeB}, \leanidb{typeB_impossible_under_air} & 3 \\
+\leanidb{Step2_WeylChirality} & 2990--3078 & \leanidb{M2}, \leanidb{sigmaX}, \leanidb{sigmaY}, \leanidb{sigmaZ}, \leanidb{U_C}, \leanidb{U_L}, \leanidb{sigmaX_mul_sigmaZ_eq_neg}, \leanidb{chiCL}, \leanidb{chiLC}, \leanidb{chiCL_eq_neg_sigmaY}, \leanidb{chiCL_isHermitian}, \leanidb{chiCL_sq}, \leanidb{chiLC_eq_neg_chiCL} & 3 \\
+\leanidb{Step3_UniquenessACH} & 3083--3133 & \leanidb{entries_of_anticomm_pauli}, \leanidb{real_eq_one_of_sq_eq_one_and_pos} & 3 \\
+\leanidb{Step4_ChiralGroundStateCH} & 3139--3180 & \leanidb{chiDiag}, \leanidb{H_Q}, \leanidb{rhoGround}, \leanidb{trace_rhoGround_mul_HQ}, \leanidb{trace_rhoGround_mul_chiDiag}, \leanidb{energy_gap_eq_two}, \leanidb{ground_trace_one} & 3 \\
+\leanidb{SetModelInstantiation} & 3615--3657 & \leanidb{SetModel}, \leanidb{CH_set}, \leanidb{Ccanon_set}, \leanidb{ch_set_iff_canon} & 4 \\
+\leanidb{SetModelAdmissible} & 3659--3753 & \leanidb{Ext} ($\hookrightarrow_{\mathrm{e}}$), \leanidb{AddsReal}, \leanidb{AdmissibleComplexitySet}, \leanidb{canonAdmissible}, \leanidb{strict_iff_addsReal_of_ext} & 4 \\
+\leanidb{SetModelTrajectory} & 3755--3818 & \leanidb{SetTrajectory}, \leanidb{canon_mono_along_traj}, \leanidb{strict_canon_iff_addsReal}, \leanidb{not_ch_at_step_of_addsReal} & 4 \\
+\leanidb{SetModelStabilization} & 3820--3880 & \leanidb{NoNewRealsFrom}, \leanidb{canon_stabilizes_from}, \leanidb{ch_set_iff_from} & 4 \\
+\leanidb{SetModelDeltaBridge}, \leanid{SetModelClassBridge} & 3882--4038 & differential and class bridges between models & 4 \\
+\leanidb{Step5_ChiralBridge} & 4096--4288 & \leanidb{IsOrientation}, \leanidb{H}, \leanidb{P_CH}, \leanidb{rhoGround}, \leanidb{IsGroundProj}, \leanidb{groundProj_unique}, \leanidb{trace_rhoGround_mul_PCH}, \leanidb{ground_proj_eq_one_iff}, \leanidb{ReversedOrderForcesTypeB}, \leanidb{air_imp_pos_orient}, \leanidb{air_imp_ground_ch} & 3 \\
+\end{longtable}
+}
+
+\medskip
+\noindent
+The \leanid{public section} sections of the file begin at lines 68, 2988, 3613, 4094 and 4297. The declarations of \leanidb{Step2_WeylChirality}, \leanidb{Step3_UniquenessACH}, \leanidb{Step4_ChiralGroundStateCH}, of the \leanid{SetModel*} namespaces and of \leanidb{Step5_ChiralBridge} are therefore public; the \leanid{VectorComplexity} block (lines 280--323) is instead outside every public section and its declarations are internal (marked $\dagger$ in the master table), while \leanid{AdmissibleComplexity} carries the \leanid{public} marker line by line.
+
+% ------------------------------------------------------------
+\section{The part of Volume III of \texorpdfstring{\texttt{ImproveModel.lean}}{ImproveModel.lean}}
+\label{sec:app3-improvemodel}
+
+\leanfile{ImproveModel.lean} has 1355 lines. The first part (lines 1--894) is the finite-dimensional chiral hierarchy of Chapter~4; the second (lines 898--1301,\newline namespace \leanidb{TransZFStabilizationAndCanon}) belongs to Volume~II and is described in Appendix~B; the last block (lines 1303--1353) belongs to Volume~I. Table~\ref{tab:app3-arch-im} summarises the blocks of Volume~III.
+
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.33\textwidth} p{0.08\textwidth} p{0.40\textwidth} c@{}}
+\caption{Architecture of the part of Volume~III of \leanfile{ImproveModel.lean}.}\label{tab:app3-arch-im}\\
+\toprule
+\textbf{Namespace} & \textbf{Lines} & \textbf{Main declarations} & \textbf{Ch.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Namespace} & \textbf{Lines} & \textbf{Main declarations} & \textbf{Ch.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanidb{SetModelQuantumN3} & 41--234 & \leanidb{LexLt3}, \leanidb{VectorComplexity3}, \leanidb{VectorAIR3}, \leanidb{IsTypeBStep3}, \leanidb{IsTypeCStep3}, \leanidb{lexLt3_of_typeB}, \leanidb{typeB_and_typeC_impossible_under_air3}, \leanidb{gellMann1}, \leanidb{gellMann2}, \leanidb{gellMann3}, \leanidb{projChannel3}, \leanidb{chiCL3}, \leanidb{chiCL3_eq_neg_gellMann2}, \leanidb{chiCL3_isHermitian}, \leanidb{chi3_sq_eq_active_projector}, \leanidb{H_Q3}, \leanidb{rhoGround3}, \leanidb{n3_ground_trace} & 4 \\
+\leanidb{SetModelQuantumN4} & 236--403 & \leanidb{LexLt4}, \leanidb{VectorComplexity4}, \leanidb{VectorAIR4}, \leanidb{IsStepDown4}, \leanidb{lexLt4_of_stepDown4}, \leanidb{stepDown4_impossible_under_air4}, \leanidb{opX4}, \leanidb{opY4}, \leanidb{opZ4}, \leanidb{projBlock23}, \leanidb{chiCL4}, \leanidb{chiCL4_eq_neg_opY4}, \leanidb{chi4_sq_eq_block01_projector}, \leanidb{H_Q4}, \leanidb{rhoGround4}, \leanidb{n4_ground_trace} & 4 \\
+\leanidb{SetModelQuantumN} & 405--781 & \leanidb{LexLtN}, \leanidb{VectorComplexityN}, \leanidb{VectorAIRN}, \leanidb{opXN}, \leanidb{opYN}, \leanidb{opZN}, \leanidb{projComplementN}, \leanidb{sum_fin_support_zero_one}, \leanidb{sum_fin_ite_val}, \leanidb{projComplementN_annihilates_generators}, \leanidb{chiCLN}, \leanidb{chiCLN_eq_neg_opYN}, \leanidb{chiCLN_isHermitian}, \leanidb{chiN_sq_eq_active_projector}, \leanidb{H_QN}, \leanidb{rhoGroundN}, \leanidb{nxn_ground_trace} & 4 \\
+\leanidb{SetModelTrajectoryBridge} & 787--813 & \leanidb{ch_set_preserved_and_canon_const_from}, \leanidb{not_both_ch_set_of_addsReal_along_traj} & 4 \\
+\leanidb{SetModelQuantumTrajectoryBridge} & 815--831 & \leanidb{ch_set_iff_of_noNewReals} & 4 \\
+\leanidb{SetModelQuantumAlignment4} & 833--867 & \leanidb{opX4_eq_opXN4}, \leanidb{opY4_eq_opYN4}, \leanidb{opZ4_eq_opZN4}, \leanidb{projBlock23_eq_projComplement4}, \leanidb{chiCL4_eq_chiCLN4} & 4 \\
+\leanidb{SetModelFiniteQuantumInterface} & 869--894 & \leanidb{FiniteStateObs}, \leanidb{expectation}, \leanidb{groundStateChiObs}, \leanidb{expectation_groundStateChiObs} & 4 \\
+\end{longtable}
+}
+
+\medskip
+\noindent
+The \leanid{public section} sections of \leanfile{ImproveModel.lean} are at lines 39 and 785: the first block covers \leanid{SetModelQuantumN3}, \leanid{SetModelQuantumN4} and \leanid{SetModelQuantumN} (lines 41--781); the second block, opened at line 785, covers the two bridge namespaces with trajectories (787--831), the $4\times 4$ alignment and the finite interface (833--894): the three declarations of the bridges are now exported and no longer carry the symbol $\dagger$. The namespace \leanidb{TransZFStabilizationAndCanon} (lines 898--1301) is the material of Volume~II; the last block (1303--1353) is from Volume~I.
+% ------------------------------------------------------------
+\section{Architecture of \texorpdfstring{\texttt{DLHilbertian.lean}}{DLHilbertian.lean}}
+\label{sec:app3-dlh}
+
+The file \leanfile{DLHilbertian.lean} has 1266 lines and covers Chapters~5--6: the unitary Weyl system, algebraic states, the Koopman lifting, the dephasing channel, spectral projectors, the Lindblad generator, the unitary category and the dissipative lifting. It is the most heterogeneous module of Volume~III: it alternates namespaces (\leanidb{DeltaQuantumHilbert}, \leanidb{DeltaQuantumHilbert.WeylForcingSystem}, \leanidb{DeltaQuantumHilbert.SpectralAndLindblad}, \leanidb{DeltaQuantumHilbert.CategoricalHoTT}, \leanidb{DeltaQuantumHilbert.DissipativeLifting}) and sections at the root of the module (\leanid{AlgebraicStates}, \leanid{ClassicalLimit}, \leanid{RobertsonSchrodinger},\newline \leanid{ProductKoopmanDecoherence}, \leanid{Gradino4Bridge}, \leanid{PartialQuantumCollapse},\newline \leanidb{ConcreteBaireKoopmanStep1}--\leanidb{ConcreteBaireDecoherenceStep4},\newline \leanid{FiveModuleGlobalCoherenceCH}). The sections add no namespace: the declarations inside them have the simple name (for example \leanid{koopmanBaire}, \leanid{dephaseMat}, \leanid{concrete_baire_gap_comm_conj},\newline \leanid{gradino4_gap_decoherence_conj}, \leanid{coherence_conj}). Table~\ref{tab:app3-arch-dlh} summarises its blocks.
+
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.32\textwidth} p{0.09\textwidth} p{0.45\textwidth} p{0.05\textwidth}@{}}
+\caption{Architecture of \leanfile{DLHilbertian.lean}.}\label{tab:app3-arch-dlh}\\
+\toprule
+\textbf{Namespace or section} & \textbf{Lines} & \textbf{Main declarations} & \textbf{Ch.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Namespace or section} & \textbf{Lines} & \textbf{Main declarations} & \textbf{Ch.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanidb{DeltaQuantumHilbert} e \leanid{WeylForcingSystem} & 29--208 & \leanidb{WeylForcingSystem}, \leanidb{W}, \leanidb{chi}, \leanidb{W_adjoint}, \leanidb{W_unitary_left}, \leanidb{W_unitary_right}, \leanidb{W_ne_zero}, \leanidb{weyl_chi_selfAdjoint}, \leanidb{chi_adjoint_eq}, \leanidb{selfAdjointPart}, \leanidb{selfAdjointPart_isSelfAdjoint}, \leanidb{W_eq_selfAdjointPart_add_I_chi}, \leanidb{weyl_comm_inv}, \leanidb{commutator_eq_smul}, \leanidb{oldChi_eq_smul} & 5 \\
+\leanidb{AlgebraicStates} & 212--253 & \leanidb{AlgebraicState}, \leanidb{expect_add_adjoint_im_eq_zero}, \leanidb{expectation_real_of_selfAdjoint} & 5 \\
+\leanidb{ClassicalLimit} & 255--283 & \leanidb{sin_zero_classical}, \leanidb{tendsto_sin_zero}, \leanidb{commutator_eq_zero_of_commute}, \leanidb{classical_limit_at_zero} & 6 \\
+\leanidb{RobertsonSchrodinger} & 285--314 & \leanidb{norm_sq_complex_eq_re_sq_add_im_sq}, \leanidb{robertson_schrodinger_vector} & 5 \\
+\leanidb{ProductKoopmanDecoherence} & 316--356 & \leanidb{QubitVec}, \leanidb{QubitMat}, \leanidb{ProdState}, \leanidb{koopmanStepProd}, \leanidb{applyQubitOp}, \leanidb{iterateKoopmanProd}, \leanidb{iterateKoopmanProd_snd} & 5 \\
+root (commutation and dephasing) & 358--442 & \leanidb{koopmanStepProd_commute_qubitOp}, \leanidb{iterateKoopmanProd_commute_qubitOp}, \leanidb{dephaseMat}, \leanidb{dephaseMat_idempotent}, \leanidb{dephaseMat_of_diagonal}, \leanidb{norm_coherence_pow}, \leanidb{norm_coherence_le_initial}, \leanidb{trace_dephaseMat}, \leanidb{decoherence_trace_and_coherence_bound} & 5--6 \\
+\leanidb{Gradino4Bridge} & 444--476 & \leanidb{iterateKoopmanProd_commute_qubitOp_2}, \leanidb{gradino4_gap_decoherence_conj} & 6 \\
+root (bridge with \leanid{SetModelInstantiation}) & 478--493 & \leanidb{gradino4_setModel_conj} & 6 \\
+\leanidb{PartialQuantumCollapse} & 495--567 & \leanidb{cesaroMean}, \leanidb{PartialCollapseFrame}, \leanidb{tendsto_obs_of_partial_collapse}, \leanidb{abs_diff_le_of_exp_bound}, \leanidb{tendsto_exp_bound_zero}, \leanidb{tendsto_and_cesaroMean_succ}, \leanidb{partial_collapse_and_chiral_gap_bridge} & 6 \\
+\leanidb{ConcreteBaireKoopmanStep1} & 569--604 & \leanidb{koopmanBaire}, \leanidb{iterateKoopmanBaire}, \leanidb{iterateKoopmanBaire_apply}, \leanidb{iterateKoopmanBaire_eq_of_invariant} & 5 \\
+\leanidb{ConcreteBaireLpStep2} & 606--627 & \leanidb{BaireL2}, \leanidb{koopmanBaireLp}, \leanidb{koopmanBaireLp_apply} & 5 \\
+\leanidb{ConcreteBaireChiralStep3} & 629--676 & \leanidb{koopmanBaireProdStep}, \leanidb{iterateKoopmanBaireProd}, \leanidb{iterateKoopmanBaireProd_snd}, \leanidb{iterateKoopmanBaireProd_commute_qubitOp}, \leanidb{concrete_baire_gap_comm_conj} & 5 \\
+\leanidb{ConcreteBaireDecoherenceStep4} & 678--711 & \leanidb{concrete_baire_iterate_and_dephase_step}, \leanidb{concrete_baire_asymptotic_collapse_step} & 6 \\
+root (bridge with \leanid{TransZFModel}) & 713--740 & \leanidb{concrete_baire_iterate_conj}, \leanidb{gradino4_transZF_conj} & 6 \\
+\leanidb{FiveModuleGlobalCoherenceCH} & 742--782 & \leanidb{chiDiag}, \leanidb{rhoGround}, \leanidb{trace_rhoGround_mul_chiDiag}, \leanidb{ground_trace_one}, \leanidb{coherence_conj} & 6 \\
+\leanidb{DeltaQuantumHilbert.SpectralAndLindblad} & 784--1007 & \leanidb{SpectralProjector}, \leanidb{BaireSpectralProjector}, \leanidb{mkBaireSpectralProjector}, \leanidb{liftProjToProd}, \leanidb{common_eigenvec_one_commutes_on_vec}, \leanidb{sigmaMinus}, \leanidb{sigmaPlus}, \leanidb{sigmaZLocal}, \leanidb{matComm}, \leanidb{matAntiComm}, \leanidb{lindbladGenerator}, \leanidb{lindbladGenerator_add}, \leanidb{trace_lindbladGenerator_zero}, \leanidb{popZeroTrajectory}, \leanidb{tendsto_popZeroTrajectory_atTop} & 6 \\
+\leanidb{DeltaQuantumHilbert.CategoricalHoTT} & 1009--1178 & \leanidb{QForObj}, \leanidb{QForHom}, \leanidb{qforCategory}, \leanidb{koopmanQForIso}, \leanidb{swapUpToPhase}, \leanidb{HoTTTypeObj}, \leanidb{hottTypeCategory}, \leanidb{transportPath}, \leanidb{conjugateLinearMap}, \leanidb{transport_projector_idempotent_and_inner}, \leanidb{spectral_lindblad_hott_conj} & 5--6 \\
+\leanidb{DeltaQuantumHilbert.DissipativeLifting} & 1180--1264 & \leanidb{liftQubitMapOnPair}, \leanidb{liftQubitMapOnPair_add}, \leanidb{liftLindbladBaireQubit}, \leanidb{liftLindbladBaireQubit_fst}, \leanidb{liftLindbladBaireQubit_snd_trace_zero}, \leanidb{dissipative_lift_preserves_baire_and_trace} & 6 \\
+\end{longtable}
+}
+
+\medskip
+\noindent
+All the declarations of \leanfile{DLHilbertian.lean} are exported: the file opens the first \leanid{public section} at line 25 (a second one, at line 27, closes at line 206) and reopens the public section at the beginning of each final namespace (lines 793, 1019 and 1188); the sections at the root (212--782) fall inside the outer public section, which stays open until line 1266. For this reason the master table does not carry $\dagger$ for the names of this module.
+
+% ------------------------------------------------------------
+\section{Architecture of \texorpdfstring{\texttt{DLQuantumComplete.lean}}{DLQuantumComplete.lean}}
+\label{sec:app3-dlquantum}
+
+The file \leanfile{DLQuantumComplete.lean} has 1378 lines, a single namespace (\leanid{DeltaQuantumComplete}, line 70) and a single \leanid{public section} (\leanid{@[expose] public section}, line 68) that lasts to the end. It is organised in six sections, each introduced by a section comment; Table~\ref{tab:app3-arch-qcm} lists them with the main declarations.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.19\textwidth} p{0.09\textwidth} p{0.52\textwidth} p{0.06\textwidth}@{}}
+\caption{Architecture of \leanfile{DLQuantumComplete.lean}.}\label{tab:app3-arch-qcm}\\
+\toprule
+\textbf{Section} & \textbf{Lines} & \textbf{Main declarations} & \textbf{Ch.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Section} & \textbf{Lines} & \textbf{Main declarations} & \textbf{Ch.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\S1\ Finite-dimensional obstruction & 75--125 & \leanidb{weyl_det_constraint}, \leanidb{no_finite_dim_weyl_realization}, \leanidb{det_ne_zero_of_mul_conjTranspose_eq_one}, \leanidb{no_unitary_finite_dim_weyl_realization} & 5 \\
+\S2\ Clock-and-shift & 126--364 & \leanidb{clockPhase}, \leanidb{norm_clockPhase}, \leanidb{clockPhase_mul_star}, \leanidb{clockPhase_pow_d}, \leanidb{clockMatrix}, \leanidb{shiftMatrix}, \leanidb{permMatrix_apply}, \leanidb{clockMatrix_mul_conjTranspose}, \leanidb{shiftMatrix_mul_conjTranspose}, \leanidb{clockPhase_pow_eq_mul_pred}, \leanidb{clockMatrix_mul_shiftMatrix}, \leanidb{matrixOp}, \leanidb{matrixOp_mul}, \leanidb{matrixOp_adjoint}, \leanidb{clockOp}, \leanidb{shiftOp}, \leanidb{clockOp_mul_shiftOp}, \leanidb{clockPhase_sin_ne_zero}, \leanidb{sin_two_pi_div_two}, \leanidb{concreteWeylSystem}, \leanidb{instClockShiftWeylSystem}, \leanidb{concreteWeyl_chi_selfAdjoint} & 5 \\
+\S3\ Lindblad master equation & 365--564 & \leanidb{PosSemidef2}, \leanidb{lindbladEvol}, \leanidb{lindbladEvol_zero}, \leanidb{lindbladEvol_semigroup}, \leanidb{lindbladEvol_trace}, \leanidb{lindbladEvol_conjTranspose}, \leanidb{lindbladEvol_posSemidef}, \leanidb{lindbladEvol_posSemidef_bundled}, \leanidb{hasDerivAt_exp_decay}, \leanidb{lindbladEvol_apply_zero_one}, \leanidb{lindbladGenerator_zero_H_zero_Gamma}, \leanidb{lindblad_master_ode}, \leanidb{lindblad_master_ode_rate}, \leanidb{lindbladEvol_offDiag_tendsto_zero} & 6 \\
+\S4\ Unitary category and transport & 565--626 & \leanidb{UnitaryHilbertObj}, \leanidb{UnitaryHilbertHom}, \leanidb{UnitaryHilbertCat}, \leanidb{unitaryToTypeEquiv}, \leanidb{unitaryToTypeEquiv_id}, \leanidb{unitaryToTypeEquiv_comp}, \leanidb{unitaryHilbertToHoTT} & 5 \\
+\S5\ Infinite-dimensional Weyl system on $\ell^2(\mathbb{Z})$ & 627--952 & \leanidb{ZL2}, \leanidb{phaseCoeff}, \leanidb{concreteWeyl}, \leanidb{concreteWeyl_chi_selfAdjoint} & 5 \\
+\S6\ GKSL generator, Kraus CPTP maps and classical limit & 953--1374 & \leanidb{generalGKSL}, \leanidb{krausCPTPMap}, \leanidb{classicalLimit} & 6 \\
+\end{longtable}
+}
+
+\medskip
+\noindent
+Section \S2 first builds the clock and shift matrices (\leanid{clockMatrix}, \leanid{shiftMatrix}) with their unitarities, then lifts them to operators on \leanid{EuclideanSpace} $\mathbb{C}$ (\leanid{Fin} $d$) with \leanid{matrixOp}; section \S3 defines the dephasing semigroup \leanid{lindbladEvol} and proves its properties; section \S4 closes with the strict unitary category and the functor \leanid{unitaryHilbertToHoTT} to the groupoid of types.
+% ------------------------------------------------------------
+\section{Complete map: the master table}
+\label{sec:app3-tabella}
+
+\noindent
+Table~\ref{tab:app3-master} collects all the declarations of the six chapters of Volume~III: \textbf{381 rows}, divided as $47 + 54 + 55 + 75 + 78 + 72$ for Chapters~1--6. The distinct identifiers are \textbf{368}: thirteen names appear twice because they serve several chapters (for example \leanid{binaryShannonEntropy} and \leanid{DynamicEntropyProfile} in Chapter~1 and Chapter~2, \leanid{chiDiag} and \leanid{ground_trace_one} in Chapter~3 and Chapter~4). The repetitions are not errors: the table follows the order of the text, not an alphabetical order, and each block is self-contained for the chapter it belongs to. A reader looking for an identifier can use the PDF search or the \leanid{rg} command on the source.
+
+\medskip
+\noindent
+The \textbf{Status} column uses the legend of \S\ref{sec:app3-leggere}. Out of 381 rows one counts \textbf{219} proved theorems \texttt{[P]}, \textbf{154} definitions \texttt{def}, \textbf{5} structural hypotheses \texttt{[H]} and \textbf{3} conditional declarations \texttt{[C]}. The five \texttt{[H]} are the fields \leanidb{SpectralDecomposition.sc_mutuallySingular} and \leanidb{LimitFrequencySpectrum.cont_mass} (Chapter~1), \leanidb{VectorAIR.no_lex_decrease} (Chapter~3), \leanidb{VectorAIR3.no_lex_decrease} (Chapter~4) and \texttt{WeylForcingSystem.sin\_$\theta$\_ne\_zero} (Chapter~5). The three \texttt{[C]} are all in Chapter~1: \leanidb{algebra_dense_in_L1} and \leanidb{density_vs_nonreconstructibility_contrast}, conditional on the approximation structure \leanid{CylinderSimpleApprox}, and \leanidb{finitary_implies_non_ac_under_conj5}, conditional on the statement of Conjecture~5.
+
+\medskip
+\noindent
+The \textbf{Mod.} column uses the abbreviations \textbf{DLS} $=$ \leanfile{DLSpectralALM.lean}, \textbf{DLB} $=$ \leanfile{DeltaLogicBase.lean}, \textbf{IMP} $=$ \leanfile{ImproveModel.lean}, \textbf{HLB} $=$ \leanfile{DLHilbertian.lean}, \textbf{QCM} $=$ \leanfile{DLQuantumComplete.lean}. Per module one counts \textbf{103} rows for HLB, \textbf{101} for DLS, \textbf{75} for IMP, \textbf{55} for DLB (of which 1 with $\dagger$) and \textbf{47} for QCM. The symbol $\dagger$ marks the \textbf{32} internal declarations: 22 in Chapter~1, 9 in Chapter~2 and 1 in Chapter~3, that is 31 in DLS and 1 in DLB. The other 349 are exported.
+{\footnotesize
+\begin{longtable}{@{}p{0.38\textwidth} p{0.36\textwidth} c c@{}}
+\caption{Master table of the declarations of Volume~III.}\label{tab:app3-master}\\
+\toprule
+\textbf{Declaration} & \textbf{Content} & \textbf{Status} & \textbf{Mod.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Declaration} & \textbf{Content} & \textbf{Status} & \textbf{Mod.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\emph{Chapter 1 --- The analytic layer: observables and spectral decomposition}}\\*
+\midrule
+\leanidb{SpectralDecomposition} & decomposition (discrete, ac, sc) & def & DLS$\dagger$ \\
+\leanidb{LimitFrequencySpectrum} & limit frequency $\ell$ and continuous part & def & DLS$\dagger$ \\
+\leanidb{spectralMeasureFromLimit} & spectral measure $\ell^2\cdot\delta_0 + \mathrm{contPart}$ & def & DLS$\dagger$ \\
+\leanidb{cont_mass_eq_zero_of_freq_in_zero_one} & null continuous mass for $\ell \in \{0,1\}$ & [P] & DLS$\dagger$ \\
+\leanidb{cont_mass_pos_of_freq_in_open_unit} & positive continuous mass for $0<\ell<1$ & [P] & DLS$\dagger$ \\
+\leanidb{pureDiscreteDecomposition} & purely discrete decomposition & def & DLS$\dagger$ \\
+\leanidb{mixed_spectrum_has_atom_and_cont} & mixed spectrum with atom and continuous part & [P] & DLS$\dagger$ \\
+\leanidb{freq_in_zero_one_iff_cont_mass_zero} & algebraic core of the equivalence & [P] & DLS$\dagger$ \\
+\leanidb{oscillating_spectrum_nontrivial_cont} & non-triviality of the oscillating regime & [P] & DLS$\dagger$ \\
+\leanidb{oscillatingDecomposition} & oscillating decomposition & def & DLS$\dagger$ \\
+\leanidb{binaryShannonEntropy} & Shannon binary entropy & def & DLS \\
+\leanidb{DynamicEntropyProfile} & dynamic entropy profile & def & DLS$\dagger$ \\
+\leanidb{hDyn_le_logTwo} & upper bound on entropy & [P] & DLS$\dagger$ \\
+\leanidb{hDyn_eq_zero_of_freq_in_zero_one} & null entropy for $\ell \in \{0,1\}$ & [P] & DLS$\dagger$ \\
+\leanidb{freq_not_in_zero_one_of_pos_hDyn} & intermediate frequency if entropy is positive & [P] & DLS$\dagger$ \\
+\leanidb{MeanObservable} & observable with mean & def & DLS \\
+\leanidb{PolarizedMean} & mean in $\{0,1\}$ & def & DLS \\
+\leanidb{non_reconstructible_half_mean_from_polarized} & non-reconstructibility by mean & [P] & DLS \\
+\leanidb{entropy_invariance_obstruction} & obstruction by entropic invariance & [P] & DLS$\dagger$ \\
+\leanidb{spectral_entropic_nonreconstructibility_conj} & spectral and entropic conjunction & [P] & DLS$\dagger$ \\
+\leanidb{chFragileZeroSpectrum} & degenerate spectrum of $\CH$ & def & DLS$\dagger$ \\
+\leanidb{chFragile_cont_mass_zero} & null continuous mass of $\CH$ & [P] & DLS$\dagger$ \\
+\leanidb{chFragile_entropy_zero} & null entropy of $\CH$ & [P] & DLS$\dagger$ \\
+\leanidb{ch_spectral_entropic_conj} & spectral and entropic signature of $\CH$ & [P] & DLS$\dagger$ \\
+\leanidb{TrajSpace} & space of trajectories $\mathbb{N}\to\mathbb{N}$ & def & DLS \\
+\leanidb{shiftTraj} & time shift & def & DLS \\
+\leanidb{sigmaStep} & unit shift & def & DLS \\
+\leanidb{iterSigma} & iteration of the shift & def & DLS \\
+\leanidb{obsSymbol} & elementary observable & def & DLS \\
+\leanidb{koopmanPow} & iterated Koopman operator & def & DLS \\
+\leanidb{cylinder} & finite cylinder & def & DLS \\
+\leanidb{cylinderIndicator} & indicator of a cylinder & def & DLS \\
+\leanidb{AsymptoticTruthAlgebra} & asymptotic algebra of observables & def & DLS \\
+\leanidb{baseSymbolObs} & base of elementary observables & def & DLS \\
+\leanidb{obsSymbol_mem_baseSymbolObs} & the elementary observable is in the base & [P] & DLS \\
+\leanidb{iterSigma_zero} & reading of coordinate $i$ & [P] & DLS \\
+\leanidb{cylinderIndicator_factorization} & factorisation of cylinders & [P] & DLS \\
+\leanidb{cylinderIndicator_mem_asymptoticAlgebra} & the cylinders lie in the algebra & [P] & DLS \\
+\leanidb{CylinderSimpleApprox} & simple approximation structure & def & DLS \\
+\leanidb{algebra_dense_in_L1} & density in $L^1$ & [C] & DLS \\
+\leanidb{density_vs_nonreconstructibility_contrast} & density versus non-reconstructibility & [C] & DLS \\
+\leanidb{SpectralExpressibilityClass} & spectral classes of expressibility & def & DLS \\
+\leanidb{ModalSpectralProfile} & modal-spectral profile & def & DLS \\
+\leanidb{Conjecture5Statement} & statement of Conjecture 5 & def & DLS \\
+\leanidb{finitary_implies_non_ac_under_conj5} & consequence of Conjecture 5 & [C] & DLS \\
+\leanidb{SpectralDecomposition.sc_mutuallySingular} & field: mutual singularity & [H] & DLS$\dagger$ \\
+\leanidb{LimitFrequencySpectrum.cont_mass} & field: mass of the continuous part & [H] & DLS$\dagger$ \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Chapter 2 --- Dynamic entropy, non-reconstructibility and Markov chains}}\\*
+\midrule
+\leanidb{binaryShannonEntropy} & Shannon binary entropy & def & DLS \\
+\leanidb{binaryShannonEntropy_zero} & zero entropy for $p \le 0$ & [P] & DLS$\dagger$ \\
+\leanidb{binaryShannonEntropy_one} & zero entropy for $p \ge 1$ & [P] & DLS$\dagger$ \\
+\leanidb{binaryShannonEntropy_nonneg} & non-negativity of entropy & [P] & DLS$\dagger$ \\
+\leanidb{DynamicEntropyProfile} & dynamic entropy profile & def & DLS$\dagger$ \\
+\leanidb{hDyn_le_logTwo} & upper bound on entropy & [P] & DLS$\dagger$ \\
+\leanidb{hDyn_eq_zero_of_freq_in_zero_one} & null entropy for $\ell \in \{0,1\}$ & [P] & DLS$\dagger$ \\
+\leanidb{freq_not_in_zero_one_of_pos_hDyn} & intermediate frequency if entropy is positive & [P] & DLS$\dagger$ \\
+\leanidb{MeanObservable} & observable with mean & def & DLS \\
+\leanidb{PolarizedMean} & mean in $\{0,1\}$ & def & DLS \\
+\leanidb{non_reconstructible_half_mean_from_polarized} & non-reconstructibility by mean & [P] & DLS \\
+\leanidb{entropy_invariance_obstruction} & obstruction by entropic invariance & [P] & DLS$\dagger$ \\
+\leanidb{spectral_entropic_nonreconstructibility_conj} & spectral and entropic conjunction & [P] & DLS$\dagger$ \\
+\leanidb{binaryEntropy} & abbreviation for binary entropy & def & DLS \\
+\leanidb{TwoStateMarkovProcess} & two-state Markov chain & def & DLS \\
+\leanidb{TwoStateMarkovProcess.denom_pq_pos} & $p+q>0$ & [P] & DLS \\
+\leanidb{pi0} & stationary probability of state $0$ & def & DLS \\
+\leanidb{pi1} & stationary probability of state $1$ & def & DLS \\
+\leanidb{transMat} & transition matrix $2\times 2$ & def & DLS \\
+\leanidb{statVec} & stationary probability vector & def & DLS \\
+\leanidb{pi0_add_pi1} & normalisation of $\pi$ & [P] & DLS \\
+\leanidb{statVec_mulVec_zero} & stationary invariance, component $0$ & [P] & DLS \\
+\leanidb{statVec_mulVec_one} & stationary invariance, component $1$ & [P] & DLS \\
+\leanidb{statVec_mulVec} & vector stationary invariance & [P] & DLS \\
+\leanidb{corrParam} & correlation parameter $1-2p$ & def & DLS \\
+\leanidb{parityAutocorr} & parity autocorrelation & def & DLS \\
+\leanidb{poissonDenom} & denominator of the Poisson kernel & def & DLS \\
+\leanidb{paritySpectralDensity} & parity spectral density & def & DLS \\
+\leanidb{poissonDenom_ge_sq_one_sub_abs} & lower bound for the denominator & [P] & DLS \\
+\leanidb{abs_corrParam_lt_one} & contraction $|r|<1$ & [P] & DLS \\
+\leanidb{sq_one_sub_abs_corrParam_pos} & positivity of $(1-|r|)^2$ & [P] & DLS \\
+\leanidb{poissonDenom_pos} & positivity of the denominator & [P] & DLS \\
+\leanidb{paritySpectralDensity_pos} & positivity of the density & [P] & DLS \\
+\leanidb{parityAutocorr_decay_formula} & decay formula & [P] & DLS \\
+\leanidb{parityAutocorr_tendsto_sq_half} & limit of the autocorrelation & [P] & DLS \\
+\leanidb{poissonComplexTerm} & complex Poisson term & def & DLS \\
+\leanidb{norm_poissonComplexTerm_lt_one} & contraction of the complex term & [P] & DLS \\
+\leanidb{tsum_poissonComplexTerm} & sum of the geometric series & [P] & DLS \\
+\leanidb{two_re_inv_one_sub_sub_one_eq_poisson} & identity of the Poisson kernel & [P] & DLS \\
+\leanidb{markovEntropyRate} & Markov entropy rate & def & DLS \\
+\leanidb{markovEntropyRate_symmetric} & symmetry of the entropy rate & [P] & DLS \\
+\leanidb{half_symmetric_profile} & symmetric profile $p=q=1/2$ & [P] & DLS \\
+\leanidb{prefixCylinder} & prefix cylinder & def & DLS \\
+\leanidb{mem_prefixCylinder_iff} & membership in the cylinder & [P] & DLS \\
+\leanidb{prefixCylinder_zero_eq_univ} & empty cylinder & [P] & DLS \\
+\leanidb{mem_prefixCylinder_sigmaStep_iff} & shifted cylinder & [P] & DLS \\
+\leanidb{twoValuedSimpleFunc} & two-valued simple function & def & DLS \\
+\leanidb{twoValuedSimpleFunc_apply_mem} & value on $A$ & [P] & DLS \\
+\leanidb{twoValuedSimpleFunc_apply_not_mem} & value on $A^c$ & [P] & DLS \\
+\leanidb{geom_sum_complex_sub_one} & complex geometric sum & [P] & DLS \\
+\leanidb{geom_sum_complex_one_sub} & alternating form of the sum & [P] & DLS \\
+\leanidb{poissonDenom_sub_sq_one_sub_corr} & difference from $(1-r)^2$ & [P] & DLS \\
+\leanidb{poissonDenom_zero} & denominator at $\theta=0$ & [P] & DLS \\
+\leanidb{cylinder_geomSum_entropy_conj} & synthesis of the bridge & [P] & DLS \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Chapter 3 --- Vector complexity, causal irreversibility and $2\times 2$ chirality}}\\*
+\midrule
+\leanidb{AdmissibleComplexity} & admissible scalar complexity & def & DLB \\
+\leanidb{VectorComplexity} & vector complexity indexed by $I$ & def & DLB \\
+\leanidb{VectorComplexity.IsIndependent} & independence of the components & def & DLB \\
+\leanidb{IsOrthogonalExtension} & extension orthogonal to component $i$ & def & DLB \\
+\leanidb{VectorComplexity.IsOrthogonalExtension.refl} & the trivial extension is orthogonal & [P] & DLB$\dagger$ \\
+\leanidb{VectorComplexity.IsIndependent.has_orthogonal_extension} & orthogonal extensions with arbitrary growth & [P] & DLB \\
+\leanidb{LexLt} & lexicographic order on pairs of ordinals & def & DLB \\
+\leanidb{VectorComplexityPair} & two-component complexity $(c_A, c_B)$ & def & DLB \\
+\leanidb{vecVal} & vector value $(c_A M, c_B M)$ & def & DLB \\
+\leanidb{VectorAIR} & vector axiom of irreversibility & def & DLB \\
+\leanidb{VectorAIR.no_lex_decrease} & no lexicographic decrease & [H] & DLB \\
+\leanidb{IsTypeAStep} & step of Type A & def & DLB \\
+\leanidb{IsTypeBStep} & step of Type B & def & DLB \\
+\leanidb{lexLt_of_typeB} & a step of Type B is a decrease & [P] & DLB \\
+\leanidb{typeB_impossible_under_air} & impossibility of Type B steps & [P] & DLB \\
+\leanidb{M2} & complex $2\times 2$ matrices & def & DLB \\
+\leanidb{sigmaX} & Pauli matrix $\sigma_X$ & def & DLB \\
+\leanidb{sigmaY} & Pauli matrix $\sigma_Y$ & def & DLB \\
+\leanidb{sigmaZ} & Pauli matrix $\sigma_Z$ & def & DLB \\
+\leanidb{sigmaX_mul_sigmaZ_eq_neg} & anticommutation $\sigma_X\sigma_Z = -\sigma_Z\sigma_X$ & [P] & DLB \\
+\leanidb{chiCL} & chirality operator & def & DLB \\
+\leanidb{chiCL_eq_neg_sigmaY} & $\chi_{\mathrm{CL}} = -\sigma_Y$ & [P] & DLB \\
+\leanidb{chiCL_isHermitian} & Hermiticity of $\chi_{\mathrm{CL}}$ & [P] & DLB \\
+\leanidb{chiCL_sq} & involutivity $\chi_{\mathrm{CL}}^2 = I$ & [P] & DLB \\
+\leanidb{chiLC_eq_neg_chiCL} & antisymmetry $\chi_{\mathrm{LC}} = -\chi_{\mathrm{CL}}$ & [P] & DLB \\
+\leanidb{entries_of_anticomm_pauli} & entries of $Q$ that anticommute with the Paulis & [P] & DLB \\
+\leanidb{real_eq_one_of_sq_eq_one_and_pos} & uniqueness of the positive chiral parameter & [P] & DLB \\
+\leanidb{chiDiag} & diagonalised chirality $\sigma_Z$ & def & DLB \\
+\leanidb{H_Q} & reduced Hamiltonian $H_Q = (-\varepsilon)\chi_{\mathrm{diag}}$ & def & DLB \\
+\leanidb{Step4_ChiralGroundStateCH.rhoGround} & projector $|0\rangle\langle 0|$ & def & DLB \\
+\leanidb{trace_rhoGround_mul_HQ} & $\mathrm{Tr}(\rho_{\mathrm{ground}} H_Q) = -\varepsilon$ & [P] & DLB \\
+\leanidb{trace_rhoGround_mul_chiDiag} & $\mathrm{Tr}(\rho_{\mathrm{ground}}\chi_{\mathrm{diag}}) = 1$ & [P] & DLB \\
+\leanidb{energy_gap_eq_two} & gap $E_1 - E_0 = 2\varepsilon > 0$ & [P] & DLB \\
+\leanidb{ground_trace_one} & positive gap and unit trace & [P] & DLB \\
+\leanidb{IsOrientation} & orientation $s = \pm 1$ & def & DLB \\
+\leanidb{H} & chiral Hamiltonian $H(\varepsilon, s)$ & def & DLB \\
+\leanidb{P_CH} & projector onto $CH$ & def & DLB \\
+\leanidb{Step5_ChiralBridge.rhoGround} & ground projector $\rho_{\mathrm{ground}}(s)$ & def & DLB \\
+\leanidb{chiCL_trace} & $\mathrm{Tr}(\chi_{\mathrm{CL}}) = 0$ & [P] & DLB \\
+\leanidb{P_CH_sq} & $P_{CH}$ is a projector & [P] & DLB \\
+\leanidb{P_CH_isHermitian} & $P_{CH}$ self-adjoint & [P] & DLB \\
+\leanidb{rhoGround_sq} & $\rho_{\mathrm{ground}}(s)$ projector & [P] & DLB \\
+\leanidb{rhoGround_isHermitian} & $\rho_{\mathrm{ground}}(s)$ self-adjoint & [P] & DLB \\
+\leanidb{trace_rhoGround} & $\mathrm{Tr}(\rho_{\mathrm{ground}}(s)) = 1$ & [P] & DLB \\
+\leanidb{H_spectral_decomp} & spectral decomposition of $H(s)$ & [P] & DLB \\
+\leanidb{H_mul_rhoGround} & $H(s)\rho_{\mathrm{ground}}(s) = (-\varepsilon)\rho_{\mathrm{ground}}(s)$ & [P] & DLB \\
+\leanidb{ground_energy_lt} & $-\varepsilon \ne \varepsilon$ for $\varepsilon > 0$ & [P] & DLB \\
+\leanidb{IsGroundProj} & abstract ground projector & def & DLB \\
+\leanidb{rhoGround_isGroundProj} & $\rho_{\mathrm{ground}}(s)$ is a ground projector & [P] & DLB \\
+\leanidb{groundProj_unique} & uniqueness of the ground projector & [P] & DLB \\
+\leanidb{trace_rhoGround_mul_PCH} & $\mathrm{Tr}(\rho_{\mathrm{ground}}(s)P_{CH}) = (1+s)/2$ & [P] & DLB \\
+\leanidb{ground_proj_eq_one_iff} & unit trace if and only if $s = 1$ & [P] & DLB \\
+\leanidb{ReversedOrderForcesTypeB} & the reverse order requires a step of Type B & def & DLB \\
+\leanidb{air_imp_pos_orient} & AIR implies $s = +1$ & [P] & DLB \\
+\leanidb{air_imp_ground_ch} & AIR implies $\mathrm{Tr}(\rho_{\mathrm{ground}}(s)P_{CH}) = 1$ & [P] & DLB \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Chapter 4 --- The finite-dimensional chiral hierarchy}}\\*
+\midrule
+\leanidb{LexLt3} & lexicographic order on triples of ordinals & def & IMP \\
+\leanidb{VectorComplexity3} & three-component complexity & def & IMP \\
+\leanidb{VectorAIR3} & three-component vector axiom & def & IMP \\
+\leanidb{VectorAIR3.no_lex_decrease} & no lexicographic decrease & [H] & IMP \\
+\leanidb{IsTypeBStep3} & step of Type B & def & IMP \\
+\leanidb{IsTypeCStep3} & step of Type C & def & IMP \\
+\leanidb{lexLt3_of_typeB} & a step of Type B is a decrease & [P] & IMP \\
+\leanidb{lexLt3_of_typeC} & a step of Type C is a decrease & [P] & IMP \\
+\leanidb{typeB_and_typeC_impossible_under_air3} & impossibility of Types B and C & [P] & IMP \\
+\leanidb{gellMann1} & Gell-Mann matrix $\lambda_1$ & def & IMP \\
+\leanidb{gellMann2} & Gell-Mann matrix $\lambda_2$ & def & IMP \\
+\leanidb{gellMann3} & Gell-Mann matrix $\lambda_3$ & def & IMP \\
+\leanidb{projChannel3} & channel projector $P_2 = \lvert 2\rangle\langle 2\rvert$ & def & IMP \\
+\leanidb{gellMann1_mul_gellMann3_eq_neg} & anticommutation $\lambda_1\lambda_3 = -\lambda_3\lambda_1$ & [P] & IMP \\
+\leanidb{projChannel3_annihilates_generators} & $P_2 U_C^{(3)} = P_2 U_L^{(3)} = 0$ & [P] & IMP \\
+\leanidb{chiCL3} & $3\times 3$ chirality & def & IMP \\
+\leanidb{chiCL3_eq_neg_gellMann2} & $\chi_{\mathrm{CL},3} = -\lambda_2$ & [P] & IMP \\
+\leanidb{chiCL3_isHermitian} & Hermiticity of $\chi_{\mathrm{CL},3}$ & [P] & IMP \\
+\leanidb{chi3_sq_eq_active_projector} & $\chi_{\mathrm{CL},3}^2 = I_3 - P_2$ & [P] & IMP \\
+\leanidb{H_Q3} & reduced $3\times 3$ Hamiltonian & def & IMP \\
+\leanidb{trace_rhoGround3_mul_HQ3} & $\mathrm{Tr}(\rho_{\mathrm{ground},3} H_{Q,3}) = -\varepsilon$ & [P] & IMP \\
+\leanidb{trace_rhoGround3_mul_chiDiag3} & $\mathrm{Tr}(\rho_{\mathrm{ground},3}\chi_{\mathrm{diag},3}) = 1$ & [P] & IMP \\
+\leanidb{energy_gaps_3x3_pos} & positive gaps of the $3\times 3$ sector & [P] & IMP \\
+\leanidb{n3_ground_trace} & $3\times 3$ bridge with $\mathrm{CH\_set}$ & [P] & IMP \\
+\leanidb{LexLt4} & lexicographic order on quadruples & def & IMP \\
+\leanidb{VectorComplexity4} & four-component complexity & def & IMP \\
+\leanidb{VectorAIR4} & four-component vector axiom & def & IMP \\
+\leanidb{IsStepDown4} & descent step & def & IMP \\
+\leanidb{lexLt4_of_stepDown4} & a descent step is a decrease & [P] & IMP \\
+\leanidb{stepDown4_impossible_under_air4} & impossibility of the descent step & [P] & IMP \\
+\leanidb{opX4} & generator $X$ on the block $(0,1)$ & def & IMP \\
+\leanidb{opY4} & chiral generator $Y$ on the block $(0,1)$ & def & IMP \\
+\leanidb{opZ4} & generator $Z$ on the block $(0,1)$ & def & IMP \\
+\leanidb{projBlock23} & projector onto the channels $(2,3)$ & def & IMP \\
+\leanidb{opX4_mul_opZ4_eq_neg} & $4\times 4$ anticommutation & [P] & IMP \\
+\leanidb{projBlock23_annihilates_generators} & the secondary block is annihilated & [P] & IMP \\
+\leanidb{chiCL4} & $4\times 4$ chirality & def & IMP \\
+\leanidb{chiCL4_eq_neg_opY4} & $\chi_{\mathrm{CL},4} = -\mathrm{opY4}$ & [P] & IMP \\
+\leanidb{chiCL4_isHermitian} & Hermiticity of $\chi_{\mathrm{CL},4}$ & [P] & IMP \\
+\leanidb{chi4_sq_eq_block01_projector} & $\chi_{\mathrm{CL},4}^2 = I_4 - \mathrm{projBlock23}$ & [P] & IMP \\
+\leanidb{H_Q4} & reduced $4\times 4$ Hamiltonian & def & IMP \\
+\leanidb{trace_rhoGround4_mul_HQ4} & $\mathrm{Tr}(\rho_{\mathrm{ground},4} H_{Q,4}) = -\varepsilon$ & [P] & IMP \\
+\leanidb{trace_rhoGround4_mul_chiDiag4} & $\mathrm{Tr}(\rho_{\mathrm{ground},4}\chi_{\mathrm{diag},4}) = 1$ & [P] & IMP \\
+\leanidb{energy_gaps_4x4_pos} & positive gaps of the $4\times 4$ sector & [P] & IMP \\
+\leanidb{n4_ground_trace} & $4\times 4$ bridge with $\mathrm{CH\_set}$ & [P] & IMP \\
+\leanidb{LexLtN} & recursive lexicographic order & def & IMP \\
+\leanidb{VectorComplexityN} & $k+1$ component complexity & def & IMP \\
+\leanidb{VectorAIRN} & $k+1$ component vector axiom & def & IMP \\
+\leanidb{opXN} & generator $X$ $n\times n$ & def & IMP \\
+\leanidb{opYN} & chiral generator $Y$ $n\times n$ & def & IMP \\
+\leanidb{opZN} & generator $Z$ $n\times n$ & def & IMP \\
+\leanidb{projComplementN} & complementary projector $P_{\mathrm{comp},n}$ & def & IMP \\
+\leanidb{sum_fin_support_zero_one} & sum with support in $\{0,1\}$ & [P] & IMP \\
+\leanidb{sum_fin_ite_val} & sum with a single non-zero term & [P] & IMP \\
+\leanidb{projComplementN_annihilates_generators} & $P_{\mathrm{comp},n} U_C^{(n)} = P_{\mathrm{comp},n} U_L^{(n)} = 0$ & [P] & IMP \\
+\leanidb{chiCLN} & $n\times n$ chirality & def & IMP \\
+\leanidb{chiCLN_eq_neg_opYN} & $\chi_{\mathrm{CL},n} = -\mathrm{opYN}\ n$ & [P] & IMP \\
+\leanidb{chiCLN_isHermitian} & Hermiticity of $\chi_{\mathrm{CL},n}$ & [P] & IMP \\
+\leanidb{chiN_sq_eq_active_projector} & $\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n}$ for $1 < n$ & [P] & IMP \\
+\leanidb{H_QN} & reduced $n\times n$ Hamiltonian & def & IMP \\
+\leanidb{trace_rhoGroundN_mul_chiDiagN} & $\mathrm{Tr}(\rho_{\mathrm{ground},n}\chi_{\mathrm{diag},n}) = 1$ & [P] & IMP \\
+\leanidb{energy_gaps_nxn_pos} & positive gaps of the $n\times n$ case & [P] & IMP \\
+\leanidb{nxn_ground_trace} & general $n\times n$ bridge with $\mathrm{CH\_set}$ & [P] & IMP \\
+\leanidb{opX4_eq_opXN4} & alignment of $\mathrm{opX4}$ & [P] & IMP \\
+\leanidb{opY4_eq_opYN4} & alignment of $\mathrm{opY4}$ & [P] & IMP \\
+\leanidb{opZ4_eq_opZN4} & alignment of $\mathrm{opZ4}$ & [P] & IMP \\
+\leanidb{projBlock23_eq_projComplement4} & alignment of the projectors & [P] & IMP \\
+\leanidb{chiCL4_eq_chiCLN4} & alignment of the chiralities & [P] & IMP \\
+\leanidb{FiniteStateObs} & state and observable in finite dimension & def & IMP \\
+\leanidb{expectation} & expectation value $\mathrm{Tr}(\rho\,\mathrm{obs})$ & def & IMP \\
+\leanidb{groundStateChiObs} & ground state--chirality configuration & def & IMP \\
+\leanidb{expectation_groundStateChiObs} & canonical expectation value $1$ & [P] & IMP \\
+\leanidb{ch_set_preserved_and_canon_const_from} & preservation of CH and of the complexity & [P] & IMP \\
+\leanidb{not_both_ch_set_of_addsReal_along_traj} & not both CH after a real is added & [P] & IMP \\
+\leanidb{ch_set_iff_of_noNewReals} & invariance of CH without new reals & [P] & IMP \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Chapter 5 --- Weyl systems, finite obstruction and clock-and-shift}}\\*
+\midrule
+\leanidb{WeylForcingSystem} & unitary Weyl system & def & HLB \\
+\texttt{WeylForcingSystem.sin\_$\theta$\_ne\_zero} & non-degenerate phase & [H] & HLB \\
+\leanidb{W} & Weyl product $U_C U_L$ & def & HLB \\
+\leanidb{chi} & normalised chirality $\frac{1}{2i}(W - W^\dagger)$ & def & HLB \\
+\leanidb{W_adjoint} & $W^\dagger = U_L^\dagger U_C^\dagger$ & [P] & HLB \\
+\leanidb{W_unitary_left} & $W^\dagger W = 1$ & [P] & HLB \\
+\leanidb{W_unitary_right} & $W W^\dagger = 1$ & [P] & HLB \\
+\leanidb{weyl_chi_selfAdjoint} & $\hat\chi$ self-adjoint & [P] & HLB \\
+\leanidb{chi_adjoint_eq} & $\hat\chi^\dagger = \hat\chi$ & [P] & HLB \\
+\leanidb{selfAdjointPart} & self-adjoint part $A = \frac12(W + W^\dagger)$ & def & HLB \\
+\leanidb{W_eq_selfAdjointPart_add_I_chi} & $W = A + i\hat\chi$ & [P] & HLB \\
+\leanidb{weyl_comm_inv} & $U_L U_C = e^{-i\theta} U_C U_L$ & [P] & HLB \\
+\leanidb{commutator_eq_smul} & $[U_C, U_L] = (1 - e^{-i\theta}) U_C U_L$ & [P] & HLB \\
+\leanidb{oldChi_eq_smul} & the old chirality is a multiple of $W$ & [P] & HLB \\
+\leanidb{weyl_det_constraint} & determinant constraint $(e^{i\theta})^d = 1$ & [P] & QCM \\
+\leanidb{no_finite_dim_weyl_realization} & no finite-dim. realisation & [P] & QCM \\
+\leanidb{det_ne_zero_of_mul_conjTranspose_eq_one} & a unitary matrix has non-zero determinant & [P] & QCM \\
+\leanidb{no_unitary_finite_dim_weyl_realization} & unitary version of the obstruction & [P] & QCM \\
+\leanidb{clockPhase} & phase $\omega_d = e^{2\pi i/d}$ & def & QCM \\
+\leanidb{norm_clockPhase} & $\|\omega_d\| = 1$ & [P] & QCM \\
+\leanidb{clockPhase_mul_star} & $\omega_d\overline{\omega_d} = 1$ & [P] & QCM \\
+\leanidb{clockPhase_pow_d} & $\omega_d^d = 1$ & [P] & QCM \\
+\leanidb{clockMatrix} & clock matrix $Z_d$ & def & QCM \\
+\leanidb{shiftMatrix} & shift matrix $X_d$ & def & QCM \\
+\leanidb{clockMatrix_mul_conjTranspose} & $Z_d Z_d^\dagger = 1$ & [P] & QCM \\
+\leanidb{shiftMatrix_mul_conjTranspose} & $X_d X_d^\dagger = 1$ & [P] & QCM \\
+\leanidb{clockPhase_pow_eq_mul_pred} & exponent relation & [P] & QCM \\
+\leanidb{clockMatrix_mul_shiftMatrix} & $Z_d X_d = \omega_d X_d Z_d$ & [P] & QCM \\
+\leanidb{matrixOp} & operator associated with a matrix & def & QCM \\
+\leanidb{matrixOp_mul} & multiplicativity of $\mathrm{matrixOp}$ & [P] & QCM \\
+\leanidb{matrixOp_adjoint} & adjoint and conjugate transpose & [P] & QCM \\
+\leanidb{clockOp} & clock operator $U_C^{(d)}$ & def & QCM \\
+\leanidb{shiftOp} & shift operator $U_L^{(d)}$ & def & QCM \\
+\leanidb{clockOp_mul_adjoint} & $U_C^{(d)}(U_C^{(d)})^\dagger = 1$ & [P] & QCM \\
+\leanidb{shiftOp_mul_adjoint} & $U_L^{(d)}(U_L^{(d)})^\dagger = 1$ & [P] & QCM \\
+\leanidb{clockOp_mul_shiftOp} & $U_C^{(d)} U_L^{(d)} = \omega_d\, U_L^{(d)} U_C^{(d)}$ & [P] & QCM \\
+\leanidb{clockPhase_sin_ne_zero} & $\sin(2\pi/d) \ne 0$ for $d \ge 3$ & [P] & QCM \\
+\leanidb{sin_two_pi_div_two} & $\sin(2\pi/2) = 0$ & [P] & QCM \\
+\leanidb{concreteWeylSystem} & clock-and-shift Weyl system & def & QCM \\
+\leanidb{concreteWeyl_chi_selfAdjoint} & self-adjoint chirality of the concrete system & [P] & QCM \\
+\leanidb{AlgebraicState} & algebraic state (positive normalised functional) & def & HLB \\
+\leanidb{expect_add_adjoint_im_eq_zero} & $\mathrm{Im}\,\omega(B + B^\dagger) = 0$ & [P] & HLB \\
+\leanidb{expectation_real_of_selfAdjoint} & real expectation value for self-adjoint observables & [P] & HLB \\
+\leanidb{robertson_schrodinger_vector} & Robertson--Schrödinger inequality & [P] & HLB \\
+\leanidb{koopmanBaire} & pointwise Koopman on $\Sigma^\omega$ & def & HLB \\
+\leanidb{iterateKoopmanBaire} & iterate of \leanid{koopmanBaire} & def & HLB \\
+\leanidb{iterateKoopmanBaire_apply} & $K^k f(s) = f(\sigma^k s)$ & [P] & HLB \\
+\leanidb{iterateKoopmanBaire_eq_of_invariant} & invariance under the shift & [P] & HLB \\
+\leanidb{BaireL2} & $L^2(\Sigma^\omega, \mu)$ & def & HLB \\
+\leanidb{koopmanBaireLp} & Koopman on $L^2(\Sigma^\omega,\mu)$ & def & HLB \\
+\leanidb{QubitMat} & $M_2(\mathbb{C})$ & def & HLB \\
+\leanidb{ProdState} & $H \times \mathbb{C}^2$ & def & HLB \\
+\leanidb{koopmanStepProd} & product step $(U_{\mathrm{cl}}, V_q)$ & def & HLB \\
+\leanidb{applyQubitOp} & action on the two-level sector & def & HLB \\
+\leanidb{iterateKoopmanProd} & iterate of the product step & def & HLB \\
+\leanidb{iterateKoopmanProd_snd} & second component $V_q^k\psi.2$ & [P] & HLB \\
+\leanidb{iterateKoopmanProd_commute_qubitOp} & iterated commutation & [P] & HLB \\
+\leanidb{iterateKoopmanBaireProd} & concrete iterate & def & HLB \\
+\leanidb{iterateKoopmanBaireProd_commute_qubitOp} & concrete commutation & [P] & HLB \\
+\leanidb{concrete_baire_gap_comm_conj} & gap and concrete commutation & [P] & HLB \\
+\leanidb{concrete_baire_iterate_conj} & synthesis of the concrete dynamics & [P] & HLB \\
+\leanidb{QForObj} & object of the category of quantum forcings & def & HLB \\
+\leanidb{qforCategory} & category instance on \leanid{QForObj} & def & HLB \\
+\leanidb{koopmanQForIso} & isomorphism in \leanid{QForObj} & def & HLB \\
+\leanidb{swapUpToPhase} & exchange law up to a phase & def & HLB \\
+\leanidb{HoTTTypeObj} & objects of the groupoid of types & def & HLB \\
+\leanidb{hottTypeCategory} & category/groupoid of types & def & HLB \\
+\leanidb{transportPath} & transport along the loop $e^{-1}\circ e$ & def & HLB \\
+\leanidb{conjugateLinearMap} & conjugation $U P U^{-1}$ & def & HLB \\
+\leanidb{transport_projector_idempotent_and_inner} & transport of projectors and inner product & [P] & HLB \\
+\leanidb{spectral_lindblad_hott_conj} & synthetic closure (projectors, Lindblad, transport) & [P] & HLB \\
+\leanidb{UnitaryHilbertObj} & object of the unitary category & def & QCM \\
+\leanidb{UnitaryHilbertHom} & unitary morphisms & def & QCM \\
+\leanidb{UnitaryHilbertCat} & strict unitary category & def & QCM \\
+\leanidb{unitaryToTypeEquiv} & forgetful map to type equivalences & def & QCM \\
+\leanidb{unitaryToTypeEquiv_id} & preserves the identity & [P] & QCM \\
+\leanidb{unitaryToTypeEquiv_comp} & preserves composition & [P] & QCM \\
+\leanidb{unitaryHilbertToHoTT} & functor from the unitary category to HoTT & def & QCM \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Chapter 6 --- Open dynamics, Lindblad equation and classical limit}}\\*
+\midrule
+\leanidb{SpectralProjector} & spectral projector on a Hilbert space & def & HLB \\
+\leanidb{BaireSpectralProjector} & spectral projector on $L^2(\Sigma^\omega,\mu)$ & def & HLB \\
+\leanidb{mkBaireSpectralProjector} & constructor of \leanid{BaireSpectralProjector} & def & HLB \\
+\leanidb{liftProjToProd} & lifting to the product with the qubit & def & HLB \\
+\leanidb{common_eigenvec_one_commutator_zero} & zero commutator on a common eigenvector & [P] & HLB \\
+\leanidb{common_eigenvec_one_commutes_on_vec} & commutation on a common eigenvector & [P] & HLB \\
+\leanidb{sigmaMinus} & lowering matrix $\sigma_-$ & def & HLB \\
+\leanidb{sigmaPlus} & raising matrix $\sigma_+$ & def & HLB \\
+\leanidb{sigmaZLocal} & diagonal Pauli matrix $\sigma_z$ & def & HLB \\
+\leanidb{matComm} & matrix commutator & def & HLB \\
+\leanidb{matAntiComm} & matrix anticommutator & def & HLB \\
+\leanidb{lindbladGenerator} & Lindblad (GKSL) generator $2\times 2$ & def & HLB \\
+\leanidb{lindbladGenerator_add} & additivity of the generator & [P] & HLB \\
+\leanidb{lindbladGenerator_smul} & homogeneity of the generator & [P] & HLB \\
+\leanidb{trace_dissipator_minus_zero} & zero trace of the jump term & [P] & HLB \\
+\leanidb{trace_dephase_term_zero} & zero trace of the dephasing & [P] & HLB \\
+\leanidb{trace_comm_term_zero} & zero trace of the commutator & [P] & HLB \\
+\leanidb{trace_lindbladGenerator_zero} & trace conservation & [P] & HLB \\
+\leanidb{popZeroTrajectory} & population trajectory $\rho_{00}$ & def & HLB \\
+\leanidb{hasDerivAt_popZeroTrajectory} & derivative of the trajectory & [P] & HLB \\
+\leanidb{tendsto_popZeroTrajectory_atTop} & limit to $\ell_{CH}$ for $\Gamma>0$ & [P] & HLB \\
+\leanidb{fragile_popZero_tendsto_zero} & fragile case $\ell_{CH}=0$ & [P] & HLB \\
+\leanidb{sin_zero_classical} & $\sin 0 = 0$ & [P] & HLB \\
+\leanidb{tendsto_sin_zero} & continuity of the sine at $0$ & [P] & HLB \\
+\leanidb{commutator_eq_zero_of_commute} & zero commutator if the operators commute & [P] & HLB \\
+\leanidb{classical_limit_at_zero} & classical limit at zero phase & [P] & HLB \\
+\leanidb{cesaroMean} & Cesàro mean & def & HLB \\
+\leanidb{PartialCollapseFrame} & partial collapse frame & def & HLB \\
+\leanidb{tendsto_obs_of_partial_collapse} & convergence towards the stationary state & [P] & HLB \\
+\leanidb{abs_diff_le_of_exp_bound} & exponential bound for the residue & [P] & HLB \\
+\leanidb{tendsto_exp_bound_zero} & decay $C r^n \to 0$ & [P] & HLB \\
+\leanidb{tendsto_and_cesaroMean_succ} & Cesàro mean and limit & [P] & HLB \\
+\leanidb{partial_collapse_and_chiral_gap_bridge} & partial collapse--gap bridge & [P] & HLB \\
+\leanidb{dephaseMat} & dephasing channel & def & HLB \\
+\leanidb{dephaseMat_idempotent} & idempotence of the channel & [P] & HLB \\
+\leanidb{dephaseMat_of_diagonal} & diagonal fixed points & [P] & HLB \\
+\leanidb{norm_coherence_pow} & norm of the damped coherence & [P] & HLB \\
+\leanidb{norm_coherence_le_initial} & coherence bounded if $\|\alpha\|\le 1$ & [P] & HLB \\
+\leanidb{trace_dephaseMat} & the trace of the channel is preserved & [P] & HLB \\
+\leanidb{decoherence_trace_and_coherence_bound} & trace preserved and coherence bounded & [P] & HLB \\
+\leanidb{concrete_baire_iterate_and_dephase_step} & concrete step with dephasing & [P] & HLB \\
+\leanidb{concrete_baire_asymptotic_collapse_step} & concrete asymptotic collapse & [P] & HLB \\
+\leanidb{iterateKoopmanProd_commute_qubitOp_2} & iterated commutation (rewritten) & [P] & HLB \\
+\leanidb{gradino4_gap_decoherence_conj} & gap, dephasing and coherence & [P] & HLB \\
+\leanidb{gradino4_setModel_conj} & bridge with \leanid{CH_set} & [P] & HLB \\
+\leanidb{gradino4_transZF_conj} & bridge with \leanid{CH_internal_ext} & [P] & HLB \\
+\leanidb{chiDiag} & reduced diagonal chirality & def & HLB \\
+\leanidb{rhoGround} & reduced ground projector & def & HLB \\
+\leanidb{trace_rhoGround_mul_chiDiag} & unit trace & [P] & HLB \\
+\leanidb{ground_trace_one} & positive gap and unit trace & [P] & HLB \\
+\leanidb{coherence_conj} & global coherence of five modules & [P] & HLB \\
+\leanidb{liftQubitMapOnPair} & lifting of a qubit map & def & HLB \\
+\leanidb{liftQubitMapOnPair_add} & additivity of the lift & [P] & HLB \\
+\leanidb{liftQubitMapOnPair_smul} & homogeneity of the lift & [P] & HLB \\
+\leanidb{liftLindbladBaireQubit} & Lindblad lift on $L^2 \times M_2(\mathbb{C})$ & def & HLB \\
+\leanidb{liftLindbladBaireQubit_fst} & the Baire component is unchanged & [P] & HLB \\
+\leanidb{liftLindbladBaireQubit_snd_trace_zero} & zero trace on the qubit sector & [P] & HLB \\
+\leanidb{dissipative_lift_preserves_baire_and_trace} & Baire and trace preserved by the lift & [P] & HLB \\
+\leanidb{PosSemidef2} & $2\times 2$ positive semidefiniteness & def & QCM \\
+\leanidb{lindbladEvol} & dephasing evolution & def & QCM \\
+\leanidb{lindbladEvol_zero} & zero time & [P] & QCM \\
+\leanidb{lindbladEvol_semigroup} & semigroup law & [P] & QCM \\
+\leanidb{lindbladEvol_trace} & trace conservation & [P] & QCM \\
+\leanidb{lindbladEvol_conjTranspose} & Hermiticity & [P] & QCM \\
+\leanidb{lindbladEvol_posSemidef} & preservation of positivity & [P] & QCM \\
+\leanidb{lindbladEvol_posSemidef_bundled} & bundled form & [P] & QCM \\
+\leanidb{hasDerivAt_exp_decay} & derivative of the decay exponential & [P] & QCM \\
+\leanidb{lindbladEvol_apply_zero_one} & $(0,1)$ entry of \leanid{lindbladEvol} & [P] & QCM \\
+\leanidb{lindbladGenerator_zero_H_zero_Gamma} & pure dephasing generator & [P] & QCM \\
+\leanidb{lindblad_master_ode} & Lindblad master equation & [P] & QCM \\
+\leanidb{lindblad_master_ode_rate} & version with un-rescaled generator & [P] & QCM \\
+\leanidb{lindbladEvol_offDiag_tendsto_zero} & decay of coherences & [P] & QCM \\
+\end{longtable}
+}
+% ------------------------------------------------------------
+\section{Balance: hypotheses and limits}
+\label{sec:app3-bilancio}
+
+Table~\ref{tab:app3-bilancio} summarises, chapter by chapter, what the project formalises and in which module. The count of results is not a single number: many declarations are service lemmas and many propositions of the text are immediate consequences of theorems already listed. The table privileges the results named in the text and their direct counterparts.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.05\textwidth} p{0.70\textwidth} p{0.15\textwidth}@{}}
+\caption{Balance of the formalisation of Volume~III.}\label{tab:app3-bilancio}\\
+\toprule
+\textbf{Ch.} & \textbf{Formalised content} & \textbf{Modules} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ch.} & \textbf{Formalised content} & \textbf{Modules} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & Analytic layer: observables on \leanid{TrajSpace}, spectral decomposition (discrete, ac, sc), limit frequency, Spectrum--Atom Theorem, modal-spectral profiles, conditional Conjecture~5, spectra of $CH$ and parity & DLS \\
+2 & Shannon binary entropy, dynamic entropy profile, non-reconstructibility by mean and by invariance, two-state Markov chain, autocorrelation, entropy rate, Poisson kernel, bridge with cylinders & DLS \\
+3 & Abstract vector complexity, lexicographic order, \leanid{VectorAIR}, impossibility of Type~B, Pauli matrices, chirality $\chi_{\mathrm{CL}}$, $2\times 2$ spectrum, projectors, gap, selection of $CH$ & DLB \\
+4 & $3\times 3$, $4\times 4$, $n\times n$ hierarchy: Gell-Mann $\lambda_1$--$\lambda_3$, chirality and complementary projector, gap and trace, $4\times 4$ alignment, finite interface, bridges with trajectories & IMP \\
+5 & Unitary Weyl system, finite-dimensional obstruction, clock-and-shift on $\mathbb{C}^d$ ($d\ge 3$), algebraic states and indeterminacy, Koopman on Baire and $L^2$, unitary category and functor to HoTT & HLB, QCM \\
+6 & Spectral projectors and two-level operators, $2\times 2$ Lindblad generator, dephasing semigroup, master equation, decay of coherences, classical limit at zero phase, partial collapse, dissipative lift & HLB, QCM \\
+\end{longtable}
+}
+
+\medskip
+\noindent
+The project compiles with \leanid{lake build}: the command builds all eight roots and reports \leanid{Build completed successfully (3607 jobs)}. The audit with \texttt{\#print axioms} on the sixteen main theorems listed in \S\ref{sec:app3-verifica} always returns only the list \leanid{[propext, Classical.choice, Quot.sound]}: no dependence on \leanid{sorryAx} or on ad hoc declared axioms.
+
+\subsection{The assumed hypotheses}
+
+The hypotheses that appear in status \texttt{[C]} or \texttt{[H]} are of different nature; it is worth listing them together.
+\begin{itemize}
+  \item \textbf{The spectral decomposition} (\leanidb{SpectralDecomposition}): five fields, \leanid{discretePart}, \leanid{acPart}, \leanid{scPart}, \leanid{sc_mutuallySingular}, \leanid{decomp_eq}. The structure records the data of the Lebesgue decomposition; it does not prove its existence or uniqueness.
+  \item \textbf{The limit frequency} (\leanid{LimitFrequencySpectrum}): the fields \leanid{freq}, \leanid{freq_nonneg}, \leanid{freq_le_one}, \leanid{contPart}, \leanid{cont_mass}. The frequency $\ell$ is a real parameter with $0\le \ell\le 1$; the limit of the Cesàro means is not defined as a limit.
+  \item \textbf{Simple approximation} (\leanid{CylinderSimpleApprox}): the fields \leanidb{simple_approximable} and \leanidb{lp1_dense_from_simple}. From them follow \leanidb{algebra_dense_in_L1} and\newline \leanidb{density_vs_nonreconstructibility_contrast} (status \texttt{[C]}).
+  \item \textbf{Asymptotic closure} (\leanid{AsymptoticTruthAlgebra}): the field \leanid{shift_closed} closes the subalgebra under the Koopman operator; it is a structural property assumed, not proved.
+  \item \textbf{The entropic profile} (\leanid{DynamicEntropyProfile}): the fields \leanid{hDyn_nonneg}, \leanid{hDyn_le_H2}, \leanid{H2_le_logTwo} record the constraints between frequency and entropy; the separation theorems of Chapter~2 are conditional on those fields.
+  \item \textbf{Conjecture 5} (\leanid{Conjecture5Statement}): \leanid{finitary_implies_non_ac_under_conj5} has \leanid{Conjecture5Statement P} as hypothesis; it is a conditional lemma, not a proof of the conjecture.
+  \item \textbf{The vector axiom} (\leanid{VectorAIR}, \leanid{VectorAIR3}, \leanid{VectorAIR4}, \leanid{VectorAIRN}): each structure has the field \leanid{no_lex_decrease}; the impossibility theorems for Type~B (\leanidb{typeB_impossible_under_air}),\newline for Types~B and~C with three components (\leanidb{typeB_and_typeC_impossible_under_air3}) and for the $4\times 4$ descent step (\leanidb{stepDown4_impossible_under_air4}) are conditional on that field.
+  \item \textbf{The order--chirality bridge} (\leanid{ReversedOrderForcesTypeB}): it is a definition, not a theorem; it says that $s=-1$ imposes the existence of a step of Type~B. It is the only modelling hypothesis of the bridge.
+  \item \textbf{The Weyl system} (\leanid{WeylForcingSystem}): the unitarity fields, the phase $\theta$, the hypothesis $\sin\theta\ne 0$ (status \texttt{[H]}) and the Weyl relation. The only concrete instance is \leanid{concreteWeylSystem}, in finite dimension.
+  \item \textbf{The partial collapse frame} (\leanid{PartialCollapseFrame}): the fields \leanid{absContClassic} and \leanid{mixingHyp} are propositions not used in the proofs; \leanid{tendsto_obs_of_partial_collapse} returns the convergence hypothesis.
+  \item \textbf{The inert hypotheses}: $1\le d$ in \leanid{weyl_det_constraint} (absorbed by a \texttt{have}), the three unused arguments \texttt{\_hn}, \texttt{\_h$\varepsilon$}, \texttt{\_h$\delta$} of \leanid{ch_set_iff_of_noNewReals} and the fields \leanid{absContClassic}, \leanid{mixingHyp} of \leanid{PartialCollapseFrame} appear in the type but are not used by the proof.
+\end{itemize}
+
+\subsection{What is not formalised}
+
+\begin{enumerate}
+  \item \textbf{Lebesgue's decomposition theorem and the frequency limit.} The structure \leanidb{SpectralDecomposition} records the fields \leanid{discretePart}, \leanid{acPart}, \leanid{scPart}; it does not prove that \leanid{discretePart} is purely atomic nor that \leanid{acPart} is absolutely continuous with respect to Lebesgue measure. \leanid{LimitFrequencySpectrum} takes $\ell$ as a real parameter with $0\le\ell\le 1$: the convergence of the Cesàro means and Birkhoff's ergodic theorem are not formalised. The field \leanid{meanVal} of \leanid{MeanObservable} is a datum, not an integral.
+  \item \textbf{Density in $L^1$.} \leanid{algebra_dense_in_L1} is conditional on the fields \leanid{simple_approximable} and \leanid{lp1_dense_from_simple} of \leanid{CylinderSimpleApprox}; density is not proved from first principles. The shift closure of \leanid{AsymptoticTruthAlgebra} is likewise a field.
+  \item \textbf{Conjecture 5.} \leanid{Conjecture5Statement} is a statement, not a theorem: \leanid{finitary_implies_non_ac_under_conj5} is conditional on the hypothesis that Conjecture~5 holds and does not constitute a proof of it.
+  \item \textbf{Metric entropy and coding.} Kolmogorov--Sinai entropy is not defined as a limit of partitions: \leanid{DynamicEntropyProfile} records the constraints between frequency and dynamic entropy. Shannon's coding theorem is not formalised. \leanid{markovEntropyRate} is defined by the formula $\pi_0 H_2(p) + \pi_1 H_2(q)$ and not as a limit of block entropies; the uniqueness of the stationary distribution and the ergodicity of the chain are not proved; \leanid{entropy_invariance_obstruction} is the logical skeleton of invariance; the Poisson series is not formalised as Fourier analysis; the $L^1$ step (distance at least $1/2$) remains classical.
+  \item \textbf{The vector axiom and the bridge with chirality.} \leanid{VectorAIR}, \leanid{VectorAIR3}, \leanid{VectorAIR4} and \leanid{VectorAIRN} have the field \leanid{no_lex_decrease} as hypothesis, not as theorem; \leanid{ReversedOrderForcesTypeB} is a definition. The double realisation of chirality (\leanid{Step4_ChiralGroundStateCH} with $\chi_{\mathrm{diag}}=\sigma_Z$, \leanid{Step5_ChiralBridge} with $\chi_{\mathrm{CL}}=-\sigma_Y$) is not identified by a theorem; the spectrum of $\chi_{\mathrm{CL}}$ is deduced in the text and has no joint declaration; $P_{CH}$ is not connected to the set-theoretic statement \leanid{CH_set}; the gap is an arithmetic fact; the module does not define the notion of eigenvalue or of spectrum of a matrix; spontaneous symmetry breaking is a mathematical image.
+  \item \textbf{The two notions of complexity.} The abstract \leanid{VectorComplexity} of \leanfile{DeltaLogicBase.lean} is not connected to \leanid{VectorComplexityPair}, \leanid{VectorComplexity3}, \leanid{VectorComplexity4} or \leanid{VectorComplexityN}; no theorem builds a pair of independent components on a concrete model; the relation \leanid{IsExt} is arbitrary and the components are arbitrary functions from \leanid{SetModel} to the ordinals.
+  \item \textbf{The finite-dimensional hierarchy.} Of Gell-Mann only $\lambda_1$, $\lambda_2$, $\lambda_3$ are defined (no $\lambda_4$--$\lambda_8$, no commutators of $\mathfrak{su}(3)$); the $4\times 4$ sector is an active block plus a frozen secondary block; \leanid{chiN_sq_eq_active_projector} has the guard \texttt{if 1 < n then \dots\ else 0} and \leanid{nxn_ground_trace} requires $0<n$; \leanid{n3_ground_trace}, \leanid{n4_ground_trace} and \leanid{nxn_ground_trace} are conjunctions of three independent facts and do not imply $CH$; \leanid{SetModel} has only two cardinal fields, with no forcing, names or generic filters; the $3\times 3$/$n\times n$ alignment is not recorded; the lemmas \leanid{sum_fin_le_one_eval}, \leanid{opYN_entry_eq} and \leanid{opYN_sq_apply} are \leanid{private} and the three declarations of the bridge namespaces are internal.
+  \item \textbf{The Weyl systems.} \leanid{WeylForcingSystem} is a structure, not an existence theorem in infinite dimension: the only concrete instance is \leanid{concreteWeylSystem}, on $\mathrm{EuclideanSpace}\ \mathbb{C}\ (\mathrm{Fin}\ d)$ with $d$ finite. The obstruction is only finite-dimensional (matrices and determinant); the clock-and-shift exists only for $d\ge 3$; the spectrum of $\hat\chi$ is not studied; \leanid{koopmanBaireLp} is a Mathlib isometry and the link with the pointwise Koopman is not a theorem; two distinct categories (\leanid{QForObj} with all bounded maps as morphisms, \leanid{UnitaryHilbertObj} with isometric equivalences) coexist in the project and \leanid{koopmanQForIso} has the identity as morphism; \leanid{transportPath} is along the loop $e^{-1}\circ e$ and \leanid{conjugateLinearMap} requires \leanid{FiniteDimensional}; \leanid{spectral_lindblad_hott_conj} and \leanid{robertson_schrodinger_vector} are conjunctions.
+  \item \textbf{Open dynamics.} \leanid{lindbladGenerator} is defined on $M_2(\mathbb{C})$ (no GKSL form in dimension $d$, no complete positivity); the explicit semigroup \leanid{lindbladEvol} exists only for dephasing ($H_S=0$, $\Gamma=0$); positivity is preserved by the semigroup, not by the generator, and \leanid{PosSemidef2} does not require $\mathrm{Tr}\,\rho=1$; the convention on the factor two distinguishes \leanid{lindblad_master_ode} (generator with $\gamma/2$) from \leanid{lindblad_master_ode_rate}; the classical limit is pointwise (\leanid{classical_limit_at_zero}, \leanid{tendsto_sin_zero}); partial collapse is a frame of hypotheses; \leanid{popZeroTrajectory} is a real function defined by hand, not connected to \leanid{lindbladEvol}; the lift \leanid{liftLindbladBaireQubit} is static; \leanid{coherence_conj} and the three \leanid{gradino4_*_conj} are conjunctions of independent facts.
+  \item \textbf{Visibility.} The 32 internal declarations cannot be called from an external file without first adding \leanid{public}: they are the spectral and entropic theorems of \leanfile{DLSpectralALM.lean} (lines 26--358) and the single \leanid{VectorComplexity.IsOrthogonalExtension.refl} in \leanfile{DeltaLogicBase.lean}. On those names \texttt{\#check} answers \leanid{unknown identifier}. The \leanid{VectorComplexity} block of \leanfile{DeltaLogicBase.lean} and the three bridges of \leanfile{ImproveModel.lean} were instead exported in December 2026.
+\end{enumerate}
+
+\begin{intuizione}[Why the list is the opposite of a weakness]
+Each of the preceding points is a declared limit, not a hidden gap. A reader who wants to know what has been proved and what is assumed can read the hypotheses of the theorems: they appear in the types of the Lean declarations. The virtue of the project is to have turned limits into explicit hypotheses, instead of hiding them in implicit axioms. Appendix~C serves precisely this purpose: to make visible, line by line, where the proof ends and where the assumption begins.
+\end{intuizione}
+
+% ------------------------------------------------------------
+\section{Guide to verification}
+\label{sec:app3-verifica}
+
+Verification does not require believing the author: it requires an editor, a toolchain and a command. This section explains how to proceed for Volume~III; the procedure is the same as in Appendix~B of Volume~II, with the modules and names updated.
+
+\subsection{Compilation from the terminal}
+
+From the root of the repository, which contains \leanfile{lakefile.toml} and the folder \leanfile{DeltaLog/}:
+
+\begin{lstlisting}
+lake build
+lake build DeltaLog.DLSpectralALM
+lake build DeltaLog.DLHilbertian
+lake build DeltaLog.DLQuantumComplete
+lake env lean DeltaLog/DLSpectralALM.lean
+\end{lstlisting}
+
+\noindent
+The first command compiles the whole package; the others compile a single module or elaborate a file with Lake's environment. The expected result is:
+
+\begin{lstlisting}
+Build completed successfully (3607 jobs).
+\end{lstlisting}
+
+\noindent
+To search for signs of an incomplete proof:
+
+\begin{lstlisting}
+rg -n "\bsorry\b" DeltaLog/
+rg -n "\badmit\b" DeltaLog/
+rg -n "^\s*(public\s+)?axiom\b" DeltaLog/
+rg -n "native_decide" DeltaLog/
+\end{lstlisting}
+
+\noindent
+The first search returns a single occurrence, which is the phrase ``without \leanid{sorry} nor new \leanid{axiom}'' in the comment of \leanid{ch_set_iff_canon} (\leanfile{DeltaLogicBase.lean}, line~3634); the others return nothing. There are no \leanid{sorry}, \leanid{admit}, declared axioms nor uses of \leanid{native_decide} in any of the eight modules.
+
+\subsection{Exploration and axiom audit}
+
+In VS Code, with a Lean file open, one can use the usual commands: \texttt{\#check @name} prints the complete type, \texttt{\#print name} the declaration, \texttt{\#print axioms name} the axioms on which the proof depends. To check the main theorems of Volume~III one can create a file \leanfile{Verifica.lean} with the following content.
+
+\begin{leanboxlong}[Verification of the main theorems of Volume~III]
+\begin{lstlisting}
+import DeltaLog.DLSpectralALM
+import DeltaLog.DLQuantumComplete
+import DeltaLog.DLHilbertian
+import DeltaLog.ImproveModel
+
+#check @DeltaLogic.SpectralALM.binaryShannonEntropy
+#check @Step1_VectorAIR_To_AOT.VectorAIR.no_lex_decrease
+#check @DeltaQuantumHilbert.WeylForcingSystem.sin_θ_ne_zero
+
+#print axioms DeltaLogic.SpectralALM.non_reconstructible_half_mean_from_polarized
+#print axioms Step1_VectorAIR_To_AOT.typeB_impossible_under_air
+#print axioms Step2_WeylChirality.chiCL_eq_neg_sigmaY
+#print axioms Step5_ChiralBridge.ground_proj_eq_one_iff
+#print axioms SetModelQuantumN3.typeB_and_typeC_impossible_under_air3
+#print axioms SetModelQuantumN.chiN_sq_eq_active_projector
+#print axioms SetModelQuantumN.nxn_ground_trace
+#print axioms DeltaQuantumHilbert.WeylForcingSystem.weyl_chi_selfAdjoint
+#print axioms DeltaQuantumComplete.weyl_det_constraint
+#print axioms DeltaQuantumComplete.concreteWeyl_chi_selfAdjoint
+#print axioms iterateKoopmanBaire_apply
+#print axioms DeltaQuantumHilbert.SpectralAndLindblad.trace_lindbladGenerator_zero
+#print axioms DeltaQuantumComplete.lindblad_master_ode
+#print axioms DeltaQuantumComplete.lindbladEvol_offDiag_tendsto_zero
+#print axioms dephaseMat_idempotent
+#print axioms DeltaQuantumHilbert.CategoricalHoTT.transport_projector_idempotent_and_inner
+\end{lstlisting}
+\end{leanboxlong}
+
+\noindent
+The command \texttt{\#check} shows the type (for example that \leanid{VectorAIR} is a structure with the field \leanid{no_lex_decrease} and that \leanid{WeylForcingSystem} has the field $\sin\theta\ne 0$); \texttt{\#print axioms} must print, for each name, the line:
+
+\begin{lstlisting}
+'Step2_WeylChirality.chiCL_eq_neg_sigmaY' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{lstlisting}
+
+\noindent
+The result of the audit is uniform: all sixteen names listed depend only on \leanid{[propext, Classical.choice, Quot.sound]}, the standard list of Mathlib; none depends on \leanid{sorryAx} or on project axioms. If \leanid{sorryAx} appeared, there would be an incomplete proof; if an axiom with a project name appeared, there would be an assumption not declared as a hypothesis or structure field. Neither case occurs.
+
+\medskip
+\noindent
+\textbf{The internal declarations.} Not all the declarations of the master table can be called from outside: the 32 marked $\dagger$ live outside the \leanid{public section} of their module (31 in \leanfile{DLSpectralALM.lean} and 1 in \leanfile{DeltaLogicBase.lean}). For example \texttt{\#check @}\leanidb{DeltaLogic.SpectralALM.SpectralDecomposition} answers \leanid{unknown identifier} and \texttt{\#print axioms} \leanidb{DeltaLogic.SpectralALM.freq_in_zero_one_iff_cont_mass_zero} answers \leanid{unknown constant}. It is not an error: it is the distinction between internal and exported declarations described in \S\ref{sec:app3-leggere}. To use them in an external file one must add \leanid{public} to their declaration in the module.
+
+\subsection{Namespace and \texorpdfstring{\texttt{@[expose]}}{expose}}
+
+If a name cited in the book is not found by \texttt{\#check} in an external file, the cause may be the lack of the namespace or visibility. For example \leanid{chiCL_eq_neg_sigmaY} is \leanidb{Step2_WeylChirality.chiCL_eq_neg_sigmaY}, \leanid{weyl_det_constraint} is \leanidb{DeltaQuantumComplete.weyl_det_constraint}, \leanid{dephaseMat} is in the root namespace of \leanfile{DLHilbertian.lean}; Table~\ref{tab:app3-namespace} lists the main namespaces.
+
+\medskip
+\noindent
+A final warning: in Lean~4.33 a \leanid{public def} is not automatically unfoldable from another module. If an \leanid{unfold} or an \leanid{rcases} fails on a public definition, the definition may lack \leanid{@[expose]}. In Volume~III the annotation covers the whole public section of \leanfile{DLQuantumComplete.lean} (\leanid{@[expose] public section}, line 68); in \leanfile{ImproveModel.lean} it appears for the definitions of Volume~II (\leanid{TransExt}, \leanid{IsInternalMap}, \leanid{IsInternalBij}, \leanid{InternalBij}, \leanid{CH_internal}, \leanid{Ccanon}, \leanid{AddsReal}); in \leanfile{DeltaLogicBase.lean} it appears for \leanid{shift} and \leanid{baireShift} and, after the December 2026 API extension, for the definitions of complexity, threshold and attractor and for the four comparison models of \leanid{Step4_CountermodelsRoadmap}. The definitions of Chapters~1--6 that do not carry it can nevertheless be used through their characterisation theorems.
+
+% ------------------------------------------------------------
+\section{Synthesis of the trilogy}
+\label{sec:app3-sintesi}
+
+\noindent
+The three volumes have traversed the same problem --- the undecidability of the continuum hypothesis in $\ZFC$ --- with three different tools. Volume~I read it in a \emph{classical and ergodic} key: the truth of a statement is a limit frequency along trajectories of models, and $CH$ is $\Delta$-false for almost every code on the cardinal tower. Volume~II read it in a \emph{modal and internal} key: internal transitive models, forcing names, the Lévy collapse and the dynamic modal logic $\Delta\mathrm{ML\text{-}D}$ give the frequency a syntactic foundation. Volume~III reads it in a \emph{quantum and chiral} key: frequency becomes a spectral decomposition, vector complexity becomes a lexicographic order on pairs of ordinals, the chirality of the Pauli matrices and the Weyl system measure the non-commutativity of the forcing operations, the Lindblad equation describes the decoherence that restores the classical limit. Table~\ref{tab:app3-sinottica} summarises the three phases.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.13\textwidth} p{0.16\textwidth} p{0.35\textwidth} p{0.27\textwidth}@{}}
+\caption{The three phases of undecidability in the trilogy.}\label{tab:app3-sinottica}\\
+\toprule
+\textbf{Phase} & \textbf{Volume} & \textbf{What makes $CH$ undecidable} & \textbf{Lean witnesses} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Phase} & \textbf{Volume} & \textbf{What makes $CH$ undecidable} & \textbf{Lean witnesses} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Classical\newline ergodic & Volume~I: 270 PDF pages (258 numbered), Appendix~A pp.~238--256 & Truth as a limit frequency along trajectories; the spectral decomposition separates atoms and continuous part; $CH$ is $\Delta$-false for almost every code on the cardinal tower; parity realises frequency $1/2$ & \leanidb{ch_deltaFalse_ae}, \leanidb{tower_ch_fragile_ae}, \leanidb{DeltaLogic.ParityCounterexample}, \leanidb{mixing}, \leanidb{ergodic} \\
+Modal\newline internal & Volume~II: 211 PDF pages (199 numbered), Appendix~B pp.~179--197 & Internal transitive models, forcing names and evaluation, Cohen forcing and Lévy collapse, dynamic modal logic $\Delta\mathrm{ML\text{-}D}$, modal reading of $CH$, program synthesis, finite completeness of PDL and the forcing logic $\mathrm{S4.2}$ (Hamkins--Löwe) & \leanidb{transZF_soundness}, \leanidb{levy_collapse_refutes_ch_internal}, \leanidb{synthesis_soundness}, \leanidb{soundness}, \leanidb{completeness_from_canonical_truthLemma}, \leanidb{PDLFiniteCompleteness.flClosure_complete}, \leanidb{HamkinsLoweModal.s42_finite_completeness} \\
+Quantum\newline chiral & Volume~III: 215 PDF pages (203 numbered), Appendix~C pp.~174--200 & The analytic layer $\Delta$-ALM (observables, spectrum, entropy, non-reconstructibility), vector complexity and $2\times 2$ chirality, the $3\times 3$, $4\times 4$, $n\times n$ chiral hierarchy, Weyl systems and the finite-dimensional obstruction, the Lindblad equation and classical recovery & \leanidb{non_reconstructible_half_mean_from_polarized}, \leanidb{typeB_impossible_under_air}, \leanidb{chiCL_eq_neg_sigmaY}, \leanidb{ground_proj_eq_one_iff}, \leanidb{chiN_sq_eq_active_projector}, \leanidb{weyl_det_constraint}, \leanidb{concreteWeyl_chi_selfAdjoint}, \leanidb{lindblad_master_ode}, \leanidb{lindbladEvol_offDiag_tendsto_zero} \\
+\end{longtable}
+}
+
+\medskip
+\noindent
+The three phases are not three alternative theories: they are three ways of reading the same phenomenon. The limit frequency of Volume~I is the expectation value of an observable along a trajectory; the modal logic of Volume~II is the language in which that trajectory is described; the spectral decomposition of Volume~III is the measure that produces it. The chirality $\chi_{\mathrm{CL}}=-\sigma_Y$ of Chapter~3 is the finite-dimensional analogue of the Weyl relation $U_CU_L=e^{i\theta}U_LU_C$ of Chapter~5; the anticommutation $\sigma_X\sigma_Z=-\sigma_Z\sigma_X$ is the case $\theta=\pi$; the clock-and-shift of Chapter~5 is the minimal realisation of the non-degenerate phase $2\pi/d$; the dephasing of Chapter~6 is the return to the commutative case in the limit $t\to\infty$. At every passage the same question --- how much does it cost to decide $CH$? --- receives a different answer: almost everywhere in Volume~I, internally in Volume~II, spectrally and chirally in Volume~III.
+
+\begin{intuizione}[The trilogy closed]
+With Appendix~C the trilogy is closed. The three volumes have built an edifice in which every floor rests on the previous one: the measure of Volume~I, the forcing of Volume~II, the algebra of Volume~III. Every declaration cited in the \textsf{Lean~4} boxes is a name that can be searched in the code, a type that can be checked with \texttt{\#check}, a proof that can be printed with \texttt{\#print axioms}. The bet of $\Delta$-Logic is that the mathematics of undecidability can all be written this way: not only stated, but allowed to be verified. The map is complete, the territory is open, and anyone with an editor and a toolchain can traverse it from beginning to end.
+\end{intuizione}

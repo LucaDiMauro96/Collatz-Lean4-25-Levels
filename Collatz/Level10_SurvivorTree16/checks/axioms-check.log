@@ -1,0 +1,3 @@
+PASS source: sole Mathlib import; warningAsError; 548 public declarations
+PASS attributes/apostrophes: 8 attributed; 2 with apostrophes
+PASS axioms: 548/548; only Classical.choice, Quot.sound, propext

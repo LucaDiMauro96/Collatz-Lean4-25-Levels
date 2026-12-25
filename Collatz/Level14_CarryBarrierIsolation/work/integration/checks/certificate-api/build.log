@@ -1,0 +1,14 @@
+'CollatzCarryBarrier.acceleratedOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.testBit_bitIslands_xor' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.popCount_bit0' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.popCount_bit1' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.popCount_le_size' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.checkContractionChunk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.checkedChunk_has_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+([true, true, false, false, true], 5, 3, 3)
+(20, 40, 319)
+Nat.testBit_xor (x y i : ℕ) : (x ^^^ y).testBit i = (x.testBit i ^^ y.testBit i)
+Nat.testBit_shiftRight {i j : ℕ} (x : ℕ) : (x >>> i).testBit j = x.testBit (i + j)
+Nat.testBit_eq_inth (n i : ℕ) : n.testBit i = n.bits.getI i
+Nat.shiftRight_eq_div_pow (m n : ℕ) : m >>> n = m / 2 ^ n
+Nat.size_eq_bits_len (n : ℕ) : n.bits.length = n.size

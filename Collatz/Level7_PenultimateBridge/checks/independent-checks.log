@@ -1,0 +1,10 @@
+Level 7 independent finite recomputation
+Python 3.12.14; exact integer/rational arithmetic and an 80-digit logarithmic sanity check
+PASS affine: 129 positive-gap pairs; sharp cutoff 572 at (16,10), with next integer rejected
+PASS actual orbits: 10830 nontrivial cases, 10868 positive cases; returns=[(1, 2), (1, 4), (1, 6), (1, 8), (1, 10), (1, 12), (1, 14), (1, 16), (1, 18), (2, 2), (2, 4), (2, 6), (2, 8), (2, 10), (2, 12), (2, 14), (2, 16), (2, 18)]
+PASS affine/orbit separation: (3,5,3,15) has orbit 1, odds 2, correction 5; denominator-19 sign checked
+PASS bits: 2176 prefixes; 1015 sparse cancellations and 838 no-drop compensation cases; zero counterexample confirmed
+PASS sharp normalized bounds: 109 exact rational examples
+PASS abstract family: exact data and Baker exponent-one tail for every 3<=t<=100; K0=12 cases begin at t=7
+PASS Carry edges: hitting/value/size drops for 3<=n<=1000; n=2 descent, n=1 base, and zero fixed point
+PASS TOTAL: 15299 assertions; all scheduled checks completed

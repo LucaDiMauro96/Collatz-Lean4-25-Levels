@@ -1,0 +1,3866 @@
+[
+  {
+    "name": "acceleratedStep",
+    "full_name": "CollatzGaussClosure.acceleratedStep",
+    "kind": "def",
+    "line": 19
+  },
+  {
+    "name": "acceleratedOrbit",
+    "full_name": "CollatzGaussClosure.acceleratedOrbit",
+    "kind": "def",
+    "line": 23
+  },
+  {
+    "name": "parityBit",
+    "full_name": "CollatzGaussClosure.parityBit",
+    "kind": "def",
+    "line": 26
+  },
+  {
+    "name": "parityVector",
+    "full_name": "CollatzGaussClosure.parityVector",
+    "kind": "def",
+    "line": 29
+  },
+  {
+    "name": "parityWord",
+    "full_name": "CollatzGaussClosure.parityWord",
+    "kind": "def",
+    "line": 32
+  },
+  {
+    "name": "cycleOdds",
+    "full_name": "CollatzGaussClosure.cycleOdds",
+    "kind": "def",
+    "line": 36
+  },
+  {
+    "name": "cycleCorrection",
+    "full_name": "CollatzGaussClosure.cycleCorrection",
+    "kind": "def",
+    "line": 41
+  },
+  {
+    "name": "acceleratedOrbit_zero",
+    "full_name": "CollatzGaussClosure.acceleratedOrbit_zero",
+    "kind": "theorem",
+    "line": 47
+  },
+  {
+    "name": "cycleOdds_zero",
+    "full_name": "CollatzGaussClosure.cycleOdds_zero",
+    "kind": "theorem",
+    "line": 48
+  },
+  {
+    "name": "cycleCorrection_zero",
+    "full_name": "CollatzGaussClosure.cycleCorrection_zero",
+    "kind": "theorem",
+    "line": 49
+  },
+  {
+    "name": "parityWord_zero",
+    "full_name": "CollatzGaussClosure.parityWord_zero",
+    "kind": "theorem",
+    "line": 51
+  },
+  {
+    "name": "parityWord_length",
+    "full_name": "CollatzGaussClosure.parityWord_length",
+    "kind": "theorem",
+    "line": 54
+  },
+  {
+    "name": "acceleratedOrbit_succ",
+    "full_name": "CollatzGaussClosure.acceleratedOrbit_succ",
+    "kind": "theorem",
+    "line": 57
+  },
+  {
+    "name": "parityWord_succ",
+    "full_name": "CollatzGaussClosure.parityWord_succ",
+    "kind": "theorem",
+    "line": 62
+  },
+  {
+    "name": "parityBit_of_odd",
+    "full_name": "CollatzGaussClosure.parityBit_of_odd",
+    "kind": "theorem",
+    "line": 67
+  },
+  {
+    "name": "parityBit_of_even",
+    "full_name": "CollatzGaussClosure.parityBit_of_even",
+    "kind": "theorem",
+    "line": 70
+  },
+  {
+    "name": "cycleOdds_eq_count_true",
+    "full_name": "CollatzGaussClosure.cycleOdds_eq_count_true",
+    "kind": "theorem",
+    "line": 75
+  },
+  {
+    "name": "wordNext",
+    "full_name": "CollatzGaussClosure.wordNext",
+    "kind": "def",
+    "line": 88
+  },
+  {
+    "name": "wordData",
+    "full_name": "CollatzGaussClosure.wordData",
+    "kind": "def",
+    "line": 92
+  },
+  {
+    "name": "wordOdds",
+    "full_name": "CollatzGaussClosure.wordOdds",
+    "kind": "def",
+    "line": 95
+  },
+  {
+    "name": "wordCorrection",
+    "full_name": "CollatzGaussClosure.wordCorrection",
+    "kind": "def",
+    "line": 98
+  },
+  {
+    "name": "wordData_nil",
+    "full_name": "CollatzGaussClosure.wordData_nil",
+    "kind": "theorem",
+    "line": 100
+  },
+  {
+    "name": "wordOdds_nil",
+    "full_name": "CollatzGaussClosure.wordOdds_nil",
+    "kind": "theorem",
+    "line": 101
+  },
+  {
+    "name": "wordCorrection_nil",
+    "full_name": "CollatzGaussClosure.wordCorrection_nil",
+    "kind": "theorem",
+    "line": 102
+  },
+  {
+    "name": "wordData_snoc",
+    "full_name": "CollatzGaussClosure.wordData_snoc",
+    "kind": "theorem",
+    "line": 104
+  },
+  {
+    "name": "foldl_wordNext_fst",
+    "full_name": "CollatzGaussClosure.foldl_wordNext_fst",
+    "kind": "theorem",
+    "line": 109
+  },
+  {
+    "name": "wordData_time",
+    "full_name": "CollatzGaussClosure.wordData_time",
+    "kind": "theorem",
+    "line": 118
+  },
+  {
+    "name": "wordOdds_snoc",
+    "full_name": "CollatzGaussClosure.wordOdds_snoc",
+    "kind": "theorem",
+    "line": 123
+  },
+  {
+    "name": "wordCorrection_snoc",
+    "full_name": "CollatzGaussClosure.wordCorrection_snoc",
+    "kind": "theorem",
+    "line": 127
+  },
+  {
+    "name": "cycleCorrection_eq_wordCorrection",
+    "full_name": "CollatzGaussClosure.cycleCorrection_eq_wordCorrection",
+    "kind": "theorem",
+    "line": 133
+  },
+  {
+    "name": "two_mul_acceleratedStep_of_even",
+    "full_name": "CollatzGaussClosure.two_mul_acceleratedStep_of_even",
+    "kind": "theorem",
+    "line": 151
+  },
+  {
+    "name": "two_mul_acceleratedStep_of_odd",
+    "full_name": "CollatzGaussClosure.two_mul_acceleratedStep_of_odd",
+    "kind": "theorem",
+    "line": 158
+  },
+  {
+    "name": "affine_identity",
+    "full_name": "CollatzGaussClosure.affine_identity",
+    "kind": "theorem",
+    "line": 169
+  },
+  {
+    "name": "IsMinimalCounterexample",
+    "full_name": "CollatzGaussClosure.IsMinimalCounterexample",
+    "kind": "abbrev",
+    "line": 199
+  },
+  {
+    "name": "two_le_size_of_three_le",
+    "full_name": "CollatzGaussClosure.two_le_size_of_three_le",
+    "kind": "theorem",
+    "line": 205
+  },
+  {
+    "name": "size_bounds",
+    "full_name": "CollatzGaussClosure.size_bounds",
+    "kind": "theorem",
+    "line": 211
+  },
+  {
+    "name": "size_lt_two_pow",
+    "full_name": "CollatzGaussClosure.size_lt_two_pow",
+    "kind": "theorem",
+    "line": 217
+  },
+  {
+    "name": "gaussClass",
+    "full_name": "CollatzGaussClosure.gaussClass",
+    "kind": "def",
+    "line": 226
+  },
+  {
+    "name": "gaussCanonicalResidue",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue",
+    "kind": "def",
+    "line": 231
+  },
+  {
+    "name": "three_pow_coprime_two_pow",
+    "full_name": "CollatzGaussClosure.three_pow_coprime_two_pow",
+    "kind": "theorem",
+    "line": 234
+  },
+  {
+    "name": "three_pow_mul_gcdA",
+    "full_name": "CollatzGaussClosure.three_pow_mul_gcdA",
+    "kind": "theorem",
+    "line": 239
+  },
+  {
+    "name": "gaussCanonicalResidue_lt",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_lt",
+    "kind": "theorem",
+    "line": 248
+  },
+  {
+    "name": "gaussCanonicalResidue_eq_emod",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_eq_emod",
+    "kind": "theorem",
+    "line": 255
+  },
+  {
+    "name": "gaussCanonicalResidue_modEq",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_modEq",
+    "kind": "theorem",
+    "line": 265
+  },
+  {
+    "name": "gaussCanonicalResidue_nil",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_nil",
+    "kind": "theorem",
+    "line": 282
+  },
+  {
+    "name": "eq_gaussCanonicalResidue_of_modEq",
+    "full_name": "CollatzGaussClosure.eq_gaussCanonicalResidue_of_modEq",
+    "kind": "theorem",
+    "line": 288
+  },
+  {
+    "name": "eq_gaussCanonicalResidue_of_affine",
+    "full_name": "CollatzGaussClosure.eq_gaussCanonicalResidue_of_affine",
+    "kind": "theorem",
+    "line": 304
+  },
+  {
+    "name": "gaussCanonicalResidue_parityWord",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_parityWord",
+    "kind": "theorem",
+    "line": 314
+  },
+  {
+    "name": "gaussCanonicalResidue_mem_size_shell",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_mem_size_shell",
+    "kind": "theorem",
+    "line": 324
+  },
+  {
+    "name": "gaussCanonicalResidue_high_bits",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_high_bits",
+    "kind": "theorem",
+    "line": 333
+  },
+  {
+    "name": "minimalCounterexample_gauss_shell_and_high_bits",
+    "full_name": "CollatzGaussClosure.minimalCounterexample_gauss_shell_and_high_bits",
+    "kind": "theorem",
+    "line": 342
+  },
+  {
+    "name": "cycleOdds_le",
+    "full_name": "CollatzGaussClosure.cycleOdds_le",
+    "kind": "theorem",
+    "line": 367
+  },
+  {
+    "name": "cycleOdds_monotone",
+    "full_name": "CollatzGaussClosure.cycleOdds_monotone",
+    "kind": "theorem",
+    "line": 375
+  },
+  {
+    "name": "two_mul_acceleratedStep",
+    "full_name": "CollatzGaussClosure.two_mul_acceleratedStep",
+    "kind": "theorem",
+    "line": 380
+  },
+  {
+    "name": "two_pow_mul_orbit_eq_three_pow_mul_add_correction",
+    "full_name": "CollatzGaussClosure.two_pow_mul_orbit_eq_three_pow_mul_add_correction",
+    "kind": "theorem",
+    "line": 392
+  },
+  {
+    "name": "correctionCap_odd",
+    "full_name": "CollatzGaussClosure.correctionCap_odd",
+    "kind": "theorem",
+    "line": 398
+  },
+  {
+    "name": "cycleCorrection_le",
+    "full_name": "CollatzGaussClosure.cycleCorrection_le",
+    "kind": "theorem",
+    "line": 410
+  },
+  {
+    "name": "cycleCorrection_bound",
+    "full_name": "CollatzGaussClosure.cycleCorrection_bound",
+    "kind": "theorem",
+    "line": 427
+  },
+  {
+    "name": "affine_tsub_mul_le",
+    "full_name": "CollatzGaussClosure.affine_tsub_mul_le",
+    "kind": "theorem",
+    "line": 434
+  },
+  {
+    "name": "affine_endpoint_lt_iff_add",
+    "full_name": "CollatzGaussClosure.affine_endpoint_lt_iff_add",
+    "kind": "theorem",
+    "line": 441
+  },
+  {
+    "name": "orbit_lt_iff_correction_add_three_pow_mul_lt",
+    "full_name": "CollatzGaussClosure.orbit_lt_iff_correction_add_three_pow_mul_lt",
+    "kind": "theorem",
+    "line": 456
+  },
+  {
+    "name": "affine_endpoint_lt_iff_tsub",
+    "full_name": "CollatzGaussClosure.affine_endpoint_lt_iff_tsub",
+    "kind": "theorem",
+    "line": 463
+  },
+  {
+    "name": "orbit_lt_iff_correction_lt_of_three_pow_lt",
+    "full_name": "CollatzGaussClosure.orbit_lt_iff_correction_lt_of_three_pow_lt",
+    "kind": "theorem",
+    "line": 480
+  },
+  {
+    "name": "orbit_lt_iff_correction_lt",
+    "full_name": "CollatzGaussClosure.orbit_lt_iff_correction_lt",
+    "kind": "theorem",
+    "line": 487
+  },
+  {
+    "name": "minimal_counterexample_correction_lower_bound",
+    "full_name": "CollatzGaussClosure.minimal_counterexample_correction_lower_bound",
+    "kind": "theorem",
+    "line": 495
+  },
+  {
+    "name": "size_eq_lower_bound",
+    "full_name": "CollatzGaussClosure.size_eq_lower_bound",
+    "kind": "theorem",
+    "line": 508
+  },
+  {
+    "name": "minimal_counterexample_shell_gap_le_cap",
+    "full_name": "CollatzGaussClosure.minimal_counterexample_shell_gap_le_cap",
+    "kind": "theorem",
+    "line": 513
+  },
+  {
+    "name": "minimal_counterexample_not_cap_lt_shell_gap",
+    "full_name": "CollatzGaussClosure.minimal_counterexample_not_cap_lt_shell_gap",
+    "kind": "theorem",
+    "line": 527
+  },
+  {
+    "name": "minimal_counterexample_not_cap_lt_own_shell_gap",
+    "full_name": "CollatzGaussClosure.minimal_counterexample_not_cap_lt_own_shell_gap",
+    "kind": "theorem",
+    "line": 535
+  },
+  {
+    "name": "cycleOdds_eventually_constant_of_bounded",
+    "full_name": "CollatzGaussClosure.cycleOdds_eventually_constant_of_bounded",
+    "kind": "theorem",
+    "line": 561
+  },
+  {
+    "name": "cycleCorrection_eventually_constant_of_bounded",
+    "full_name": "CollatzGaussClosure.cycleCorrection_eventually_constant_of_bounded",
+    "kind": "theorem",
+    "line": 568
+  },
+  {
+    "name": "affine_numerator_eventually_constant_of_bounded",
+    "full_name": "CollatzGaussClosure.affine_numerator_eventually_constant_of_bounded",
+    "kind": "theorem",
+    "line": 593
+  },
+  {
+    "name": "bounded_odds_forces_descent",
+    "full_name": "CollatzGaussClosure.bounded_odds_forces_descent",
+    "kind": "theorem",
+    "line": 606
+  },
+  {
+    "name": "minimal_counterexample_no_bounded_odds_descent",
+    "full_name": "CollatzGaussClosure.minimal_counterexample_no_bounded_odds_descent",
+    "kind": "theorem",
+    "line": 613
+  },
+  {
+    "name": "minimal_counterexample_not_exists_bounded_odds_descent",
+    "full_name": "CollatzGaussClosure.minimal_counterexample_not_exists_bounded_odds_descent",
+    "kind": "theorem",
+    "line": 621
+  },
+  {
+    "name": "exists_descent_of_bounded_cycleOdds",
+    "full_name": "CollatzGaussClosure.exists_descent_of_bounded_cycleOdds",
+    "kind": "theorem",
+    "line": 631
+  },
+  {
+    "name": "tendsto_cycleOdds_of_no_descent",
+    "full_name": "CollatzGaussClosure.tendsto_cycleOdds_of_no_descent",
+    "kind": "theorem",
+    "line": 656
+  },
+  {
+    "name": "tendsto_cycleOdds_minimalCounterexample",
+    "full_name": "CollatzGaussClosure.tendsto_cycleOdds_minimalCounterexample",
+    "kind": "theorem",
+    "line": 671
+  },
+  {
+    "name": "IsRebelWord",
+    "full_name": "CollatzGaussClosure.IsRebelWord",
+    "kind": "abbrev",
+    "line": 696
+  },
+  {
+    "name": "realizedParityWords",
+    "full_name": "CollatzGaussClosure.realizedParityWords",
+    "kind": "def",
+    "line": 703
+  },
+  {
+    "name": "gaussRebelWordSet",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet",
+    "kind": "def",
+    "line": 707
+  },
+  {
+    "name": "gaussRebelWordCount",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount",
+    "kind": "def",
+    "line": 715
+  },
+  {
+    "name": "rebelShellResidues",
+    "full_name": "CollatzGaussClosure.rebelShellResidues",
+    "kind": "def",
+    "line": 719
+  },
+  {
+    "name": "gaussRebelWordNatCount",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount",
+    "kind": "def",
+    "line": 724
+  },
+  {
+    "name": "mem_rebelShellResidues",
+    "full_name": "CollatzGaussClosure.mem_rebelShellResidues",
+    "kind": "theorem",
+    "line": 728
+  },
+  {
+    "name": "rebelShellResidues_card_eq_natCount",
+    "full_name": "CollatzGaussClosure.rebelShellResidues_card_eq_natCount",
+    "kind": "theorem",
+    "line": 735
+  },
+  {
+    "name": "two_pow_shell_eq",
+    "full_name": "CollatzGaussClosure.two_pow_shell_eq",
+    "kind": "theorem",
+    "line": 742
+  },
+  {
+    "name": "mem_rebelShellResidues_lt_two_pow",
+    "full_name": "CollatzGaussClosure.mem_rebelShellResidues_lt_two_pow",
+    "kind": "theorem",
+    "line": 750
+  },
+  {
+    "name": "gaussRebelWordSet_zero_left",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_zero_left",
+    "kind": "theorem",
+    "line": 758
+  },
+  {
+    "name": "gaussRebelWordSet_card_eq_rebelShellResidues_of_gauss",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_card_eq_rebelShellResidues_of_gauss",
+    "kind": "theorem",
+    "line": 771
+  },
+  {
+    "name": "gaussRebelWordCount_eq_natCount_of_gauss",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_eq_natCount_of_gauss",
+    "kind": "theorem",
+    "line": 818
+  },
+  {
+    "name": "gaussRebelWordCount_eq_natCount",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_eq_natCount",
+    "kind": "theorem",
+    "line": 828
+  },
+  {
+    "name": "gaussRebelWordNatCount_1_1",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_1_1",
+    "kind": "theorem",
+    "line": 843
+  },
+  {
+    "name": "gaussRebelWordNatCount_1_2",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_1_2",
+    "kind": "theorem",
+    "line": 847
+  },
+  {
+    "name": "gaussRebelWordNatCount_2_2",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_2_2",
+    "kind": "theorem",
+    "line": 849
+  },
+  {
+    "name": "gaussRebelWordNatCount_1_3",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_1_3",
+    "kind": "theorem",
+    "line": 853
+  },
+  {
+    "name": "gaussRebelWordNatCount_2_3",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_2_3",
+    "kind": "theorem",
+    "line": 855
+  },
+  {
+    "name": "gaussRebelWordNatCount_3_3",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_3_3",
+    "kind": "theorem",
+    "line": 857
+  },
+  {
+    "name": "gaussRebelWordNatCount_1_4",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_1_4",
+    "kind": "theorem",
+    "line": 861
+  },
+  {
+    "name": "gaussRebelWordNatCount_2_4",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_2_4",
+    "kind": "theorem",
+    "line": 863
+  },
+  {
+    "name": "gaussRebelWordNatCount_3_4",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_3_4",
+    "kind": "theorem",
+    "line": 865
+  },
+  {
+    "name": "gaussRebelWordNatCount_4_4",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_4_4",
+    "kind": "theorem",
+    "line": 867
+  },
+  {
+    "name": "gaussRebelWordNatCount_1_5",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_1_5",
+    "kind": "theorem",
+    "line": 871
+  },
+  {
+    "name": "gaussRebelWordNatCount_2_5",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_2_5",
+    "kind": "theorem",
+    "line": 873
+  },
+  {
+    "name": "gaussRebelWordNatCount_3_5",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_3_5",
+    "kind": "theorem",
+    "line": 875
+  },
+  {
+    "name": "gaussRebelWordNatCount_4_5",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_4_5",
+    "kind": "theorem",
+    "line": 877
+  },
+  {
+    "name": "gaussRebelWordNatCount_5_5",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_5_5",
+    "kind": "theorem",
+    "line": 879
+  },
+  {
+    "name": "gaussRebelWordNatCount_1_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_1_6",
+    "kind": "theorem",
+    "line": 883
+  },
+  {
+    "name": "gaussRebelWordNatCount_2_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_2_6",
+    "kind": "theorem",
+    "line": 885
+  },
+  {
+    "name": "gaussRebelWordNatCount_3_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_3_6",
+    "kind": "theorem",
+    "line": 887
+  },
+  {
+    "name": "gaussRebelWordNatCount_4_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_4_6",
+    "kind": "theorem",
+    "line": 889
+  },
+  {
+    "name": "gaussRebelWordNatCount_5_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_5_6",
+    "kind": "theorem",
+    "line": 891
+  },
+  {
+    "name": "gaussRebelWordNatCount_6_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_6_6",
+    "kind": "theorem",
+    "line": 893
+  },
+  {
+    "name": "gaussRebelWordNatCount_1_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_1_7",
+    "kind": "theorem",
+    "line": 897
+  },
+  {
+    "name": "gaussRebelWordNatCount_2_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_2_7",
+    "kind": "theorem",
+    "line": 899
+  },
+  {
+    "name": "gaussRebelWordNatCount_3_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_3_7",
+    "kind": "theorem",
+    "line": 901
+  },
+  {
+    "name": "gaussRebelWordNatCount_4_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_4_7",
+    "kind": "theorem",
+    "line": 903
+  },
+  {
+    "name": "gaussRebelWordNatCount_5_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_5_7",
+    "kind": "theorem",
+    "line": 905
+  },
+  {
+    "name": "gaussRebelWordNatCount_6_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_6_7",
+    "kind": "theorem",
+    "line": 907
+  },
+  {
+    "name": "gaussRebelWordNatCount_7_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_7_7",
+    "kind": "theorem",
+    "line": 909
+  },
+  {
+    "name": "gaussRebelWordNatCount_1_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_1_8",
+    "kind": "theorem",
+    "line": 913
+  },
+  {
+    "name": "gaussRebelWordNatCount_2_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_2_8",
+    "kind": "theorem",
+    "line": 915
+  },
+  {
+    "name": "gaussRebelWordNatCount_3_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_3_8",
+    "kind": "theorem",
+    "line": 917
+  },
+  {
+    "name": "gaussRebelWordNatCount_4_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_4_8",
+    "kind": "theorem",
+    "line": 919
+  },
+  {
+    "name": "gaussRebelWordNatCount_5_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_5_8",
+    "kind": "theorem",
+    "line": 921
+  },
+  {
+    "name": "gaussRebelWordNatCount_6_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_6_8",
+    "kind": "theorem",
+    "line": 923
+  },
+  {
+    "name": "gaussRebelWordNatCount_7_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_7_8",
+    "kind": "theorem",
+    "line": 925
+  },
+  {
+    "name": "gaussRebelWordNatCount_8_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_8_8",
+    "kind": "theorem",
+    "line": 927
+  },
+  {
+    "name": "gaussRebelWordNatCount_1_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_1_9",
+    "kind": "theorem",
+    "line": 931
+  },
+  {
+    "name": "gaussRebelWordNatCount_2_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_2_9",
+    "kind": "theorem",
+    "line": 933
+  },
+  {
+    "name": "gaussRebelWordNatCount_3_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_3_9",
+    "kind": "theorem",
+    "line": 935
+  },
+  {
+    "name": "gaussRebelWordNatCount_4_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_4_9",
+    "kind": "theorem",
+    "line": 937
+  },
+  {
+    "name": "gaussRebelWordNatCount_5_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_5_9",
+    "kind": "theorem",
+    "line": 939
+  },
+  {
+    "name": "gaussRebelWordNatCount_6_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_6_9",
+    "kind": "theorem",
+    "line": 941
+  },
+  {
+    "name": "gaussRebelWordNatCount_7_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_7_9",
+    "kind": "theorem",
+    "line": 943
+  },
+  {
+    "name": "gaussRebelWordNatCount_8_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_8_9",
+    "kind": "theorem",
+    "line": 945
+  },
+  {
+    "name": "gaussRebelWordNatCount_9_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_9_9",
+    "kind": "theorem",
+    "line": 947
+  },
+  {
+    "name": "gaussRebelWordNatCount_1_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_1_10",
+    "kind": "theorem",
+    "line": 951
+  },
+  {
+    "name": "gaussRebelWordNatCount_2_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_2_10",
+    "kind": "theorem",
+    "line": 953
+  },
+  {
+    "name": "gaussRebelWordNatCount_3_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_3_10",
+    "kind": "theorem",
+    "line": 955
+  },
+  {
+    "name": "gaussRebelWordNatCount_4_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_4_10",
+    "kind": "theorem",
+    "line": 957
+  },
+  {
+    "name": "gaussRebelWordNatCount_5_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_5_10",
+    "kind": "theorem",
+    "line": 959
+  },
+  {
+    "name": "gaussRebelWordNatCount_6_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_6_10",
+    "kind": "theorem",
+    "line": 961
+  },
+  {
+    "name": "gaussRebelWordNatCount_7_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_7_10",
+    "kind": "theorem",
+    "line": 963
+  },
+  {
+    "name": "gaussRebelWordNatCount_8_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_8_10",
+    "kind": "theorem",
+    "line": 965
+  },
+  {
+    "name": "gaussRebelWordNatCount_9_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_9_10",
+    "kind": "theorem",
+    "line": 967
+  },
+  {
+    "name": "gaussRebelWordNatCount_10_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_10_10",
+    "kind": "theorem",
+    "line": 969
+  },
+  {
+    "name": "gaussRebelWordNatCount_1_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_1_11",
+    "kind": "theorem",
+    "line": 973
+  },
+  {
+    "name": "gaussRebelWordNatCount_2_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_2_11",
+    "kind": "theorem",
+    "line": 975
+  },
+  {
+    "name": "gaussRebelWordNatCount_3_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_3_11",
+    "kind": "theorem",
+    "line": 977
+  },
+  {
+    "name": "gaussRebelWordNatCount_4_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_4_11",
+    "kind": "theorem",
+    "line": 979
+  },
+  {
+    "name": "gaussRebelWordNatCount_5_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_5_11",
+    "kind": "theorem",
+    "line": 981
+  },
+  {
+    "name": "gaussRebelWordNatCount_6_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_6_11",
+    "kind": "theorem",
+    "line": 983
+  },
+  {
+    "name": "gaussRebelWordNatCount_7_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_7_11",
+    "kind": "theorem",
+    "line": 985
+  },
+  {
+    "name": "gaussRebelWordNatCount_8_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_8_11",
+    "kind": "theorem",
+    "line": 987
+  },
+  {
+    "name": "gaussRebelWordNatCount_9_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_9_11",
+    "kind": "theorem",
+    "line": 989
+  },
+  {
+    "name": "gaussRebelWordNatCount_10_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_10_11",
+    "kind": "theorem",
+    "line": 991
+  },
+  {
+    "name": "gaussRebelWordNatCount_11_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_11_11",
+    "kind": "theorem",
+    "line": 993
+  },
+  {
+    "name": "gaussRebelWordNatCount_1_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_1_12",
+    "kind": "theorem",
+    "line": 997
+  },
+  {
+    "name": "gaussRebelWordNatCount_2_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_2_12",
+    "kind": "theorem",
+    "line": 999
+  },
+  {
+    "name": "gaussRebelWordNatCount_3_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_3_12",
+    "kind": "theorem",
+    "line": 1001
+  },
+  {
+    "name": "gaussRebelWordNatCount_4_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_4_12",
+    "kind": "theorem",
+    "line": 1003
+  },
+  {
+    "name": "gaussRebelWordNatCount_5_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_5_12",
+    "kind": "theorem",
+    "line": 1005
+  },
+  {
+    "name": "gaussRebelWordNatCount_6_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_6_12",
+    "kind": "theorem",
+    "line": 1007
+  },
+  {
+    "name": "gaussRebelWordNatCount_7_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_7_12",
+    "kind": "theorem",
+    "line": 1009
+  },
+  {
+    "name": "gaussRebelWordNatCount_8_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_8_12",
+    "kind": "theorem",
+    "line": 1011
+  },
+  {
+    "name": "gaussRebelWordNatCount_9_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_9_12",
+    "kind": "theorem",
+    "line": 1013
+  },
+  {
+    "name": "gaussRebelWordNatCount_10_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_10_12",
+    "kind": "theorem",
+    "line": 1015
+  },
+  {
+    "name": "gaussRebelWordNatCount_11_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_11_12",
+    "kind": "theorem",
+    "line": 1017
+  },
+  {
+    "name": "gaussRebelWordNatCount_12_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordNatCount_12_12",
+    "kind": "theorem",
+    "line": 1019
+  },
+  {
+    "name": "gaussRebelWordCount_1_1",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_1_1",
+    "kind": "theorem",
+    "line": 1030
+  },
+  {
+    "name": "gaussRebelWordCount_1_2",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_1_2",
+    "kind": "theorem",
+    "line": 1036
+  },
+  {
+    "name": "gaussRebelWordCount_2_2",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_2_2",
+    "kind": "theorem",
+    "line": 1040
+  },
+  {
+    "name": "gaussRebelWordCount_1_3",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_1_3",
+    "kind": "theorem",
+    "line": 1046
+  },
+  {
+    "name": "gaussRebelWordCount_2_3",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_2_3",
+    "kind": "theorem",
+    "line": 1050
+  },
+  {
+    "name": "gaussRebelWordCount_3_3",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_3_3",
+    "kind": "theorem",
+    "line": 1054
+  },
+  {
+    "name": "gaussRebelWordCount_1_4",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_1_4",
+    "kind": "theorem",
+    "line": 1060
+  },
+  {
+    "name": "gaussRebelWordCount_2_4",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_2_4",
+    "kind": "theorem",
+    "line": 1064
+  },
+  {
+    "name": "gaussRebelWordCount_3_4",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_3_4",
+    "kind": "theorem",
+    "line": 1068
+  },
+  {
+    "name": "gaussRebelWordCount_4_4",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_4_4",
+    "kind": "theorem",
+    "line": 1072
+  },
+  {
+    "name": "gaussRebelWordCount_1_5",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_1_5",
+    "kind": "theorem",
+    "line": 1078
+  },
+  {
+    "name": "gaussRebelWordCount_2_5",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_2_5",
+    "kind": "theorem",
+    "line": 1082
+  },
+  {
+    "name": "gaussRebelWordCount_3_5",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_3_5",
+    "kind": "theorem",
+    "line": 1086
+  },
+  {
+    "name": "gaussRebelWordCount_4_5",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_4_5",
+    "kind": "theorem",
+    "line": 1090
+  },
+  {
+    "name": "gaussRebelWordCount_5_5",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_5_5",
+    "kind": "theorem",
+    "line": 1094
+  },
+  {
+    "name": "gaussRebelWordCount_1_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_1_6",
+    "kind": "theorem",
+    "line": 1100
+  },
+  {
+    "name": "gaussRebelWordCount_2_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_2_6",
+    "kind": "theorem",
+    "line": 1104
+  },
+  {
+    "name": "gaussRebelWordCount_3_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_3_6",
+    "kind": "theorem",
+    "line": 1108
+  },
+  {
+    "name": "gaussRebelWordCount_4_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_4_6",
+    "kind": "theorem",
+    "line": 1112
+  },
+  {
+    "name": "gaussRebelWordCount_5_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_5_6",
+    "kind": "theorem",
+    "line": 1116
+  },
+  {
+    "name": "gaussRebelWordCount_6_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_6_6",
+    "kind": "theorem",
+    "line": 1120
+  },
+  {
+    "name": "gaussRebelWordCount_1_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_1_7",
+    "kind": "theorem",
+    "line": 1126
+  },
+  {
+    "name": "gaussRebelWordCount_2_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_2_7",
+    "kind": "theorem",
+    "line": 1130
+  },
+  {
+    "name": "gaussRebelWordCount_3_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_3_7",
+    "kind": "theorem",
+    "line": 1134
+  },
+  {
+    "name": "gaussRebelWordCount_4_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_4_7",
+    "kind": "theorem",
+    "line": 1138
+  },
+  {
+    "name": "gaussRebelWordCount_5_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_5_7",
+    "kind": "theorem",
+    "line": 1142
+  },
+  {
+    "name": "gaussRebelWordCount_6_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_6_7",
+    "kind": "theorem",
+    "line": 1146
+  },
+  {
+    "name": "gaussRebelWordCount_7_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_7_7",
+    "kind": "theorem",
+    "line": 1150
+  },
+  {
+    "name": "gaussRebelWordCount_1_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_1_8",
+    "kind": "theorem",
+    "line": 1156
+  },
+  {
+    "name": "gaussRebelWordCount_2_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_2_8",
+    "kind": "theorem",
+    "line": 1160
+  },
+  {
+    "name": "gaussRebelWordCount_3_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_3_8",
+    "kind": "theorem",
+    "line": 1164
+  },
+  {
+    "name": "gaussRebelWordCount_4_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_4_8",
+    "kind": "theorem",
+    "line": 1168
+  },
+  {
+    "name": "gaussRebelWordCount_5_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_5_8",
+    "kind": "theorem",
+    "line": 1172
+  },
+  {
+    "name": "gaussRebelWordCount_6_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_6_8",
+    "kind": "theorem",
+    "line": 1176
+  },
+  {
+    "name": "gaussRebelWordCount_7_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_7_8",
+    "kind": "theorem",
+    "line": 1180
+  },
+  {
+    "name": "gaussRebelWordCount_8_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_8_8",
+    "kind": "theorem",
+    "line": 1184
+  },
+  {
+    "name": "gaussRebelWordCount_1_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_1_9",
+    "kind": "theorem",
+    "line": 1190
+  },
+  {
+    "name": "gaussRebelWordCount_2_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_2_9",
+    "kind": "theorem",
+    "line": 1194
+  },
+  {
+    "name": "gaussRebelWordCount_3_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_3_9",
+    "kind": "theorem",
+    "line": 1198
+  },
+  {
+    "name": "gaussRebelWordCount_4_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_4_9",
+    "kind": "theorem",
+    "line": 1202
+  },
+  {
+    "name": "gaussRebelWordCount_5_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_5_9",
+    "kind": "theorem",
+    "line": 1206
+  },
+  {
+    "name": "gaussRebelWordCount_6_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_6_9",
+    "kind": "theorem",
+    "line": 1210
+  },
+  {
+    "name": "gaussRebelWordCount_7_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_7_9",
+    "kind": "theorem",
+    "line": 1214
+  },
+  {
+    "name": "gaussRebelWordCount_8_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_8_9",
+    "kind": "theorem",
+    "line": 1218
+  },
+  {
+    "name": "gaussRebelWordCount_9_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_9_9",
+    "kind": "theorem",
+    "line": 1222
+  },
+  {
+    "name": "gaussRebelWordCount_1_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_1_10",
+    "kind": "theorem",
+    "line": 1228
+  },
+  {
+    "name": "gaussRebelWordCount_2_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_2_10",
+    "kind": "theorem",
+    "line": 1232
+  },
+  {
+    "name": "gaussRebelWordCount_3_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_3_10",
+    "kind": "theorem",
+    "line": 1236
+  },
+  {
+    "name": "gaussRebelWordCount_4_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_4_10",
+    "kind": "theorem",
+    "line": 1240
+  },
+  {
+    "name": "gaussRebelWordCount_5_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_5_10",
+    "kind": "theorem",
+    "line": 1244
+  },
+  {
+    "name": "gaussRebelWordCount_6_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_6_10",
+    "kind": "theorem",
+    "line": 1248
+  },
+  {
+    "name": "gaussRebelWordCount_7_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_7_10",
+    "kind": "theorem",
+    "line": 1252
+  },
+  {
+    "name": "gaussRebelWordCount_8_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_8_10",
+    "kind": "theorem",
+    "line": 1256
+  },
+  {
+    "name": "gaussRebelWordCount_9_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_9_10",
+    "kind": "theorem",
+    "line": 1260
+  },
+  {
+    "name": "gaussRebelWordCount_10_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_10_10",
+    "kind": "theorem",
+    "line": 1264
+  },
+  {
+    "name": "gaussRebelWordCount_1_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_1_11",
+    "kind": "theorem",
+    "line": 1270
+  },
+  {
+    "name": "gaussRebelWordCount_2_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_2_11",
+    "kind": "theorem",
+    "line": 1274
+  },
+  {
+    "name": "gaussRebelWordCount_3_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_3_11",
+    "kind": "theorem",
+    "line": 1278
+  },
+  {
+    "name": "gaussRebelWordCount_4_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_4_11",
+    "kind": "theorem",
+    "line": 1282
+  },
+  {
+    "name": "gaussRebelWordCount_5_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_5_11",
+    "kind": "theorem",
+    "line": 1286
+  },
+  {
+    "name": "gaussRebelWordCount_6_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_6_11",
+    "kind": "theorem",
+    "line": 1290
+  },
+  {
+    "name": "gaussRebelWordCount_7_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_7_11",
+    "kind": "theorem",
+    "line": 1294
+  },
+  {
+    "name": "gaussRebelWordCount_8_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_8_11",
+    "kind": "theorem",
+    "line": 1298
+  },
+  {
+    "name": "gaussRebelWordCount_9_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_9_11",
+    "kind": "theorem",
+    "line": 1302
+  },
+  {
+    "name": "gaussRebelWordCount_10_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_10_11",
+    "kind": "theorem",
+    "line": 1306
+  },
+  {
+    "name": "gaussRebelWordCount_11_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_11_11",
+    "kind": "theorem",
+    "line": 1310
+  },
+  {
+    "name": "gaussRebelWordCount_1_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_1_12",
+    "kind": "theorem",
+    "line": 1316
+  },
+  {
+    "name": "gaussRebelWordCount_2_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_2_12",
+    "kind": "theorem",
+    "line": 1320
+  },
+  {
+    "name": "gaussRebelWordCount_3_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_3_12",
+    "kind": "theorem",
+    "line": 1324
+  },
+  {
+    "name": "gaussRebelWordCount_4_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_4_12",
+    "kind": "theorem",
+    "line": 1328
+  },
+  {
+    "name": "gaussRebelWordCount_5_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_5_12",
+    "kind": "theorem",
+    "line": 1332
+  },
+  {
+    "name": "gaussRebelWordCount_6_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_6_12",
+    "kind": "theorem",
+    "line": 1336
+  },
+  {
+    "name": "gaussRebelWordCount_7_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_7_12",
+    "kind": "theorem",
+    "line": 1340
+  },
+  {
+    "name": "gaussRebelWordCount_8_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_8_12",
+    "kind": "theorem",
+    "line": 1344
+  },
+  {
+    "name": "gaussRebelWordCount_9_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_9_12",
+    "kind": "theorem",
+    "line": 1348
+  },
+  {
+    "name": "gaussRebelWordCount_10_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_10_12",
+    "kind": "theorem",
+    "line": 1352
+  },
+  {
+    "name": "gaussRebelWordCount_11_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_11_12",
+    "kind": "theorem",
+    "line": 1356
+  },
+  {
+    "name": "gaussRebelWordCount_12_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_12_12",
+    "kind": "theorem",
+    "line": 1360
+  },
+  {
+    "name": "gaussRebelWordCount_edge_L0_k0",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_edge_L0_k0",
+    "kind": "theorem",
+    "line": 1366
+  },
+  {
+    "name": "gaussRebelWordSet_one_zero",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_one_zero",
+    "kind": "theorem",
+    "line": 1371
+  },
+  {
+    "name": "gaussRebelWordCount_edge_L1_k0",
+    "full_name": "CollatzGaussClosure.gaussRebelWordCount_edge_L1_k0",
+    "kind": "theorem",
+    "line": 1382
+  },
+  {
+    "name": "parityVectorResidue",
+    "full_name": "CollatzGaussClosure.parityVectorResidue",
+    "kind": "def",
+    "line": 1394
+  },
+  {
+    "name": "parityVectorResidue_injective",
+    "full_name": "CollatzGaussClosure.parityVectorResidue_injective",
+    "kind": "theorem",
+    "line": 1398
+  },
+  {
+    "name": "parityVectorResidue_surjective",
+    "full_name": "CollatzGaussClosure.parityVectorResidue_surjective",
+    "kind": "theorem",
+    "line": 1414
+  },
+  {
+    "name": "exists_parityWord_eq_of_length",
+    "full_name": "CollatzGaussClosure.exists_parityWord_eq_of_length",
+    "kind": "theorem",
+    "line": 1422
+  },
+  {
+    "name": "parityWord_gaussCanonicalResidue",
+    "full_name": "CollatzGaussClosure.parityWord_gaussCanonicalResidue",
+    "kind": "theorem",
+    "line": 1434
+  },
+  {
+    "name": "mem_realizedParityWords_iff",
+    "full_name": "CollatzGaussClosure.mem_realizedParityWords_iff",
+    "kind": "theorem",
+    "line": 1447
+  },
+  {
+    "name": "mem_gaussRebelWordSet_iff",
+    "full_name": "CollatzGaussClosure.mem_gaussRebelWordSet_iff",
+    "kind": "theorem",
+    "line": 1463
+  },
+  {
+    "name": "gaussRebelWordSet_empty_1_2",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_1_2",
+    "kind": "theorem",
+    "line": 1477
+  },
+  {
+    "name": "gaussRebelWordSet_empty_1_4",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_1_4",
+    "kind": "theorem",
+    "line": 1481
+  },
+  {
+    "name": "gaussRebelWordSet_empty_2_4",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_2_4",
+    "kind": "theorem",
+    "line": 1485
+  },
+  {
+    "name": "gaussRebelWordSet_empty_1_5",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_1_5",
+    "kind": "theorem",
+    "line": 1489
+  },
+  {
+    "name": "gaussRebelWordSet_empty_2_5",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_2_5",
+    "kind": "theorem",
+    "line": 1493
+  },
+  {
+    "name": "gaussRebelWordSet_empty_1_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_1_6",
+    "kind": "theorem",
+    "line": 1497
+  },
+  {
+    "name": "gaussRebelWordSet_empty_2_6",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_2_6",
+    "kind": "theorem",
+    "line": 1501
+  },
+  {
+    "name": "gaussRebelWordSet_empty_1_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_1_7",
+    "kind": "theorem",
+    "line": 1505
+  },
+  {
+    "name": "gaussRebelWordSet_empty_2_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_2_7",
+    "kind": "theorem",
+    "line": 1509
+  },
+  {
+    "name": "gaussRebelWordSet_empty_3_7",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_3_7",
+    "kind": "theorem",
+    "line": 1513
+  },
+  {
+    "name": "gaussRebelWordSet_empty_1_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_1_8",
+    "kind": "theorem",
+    "line": 1517
+  },
+  {
+    "name": "gaussRebelWordSet_empty_2_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_2_8",
+    "kind": "theorem",
+    "line": 1521
+  },
+  {
+    "name": "gaussRebelWordSet_empty_3_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_3_8",
+    "kind": "theorem",
+    "line": 1525
+  },
+  {
+    "name": "gaussRebelWordSet_empty_4_8",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_4_8",
+    "kind": "theorem",
+    "line": 1529
+  },
+  {
+    "name": "gaussRebelWordSet_empty_1_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_1_9",
+    "kind": "theorem",
+    "line": 1533
+  },
+  {
+    "name": "gaussRebelWordSet_empty_2_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_2_9",
+    "kind": "theorem",
+    "line": 1537
+  },
+  {
+    "name": "gaussRebelWordSet_empty_3_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_3_9",
+    "kind": "theorem",
+    "line": 1541
+  },
+  {
+    "name": "gaussRebelWordSet_empty_4_9",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_4_9",
+    "kind": "theorem",
+    "line": 1545
+  },
+  {
+    "name": "gaussRebelWordSet_empty_1_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_1_10",
+    "kind": "theorem",
+    "line": 1549
+  },
+  {
+    "name": "gaussRebelWordSet_empty_2_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_2_10",
+    "kind": "theorem",
+    "line": 1553
+  },
+  {
+    "name": "gaussRebelWordSet_empty_3_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_3_10",
+    "kind": "theorem",
+    "line": 1557
+  },
+  {
+    "name": "gaussRebelWordSet_empty_4_10",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_4_10",
+    "kind": "theorem",
+    "line": 1561
+  },
+  {
+    "name": "gaussRebelWordSet_empty_1_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_1_11",
+    "kind": "theorem",
+    "line": 1565
+  },
+  {
+    "name": "gaussRebelWordSet_empty_2_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_2_11",
+    "kind": "theorem",
+    "line": 1569
+  },
+  {
+    "name": "gaussRebelWordSet_empty_3_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_3_11",
+    "kind": "theorem",
+    "line": 1573
+  },
+  {
+    "name": "gaussRebelWordSet_empty_4_11",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_4_11",
+    "kind": "theorem",
+    "line": 1577
+  },
+  {
+    "name": "gaussRebelWordSet_empty_1_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_1_12",
+    "kind": "theorem",
+    "line": 1581
+  },
+  {
+    "name": "gaussRebelWordSet_empty_2_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_2_12",
+    "kind": "theorem",
+    "line": 1585
+  },
+  {
+    "name": "gaussRebelWordSet_empty_3_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_3_12",
+    "kind": "theorem",
+    "line": 1589
+  },
+  {
+    "name": "gaussRebelWordSet_empty_4_12",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_empty_4_12",
+    "kind": "theorem",
+    "line": 1593
+  },
+  {
+    "name": "FiniteSupportNonTrapping",
+    "full_name": "CollatzGaussClosure.FiniteSupportNonTrapping",
+    "kind": "abbrev",
+    "line": 1614
+  },
+  {
+    "name": "not_isRebelWord_parityWord_iff",
+    "full_name": "CollatzGaussClosure.not_isRebelWord_parityWord_iff",
+    "kind": "theorem",
+    "line": 1623
+  },
+  {
+    "name": "eventually_not_isRebelWord_parityWord",
+    "full_name": "CollatzGaussClosure.eventually_not_isRebelWord_parityWord",
+    "kind": "theorem",
+    "line": 1629
+  },
+  {
+    "name": "eventually_nonrebel_growth_of_nonTrapping",
+    "full_name": "CollatzGaussClosure.eventually_nonrebel_growth_of_nonTrapping",
+    "kind": "theorem",
+    "line": 1650
+  },
+  {
+    "name": "correction_lower_bound_of_le_orbit",
+    "full_name": "CollatzGaussClosure.correction_lower_bound_of_le_orbit",
+    "kind": "theorem",
+    "line": 1663
+  },
+  {
+    "name": "minimalCounterexample_eventually_nonrebel_correction",
+    "full_name": "CollatzGaussClosure.minimalCounterexample_eventually_nonrebel_correction",
+    "kind": "theorem",
+    "line": 1676
+  },
+  {
+    "name": "minimalCounterexample_rebelSteps_finite",
+    "full_name": "CollatzGaussClosure.minimalCounterexample_rebelSteps_finite",
+    "kind": "theorem",
+    "line": 1692
+  },
+  {
+    "name": "minimalCounterexample_rebelSteps_not_infinite",
+    "full_name": "CollatzGaussClosure.minimalCounterexample_rebelSteps_not_infinite",
+    "kind": "theorem",
+    "line": 1705
+  },
+  {
+    "name": "minimalCounterexample_correctedNonrebelSteps_infinite",
+    "full_name": "CollatzGaussClosure.minimalCounterexample_correctedNonrebelSteps_infinite",
+    "kind": "theorem",
+    "line": 1715
+  },
+  {
+    "name": "minimalCounterexample_nonrebelSteps_infinite",
+    "full_name": "CollatzGaussClosure.minimalCounterexample_nonrebelSteps_infinite",
+    "kind": "theorem",
+    "line": 1731
+  },
+  {
+    "name": "acceleratedOrbit_succ_apply",
+    "full_name": "CollatzGaussClosure.acceleratedOrbit_succ_apply",
+    "kind": "theorem",
+    "line": 1747
+  },
+  {
+    "name": "acceleratedOrbit_one",
+    "full_name": "CollatzGaussClosure.acceleratedOrbit_one",
+    "kind": "theorem",
+    "line": 1751
+  },
+  {
+    "name": "acceleratedOrbit_add",
+    "full_name": "CollatzGaussClosure.acceleratedOrbit_add",
+    "kind": "theorem",
+    "line": 1755
+  },
+  {
+    "name": "acceleratedStep_of_even",
+    "full_name": "CollatzGaussClosure.acceleratedStep_of_even",
+    "kind": "theorem",
+    "line": 1760
+  },
+  {
+    "name": "acceleratedStep_of_odd",
+    "full_name": "CollatzGaussClosure.acceleratedStep_of_odd",
+    "kind": "theorem",
+    "line": 1764
+  },
+  {
+    "name": "acceleratedStep_pos",
+    "full_name": "CollatzGaussClosure.acceleratedStep_pos",
+    "kind": "theorem",
+    "line": 1769
+  },
+  {
+    "name": "acceleratedOrbit_pos",
+    "full_name": "CollatzGaussClosure.acceleratedOrbit_pos",
+    "kind": "theorem",
+    "line": 1779
+  },
+  {
+    "name": "acceleratedStep_zero",
+    "full_name": "CollatzGaussClosure.acceleratedStep_zero",
+    "kind": "theorem",
+    "line": 1787
+  },
+  {
+    "name": "acceleratedStep_one",
+    "full_name": "CollatzGaussClosure.acceleratedStep_one",
+    "kind": "theorem",
+    "line": 1790
+  },
+  {
+    "name": "acceleratedStep_two",
+    "full_name": "CollatzGaussClosure.acceleratedStep_two",
+    "kind": "theorem",
+    "line": 1793
+  },
+  {
+    "name": "acceleratedOrbit_zero_start",
+    "full_name": "CollatzGaussClosure.acceleratedOrbit_zero_start",
+    "kind": "theorem",
+    "line": 1796
+  },
+  {
+    "name": "acceleratedOrbit_two_one",
+    "full_name": "CollatzGaussClosure.acceleratedOrbit_two_one",
+    "kind": "theorem",
+    "line": 1802
+  },
+  {
+    "name": "ReachesOne",
+    "full_name": "CollatzGaussClosure.ReachesOne",
+    "kind": "abbrev",
+    "line": 1812
+  },
+  {
+    "name": "NeverReachesOne",
+    "full_name": "CollatzGaussClosure.NeverReachesOne",
+    "kind": "abbrev",
+    "line": 1815
+  },
+  {
+    "name": "reachesOneFuel",
+    "full_name": "CollatzGaussClosure.reachesOneFuel",
+    "kind": "def",
+    "line": 1818
+  },
+  {
+    "name": "reachesOne_of_reachesOneFuel",
+    "full_name": "CollatzGaussClosure.reachesOne_of_reachesOneFuel",
+    "kind": "theorem",
+    "line": 1822
+  },
+  {
+    "name": "reachesOneFuel_all_1_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_1_256",
+    "kind": "theorem",
+    "line": 1840
+  },
+  {
+    "name": "reachesOneFuel_all_257_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_257_256",
+    "kind": "theorem",
+    "line": 1845
+  },
+  {
+    "name": "reachesOneFuel_all_513_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_513_256",
+    "kind": "theorem",
+    "line": 1850
+  },
+  {
+    "name": "reachesOneFuel_all_769_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_769_256",
+    "kind": "theorem",
+    "line": 1855
+  },
+  {
+    "name": "reachesOneFuel_all_1025_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_1025_256",
+    "kind": "theorem",
+    "line": 1860
+  },
+  {
+    "name": "reachesOneFuel_all_1281_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_1281_256",
+    "kind": "theorem",
+    "line": 1865
+  },
+  {
+    "name": "reachesOneFuel_all_1537_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_1537_256",
+    "kind": "theorem",
+    "line": 1870
+  },
+  {
+    "name": "reachesOneFuel_all_1793_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_1793_256",
+    "kind": "theorem",
+    "line": 1875
+  },
+  {
+    "name": "reachesOneFuel_all_2049_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_2049_256",
+    "kind": "theorem",
+    "line": 1880
+  },
+  {
+    "name": "reachesOneFuel_all_2305_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_2305_256",
+    "kind": "theorem",
+    "line": 1885
+  },
+  {
+    "name": "reachesOneFuel_all_2561_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_2561_256",
+    "kind": "theorem",
+    "line": 1890
+  },
+  {
+    "name": "reachesOneFuel_all_2817_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_2817_256",
+    "kind": "theorem",
+    "line": 1895
+  },
+  {
+    "name": "reachesOneFuel_all_3073_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_3073_256",
+    "kind": "theorem",
+    "line": 1900
+  },
+  {
+    "name": "reachesOneFuel_all_3329_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_3329_256",
+    "kind": "theorem",
+    "line": 1905
+  },
+  {
+    "name": "reachesOneFuel_all_3585_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_3585_256",
+    "kind": "theorem",
+    "line": 1910
+  },
+  {
+    "name": "reachesOneFuel_all_3841_256",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_all_3841_256",
+    "kind": "theorem",
+    "line": 1915
+  },
+  {
+    "name": "reachesOne_of_mem_fuel_chunk",
+    "full_name": "CollatzGaussClosure.reachesOne_of_mem_fuel_chunk",
+    "kind": "theorem",
+    "line": 1920
+  },
+  {
+    "name": "reachesOne_of_pos_of_le_4096",
+    "full_name": "CollatzGaussClosure.reachesOne_of_pos_of_le_4096",
+    "kind": "theorem",
+    "line": 1928
+  },
+  {
+    "name": "reachesOne_iff_exists",
+    "full_name": "CollatzGaussClosure.reachesOne_iff_exists",
+    "kind": "theorem",
+    "line": 1984
+  },
+  {
+    "name": "neverReachesOne_iff_forall_orbit_ne_one",
+    "full_name": "CollatzGaussClosure.neverReachesOne_iff_forall_orbit_ne_one",
+    "kind": "theorem",
+    "line": 1987
+  },
+  {
+    "name": "neverReachesOne_zero",
+    "full_name": "CollatzGaussClosure.neverReachesOne_zero",
+    "kind": "theorem",
+    "line": 1996
+  },
+  {
+    "name": "reachesOne_of_orbit_eq_one",
+    "full_name": "CollatzGaussClosure.reachesOne_of_orbit_eq_one",
+    "kind": "theorem",
+    "line": 2002
+  },
+  {
+    "name": "reachesOne_of_tail",
+    "full_name": "CollatzGaussClosure.reachesOne_of_tail",
+    "kind": "theorem",
+    "line": 2006
+  },
+  {
+    "name": "neverReachesOne_tail",
+    "full_name": "CollatzGaussClosure.neverReachesOne_tail",
+    "kind": "theorem",
+    "line": 2012
+  },
+  {
+    "name": "neverReachesOne_of_orbit_eq",
+    "full_name": "CollatzGaussClosure.neverReachesOne_of_orbit_eq",
+    "kind": "theorem",
+    "line": 2017
+  },
+  {
+    "name": "reachesOne_one",
+    "full_name": "CollatzGaussClosure.reachesOne_one",
+    "kind": "theorem",
+    "line": 2023
+  },
+  {
+    "name": "reachesOne_two",
+    "full_name": "CollatzGaussClosure.reachesOne_two",
+    "kind": "theorem",
+    "line": 2025
+  },
+  {
+    "name": "reachesOne_step",
+    "full_name": "CollatzGaussClosure.reachesOne_step",
+    "kind": "theorem",
+    "line": 2029
+  },
+  {
+    "name": "reachesOne_orbit",
+    "full_name": "CollatzGaussClosure.reachesOne_orbit",
+    "kind": "theorem",
+    "line": 2043
+  },
+  {
+    "name": "reachesOne_tail_iff",
+    "full_name": "CollatzGaussClosure.reachesOne_tail_iff",
+    "kind": "theorem",
+    "line": 2052
+  },
+  {
+    "name": "neverReachesOne_tail_iff",
+    "full_name": "CollatzGaussClosure.neverReachesOne_tail_iff",
+    "kind": "theorem",
+    "line": 2060
+  },
+  {
+    "name": "reachesOne_of_orbit_eq_two",
+    "full_name": "CollatzGaussClosure.reachesOne_of_orbit_eq_two",
+    "kind": "theorem",
+    "line": 2065
+  },
+  {
+    "name": "reachesOne_of_orbit_eq_one_or_two",
+    "full_name": "CollatzGaussClosure.reachesOne_of_orbit_eq_one_or_two",
+    "kind": "theorem",
+    "line": 2070
+  },
+  {
+    "name": "reachesOne_of_orbit_lt_three",
+    "full_name": "CollatzGaussClosure.reachesOne_of_orbit_lt_three",
+    "kind": "theorem",
+    "line": 2077
+  },
+  {
+    "name": "exists_pos_orbit_lt_of_reachesOne",
+    "full_name": "CollatzGaussClosure.exists_pos_orbit_lt_of_reachesOne",
+    "kind": "theorem",
+    "line": 2085
+  },
+  {
+    "name": "neverReachesOne_of_forall_le_orbit",
+    "full_name": "CollatzGaussClosure.neverReachesOne_of_forall_le_orbit",
+    "kind": "theorem",
+    "line": 2099
+  },
+  {
+    "name": "minimalCounterexample_4097_le",
+    "full_name": "CollatzGaussClosure.minimalCounterexample_4097_le",
+    "kind": "theorem",
+    "line": 2112
+  },
+  {
+    "name": "minimalCounterexample_thirteen_le_size",
+    "full_name": "CollatzGaussClosure.minimalCounterexample_thirteen_le_size",
+    "kind": "theorem",
+    "line": 2130
+  },
+  {
+    "name": "DefinitiveRebelBranch",
+    "full_name": "CollatzGaussClosure.DefinitiveRebelBranch",
+    "kind": "abbrev",
+    "line": 2145
+  },
+  {
+    "name": "CompensatedOscillatingBranch",
+    "full_name": "CollatzGaussClosure.CompensatedOscillatingBranch",
+    "kind": "abbrev",
+    "line": 2151
+  },
+  {
+    "name": "minimal_counterexample_dichotomy",
+    "full_name": "CollatzGaussClosure.minimal_counterexample_dichotomy",
+    "kind": "theorem",
+    "line": 2158
+  },
+  {
+    "name": "no_definitive_rebel_branch_of_nonTrapping",
+    "full_name": "CollatzGaussClosure.no_definitive_rebel_branch_of_nonTrapping",
+    "kind": "theorem",
+    "line": 2190
+  },
+  {
+    "name": "NonreachingFromThree",
+    "full_name": "CollatzGaussClosure.NonreachingFromThree",
+    "kind": "abbrev",
+    "line": 2222
+  },
+  {
+    "name": "minimalNonreaching",
+    "full_name": "CollatzGaussClosure.minimalNonreaching",
+    "kind": "def",
+    "line": 2228
+  },
+  {
+    "name": "minimalNonreaching_spec",
+    "full_name": "CollatzGaussClosure.minimalNonreaching_spec",
+    "kind": "theorem",
+    "line": 2232
+  },
+  {
+    "name": "minimalNonreaching_three_le",
+    "full_name": "CollatzGaussClosure.minimalNonreaching_three_le",
+    "kind": "theorem",
+    "line": 2237
+  },
+  {
+    "name": "minimalNonreaching_neverReachesOne",
+    "full_name": "CollatzGaussClosure.minimalNonreaching_neverReachesOne",
+    "kind": "theorem",
+    "line": 2241
+  },
+  {
+    "name": "not_nonreachingFromThree_of_lt_minimal",
+    "full_name": "CollatzGaussClosure.not_nonreachingFromThree_of_lt_minimal",
+    "kind": "theorem",
+    "line": 2245
+  },
+  {
+    "name": "minimalNonreaching_le_of_nonreaching",
+    "full_name": "CollatzGaussClosure.minimalNonreaching_le_of_nonreaching",
+    "kind": "theorem",
+    "line": 2250
+  },
+  {
+    "name": "minimalNonreaching_le_orbit",
+    "full_name": "CollatzGaussClosure.minimalNonreaching_le_orbit",
+    "kind": "theorem",
+    "line": 2259
+  },
+  {
+    "name": "reachesOne_of_lt_minimalNonreaching",
+    "full_name": "CollatzGaussClosure.reachesOne_of_lt_minimalNonreaching",
+    "kind": "theorem",
+    "line": 2274
+  },
+  {
+    "name": "minimalNonreaching_isMinimalCounterexample",
+    "full_name": "CollatzGaussClosure.minimalNonreaching_isMinimalCounterexample",
+    "kind": "theorem",
+    "line": 2282
+  },
+  {
+    "name": "exists_minimalCounterexample_of_nonreaching",
+    "full_name": "CollatzGaussClosure.exists_minimalCounterexample_of_nonreaching",
+    "kind": "theorem",
+    "line": 2294
+  },
+  {
+    "name": "OscillatingNonCompensation",
+    "full_name": "CollatzGaussClosure.OscillatingNonCompensation",
+    "kind": "abbrev",
+    "line": 2303
+  },
+  {
+    "name": "no_minimal_counterexample_of_bridge",
+    "full_name": "CollatzGaussClosure.no_minimal_counterexample_of_bridge",
+    "kind": "theorem",
+    "line": 2310
+  },
+  {
+    "name": "collatz_reaches_one_of_bridge",
+    "full_name": "CollatzGaussClosure.collatz_reaches_one_of_bridge",
+    "kind": "theorem",
+    "line": 2323
+  },
+  {
+    "name": "GaussInShell",
+    "full_name": "CollatzGaussClosure.GaussInShell",
+    "kind": "abbrev",
+    "line": 2347
+  },
+  {
+    "name": "not_gaussInShell_of_set_empty",
+    "full_name": "CollatzGaussClosure.not_gaussInShell_of_set_empty",
+    "kind": "theorem",
+    "line": 2352
+  },
+  {
+    "name": "gaussRebelWordSet_two_empty_of_bounds",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_two_empty_of_bounds",
+    "kind": "theorem",
+    "line": 2362
+  },
+  {
+    "name": "gaussRebelWordSet_three_empty_of_bounds",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_three_empty_of_bounds",
+    "kind": "theorem",
+    "line": 2376
+  },
+  {
+    "name": "gaussRebelWordSet_four_empty_of_bounds",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_four_empty_of_bounds",
+    "kind": "theorem",
+    "line": 2387
+  },
+  {
+    "name": "finiteSupportCutoff",
+    "full_name": "CollatzGaussClosure.finiteSupportCutoff",
+    "kind": "def",
+    "line": 2398
+  },
+  {
+    "name": "no_rebel_shell_of_finiteSupportCutoff",
+    "full_name": "CollatzGaussClosure.no_rebel_shell_of_finiteSupportCutoff",
+    "kind": "theorem",
+    "line": 2403
+  },
+  {
+    "name": "gaussRebelWordSet_nonempty_at_twelve_of_five_le",
+    "full_name": "CollatzGaussClosure.gaussRebelWordSet_nonempty_at_twelve_of_five_le",
+    "kind": "theorem",
+    "line": 2420
+  },
+  {
+    "name": "FiniteSupportCompatibilityThrough12",
+    "full_name": "CollatzGaussClosure.FiniteSupportCompatibilityThrough12",
+    "kind": "abbrev",
+    "line": 2447
+  },
+  {
+    "name": "finiteSupportCompatibilityThrough12",
+    "full_name": "CollatzGaussClosure.finiteSupportCompatibilityThrough12",
+    "kind": "theorem",
+    "line": 2453
+  },
+  {
+    "name": "reachesOneFuel_bounded_sound",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_bounded_sound",
+    "kind": "theorem",
+    "line": 2473
+  },
+  {
+    "name": "reachesOneFuel_bounded_of_mem_fuel_chunk",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_bounded_of_mem_fuel_chunk",
+    "kind": "theorem",
+    "line": 2489
+  },
+  {
+    "name": "reachesOneFuel_sharp_3711",
+    "full_name": "CollatzGaussClosure.reachesOneFuel_sharp_3711",
+    "kind": "theorem",
+    "line": 2504
+  },
+  {
+    "name": "exists_hit_time_le_150_of_pos_of_le_4096",
+    "full_name": "CollatzGaussClosure.exists_hit_time_le_150_of_pos_of_le_4096",
+    "kind": "theorem",
+    "line": 2516
+  },
+  {
+    "name": "NoCompensatedDropWindow",
+    "full_name": "CollatzGaussClosure.NoCompensatedDropWindow",
+    "kind": "abbrev",
+    "line": 2575
+  },
+  {
+    "name": "noCompensatedDropWindow_implies_oscillatingNonCompensation",
+    "full_name": "CollatzGaussClosure.noCompensatedDropWindow_implies_oscillatingNonCompensation",
+    "kind": "theorem",
+    "line": 2581
+  },
+  {
+    "name": "oscillatingNonCompensation_of_noCompensatedDropWindow",
+    "full_name": "CollatzGaussClosure.oscillatingNonCompensation_of_noCompensatedDropWindow",
+    "kind": "theorem",
+    "line": 2590
+  },
+  {
+    "name": "collatz_of_single_nonTrapping_and_noCompWindow",
+    "full_name": "CollatzGaussClosure.collatz_of_single_nonTrapping_and_noCompWindow",
+    "kind": "theorem",
+    "line": 2596
+  },
+  {
+    "name": "exists_nonCompensatedDropWindow_of_three_le_le_4096",
+    "full_name": "CollatzGaussClosure.exists_nonCompensatedDropWindow_of_three_le_le_4096",
+    "kind": "theorem",
+    "line": 2605
+  },
+  {
+    "name": "weightedOddTerm",
+    "full_name": "CollatzGaussClosure.weightedOddTerm",
+    "kind": "def",
+    "line": 2642
+  },
+  {
+    "name": "weightedOddSum",
+    "full_name": "CollatzGaussClosure.weightedOddSum",
+    "kind": "def",
+    "line": 2648
+  },
+  {
+    "name": "cycleOdds_lt_of_odd_of_lt",
+    "full_name": "CollatzGaussClosure.cycleOdds_lt_of_odd_of_lt",
+    "kind": "theorem",
+    "line": 2652
+  },
+  {
+    "name": "weightedOddTerm_succ_of_even",
+    "full_name": "CollatzGaussClosure.weightedOddTerm_succ_of_even",
+    "kind": "theorem",
+    "line": 2662
+  },
+  {
+    "name": "weightedOddTerm_succ_of_odd",
+    "full_name": "CollatzGaussClosure.weightedOddTerm_succ_of_odd",
+    "kind": "theorem",
+    "line": 2668
+  },
+  {
+    "name": "weightedOddTerm_succ_self_of_odd",
+    "full_name": "CollatzGaussClosure.weightedOddTerm_succ_self_of_odd",
+    "kind": "theorem",
+    "line": 2683
+  },
+  {
+    "name": "weightedOddTerm_succ_self_of_even",
+    "full_name": "CollatzGaussClosure.weightedOddTerm_succ_self_of_even",
+    "kind": "theorem",
+    "line": 2692
+  },
+  {
+    "name": "weightedOddSum_succ_of_even",
+    "full_name": "CollatzGaussClosure.weightedOddSum_succ_of_even",
+    "kind": "theorem",
+    "line": 2698
+  },
+  {
+    "name": "weightedOddSum_succ_of_odd",
+    "full_name": "CollatzGaussClosure.weightedOddSum_succ_of_odd",
+    "kind": "theorem",
+    "line": 2712
+  },
+  {
+    "name": "cycleCorrection_eq_weighted_odd_sum",
+    "full_name": "CollatzGaussClosure.cycleCorrection_eq_weighted_odd_sum",
+    "kind": "theorem",
+    "line": 2731
+  },
+  {
+    "name": "cycleCorrection_mul_two_pow_le_geometric",
+    "full_name": "CollatzGaussClosure.cycleCorrection_mul_two_pow_le_geometric",
+    "kind": "theorem",
+    "line": 2744
+  },
+  {
+    "name": "cycleCorrection_le_truncated_geometric",
+    "full_name": "CollatzGaussClosure.cycleCorrection_le_truncated_geometric",
+    "kind": "theorem",
+    "line": 2759
+  },
+  {
+    "name": "two_pow_le_cycleCorrection_succ_of_odd",
+    "full_name": "CollatzGaussClosure.two_pow_le_cycleCorrection_succ_of_odd",
+    "kind": "theorem",
+    "line": 2765
+  },
+  {
+    "name": "two_pow_pred_le_cycleCorrection_of_odd_last",
+    "full_name": "CollatzGaussClosure.two_pow_pred_le_cycleCorrection_of_odd_last",
+    "kind": "theorem",
+    "line": 2772
+  },
+  {
+    "name": "cycleOdds_add_of_even_tail",
+    "full_name": "CollatzGaussClosure.cycleOdds_add_of_even_tail",
+    "kind": "theorem",
+    "line": 2779
+  },
+  {
+    "name": "cycleCorrection_add_of_even_tail",
+    "full_name": "CollatzGaussClosure.cycleCorrection_add_of_even_tail",
+    "kind": "theorem",
+    "line": 2791
+  },
+  {
+    "name": "cycleCorrection_add_of_range_even_tail",
+    "full_name": "CollatzGaussClosure.cycleCorrection_add_of_range_even_tail",
+    "kind": "theorem",
+    "line": 2803
+  },
+  {
+    "name": "cycleCorrection_le_geometric_window",
+    "full_name": "CollatzGaussClosure.cycleCorrection_le_geometric_window",
+    "kind": "theorem",
+    "line": 2809
+  },
+  {
+    "name": "cycleCorrection_odd_last_step",
+    "full_name": "CollatzGaussClosure.cycleCorrection_odd_last_step",
+    "kind": "theorem",
+    "line": 2815
+  },
+  {
+    "name": "cycleCorrection_freeze_on_even_tail",
+    "full_name": "CollatzGaussClosure.cycleCorrection_freeze_on_even_tail",
+    "kind": "theorem",
+    "line": 2821
+  },
+  {
+    "name": "affine_identity_even_tail",
+    "full_name": "CollatzGaussClosure.affine_identity_even_tail",
+    "kind": "theorem",
+    "line": 2832
+  },
+  {
+    "name": "minimalCounterexample_no_even_tail_drop_window",
+    "full_name": "CollatzGaussClosure.minimalCounterexample_no_even_tail_drop_window",
+    "kind": "theorem",
+    "line": 2841
+  },
+  {
+    "name": "odd_pow_modEq_two_pow_succ",
+    "full_name": "CollatzGaussClosure.odd_pow_modEq_two_pow_succ",
+    "kind": "theorem",
+    "line": 2863
+  },
+  {
+    "name": "three_sq_modEq_eight",
+    "full_name": "CollatzGaussClosure.three_sq_modEq_eight",
+    "kind": "theorem",
+    "line": 2881
+  },
+  {
+    "name": "three_pow_two_pow_sub_two_modEq",
+    "full_name": "CollatzGaussClosure.three_pow_two_pow_sub_two_modEq",
+    "kind": "theorem",
+    "line": 2885
+  },
+  {
+    "name": "three_pow_two_pow_sub_two_not_modEq_two",
+    "full_name": "CollatzGaussClosure.three_pow_two_pow_sub_two_not_modEq_two",
+    "kind": "theorem",
+    "line": 2897
+  },
+  {
+    "name": "nonCompensationCritical",
+    "full_name": "CollatzGaussClosure.nonCompensationCritical",
+    "kind": "def",
+    "line": 2913
+  },
+  {
+    "name": "gap_pos_of_not_isRebelWord",
+    "full_name": "CollatzGaussClosure.gap_pos_of_not_isRebelWord",
+    "kind": "theorem",
+    "line": 2917
+  },
+  {
+    "name": "wordCorrection_lt_gap_mul_iff_nonCompensationCritical_le",
+    "full_name": "CollatzGaussClosure.wordCorrection_lt_gap_mul_iff_nonCompensationCritical_le",
+    "kind": "theorem",
+    "line": 2923
+  },
+  {
+    "name": "wordCorrection_lt_gap_mul_iff_nonCompensationCritical_le_of_not_rebel",
+    "full_name": "CollatzGaussClosure.wordCorrection_lt_gap_mul_iff_nonCompensationCritical_le_of_not_rebel",
+    "kind": "theorem",
+    "line": 2932
+  },
+  {
+    "name": "boolWords",
+    "full_name": "CollatzGaussClosure.boolWords",
+    "kind": "def",
+    "line": 2940
+  },
+  {
+    "name": "mem_boolWords_iff",
+    "full_name": "CollatzGaussClosure.mem_boolWords_iff",
+    "kind": "theorem",
+    "line": 2945
+  },
+  {
+    "name": "natListMax",
+    "full_name": "CollatzGaussClosure.natListMax",
+    "kind": "def",
+    "line": 2968
+  },
+  {
+    "name": "le_natListMax",
+    "full_name": "CollatzGaussClosure.le_natListMax",
+    "kind": "theorem",
+    "line": 2971
+  },
+  {
+    "name": "natListMax_le",
+    "full_name": "CollatzGaussClosure.natListMax_le",
+    "kind": "theorem",
+    "line": 2976
+  },
+  {
+    "name": "nonRebelCorrection",
+    "full_name": "CollatzGaussClosure.nonRebelCorrection",
+    "kind": "def",
+    "line": 2986
+  },
+  {
+    "name": "nonRebelCritical",
+    "full_name": "CollatzGaussClosure.nonRebelCritical",
+    "kind": "def",
+    "line": 2990
+  },
+  {
+    "name": "wordMetrics",
+    "full_name": "CollatzGaussClosure.wordMetrics",
+    "kind": "def",
+    "line": 2994
+  },
+  {
+    "name": "pairMax",
+    "full_name": "CollatzGaussClosure.pairMax",
+    "kind": "def",
+    "line": 2998
+  },
+  {
+    "name": "maxWordMetrics",
+    "full_name": "CollatzGaussClosure.maxWordMetrics",
+    "kind": "def",
+    "line": 3002
+  },
+  {
+    "name": "maxWordCorrection",
+    "full_name": "CollatzGaussClosure.maxWordCorrection",
+    "kind": "def",
+    "line": 3006
+  },
+  {
+    "name": "maxNonCompensationCritical",
+    "full_name": "CollatzGaussClosure.maxNonCompensationCritical",
+    "kind": "def",
+    "line": 3010
+  },
+  {
+    "name": "le_pairFoldMax_left",
+    "full_name": "CollatzGaussClosure.le_pairFoldMax_left",
+    "kind": "theorem",
+    "line": 3014
+  },
+  {
+    "name": "le_pairFoldMax_right",
+    "full_name": "CollatzGaussClosure.le_pairFoldMax_right",
+    "kind": "theorem",
+    "line": 3026
+  },
+  {
+    "name": "nonRebelCorrection_le_maxWordCorrection",
+    "full_name": "CollatzGaussClosure.nonRebelCorrection_le_maxWordCorrection",
+    "kind": "theorem",
+    "line": 3038
+  },
+  {
+    "name": "wordCorrection_le_maxWordCorrection_of_not_rebel",
+    "full_name": "CollatzGaussClosure.wordCorrection_le_maxWordCorrection_of_not_rebel",
+    "kind": "theorem",
+    "line": 3043
+  },
+  {
+    "name": "nonRebelCritical_le_maxNonCompensationCritical",
+    "full_name": "CollatzGaussClosure.nonRebelCritical_le_maxNonCompensationCritical",
+    "kind": "theorem",
+    "line": 3050
+  },
+  {
+    "name": "nonCompensationCritical_le_maxNonCompensationCritical",
+    "full_name": "CollatzGaussClosure.nonCompensationCritical_le_maxNonCompensationCritical",
+    "kind": "theorem",
+    "line": 3055
+  },
+  {
+    "name": "maxWordMetrics_0",
+    "full_name": "CollatzGaussClosure.maxWordMetrics_0",
+    "kind": "theorem",
+    "line": 3070
+  },
+  {
+    "name": "maxWordMetrics_1",
+    "full_name": "CollatzGaussClosure.maxWordMetrics_1",
+    "kind": "theorem",
+    "line": 3073
+  },
+  {
+    "name": "maxWordMetrics_2",
+    "full_name": "CollatzGaussClosure.maxWordMetrics_2",
+    "kind": "theorem",
+    "line": 3076
+  },
+  {
+    "name": "maxWordMetrics_3",
+    "full_name": "CollatzGaussClosure.maxWordMetrics_3",
+    "kind": "theorem",
+    "line": 3079
+  },
+  {
+    "name": "maxWordMetrics_4",
+    "full_name": "CollatzGaussClosure.maxWordMetrics_4",
+    "kind": "theorem",
+    "line": 3082
+  },
+  {
+    "name": "maxWordMetrics_5",
+    "full_name": "CollatzGaussClosure.maxWordMetrics_5",
+    "kind": "theorem",
+    "line": 3085
+  },
+  {
+    "name": "maxWordMetrics_6",
+    "full_name": "CollatzGaussClosure.maxWordMetrics_6",
+    "kind": "theorem",
+    "line": 3088
+  },
+  {
+    "name": "maxWordMetrics_7",
+    "full_name": "CollatzGaussClosure.maxWordMetrics_7",
+    "kind": "theorem",
+    "line": 3091
+  },
+  {
+    "name": "maxWordMetrics_8",
+    "full_name": "CollatzGaussClosure.maxWordMetrics_8",
+    "kind": "theorem",
+    "line": 3094
+  },
+  {
+    "name": "maxWordMetrics_9",
+    "full_name": "CollatzGaussClosure.maxWordMetrics_9",
+    "kind": "theorem",
+    "line": 3097
+  },
+  {
+    "name": "maxWordMetrics_10",
+    "full_name": "CollatzGaussClosure.maxWordMetrics_10",
+    "kind": "theorem",
+    "line": 3100
+  },
+  {
+    "name": "maxWordMetrics_11",
+    "full_name": "CollatzGaussClosure.maxWordMetrics_11",
+    "kind": "theorem",
+    "line": 3103
+  },
+  {
+    "name": "maxWordMetrics_12",
+    "full_name": "CollatzGaussClosure.maxWordMetrics_12",
+    "kind": "theorem",
+    "line": 3106
+  },
+  {
+    "name": "uniform_euler_drop_criterion",
+    "full_name": "CollatzGaussClosure.uniform_euler_drop_criterion",
+    "kind": "theorem",
+    "line": 3114
+  },
+  {
+    "name": "minimalCounterexample_euler_contradiction",
+    "full_name": "CollatzGaussClosure.minimalCounterexample_euler_contradiction",
+    "kind": "theorem",
+    "line": 3127
+  },
+  {
+    "name": "uniform_large_n_compensation_band",
+    "full_name": "CollatzGaussClosure.uniform_large_n_compensation_band",
+    "kind": "theorem",
+    "line": 3137
+  },
+  {
+    "name": "uniform_large_n_compensation_band_even_tail",
+    "full_name": "CollatzGaussClosure.uniform_large_n_compensation_band_even_tail",
+    "kind": "theorem",
+    "line": 3164
+  },
+  {
+    "name": "ReachesOneWithin24",
+    "full_name": "CollatzGaussClosure.ReachesOneWithin24",
+    "kind": "abbrev",
+    "line": 3203
+  },
+  {
+    "name": "reachesOneWithin24_of_reachesOneFuel",
+    "full_name": "CollatzGaussClosure.reachesOneWithin24_of_reachesOneFuel",
+    "kind": "theorem",
+    "line": 3207
+  },
+  {
+    "name": "reachesOne_of_reachesOneWithin24",
+    "full_name": "CollatzGaussClosure.reachesOne_of_reachesOneWithin24",
+    "kind": "theorem",
+    "line": 3212
+  },
+  {
+    "name": "reachesOneWithin24_mono",
+    "full_name": "CollatzGaussClosure.reachesOneWithin24_mono",
+    "kind": "theorem",
+    "line": 3218
+  },
+  {
+    "name": "reachesOneWithin24_of_mem_fuel_chunk",
+    "full_name": "CollatzGaussClosure.reachesOneWithin24_of_mem_fuel_chunk",
+    "kind": "theorem",
+    "line": 3225
+  },
+  {
+    "name": "reachesOne_of_mem_fuel_chunk_24",
+    "full_name": "CollatzGaussClosure.reachesOne_of_mem_fuel_chunk_24",
+    "kind": "theorem",
+    "line": 3233
+  },
+  {
+    "name": "reachesOneWithin24_150_of_pos_of_le_4096",
+    "full_name": "CollatzGaussClosure.reachesOneWithin24_150_of_pos_of_le_4096",
+    "kind": "theorem",
+    "line": 3241
+  },
+  {
+    "name": "tower24_reachesOne_of_pos_of_le_4096",
+    "full_name": "CollatzGaussClosure.tower24_reachesOne_of_pos_of_le_4096",
+    "kind": "theorem",
+    "line": 3246
+  },
+  {
+    "name": "tower24_minimalCounterexample_4097_le",
+    "full_name": "CollatzGaussClosure.tower24_minimalCounterexample_4097_le",
+    "kind": "theorem",
+    "line": 3251
+  },
+  {
+    "name": "tower24_minimalCounterexample_thirteen_le_size",
+    "full_name": "CollatzGaussClosure.tower24_minimalCounterexample_thirteen_le_size",
+    "kind": "theorem",
+    "line": 3256
+  },
+  {
+    "name": "tower24_minimalCounterexample_range_and_size",
+    "full_name": "CollatzGaussClosure.tower24_minimalCounterexample_range_and_size",
+    "kind": "theorem",
+    "line": 3261
+  },
+  {
+    "name": "collatz_master_theorem_24",
+    "full_name": "CollatzGaussClosure.collatz_master_theorem_24",
+    "kind": "theorem",
+    "line": 3267
+  },
+  {
+    "name": "no_minimalCounterexample_24",
+    "full_name": "CollatzGaussClosure.no_minimalCounterexample_24",
+    "kind": "theorem",
+    "line": 3274
+  },
+  {
+    "name": "odd_three_pow_mul_two_pow_succ_sub_one",
+    "full_name": "CollatzGaussClosure.odd_three_pow_mul_two_pow_succ_sub_one",
+    "kind": "theorem",
+    "line": 3287
+  },
+  {
+    "name": "acceleratedOrbit_two_pow_add_sub_one",
+    "full_name": "CollatzGaussClosure.acceleratedOrbit_two_pow_add_sub_one",
+    "kind": "theorem",
+    "line": 3299
+  },
+  {
+    "name": "uniform_acceleratedOrbit_two_pow_sub_one",
+    "full_name": "CollatzGaussClosure.uniform_acceleratedOrbit_two_pow_sub_one",
+    "kind": "theorem",
+    "line": 3319
+  },
+  {
+    "name": "parityWord_two_pow_sub_one",
+    "full_name": "CollatzGaussClosure.parityWord_two_pow_sub_one",
+    "kind": "theorem",
+    "line": 3326
+  },
+  {
+    "name": "gaussCanonicalResidue_replicate_true",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_replicate_true",
+    "kind": "theorem",
+    "line": 3342
+  },
+  {
+    "name": "uniform_all_true_escape_for_any_L",
+    "full_name": "CollatzGaussClosure.uniform_all_true_escape_for_any_L",
+    "kind": "theorem",
+    "line": 3353
+  },
+  {
+    "name": "gaussCanonicalResidue_replicate_true_ge_two_pow",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_replicate_true_ge_two_pow",
+    "kind": "theorem",
+    "line": 3375
+  },
+  {
+    "name": "odd_pow_critical_modEq_two_pow_succ",
+    "full_name": "CollatzGaussClosure.odd_pow_critical_modEq_two_pow_succ",
+    "kind": "theorem",
+    "line": 3392
+  },
+  {
+    "name": "three_pow_critical_modEq",
+    "full_name": "CollatzGaussClosure.three_pow_critical_modEq",
+    "kind": "theorem",
+    "line": 3430
+  },
+  {
+    "name": "three_pow_two_pow_sub_three_modEq",
+    "full_name": "CollatzGaussClosure.three_pow_two_pow_sub_three_modEq",
+    "kind": "theorem",
+    "line": 3445
+  },
+  {
+    "name": "three_pow_critical_not_modEq_three",
+    "full_name": "CollatzGaussClosure.three_pow_critical_not_modEq_three",
+    "kind": "theorem",
+    "line": 3450
+  },
+  {
+    "name": "three_pow_inj_mod_pow2_modEq",
+    "full_name": "CollatzGaussClosure.three_pow_inj_mod_pow2_modEq",
+    "kind": "theorem",
+    "line": 3455
+  },
+  {
+    "name": "three_pow_inj_mod_pow2",
+    "full_name": "CollatzGaussClosure.three_pow_inj_mod_pow2",
+    "kind": "theorem",
+    "line": 3546
+  },
+  {
+    "name": "three_pow_inj_mod_pow2_mod",
+    "full_name": "CollatzGaussClosure.three_pow_inj_mod_pow2_mod",
+    "kind": "theorem",
+    "line": 3552
+  },
+  {
+    "name": "three_pow_not_modEq_one_of_pos_of_lt",
+    "full_name": "CollatzGaussClosure.three_pow_not_modEq_one_of_pos_of_lt",
+    "kind": "theorem",
+    "line": 3558
+  },
+  {
+    "name": "three_pow_maximal_order_mod_pow2",
+    "full_name": "CollatzGaussClosure.three_pow_maximal_order_mod_pow2",
+    "kind": "theorem",
+    "line": 3568
+  },
+  {
+    "name": "three_pow_critical_not_modEq_one",
+    "full_name": "CollatzGaussClosure.three_pow_critical_not_modEq_one",
+    "kind": "theorem",
+    "line": 3576
+  },
+  {
+    "name": "gauss_eq_or_eq_add_of_modEq",
+    "full_name": "CollatzGaussClosure.gauss_eq_or_eq_add_of_modEq",
+    "kind": "theorem",
+    "line": 3591
+  },
+  {
+    "name": "gaussCanonicalResidue_snoc_modEq",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_snoc_modEq",
+    "kind": "theorem",
+    "line": 3614
+  },
+  {
+    "name": "gaussCanonicalResidue_snoc_eq_or_eq_add",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_snoc_eq_or_eq_add",
+    "kind": "theorem",
+    "line": 3661
+  },
+  {
+    "name": "gaussCanonicalResidue_snoc_eq_self_iff",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_snoc_eq_self_iff",
+    "kind": "theorem",
+    "line": 3672
+  },
+  {
+    "name": "gaussCanonicalResidue_snoc_update",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_snoc_update",
+    "kind": "theorem",
+    "line": 3696
+  },
+  {
+    "name": "gaussCanonicalResidue_snoc_false",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_snoc_false",
+    "kind": "theorem",
+    "line": 3711
+  },
+  {
+    "name": "gaussCanonicalResidue_snoc_true_congr",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_snoc_true_congr",
+    "kind": "theorem",
+    "line": 3724
+  },
+  {
+    "name": "gaussCanonicalResidue_snoc_true_eq_self_iff",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_snoc_true_eq_self_iff",
+    "kind": "theorem",
+    "line": 3732
+  },
+  {
+    "name": "audit_critical_formula_k3_false",
+    "full_name": "CollatzGaussClosure.audit_critical_formula_k3_false",
+    "kind": "theorem",
+    "line": 3749
+  },
+  {
+    "name": "audit_full_order_factor_same_modulus_k4_false",
+    "full_name": "CollatzGaussClosure.audit_full_order_factor_same_modulus_k4_false",
+    "kind": "theorem",
+    "line": 3754
+  },
+  {
+    "name": "audit_shifted_critical_factor_k3",
+    "full_name": "CollatzGaussClosure.audit_shifted_critical_factor_k3",
+    "kind": "theorem",
+    "line": 3759
+  },
+  {
+    "name": "audit_gauss_true_false_residue",
+    "full_name": "CollatzGaussClosure.audit_gauss_true_false_residue",
+    "kind": "theorem",
+    "line": 3764
+  },
+  {
+    "name": "audit_gauss_true_false_snoc_false",
+    "full_name": "CollatzGaussClosure.audit_gauss_true_false_snoc_false",
+    "kind": "theorem",
+    "line": 3772
+  },
+  {
+    "name": "audit_gauss_true_false_snoc_true",
+    "full_name": "CollatzGaussClosure.audit_gauss_true_false_snoc_true",
+    "kind": "theorem",
+    "line": 3780
+  },
+  {
+    "name": "audit_gauss_true_false_next_orbit",
+    "full_name": "CollatzGaussClosure.audit_gauss_true_false_next_orbit",
+    "kind": "theorem",
+    "line": 3788
+  },
+  {
+    "name": "audit_all_true_residue_k3",
+    "full_name": "CollatzGaussClosure.audit_all_true_residue_k3",
+    "kind": "theorem",
+    "line": 3793
+  },
+  {
+    "name": "audit_all_true_escape_weakening_k_eq_L",
+    "full_name": "CollatzGaussClosure.audit_all_true_escape_weakening_k_eq_L",
+    "kind": "theorem",
+    "line": 3801
+  },
+  {
+    "name": "audit_euler_band_requires_nonDrop",
+    "full_name": "CollatzGaussClosure.audit_euler_band_requires_nonDrop",
+    "kind": "theorem",
+    "line": 3806
+  },
+  {
+    "name": "audit_even_tail_band_requires_nonDrop",
+    "full_name": "CollatzGaussClosure.audit_even_tail_band_requires_nonDrop",
+    "kind": "theorem",
+    "line": 3817
+  },
+  {
+    "name": "parityVector_add",
+    "full_name": "CollatzGaussClosure.parityVector_add",
+    "kind": "theorem",
+    "line": 3838
+  },
+  {
+    "name": "gaussCanonicalResidue_append_eq_self_iff",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_append_eq_self_iff",
+    "kind": "theorem",
+    "line": 3844
+  },
+  {
+    "name": "gaussCanonicalResidue_append_eq_iff",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_append_eq_iff",
+    "kind": "theorem",
+    "line": 3884
+  },
+  {
+    "name": "level25_size_eq_of_shell",
+    "full_name": "CollatzGaussClosure.level25_size_eq_of_shell",
+    "kind": "theorem",
+    "line": 3909
+  },
+  {
+    "name": "level25_size_eq_iff_shell",
+    "full_name": "CollatzGaussClosure.level25_size_eq_iff_shell",
+    "kind": "theorem",
+    "line": 3917
+  },
+  {
+    "name": "level25_size_ne_iff_not_shell",
+    "full_name": "CollatzGaussClosure.level25_size_ne_iff_not_shell",
+    "kind": "theorem",
+    "line": 3930
+  },
+  {
+    "name": "level25_le_of_dvd",
+    "full_name": "CollatzGaussClosure.level25_le_of_dvd",
+    "kind": "theorem",
+    "line": 3935
+  },
+  {
+    "name": "level25_not_dvd_of_pos_of_lt",
+    "full_name": "CollatzGaussClosure.level25_not_dvd_of_pos_of_lt",
+    "kind": "theorem",
+    "line": 3939
+  },
+  {
+    "name": "level25_two_pow_le_of_dvd_add_one",
+    "full_name": "CollatzGaussClosure.level25_two_pow_le_of_dvd_add_one",
+    "kind": "theorem",
+    "line": 3947
+  },
+  {
+    "name": "level25_eq_of_dvd_of_le",
+    "full_name": "CollatzGaussClosure.level25_eq_of_dvd_of_le",
+    "kind": "theorem",
+    "line": 3953
+  },
+  {
+    "name": "level25_not_two_pow_dvd_add_one_of_lt",
+    "full_name": "CollatzGaussClosure.level25_not_two_pow_dvd_add_one_of_lt",
+    "kind": "theorem",
+    "line": 3959
+  },
+  {
+    "name": "level25_int_not_dvd_of_pos_of_lt",
+    "full_name": "CollatzGaussClosure.level25_int_not_dvd_of_pos_of_lt",
+    "kind": "theorem",
+    "line": 3966
+  },
+  {
+    "name": "level25_int_affine_of_nat",
+    "full_name": "CollatzGaussClosure.level25_int_affine_of_nat",
+    "kind": "theorem",
+    "line": 3974
+  },
+  {
+    "name": "level25_affine_identity_int",
+    "full_name": "CollatzGaussClosure.level25_affine_identity_int",
+    "kind": "theorem",
+    "line": 3980
+  },
+  {
+    "name": "level25_correctionCap_cast",
+    "full_name": "CollatzGaussClosure.level25_correctionCap_cast",
+    "kind": "theorem",
+    "line": 3989
+  },
+  {
+    "name": "level25_affineGap_cast",
+    "full_name": "CollatzGaussClosure.level25_affineGap_cast",
+    "kind": "theorem",
+    "line": 3997
+  },
+  {
+    "name": "level25_two_pow_sub_mul",
+    "full_name": "CollatzGaussClosure.level25_two_pow_sub_mul",
+    "kind": "theorem",
+    "line": 4003
+  },
+  {
+    "name": "level25_audit_shell_equivalence_needs_positive_L",
+    "full_name": "CollatzGaussClosure.level25_audit_shell_equivalence_needs_positive_L",
+    "kind": "theorem",
+    "line": 4009
+  },
+  {
+    "name": "level25_audit_shell_needs_lower_bound",
+    "full_name": "CollatzGaussClosure.level25_audit_shell_needs_lower_bound",
+    "kind": "theorem",
+    "line": 4014
+  },
+  {
+    "name": "level25_audit_shell_needs_upper_bound",
+    "full_name": "CollatzGaussClosure.level25_audit_shell_needs_upper_bound",
+    "kind": "theorem",
+    "line": 4019
+  },
+  {
+    "name": "level25_audit_divisor_bound_needs_positive_dividend",
+    "full_name": "CollatzGaussClosure.level25_audit_divisor_bound_needs_positive_dividend",
+    "kind": "theorem",
+    "line": 4024
+  },
+  {
+    "name": "level25_audit_power_bound_must_be_strict",
+    "full_name": "CollatzGaussClosure.level25_audit_power_bound_must_be_strict",
+    "kind": "theorem",
+    "line": 4029
+  },
+  {
+    "name": "gaussCanonicalResidue_parityWord_mod",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_parityWord_mod",
+    "kind": "theorem",
+    "line": 4039
+  },
+  {
+    "name": "parityWord_eq_parityWord_iff_modEq",
+    "full_name": "CollatzGaussClosure.parityWord_eq_parityWord_iff_modEq",
+    "kind": "theorem",
+    "line": 4062
+  },
+  {
+    "name": "parityWord_injective_of_lt_two_pow",
+    "full_name": "CollatzGaussClosure.parityWord_injective_of_lt_two_pow",
+    "kind": "theorem",
+    "line": 4088
+  },
+  {
+    "name": "parityWord_eq_iff_modEq_gaussCanonicalResidue",
+    "full_name": "CollatzGaussClosure.parityWord_eq_iff_modEq_gaussCanonicalResidue",
+    "kind": "theorem",
+    "line": 4095
+  },
+  {
+    "name": "parityWord_add",
+    "full_name": "CollatzGaussClosure.parityWord_add",
+    "kind": "theorem",
+    "line": 4114
+  },
+  {
+    "name": "parityWord_double_iff_modEq_orbit",
+    "full_name": "CollatzGaussClosure.parityWord_double_iff_modEq_orbit",
+    "kind": "theorem",
+    "line": 4132
+  },
+  {
+    "name": "acceleratedOrbit_eq_of_parityWord",
+    "full_name": "CollatzGaussClosure.acceleratedOrbit_eq_of_parityWord",
+    "kind": "theorem",
+    "line": 4143
+  },
+  {
+    "name": "parityWord_zero_three",
+    "full_name": "CollatzGaussClosure.parityWord_zero_three",
+    "kind": "theorem",
+    "line": 4200
+  },
+  {
+    "name": "parityWord_eight_three",
+    "full_name": "CollatzGaussClosure.parityWord_eight_three",
+    "kind": "theorem",
+    "line": 4204
+  },
+  {
+    "name": "gaussCanonicalResidue_parityWord_eight_three",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_parityWord_eight_three",
+    "kind": "theorem",
+    "line": 4208
+  },
+  {
+    "name": "parityWord_unbounded_injectivity_counterexample",
+    "full_name": "CollatzGaussClosure.parityWord_unbounded_injectivity_counterexample",
+    "kind": "theorem",
+    "line": 4212
+  },
+  {
+    "name": "not_gaussCanonicalResidue_parityWord_eq_self_unbounded",
+    "full_name": "CollatzGaussClosure.not_gaussCanonicalResidue_parityWord_eq_self_unbounded",
+    "kind": "theorem",
+    "line": 4216
+  },
+  {
+    "name": "parityWord_add_25",
+    "full_name": "CollatzGaussClosure.parityWord_add_25",
+    "kind": "theorem",
+    "line": 4234
+  },
+  {
+    "name": "cycleCorrection_add_two_pow_le_three_pow_25",
+    "full_name": "CollatzGaussClosure.cycleCorrection_add_two_pow_le_three_pow_25",
+    "kind": "theorem",
+    "line": 4247
+  },
+  {
+    "name": "two_pow_dvd_add_one_of_parityWord_eq_replicate_true_25",
+    "full_name": "CollatzGaussClosure.two_pow_dvd_add_one_of_parityWord_eq_replicate_true_25",
+    "kind": "theorem",
+    "line": 4262
+  },
+  {
+    "name": "two_pow_mul_orbit_add_one_le_25",
+    "full_name": "CollatzGaussClosure.two_pow_mul_orbit_add_one_le_25",
+    "kind": "theorem",
+    "line": 4290
+  },
+  {
+    "name": "not_lt_two_pow_of_parityWord_append_replicate_true_25",
+    "full_name": "CollatzGaussClosure.not_lt_two_pow_of_parityWord_append_replicate_true_25",
+    "kind": "theorem",
+    "line": 4306
+  },
+  {
+    "name": "two_pow_le_gaussCanonicalResidue_append_replicate_true_25",
+    "full_name": "CollatzGaussClosure.two_pow_le_gaussCanonicalResidue_append_replicate_true_25",
+    "kind": "theorem",
+    "line": 4344
+  },
+  {
+    "name": "gaussCanonicalResidue_append_replicate_true_size_ne_strong_25",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_append_replicate_true_size_ne_strong_25",
+    "kind": "theorem",
+    "line": 4355
+  },
+  {
+    "name": "gaussCanonicalResidue_append_replicate_true_size_ne_25",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_append_replicate_true_size_ne_25",
+    "kind": "theorem",
+    "line": 4365
+  },
+  {
+    "name": "gaussCanonicalResidue_append_replicate_true_not_mem_shell_25",
+    "full_name": "CollatzGaussClosure.gaussCanonicalResidue_append_replicate_true_not_mem_shell_25",
+    "kind": "theorem",
+    "line": 4373
+  },
+  {
+    "name": "audit_suffix_escape_weakening_k0_zero_L2_25",
+    "full_name": "CollatzGaussClosure.audit_suffix_escape_weakening_k0_zero_L2_25",
+    "kind": "theorem",
+    "line": 4384
+  },
+  {
+    "name": "periodicBlockRepeat",
+    "full_name": "CollatzGaussClosure.periodicBlockRepeat",
+    "kind": "def",
+    "line": 4401
+  },
+  {
+    "name": "periodicPrefix",
+    "full_name": "CollatzGaussClosure.periodicPrefix",
+    "kind": "def",
+    "line": 4405
+  },
+  {
+    "name": "foldl_wordNext_snd_periodic",
+    "full_name": "CollatzGaussClosure.foldl_wordNext_snd_periodic",
+    "kind": "theorem",
+    "line": 4408
+  },
+  {
+    "name": "wordCorrection_append_periodic",
+    "full_name": "CollatzGaussClosure.wordCorrection_append_periodic",
+    "kind": "theorem",
+    "line": 4420
+  },
+  {
+    "name": "periodicBlockRepeat_nil",
+    "full_name": "CollatzGaussClosure.periodicBlockRepeat_nil",
+    "kind": "theorem",
+    "line": 4429
+  },
+  {
+    "name": "periodicBlockRepeat_succ",
+    "full_name": "CollatzGaussClosure.periodicBlockRepeat_succ",
+    "kind": "theorem",
+    "line": 4432
+  },
+  {
+    "name": "periodicBlockRepeat_length",
+    "full_name": "CollatzGaussClosure.periodicBlockRepeat_length",
+    "kind": "theorem",
+    "line": 4435
+  },
+  {
+    "name": "periodicBlockRepeat_count",
+    "full_name": "CollatzGaussClosure.periodicBlockRepeat_count",
+    "kind": "theorem",
+    "line": 4442
+  },
+  {
+    "name": "periodicBlockRepeat_correction_add",
+    "full_name": "CollatzGaussClosure.periodicBlockRepeat_correction_add",
+    "kind": "theorem",
+    "line": 4450
+  },
+  {
+    "name": "periodicBlockRepeat_append_residue_dvd",
+    "full_name": "CollatzGaussClosure.periodicBlockRepeat_append_residue_dvd",
+    "kind": "theorem",
+    "line": 4475
+  },
+  {
+    "name": "periodicPrefix_length",
+    "full_name": "CollatzGaussClosure.periodicPrefix_length",
+    "kind": "theorem",
+    "line": 4563
+  },
+  {
+    "name": "periodicPrefix_residue_dvd",
+    "full_name": "CollatzGaussClosure.periodicPrefix_residue_dvd",
+    "kind": "theorem",
+    "line": 4570
+  },
+  {
+    "name": "periodicPrefix_residue_eq_bound",
+    "full_name": "CollatzGaussClosure.periodicPrefix_residue_eq_bound",
+    "kind": "theorem",
+    "line": 4591
+  },
+  {
+    "name": "periodicPrefix_residue_add_eq",
+    "full_name": "CollatzGaussClosure.periodicPrefix_residue_add_eq",
+    "kind": "theorem",
+    "line": 4604
+  },
+  {
+    "name": "periodicPrefix_residue_eq_inj",
+    "full_name": "CollatzGaussClosure.periodicPrefix_residue_eq_inj",
+    "kind": "theorem",
+    "line": 4623
+  },
+  {
+    "name": "periodicPrefix_shell_escape",
+    "full_name": "CollatzGaussClosure.periodicPrefix_shell_escape",
+    "kind": "theorem",
+    "line": 4640
+  },
+  {
+    "name": "periodicPrefix_mem_own_shell",
+    "full_name": "CollatzGaussClosure.periodicPrefix_mem_own_shell",
+    "kind": "theorem",
+    "line": 4655
+  },
+  {
+    "name": "periodicPrefix_size",
+    "full_name": "CollatzGaussClosure.periodicPrefix_size",
+    "kind": "theorem",
+    "line": 4676
+  },
+  {
+    "name": "periodicBlockRepeat_isRebel",
+    "full_name": "CollatzGaussClosure.periodicBlockRepeat_isRebel",
+    "kind": "theorem",
+    "line": 4692
+  },
+  {
+    "name": "periodicPrefixData_TT",
+    "full_name": "CollatzGaussClosure.periodicPrefixData_TT",
+    "kind": "theorem",
+    "line": 4703
+  },
+  {
+    "name": "periodicPrefixData_TTF",
+    "full_name": "CollatzGaussClosure.periodicPrefixData_TTF",
+    "kind": "theorem",
+    "line": 4713
+  },
+  {
+    "name": "periodicPrefixData_TFT",
+    "full_name": "CollatzGaussClosure.periodicPrefixData_TFT",
+    "kind": "theorem",
+    "line": 4724
+  },
+  {
+    "name": "periodicPrefixData_FTT",
+    "full_name": "CollatzGaussClosure.periodicPrefixData_FTT",
+    "kind": "theorem",
+    "line": 4735
+  },
+  {
+    "name": "periodicPrefix_TT_residue_dvd",
+    "full_name": "CollatzGaussClosure.periodicPrefix_TT_residue_dvd",
+    "kind": "theorem",
+    "line": 4746
+  },
+  {
+    "name": "periodicPrefix_TTF_residue_dvd",
+    "full_name": "CollatzGaussClosure.periodicPrefix_TTF_residue_dvd",
+    "kind": "theorem",
+    "line": 4751
+  },
+  {
+    "name": "periodicPrefix_TFT_residue_dvd",
+    "full_name": "CollatzGaussClosure.periodicPrefix_TFT_residue_dvd",
+    "kind": "theorem",
+    "line": 4756
+  },
+  {
+    "name": "periodicPrefix_FTT_residue_dvd",
+    "full_name": "CollatzGaussClosure.periodicPrefix_FTT_residue_dvd",
+    "kind": "theorem",
+    "line": 4761
+  },
+  {
+    "name": "periodicPrefix_TT_add_one",
+    "full_name": "CollatzGaussClosure.periodicPrefix_TT_add_one",
+    "kind": "theorem",
+    "line": 4766
+  },
+  {
+    "name": "periodicPrefix_TTF_add_five",
+    "full_name": "CollatzGaussClosure.periodicPrefix_TTF_add_five",
+    "kind": "theorem",
+    "line": 4773
+  },
+  {
+    "name": "periodicPrefix_TFT_add_seven",
+    "full_name": "CollatzGaussClosure.periodicPrefix_TFT_add_seven",
+    "kind": "theorem",
+    "line": 4779
+  },
+  {
+    "name": "periodicPrefix_FTT_add_ten",
+    "full_name": "CollatzGaussClosure.periodicPrefix_FTT_add_ten",
+    "kind": "theorem",
+    "line": 4785
+  },
+  {
+    "name": "periodicPrefix_TT_shell_escape",
+    "full_name": "CollatzGaussClosure.periodicPrefix_TT_shell_escape",
+    "kind": "theorem",
+    "line": 4791
+  },
+  {
+    "name": "periodicPrefix_TTF_shell_escape",
+    "full_name": "CollatzGaussClosure.periodicPrefix_TTF_shell_escape",
+    "kind": "theorem",
+    "line": 4796
+  },
+  {
+    "name": "periodicPrefix_TFT_shell_escape",
+    "full_name": "CollatzGaussClosure.periodicPrefix_TFT_shell_escape",
+    "kind": "theorem",
+    "line": 4801
+  },
+  {
+    "name": "periodicPrefix_FTT_shell_escape",
+    "full_name": "CollatzGaussClosure.periodicPrefix_FTT_shell_escape",
+    "kind": "theorem",
+    "line": 4806
+  },
+  {
+    "name": "periodicPrefix_TT_size",
+    "full_name": "CollatzGaussClosure.periodicPrefix_TT_size",
+    "kind": "theorem",
+    "line": 4811
+  },
+  {
+    "name": "periodicPrefix_TTF_size",
+    "full_name": "CollatzGaussClosure.periodicPrefix_TTF_size",
+    "kind": "theorem",
+    "line": 4817
+  },
+  {
+    "name": "periodicPrefix_TFT_size",
+    "full_name": "CollatzGaussClosure.periodicPrefix_TFT_size",
+    "kind": "theorem",
+    "line": 4823
+  },
+  {
+    "name": "periodicPrefix_FTT_size",
+    "full_name": "CollatzGaussClosure.periodicPrefix_FTT_size",
+    "kind": "theorem",
+    "line": 4829
+  },
+  {
+    "name": "periodicBlockRepeat_TT_isRebel",
+    "full_name": "CollatzGaussClosure.periodicBlockRepeat_TT_isRebel",
+    "kind": "theorem",
+    "line": 4835
+  },
+  {
+    "name": "periodicBlockRepeat_TTF_isRebel",
+    "full_name": "CollatzGaussClosure.periodicBlockRepeat_TTF_isRebel",
+    "kind": "theorem",
+    "line": 4839
+  },
+  {
+    "name": "periodicBlockRepeat_TFT_isRebel",
+    "full_name": "CollatzGaussClosure.periodicBlockRepeat_TFT_isRebel",
+    "kind": "theorem",
+    "line": 4843
+  },
+  {
+    "name": "periodicBlockRepeat_FTT_isRebel",
+    "full_name": "CollatzGaussClosure.periodicBlockRepeat_FTT_isRebel",
+    "kind": "theorem",
+    "line": 4847
+  },
+  {
+    "name": "periodic_residue_eq_of_add_eq",
+    "full_name": "CollatzGaussClosure.periodic_residue_eq_of_add_eq",
+    "kind": "theorem",
+    "line": 4852
+  },
+  {
+    "name": "audit_periodic_TTF_k0",
+    "full_name": "CollatzGaussClosure.audit_periodic_TTF_k0",
+    "kind": "theorem",
+    "line": 4856
+  },
+  {
+    "name": "audit_periodic_TTF_k1",
+    "full_name": "CollatzGaussClosure.audit_periodic_TTF_k1",
+    "kind": "theorem",
+    "line": 4864
+  },
+  {
+    "name": "audit_periodic_TTF_k2",
+    "full_name": "CollatzGaussClosure.audit_periodic_TTF_k2",
+    "kind": "theorem",
+    "line": 4872
+  },
+  {
+    "name": "audit_periodic_TFT_k0",
+    "full_name": "CollatzGaussClosure.audit_periodic_TFT_k0",
+    "kind": "theorem",
+    "line": 4880
+  },
+  {
+    "name": "audit_periodic_TFT_k1",
+    "full_name": "CollatzGaussClosure.audit_periodic_TFT_k1",
+    "kind": "theorem",
+    "line": 4888
+  },
+  {
+    "name": "audit_periodic_TFT_k2",
+    "full_name": "CollatzGaussClosure.audit_periodic_TFT_k2",
+    "kind": "theorem",
+    "line": 4896
+  },
+  {
+    "name": "audit_periodic_FTT_k0",
+    "full_name": "CollatzGaussClosure.audit_periodic_FTT_k0",
+    "kind": "theorem",
+    "line": 4904
+  },
+  {
+    "name": "audit_periodic_FTT_k1",
+    "full_name": "CollatzGaussClosure.audit_periodic_FTT_k1",
+    "kind": "theorem",
+    "line": 4912
+  },
+  {
+    "name": "audit_periodic_FTT_k2",
+    "full_name": "CollatzGaussClosure.audit_periodic_FTT_k2",
+    "kind": "theorem",
+    "line": 4920
+  },
+  {
+    "name": "audit_periodic_FTT_k3",
+    "full_name": "CollatzGaussClosure.audit_periodic_FTT_k3",
+    "kind": "theorem",
+    "line": 4928
+  },
+  {
+    "name": "audit_periodic_TT_residues_through_12",
+    "full_name": "CollatzGaussClosure.audit_periodic_TT_residues_through_12",
+    "kind": "theorem",
+    "line": 4936
+  },
+  {
+    "name": "audit_periodic_TTF_residues_through_12",
+    "full_name": "CollatzGaussClosure.audit_periodic_TTF_residues_through_12",
+    "kind": "theorem",
+    "line": 4984
+  },
+  {
+    "name": "audit_periodic_TFT_residues_through_12",
+    "full_name": "CollatzGaussClosure.audit_periodic_TFT_residues_through_12",
+    "kind": "theorem",
+    "line": 5029
+  },
+  {
+    "name": "audit_periodic_FTT_residues_through_12",
+    "full_name": "CollatzGaussClosure.audit_periodic_FTT_residues_through_12",
+    "kind": "theorem",
+    "line": 5074
+  },
+  {
+    "name": "audit_periodic_TTF_exact_formula_k2_false",
+    "full_name": "CollatzGaussClosure.audit_periodic_TTF_exact_formula_k2_false",
+    "kind": "theorem",
+    "line": 5118
+  },
+  {
+    "name": "audit_periodic_TFT_exact_formula_k2_false",
+    "full_name": "CollatzGaussClosure.audit_periodic_TFT_exact_formula_k2_false",
+    "kind": "theorem",
+    "line": 5123
+  },
+  {
+    "name": "audit_periodic_FTT_exact_formula_k3_false",
+    "full_name": "CollatzGaussClosure.audit_periodic_FTT_exact_formula_k3_false",
+    "kind": "theorem",
+    "line": 5128
+  },
+  {
+    "name": "audit_periodic_TTF_size_k3_is_two",
+    "full_name": "CollatzGaussClosure.audit_periodic_TTF_size_k3_is_two",
+    "kind": "theorem",
+    "line": 5133
+  },
+  {
+    "name": "audit_periodic_TFT_size_k3_is_one",
+    "full_name": "CollatzGaussClosure.audit_periodic_TFT_size_k3_is_one",
+    "kind": "theorem",
+    "line": 5141
+  },
+  {
+    "name": "audit_periodic_FTT_size_k4_is_three",
+    "full_name": "CollatzGaussClosure.audit_periodic_FTT_size_k4_is_three",
+    "kind": "theorem",
+    "line": 5149
+  },
+  {
+    "name": "audit_periodic_TT_shell_at_length_eq_L",
+    "full_name": "CollatzGaussClosure.audit_periodic_TT_shell_at_length_eq_L",
+    "kind": "theorem",
+    "line": 5157
+  },
+  {
+    "name": "audit_periodic_TFT_prefix_k2_not_rebel",
+    "full_name": "CollatzGaussClosure.audit_periodic_TFT_prefix_k2_not_rebel",
+    "kind": "theorem",
+    "line": 5165
+  },
+  {
+    "name": "audit_periodic_FTT_prefix_k1_not_rebel",
+    "full_name": "CollatzGaussClosure.audit_periodic_FTT_prefix_k1_not_rebel",
+    "kind": "theorem",
+    "line": 5168
+  },
+  {
+    "name": "audit_periodic_FTT_prefix_k2_not_rebel",
+    "full_name": "CollatzGaussClosure.audit_periodic_FTT_prefix_k2_not_rebel",
+    "kind": "theorem",
+    "line": 5171
+  },
+  {
+    "name": "audit_general_prefix_coherence_counterexample_m8",
+    "full_name": "CollatzGaussClosure.audit_general_prefix_coherence_counterexample_m8",
+    "kind": "theorem",
+    "line": 5184
+  },
+  {
+    "name": "audit_uncano_nical_N_counterexample_m8",
+    "full_name": "CollatzGaussClosure.audit_uncano_nical_N_counterexample_m8",
+    "kind": "theorem",
+    "line": 5193
+  },
+  {
+    "name": "audit_suffix_route_prefix_not_stationary_m8",
+    "full_name": "CollatzGaussClosure.audit_suffix_route_prefix_not_stationary_m8",
+    "kind": "theorem",
+    "line": 5199
+  },
+  {
+    "name": "audit_suffix_sharp_cutoff_m8",
+    "full_name": "CollatzGaussClosure.audit_suffix_sharp_cutoff_m8",
+    "kind": "theorem",
+    "line": 5209
+  },
+  {
+    "name": "audit_periodic_TFT_prefix_not_rebel_m8",
+    "full_name": "CollatzGaussClosure.audit_periodic_TFT_prefix_not_rebel_m8",
+    "kind": "theorem",
+    "line": 5232
+  },
+  {
+    "name": "audit_periodic_FTT_prefixes_not_rebel_m8",
+    "full_name": "CollatzGaussClosure.audit_periodic_FTT_prefixes_not_rebel_m8",
+    "kind": "theorem",
+    "line": 5237
+  },
+  {
+    "name": "audit_periodic_TTF_blocks_through_twelve_m8",
+    "full_name": "CollatzGaussClosure.audit_periodic_TTF_blocks_through_twelve_m8",
+    "kind": "theorem",
+    "line": 5242
+  },
+  {
+    "name": "audit_periodic_TFT_blocks_through_twelve_m8",
+    "full_name": "CollatzGaussClosure.audit_periodic_TFT_blocks_through_twelve_m8",
+    "kind": "theorem",
+    "line": 5275
+  },
+  {
+    "name": "audit_periodic_FTT_blocks_through_twelve_m8",
+    "full_name": "CollatzGaussClosure.audit_periodic_FTT_blocks_through_twelve_m8",
+    "kind": "theorem",
+    "line": 5308
+  },
+  {
+    "name": "cycleOdds_add",
+    "full_name": "CollatzGaussClosure.cycleOdds_add",
+    "kind": "theorem",
+    "line": 5349
+  },
+  {
+    "name": "acceleratedOrbit_one_two_mul",
+    "full_name": "CollatzGaussClosure.acceleratedOrbit_one_two_mul",
+    "kind": "theorem",
+    "line": 5358
+  },
+  {
+    "name": "acceleratedOrbit_one_two_mul_add_one",
+    "full_name": "CollatzGaussClosure.acceleratedOrbit_one_two_mul_add_one",
+    "kind": "theorem",
+    "line": 5366
+  },
+  {
+    "name": "cycleOdds_one_two_mul",
+    "full_name": "CollatzGaussClosure.cycleOdds_one_two_mul",
+    "kind": "theorem",
+    "line": 5370
+  },
+  {
+    "name": "cycleOdds_one_two_mul_add_one",
+    "full_name": "CollatzGaussClosure.cycleOdds_one_two_mul_add_one",
+    "kind": "theorem",
+    "line": 5379
+  },
+  {
+    "name": "cycleOdds_one_le_div_add_one",
+    "full_name": "CollatzGaussClosure.cycleOdds_one_le_div_add_one",
+    "kind": "theorem",
+    "line": 5383
+  },
+  {
+    "name": "three_pow_151_add_lt_two_pow_two_mul",
+    "full_name": "CollatzGaussClosure.three_pow_151_add_lt_two_pow_two_mul",
+    "kind": "theorem",
+    "line": 5398
+  },
+  {
+    "name": "nonrebel_growth_of_reachesOneWithin_150",
+    "full_name": "CollatzGaussClosure.nonrebel_growth_of_reachesOneWithin_150",
+    "kind": "theorem",
+    "line": 5418
+  },
+  {
+    "name": "rebel_growth_contradiction",
+    "full_name": "CollatzGaussClosure.rebel_growth_contradiction",
+    "kind": "theorem",
+    "line": 5441
+  },
+  {
+    "name": "FiniteSupportNonTrappingDynamic",
+    "full_name": "CollatzGaussClosure.FiniteSupportNonTrappingDynamic",
+    "kind": "abbrev",
+    "line": 5454
+  },
+  {
+    "name": "finiteSupportNonTrappingDynamic_of_nonTrapping",
+    "full_name": "CollatzGaussClosure.finiteSupportNonTrappingDynamic_of_nonTrapping",
+    "kind": "theorem",
+    "line": 5460
+  },
+  {
+    "name": "finiteSupportNonTrapping_of_dynamic",
+    "full_name": "CollatzGaussClosure.finiteSupportNonTrapping_of_dynamic",
+    "kind": "theorem",
+    "line": 5480
+  },
+  {
+    "name": "finiteSupportNonTrapping_iff_dynamic",
+    "full_name": "CollatzGaussClosure.finiteSupportNonTrapping_iff_dynamic",
+    "kind": "theorem",
+    "line": 5512
+  },
+  {
+    "name": "collatz_master_theorem_25_of_dynamic",
+    "full_name": "CollatzGaussClosure.collatz_master_theorem_25_of_dynamic",
+    "kind": "theorem",
+    "line": 5520
+  },
+  {
+    "name": "no_minimalCounterexample_25_of_dynamic",
+    "full_name": "CollatzGaussClosure.no_minimalCounterexample_25_of_dynamic",
+    "kind": "theorem",
+    "line": 5528
+  },
+  {
+    "name": "uniform_suffix_all_true_escape",
+    "full_name": "CollatzGaussClosure.uniform_suffix_all_true_escape",
+    "kind": "theorem",
+    "line": 5541
+  },
+  {
+    "name": "periodic_rebel_word_escape_p2_p3",
+    "full_name": "CollatzGaussClosure.periodic_rebel_word_escape_p2_p3",
+    "kind": "theorem",
+    "line": 5549
+  },
+  {
+    "name": "finiteSupportNonTrapping_iff_no_rebel_orbit",
+    "full_name": "CollatzGaussClosure.finiteSupportNonTrapping_iff_no_rebel_orbit",
+    "kind": "theorem",
+    "line": 5566
+  },
+  {
+    "name": "collatz_master_theorem_25",
+    "full_name": "CollatzGaussClosure.collatz_master_theorem_25",
+    "kind": "theorem",
+    "line": 5582
+  },
+  {
+    "name": "no_minimalCounterexample_25",
+    "full_name": "CollatzGaussClosure.no_minimalCounterexample_25",
+    "kind": "theorem",
+    "line": 5589
+  }
+]

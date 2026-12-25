@@ -1,0 +1,20 @@
+# Lake build artefacts
+.lake/
+*.olean
+*.trace
+
+# Scratch, swarm and Python local artefacts
+.scratch/
+.ultramath/
+__pycache__/
+
+# Local agent, TeX and discarded-file artefacts
+.skill/
+.tex/
+.trash/
+
+# Logs are release evidence only under checks/; keep the two root audit logs.
+*.log
+!**/checks/**
+!/certificate_audit.coordinator.log
+!/independent-checks.log

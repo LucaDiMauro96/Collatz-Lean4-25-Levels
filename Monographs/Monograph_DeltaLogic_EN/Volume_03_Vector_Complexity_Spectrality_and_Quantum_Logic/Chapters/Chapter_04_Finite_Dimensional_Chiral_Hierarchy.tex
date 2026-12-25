@@ -1,0 +1,1820 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CAPITOLO 4 — La gerarchia chirale finito-dimensionale: 3×3, 4×4, n×n
+% ============================================================
+\chapter{The Finite-Dimensional Chiral Hierarchy: \texorpdfstring{$3\times 3$}{3x3}, \texorpdfstring{$4\times 4$}{4x4} and \texorpdfstring{$n\times n$}{nxn}}
+\label{ch:gerarchia-chirale}
+
+\begin{intuizione}[From the qubit to the qutrit, and beyond]
+Chapter~3 built two-level chirality: $\chi_{\mathrm{CL}} = -\sigma_Y \in M_2(\mathbb{C})$, with $\chi_{\mathrm{CL}}^2 = I$, a projector $P_{CH} = \frac12(I + \chi_{\mathrm{CL}})$ and a Hamiltonian $H(s) = (-\varepsilon s)\chi_{\mathrm{CL}}$ that opens a gap of $2\varepsilon$. This chapter asks what happens when the levels become three, then four, then $n$. The answer of the Lean~4 project is a \emph{hierarchy}: the Pauli matrices give way to the Gell-Mann matrices $\lambda_1, \lambda_2, \lambda_3$ (the same $\sigma_X, \sigma_Y, \sigma_Z$ embedded in the active block $(0,1)$, with the channel $\lvert 2\rangle$ frozen), vector complexity passes from two to three to four to $k+1$ components, and the identity $\chi_{\mathrm{CL}}^2 = I$ generalises to $\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n}$: the square of chirality is no longer the identity, but the projector onto the active sector. It is precisely this ``residue'' $P_{\mathrm{comp},n}$ --- the complementary projector --- that makes the theory uniform in every dimension.
+\end{intuizione}
+
+\noindent
+Volume~II built the internal transitive models and the forcing names; Chapter~3 of this volume translated the order of extensions into a chiral orientation $s \in \{+1,-1\}$ encoded by a $2\times 2$ matrix. The present chapter takes the natural step: it brings the construction to three levels (the \emph{logical qutrit}), then to four, then to $n$, with an eye on two questions. The first is structural: what does the vector complexity of Volume~I become when the ordered channels are three or more? The second is algebraic: how do the Pauli matrices extend, and what becomes of their square, when the space has dimension $n > 2$?
+
+The answer is contained in the module \leanfile{DeltaLog/ImproveModel.lean}, which takes up the concrete model \leanid{SetModel} of \leanfile{DeltaLog/DeltaLogicBase.lean} --- with its two cardinal fields \leanid{aleph1} and \leanid{continuum}, the extension $M \hookrightarrow_{\mathrm{e}} N$ defined by $M.\mathrm{continuum} \le N.\mathrm{continuum}$, the hypothesis \leanid{CH_set} and the canonical complexity \leanid{Ccanon_set}. On this background the chapter answers five questions.
+\begin{enumerate}
+  \item How does vector complexity extend to three ordered channels $(A,B,C)$, and what does the axiom \leanid{VectorAIR3} forbid (\S\ref{sec:cap4-air3})?
+  \item Which relations do the Gell-Mann matrices of the module satisfy, and how is the $3\times 3$ chirality built from them (\S\ref{sec:cap4-gellmann})?
+  \item What is the spectrum of the $3\times 3$ sector, which state is the ground state, and what does the bridge to the continuum hypothesis say (\S\ref{sec:cap4-spettro3})?
+  \item How does the four-dimensional sector work, with its four-component complexity and its secondary block (\S\ref{sec:cap4-4x4})?
+  \item How is everything made uniform in the $n\times n$ case, with the complementary projector $P_{\mathrm{comp},n}$ and the chiral square (\S\ref{sec:cap4-nxn})?
+\end{enumerate}
+
+\noindent
+The chapter is the fourth of Volume~III. It uses the module \leanfile{DeltaLog/ImproveModel.lean}: the namespaces \leanid{SetModelQuantumN3} (for the $3\times 3$ sector), \leanid{SetModelQuantumN4} (for the $4\times 4$ sector), \leanid{SetModelQuantumN} (for the general case), \leanid{SetModelQuantumAlignment4} (for the coherence between $4\times 4$ and the $n\times n$ case) and \leanid{SetModelFiniteQuantumInterface} (for the interface of states and observables). Two bridge namespaces with trajectories, \leanidb{SetModelTrajectoryBridge} and \leanidb{SetModelQuantumTrajectoryBridge}, also belong to the public section of the module and are exported. The typographic conventions are those of the preceding chapters.
+
+\medskip
+\noindent\textbf{Remark (The concrete model).}\label{oss:cap4-setmodel}
+Unlike Chapter~3, where the extension relation \leanid{IsExt} was an arbitrary field of the structure \leanid{VectorAIR}, here the framework is concrete. The type \leanid{SetModel} has only two cardinal fields, $\mathrm{aleph1}$ and $\mathrm{continuum}$, linked by $\mathrm{aleph1} = \aleph_1$ and $\mathrm{aleph1} \le \mathrm{continuum}$; the extension $M \hookrightarrow_{\mathrm{e}} N$ means $M.\mathrm{continuum} \le N.\mathrm{continuum}$, the addition of reals \leanid{AddsReal} means strict inequality, and the continuum hypothesis \leanid{CH_set} means $\mathrm{continuum} = \mathrm{aleph1}$. It is the model of Volume~I at the simplest level: a universe described by two cardinals.
+
+% ------------------------------------------------------------
+\section{Three ordered channels and the impossibility of Types B and C}
+\label{sec:cap4-air3}
+
+\subsection{Lexicographic order on triples of ordinals}
+
+Chapter~3 compared pairs of ordinals: the first component has priority over the second. The same idea extends to a triple: one compares the first component; on a tie, the second; on a tie of both, the third. In Lean the definition is a disjunction of three cases.
+
+\begin{definizione}[Lexicographic order on triples of ordinals]
+\label{def:cap4-lexlt3}
+For $p, q : \mathrm{Ordinal} \times \mathrm{Ordinal} \times \mathrm{Ordinal}$ one sets
+\[
+  \begin{aligned}
+    \mathrm{LexLt3}\ p\ q \;:=\;& p.1 < q.1\\
+    &\vee\; \bigl(p.1 = q.1 \wedge p.2.1 < q.2.1\bigr)\\
+    &\vee\; \bigl(p.1 = q.1 \wedge p.2.1 = q.2.1 \wedge p.2.2 < q.2.2\bigr).
+  \end{aligned}
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{LexLt3}]
+\label{lean:lexlt3}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+def LexLt3 (p q : Ordinal.{u} × Ordinal.{u} × Ordinal.{u}) : Prop :=
+  p.1 < q.1 ∨
+  (p.1 = q.1 ∧ p.2.1 < q.2.1) ∨
+  (p.1 = q.1 ∧ p.2.1 = q.2.1 ∧ p.2.2 < q.2.2)
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+The definition takes up, with one more case, that of \leanid{LexLt} of Chapter~3. As there, the order is a well-order on the finite product of ordinals: there are no infinite descending chains. It is this property that will make steps of decreasing complexity impossible.
+
+\begin{definizione}[Three-component vector complexity]
+\label{def:cap4-vectorcomplexity3}
+A \leanid{VectorComplexity3} is a structure with three functions
+\[
+  c_A, c_B, c_C : \mathrm{SetModel} \to \mathrm{Ordinal},
+\]
+and its vector value is
+\[
+  \mathrm{vecVal3}\ V\ M := (V.c_A\ M,\ V.c_B\ M,\ V.c_C\ M).
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{VectorComplexity3} and \leanid{vecVal3}]
+\label{lean:vectorcomplexity3}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+structure VectorComplexity3 : Type (u + 1) where
+  cA : SetModel.{u} → Ordinal.{u}
+  cB : SetModel.{u} → Ordinal.{u}
+  cC : SetModel.{u} → Ordinal.{u}
+
+def vecVal3 (V : VectorComplexity3.{u}) (M : SetModel.{u}) :
+    Ordinal.{u} × Ordinal.{u} × Ordinal.{u} :=
+  (V.cA M, V.cB M, V.cC M)
+\end{lstlisting}
+The structure is indexed on \leanid{SetModel.\{u\}} and not on an arbitrary type: it is the concrete specialisation of Chapter~3. The three components are the three ordered ``channels'' of the intuition: $c_A$ for the Cohen direction, $c_B$ for the Lévy one, $c_C$ for a third channel.
+\end{leanboxlong}
+
+\begin{definizione}[Three-component vector axiom]
+\label{def:cap4-vectorair3}
+A structure \leanid{VectorAIR3} consists of a complexity \leanid{VectorComplexity3} and of the lexicographic non-decrease condition along extensions:
+\[
+  \forall\, M, N,\quad M \hookrightarrow_{\mathrm{e}} N \;\Longrightarrow\; \neg\,\mathrm{LexLt3}\ (\mathrm{vecVal3}\ V\ N)\ (\mathrm{vecVal3}\ V\ M).
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{VectorAIR3}]
+\label{lean:vectorair3}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+structure VectorAIR3 : Type (u + 1) where
+  V : VectorComplexity3.{u}
+  no_lex_decrease : ∀ {M N : SetModel.{u}}, M ↪ₑ N → ¬ LexLt3 (vecVal3 V N) (vecVal3 V M)
+\end{lstlisting}
+The field \leanid{no_lex_decrease} is an assumption, not a theorem: it says that no extension $M \hookrightarrow_{\mathrm{e}} N$ can decrease the complexity vector in the lexicographic order. As in Chapter~3, the axiom does not prevent the vector from staying unchanged: it forbids only regression.
+\end{leanboxlong}
+
+\subsection{Steps of Type B and Type C}
+
+With three components there are two ways of ``descending while staying in the same first component'': decreasing the second while leaving the third unchanged, or decreasing the third while leaving the first two unchanged.
+
+\begin{definizione}[Steps of Type B and Type C]
+\label{def:cap4-typesteps3}
+For a three-component vector complexity $V$ and two models $M, M'$:
+\[
+  \begin{aligned}
+    \mathrm{IsTypeBStep3}\ V\ M\ M' \;:=\;& V.c_A\ M' = V.c_A\ M \;\wedge\; V.c_B\ M' < V.c_B\ M\\
+    &\;\wedge\; V.c_C\ M' = V.c_C\ M,\\
+    \mathrm{IsTypeCStep3}\ V\ M\ M' \;:=\;& V.c_A\ M' = V.c_A\ M \;\wedge\; V.c_B\ M' = V.c_B\ M\\
+    &\;\wedge\; V.c_C\ M' < V.c_C\ M.
+  \end{aligned}
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{IsTypeBStep3} and \leanid{IsTypeCStep3}]
+\label{lean:typesteps3}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+def IsTypeBStep3 (V : VectorComplexity3.{u}) (M M_B : SetModel.{u}) : Prop :=
+  V.cA M_B = V.cA M ∧ V.cB M_B < V.cB M ∧ V.cC M_B = V.cC M
+
+def IsTypeCStep3 (V : VectorComplexity3.{u}) (M M_C : SetModel.{u}) : Prop :=
+  V.cA M_C = V.cA M ∧ V.cB M_C = V.cB M ∧ V.cC M_C < V.cC M
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+A step of Type~B is a decrease of the second component with the first component fixed; a step of Type~C is a decrease of the third with the first two components fixed. Both are lexicographic decreases.
+
+\begin{lemma}[A step of Type B is a lexicographic decrease]
+\label{lem:cap4-typeB-lex}
+For every $V$, $M$, $M_B$: if $\mathrm{IsTypeBStep3}\ V\ M\ M_B$, then
+\[
+  \mathrm{LexLt3}\ (\mathrm{vecVal3}\ V\ M_B)\ (\mathrm{vecVal3}\ V\ M).
+\]
+In Lean: \leanid{lexLt3_of_typeB}.
+\end{lemma}
+
+\begin{proof}
+The definition of $\mathrm{IsTypeBStep3}$ gives $V.c_A\ M_B = V.c_A\ M$ and $V.c_B\ M_B < V.c_B\ M$: it is the second disjunct of $\mathrm{LexLt3}$.
+\end{proof}
+
+\begin{lemma}[A step of Type C is a lexicographic decrease]
+\label{lem:cap4-typeC-lex}
+For every $V$, $M$, $M_C$: if $\mathrm{IsTypeCStep3}\ V\ M\ M_C$, then
+\[
+  \mathrm{LexLt3}\ (\mathrm{vecVal3}\ V\ M_C)\ (\mathrm{vecVal3}\ V\ M).
+\]
+In Lean: \leanid{lexLt3_of_typeC}.
+\end{lemma}
+
+\begin{proof}
+The definition of $\mathrm{IsTypeCStep3}$ gives $V.c_A\ M_C = V.c_A\ M$, $V.c_B\ M_C = V.c_B\ M$ and $V.c_C\ M_C < V.c_C\ M$: it is the third disjunct of $\mathrm{LexLt3}$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{lexLt3_of_typeB} and \leanid{lexLt3_of_typeC}]
+\label{lean:lexlt3-step}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+lemma lexLt3_of_typeB (V : VectorComplexity3.{u}) {M M_B : SetModel.{u}}
+    (hB : IsTypeBStep3 V M M_B) :
+    LexLt3 (vecVal3 V M_B) (vecVal3 V M) := by
+  unfold LexLt3 vecVal3
+  exact Or.inr (Or.inl ⟨hB.1, hB.2.1⟩)
+
+lemma lexLt3_of_typeC (V : VectorComplexity3.{u}) {M M_C : SetModel.{u}}
+    (hC : IsTypeCStep3 V M M_C) :
+    LexLt3 (vecVal3 V M_C) (vecVal3 V M) := by
+  unfold LexLt3 vecVal3
+  exact Or.inr (Or.inr ⟨hC.1, hC.2.1, hC.2.2⟩)
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{teorema}[Impossibility of Type B and Type C steps]
+\label{thm:cap4-typeBC-impossible}
+Let $A : \leanid{VectorAIR3}$. For every triple of models $M, M_B, M_C$: if $M \hookrightarrow_{\mathrm{e}} M_B$ and $\mathrm{IsTypeBStep3}\ A.V\ M\ M_B$, and if $M \hookrightarrow_{\mathrm{e}} M_C$ and $\mathrm{IsTypeCStep3}\ A.V\ M\ M_C$, then
+\[
+  \mathrm{False} \wedge \mathrm{False}.
+\]
+In Lean: \leanid{typeB_and_typeC_impossible_under_air3}.
+\end{teorema}
+
+\begin{proof}
+Lemma~\ref{lem:cap4-typeB-lex} applied to the Type~B step gives $\mathrm{LexLt3}\ (\mathrm{vecVal3}\ A.V\ M_B)\allowbreak\ (\mathrm{vecVal3}\ A.V\ M)$, which contradicts the field \leanid{no_lex_decrease} of $A$ applied to $M \hookrightarrow_{\mathrm{e}} M_B$. Similarly, Lemma~\ref{lem:cap4-typeC-lex} gives the contradiction for the Type~C step. The conclusion is the conjunction of the two contradictions.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{typeB_and_typeC_impossible_under_air3}]
+\label{lean:typeBC-impossible}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+theorem typeB_and_typeC_impossible_under_air3 (A : VectorAIR3.{u})
+    {M M_B M_C : SetModel.{u}}
+    (hExtB : M ↪ₑ M_B) (hB : IsTypeBStep3 A.V M M_B)
+    (hExtC : M ↪ₑ M_C) (hC : IsTypeCStep3 A.V M M_C) :
+    False ∧ False :=
+  ⟨A.no_lex_decrease hExtB (lexLt3_of_typeB A.V hB),
+   A.no_lex_decrease hExtC (lexLt3_of_typeC A.V hC)⟩
+\end{lstlisting}
+\end{leanboxlong}
+
+\medskip
+\noindent\textbf{Remark (What changes with respect to Chapter 3).}\label{oss:cap4-air3-confronto}
+Two differences deserve to be mentioned. The first is that the extension relation is no longer an arbitrary field \leanid{IsExt}: here it is the concrete \leanid{Ext} of \leanid{SetModelAdmissible}, that is $M.\mathrm{continuum} \le N.\mathrm{continuum}$. The second is that the structure \leanid{VectorAIR3} is not an instance of the abstract \leanid{VectorComplexity} of Chapter~3: it is a structure of its own, indexed on \leanid{SetModel} with three ordinal components. No theorem of the module connects the two formulations: a reader who wishes to pass from one to the other must build the bridge by hand.
+
+% ------------------------------------------------------------
+\section{The \texorpdfstring{$3\times 3$}{3x3} Gell-Mann algebra}
+\label{sec:cap4-gellmann}
+
+\begin{intuizione}[The logical qutrit]
+A two-level system has the Pauli matrices as observables: $\sigma_X, \sigma_Y, \sigma_Z$, with $\sigma_X \sigma_Z = -\sigma_Z \sigma_X$ and $\sigma_Y = i\,\sigma_X\sigma_Z$. For a three-level system the most economical generalisation is not to write arbitrary $3\times 3$ matrices: it is to embed the Pauli matrices in the active block $(0,1)$ and to place beside them a third channel $\lvert 2\rangle$, on which the matrices act as zero. Thus arise the Gell-Mann matrices $\lambda_1, \lambda_2, \lambda_3$ of the module: the first three standard matrices, which coincide with $\sigma_X, \sigma_Y, \sigma_Z$ on the active face and vanish on the rest. The projector \leanid{projChannel3} $= \lvert 2\rangle\langle 2\rvert$ completes the picture: the third channel is frozen, and chirality acts only on the active block.
+\end{intuizione}
+
+\subsection{The Gell-Mann matrices}
+
+\begin{definizione}[Gell-Mann matrices and channel projector]
+\label{def:cap4-gellmann}
+One sets, in $M_3 := M_3(\mathbb{C})$,
+\[
+  \lambda_1 = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \qquad
+  \lambda_2 = \begin{pmatrix} 0 & -i & 0 \\ i & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \qquad
+  \lambda_3 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix},
+\]
+and one defines the channel projector
+\[
+  P_2 := \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+\]
+The two forcing operations are represented by
+\[
+  U_C^{(3)} := \lambda_1, \qquad U_L^{(3)} := \lambda_3.
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{gellMann1}, \leanid{gellMann2}, \leanid{gellMann3}, \leanid{projChannel3}, \leanid{U_C3}, \leanid{U_L3}]
+\label{lean:gellmann}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+abbrev M3 := Matrix (Fin 3) (Fin 3) ℂ
+
+def gellMann1 : M3 :=
+  Matrix.of fun i j =>
+    if i = 0 ∧ j = 1 then 1
+    else if i = 1 ∧ j = 0 then 1
+    else 0
+
+def gellMann2 : M3 :=
+  Matrix.of fun i j =>
+    if i = 0 ∧ j = 1 then -Complex.I
+    else if i = 1 ∧ j = 0 then Complex.I
+    else 0
+
+def gellMann3 : M3 :=
+  Matrix.of fun i j =>
+    if i = 0 ∧ j = 0 then 1
+    else if i = 1 ∧ j = 1 then -1
+    else 0
+
+def projChannel3 : M3 :=
+  Matrix.of fun i j =>
+    if i = 2 ∧ j = 2 then 1 else 0
+
+def U_C3 : M3 := gellMann1
+def U_L3 : M3 := gellMann3
+\end{lstlisting}
+The matrices are given entrywise with \leanid{Matrix.of}. The first three standard Gell-Mann matrices are exactly these; the other five ($\lambda_4, \dots, \lambda_8$), which involve the third channel, are not defined in the module.
+\end{leanboxlong}
+
+\subsection{Anticommutation and vanishing of the third channel}
+
+The first algebraic fact is that $\lambda_1$ and $\lambda_3$ anticommute, like their $2\times 2$ counterparts: the active block replicates the behaviour of $\sigma_X$ and $\sigma_Z$, and the third channel is invisible because all three factors vanish on it.
+
+\begin{proposizione}[Anticommutation of $\lambda_1$ and $\lambda_3$]
+\label{prop:cap4-anticomm3}
+One has
+\[
+  \lambda_1 \lambda_3 = - (\lambda_3 \lambda_1).
+\]
+In particular $U_C^{(3)} U_L^{(3)} = - U_L^{(3)} U_C^{(3)}$.
+In Lean: \leanid{gellMann1_mul_gellMann3_eq_neg}.
+\end{proposizione}
+
+\begin{proof}
+A componentwise computation: the products are
+\[
+  \lambda_1\lambda_3 = \begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix},
+  \qquad
+  \lambda_3\lambda_1 = \begin{pmatrix} 0 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix},
+\]
+and the second is the opposite of the first. The third row and the third column are zero in both products.
+\end{proof}
+
+\begin{leanbox}[\leanid{gellMann1_mul_gellMann3_eq_neg}]
+\label{lean:anticomm3}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+lemma gellMann1_mul_gellMann3_eq_neg :
+    gellMann1 * gellMann3 = - (gellMann3 * gellMann1) := by
+  ext i j
+  simp [gellMann1, gellMann3, Matrix.mul_apply]
+  fin_cases i <;> fin_cases j <;> norm_num
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+The second fact is that the channel projector annihilates both generators: the third channel does not participate in the active algebra.
+
+\begin{proposizione}[The complement is annihilated by the generators]
+\label{prop:cap4-projchannel-annihilates}
+One has
+\[
+  P_2\, U_C^{(3)} = 0, \qquad P_2\, U_L^{(3)} = 0.
+\]
+In Lean: \leanid{projChannel3_annihilates_generators}.
+\end{proposizione}
+
+\begin{proof}
+$P_2$ has its only non-zero entry in $(2,2)$; the generators have non-zero entries only in $(0,1)$ and $(1,0)$. In the product every summand of the matrix sum contains a factor $P_2$ with column $k$: it is non-zero only if $k = 2$, but then the other factor has zero $(2,j)$ entry. Hence all products are zero.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{projChannel3_annihilates_generators}]
+\label{lean:projchannel3}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+lemma projChannel3_annihilates_generators :
+    projChannel3 * U_C3 = 0 ∧ projChannel3 * U_L3 = 0 := by
+  constructor
+  · ext i j
+    simp [projChannel3, U_C3, gellMann1, Matrix.mul_apply]
+    fin_cases i <;> fin_cases j <;> norm_num <;> simp
+  · ext i j
+    simp [projChannel3, U_L3, gellMann3, Matrix.mul_apply]
+    fin_cases i <;> fin_cases j <;> norm_num <;> simp
+\end{lstlisting}
+\end{leanboxlong}
+
+\subsection{The \texorpdfstring{$3\times 3$}{3x3} chirality operator}
+
+As in the $2\times 2$ case, chirality is the normalised commutator of the two generators.
+
+\begin{definizione}[The $3\times 3$ chirality operator]
+\label{def:cap4-chi3}
+One sets
+\[
+  \chi_{\mathrm{CL},3} := \frac{1}{2i}\,\bigl(U_C^{(3)} U_L^{(3)} - U_L^{(3)} U_C^{(3)}\bigr) = \frac{1}{2i}\,[U_C^{(3)}, U_L^{(3)}].
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{chiCL3}]
+\label{lean:chi3}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+noncomputable def chiCL3 : M3 :=
+  ((1 : ℂ) / (2 * Complex.I)) • (U_C3 * U_L3 - U_L3 * U_C3)
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[The $3\times 3$ chirality coincides with $-\lambda_2$]
+\label{thm:cap4-chi3-gellmann}
+One has
+\[
+  \chi_{\mathrm{CL},3} = -\lambda_2.
+\]
+In Lean: \leanid{chiCL3_eq_neg_gellMann2}.
+\end{teorema}
+
+\begin{proof}
+By anticommutation, $U_C^{(3)}U_L^{(3)} - U_L^{(3)}U_C^{(3)} = 2\,\lambda_1\lambda_3 = 2\begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$. Multiplying by $1/(2i)$ one obtains $\frac{1}{i}\begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} = -i\begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & i & 0 \\ -i & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} = -\lambda_2$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{chiCL3_eq_neg_gellMann2}]
+\label{lean:chi3-gellmann}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+theorem chiCL3_eq_neg_gellMann2 :
+    chiCL3 = - gellMann2 := by
+  have hI2 : Complex.I * Complex.I = -1 := Complex.I_mul_I
+  have hI0 : Complex.I ≠ 0 := Complex.I_ne_zero
+  have h2 : (2 : ℂ) ≠ 0 := by norm_num
+  have hInvI : (Complex.I : ℂ)⁻¹ = -Complex.I := by
+    apply inv_eq_of_mul_eq_one_right
+    calc
+      Complex.I * (-Complex.I) = -(Complex.I * Complex.I) := by ring
+      _ = -(-1) := by rw [hI2]
+      _ = 1 := by norm_num
+  ext i j
+  simp only [chiCL3, U_C3, U_L3, gellMann1, gellMann2, gellMann3, Matrix.smul_apply,
+    Matrix.sub_apply, Matrix.mul_apply, Matrix.neg_apply, Matrix.of_apply, smul_eq_mul, one_div]
+  fin_cases i <;> fin_cases j <;> simp <;> ring
+\end{lstlisting}
+The proof is a componentwise computation: the case $i = j = 2$ gives zero, the four cases of the block $(0,1)$ give the signs of $-\lambda_2$, and the inverse of $i$ is computed separately with \leanid{hInvI}.
+\end{leanboxlong}
+
+\begin{teorema}[Hermiticity of $\chi_{\mathrm{CL},3}$]
+\label{thm:cap4-chi3-hermitian}
+One has $\chi_{\mathrm{CL},3}^\dagger = \chi_{\mathrm{CL},3}$.
+In Lean: \leanid{chiCL3_isHermitian}.
+\end{teorema}
+
+\begin{proof}
+Since $\chi_{\mathrm{CL},3} = -\lambda_2$ and $\lambda_2$ is Hermitian (the entries $(0,1)$ and $(1,0)$ are $-i$ and $i$, conjugates of one another, and the others are zero), the conjugate transpose coincides with the matrix itself.
+\end{proof}
+
+\begin{leanbox}[\leanid{chiCL3_isHermitian}]
+\label{lean:chi3-hermitian}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+theorem chiCL3_isHermitian : Matrix.conjTranspose chiCL3 = chiCL3 := by
+  rw [chiCL3_eq_neg_gellMann2]
+  ext i j
+  simp [gellMann2, Matrix.conjTranspose_apply]
+  fin_cases i <;> fin_cases j <;> simp
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+The central result of the $3\times 3$ sector is the square of chirality: unlike the $2\times 2$ case, it is not the identity. It is the projector onto the active sector.
+
+\begin{teorema}[The chiral square in the $3\times 3$ case]
+\label{thm:cap4-chi3-sq}
+One has
+\[
+  \chi_{\mathrm{CL},3}^2 = I_3 - P_2.
+\]
+In particular $\chi_{\mathrm{CL},3}^2 = \mathrm{diag}(1,1,0)$ is the projector onto the active sector $\mathrm{span}\{e_0, e_1\}$.
+In Lean: \leanid{chi3_sq_eq_active_projector}.
+\end{teorema}
+
+\begin{proof}
+By Theorem~\ref{thm:cap4-chi3-gellmann}, $\chi_{\mathrm{CL},3} = -\lambda_2$. The square of $\lambda_2$ is computed componentwise: the only non-zero entries of $\lambda_2$ are $(0,1) = -i$ and $(1,0) = i$; in the product $\lambda_2^2$ the $(0,0)$ entry equals $(-i)(i) = 1$, the $(1,1)$ entry equals $i(-i) = 1$, and all the others are zero. Hence $\chi_{\mathrm{CL},3}^2 = \lambda_2^2 = \mathrm{diag}(1,1,0) = I_3 - P_2$.
+\end{proof}
+
+\begin{leanbox}[\leanid{chi3_sq_eq_active_projector}]
+\label{lean:chi3-sq}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+theorem chi3_sq_eq_active_projector :
+    chiCL3 * chiCL3 = 1 - projChannel3 := by
+  rw [chiCL3_eq_neg_gellMann2]
+  have hI2 : Complex.I * Complex.I = -1 := Complex.I_mul_I
+  ext i j
+  simp only [gellMann2, projChannel3, Matrix.mul_apply, Matrix.sub_apply,
+    Matrix.one_apply, Matrix.neg_apply, Matrix.of_apply]
+  fin_cases i <;> fin_cases j <;> simp [hI2]
+\end{lstlisting}
+\end{leanbox}
+
+\begin{intuizione}[Why $I_3 - P_2$ and not $I_3$]
+In the $2\times 2$ case chirality is an involution: $\chi_{\mathrm{CL}}^2 = I$. In the $3\times 3$ case the identity holds only on the active sector: the third channel $\lvert 2\rangle$ is annihilated by $\chi_{\mathrm{CL},3}$, and its square is $0$ there. The complementary projector $P_2 = \lvert 2\rangle\langle 2\rvert$ measures exactly this defect. The formula $\chi_{\mathrm{CL},3}^2 = I_3 - P_2$ is the first example of a law that \S\ref{sec:cap4-nxn} will extend to every dimension: the square of chirality is the projector onto the active sector $I_n - P_{\mathrm{comp},n}$.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{\texorpdfstring{$3\times 3$}{3x3} spectrum, ground state and bridge to \texorpdfstring{$CH$}{CH}}
+\label{sec:cap4-spettro3}
+
+\begin{intuizione}[The third level as a frozen channel]
+The reduced Hamiltonian of the $3\times 3$ sector has a simple form: it is diagonal in the channel basis. The first level carries the energy $-\varepsilon$; the second carries $+\varepsilon$; the third carries $\delta$. The ground state is the projector $\lvert 0\rangle\langle 0\rvert$ onto the first level, and the trace against the chiral observable $\chi_{\mathrm{diag},3} = \lambda_3$ equals $1$. The third level is a ``frozen'' channel: it does not participate in chirality, and its parameter $\delta$ enters only the gap $\delta - (-\varepsilon)$ between the third and the first level.
+\end{intuizione}
+
+\subsection{Reduced Hamiltonian and ground projector}
+
+\begin{definizione}[Chiral observable, reduced Hamiltonian and $3\times 3$ ground projector]
+\label{def:cap4-hq3}
+One sets
+\[
+  \chi_{\mathrm{diag},3} := \lambda_3, \qquad
+  H_{Q,3}(\varepsilon,\delta) := (-\varepsilon)\,\chi_{\mathrm{diag},3} + \delta\, P_2, \qquad
+  \rho_{\mathrm{ground},3} := \lvert 0\rangle\langle 0\rvert .
+\]
+In matrices,
+\[
+  H_{Q,3}(\varepsilon,\delta) = \begin{pmatrix} -\varepsilon & 0 & 0 \\ 0 & \varepsilon & 0 \\ 0 & 0 & \delta \end{pmatrix},
+  \qquad
+  \rho_{\mathrm{ground},3} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{chiDiag3}, \leanid{H_Q3}, \leanid{rhoGround3}]
+\label{lean:hq3}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+def chiDiag3 : M3 := gellMann3
+
+def H_Q3 (ε δ : ℝ) : M3 :=
+  (- (ε : ℂ)) • chiDiag3 + (δ : ℂ) • projChannel3
+
+def rhoGround3 : M3 :=
+  Matrix.of fun i j =>
+    if i = 0 ∧ j = 0 then 1 else 0
+\end{lstlisting}
+The Hamiltonian is a linear combination of the two diagonal projectors $\chi_{\mathrm{diag},3} = \mathrm{diag}(1,-1,0)$ and $P_2 = \mathrm{diag}(0,0,1)$: it has eigenvalues $-\varepsilon$, $+\varepsilon$, $\delta$.
+\end{leanboxlong}
+
+\begin{proposizione}[Expectation value of the reduced Hamiltonian]
+\label{prop:cap4-trace-hq3}
+For every $\varepsilon, \delta \in \mathbb{R}$,
+\[
+  \mathrm{Tr}\bigl(\rho_{\mathrm{ground},3}\, H_{Q,3}(\varepsilon,\delta)\bigr) = -\varepsilon.
+\]
+In Lean: \leanid{trace_rhoGround3_mul_HQ3}.
+\end{proposizione}
+
+\begin{proof}
+$\rho_{\mathrm{ground},3}$ has its only non-zero entry in $(0,0)$; in the product $\rho_{\mathrm{ground},3} H_{Q,3}$ the trace is then the $(0,0)$ entry of $H_{Q,3}$, which equals $-\varepsilon$.
+\end{proof}
+
+\begin{proposizione}[Trace against the chiral observable]
+\label{prop:cap4-trace-chidiag3}
+One has
+\[
+  \mathrm{Tr}\bigl(\rho_{\mathrm{ground},3}\, \chi_{\mathrm{diag},3}\bigr) = 1.
+\]
+In Lean: \leanid{trace_rhoGround3_mul_chiDiag3}.
+\end{proposizione}
+\begin{proof}
+$\chi_{\mathrm{diag},3} = \mathrm{diag}(1,-1,0)$: the $(0,0)$ entry is $1$, the others are zero. The trace of the product with $\lvert 0\rangle\langle 0\rvert$ is the $(0,0)$ entry, that is $1$.
+\end{proof}
+
+\begin{leanbox}[\leanid{trace_rhoGround3_mul_HQ3} and \leanid{trace_rhoGround3_mul_chiDiag3}]
+\label{lean:trace3}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+lemma trace_rhoGround3_mul_HQ3 (ε δ : ℝ) :
+    Matrix.trace (rhoGround3 * H_Q3 ε δ) = - (ε : ℂ) := by
+  simp [rhoGround3, H_Q3, chiDiag3, gellMann3, projChannel3,
+    Matrix.trace, Matrix.mul_apply, Fin.sum_univ_succ]
+
+lemma trace_rhoGround3_mul_chiDiag3 :
+    Matrix.trace (rhoGround3 * chiDiag3) = 1 := by
+  simp [rhoGround3, chiDiag3, gellMann3,
+    Matrix.trace, Matrix.mul_apply, Fin.sum_univ_succ]
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{The gap and the bridge to \texorpdfstring{$CH$}{CH}}
+
+The positivity conditions on the parameters are two: $\varepsilon > 0$ (the half-gap between the first two levels) and $-\varepsilon < \delta$ (the third level lies above the first). Under these hypotheses the two gaps are positive.
+
+\begin{proposizione}[The gaps of the $3\times 3$ sector]
+\label{prop:cap4-gap3}
+For $\varepsilon, \delta \in \mathbb{R}$ with $0 < \varepsilon$ and $-\varepsilon < \delta$,
+\[
+  0 < \delta - (-\varepsilon) \qquad \wedge \qquad 0 < \varepsilon - (-\varepsilon).
+\]
+In Lean: \leanid{energy_gaps_3x3_pos}.
+\end{proposizione}
+
+\begin{proof}
+The first inequality is the hypothesis $-\varepsilon < \delta$ rewritten as $\delta - (-\varepsilon) > 0$; the second is $\varepsilon - (-\varepsilon) = 2\varepsilon > 0$.
+\end{proof}
+
+\begin{leanbox}[\leanid{energy_gaps_3x3_pos}]
+\label{lean:gap3}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+theorem energy_gaps_3x3_pos {ε δ : ℝ} (hε : 0 < ε) (hδ : -ε < δ) :
+    0 < δ - (-ε) ∧ 0 < ε - (-ε) := by
+  exact ⟨by linarith, by linarith⟩
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+The synthesis theorem of the namespace gathers three independent facts: the equivalence between the continuum hypothesis and a threshold on the canonical complexity, the positivity of the gaps, the unit trace of the ground state against the chiral observable.
+
+\begin{teorema}[$3\times 3$ bridge with \leanid{CH_set}]
+\label{thm:cap4-n3-ground-trace}
+Let $M : \leanid{SetModel}$ and let $0 < \varepsilon$, $-\varepsilon < \delta$. Then
+\[
+  \begin{aligned}
+    &\bigl(\mathrm{CH\_set}\ M \;\longleftrightarrow\; \mathrm{Ccanon\_set}\ M = (\aleph_2).\mathrm{ord}\bigr)\\
+    &\quad\wedge\; \bigl(0 < \delta - (-\varepsilon) \;\wedge\; 0 < \varepsilon - (-\varepsilon)\bigr)\\
+    &\quad\wedge\; \mathrm{Tr}\bigl(\rho_{\mathrm{ground},3}\,\chi_{\mathrm{diag},3}\bigr) = 1.
+  \end{aligned}
+\]
+In Lean: \leanid{n3_ground_trace}.
+\end{teorema}
+
+\begin{proof}
+The first conjunct is the lemma \leanid{ch_set_iff_canon} (\leanfile{DeltaLog/DeltaLogicBase.lean}): $\mathrm{CH\_set}\ M$ is equivalent to $\mathrm{Ccanon\_set}\ M = (\aleph_2).\mathrm{ord}$. The second is Proposition~\ref{prop:cap4-gap3}. The third is Proposition~\ref{prop:cap4-trace-chidiag3}.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{n3_ground_trace}]
+\label{lean:n3-ground-trace}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN3}:
+\begin{lstlisting}
+theorem n3_ground_trace (M : SetModel.{u})
+    {ε δ : ℝ} (hε : 0 < ε) (hδ : -ε < δ) :
+    (CH_set M ↔ Ccanon_set M = (Cardinal.aleph (2 : Ordinal.{u})).ord) ∧
+    (0 < δ - (-ε) ∧ 0 < ε - (-ε)) ∧
+    Matrix.trace (rhoGround3 * chiDiag3) = 1 :=
+  ⟨ch_set_iff_canon M, energy_gaps_3x3_pos hε hδ, trace_rhoGround3_mul_chiDiag3⟩
+\end{lstlisting}
+\end{leanboxlong}
+
+\medskip
+\noindent\textbf{Remark (What the bridge does not say).}\label{oss:cap4-n3-conj}
+The name \leanid{n3_ground_trace} might suggest that the ground state ``implies'' the continuum hypothesis. It is not so: the theorem is the conjunction of three independent statements --- the equivalence $\mathrm{CH\_set} \leftrightarrow \mathrm{Ccanon\_set} = \aleph_2$, the positivity of the gaps, the unit trace --- and none of the three implies the others. The link with $CH$ lies in sharing the same model $M : \mathrm{SetModel}$: the triple of conjuncts is a packaging at the service of the interface, not a derivation. The same honesty holds for \leanid{n4_ground_trace} and \leanid{nxn_ground_trace} of \S\ref{sec:cap4-nxn}: there too they are conjunctions of independent facts.
+
+% ------------------------------------------------------------
+\section{The four-dimensional \texorpdfstring{$4\times 4$}{4x4} sector}
+\label{sec:cap4-4x4}
+
+\begin{intuizione}[Four channels and a secondary block]
+The passage from $3$ to $4$ levels does not add a new type of step: the complexity vector becomes a quadruple of ordinals, and the only ``descending'' step envisaged by the module is the decrease of the fourth component with the first three fixed. On the matrix side the module chooses the simplest geometry: an active $2\times 2$ block on the first two channels and a frozen secondary block on the channels $(2,3)$, with the projector $\lvert 2\rangle\langle 2\rvert + \lvert 3\rangle\langle 3\rvert$ in place of $\lvert 2\rangle\langle 2\rvert$. The $4\times 4$ matrices of the module are not a Gell-Mann algebra in dimension four: they are the Pauli matrices ``inflated'' by a secondary block that does not communicate with the active sector.
+\end{intuizione}
+
+\subsection{Four-component complexity and descent step}
+
+\begin{definizione}[Lexicographic order on quadruples of ordinals]
+\label{def:cap4-lexlt4}
+For $p, q : \mathrm{Ordinal}^4$ one sets
+\[
+  \begin{aligned}
+    \mathrm{LexLt4}\ p\ q \;:=\;& p.1 < q.1\\
+    &\vee\; \bigl(p.1 = q.1 \wedge p.2.1 < q.2.1\bigr)\\
+    &\vee\; \bigl(p.1 = q.1 \wedge p.2.1 = q.2.1 \wedge p.2.2.1 < q.2.2.1\bigr)\\
+    &\vee\; \bigl(p.1 = q.1 \wedge p.2.1 = q.2.1 \wedge p.2.2.1 = q.2.2.1 \wedge p.2.2.2 < q.2.2.2\bigr).
+  \end{aligned}
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{LexLt4}]
+\label{lean:lexlt4}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+def LexLt4 (p q : Ordinal.{u} × Ordinal.{u} × Ordinal.{u} × Ordinal.{u}) : Prop :=
+  p.1 < q.1 ∨
+  (p.1 = q.1 ∧ p.2.1 < q.2.1) ∨
+  (p.1 = q.1 ∧ p.2.1 = q.2.1 ∧ p.2.2.1 < q.2.2.1) ∨
+  (p.1 = q.1 ∧ p.2.1 = q.2.1 ∧ p.2.2.1 = q.2.2.1 ∧ p.2.2.2 < q.2.2.2)
+\end{lstlisting}
+\end{leanbox}
+
+\begin{definizione}[Four-component vector complexity]
+\label{def:cap4-vectorcomplexity4}
+A \leanid{VectorComplexity4} is a structure with four functions
+\[
+  c_1, c_2, c_3, c_4 : \mathrm{SetModel} \to \mathrm{Ordinal},
+\]
+and its vector value is
+\[
+  \mathrm{vecVal4}\ V\ M := (V.c_1\ M,\ V.c_2\ M,\ V.c_3\ M,\ V.c_4\ M).
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{VectorComplexity4} and \leanid{vecVal4}]
+\label{lean:vectorcomplexity4}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+structure VectorComplexity4 : Type (u + 1) where
+  c1 : SetModel.{u} → Ordinal.{u}
+  c2 : SetModel.{u} → Ordinal.{u}
+  c3 : SetModel.{u} → Ordinal.{u}
+  c4 : SetModel.{u} → Ordinal.{u}
+
+def vecVal4 (V : VectorComplexity4.{u}) (M : SetModel.{u}) :
+    Ordinal.{u} × Ordinal.{u} × Ordinal.{u} × Ordinal.{u} :=
+  (V.c1 M, V.c2 M, V.c3 M, V.c4 M)
+\end{lstlisting}
+The names of the components change from letters ($c_A, c_B, c_C$) to numerical indices ($c_1, c_2, c_3, c_4$): it is a convenience choice of the module, which reserves the letters for the ternary case.
+\end{leanboxlong}
+
+\begin{definizione}[Four-component vector axiom and descent step]
+\label{def:cap4-vectorair4}
+A structure \leanid{VectorAIR4} consists of a \leanid{VectorComplexity4} with the non-decrease condition
+\[
+  \forall\, M, N,\quad M \hookrightarrow_{\mathrm{e}} N \;\Longrightarrow\; \neg\,\mathrm{LexLt4}\ (\mathrm{vecVal4}\ V\ N)\ (\mathrm{vecVal4}\ V\ M).
+\]
+A descent step (\emph{step down}) is a pair of models $M, M'$ with
+\[
+  \begin{aligned}
+    \mathrm{IsStepDown4}\ V\ M\ M' \;:=\;& V.c_1\ M' = V.c_1\ M \;\wedge\; V.c_2\ M' = V.c_2\ M\\
+    &\;\wedge\; V.c_3\ M' = V.c_3\ M \;\wedge\; V.c_4\ M' < V.c_4\ M.
+  \end{aligned}
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{VectorAIR4} and \leanid{IsStepDown4}]
+\label{lean:vectorair4}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+structure VectorAIR4 : Type (u + 1) where
+  V : VectorComplexity4.{u}
+  no_lex_decrease : ∀ {M N : SetModel.{u}}, M ↪ₑ N → ¬ LexLt4 (vecVal4 V N) (vecVal4 V M)
+
+def IsStepDown4 (V : VectorComplexity4.{u}) (M M' : SetModel.{u}) : Prop :=
+  V.c1 M' = V.c1 M ∧ V.c2 M' = V.c2 M ∧ V.c3 M' = V.c3 M ∧ V.c4 M' < V.c4 M
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{lemma}[A descent step is a lexicographic decrease]
+\label{lem:cap4-stepdown4}
+For every $V$, $M$, $M'$: if $\mathrm{IsStepDown4}\ V\ M\ M'$, then $\mathrm{LexLt4}\ (\mathrm{vecVal4}\ V\ M')\ (\mathrm{vecVal4}\ V\ M)$.
+In Lean: \leanid{lexLt4_of_stepDown4}.
+\end{lemma}
+
+\begin{proof}
+The three equalities $V.c_1\ M' = V.c_1\ M$, $V.c_2\ M' = V.c_2\ M$, $V.c_3\ M' = V.c_3\ M$ and the inequality $V.c_4\ M' < V.c_4\ M$ are exactly the fourth disjunct of $\mathrm{LexLt4}$.
+\end{proof}
+
+\begin{leanbox}[\leanid{lexLt4_of_stepDown4}]
+\label{lean:lexlt4-step}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+lemma lexLt4_of_stepDown4 (V : VectorComplexity4.{u}) {M M' : SetModel.{u}}
+    (h : IsStepDown4 V M M') :
+    LexLt4 (vecVal4 V M') (vecVal4 V M) := by
+  unfold LexLt4 vecVal4
+  exact Or.inr (Or.inr (Or.inr ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩))
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Impossibility of the descent step]
+\label{thm:cap4-stepdown4-impossible}
+Let $A : \leanid{VectorAIR4}$. For every pair of models $M, M'$: if $M \hookrightarrow_{\mathrm{e}} M'$ and $\mathrm{IsStepDown4}\ A.V\ M\ M'$, then $\mathrm{False}$.
+In Lean: \leanid{stepDown4_impossible_under_air4}.
+\end{teorema}
+
+\begin{proof}
+Lemma~\ref{lem:cap4-stepdown4} gives $\mathrm{LexLt4}\ (\mathrm{vecVal4}\ A.V\ M')\ (\mathrm{vecVal4}\ A.V\ M)$, in contradiction with the field \leanid{no_lex_decrease} of $A$ applied to $M \hookrightarrow_{\mathrm{e}} M'$.
+\end{proof}
+
+\begin{leanbox}[\leanid{stepDown4_impossible_under_air4}]
+\label{lean:stepdown4-impossible}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+theorem stepDown4_impossible_under_air4 (A : VectorAIR4.{u})
+    {M M' : SetModel.{u}} (hExt : M ↪ₑ M') (h : IsStepDown4 A.V M M') :
+    False :=
+  A.no_lex_decrease hExt (lexLt4_of_stepDown4 A.V h)
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{The \texorpdfstring{$4\times 4$}{4x4} algebra}
+
+\begin{definizione}[$4\times 4$ generators, block projector and forcing operators]
+\label{def:cap4-algebra4}
+One sets, in $M_4 := M_4(\mathbb{C})$,
+\[
+  \mathrm{opX4} = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \qquad
+  \mathrm{opZ4} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix},
+\]
+\[
+  \mathrm{opY4} = \begin{pmatrix} 0 & -i & 0 & 0 \\ i & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \qquad
+  \mathrm{projBlock23} = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix},
+\]
+and one defines $U_C^{(4)} := \mathrm{opX4}$, $U_L^{(4)} := \mathrm{opZ4}$.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{opX4}, \leanid{opY4}, \leanid{opZ4}, \leanid{projBlock23}, \leanid{U_C4}, \leanid{U_L4}]
+\label{lean:algebra4}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+abbrev M4 := Matrix (Fin 4) (Fin 4) ℂ
+
+def opX4 : M4 :=
+  Matrix.of fun i j =>
+    if i = 0 ∧ j = 1 then 1
+    else if i = 1 ∧ j = 0 then 1
+    else 0
+
+def opY4 : M4 :=
+  Matrix.of fun i j =>
+    if i = 0 ∧ j = 1 then -Complex.I
+    else if i = 1 ∧ j = 0 then Complex.I
+    else 0
+
+def opZ4 : M4 :=
+  Matrix.of fun i j =>
+    if i = 0 ∧ j = 0 then 1
+    else if i = 1 ∧ j = 1 then -1
+    else 0
+
+def projBlock23 : M4 :=
+  Matrix.of fun i j =>
+    if i = 2 ∧ j = 2 then 1
+    else if i = 3 ∧ j = 3 then 1
+    else 0
+
+def U_C4 : M4 := opX4
+def U_L4 : M4 := opZ4
+\end{lstlisting}
+The generators act only on the block $(0,1)$; \leanid{projBlock23} is the projector onto the channels $(2,3)$.
+\end{leanboxlong}
+
+\begin{proposizione}[$4\times 4$ anticommutation]
+\label{prop:cap4-anticomm4}
+One has $\mathrm{opX4}\,\mathrm{opZ4} = -(\mathrm{opZ4}\,\mathrm{opX4})$, and in particular $U_C^{(4)} U_L^{(4)} = - U_L^{(4)} U_C^{(4)}$.
+In Lean: \leanid{opX4_mul_opZ4_eq_neg}.
+\end{proposizione}
+
+\begin{proof}
+The computation is identical to that of the $2\times 2$ block: on the face $(0,1)$ one has $\sigma_X\sigma_Z = -\sigma_Z\sigma_X$; the rows and columns $2,3$ are zero in both products.
+\end{proof}
+
+\begin{leanbox}[\leanid{opX4_mul_opZ4_eq_neg}]
+\label{lean:anticomm4}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+lemma opX4_mul_opZ4_eq_neg :
+    opX4 * opZ4 = - (opZ4 * opX4) := by
+  ext i j
+  simp [opX4, opZ4, Matrix.mul_apply]
+  fin_cases i <;> fin_cases j <;> norm_num
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[The secondary block is annihilated by the generators]
+\label{prop:cap4-projblock-annihilates}
+One has
+\[
+  \mathrm{projBlock23}\, U_C^{(4)} = 0, \qquad \mathrm{projBlock23}\, U_L^{(4)} = 0.
+\]
+In Lean: \leanid{projBlock23_annihilates_generators}.
+\end{proposizione}
+
+\begin{proof}
+Same argument as in the $3\times 3$ case: \leanid{projBlock23} is diagonal with $1$ on channels $2,3$, the generators have non-zero entries only in $(0,1)$ and $(1,0)$, and every summand of the product is zero.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{projBlock23_annihilates_generators}]
+\label{lean:projblock23}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+lemma projBlock23_annihilates_generators :
+    projBlock23 * U_C4 = 0 ∧ projBlock23 * U_L4 = 0 := by
+  constructor
+  · ext i j
+    simp [projBlock23, U_C4, opX4, Matrix.mul_apply]
+    fin_cases i <;> fin_cases j <;> norm_num <;> simp
+  · ext i j
+    simp [projBlock23, U_L4, opZ4, Matrix.mul_apply]
+    fin_cases i <;> fin_cases j <;> norm_num <;> simp
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{definizione}[The $4\times 4$ chirality operator]
+\label{def:cap4-chi4}
+One sets
+\[
+  \chi_{\mathrm{CL},4} := \frac{1}{2i}\,\bigl(U_C^{(4)} U_L^{(4)} - U_L^{(4)} U_C^{(4)}\bigr) = \frac{1}{2i}\,[U_C^{(4)}, U_L^{(4)}].
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{chiCL4}]
+\label{lean:chi4}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+noncomputable def chiCL4 : M4 :=
+  ((1 : ℂ) / (2 * Complex.I)) • (U_C4 * U_L4 - U_L4 * U_C4)
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[The $4\times 4$ chirality coincides with $-\mathrm{opY4}$]
+\label{thm:cap4-chi4-opy4}
+One has $\chi_{\mathrm{CL},4} = -\mathrm{opY4}$.
+In Lean: \leanid{chiCL4_eq_neg_opY4}.
+\end{teorema}
+
+\begin{proof}
+The computation is the same as in Theorem~\ref{thm:cap4-chi3-gellmann}, with $\lambda_1, \lambda_2, \lambda_3$ replaced by $\mathrm{opX4}, \mathrm{opY4}, \mathrm{opZ4}$: the active block is identical and the block $(2,3)$ is zero.
+\end{proof}
+
+\begin{leanbox}[\leanid{chiCL4_isHermitian} and \leanid{chi4_sq_eq_block01_projector}]
+\label{lean:chi4-hermitian}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+theorem chiCL4_isHermitian : chiCL4ᴴ = chiCL4 := by
+  rw [chiCL4_eq_neg_opY4]
+  ext i j
+  simp [opY4, Matrix.conjTranspose_apply]
+  fin_cases i <;> fin_cases j <;> simp
+
+theorem chi4_sq_eq_block01_projector :
+    chiCL4 * chiCL4 = 1 - projBlock23 := by
+  rw [chiCL4_eq_neg_opY4]
+  have hI2 : Complex.I * Complex.I = -1 := Complex.I_mul_I
+  ext i j
+  simp only [opY4, projBlock23, Matrix.mul_apply, Matrix.sub_apply,
+    Matrix.one_apply, Matrix.neg_apply, Matrix.of_apply]
+  fin_cases i <;> fin_cases j <;> simp [hI2]
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+The $4\times 4$ chiral square replicates the law of the $3\times 3$ case: $\chi_{\mathrm{CL},4}^2 = I_4 - \mathrm{projBlock23}$ is the projector onto the active block $(0,1)$. The name of the lemma --- \leanid{chi4_sq_eq_block01_projector} --- says exactly this.
+
+\subsection{\texorpdfstring{$4\times 4$}{4x4} spectrum and traces}
+
+\begin{definizione}[Reduced Hamiltonian and $4\times 4$ ground projector]
+\label{def:cap4-hq4}
+One sets
+\[
+  \chi_{\mathrm{diag},4} := \mathrm{opZ4}, \qquad
+  H_{Q,4}(\varepsilon,\delta) := (-\varepsilon)\,\chi_{\mathrm{diag},4} + \delta\,\mathrm{projBlock23}, \qquad
+  \rho_{\mathrm{ground},4} := \lvert 0\rangle\langle 0\rvert.
+\]
+In matrices, $H_{Q,4}(\varepsilon,\delta) = \mathrm{diag}(-\varepsilon, \varepsilon, \delta, \delta)$ and $\rho_{\mathrm{ground},4} = |0\rangle\langle 0|$.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{chiDiag4}, \leanid{H_Q4}, \leanid{rhoGround4}]
+\label{lean:hq4}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+def chiDiag4 : M4 := opZ4
+
+def H_Q4 (ε δ : ℝ) : M4 :=
+  (- (ε : ℂ)) • chiDiag4 + (δ : ℂ) • projBlock23
+
+def rhoGround4 : M4 :=
+  Matrix.of fun i j =>
+    if i = 0 ∧ j = 0 then 1 else 0
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{proposizione}[$4\times 4$ traces]
+\label{prop:cap4-trace4}
+For every $\varepsilon, \delta \in \mathbb{R}$,
+\[
+  \mathrm{Tr}\bigl(\rho_{\mathrm{ground},4}\, H_{Q,4}(\varepsilon,\delta)\bigr) = -\varepsilon,
+  \qquad
+  \mathrm{Tr}\bigl(\rho_{\mathrm{ground},4}\, \chi_{\mathrm{diag},4}\bigr) = 1.
+\]
+In Lean: \leanid{trace_rhoGround4_mul_HQ4} and \leanid{trace_rhoGround4_mul_chiDiag4}.
+\end{proposizione}
+
+\begin{proof}
+$\rho_{\mathrm{ground},4}$ has its only non-zero entry in $(0,0)$: the trace of the product with a diagonal matrix is the $(0,0)$ entry of the matrix. For $H_{Q,4}$ it is $-\varepsilon$, for $\chi_{\mathrm{diag},4} = \mathrm{opZ4}$ it is $1$.
+\end{proof}
+
+\begin{leanbox}[\leanid{trace_rhoGround4_mul_HQ4} and \leanid{trace_rhoGround4_mul_chiDiag4}]
+\label{lean:trace4}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+lemma trace_rhoGround4_mul_HQ4 (ε δ : ℝ) :
+    Matrix.trace (rhoGround4 * H_Q4 ε δ) = - (ε : ℂ) := by
+  simp [rhoGround4, H_Q4, chiDiag4, opZ4, projBlock23,
+    Matrix.trace, Matrix.mul_apply, Fin.sum_univ_four]
+
+lemma trace_rhoGround4_mul_chiDiag4 :
+    Matrix.trace (rhoGround4 * chiDiag4) = 1 := by
+  simp [rhoGround4, chiDiag4, opZ4,
+    Matrix.trace, Matrix.mul_apply, Fin.sum_univ_four]
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[The gaps of the $4\times 4$ sector]
+\label{prop:cap4-gap4}
+For $\varepsilon, \delta \in \mathbb{R}$ with $0 < \varepsilon$ and $-\varepsilon < \delta$,
+\[
+  0 < \delta - (-\varepsilon) \qquad \wedge \qquad 0 < \varepsilon - (-\varepsilon).
+\]
+In Lean: \leanid{energy_gaps_4x4_pos}.
+\end{proposizione}
+
+\begin{proof}
+As in the $3\times 3$ case: the first is the hypothesis $-\varepsilon < \delta$, the second is $2\varepsilon > 0$.
+\end{proof}
+
+\begin{leanbox}[\leanid{energy_gaps_4x4_pos}]
+\label{lean:gap4}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+theorem energy_gaps_4x4_pos {ε δ : ℝ} (hε : 0 < ε) (hδ : -ε < δ) :
+    0 < δ - (-ε) ∧ 0 < ε - (-ε) :=
+  ⟨by linarith, by linarith⟩
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[$4\times 4$ bridge with \leanid{CH_set}]
+\label{thm:cap4-n4-ground-trace}
+Let $M : \leanid{SetModel}$ and let $0 < \varepsilon$, $-\varepsilon < \delta$. Then
+\[
+  \begin{aligned}
+    &\bigl(\mathrm{CH\_set}\ M \leftrightarrow \mathrm{Ccanon\_set}\ M = (\aleph_2).\mathrm{ord}\bigr)\\
+    &\quad\wedge\; \bigl(0 < \delta - (-\varepsilon) \wedge 0 < \varepsilon - (-\varepsilon)\bigr)\\
+    &\quad\wedge\; \mathrm{Tr}\bigl(\rho_{\mathrm{ground},4}\,\chi_{\mathrm{diag},4}\bigr) = 1.
+  \end{aligned}
+\]
+In Lean: \leanid{n4_ground_trace}.
+\end{teorema}
+
+\begin{proof}
+As in Theorem~\ref{thm:cap4-n3-ground-trace}: the first conjunct is \leanid{ch_set_iff_canon}, the second is Proposition~\ref{prop:cap4-gap4}, the third is Proposition~\ref{prop:cap4-trace4}.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{n4_ground_trace}]
+\label{lean:n4-ground-trace}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN4}:
+\begin{lstlisting}
+theorem n4_ground_trace (M : SetModel.{u})
+    {ε δ : ℝ} (hε : 0 < ε) (hδ : -ε < δ) :
+    (CH_set M ↔ Ccanon_set M = (Cardinal.aleph (2 : Ordinal.{u})).ord) ∧
+    (0 < δ - (-ε) ∧ 0 < ε - (-ε)) ∧
+    Matrix.trace (rhoGround4 * chiDiag4) = 1 :=
+  ⟨ch_set_iff_canon M, energy_gaps_4x4_pos hε hδ, trace_rhoGround4_mul_chiDiag4⟩
+\end{lstlisting}
+\end{leanboxlong}
+% ------------------------------------------------------------
+\section{The general \texorpdfstring{$n\times n$}{nxn} case and the complementary projector}
+\label{sec:cap4-nxn}
+
+\begin{intuizione}[The complementary projector]
+The $3\times 3$ and $4\times 4$ cases have shown the phenomenon in two sizes: the square of chirality is not the identity, but the projector onto the active sector. The general $n\times n$ case isolates the phenomenon in a single formula. The space $\mathbb{C}^n$ has an active sector of dimension two, generated by $e_0$ and $e_1$, and a complement of dimension $n-2$; the projector onto the latter is $P_{\mathrm{comp},n}$. The chirality $\chi_{\mathrm{CL},n}$ acts on the active sector as $-\sigma_Y$ and annihilates the complement: its square is $I_n - P_{\mathrm{comp},n}$, that is, the active projector. For $n = 3$ one recovers $I_3 - P_2$ of \S\ref{sec:cap4-spettro3}; for $n = 4$ one recovers $I_4 - \mathrm{projBlock23}$ of \S\ref{sec:cap4-4x4}; for $n \le 1$ the active sector is empty and the identity degenerates into $0 = 0$.
+\end{intuizione}
+
+\subsection{The recursive lexicographic order}
+
+For an arbitrary dimension a definition of lexicographic order cannot be a disjunction written by hand: a recursive definition on the number of components is needed. The module gives it on vectors of length $k+1$ indexed by \leanid{Fin (k + 1)}.
+
+\begin{definizione}[Recursive lexicographic order]
+\label{def:cap4-lexltn}
+One defines by recursion on $k : \mathbb{N}$:
+\[
+  \begin{aligned}
+    \mathrm{LexLtN}_0\ f\ g &\;:=\; f(0) < g(0),\\
+    \mathrm{LexLtN}_{k+1}\ f\ g &\;:=\; f(0) < g(0) \;\vee\; \bigl(f(0) = g(0) \;\wedge\; \mathrm{LexLtN}_k\ (f \circ \mathrm{succ})\ (g \circ \mathrm{succ})\bigr).
+  \end{aligned}
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{LexLtN}]
+\label{lean:lexltn}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN}:
+\begin{lstlisting}
+def LexLtN : ∀ {k : ℕ}, (Fin (k + 1) → Ordinal.{u}) → (Fin (k + 1) → Ordinal.{u}) → Prop
+  | 0, f, g => f 0 < g 0
+  | k + 1, f, g =>
+    f 0 < g 0 ∨
+    (f 0 = g 0 ∧ LexLtN (fun i : Fin (k + 1) => f i.succ) (fun i : Fin (k + 1) => g i.succ))
+\end{lstlisting}
+The recursion lowers the length of the vector by one: one compares the head, and on a tie one passes to the tail. For $k = 1$ one recovers the lexicographic order on pairs of Chapter~3; for $k = 2$ the order on triples of \S\ref{sec:cap4-air3}.
+\end{leanboxlong}
+
+\begin{definizione}[Vector complexity and the $k+1$ component axiom]
+\label{def:cap4-vectorcomplexityn}
+A \leanid{VectorComplexityN} $k$ is a structure with one function
+\[
+  \mathrm{comp} : \mathrm{Fin}(k+1) \to \mathrm{SetModel} \to \mathrm{Ordinal},
+\]
+and the vector value is $\mathrm{vecValN}\ V\ M := \bigl(V.\mathrm{comp}\ i\ M\bigr)_{i : \mathrm{Fin}(k+1)}$. A \leanid{VectorAIRN} $k$ is a \leanid{VectorComplexityN} $k$ with the condition
+\[
+  \forall\, M, N,\quad M \hookrightarrow_{\mathrm{e}} N \;\Longrightarrow\; \neg\,\mathrm{LexLtN}\ (\mathrm{vecValN}\ V\ N)\ (\mathrm{vecValN}\ V\ M).
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{VectorComplexityN}, \leanid{vecValN} and \leanid{VectorAIRN}]
+\label{lean:vectorairn}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN}:
+\begin{lstlisting}
+structure VectorComplexityN (k : ℕ) : Type (u + 1) where
+  comp : Fin (k + 1) → SetModel.{u} → Ordinal.{u}
+
+def vecValN {k : ℕ} (V : VectorComplexityN.{u} k) (M : SetModel.{u}) :
+    Fin (k + 1) → Ordinal.{u} :=
+  fun i => V.comp i M
+
+structure VectorAIRN (k : ℕ) : Type (u + 1) where
+  V : VectorComplexityN.{u} k
+  no_lex_decrease :
+    ∀ {M N : SetModel.{u}}, M ↪ₑ N → ¬ LexLtN (vecValN V N) (vecValN V M)
+\end{lstlisting}
+Here the structure is indexed twice: on the length $k+1$ of the vector and on the model \leanid{SetModel}. The components have no name, but a position.
+\end{leanboxlong}
+
+\subsection{The \texorpdfstring{$n\times n$}{nxn} generators and the complementary projector}
+
+\begin{definizione}[$n\times n$ matrices, generators and complementary projector]
+\label{def:cap4-opsn}
+For $n : \mathbb{N}$ one sets $M_n := M_n(\mathbb{C})$ and defines, entrywise,
+\[
+  (\mathrm{opXN}\ n)_{ij} = \begin{cases} 1 & i = 0 \wedge j = 1\\ 1 & i = 1 \wedge j = 0\\ 0 & \text{altrimenti,}\end{cases}
+  \qquad
+  (\mathrm{opYN}\ n)_{ij} = \begin{cases} -i & i = 0 \wedge j = 1\\ i & i = 1 \wedge j = 0\\ 0 & \text{altrimenti,}\end{cases}
+\]
+\[
+  \begin{gathered}
+    (\mathrm{opZN}\ n)_{ij} = \begin{cases} 1 & i = 0 \wedge j = 0\\ -1 & i = 1 \wedge j = 1\\ 0 & \text{altrimenti,}\end{cases}\\
+    (\mathrm{projComplementN}\ n)_{ij} = \begin{cases} 1 & i = j \wedge i \ne 0 \wedge i \ne 1\\ 0 & \text{altrimenti.}\end{cases}
+  \end{gathered}
+\]
+Finally one defines $U_C^{(n)} := \mathrm{opXN}\ n$ and $U_L^{(n)} := \mathrm{opZN}\ n$.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{Mn}, \leanid{opXN}, \leanid{opYN}, \leanid{opZN}, \leanid{projComplementN}, \leanid{U_CN}, \leanid{U_LN}]
+\label{lean:opsn}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN}:
+\begin{lstlisting}
+abbrev Mn (n : ℕ) := Matrix (Fin n) (Fin n) ℂ
+
+def opXN (n : ℕ) : Mn n :=
+  Matrix.of fun i j =>
+    if i.val = 0 ∧ j.val = 1 then 1
+    else if i.val = 1 ∧ j.val = 0 then 1
+    else 0
+
+def opYN (n : ℕ) : Mn n :=
+  Matrix.of fun i j =>
+    if i.val = 0 ∧ j.val = 1 then -Complex.I
+    else if i.val = 1 ∧ j.val = 0 then Complex.I
+    else 0
+
+def opZN (n : ℕ) : Mn n :=
+  Matrix.of fun i j =>
+    if i.val = 0 ∧ j.val = 0 then 1
+    else if i.val = 1 ∧ j.val = 1 then -1
+    else 0
+
+def projComplementN (n : ℕ) : Mn n :=
+  Matrix.of fun i j =>
+    if i = j ∧ i.val ≠ 0 ∧ i.val ≠ 1 then 1 else 0
+
+def U_CN (n : ℕ) : Mn n := opXN n
+def U_LN (n : ℕ) : Mn n := opZN n
+\end{lstlisting}
+The conditions are written on \leanid{i.val} and not on $i$: it is Lean's way of reading the numerical index of an element of \leanid{Fin n}. The projector \leanid{projComplementN n} equals $1$ on all indices different from $0$ and $1$: for $n = 3$ it is $P_2$, for $n = 4$ it is \leanid{projBlock23}.
+\end{leanboxlong}
+
+\medskip
+\noindent
+Two support lemmas reduce sums over \leanid{Fin n} to the active indices $0$ and $1$ alone. They are the technical bricks of the proofs that follow: every time a function that lives only on the active sector is summed over \leanid{Fin n}, the sum stops at the first two terms.
+
+\begin{lemma}[A sum with support in $\{0,1\}$]
+\label{lem:cap4-sum-support}
+Let $n > 1$ and $g : \mathrm{Fin}\ n \to \mathbb{C}$ with $g(x) = 0$ for every $x$ with $x.\mathrm{val} \ne 0$ and $x.\mathrm{val} \ne 1$. Then
+\[
+  \sum_{x : \mathrm{Fin}\ n} g(x) = g(\langle 0, \_\rangle) + g(\langle 1, \_\rangle).
+\]
+In Lean: \leanid{sum_fin_support_zero_one}.
+\end{lemma}
+
+\begin{proof}
+One isolates the term $x = 0$ with \leanid{Finset.add_sum_erase}, then the term $x = 1$; the remaining sum is zero term by term by the support hypothesis.
+\end{proof}
+
+\begin{lemma}[A sum with a single non-zero term]
+\label{lem:cap4-sum-ite}
+For $n, k : \mathbb{N}$ and $c : \mathbb{C}$,
+\[
+  \sum_{x : \mathrm{Fin}\ n} \bigl(\mathbf{1}_{x.\mathrm{val} = k}\, c\bigr) = \begin{cases} c & \text{se } k < n,\\ 0 & \text{altrimenti.}\end{cases}
+\]
+In Lean: \leanid{sum_fin_ite_val}.
+\end{lemma}
+
+\begin{proof}
+If $k < n$ the index $x_0 = \langle k, \_\rangle$ is the only one with $x.\mathrm{val} = k$, and \leanid{Finset.sum_eq_single} reduces the sum to $g(x_0) = c$; if $k \ge n$ no index has value $k$ and all terms are zero.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{sum_fin_support_zero_one} and \leanid{sum_fin_ite_val}]
+\label{lean:sum-lemmas}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN}:
+\begin{lstlisting}
+lemma sum_fin_support_zero_one {n : ℕ} (hn : 1 < n) (g : Fin n → ℂ)
+    (hzero : ∀ x : Fin n, x.val ≠ 0 → x.val ≠ 1 → g x = 0) :
+    (∑ x : Fin n, g x) = g ⟨0, by omega⟩ + g ⟨1, by omega⟩ := by
+  let i0 : Fin n := ⟨0, by omega⟩
+  let i1 : Fin n := ⟨1, by omega⟩
+  have hne01 : i0 ≠ i1 := by
+    intro h
+    have hv := congrArg Fin.val h
+    simp [i0, i1] at hv
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i0)]
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_erase.mpr ⟨hne01.symm, Finset.mem_univ i1⟩)]
+  have hrest : (∑ x ∈ (Finset.univ.erase i0).erase i1, g x) = 0 := by
+    apply Finset.sum_eq_zero
+    intro x hx
+    simp only [Finset.mem_erase, Finset.mem_univ, and_true] at hx
+    rcases hx with ⟨hx1, hx0⟩
+    apply hzero x
+    · intro h0
+      apply hx0
+      ext
+      simpa [i0] using h0
+    · intro h1
+      apply hx1
+      ext
+      simpa [i1] using h1
+  rw [hrest, add_zero]
+
+lemma sum_fin_ite_val (n k : ℕ) (c : ℂ) :
+    (∑ x : Fin n, if x.val = k then c else 0) = if _hk : k < n then c else 0 := by
+  by_cases hk : k < n
+  · rw [dif_pos hk]
+    let x0 : Fin n := ⟨k, hk⟩
+    rw [Finset.sum_eq_single x0]
+    · simp [x0]
+    · intro x _ hx
+      have hne : x.val ≠ k := fun h => hx (Fin.ext h)
+      simp [hne]
+    · intro hmem
+      exact False.elim (hmem (Finset.mem_univ x0))
+  · rw [dif_neg hk]
+    apply Finset.sum_eq_zero
+    intro x _
+    have hne : x.val ≠ k := fun h => hk (h ▸ x.isLt)
+    simp [hne]
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{teorema}[Orthogonality of the complement for every $n$]
+\label{thm:cap4-projcomp-annihilates}
+For every $n : \mathbb{N}$,
+\[
+  P_{\mathrm{comp},n}\, U_C^{(n)} = 0 \qquad \wedge \qquad P_{\mathrm{comp},n}\, U_L^{(n)} = 0.
+\]
+In Lean: \leanid{projComplementN_annihilates_generators}.
+\end{teorema}
+
+\begin{proof}
+One argues entrywise. If the row index $i$ is $0$ or $1$, the factor $P_{\mathrm{comp},n}$ has zero $(i,x)$ entry for every $x$ (the diagonal of the projector is $1$ only on indices different from $0,1$), and the product is zero. If $i \ne 0, 1$, one writes the product as a sum over $x$: the $(i,x)$ entry of $P_{\mathrm{comp},n}$ is non-zero only for $x = i$, and for that value the $(i,j)$ entry of $U_C^{(n)}$ (respectively $U_L^{(n)}$) is zero because $i \ne 0,1$. Hence every summand is zero.
+\end{proof}
+
+\begin{leanbox}[\leanid{projComplementN_annihilates_generators}]
+\label{lean:projcomp-annihilates}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN}:
+\begin{lstlisting}
+theorem projComplementN_annihilates_generators (n : ℕ) :
+    projComplementN n * U_CN n = 0 ∧ projComplementN n * U_LN n = 0
+\end{lstlisting}
+The proof, by cases on $i.\mathrm{val} = 0$, $i.\mathrm{val} = 1$ and \leanid{Finset.sum_eq_zero}, is in the file: here its statement is quoted, which is the mathematical content of the theorem.
+\end{leanbox}
+
+\subsection{\texorpdfstring{$n\times n$}{nxn} chirality and the chiral square}
+
+\begin{definizione}[The $n\times n$ chirality operator]
+\label{def:cap4-chin}
+One sets
+\[
+  \chi_{\mathrm{CL},n} := \frac{1}{2i}\,\bigl(U_C^{(n)} U_L^{(n)} - U_L^{(n)} U_C^{(n)}\bigr) = \frac{1}{2i}\,[U_C^{(n)}, U_L^{(n)}].
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{chiCLN}]
+\label{lean:chin}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN}:
+\begin{lstlisting}
+noncomputable def chiCLN (n : ℕ) : Mn n :=
+  ((1 : ℂ) / (2 * Complex.I)) • (U_CN n * U_LN n - U_LN n * U_CN n)
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Chiral identification for every $n$]
+\label{thm:cap4-chin-opyn}
+For every $n : \mathbb{N}$ one has
+\[
+  \chi_{\mathrm{CL},n} = -\,\mathrm{opYN}\ n.
+\]
+In Lean: \leanid{chiCLN_eq_neg_opYN}.
+\end{teorema}
+
+\begin{proof}
+The proof is a componentwise computation: one expands the products with \leanid{Matrix.mul_apply}, distinguishes the case $i.\mathrm{val} = 0$ and $j.\mathrm{val} = 1$ (and the symmetric one) from all the others, and applies the two sum lemmas \leanid{sum_fin_support_zero_one} and \leanid{sum_fin_ite_val}. In the active case the factor $1/(2i)$ multiplies $2$ and leaves $-i = (1/i)$; in the other cases the vector is zero. For $n \le 1$ the active sector is empty and both sides are the zero matrix.
+\end{proof}
+
+\begin{leanbox}[\leanid{chiCLN_eq_neg_opYN}]
+\label{lean:chin-opyn}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN}:
+\begin{lstlisting}
+theorem chiCLN_eq_neg_opYN (n : ℕ) :
+    chiCLN n = - opYN n
+\end{lstlisting}
+The complete proof occupies about seventy lines in the file, with a case analysis on $i.\mathrm{val}$ and $j.\mathrm{val}$: here its statement is quoted.
+\end{leanbox}
+
+\begin{teorema}[$n\times n$ Hermiticity]
+\label{thm:cap4-chin-hermitian}
+For every $n : \mathbb{N}$ one has $(\chi_{\mathrm{CL},n})^\dagger = \chi_{\mathrm{CL},n}$.
+In Lean: \leanid{chiCLN_isHermitian}.
+\end{teorema}
+
+\begin{proof}
+By Theorem~\ref{thm:cap4-chin-opyn}, $\chi_{\mathrm{CL},n} = -\mathrm{opYN}\ n$; the conjugate transpose of $\mathrm{opYN}\ n$ has $(i,j)$ entry equal to the conjugate of the $(j,i)$ entry: the two non-zero entries, $-i$ and $i$, swap and conjugate, and the matrix remains unchanged.
+\end{proof}
+
+\begin{leanbox}[\leanid{chiCLN_isHermitian}]
+\label{lean:chin-hermitian}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN}:
+\begin{lstlisting}
+theorem chiCLN_isHermitian (n : ℕ) : (chiCLN n)ᴴ = chiCLN n
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+One thus arrives at the theorem that gives the chapter its title: the square of the $n\times n$ chirality is the projector onto the active sector. The formula has a guard: for $n \le 1$ the active sector does not exist, and the right-hand side is the zero matrix.
+
+\begin{teorema}[Chiral square for every $n$]
+\label{thm:cap4-chin-sq}
+For every $n : \mathbb{N}$,
+\[
+  \chi_{\mathrm{CL},n}^2 = \begin{cases} I_n - P_{\mathrm{comp},n} & \text{se } 1 < n,\\ 0 & \text{altrimenti.}\end{cases}
+\]
+In Lean: \leanid{chiN_sq_eq_active_projector}.
+\end{teorema}
+
+\begin{proof}
+One writes $\chi_{\mathrm{CL},n} = -\mathrm{opYN}\ n$ (Theorem~\ref{thm:cap4-chin-opyn}); the square of $-A$ is $A^2$. For $1 < n$ one computes $\mathrm{opYN}\,n \cdot \mathrm{opYN}\,n$ entrywise: the product over $x : \mathrm{Fin}\ n$ reduces, by \leanid{sum_fin_support_zero_one}, to the terms $x = 0$ and $x = 1$. The $(0,0)$ entry equals $(-i)(i) = 1$, the $(1,1)$ entry equals $i(-i) = 1$, the others are zero (for $i = j \ge 2$ the row factor is zero; for $i \ne j$ at least one of the two indices is not active). Hence $\mathrm{opYN}\,n^2 = \mathrm{diag}(1,1,0,\dots,0) = I_n - P_{\mathrm{comp},n}$. For $n \le 1$ there are no indices with value $0$ and $1$ simultaneously, $\mathrm{opYN}\ n = 0$, and the guard $1 < n$ is false: both sides equal $0$.
+\end{proof}
+
+\begin{leanbox}[\leanid{chiN_sq_eq_active_projector}]
+\label{lean:chin-sq}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN}:
+\begin{lstlisting}
+theorem chiN_sq_eq_active_projector (n : ℕ) :
+    chiCLN n * chiCLN n = if 1 < n then 1 - projComplementN n else 0
+\end{lstlisting}
+The file contains two private support lemmas, \leanid{opYN_entry_eq} and \leanid{opYN_sq_apply}, which compute the square of \leanid{opYN n} entrywise; the proof of the theorem uses them and distinguishes the case $1 < n$.
+\end{leanbox}
+
+\subsection{\texorpdfstring{$n\times n$}{nxn} spectrum and uniform invariance}
+
+\begin{definizione}[Reduced Hamiltonian and $n\times n$ ground projector]
+\label{def:cap4-hqn}
+One sets
+\[
+  \chi_{\mathrm{diag},n} := \mathrm{opZN}\ n, \qquad
+  H_{Q,n}(\varepsilon,\delta) := (-\varepsilon)\,\chi_{\mathrm{diag},n} + \delta\,P_{\mathrm{comp},n}, \qquad
+  \rho_{\mathrm{ground},n} := \lvert 0\rangle\langle 0\rvert.
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{chiDiagN}, \leanid{H_QN}, \leanid{rhoGroundN}]
+\label{lean:hqn}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN}:
+\begin{lstlisting}
+def chiDiagN (n : ℕ) : Mn n := opZN n
+
+def H_QN (n : ℕ) (ε δ : ℝ) : Mn n :=
+  (- (ε : ℂ)) • chiDiagN n + (δ : ℂ) • projComplementN n
+
+def rhoGroundN (n : ℕ) : Mn n :=
+  Matrix.of fun i j =>
+    if i.val = 0 ∧ j.val = 0 then 1 else 0
+\end{lstlisting}
+The Hamiltonian has eigenvalues $-\varepsilon$ on the state $\lvert 0\rangle$, $+\varepsilon$ on $\lvert 1\rangle$, $\delta$ on all channels of the complement.
+\end{leanboxlong}
+
+\begin{teorema}[Uniform trace]
+\label{thm:cap4-trace-n}
+For every $n$ with $0 < n$,
+\[
+  \mathrm{Tr}\bigl(\rho_{\mathrm{ground},n}\,\chi_{\mathrm{diag},n}\bigr) = 1.
+\]
+In Lean: \leanid{trace_rhoGroundN_mul_chiDiagN}.
+\end{teorema}
+
+\begin{proof}
+$\rho_{\mathrm{ground},n}$ has its only non-zero entry in $(0,0)$, which exists because $0 < n$; $\chi_{\mathrm{diag},n} = \mathrm{opZN}\ n$ has $(0,0)$ entry equal to $1$. The trace of the product is the $(0,0)$ entry, that is $1$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{trace_rhoGroundN_mul_chiDiagN}]
+\label{lean:tracen}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN}:
+\begin{lstlisting}
+theorem trace_rhoGroundN_mul_chiDiagN {n : ℕ} (hn : 0 < n) :
+    Matrix.trace (rhoGroundN n * chiDiagN n) = 1 := by
+  let i0 : Fin n := ⟨0, hn⟩
+  have hi0_val : i0.val = 0 := rfl
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, rhoGroundN, chiDiagN,
+    opZN, Matrix.of_apply]
+  rw [Finset.sum_eq_single i0]
+  · rw [Finset.sum_eq_single i0]
+    · simp [i0]
+    · intro x _ hx_ne
+      have hx0 : x.val ≠ 0 := by
+        intro h0
+        apply hx_ne
+        ext
+        exact h0.trans hi0_val.symm
+      simp [hx0]
+    · intro hmem
+      exact False.elim (hmem (Finset.mem_univ i0))
+  · intro b _ hb_ne
+    have hb0 : b.val ≠ 0 := by
+      intro h0
+      apply hb_ne
+      ext
+      exact h0.trans hi0_val.symm
+    simp [hb0]
+  · intro hmem
+    exact False.elim (hmem (Finset.mem_univ i0))
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{proposizione}[The gaps of the $n\times n$ case]
+\label{prop:cap4-gapn}
+For $\varepsilon, \delta \in \mathbb{R}$ with $0 < \varepsilon$ and $-\varepsilon < \delta$,
+\[
+  0 < \delta - (-\varepsilon) \qquad \wedge \qquad 0 < \varepsilon - (-\varepsilon).
+\]
+In Lean: \leanid{energy_gaps_nxn_pos}.
+\end{proposizione}
+
+\begin{proof}
+The first is the hypothesis $-\varepsilon < \delta$; the second is $2\varepsilon > 0$.
+\end{proof}
+
+\begin{leanbox}[\leanid{energy_gaps_nxn_pos}]
+\label{lean:gapn}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN}:
+\begin{lstlisting}
+theorem energy_gaps_nxn_pos {ε δ : ℝ} (hε : 0 < ε) (hδ : -ε < δ) :
+    0 < δ - (-ε) ∧ 0 < ε - (-ε) :=
+  ⟨by linarith, by linarith⟩
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[General $n\times n$ bridge with \leanid{CH_set}]
+\label{thm:cap4-nxn-ground-trace}
+For every $n$ with $0 < n$, every $M : \leanid{SetModel}$ and every $\varepsilon, \delta$ with $0 < \varepsilon$ and $-\varepsilon < \delta$,
+\[
+  \begin{aligned}
+    &\bigl(\mathrm{CH\_set}\ M \leftrightarrow \mathrm{Ccanon\_set}\ M = (\aleph_2).\mathrm{ord}\bigr)\\
+    &\quad\wedge\; \bigl(0 < \delta - (-\varepsilon) \wedge 0 < \varepsilon - (-\varepsilon)\bigr)\\
+    &\quad\wedge\; \mathrm{Tr}\bigl(\rho_{\mathrm{ground},n}\,\chi_{\mathrm{diag},n}\bigr) = 1.
+  \end{aligned}
+\]
+In Lean: \leanid{nxn_ground_trace}.
+\end{teorema}
+
+\begin{proof}
+The first conjunct is \leanid{ch_set_iff_canon}, the second is Proposition~\ref{prop:cap4-gapn}, the third is Theorem~\ref{thm:cap4-trace-n} (which requires $0 < n$).
+\end{proof}
+
+\begin{leanbox}[\leanid{nxn_ground_trace}]
+\label{lean:nxn-ground-trace}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumN}:
+\begin{lstlisting}
+theorem nxn_ground_trace {n : ℕ} (hn : 0 < n) (M : SetModel.{u})
+    {ε δ : ℝ} (hε : 0 < ε) (hδ : -ε < δ) :
+    (CH_set M ↔ Ccanon_set M = (Cardinal.aleph (2 : Ordinal.{u})).ord) ∧
+    (0 < δ - (-ε) ∧ 0 < ε - (-ε)) ∧
+    Matrix.trace (rhoGroundN n * chiDiagN n) = 1 :=
+  ⟨ch_set_iff_canon M, energy_gaps_nxn_pos hε hδ, trace_rhoGroundN_mul_chiDiagN hn⟩
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{Coherence with the \texorpdfstring{$4\times 4$}{4x4} sectors}
+
+The case $n = 4$ of the general construction must coincide with the four-dimensional sector of \S\ref{sec:cap4-4x4}. The module records the coincidence in five alignment lemmas.
+
+\begin{proposizione}[$4\times 4$ alignment with the $n\times n$ case]
+\label{prop:cap4-alignment4}
+One has
+\[
+  \begin{aligned}
+    &\mathrm{opX4} = \mathrm{opXN}\ 4, \qquad
+    \mathrm{opY4} = \mathrm{opYN}\ 4, \qquad
+    \mathrm{opZ4} = \mathrm{opZN}\ 4,\\
+    &\mathrm{projBlock23} = P_{\mathrm{comp},4}, \qquad
+    \chi_{\mathrm{CL},4} = \chi_{\mathrm{CL},n}\ \text{per } n = 4.
+  \end{aligned}
+\]
+In Lean: \leanid{opX4_eq_opXN4}, \leanid{opY4_eq_opYN4}, \leanid{opZ4_eq_opZN4}, \leanid{projBlock23_eq_projComplement4}, \leanid{chiCL4_eq_chiCLN4}.
+\end{proposizione}
+
+\begin{proof}
+The first four are componentwise computations: for $n = 4$ the conditions ``$i.\mathrm{val} = 0 \wedge j.\mathrm{val} = 1$'' and ``$i = 0 \wedge j = 1$'' coincide, and the projector onto the complement of the indices $0,1$ in $\mathrm{Fin}\ 4$ is exactly the projector onto the channels $2,3$. The last follows from Theorems~\ref{thm:cap4-chi4-opy4} and~\ref{thm:cap4-chin-opyn}: $\chi_{\mathrm{CL},4} = -\mathrm{opY4} = -\mathrm{opYN}\ 4 = \chi_{\mathrm{CL},n}$ with $n = 4$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{SetModelQuantumAlignment4}: the five alignment lemmas]
+\label{lean:alignment4}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelQuantumAlignment4}:
+\begin{lstlisting}
+lemma opX4_eq_opXN4 : opX4 = opXN 4 := by
+  ext i j
+  simp only [opX4, opXN, Matrix.of_apply]
+  fin_cases i <;> fin_cases j <;> simp
+
+lemma opY4_eq_opYN4 : opY4 = opYN 4 := by
+  ext i j
+  simp only [opY4, opYN, Matrix.of_apply]
+  fin_cases i <;> fin_cases j <;> simp
+
+lemma opZ4_eq_opZN4 : opZ4 = opZN 4 := by
+  ext i j
+  simp only [opZ4, opZN, Matrix.of_apply]
+  fin_cases i <;> fin_cases j <;> simp
+
+lemma projBlock23_eq_projComplement4 : projBlock23 = projComplementN 4 := by
+  ext i j
+  simp only [projBlock23, projComplementN, Matrix.of_apply]
+  fin_cases i <;> fin_cases j <;> simp
+
+lemma chiCL4_eq_chiCLN4 : chiCL4 = chiCLN 4 := by
+  rw [chiCL4_eq_neg_opY4, chiCLN_eq_neg_opYN 4, opY4_eq_opYN4]
+\end{lstlisting}
+\end{leanboxlong}
+
+\medskip
+\noindent\textbf{Remark (The missing alignment for $3\times 3$).}\label{oss:cap4-alignment3}
+The module does not contain analogous alignment lemmas for the $3\times 3$ sector: it is not stated that \leanid{gellMann1} coincides with \leanid{opXN 3}, nor that \leanid{projChannel3} coincides with \leanid{projComplementN 3}. The two constructions are however defined entrywise with the same conditions, and the identification is immediate by computation; the module does not record it. A reader who wishes to use it in an external file must prove it as a separate lemma.
+% ------------------------------------------------------------
+\section{Finite interface and bridges with trajectories}
+\label{sec:cap4-interfaccia}
+
+\begin{intuizione}[A single interface for all dimensions]
+The $3\times 3$, $4\times 4$ and $n\times n$ sectors are built in separate namespaces, but they share the same form: a state $\rho$, an observable $O$, an expectation value $\mathrm{Tr}(\rho O)$. The module isolates this form in a minimal structure, \leanid{FiniteStateObs}, which does not depend on the dimension except as a parameter $n$. On the other side, the bridges with trajectories take up the vocabulary of the concrete model \leanid{SetModel}: along a trajectory $T : \mathbb{N} \to \mathrm{SetModel}$, if from a certain stage onwards no reals are added, the continuum hypothesis is preserved; if instead a real is added, it cannot hold in both stages.
+\end{intuizione}
+
+\subsection{States and observables in finite dimension}
+
+\begin{definizione}[State and observable in finite dimension]
+\label{def:cap4-finitestateobs}
+For $n : \mathbb{N}$ a \leanid{FiniteStateObs} $n$ is a structure with two fields $\rho, \mathrm{obs} : M_n(\mathbb{C})$. The expectation value is
+\[
+  \mathrm{expectation}\ s := \mathrm{Tr}(\rho_s\, \mathrm{obs}_s).
+\]
+The canonical configuration of the ground state is
+\[
+  \mathrm{groundStateChiObs}\ n := \bigl(\rho_{\mathrm{ground},n},\ \chi_{\mathrm{diag},n}\bigr).
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{FiniteStateObs} and \leanid{expectation}]
+\label{lean:finitestateobs}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelFiniteQuantumInterface}:
+\begin{lstlisting}
+structure FiniteStateObs (n : ℕ) where
+  rho : Mn n
+  obs : Mn n
+
+def expectation {n : ℕ} (s : FiniteStateObs n) : ℂ :=
+  Matrix.trace (s.rho * s.obs)
+
+def groundStateChiObs (n : ℕ) : FiniteStateObs n where
+  rho := rhoGroundN n
+  obs := chiDiagN n
+
+theorem expectation_groundStateChiObs {n : ℕ} (hn : 0 < n) :
+    expectation (groundStateChiObs n) = 1 := by
+  simpa [expectation, groundStateChiObs] using trace_rhoGroundN_mul_chiDiagN hn
+\end{lstlisting}
+The expectation value is a complex number: the structure does not require $\rho$ to be a density matrix nor $\mathrm{obs}$ to be self-adjoint. It is a minimal algebraic interface, not a physical model.
+\end{leanboxlong}
+
+\begin{proposizione}[Canonical expectation value]
+\label{prop:cap4-expectation}
+For every $n$ with $0 < n$,
+\[
+  \mathrm{expectation}\bigl(\mathrm{groundStateChiObs}\ n\bigr) = 1.
+\]
+In Lean: \leanid{expectation_groundStateChiObs}.
+\end{proposizione}
+
+\begin{proof}
+It is Theorem~\ref{thm:cap4-trace-n} rewritten in the notation of the interface:
+\[
+  \mathrm{expectation}\bigl(\mathrm{groundStateChiObs}\ n\bigr)
+  = \mathrm{Tr}\bigl(\rho_{\mathrm{ground},n}\,\chi_{\mathrm{diag},n}\bigr) = 1.
+\]
+\end{proof}
+
+\subsection{The bridges with trajectories}
+
+The two bridge namespaces with trajectories also belong to the public section of \leanfile{ImproveModel.lean} (opened at line~785): their three main declarations are exported and can be called from an external file with an ordinary \leanid{import}.
+
+\begin{teorema}[Preservation of \leanid{CH_set} along a trajectory without new reals]
+\label{thm:cap4-ch-set-preserved}
+Let $T : \leanid{SetTrajectory}$ and let $m \le n$. If from $m$ onwards no reals are added (\leanid{NoNewRealsFrom}\ T\ m) and \leanid{CH_set} $(T.\mathrm{model}\ m)$ holds, then
+\[
+  \mathrm{CH\_set}\ (T.\mathrm{model}\ n) \;\wedge\; \mathrm{Ccanon\_set}\ (T.\mathrm{model}\ n) = \mathrm{Ccanon\_set}\ (T.\mathrm{model}\ m).
+\]
+In Lean: \leanid{ch_set_preserved_and_canon_const_from}.
+\end{teorema}
+
+\begin{proof}
+The first conjunct is \leanid{ch_set_iff_from} (the continuum hypothesis is preserved along a tail without new reals); the second is \leanid{canon_stabilizes_from} (the canonical complexity stabilises on the same tail). Both are declarations of \leanfile{DeltaLog/DeltaLogicBase.lean}.
+\end{proof}
+
+\begin{teorema}[Not both \leanid{CH_set} after an addition of reals]
+\label{thm:cap4-not-both-ch}
+Let $T : \leanid{SetTrajectory}$ and let $m \le n$ with $\mathrm{AddsReal}\ (T.\mathrm{model}\ m)\ (T.\mathrm{model}\ n)$. Then
+\[
+  \neg\,\bigl(\mathrm{CH\_set}\ (T.\mathrm{model}\ m) \;\wedge\; \mathrm{CH\_set}\ (T.\mathrm{model}\ n)\bigr).
+\]
+In Lean: \leanid{not_both_ch_set_of_addsReal_along_traj}.
+\end{teorema}
+
+\begin{proof}
+If \leanid{CH_set} held in $m$ and a real were added, the continuum would grow strictly: $\mathrm{aleph1} = \mathrm{continuum}_m < \mathrm{continuum}_n$, against \leanid{CH_set} in $n$ which imposes $\mathrm{continuum}_n = \mathrm{aleph1}$. It is the lemma \leanid{not_ch_at_step_of_addsReal}, in \leanfile{DeltaLog/}\allowbreak\leanfile{DeltaLogicBase.lean}.
+\end{proof}
+
+\begin{teorema}[Invariance of \leanid{CH_set} without new reals]
+\label{thm:cap4-ch-set-iff}
+For $n$ with $0 < n$, $T : \leanid{SetTrajectory}$, $m \le k$, if \leanid{NoNewRealsFrom}\ T\ m\ and $0 < \varepsilon$, $-\varepsilon < \delta$, then
+\[
+  \mathrm{CH\_set}\ (T.\mathrm{model}\ k) \;\leftrightarrow\; \mathrm{CH\_set}\ (T.\mathrm{model}\ m).
+\]
+In Lean: \leanid{ch_set_iff_of_noNewReals}.
+\end{teorema}
+
+\begin{proof}
+It is \leanid{ch_set_iff_from} applied to $T$, $m$, $k$. The hypotheses $0 < n$, $0 < \varepsilon$, $-\varepsilon < \delta$ are present in the signature for uniformity with the interface of the $n\times n$ theorems, but they are not used in the proof (and indeed carry the underscore prefix).
+\end{proof}
+
+\begin{leanboxlong}[Bridges with trajectories]
+\label{lean:trajectory-bridges}
+In \leanfile{DeltaLog/ImproveModel.lean}, namespace \leanid{SetModelTrajectoryBridge} and \leanid{SetModelQuantumTrajectoryBridge} (exported declarations):
+\begin{lstlisting}
+theorem ch_set_preserved_and_canon_const_from (T : SetTrajectory.{u}) {m n : ℕ}
+    (hNoNew : NoNewRealsFrom T m) (hmn : m ≤ n) (hCHm : CH_set (T.model m)) :
+    CH_set (T.model n) ∧ Ccanon_set (T.model n) = Ccanon_set (T.model m) := by
+  refine ⟨(ch_set_iff_from T hNoNew hmn).mpr hCHm, ?_⟩
+  exact canon_stabilizes_from T hNoNew hmn
+
+theorem not_both_ch_set_of_addsReal_along_traj (T : SetTrajectory.{u}) {m n : ℕ}
+    (hAdd : AddsReal (T.model m) (T.model n)) :
+    ¬ (CH_set (T.model m) ∧ CH_set (T.model n)) := by
+  rintro ⟨hCHm, hCHn⟩
+  exact not_ch_at_step_of_addsReal T hCHm hAdd hCHn
+
+theorem ch_set_iff_of_noNewReals {n : ℕ} (_hn : 0 < n)
+    (T : SetTrajectory.{u}) {m k : ℕ} (hNoNew : NoNewRealsFrom T m)
+    (hmk : m ≤ k) {ε δ : ℝ} (_hε : 0 < ε) (_hδ : -ε < δ) :
+    CH_set (T.model k) ↔ CH_set (T.model m) := by
+  exact ch_set_iff_from T hNoNew hmk
+\end{lstlisting}
+\end{leanboxlong}
+
+% ------------------------------------------------------------
+\section{Balance of the formalisation}
+\label{sec:cap4-bilancio}
+
+The chapter has traversed four levels: vector complexity with three, four and $k+1$ components with their axioms; the $3\times 3$ Gell-Mann algebra; the $4\times 4$ sector with the secondary block; the general $n\times n$ case with the complementary projector. It is useful to take stock of what the Lean~4 project proves and what it assumes.
+
+\subsection{What is formalised}
+
+The declarations of the module \leanfile{DeltaLog/ImproveModel.lean} that this chapter has used are:
+\begin{itemize}
+  \item \textbf{three-component complexity} (namespace \leanid{SetModelQuantumN3}): \leanidb{LexLt3}, \leanidb{VectorComplexity3}, \leanidb{vecVal3}, \leanidb{VectorAIR3}, \leanidb{IsTypeBStep3}, \leanidb{IsTypeCStep3},\newline \leanidb{lexLt3_of_typeB}, \leanidb{lexLt3_of_typeC}, \leanidb{typeB_and_typeC_impossible_under_air3};
+  \item \textbf{$3\times 3$ algebra} (namespace \leanid{SetModelQuantumN3}): \leanidb{M3}, \leanidb{gellMann1}, \leanidb{gellMann2}, \leanidb{gellMann3}, \leanidb{projChannel3}, \leanidb{U_C3}, \leanidb{U_L3},\newline \leanidb{gellMann1_mul_gellMann3_eq_neg}, \leanidb{projChannel3_annihilates_generators}, \leanidb{chiCL3}, \leanidb{chiCL3_eq_neg_gellMann2},\newline \leanidb{chiCL3_isHermitian}, \leanidb{chi3_sq_eq_active_projector};
+  \item \textbf{$3\times 3$ spectrum} (namespace \leanid{SetModelQuantumN3}): \leanidb{chiDiag3}, \leanidb{H_Q3}, \leanidb{rhoGround3}, \leanidb{trace_rhoGround3_mul_HQ3}, \leanidb{trace_rhoGround3_mul_chiDiag3},\newline \leanidb{energy_gaps_3x3_pos}, \leanidb{n3_ground_trace};
+  \item \textbf{four-component complexity} (namespace \leanid{SetModelQuantumN4}): \leanidb{LexLt4}, \leanidb{VectorComplexity4}, \leanidb{vecVal4}, \leanidb{VectorAIR4}, \leanidb{IsStepDown4},\newline \leanidb{lexLt4_of_stepDown4}, \leanidb{stepDown4_impossible_under_air4};
+  \item \textbf{$4\times 4$ algebra} (namespace \leanid{SetModelQuantumN4}): \leanidb{M4}, \leanidb{opX4}, \leanidb{opY4}, \leanidb{opZ4}, \leanidb{projBlock23}, \leanidb{U_C4}, \leanidb{U_L4},\newline \leanidb{opX4_mul_opZ4_eq_neg}, \leanidb{projBlock23_annihilates_generators}, \leanidb{chiCL4}, \leanidb{chiCL4_eq_neg_opY4},\newline \leanidb{chiCL4_isHermitian}, \leanidb{chi4_sq_eq_block01_projector};
+  \item \textbf{$4\times 4$ spectrum} (namespace \leanid{SetModelQuantumN4}): \leanidb{chiDiag4}, \leanidb{H_Q4}, \leanidb{rhoGround4}, \leanidb{trace_rhoGround4_mul_HQ4}, \leanidb{trace_rhoGround4_mul_chiDiag4},\newline \leanidb{energy_gaps_4x4_pos}, \leanidb{n4_ground_trace};
+  \item \textbf{$n\times n$ case} (namespace \leanid{SetModelQuantumN}): \leanidb{LexLtN}, \leanidb{VectorComplexityN}, \leanidb{vecValN}, \leanidb{VectorAIRN}, \leanidb{Mn}, \leanidb{opXN}, \leanidb{opYN}, \leanidb{opZN},\newline \leanidb{projComplementN}, \leanidb{U_CN}, \leanidb{U_LN}, \leanidb{sum_fin_support_zero_one}, \leanidb{sum_fin_ite_val},\newline \leanidb{projComplementN_annihilates_generators}, \leanidb{chiCLN}, \leanidb{chiCLN_eq_neg_opYN}, \leanidb{chiCLN_isHermitian},\newline \leanidb{chiN_sq_eq_active_projector}, \leanidb{chiDiagN}, \leanidb{H_QN}, \leanidb{rhoGroundN}, \leanidb{trace_rhoGroundN_mul_chiDiagN},\newline \leanidb{energy_gaps_nxn_pos}, \leanidb{nxn_ground_trace};
+  \item \textbf{alignment} (namespace \leanid{SetModelQuantumAlignment4}): \leanidb{opX4_eq_opXN4}, \leanidb{opY4_eq_opYN4}, \leanidb{opZ4_eq_opZN4},\newline \leanidb{projBlock23_eq_projComplement4}, \leanidb{chiCL4_eq_chiCLN4};
+  \item \textbf{finite interface} (namespace \leanid{SetModelFiniteQuantumInterface}): \leanidb{FiniteStateObs}, \leanidb{expectation}, \leanidb{groundStateChiObs}, \leanidb{expectation_groundStateChiObs};
+  \item \textbf{bridges with trajectories} (exported declarations): \leanidb{ch_set_preserved_and_canon_const_from},\newline \leanidb{not_both_ch_set_of_addsReal_along_traj}, \leanidb{ch_set_iff_of_noNewReals}.
+\end{itemize}
+
+\subsection{What is not formalised}
+
+\begin{enumerate}
+  \item \textbf{The vector axioms are hypotheses.} \leanid{VectorAIR3}, \leanid{VectorAIR4} and \leanid{VectorAIRN} are structures whose field \leanid{no_lex_decrease} is an assumption, not a theorem: the module does not prove that the extensions $M \hookrightarrow_{\mathrm{e}} N$ satisfy the lexicographic non-decrease condition. The impossibility theorems (\leanid{typeB_and_typeC_impossible_under_air3}, \leanid{stepDown4_impossible_under_air4}) are consequences conditional on that field.
+  \item \textbf{The two notions of complexity are not connected.} \leanid{VectorComplexity3}, \leanid{VectorComplexity4} and \leanid{VectorComplexityN} are not instances of the abstract \leanid{VectorComplexity} of \leanid{DeltaLogicBase}, nor does the module prove that the components $c_A, c_B, c_C$ (or $c_1, \dots, c_4$, or $\mathrm{comp}$) grow along $M \hookrightarrow_{\mathrm{e}} N$: they are arbitrary functions from \leanid{SetModel} to the ordinals. Moreover $M \hookrightarrow_{\mathrm{e}} N$ means only $M.\mathrm{continuum} \le N.\mathrm{continuum}$: there is no link between this inequality and the values of the components.
+  \item \textbf{Gell-Mann only in part.} The module defines three matrices (\leanid{gellMann1}, \leanid{gellMann2}, \leanid{gellMann3}), which are the first three standard Gell-Mann matrices; the other five ($\lambda_4, \dots, \lambda_8$) are not defined, and neither the commutation relations of $\mathfrak{su}(3)$ nor the structure constants are formalised. The expression ``$3\times 3$ Gell-Mann algebra'' in the text must be read as ``the three generators of the active block''.
+  \item \textbf{The $4\times 4$ sector is not a full algebra.} \leanid{opX4}, \leanid{opY4}, \leanid{opZ4} act only on the block $(0,1)$ and vanish on $(2,3)$; no generator connects the two blocks. \leanid{projBlock23} is the projector onto the channels $2,3$, not a generator: the ``four-dimensional sector'' is the Pauli matrix in the active block plus a frozen secondary block.
+  \item \textbf{The domain guards.} \leanid{chiN_sq_eq_active_projector} has the conditional form \leanid{if 1 < n then 1 - projComplementN n else 0}: the identity $\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n}$ holds for $1 < n$, while for $n \le 1$ both sides are zero. \leanid{trace_rhoGroundN_mul_chiDiagN} and \leanid{nxn_ground_trace} require $0 < n$: the index $0$ must exist.
+  \item \textbf{The conjunctions with $CH$.} \leanid{n3_ground_trace}, \leanid{n4_ground_trace} and \leanid{nxn_ground_trace} are conjunctions of three independent facts --- the equivalence \leanid{ch_set_iff_canon}, the positivity of the gaps, the unit trace --- and they prove no implication from the ground state to the continuum hypothesis. The link with $CH$ is the shared model $M : \mathrm{SetModel}$.
+  \item \textbf{The model \leanid{SetModel} is minimal.} It has only two cardinal fields, $\mathrm{aleph1}$ and $\mathrm{continuum}$, with $\mathrm{aleph1} = \aleph_1$ and $\mathrm{aleph1} \le \mathrm{continuum}$; there is no forcing construction, no names, no generic filters. \leanid{Ext} is the inequality of the continuum and \leanid{AddsReal} the strict inequality: the model is the smallest that allows one to state $CH$ and its failure.
+  \item \textbf{The missing alignment.} The two bridge namespaces, \leanidb{SetModelTrajectoryBridge} and \leanidb{SetModelQuantumTrajectoryBridge}, are exported (public section opened at line~785); one of the three declarations, \leanid{ch_set_iff_of_noNewReals}, has three unused hypotheses (\texttt{\_hn}, \texttt{\_h$\varepsilon$}, \texttt{\_h$\delta$}) and concludes with the already quoted \leanid{ch_set_iff_from}. The support lemmas \leanid{sum_fin_le_one_eval}, \leanid{opYN_entry_eq} and \leanid{opYN_sq_apply} are \leanid{private}. Finally the alignment of the $3\times 3$ sector with the $n\times n$ case is not recorded in the module: that \leanid{gellMann1} coincides with \leanid{opXN 3} and \leanid{projChannel3} with \leanid{projComplementN 3} is true by computation but is not a lemma.
+\end{enumerate}
+
+\begin{leanbox}[Status of the formalisation]
+\label{lean:bilancio-cap4}
+In summary: vector complexity with three, four and $k+1$ components with the corresponding axioms is defined; the impossibility of Type~B and Type~C steps under \leanid{VectorAIR3} and of the descent step under \leanid{VectorAIR4} is proved; the Gell-Mann matrices $\lambda_1, \lambda_2, \lambda_3$, the anticommutation, the vanishing of the complement, the identities $\chi_{\mathrm{CL},3} = -\lambda_2$, $\chi_{\mathrm{CL},4} = -\mathrm{opY4}$, $\chi_{\mathrm{CL},n} = -\mathrm{opYN}\ n$ are proved by computation; the chiral square $\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n}$ (for $1 < n$) is proved; the unit traces and the gaps are proved; the five $4\times 4$ alignment lemmas are proved; the \leanid{FiniteStateObs} interface and the internal bridges with trajectories are defined and proved. No Lean file was modified to write this chapter.
+\end{leanbox}
+
+% ------------------------------------------------------------
+\section{Exercises and summary}
+\label{sec:cap4-esercizi}
+
+\subsection{Exercises}
+
+\begin{enumerate}[label=\textbf{Exercise 4.\arabic*.},leftmargin=2.2em]
+  \item Compute $\chi_{\mathrm{CL},3} = \frac{1}{2i}[U_C^{(3)}, U_L^{(3)}]$ with $U_C^{(3)} = \lambda_1$ and $U_L^{(3)} = \lambda_3$, and verify that $\chi_{\mathrm{CL},3} = -\lambda_2$.
+  \item Prove componentwise that $\lambda_1\lambda_3 = -\lambda_3\lambda_1$.
+  \item Prove that $P_2\, U_C^{(3)} = 0$.
+  \item Prove that $\chi_{\mathrm{CL},3}^2 = I_3 - P_2$.
+  \item Prove that if $\mathrm{IsTypeBStep3}\ V\ M\ N$, then $\mathrm{LexLt3}\ (\mathrm{vecVal3}\ V\ N)\ (\mathrm{vecVal3}\ V\ M)$.
+  \item Prove that under \leanid{VectorAIR3} no extension $M \hookrightarrow_{\mathrm{e}} M_B$ carries a step of Type~B, and no $M \hookrightarrow_{\mathrm{e}} M_C$ a step of Type~C.
+  \item Write $H_{Q,3}(\varepsilon,\delta)$ as a diagonal matrix and verify that $\mathrm{Tr}(\rho_{\mathrm{ground},3}\, H_{Q,3}) = -\varepsilon$.
+  \item Prove that for $n \ge 2$ one has $\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n}$, starting from \leanidb{chiN_sq_eq_active_projector}.
+  \item Compute $\mathrm{Tr}(\rho_{\mathrm{ground},n}\,\chi_{\mathrm{diag},n})$ for $n > 0$.
+  \item Deduce from the alignment lemmas that $\chi_{\mathrm{CL},4}^2 = I_4 - P_{\mathrm{comp},4}$.
+\end{enumerate}
+
+\subsection{Solutions to three selected exercises}
+
+\medskip
+\noindent\textbf{Solution of Exercise 4.1.} With $U_C^{(3)} = \lambda_1$ and $U_L^{(3)} = \lambda_3$ one has
+\[
+  \lambda_1\lambda_3 = \begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix},
+  \qquad
+  \lambda_3\lambda_1 = \begin{pmatrix} 0 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix},
+\]
+hence the commutator is $2\begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$. Since $\frac{1}{2i}\cdot 2 = \frac{1}{i} = -i$,
+\[
+  \chi_{\mathrm{CL},3} = -i\begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}
+  = \begin{pmatrix} 0 & i & 0 \\ -i & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}
+  = -\lambda_2.
+\]
+
+\medskip
+\noindent\textbf{Solution of Exercise 4.4.} By Theorem~\ref{thm:cap4-chi3-gellmann}, $\chi_{\mathrm{CL},3} = -\lambda_2$; hence $\chi_{\mathrm{CL},3}^2 = \lambda_2^2$. The only non-zero entries of $\lambda_2$ are $(0,1) = -i$ and $(1,0) = i$; in the product
+\[
+  (\lambda_2^2)_{ij} = \sum_{k=0}^{2} (\lambda_2)_{ik}(\lambda_2)_{kj}
+\]
+only the terms with $k = 1$ and $i = j = 0$ (which equals $(-i)(i) = 1$) and with $k = 0$ and $i = j = 1$ (which equals $i(-i) = 1$) survive. Hence $\lambda_2^2 = \mathrm{diag}(1,1,0) = I_3 - P_2$.
+
+\medskip
+\noindent\textbf{Solution of Exercise 4.8.} For $n \ge 2$ the guard $1 < n$ of \leanid{chiN_sq_eq_active_projector} is true, and the theorem directly gives $\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n}$. In detail: $\chi_{\mathrm{CL},n} = -\mathrm{opYN}\ n$ (Theorem~\ref{thm:cap4-chin-opyn}), and the square of $-\mathrm{opYN}\ n$ is $\mathrm{opYN}\ n^2$; entrywise, with Lemma~\ref{lem:cap4-sum-support}, the $(0,0)$ entry equals $(-i)(i) = 1$, the $(1,1)$ entry equals $i(-i) = 1$, and all the others are zero. Since $P_{\mathrm{comp},n} = \mathrm{diag}(0,0,1,\dots,1)$ on the indices $2,\dots,n-1$, one concludes $\chi_{\mathrm{CL},n}^2 = \mathrm{diag}(1,1,0,\dots,0) = I_n - P_{\mathrm{comp},n}$.
+
+\subsection{Summary of Chapter 4}
+
+Table~\ref{tab:v3-cap4-map} collects the Lean declarations used in the chapter. The module is always \textbf{IMP} = \leanfile{DeltaLog/ImproveModel.lean}; all the declarations of the table are exported. The status \texttt{[P]} marks the theorems proved from the definitions and the hypotheses declared in the chapter, \texttt{[H]} the structure fields assumed as hypotheses, \texttt{def} the definitions.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.40\textwidth} p{0.38\textwidth} c c@{}}
+\caption{The declarations of Chapter 4.}\label{tab:v3-cap4-map}\\
+\toprule
+\textbf{Declaration} & \textbf{Content} & \textbf{Status} & \textbf{Mod.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Declaration} & \textbf{Content} & \textbf{Status} & \textbf{Mod.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanidb{LexLt3} & lexicographic order on triples of ordinals & def & IMP \\
+\leanidb{VectorComplexity3} & three-component complexity & def & IMP \\
+\leanidb{VectorAIR3} & three-component vector axiom & def & IMP \\
+\leanidb{VectorAIR3.no_lex_decrease} & no lexicographic decrease & [H] & IMP \\
+\leanidb{IsTypeBStep3} & step of Type B & def & IMP \\
+\leanidb{IsTypeCStep3} & step of Type C & def & IMP \\
+\leanidb{lexLt3_of_typeB} & a step of Type B is a decrease & [P] & IMP \\
+\leanidb{lexLt3_of_typeC} & a step of Type C is a decrease & [P] & IMP \\
+\leanidb{typeB_and_typeC_impossible_under_air3} & impossibility of Types B and C & [P] & IMP \\
+\leanidb{gellMann1} & Gell-Mann matrix $\lambda_1$ & def & IMP \\
+\leanidb{gellMann2} & Gell-Mann matrix $\lambda_2$ & def & IMP \\
+\leanidb{gellMann3} & Gell-Mann matrix $\lambda_3$ & def & IMP \\
+\leanidb{projChannel3} & channel projector $P_2 = \lvert 2\rangle\langle 2\rvert$ & def & IMP \\
+\leanidb{gellMann1_mul_gellMann3_eq_neg} & anticommutation $\lambda_1\lambda_3 = -\lambda_3\lambda_1$ & [P] & IMP \\
+\leanidb{projChannel3_annihilates_generators} & $P_2 U_C^{(3)} = P_2 U_L^{(3)} = 0$ & [P] & IMP \\
+\leanidb{chiCL3} & $3\times 3$ chirality & def & IMP \\
+\leanidb{chiCL3_eq_neg_gellMann2} & $\chi_{\mathrm{CL},3} = -\lambda_2$ & [P] & IMP \\
+\leanidb{chiCL3_isHermitian} & Hermiticity of $\chi_{\mathrm{CL},3}$ & [P] & IMP \\
+\leanidb{chi3_sq_eq_active_projector} & $\chi_{\mathrm{CL},3}^2 = I_3 - P_2$ & [P] & IMP \\
+\leanidb{H_Q3} & reduced $3\times 3$ Hamiltonian & def & IMP \\
+\leanidb{trace_rhoGround3_mul_HQ3} & $\mathrm{Tr}(\rho_{\mathrm{ground},3} H_{Q,3}) = -\varepsilon$ & [P] & IMP \\
+\leanidb{trace_rhoGround3_mul_chiDiag3} & $\mathrm{Tr}(\rho_{\mathrm{ground},3}\chi_{\mathrm{diag},3}) = 1$ & [P] & IMP \\
+\leanidb{energy_gaps_3x3_pos} & positive gaps of the $3\times 3$ sector & [P] & IMP \\
+\leanidb{n3_ground_trace} & $3\times 3$ bridge with $\mathrm{CH\_set}$ & [P] & IMP \\
+\leanidb{LexLt4} & lexicographic order on quadruples & def & IMP \\
+\leanidb{VectorComplexity4} & four-component complexity & def & IMP \\
+\leanidb{VectorAIR4} & four-component vector axiom & def & IMP \\
+\leanidb{IsStepDown4} & descent step & def & IMP \\
+\leanidb{lexLt4_of_stepDown4} & a descent step is a decrease & [P] & IMP \\
+\leanidb{stepDown4_impossible_under_air4} & impossibility of the descent step & [P] & IMP \\
+\leanidb{opX4} & generator $X$ on the block $(0,1)$ & def & IMP \\
+\leanidb{opY4} & chiral generator $Y$ on the block $(0,1)$ & def & IMP \\
+\leanidb{opZ4} & generator $Z$ on the block $(0,1)$ & def & IMP \\
+\leanidb{projBlock23} & projector onto the channels $(2,3)$ & def & IMP \\
+\leanidb{opX4_mul_opZ4_eq_neg} & $4\times 4$ anticommutation & [P] & IMP \\
+\leanidb{projBlock23_annihilates_generators} & the secondary block is annihilated & [P] & IMP \\
+\leanidb{chiCL4} & $4\times 4$ chirality & def & IMP \\
+\leanidb{chiCL4_eq_neg_opY4} & $\chi_{\mathrm{CL},4} = -\mathrm{opY4}$ & [P] & IMP \\
+\leanidb{chiCL4_isHermitian} & Hermiticity of $\chi_{\mathrm{CL},4}$ & [P] & IMP \\
+\leanidb{chi4_sq_eq_block01_projector} & $\chi_{\mathrm{CL},4}^2 = I_4 - \mathrm{projBlock23}$ & [P] & IMP \\
+\leanidb{H_Q4} & reduced $4\times 4$ Hamiltonian & def & IMP \\
+\leanidb{trace_rhoGround4_mul_HQ4} & $\mathrm{Tr}(\rho_{\mathrm{ground},4} H_{Q,4}) = -\varepsilon$ & [P] & IMP \\
+\leanidb{trace_rhoGround4_mul_chiDiag4} & $\mathrm{Tr}(\rho_{\mathrm{ground},4}\chi_{\mathrm{diag},4}) = 1$ & [P] & IMP \\
+\leanidb{energy_gaps_4x4_pos} & positive gaps of the $4\times 4$ sector & [P] & IMP \\
+\leanidb{n4_ground_trace} & $4\times 4$ bridge with $\mathrm{CH\_set}$ & [P] & IMP \\
+\leanidb{LexLtN} & recursive lexicographic order & def & IMP \\
+\leanidb{VectorComplexityN} & $k+1$ component complexity & def & IMP \\
+\leanidb{VectorAIRN} & $k+1$ component vector axiom & def & IMP \\
+\leanidb{opXN} & generator $X$ $n\times n$ & def & IMP \\
+\leanidb{opYN} & chiral generator $Y$ $n\times n$ & def & IMP \\
+\leanidb{opZN} & generator $Z$ $n\times n$ & def & IMP \\
+\leanidb{projComplementN} & complementary projector $P_{\mathrm{comp},n}$ & def & IMP \\
+\leanidb{sum_fin_support_zero_one} & sum with support in $\{0,1\}$ & [P] & IMP \\
+\leanidb{sum_fin_ite_val} & sum with a single non-zero term & [P] & IMP \\
+\leanidb{projComplementN_annihilates_generators} & $P_{\mathrm{comp},n} U_C^{(n)} = P_{\mathrm{comp},n} U_L^{(n)} = 0$ & [P] & IMP \\
+\leanidb{chiCLN} & $n\times n$ chirality & def & IMP \\
+\leanidb{chiCLN_eq_neg_opYN} & $\chi_{\mathrm{CL},n} = -\mathrm{opYN}\ n$ & [P] & IMP \\
+\leanidb{chiCLN_isHermitian} & Hermiticity of $\chi_{\mathrm{CL},n}$ & [P] & IMP \\
+\leanidb{chiN_sq_eq_active_projector} & $\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n}$ for $1 < n$ & [P] & IMP \\
+\leanidb{H_QN} & reduced $n\times n$ Hamiltonian & def & IMP \\
+\leanidb{trace_rhoGroundN_mul_chiDiagN} & $\mathrm{Tr}(\rho_{\mathrm{ground},n}\chi_{\mathrm{diag},n}) = 1$ & [P] & IMP \\
+\leanidb{energy_gaps_nxn_pos} & positive gaps of the $n\times n$ case & [P] & IMP \\
+\leanidb{nxn_ground_trace} & general $n\times n$ bridge with $\mathrm{CH\_set}$ & [P] & IMP \\
+\leanidb{opX4_eq_opXN4} & alignment of $\mathrm{opX4}$ & [P] & IMP \\
+\leanidb{opY4_eq_opYN4} & alignment of $\mathrm{opY4}$ & [P] & IMP \\
+\leanidb{opZ4_eq_opZN4} & alignment of $\mathrm{opZ4}$ & [P] & IMP \\
+\leanidb{projBlock23_eq_projComplement4} & alignment of the projectors & [P] & IMP \\
+\leanidb{chiCL4_eq_chiCLN4} & alignment of the chiralities & [P] & IMP \\
+\leanidb{FiniteStateObs} & state and observable in finite dimension & def & IMP \\
+\leanidb{expectation} & expectation value $\mathrm{Tr}(\rho\,\mathrm{obs})$ & def & IMP \\
+\leanidb{groundStateChiObs} & ground state--chirality configuration & def & IMP \\
+\leanidb{expectation_groundStateChiObs} & canonical expectation value $1$ & [P] & IMP \\
+\leanidb{ch_set_preserved_and_canon_const_from} & preservation of CH and of the complexity & [P] & IMP \\
+\leanidb{not_both_ch_set_of_addsReal_along_traj} & not both CH after a real is added & [P] & IMP \\
+\leanidb{ch_set_iff_of_noNewReals} & invariance of CH without new reals & [P] & IMP \\
+\end{longtable}
+}
+
+\begin{intuizione}[Towards Weyl systems]
+The chapter has measured the chiral hierarchy in finite dimension: from the qubit to the qutrit, to the $4\times 4$ sector, up to $n\times n$. Everything has remained at the level of matrices and projectors. The next chapter makes the leap: the forcing operators become unitaries on a complex Hilbert space $\mathcal{H}$, even infinite-dimensional, and the Weyl relation $U_C U_L = e^{i\theta} U_L U_C$ with $\sin\theta \ne 0$ replaces the anticommutation. The Weyl product $W = U_C U_L$ and the normalised chirality $\hat\chi = \frac{1}{2i}(W - W^\dagger)$ take the place of $\chi_{\mathrm{CL}} = -\sigma_Y$; the Finite-Dimensional Obstruction Theorem will show that a unitary realisation of the Weyl system does not exist in finite dimension, and the clock-and-shift construction on $\mathbb{C}^d$ ($d \ge 3$) will provide the concrete model. The Pauli and Gell-Mann matrices of this chapter are the degenerate case $\theta = \pi$ of that structure.
+\end{intuizione}

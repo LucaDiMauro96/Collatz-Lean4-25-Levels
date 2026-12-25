@@ -1,0 +1,51 @@
+{
+  "arithmetic": {
+    "maximum_two_lift_modulus": 64,
+    "maximum_word_length": 12,
+    "snoc_cases": 16382,
+    "two_lift_cases": 4160,
+    "words_checked": 8191
+  },
+  "lean_invoked": false,
+  "static": {
+    "bytes": 7397,
+    "declarations": [
+      "gauss_eq_or_eq_add_of_modEq",
+      "gaussCanonicalResidue_snoc_modEq",
+      "gaussCanonicalResidue_snoc_eq_or_eq_add",
+      "gaussCanonicalResidue_snoc_eq_self_iff",
+      "gaussCanonicalResidue_snoc_update",
+      "gaussCanonicalResidue_snoc_false",
+      "gaussCanonicalResidue_snoc_true_congr",
+      "gaussCanonicalResidue_snoc_true_eq_self_iff"
+    ],
+    "delimiters_balanced": true,
+    "duplicate_declarations_in_level23": [],
+    "forbidden_constructs_absent": [
+      "\\bsorry\\b",
+      "\\badmit\\b",
+      "\\bnative_decide\\b",
+      "\\bopaque\\b",
+      "\\bunsafe\\b",
+      "\\bpartial\\b",
+      "\\baxiom\\b",
+      "\\bset_option\\b",
+      "\\bdef\\b",
+      "\u03bb"
+    ],
+    "level23_dependencies_checked": [
+      "theorem gaussCanonicalResidue_modEq",
+      "theorem gaussCanonicalResidue_lt",
+      "theorem gaussCanonicalResidue_parityWord",
+      "theorem parityWord_gaussCanonicalResidue",
+      "theorem parityWord_succ",
+      "theorem three_pow_coprime_two_pow",
+      "theorem wordCorrection_snoc",
+      "theorem parityBit_of_odd",
+      "theorem parityBit_of_even"
+    ],
+    "lines": 154,
+    "sha256": "9535429b21f9124b9a5ee5ae94bb97955f00ccec5ea1c1338ea63bf41487107d"
+  },
+  "status": "pass"
+}

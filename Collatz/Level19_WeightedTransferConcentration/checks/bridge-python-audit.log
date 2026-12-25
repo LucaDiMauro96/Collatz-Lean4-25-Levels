@@ -1,0 +1,105 @@
+{
+  "checks": {
+    "affine_identity": 1792,
+    "endpoint_nonincreasing_prefixes": 888,
+    "non_descent_lower_bounds": 635,
+    "pairwise_implies_endpoint": 508,
+    "parity_word_residue_pairs": 458752,
+    "positive_gap_natural_equivalence": 1256,
+    "positive_gap_rational_equivalence": 1249,
+    "positive_time_rebel_exclusions": 632
+  },
+  "counterexamples": {
+    "non_strict_gap_bound_has_no_strict_drop": {
+      "C": 1,
+      "S": 1,
+      "gap_times_n": 1,
+      "k": 2,
+      "n": 1,
+      "orbit": [
+        1,
+        2,
+        1
+      ],
+      "strict_endpoint_drop": false
+    },
+    "positive_gap_bound_cannot_conclude_rebel": {
+      "C": 0,
+      "S": 0,
+      "correction_threshold": 4,
+      "k": 1,
+      "n": 4,
+      "orbit": [
+        4,
+        2
+      ],
+      "rebel": false,
+      "three_pow": 1,
+      "two_pow": 2
+    },
+    "small_correction_without_gap_is_insufficient": {
+      "C": 1,
+      "S": 1,
+      "absolute_bound_C_lt_two_pow_times_n": true,
+      "k": 1,
+      "n": 3,
+      "orbit": [
+        3,
+        5
+      ],
+      "rebel": true,
+      "strict_endpoint_drop": false
+    }
+  },
+  "fin_residue_rebel_counts_by_k": {
+    "0": 1,
+    "1": 1,
+    "2": 1,
+    "3": 4,
+    "4": 5,
+    "5": 6,
+    "6": 22
+  },
+  "range": {
+    "max_k": 6,
+    "max_n": 255
+  },
+  "rebel_counts_by_k": {
+    "0": {
+      "non_rebel": 0,
+      "rebel": 256
+    },
+    "1": {
+      "non_rebel": 128,
+      "rebel": 128
+    },
+    "2": {
+      "non_rebel": 192,
+      "rebel": 64
+    },
+    "3": {
+      "non_rebel": 128,
+      "rebel": 128
+    },
+    "4": {
+      "non_rebel": 176,
+      "rebel": 80
+    },
+    "5": {
+      "non_rebel": 208,
+      "rebel": 48
+    },
+    "6": {
+      "non_rebel": 168,
+      "rebel": 88
+    }
+  },
+  "schema": 1,
+  "status": "PASS",
+  "zero_time": {
+    "C": 0,
+    "S": 0,
+    "endpoint_nonincreasing_for_every_n": true,
+    "rebel_for_every_n": true
+  }
+}

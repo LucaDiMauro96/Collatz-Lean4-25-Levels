@@ -1,0 +1,3 @@
+Exact identity and sharp bound passed for 270 prefixes (n=1..30, k=0..8).
+Checked 38 closed-orbit prefixes, including all S=1 cases: only (1,2,0) and (2,2,1).
+Trivial values C(1,2)=1 and C(2,2)=2, log reduction, and all-odd equality passed.

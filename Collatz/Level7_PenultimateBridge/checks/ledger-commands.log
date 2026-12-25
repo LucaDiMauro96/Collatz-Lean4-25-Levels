@@ -1,0 +1,5 @@
+added 11. PROVED #1: Modulo Livello 7 autonomo verificato: sharp bounds, kernel k≤19, Carry e chiusura condizionata Level 8, con gap Baker e non-indipendenza espliciti, usando #2 #5 #6 #7 #8 #9 #10 — checks/11-proof.md
+added 12. CHECK #11 [self]: PASS: lettura della copia pulita, algebra, quantificatori, tutti i casi, adapter e confini aperti; nessun gap trovato — checks/11-read.md
+added 13. CHECK #11 [compute]: PASS: 15299 assertion indipendenti su 129 dati affini, 10830 orbite, 2176 prefissi bit, sharp bounds, famiglia e Carry — checks/11-compute.md
+added 14. CHECK #11 [lean]: PASS: build diretta zero warning, Collatz 8713 job, completa 8725 job, 245/245 report standard e tipi confrontati — checks/11-lean.md
+added 15. CHECK #11 [model]: PASS: tre audit integrati accettati dopo riesecuzione; corretto il parsing attributi e verificati 182/182 teoremi piu' cross-level — checks/11-model.md

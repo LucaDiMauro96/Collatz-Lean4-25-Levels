@@ -1,0 +1,26 @@
+'Collatz2AdicFinitaryBridge.Level4EdgeTests.all_finitary_cycle_exclusion_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.Level4EdgeTests.wordOne_data' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.Level4EdgeTests.wordTwo_data' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.Level4EdgeTests.wordOne_actual_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.Level4EdgeTests.wordTwo_actual_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.Level4EdgeTests.wordOne_periodicState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.Level4EdgeTests.wordTwo_periodicState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.Level4EdgeTests.all_even_three_data' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.Level4EdgeTests.zmod_one_euler' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.Level4EdgeTests.zmod_one_periodic' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.Level4EdgeTests.one_bit_odd_negative_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.Level4EdgeTests.binary_bits_differ_from_accelerated_parity_at_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

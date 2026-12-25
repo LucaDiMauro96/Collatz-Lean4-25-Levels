@@ -1,0 +1,4 @@
+'CollatzEliminateOscillating.affine_identity_even_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.minimalCounterexample_no_even_tail_drop_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

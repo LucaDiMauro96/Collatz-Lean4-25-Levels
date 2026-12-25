@@ -1,0 +1,37 @@
+.ultramath/smy0fiec6/m3/OrbitWordInfrastructure.lean:116:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (List.ofFn ?f).get ?i
+in the target expression
+  (List.ofFn fun j => parityVector n ↑j).get j = parityVector n ↑j
+
+n k : ℕ
+j : Fin (parityWord n k).length
+⊢ (List.ofFn fun j => parityVector n ↑j).get j = parityVector n ↑j
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    j
+  has type
+    Fin (parityWord n k).length
+  but is expected to have type
+    Fin (List.ofFn fun j => parityVector n ↑j).length
+  in the application
+    (List.ofFn fun j => parityVector n ↑j).get j
+.ultramath/smy0fiec6/m3/OrbitWordInfrastructure.lean:134:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  acceleratedOrbit ?n (?j + ?k)
+in the target expression
+  parityWord n j ++ parityWord (acceleratedOrbit n j) k ++ [parityVector n (j + k)] =
+    parityWord n j ++ (parityWord (acceleratedOrbit n j) k ++ [parityVector (acceleratedOrbit n j) k])
+
+case succ
+n j k : ℕ
+ih : parityWord n (j + k) = parityWord n j ++ parityWord (acceleratedOrbit n j) k
+⊢ parityWord n j ++ parityWord (acceleratedOrbit n j) k ++ [parityVector n (j + k)] =
+    parityWord n j ++ (parityWord (acceleratedOrbit n j) k ++ [parityVector (acceleratedOrbit n j) k])
+.ultramath/smy0fiec6/m3/OrbitWordInfrastructure.lean:156:2: error: Type mismatch
+  List.count_true_add_count_false (parityWord n k)
+has type
+  List.count true (parityWord n k) + List.count false (parityWord n k) = (parityWord n k).length
+but is expected to have type
+  List.count true (parityWord n (parityWord n k).length) + List.count false (parityWord n (parityWord n k).length) =
+    (parityWord n k).length

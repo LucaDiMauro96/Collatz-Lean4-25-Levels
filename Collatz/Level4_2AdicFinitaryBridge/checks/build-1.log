@@ -1,0 +1,98 @@
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2058:7: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'CollatzTwoAdicFinitary.eulerLagariasResidue', which is 'noncomputable'
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2091:2: error: Type mismatch
+  CollatzFinitaryBridge.twoAdicStep_natTo2Adic n
+has type
+  CollatzFinitaryBridge.twoAdicStep (CollatzFinitaryBridge.natTo2Adic n) =
+    CollatzFinitaryBridge.natTo2Adic (CollatzFinitaryBridge.acceleratedStep n)
+but is expected to have type
+  natTo2Adic (CollatzFinitaryBridge.acceleratedStep n) = step2Adic (natTo2Adic n)
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2109:36: error: Application type mismatch: The argument
+  s
+has type
+  ℕ → Bool
+but is expected to have type
+  ℕ
+in the application
+  eulerLagariasResidue s
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2125:31: error(lean.unknownIdentifier): Unknown constant `Collatz2AdicFinitaryBridge.Coherent2AdicInt.ext`
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2126:4: error: No goals to be solved
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2136:36: error: Type mismatch
+  Nat.lt_two_pow_self
+has type
+  ?m.108 < 2 ^ ?m.108
+but is expected to have type
+  n < 2 ^ (n + 1)
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2139:8: error(lean.unknownIdentifier): Unknown identifier `natTo2Adic_residue`
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2183:30: error: unexpected token '='; expected ':=', 'where' or '|'
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2195:34: error: unexpected token '='; expected ':=', 'where' or '|'
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2194:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (ZMod (2 ^ L)) Coherent2AdicInt ?m.14
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2206:99: error: Application type mismatch: The argument
+  s
+has type
+  ℕ → Bool
+but is expected to have type
+  Fin k → Bool
+in the application
+  CollatzFinitaryBridge.exists_int_affine_fixed_iff_exists_int_cast_wordResidue hk s
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2208:7: error: Application type mismatch: The argument
+  s
+has type
+  ℕ → Bool
+but is expected to have type
+  Fin k → Bool
+in the application
+  CollatzFinitaryBridge.exists_pos_int_affine_fixed_iff_lambda_dvd_correction hk s
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2212:45: error: Application type mismatch: The argument
+  s
+has type
+  ℕ → Bool
+but is expected to have type
+  Fin k → Bool
+in the application
+  CollatzFinitaryBridge.wordResidue hk s
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2214:12: error(lean.unknownIdentifier): Unknown identifier `parityState_eq_periodicResidue`
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2216:85: error: Application type mismatch: The argument
+  s
+has type
+  ℕ → Bool
+but is expected to have type
+  Fin k → Bool
+in the application
+  CollatzFinitaryBridge.exists_int_affine_fixed_iff_lambda_dvd_correction k s
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2221:12: error: Application type mismatch: The argument
+  z
+has type
+  ℤ
+but is expected to have type
+  ℕ
+in the application
+  Exists.intro z
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2221:22: error(lean.unknownIdentifier): Unknown constant `Collatz2AdicFinitaryBridge.Coherent2AdicInt.ext`
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2222:8: error: No goals to be solved
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2228:16: error: unsolved goals
+q : ℤ
+z : Coherent2AdicInt
+k✝ l✝ : ℕ
+h : k✝ ≤ l✝
+⊢ (↑q * z.residue l✝).cast = ↑q * z.residue k✝
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2228:25: warning: This simp argument is unused:
+  z.coherent h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2234:8: error(lean.unknownIdentifier): Unknown constant `Collatz2AdicFinitaryBridge.Coherent2AdicInt.ext`
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2235:8: error: No goals to be solved
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2248:28: error(lean.unknownIdentifier): Unknown identifier `liminf`
+Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean:2283:73: error: Application type mismatch: The argument
+  hper
+has type
+  CollatzLevel4Closure.acceleratedStep^[p] x = x
+but is expected to have type
+  CollatzFinitaryBridge.natTo2Adic (CollatzFinitaryBridge.acceleratedOrbit x p) = z
+in the application
+  Eq.trans (CollatzFinitaryBridge.twoAdicOrbit_natTo2Adic x p) hper

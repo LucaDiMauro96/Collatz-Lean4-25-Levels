@@ -1,0 +1,127 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  Frontespizio, nota metodologica, indice, introduzione — Volume II
+% ============================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.2cm}
+
+{\color{intuizioneBlue}\rule{\textwidth}{1.4pt}}\\[0.35cm]
+{\small\scshape Collana di Logica Matematica e Sistemi Dinamici\par}
+{\color{intuizioneBlue}\rule{\textwidth}{0.5pt}}\\[1.8cm]
+
+{\Huge\bfseries Fondamenti e Sviluppi\\[0.35cm] della $\Delta$-Logica\par}
+
+\vspace{1.0cm}
+
+{\LARGE Volume II\par}
+\vspace{0.45cm}
+
+{\Large\itshape Modelli Transitivi Interni, Forcing con $\mathbb{P}$-Nomi\\[0.2cm] e Logica Modale Dinamica ($\Delta\mathrm{ML\text{-}D}$)\par}
+
+\vfill
+
+{\large Luca Di Mauro\par}
+\vspace{0.35cm}
+{\small Autore della teoria $\Delta$-Logica\par}
+
+\vspace{1.2cm}
+
+{\color{intuizioneBlue}\rule{0.55\textwidth}{0.5pt}}\\[0.35cm]
+{\small Edizione preliminare\ \textperiodcentered\ 2026\par}
+{\color{intuizioneBlue}\rule{\textwidth}{1.4pt}}\\[0.4cm]
+
+\end{titlepage}
+
+% ------------------------------------------------------------
+%  Nota metodologica e di trasparenza
+% ------------------------------------------------------------
+\chapter*{Nota Metodologica e di Trasparenza}
+\addcontentsline{toc}{chapter}{Nota Metodologica e di Trasparenza}
+\markboth{Nota Metodologica e di Trasparenza}{Nota Metodologica e di Trasparenza}
+
+Questo volume è il secondo tassello del trattato \emph{Fondamenti e Sviluppi della $\Delta$-Logica}. Il Volume~I ha studiato la verità di un enunciato come fenomeno asintotico lungo traiettorie di modelli generici, mantenendo il tipo \leanid{Model} opaco: del modello si conoscevano soltanto i campi astratti dichiarati nelle classi \leanid{MetaMultiverse}, \leanid{SymbolicMultiverse}, \leanid{ErgodicMultiverse} e \leanid{CHMultiverse}. Il Volume~II apre quella scatola nera. I modelli diventano insiemi transitivi dell'universo di Zermelo--Fraenkel \leanid{ZFSet}; il forcing viene ricostruito con i suoi oggetti interni, i $\mathbb{P}$-nomi e le estensioni generiche $M[G]$; la logica modale dinamica $\Delta\mathrm{ML\text{-}D}$ traduce in sintassi gli operatori di forcing e le loro iterazioni.
+
+\medskip
+\noindent\textbf{Redazione assistita.} Come per il Volume~I, la stesura del testo è stata sviluppata con il supporto di \emph{Open Math OS}, un ambiente di ricerca matematica assistito da modelli linguistici. Open Math OS ha collaborato alla stesura della prosa, alla verifica della coerenza notazionale e alla preparazione dei riquadri di collegamento con il codice. Le scelte matematiche e la responsabilità editoriale restano dell'autore.
+
+\medskip
+\noindent\textbf{Verifica formale.} Le definizioni e i teoremi richiamati nei riquadri \textsf{Lean~4} corrispondono a dichiarazioni del progetto Lean~4 \leanfile{DeltaLog}, in particolare ai moduli \leanfile{DeltaLog/ImproveModel.lean}, \leanfile{DeltaLog/DLForcingNames.lean} e \leanfile{DeltaLog/DLModalDynamic.lean}. Il progetto è compilato con \leanid{lake build} contro Mathlib~4; le dichiarazioni sono controllate con \leanid{#print axioms} e non contengono \leanid{sorry}, \leanid{admit} o assiomi dichiarati \emph{ad hoc}. Le assunzioni strutturali sono rese esplicite come campi di classe o come ipotesi di un teorema: sono parte della matematica che si studia, non scorciatoie di verifica.
+
+\medskip
+\noindent\textbf{Dichiarazioni pubbliche e dichiarazioni interne.} Il sistema di moduli di Lean~4.33 distingue le dichiarazioni esportate (\leanid{public} o dentro una \leanid{public section}) da quelle interne al modulo. Alcuni nomi citati nei riquadri \textsf{Lean~4} sono dichiarazioni interne: compaiono nel sorgente e sono citate per il loro contenuto matematico, ma non sono richiamabili da un file esterno senza prima renderle \leanid{public}. Le tabelle dell'Appendice~B segnalano questa distinzione con il simbolo $\dagger$.
+
+\medskip
+\noindent\textbf{Due livelli di lettura.} Il testo alterna il registro del matematico --- definizioni, esempi, proposizioni, dimostrazioni --- e il registro del verificatore: i riquadri \textsf{Lean~4} indicano il nome esatto della dichiarazione formale e il punto in cui essa vive nel codice. Una dimostrazione in prosa rende intelligibile il \emph{perché}; una dichiarazione Lean rende controllabile il \emph{che cosa}.
+
+\medskip
+\noindent\textbf{Onestà epistemica.} Il Volume~II non dimostra l'indipendenza di $\CH$ negli assiomi di $\ZFC$: quel risultato appartiene alla matematica classica e il Volume~I ne ha già discusso il significato. Il Volume~II costruisce i modelli interni, i nomi di forcing e la logica modale che rendono quella discussione precisa. Il lettore troverà dichiarato con chiarezza che cosa è un teorema del framework formale, che cosa è condizionato a un'ipotesi strutturale, che cosa è un esempio costruito a mano e che cosa resta un limite dichiarato.
+
+\medskip
+\noindent\textbf{Convenzioni tipografiche.} I nomi tecnici di Lean~4 sono sempre racchiusi in \leanid{...} o nel riquadro \textsf{Lean~4}; non compaiono mai come testo matematico grezzo. Nei riquadri \textsf{Lean~4}, per compatibilità tipografica con \texttt{pdflatex}, i simboli Unicode sono resi talvolta in sintassi ASCII; i nomi delle dichiarazioni e le segnature sono quelli esatti del progetto. La numerazione dei riquadri è per capitolo: \emph{Definizione 1.1}, \emph{Teorema 1.1}, ecc.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% ------------------------------------------------------------
+%  Introduzione al Volume
+% ------------------------------------------------------------
+\chapter*{Introduzione al Volume}
+\addcontentsline{toc}{chapter}{Introduzione al Volume}
+\markboth{Introduzione al Volume}{Introduzione al Volume}
+
+\section*{Che cosa rimaneva aperto}
+
+Il Volume~I si è chiuso con un teorema incondizionato su un modello concreto: sulla torre cardinale con la misura di Bernoulli, l'ipotesi del continuo è $\Delta$-falsa per quasi ogni codice. Quel risultato era possibile perché le classi del framework sono stratificate: la rappresentazione di $\CH$ è un predicato astratto \leanid{CHMultiverse.CH}, il ponte con la complessità canonica è il campo \leanid{CHMultiverse.CH_iff_canon}, la direzionalità del forcing è il campo \leanid{ForcingDirectionMultiverseV2.unbounded_ae_upto}. Il modello della torre ha istanziato questi campi con ordinali e cardinali.\footnote{Resta un fatto onesto e dichiarato: \leanid{CardinalTowerModel} è un modello giocattolo di forcing ordinale, non un modello di $\ZFC$.} Il Volume~I non ha mai aperto la scatola nera del tipo \leanid{Model}: non ha costruito un universo di insiemi in cui le operazioni di forcing avvengono davvero, non ha definito i $\mathbb{P}$-nomi, non ha dimostrato che un'estensione generica $M[G]$ è un modello transitivo che contiene il modello di partenza.
+
+Il Volume~II apre quella scatola. Il punto di partenza è l'universo di Zermelo--Fraenkel formalizzato in Mathlib, \leanid{ZFSet}, e il punto di arrivo è una teoria dei modelli transitivi interni, del forcing con $\mathbb{P}$-nomi e della logica modale dinamica del forcing. Il lettore che ha seguito il Volume~I ritroverà le stesse idee --- traiettorie, complessità ordinale, soglie, frequenze --- ma le vedrà nascere dalla struttura interna dei modelli.
+
+\section*{Il percorso del Volume II}
+
+Il volume è organizzato in sette capitoli e un'appendice.
+\begin{enumerate}
+  \item \textbf{Modelli transitivi interni su \leanid{ZFSet}} (\leanfile{ImproveModel.lean}): definizione di \leanid{TransZFModel}, insiemi transitivi, chiusura per coppie, unioni, separazione e insieme delle parti, biiezioni interne \leanid{InternalBij}, l'ordinale interno $\omega_1^M$ (\leanid{IsInternalOmega1}), l'ipotesi del continuo interna \leanid{CH_internal} e la sua invarianza \leanid{ch_internal_congr}, la complessità canonica \leanid{Ccanon} e la sua monotonia \leanid{Ccanon_mono}. È il primo capitolo del presente volume.
+  \item \textbf{Il metodo del forcing e i filtri generici} (\leanfile{DLForcingNames.lean}): ordini di forcing interni \leanid{ForcingPoset}, insiemi densi, filtri $M$-generici, il lemma di Rasiowa--Sikorski e gli esempi di Cohen e del collasso di Lévy. È il secondo capitolo del presente volume.
+  \item \textbf{$\mathbb{P}$-nomi, valutazione ricorsiva ed estensioni generiche}: i nomi \leanid{IsPName}, il nome canonico \leanid{checkName}, il nome generico \leanid{GName}, la valutazione \leanid{valG}, il carrier \leanid{mgCarrier} e il blueprint \leanid{PNameGenericExtension}; il lemma di verità e il lemma di definibilità. È il terzo capitolo del presente volume.
+  \item \textbf{Lemma di verità e teorema di forcing}: il linguaggio di forcing, la relazione di forcing $p \Vdash \varphi$, il rafforzamento, la coerenza, il lemma di definibilità, la densità e il lemma delle decisioni, il lemma di verità, il teorema di forcing e il bilancio della formalizzazione. È il quarto capitolo del presente volume.
+  \item \textbf{Forcing, generici e nomi}: il reale generico di Cohen, il collasso interno di Lévy, la crescita stretta di $C_{\mathrm{canon}}$, la $\Delta$-falsità di $CH$, il frame di Kripke del forcing e il bilancio della formalizzazione. È il quinto capitolo del presente volume.
+  \item \textbf{Logica modale dinamica e semantica di Kripke} (\leanfile{DLModalDynamic.lean}): programmi di forcing \leanid{ForcingProg}, formule \leanid{DynModalFormula}, modelli dinamico-modali \leanid{KripkeForcingModel}, il calcolo di Hilbert--Segerberg \leanid{Derivable}, il teorema di correttezza \leanid{soundness}, la riduzione della completezza a \leanid{completeness_from_canonical_truthLemma}, la lettura modale di $CH$ e la completezza ergodica. È il sesto capitolo del presente volume.
+  \item \textbf{Modalità quantitative asintotiche e sintesi di programmi} (\leanfile{DLModalDynamic.lean}): gli operatori di soglia $\Box_{>p}$ e $\Box_{\ge p}$ (\leanid{boxGt}, \leanid{boxGe}), la semantica a misura (\leanid{QuantSatisfies}), il calcolo \leanid{QuantDerivable} con la correttezza \leanid{quant_soundness}, l'additività finita, il collasso $0$--$1$, la separazione delle formule oscillanti e la sintesi di programmi (\leanid{Pi12Spec}, \leanid{synthesizeForcing}, \leanid{synthesis_soundness}). È il settimo capitolo del presente volume.
+\end{enumerate}
+
+\noindent
+L'Appendice~B offre la mappa completa ai moduli Lean~4 del Volume~II: architettura di \leanfile{ImproveModel.lean}, \leanfile{DLForcingNames.lean}, \leanfile{DLModalDynamic.lean}, tabella master dei teoremi con stato \texttt{[P]}, \texttt{[C]}, \texttt{[H]} e identificatore Lean~4, confronto con il Paper~II e guida alla verifica.
+
+\section*{Perchè modelli interni}
+
+La ragione per cui il Volume~I non poteva fermarsi alla rappresentazione astratta di $\CH$ è la stessa per cui la matematica non si accontenta di un assioma che dice ``esiste una corrispondenza''. Un modello transitivo interno è un insieme $M$ di insiemi chiuso per le operazioni fondamentali: contiene $\omega$, contiene le coppie non ordinate, le unioni, le separazioni e l'insieme delle parti. Dentro $M$ si possono definire le funzioni interne, le biiezioni interne, l'ordinale $\omega_1^M$ e l'ipotesi del continuo interna $\CH_{\mathrm{int}}(M)$: proposizioni che non fanno riferimento ad alcuna cardinalità esterna e che quindi non cambiano se si rietichetta il supporto di $M$.
+
+Il primo capitolo costruisce esattamente questo linguaggio. La scelta di lavorare su \leanid{ZFSet} --- l'universo degli insiemi di Mathlib, un tipo con la relazione di appartenenza e non una struttura del primo ordine con predicato di soddisfazione --- è la scelta che rende la formalizzazione diretta: le operazioni insiemistiche sono termini del linguaggio di Lean~4, e le dimostrazioni sono dimostrazioni di teoremi su quei termini, non manipolazioni sintattiche di formule.
+
+\section*{Come leggere questo libro}
+
+Il lettore che ha già letto il Volume~I trova la stessa alternanza di intuizione, definizione, esempio, teorema con dimostrazione e riquadro \textsf{Lean~4}. I capitoli sono indipendenti nella misura del possibile: il Capitolo~1 usa soltanto il linguaggio degli insiemi di Mathlib e le definizioni della $\Delta$-Logica richiamate di volta in volta; i capitoli successivi useranno i risultati del Capitolo~1 come prerequisito.
+
+\begin{itemize}
+  \item I riquadri \textsf{Intuizione} (azzurri) dicono \emph{perché} una nozione è quella giusta prima di formalizzarla.
+  \item I riquadri \textsf{Definizione} (verdi) isolano il contenuto formale, con ogni ipotesi dichiarata.
+  \item I riquadri \textsf{Esempio} (ambra) svolgono i conti su strutture concrete.
+  \item I riquadri \textsf{Teorema} (indaco) enunciano e dimostrano; la \emph{Dimostrazione} segue il riquadro.
+  \item I riquadri \textsf{Lean~4} (grigi) danno il nome esatto della dichiarazione, il modulo e, quando utile, il frammento di codice.
+\end{itemize}
+
+\section*{Notazione e prerequisiti}
+
+Supponiamo che il lettore conosca la teoria elementare degli insiemi, gli ordinali e i cardinali del Volume~I, e che abbia una familiarità di base con il sistema di moduli di Lean~4. Per comodità fissiamo le convenzioni principali.
+\begin{itemize}
+  \item \leanid{ZFSet} è l'universo degli insiemi di Mathlib; $x \in y$ e $x \subseteq y$ sono la relazione di appartenenza e l'inclusione del tipo \leanid{ZFSet}.
+  \item Un modello transitivo è un insieme transitivo di insiemi chiuso per coppie, unione, separazione e insieme delle parti; la definizione formale è nel Capitolo~1.
+  \item $M \hookrightarrow_t N$ (in Lean: la dichiarazione \leanid{TransExt}, cioè $\leanid{TransExt}\ M\ N$) significa che il carrier di $M$ è contenuto nel carrier di $N$.
+  \item $\mathcal{P}(\omega)^M$ è l'insieme dei sottoinsiemi di $\omega$ che appartengono a $M$; in Lean è \leanid{powersetOmega M}.
+  \item L'ordinale interno $\omega_1^M$ è definito in \leanid{IsInternalOmega1}: un ordinale di $M$ non in biezione interna con $\omega$ e contenuto in ogni altro ordinale interno non numerabile.
+  \item La complessità canonica interna è $C_{\mathrm{canon}}(M) = \mathrm{ord}(|\mathcal{P}(\omega)^M|)$, in Lean \leanid{Ccanon M}.
+\end{itemize}
+
+\clearpage

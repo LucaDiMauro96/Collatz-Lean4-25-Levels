@@ -1,0 +1,5 @@
+added 11. PROVED #1: Modulo Livello 6 autonomo integrato e verificato: bound e Legendre corretti, CF certificate, piccoli periodi, riporti e ponte condizionato L6+L7→L8, usando #2 #3 #4 #5 #6 #7 #8 #9 #10 — checks/11-proof.md
+added 12. CHECK #11 [self]: PASS: lettura della copia pulita, quantificatori, tutti i casi, soglie e confini condizionati; nessun gap trovato — checks/11-read.md
+added 13. CHECK #11 [compute]: PASS: 59879 assertion indipendenti su piccoli periodi, 2176 bilanci, 8191 parole, CF, potenze e contromodelli — checks/11-compute.md
+added 14. CHECK #11 [lean]: PASS: build diretta senza warning, Collatz 8712 job, completa 8724 job, 334/334 report standard piu' un privato e tipi confrontati — checks/11-lean.md
+added 15. CHECK #11 [model]: PASS: quattro direzioni finali Ultramath accettate dopo riesecuzione; gap inductive dell'audit corretto e verificato 334/334 — checks/11-model.md

@@ -1,0 +1,46 @@
+{
+  "range": [
+    3,
+    65535
+  ],
+  "count": 65533,
+  "all_satisfy_15_size": true,
+  "maximum_first_descent": 135,
+  "maximum_first_descent_inputs": [
+    35655
+  ],
+  "maximum_first_descent_values": {
+    "35655": {
+      "size": 16,
+      "bound": 240,
+      "orbit_at_max": 29405,
+      "orbit_before_max": 58810
+    }
+  },
+  "maximum_exact_ratio": [
+    59,
+    5
+  ],
+  "maximum_exact_ratio_decimal": 11.8,
+  "maximum_ratio_inputs": [
+    27
+  ],
+  "smallest_universal_integer_multiplier": 12,
+  "multiplier_11_failures": [
+    27,
+    31
+  ],
+  "multiplier_12_failures": [],
+  "n27": {
+    "size": 5,
+    "first_descent": 59,
+    "bound": 75,
+    "orbit_58": 46,
+    "orbit_59": 23,
+    "orbit_69": 2,
+    "orbit_70": 1
+  },
+  "first_descent_bytes_le_sha256": "ba378bd81b0d1b6061a5c1aad04fe4694964ba9a1b5e66661c62207fe5a8a109",
+  "rows_n_k_size_sha256": "743c0a5c0fe09fdd634076475889c58a20976e47545c972e7473c6e0db79024a"
+}
+one_peak: {'valid_path_examples_checked': 271, 'examples_sha256': 'f0ab0c449111500d99da4e740b4565f01ffa551290b906a54067a43f5a9a012d', 'r_2_through_64_all_have_D_gt_rhs': True, 'minimum_D_over_rhs': (1.6666666666666667, 3, 2), 'gaps_sha256': '51a8ff6b14731438ab415db0640cd459298f5b7206ca6849ecbe893e209a83e2'}

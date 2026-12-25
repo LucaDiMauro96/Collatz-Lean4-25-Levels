@@ -1,0 +1,251 @@
+'Nat.popCount' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_zero' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_one' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_two' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_two_mul' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_two_mul_add_one' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_le_size' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_bit' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_bit_false' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_bit_true' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_mul_two_pow' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nat.size_mul_two_pow' depends on axioms: [propext, Quot.sound]
+'Nat.popCount_two_pow_mul_sub_one' depends on axioms: [propext, Quot.sound]
+'Nat.size_two_pow_mul_sub_one' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zeroBits' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.bitPotential' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.LinearBitWindowCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.BitPotentialDriftHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.AcceleratedCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.CarryOverflowNonPersistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.standardStep' does not depend on any axioms
+'CollatzBitPotential.standardOrbit' does not depend on any axioms
+'CollatzBitPotential.StandardCollatzConjecture' does not depend on any axioms
+'CollatzBitPotential.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.standardOrbit_zero' does not depend on any axioms
+'CollatzBitPotential.cycleOdds_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.standardOrbit_succ' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.acceleratedOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.cycleOdds_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedStep_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedStep_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedOrbit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.orbit_27_prefix_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.cycleOdds_27_finite_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.orbit_27_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.two_mul_cycleOdds_27_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.not_linearBitWindowCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.small_potential_drift_3_to_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.suggested_size_inequality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.suggested_size_four_counterexample' does not depend on any axioms
+'CollatzBitPotential.odd_step_potential_increase_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedCollatzConjecture_of_bitPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.exists_standardOrbit_eq_acceleratedOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.standardCollatzConjecture_of_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.standardCollatzConjecture_of_bitPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.carryOverflowNonPersistence_of_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.carryOverflowNonPersistence_of_bitPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.potential_drop_not_same_k_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zeroBits_add_popCount' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.cycleOdds_succ_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.cycleOdds_succ_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.two_mul_acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.two_mul_acceleratedStep_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.size_acceleratedStep_add_one_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.size_acceleratedStep_le_add_one_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.popCount_acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zeroBits_acceleratedStep_add_one_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.zeroBits_acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.size_orbit_add_k_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zeroBits_orbit_block_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zeroBits_orbit_block_le_iff_size_orbit_add_k_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.bit_edge_values' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.zero_even_step_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.one_two_step_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zero_block_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.small_block_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.popCount_of_add_one_eq_two_pow_mul' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.odd_acceleratedOrbit_of_add_one_eq_two_pow_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.acceleratedOrbit_of_add_one_eq_two_pow_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.even_acceleratedOrbit_of_add_one_eq_two_pow_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.size_of_add_one_eq_two_pow_mul' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.zeroBits_of_add_one_eq_two_pow_mul' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.bitPotential_of_add_one_eq_two_pow_mul' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.initial_trailing_one_variation_r1' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.initial_trailing_one_variation_r2' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.initial_trailing_one_variation_r3' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.initial_trailing_one_variation_r4' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.no_uniform_endpoint_zeroBits_variation_r1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.no_uniform_endpoint_zeroBits_variation_r2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.no_uniform_endpoint_zeroBits_variation_r3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.no_uniform_endpoint_zeroBits_variation_r4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.small_r_two_one_potential_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.small_r_two_one_potential_not_dropping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.trailing_one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zeroBits_zero' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.zeroBits_one' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.zeroBits_lt_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zeroBits_mul_two_pow' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.acceleratedStep_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedStep_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedOrbit_succ_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedOrbit_succ_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedOrbit_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedOrbit_two_pow_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedOrbit_two_pow_mul_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.even_two_pow_mul' depends on axioms: [propext]
+'CollatzBitPotential.acceleratedOrbit_padicValNat_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.odd_divMaxPow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.even_acceleratedOrbit_of_lt_padicValNat_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.odd_acceleratedOrbit_padicValNat_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.initial_even_run_eq_padicValNat_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.initial_even_run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedOrbit_zero_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.size_eq_endpoint_add_padicValNat_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zeroBits_eq_endpoint_add_padicValNat_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.padicValNat_two_le_zeroBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.initial_even_run_length_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.edge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.edge_one_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.edge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.edge_zero_not_strict' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.edge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.GoodTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.FastGoodTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.fastGoodTimeDecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.scan_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.scan_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.scan_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.cycleOdds_eq_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.cycleOdds_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.fastGoodTime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.findGoodFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.findGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.findGoodFrom_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.findGoodFrom_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.findGood_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.findGoodFrom_some_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.findGood_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.findGood_some_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.chunkCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.chunkCertified_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.chunkCertified_sound_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.scan_27_70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.orbit_27_70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.cycleOdds_27_70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.cycleOdds_27_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.cycle_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.cycleOdds_27_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.no_goodTime_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.chunk_3_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.chunk_7_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.chunk_11_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.chunk_15_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.chunk_19_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.chunk_23_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.bitWindow_12_below_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.no_window_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.bitWindow_12_16384_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.linearBitWindowCollatzConjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.worst_success_witness_15929' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedStepDuration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedTime_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedTime_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.iterate_sum_durations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.standardOrbit_acceleratedStepDuration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.standardOrbit_acceleratedTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedStepDuration_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedTime_eq_add_cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.standardOrbit_add_cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.cycleOdds_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedTime_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedTime_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.exists_standardOrbit_eq_one_of_accelerated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.StandardView' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.exists_standardView' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.exists_acceleratedOrbit_eq_one_of_standard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.acceleratedCollatz_iff_standardCollatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.exact_time_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.zeroBits' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.Audit.bitPotential' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.Audit.UniformBlockDrop' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.Audit.UniformBlockNonDrop' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.Audit.not_uniformBlockDrop_of_witness' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.Audit.not_uniformBlockNonDrop_of_witness' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.Audit.popCount_api_anchors' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.Audit.edge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.edge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.edge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.zeroBits_strict_fails_at_zero' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.Audit.dropping_block_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.dropping_block_bit_values' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.Audit.trailing_one_input_formula_anchors' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.Audit.trailing_one_wrong_popcount_formula' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.Audit.trailing_one_wrong_size_formula' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.Audit.uniformBlockDrop_one_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.uniformBlockNonDrop_one_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.uniformBlockDrop_two_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.uniformBlockNonDrop_two_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.uniformBlockDrop_three_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.uniformBlockNonDrop_three_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.uniformBlockDrop_four_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.uniformBlockNonDrop_four_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.potential_drop_not_same_time_carry_19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.Audit.potential_drop_not_same_time_carry_35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.Audit.suggested_size_inequality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.Audit.sparse_size_drop_not_potential_drop_850' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

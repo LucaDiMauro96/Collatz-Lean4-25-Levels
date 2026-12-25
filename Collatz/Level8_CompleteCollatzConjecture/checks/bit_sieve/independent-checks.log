@@ -1,0 +1,10 @@
+descent maximum = 88; witnesses = [2223]
+arrival maximum = 150; witnesses = [3711]
+n=27: first descent=65, first arrival=70
+n=31: first descent=62, first arrival=67
+n=2223: first descent=88, first arrival=116
+n=3711: first descent=66, first arrival=150
+orbit(27,60)=35, size=6, size(27)=5
+residue-one strict-size failures below 4096 = 682; first five = [5, 13, 21, 25, 29]
+odd-prefix instances checked = 8191
+all independent finite assertions passed

@@ -1,0 +1,5 @@
+'CollatzContradictionClosure.finite_support_compatibility_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.finiteSupportNonTrapping_iff_decomposition12' depends on axioms: [propext, Quot.sound]
+'CollatzContradictionClosure.oscillatingNonCompensation_iff_large_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

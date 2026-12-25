@@ -1,0 +1,3 @@
+PASS: 245/245 named public declaration reports
+PASS: only standard axioms: Classical.choice, Quot.sound, propext
+PASS: 0 private declarations also checked by the module build

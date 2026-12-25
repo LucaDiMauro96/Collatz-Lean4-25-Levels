@@ -1,0 +1,8 @@
+.ultramath/smy0p78g3/m3/ExpectedOdds.standalone.lean:7:77: error: unexpected token 'namespace'; expected 'lemma'
+.ultramath/smy0p78g3/m3/ExpectedOdds.standalone.lean:247:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?f ↑i
+in the target expression
+  2 * ∑ n, ↑(cycleOdds (↑n) k) = ↑k * 2 ^ k
+
+k : ℕ
+⊢ 2 * ∑ n, ↑(cycleOdds (↑n) k) = ↑k * 2 ^ k

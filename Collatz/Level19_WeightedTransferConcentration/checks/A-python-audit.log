@@ -1,0 +1,73 @@
+{
+  "congruence_assertions": 126,
+  "exact_mass_assertions": 224,
+  "full_fibre_enumeration_max_depth": 6,
+  "k0_distribution": [
+    1
+  ],
+  "k0_weight_sum_at_minus_one": "1",
+  "lambda_values": [
+    "-2",
+    "-1",
+    "-1/2",
+    "0",
+    "1/3",
+    "1",
+    "3/2",
+    "2"
+  ],
+  "lean_or_lake_invoked": false,
+  "odd_count_distributions": [
+    [
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      3,
+      3,
+      1
+    ],
+    [
+      1,
+      4,
+      6,
+      4,
+      1
+    ],
+    [
+      1,
+      5,
+      10,
+      10,
+      5,
+      1
+    ],
+    [
+      1,
+      6,
+      15,
+      20,
+      15,
+      6,
+      1
+    ]
+  ],
+  "preimage_fibre_assertions": 2730,
+  "range": "0 <= k,K <= 6; mass cases k <= K",
+  "reduced_preimage_not_output_counterexample": {
+    "K": 1,
+    "eK_r": 0,
+    "r": 1,
+    "stepResidue_evenPreimage": 1
+  },
+  "status": "PASS"
+}

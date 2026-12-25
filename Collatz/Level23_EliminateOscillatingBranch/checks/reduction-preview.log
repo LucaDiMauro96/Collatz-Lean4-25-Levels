@@ -1,0 +1,6 @@
+'CollatzEliminateOscillating.oscillatingNonCompensation_of_noCompensatedDropWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.collatz_of_single_nonTrapping_and_noCompWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

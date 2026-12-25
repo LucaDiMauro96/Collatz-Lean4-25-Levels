@@ -1,0 +1,91 @@
+{
+  "axiom_logs": {
+    "A": {
+      "nonstandard": {},
+      "path": "Collatz/Level17_NonDescentRigidity/checks/component-A-axioms.log",
+      "report_count": 31,
+      "sha256": "45036189b88efcf28b08156f9be734569c274bed4982ea66dc98d0fbd64a2cba"
+    },
+    "D_key": {
+      "nonstandard": {},
+      "path": "Collatz/Level17_NonDescentRigidity/checks/component-D-key-axioms.log",
+      "report_count": 3,
+      "sha256": "cd4b624f25be1c5ad25a4e893acb10aefd7cb089cb126de302f9f2e341bc9922"
+    }
+  },
+  "components": {
+    "A": {
+      "diagnostics": [],
+      "elapsed": "0:02.90",
+      "exit_status": 0,
+      "log": "Collatz/Level17_NonDescentRigidity/checks/component-A.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maximum_rss_bytes": 6985977856,
+      "maximum_rss_kib": 6822244,
+      "maximum_rss_lt_5GB_decimal": false,
+      "source": ".ultramath/smy0fiec6/m1/AffineCorrection.lean",
+      "source_newer_than_log": false,
+      "source_sha256_at_snapshot": "3c4fcdcec3da97bfdbc5471febd9aa60f3753e9483ac765ff32b3869f148c44a",
+      "time_sha256": "8d5f3baee1b593353f858592a1107f6a69a3df97000b0f60db91358d52fe0abd"
+    },
+    "C": {
+      "diagnostics": [
+        ".ultramath/smy0fiec6/m7/NonDescentCore.lean:178:6: error: this tactic is never executed",
+        ".ultramath/smy0fiec6/m7/NonDescentCore.lean:196:2: error: Type mismatch",
+        ".ultramath/smy0fiec6/m7/NonDescentCore.lean:204:2: error: Type mismatch"
+      ],
+      "elapsed": "0:03.32",
+      "exit_status": 1,
+      "log": "Collatz/Level17_NonDescentRigidity/checks/component-C.log",
+      "log_sha256": "5e48ff995f79859381cb648a795f5b7baa790992a94c3ec11a8a1530769c4f8e",
+      "maximum_rss_bytes": 6949810176,
+      "maximum_rss_kib": 6786924,
+      "maximum_rss_lt_5GB_decimal": false,
+      "source": ".ultramath/smy0fiec6/m7/NonDescentCore.lean",
+      "source_newer_than_log": true,
+      "source_sha256_at_snapshot": "37b36eb513591d7b0d1d6848bed7facdca8fb536f35cbaa242ec5e837d979723",
+      "time_sha256": "69c9a22a65363802349b86bc05e0d35b9c09bbd3ee9316f0d9a2b2a2b0c0e2a0"
+    },
+    "D_repaired": {
+      "diagnostics": [],
+      "elapsed": "0:07.26",
+      "exit_status": 0,
+      "log": "Collatz/Level17_NonDescentRigidity/checks/component-D-repaired.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maximum_rss_bytes": 7192932352,
+      "maximum_rss_kib": 7024348,
+      "maximum_rss_lt_5GB_decimal": false,
+      "source": ".ultramath/smy0fiec6/m4/generated/FiniteDescentCertificate.lean",
+      "source_newer_than_log": true,
+      "source_sha256_at_snapshot": "8d213498a7f2a3b7c64dfb90a66427f8e33853c2fe6071d82222d64dff5ef016",
+      "time_sha256": "b7d1c6935b9735f7700b534050044cddce068853fe86f900c580302d83baadb6"
+    },
+    "F_repaired": {
+      "diagnostics": [
+        ".ultramath/smy0fiec6/m3/OrbitWordInfrastructure.lean:116:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "Full error:",
+        ".ultramath/smy0fiec6/m3/OrbitWordInfrastructure.lean:134:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        ".ultramath/smy0fiec6/m3/OrbitWordInfrastructure.lean:156:2: error: Type mismatch"
+      ],
+      "elapsed": "0:02.66",
+      "exit_status": 1,
+      "log": "Collatz/Level17_NonDescentRigidity/checks/component-F-repaired.log",
+      "log_sha256": "c7263f777fed48884a8b465dee38b259a8bd99248776c5236d7ae30a62fc8d0f",
+      "maximum_rss_bytes": 6959550464,
+      "maximum_rss_kib": 6796436,
+      "maximum_rss_lt_5GB_decimal": false,
+      "source": ".ultramath/smy0fiec6/m3/OrbitWordInfrastructure.lean",
+      "source_newer_than_log": true,
+      "source_sha256_at_snapshot": "c7d56b55f8935ff89dda577034513cd0da8f5b4ddc758e216871ca5588178548",
+      "time_sha256": "141019b365f97b4f53185563c7576d573863150ad5103c1e47096ddc7640b7ec"
+    }
+  },
+  "coordinator_final_module": {
+    "exists_at_snapshot": false,
+    "path": "Collatz/Level17_NonDescentRigidity/CollatzNonDescentRigidity.lean",
+    "sha256": null
+  },
+  "m6_lean_or_lake_invoked": false,
+  "resource_gate_note": "These are component process measurements, not an import-only baseline and not a final-module measurement. Values above 5 GB are reported without adjustment.",
+  "scope": "READ_ONLY_COORDINATOR_LOG_SNAPSHOT_NOT_AN_M6_BUILD"
+}

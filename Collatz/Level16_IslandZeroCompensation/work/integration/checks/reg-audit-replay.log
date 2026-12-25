@@ -1,0 +1,72 @@
+{
+  "c12_failure_count": 2,
+  "c12_failures": [
+    27,
+    31
+  ],
+  "c13_failures": [],
+  "definitions": {
+    "acceleratedStep": "n/2 if even else (3*n+1)/2",
+    "bitIslands": "popCount(n XOR (n >> 1))",
+    "dropPredicate": "exists 1 <= k <= c*size(n), reg(orbit(n,k)) < reg(n)",
+    "popCount": "bit_count",
+    "regPotential": "w*size + 2*popCount + bitIslands",
+    "size": "bit_length"
+  },
+  "entries": 65533,
+  "failure_counts": {
+    "0": 65533,
+    "1": 2266,
+    "10": 2,
+    "11": 2,
+    "12": 2,
+    "13": 0,
+    "2": 666,
+    "3": 261,
+    "4": 115,
+    "5": 42,
+    "6": 24,
+    "7": 18,
+    "8": 7,
+    "9": 5
+  },
+  "first_drops_csv_sha256": "38d22de24de5a72f5a09ad1d8d9931badc62ec7898a378601d7d3305aeefa4b7",
+  "least_sufficient_integer_c_for_scanned_range": 13,
+  "maximum_ceiling_first_k_over_size": 13,
+  "maximum_first_drop_time": 132,
+  "method": "increasing-time exact-integer scan; independent bitwise recheck of every row and all earlier non-drops",
+  "n31": {
+    "drop_reg": 23,
+    "first_k": 61,
+    "initial_reg": 26,
+    "n": 31,
+    "orbit": 20,
+    "ratio_ceiling": 13,
+    "size": 5
+  },
+  "range": {
+    "lower_inclusive": 3,
+    "upper_exclusive": 65536
+  },
+  "ratio_maximizers": [
+    {
+      "drop_reg": 23,
+      "first_k": 64,
+      "initial_reg": 26,
+      "n": 27,
+      "orbit": 20,
+      "ratio_ceiling": 13,
+      "size": 5
+    },
+    {
+      "drop_reg": 23,
+      "first_k": 61,
+      "initial_reg": 26,
+      "n": 31,
+      "orbit": 20,
+      "ratio_ceiling": 13,
+      "size": 5
+    }
+  ],
+  "weight": 3
+}

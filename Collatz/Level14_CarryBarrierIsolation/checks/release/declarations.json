@@ -1,0 +1,2867 @@
+{
+  "source": "Collatz/Level14_CarryBarrierIsolation/CollatzCarryBarrier.lean",
+  "module": "Collatz.Level14_CarryBarrierIsolation.CollatzCarryBarrier",
+  "declarations": [
+    {
+      "name": "Nat.popCount",
+      "kind": "def",
+      "line": 20,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.carry",
+      "kind": "def",
+      "line": 32,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.positional_cut",
+      "kind": "theorem",
+      "line": 35,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.carry_le_two",
+      "kind": "theorem",
+      "line": 40,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.carry_eq_zero_or_one_or_two",
+      "kind": "theorem",
+      "line": 45,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.three_mul_add_one_positional_cut",
+      "kind": "theorem",
+      "line": 51,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.three_mul_add_one_positional_cut_direct",
+      "kind": "theorem",
+      "line": 66,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.three_mul_add_one_div_two_pow",
+      "kind": "theorem",
+      "line": 73,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.three_mul_add_one_mod_two_pow",
+      "kind": "theorem",
+      "line": 90,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.carry_mem_zero_one_two",
+      "kind": "theorem",
+      "line": 105,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.odd_carry_le_two",
+      "kind": "theorem",
+      "line": 111,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.odd_positional_cut",
+      "kind": "theorem",
+      "line": 116,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.carry_eq_two_of_odd_at_one",
+      "kind": "theorem",
+      "line": 126,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.affine_carry_le_two",
+      "kind": "theorem",
+      "line": 131,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.affine_low_block_lt",
+      "kind": "theorem",
+      "line": 141,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.affine_positional_cut",
+      "kind": "theorem",
+      "line": 154,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.affine_high_div_four",
+      "kind": "theorem",
+      "line": 170,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.double_zero_blocks_carry_cascade",
+      "kind": "theorem",
+      "line": 188,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.double_zero_blocks_carry_cascade_shifted",
+      "kind": "theorem",
+      "line": 221,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.double_zero_high_testBit_independent",
+      "kind": "theorem",
+      "line": 229,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedStep",
+      "kind": "def",
+      "line": 239,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit",
+      "kind": "def",
+      "line": 243,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands",
+      "kind": "def",
+      "line": 246,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.barrierPotential",
+      "kind": "def",
+      "line": 249,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.GoodAt",
+      "kind": "def",
+      "line": 253,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.decidableGoodAt",
+      "kind": "instance",
+      "line": 257,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.checkChunk",
+      "kind": "def",
+      "line": 262,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.ChunkValid",
+      "kind": "def",
+      "line": 267,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.checkChunk_sound",
+      "kind": "theorem",
+      "line": 271,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.ChunkValid.in_range",
+      "kind": "theorem",
+      "line": 279,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.totalLength",
+      "kind": "def",
+      "line": 297,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.ChunksValid",
+      "kind": "def",
+      "line": 302,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.ChunksValid.in_range",
+      "kind": "theorem",
+      "line": 306,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk000",
+      "kind": "def",
+      "line": 329,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk000_check",
+      "kind": "theorem",
+      "line": 340,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk001",
+      "kind": "def",
+      "line": 342,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk001_check",
+      "kind": "theorem",
+      "line": 353,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk002",
+      "kind": "def",
+      "line": 355,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk002_check",
+      "kind": "theorem",
+      "line": 366,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk003",
+      "kind": "def",
+      "line": 368,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk003_check",
+      "kind": "theorem",
+      "line": 379,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk004",
+      "kind": "def",
+      "line": 381,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk004_check",
+      "kind": "theorem",
+      "line": 392,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk005",
+      "kind": "def",
+      "line": 394,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk005_check",
+      "kind": "theorem",
+      "line": 405,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk006",
+      "kind": "def",
+      "line": 407,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk006_check",
+      "kind": "theorem",
+      "line": 418,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk007",
+      "kind": "def",
+      "line": 420,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk007_check",
+      "kind": "theorem",
+      "line": 431,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk008",
+      "kind": "def",
+      "line": 433,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk008_check",
+      "kind": "theorem",
+      "line": 444,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk009",
+      "kind": "def",
+      "line": 446,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk009_check",
+      "kind": "theorem",
+      "line": 457,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk010",
+      "kind": "def",
+      "line": 459,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk010_check",
+      "kind": "theorem",
+      "line": 470,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk011",
+      "kind": "def",
+      "line": 472,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk011_check",
+      "kind": "theorem",
+      "line": 483,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk012",
+      "kind": "def",
+      "line": 485,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk012_check",
+      "kind": "theorem",
+      "line": 496,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk013",
+      "kind": "def",
+      "line": 498,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk013_check",
+      "kind": "theorem",
+      "line": 509,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk014",
+      "kind": "def",
+      "line": 511,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk014_check",
+      "kind": "theorem",
+      "line": 522,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk015",
+      "kind": "def",
+      "line": 524,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk015_check",
+      "kind": "theorem",
+      "line": 535,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk016",
+      "kind": "def",
+      "line": 537,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk016_check",
+      "kind": "theorem",
+      "line": 548,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk017",
+      "kind": "def",
+      "line": 550,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk017_check",
+      "kind": "theorem",
+      "line": 561,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk018",
+      "kind": "def",
+      "line": 563,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk018_check",
+      "kind": "theorem",
+      "line": 574,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk019",
+      "kind": "def",
+      "line": 576,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk019_check",
+      "kind": "theorem",
+      "line": 587,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk020",
+      "kind": "def",
+      "line": 589,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk020_check",
+      "kind": "theorem",
+      "line": 600,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk021",
+      "kind": "def",
+      "line": 602,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk021_check",
+      "kind": "theorem",
+      "line": 613,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk022",
+      "kind": "def",
+      "line": 615,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk022_check",
+      "kind": "theorem",
+      "line": 626,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk023",
+      "kind": "def",
+      "line": 628,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk023_check",
+      "kind": "theorem",
+      "line": 639,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk024",
+      "kind": "def",
+      "line": 641,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk024_check",
+      "kind": "theorem",
+      "line": 652,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk025",
+      "kind": "def",
+      "line": 654,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk025_check",
+      "kind": "theorem",
+      "line": 665,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk026",
+      "kind": "def",
+      "line": 667,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk026_check",
+      "kind": "theorem",
+      "line": 678,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk027",
+      "kind": "def",
+      "line": 680,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk027_check",
+      "kind": "theorem",
+      "line": 691,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk028",
+      "kind": "def",
+      "line": 693,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk028_check",
+      "kind": "theorem",
+      "line": 704,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk029",
+      "kind": "def",
+      "line": 706,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk029_check",
+      "kind": "theorem",
+      "line": 717,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk030",
+      "kind": "def",
+      "line": 719,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk030_check",
+      "kind": "theorem",
+      "line": 730,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk031",
+      "kind": "def",
+      "line": 732,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk031_check",
+      "kind": "theorem",
+      "line": 743,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk032",
+      "kind": "def",
+      "line": 745,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk032_check",
+      "kind": "theorem",
+      "line": 756,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk033",
+      "kind": "def",
+      "line": 758,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk033_check",
+      "kind": "theorem",
+      "line": 769,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk034",
+      "kind": "def",
+      "line": 771,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk034_check",
+      "kind": "theorem",
+      "line": 782,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk035",
+      "kind": "def",
+      "line": 784,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk035_check",
+      "kind": "theorem",
+      "line": 795,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk036",
+      "kind": "def",
+      "line": 797,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk036_check",
+      "kind": "theorem",
+      "line": 808,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk037",
+      "kind": "def",
+      "line": 810,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk037_check",
+      "kind": "theorem",
+      "line": 821,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk038",
+      "kind": "def",
+      "line": 823,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk038_check",
+      "kind": "theorem",
+      "line": 834,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk039",
+      "kind": "def",
+      "line": 836,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk039_check",
+      "kind": "theorem",
+      "line": 847,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk040",
+      "kind": "def",
+      "line": 849,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk040_check",
+      "kind": "theorem",
+      "line": 860,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk041",
+      "kind": "def",
+      "line": 862,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk041_check",
+      "kind": "theorem",
+      "line": 873,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk042",
+      "kind": "def",
+      "line": 875,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk042_check",
+      "kind": "theorem",
+      "line": 886,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk043",
+      "kind": "def",
+      "line": 888,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk043_check",
+      "kind": "theorem",
+      "line": 899,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk044",
+      "kind": "def",
+      "line": 901,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk044_check",
+      "kind": "theorem",
+      "line": 912,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk045",
+      "kind": "def",
+      "line": 914,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk045_check",
+      "kind": "theorem",
+      "line": 925,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk046",
+      "kind": "def",
+      "line": 927,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk046_check",
+      "kind": "theorem",
+      "line": 938,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk047",
+      "kind": "def",
+      "line": 940,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk047_check",
+      "kind": "theorem",
+      "line": 951,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk048",
+      "kind": "def",
+      "line": 953,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk048_check",
+      "kind": "theorem",
+      "line": 964,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk049",
+      "kind": "def",
+      "line": 966,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk049_check",
+      "kind": "theorem",
+      "line": 977,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk050",
+      "kind": "def",
+      "line": 979,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk050_check",
+      "kind": "theorem",
+      "line": 990,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk051",
+      "kind": "def",
+      "line": 992,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk051_check",
+      "kind": "theorem",
+      "line": 1003,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk052",
+      "kind": "def",
+      "line": 1005,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk052_check",
+      "kind": "theorem",
+      "line": 1016,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk053",
+      "kind": "def",
+      "line": 1018,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk053_check",
+      "kind": "theorem",
+      "line": 1029,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk054",
+      "kind": "def",
+      "line": 1031,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk054_check",
+      "kind": "theorem",
+      "line": 1042,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk055",
+      "kind": "def",
+      "line": 1044,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk055_check",
+      "kind": "theorem",
+      "line": 1055,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk056",
+      "kind": "def",
+      "line": 1057,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk056_check",
+      "kind": "theorem",
+      "line": 1068,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk057",
+      "kind": "def",
+      "line": 1070,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk057_check",
+      "kind": "theorem",
+      "line": 1081,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk058",
+      "kind": "def",
+      "line": 1083,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk058_check",
+      "kind": "theorem",
+      "line": 1094,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk059",
+      "kind": "def",
+      "line": 1096,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk059_check",
+      "kind": "theorem",
+      "line": 1107,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk060",
+      "kind": "def",
+      "line": 1109,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk060_check",
+      "kind": "theorem",
+      "line": 1120,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk061",
+      "kind": "def",
+      "line": 1122,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk061_check",
+      "kind": "theorem",
+      "line": 1133,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk062",
+      "kind": "def",
+      "line": 1135,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk062_check",
+      "kind": "theorem",
+      "line": 1146,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk063",
+      "kind": "def",
+      "line": 1148,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk063_check",
+      "kind": "theorem",
+      "line": 1159,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk064",
+      "kind": "def",
+      "line": 1161,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk064_check",
+      "kind": "theorem",
+      "line": 1172,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk065",
+      "kind": "def",
+      "line": 1174,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk065_check",
+      "kind": "theorem",
+      "line": 1185,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk066",
+      "kind": "def",
+      "line": 1187,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk066_check",
+      "kind": "theorem",
+      "line": 1198,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk067",
+      "kind": "def",
+      "line": 1200,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk067_check",
+      "kind": "theorem",
+      "line": 1211,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk068",
+      "kind": "def",
+      "line": 1213,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk068_check",
+      "kind": "theorem",
+      "line": 1224,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk069",
+      "kind": "def",
+      "line": 1226,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk069_check",
+      "kind": "theorem",
+      "line": 1237,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk070",
+      "kind": "def",
+      "line": 1239,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk070_check",
+      "kind": "theorem",
+      "line": 1250,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk071",
+      "kind": "def",
+      "line": 1252,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk071_check",
+      "kind": "theorem",
+      "line": 1263,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk072",
+      "kind": "def",
+      "line": 1265,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk072_check",
+      "kind": "theorem",
+      "line": 1276,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk073",
+      "kind": "def",
+      "line": 1278,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk073_check",
+      "kind": "theorem",
+      "line": 1289,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk074",
+      "kind": "def",
+      "line": 1291,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk074_check",
+      "kind": "theorem",
+      "line": 1302,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk075",
+      "kind": "def",
+      "line": 1304,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk075_check",
+      "kind": "theorem",
+      "line": 1315,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk076",
+      "kind": "def",
+      "line": 1317,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk076_check",
+      "kind": "theorem",
+      "line": 1328,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk077",
+      "kind": "def",
+      "line": 1330,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk077_check",
+      "kind": "theorem",
+      "line": 1341,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk078",
+      "kind": "def",
+      "line": 1343,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk078_check",
+      "kind": "theorem",
+      "line": 1354,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk079",
+      "kind": "def",
+      "line": 1356,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk079_check",
+      "kind": "theorem",
+      "line": 1367,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk080",
+      "kind": "def",
+      "line": 1369,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk080_check",
+      "kind": "theorem",
+      "line": 1380,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk081",
+      "kind": "def",
+      "line": 1382,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk081_check",
+      "kind": "theorem",
+      "line": 1393,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk082",
+      "kind": "def",
+      "line": 1395,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk082_check",
+      "kind": "theorem",
+      "line": 1406,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk083",
+      "kind": "def",
+      "line": 1408,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk083_check",
+      "kind": "theorem",
+      "line": 1419,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk084",
+      "kind": "def",
+      "line": 1421,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk084_check",
+      "kind": "theorem",
+      "line": 1432,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk085",
+      "kind": "def",
+      "line": 1434,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk085_check",
+      "kind": "theorem",
+      "line": 1445,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk086",
+      "kind": "def",
+      "line": 1447,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk086_check",
+      "kind": "theorem",
+      "line": 1458,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk087",
+      "kind": "def",
+      "line": 1460,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk087_check",
+      "kind": "theorem",
+      "line": 1471,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk088",
+      "kind": "def",
+      "line": 1473,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk088_check",
+      "kind": "theorem",
+      "line": 1484,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk089",
+      "kind": "def",
+      "line": 1486,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk089_check",
+      "kind": "theorem",
+      "line": 1497,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk090",
+      "kind": "def",
+      "line": 1499,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk090_check",
+      "kind": "theorem",
+      "line": 1510,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk091",
+      "kind": "def",
+      "line": 1512,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk091_check",
+      "kind": "theorem",
+      "line": 1523,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk092",
+      "kind": "def",
+      "line": 1525,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk092_check",
+      "kind": "theorem",
+      "line": 1536,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk093",
+      "kind": "def",
+      "line": 1538,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk093_check",
+      "kind": "theorem",
+      "line": 1549,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk094",
+      "kind": "def",
+      "line": 1551,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk094_check",
+      "kind": "theorem",
+      "line": 1562,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk095",
+      "kind": "def",
+      "line": 1564,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk095_check",
+      "kind": "theorem",
+      "line": 1575,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk096",
+      "kind": "def",
+      "line": 1577,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk096_check",
+      "kind": "theorem",
+      "line": 1588,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk097",
+      "kind": "def",
+      "line": 1590,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk097_check",
+      "kind": "theorem",
+      "line": 1601,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk098",
+      "kind": "def",
+      "line": 1603,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk098_check",
+      "kind": "theorem",
+      "line": 1614,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk099",
+      "kind": "def",
+      "line": 1616,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk099_check",
+      "kind": "theorem",
+      "line": 1627,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk100",
+      "kind": "def",
+      "line": 1629,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk100_check",
+      "kind": "theorem",
+      "line": 1640,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk101",
+      "kind": "def",
+      "line": 1642,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk101_check",
+      "kind": "theorem",
+      "line": 1653,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk102",
+      "kind": "def",
+      "line": 1655,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk102_check",
+      "kind": "theorem",
+      "line": 1666,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk103",
+      "kind": "def",
+      "line": 1668,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk103_check",
+      "kind": "theorem",
+      "line": 1679,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk104",
+      "kind": "def",
+      "line": 1681,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk104_check",
+      "kind": "theorem",
+      "line": 1692,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk105",
+      "kind": "def",
+      "line": 1694,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk105_check",
+      "kind": "theorem",
+      "line": 1705,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk106",
+      "kind": "def",
+      "line": 1707,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk106_check",
+      "kind": "theorem",
+      "line": 1718,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk107",
+      "kind": "def",
+      "line": 1720,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk107_check",
+      "kind": "theorem",
+      "line": 1731,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk108",
+      "kind": "def",
+      "line": 1733,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk108_check",
+      "kind": "theorem",
+      "line": 1744,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk109",
+      "kind": "def",
+      "line": 1746,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk109_check",
+      "kind": "theorem",
+      "line": 1757,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk110",
+      "kind": "def",
+      "line": 1759,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk110_check",
+      "kind": "theorem",
+      "line": 1770,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk111",
+      "kind": "def",
+      "line": 1772,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk111_check",
+      "kind": "theorem",
+      "line": 1783,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk112",
+      "kind": "def",
+      "line": 1785,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk112_check",
+      "kind": "theorem",
+      "line": 1796,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk113",
+      "kind": "def",
+      "line": 1798,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk113_check",
+      "kind": "theorem",
+      "line": 1809,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk114",
+      "kind": "def",
+      "line": 1811,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk114_check",
+      "kind": "theorem",
+      "line": 1822,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk115",
+      "kind": "def",
+      "line": 1824,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk115_check",
+      "kind": "theorem",
+      "line": 1835,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk116",
+      "kind": "def",
+      "line": 1837,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk116_check",
+      "kind": "theorem",
+      "line": 1848,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk117",
+      "kind": "def",
+      "line": 1850,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk117_check",
+      "kind": "theorem",
+      "line": 1861,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk118",
+      "kind": "def",
+      "line": 1863,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk118_check",
+      "kind": "theorem",
+      "line": 1874,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk119",
+      "kind": "def",
+      "line": 1876,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk119_check",
+      "kind": "theorem",
+      "line": 1887,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk120",
+      "kind": "def",
+      "line": 1889,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk120_check",
+      "kind": "theorem",
+      "line": 1900,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk121",
+      "kind": "def",
+      "line": 1902,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk121_check",
+      "kind": "theorem",
+      "line": 1913,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk122",
+      "kind": "def",
+      "line": 1915,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk122_check",
+      "kind": "theorem",
+      "line": 1926,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk123",
+      "kind": "def",
+      "line": 1928,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk123_check",
+      "kind": "theorem",
+      "line": 1939,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk124",
+      "kind": "def",
+      "line": 1941,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk124_check",
+      "kind": "theorem",
+      "line": 1952,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk125",
+      "kind": "def",
+      "line": 1954,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk125_check",
+      "kind": "theorem",
+      "line": 1964,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk126",
+      "kind": "def",
+      "line": 1966,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.chunk126_check",
+      "kind": "theorem",
+      "line": 1976,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.allChunks",
+      "kind": "def",
+      "line": 1978,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.all_chunks_valid",
+      "kind": "theorem",
+      "line": 2109,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.totalLength_allChunks",
+      "kind": "theorem",
+      "line": 2239,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.finite_barrier_contraction_below_16384",
+      "kind": "theorem",
+      "line": 2244,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.test_19",
+      "kind": "theorem",
+      "line": 2253,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.test_27",
+      "kind": "theorem",
+      "line": 2259,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.test_850",
+      "kind": "theorem",
+      "line": 2265,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.warning_19_k8",
+      "kind": "theorem",
+      "line": 2271,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.warning_35_k3",
+      "kind": "theorem",
+      "line": 2277,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.warning_850_k3",
+      "kind": "theorem",
+      "line": 2283,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.transitionCount",
+      "kind": "def",
+      "line": 2293,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.oneRunsFrom",
+      "kind": "def",
+      "line": 2298,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.maximalOneRuns",
+      "kind": "def",
+      "line": 2303,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_zero",
+      "kind": "theorem",
+      "line": 2305,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_bit",
+      "kind": "theorem",
+      "line": 2307,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.xor_shiftRight_one_bit",
+      "kind": "theorem",
+      "line": 2316,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_zero",
+      "kind": "theorem",
+      "line": 2323,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_eq_transitionCount",
+      "kind": "theorem",
+      "line": 2326,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.oneRunsFrom_false",
+      "kind": "theorem",
+      "line": 2339,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.transitionCount_eq_two_sided_runs",
+      "kind": "theorem",
+      "line": 2347,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.transitionCount_add_low_bit",
+      "kind": "theorem",
+      "line": 2357,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_even",
+      "kind": "theorem",
+      "line": 2364,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_odd",
+      "kind": "theorem",
+      "line": 2370,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_add_mod_two",
+      "kind": "theorem",
+      "line": 2376,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.weighted_island_potential_correction",
+      "kind": "theorem",
+      "line": 2383,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.testBit_xor_shiftRight_one",
+      "kind": "theorem",
+      "line": 2395,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_bit",
+      "kind": "theorem",
+      "line": 2400,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_two_mul",
+      "kind": "theorem",
+      "line": 2405,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_two_mul_add_one",
+      "kind": "theorem",
+      "line": 2409,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_two_mul",
+      "kind": "theorem",
+      "line": 2413,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_two_mul_add_one",
+      "kind": "theorem",
+      "line": 2417,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.maximalOneRuns_two_mul",
+      "kind": "theorem",
+      "line": 2422,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.maximalOneRuns_two_mul_add_one",
+      "kind": "theorem",
+      "line": 2431,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.maximalOneRuns_pos",
+      "kind": "theorem",
+      "line": 2438,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_pos",
+      "kind": "theorem",
+      "line": 2452,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.maximalOneRuns_eq_zero_iff",
+      "kind": "theorem",
+      "line": 2457,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_eq_zero_iff",
+      "kind": "theorem",
+      "line": 2466,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.oneRunsFrom_le_count",
+      "kind": "theorem",
+      "line": 2475,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.maximalOneRuns_le_popCount",
+      "kind": "theorem",
+      "line": 2483,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_le_two_popCount",
+      "kind": "theorem",
+      "line": 2487,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.transitionCount_le_length",
+      "kind": "theorem",
+      "line": 2493,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_le_size",
+      "kind": "theorem",
+      "line": 2501,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardStep",
+      "kind": "def",
+      "line": 2506,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardOrbit",
+      "kind": "def",
+      "line": 2510,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.AcceleratedConverges",
+      "kind": "def",
+      "line": 2514,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.StandardConverges",
+      "kind": "def",
+      "line": 2519,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.StandardReaches",
+      "kind": "def",
+      "line": 2523,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.AcceleratedCollatzConjecture",
+      "kind": "def",
+      "line": 2527,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.StandardCollatzConjecture",
+      "kind": "def",
+      "line": 2531,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.UniformNegativeDrift",
+      "kind": "def",
+      "line": 2536,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_zero",
+      "kind": "lemma",
+      "line": 2541,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_succ",
+      "kind": "lemma",
+      "line": 2544,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_add",
+      "kind": "lemma",
+      "line": 2548,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardOrbit_zero",
+      "kind": "lemma",
+      "line": 2554,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardOrbit_add",
+      "kind": "lemma",
+      "line": 2557,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedStep_pos",
+      "kind": "lemma",
+      "line": 2562,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_pos",
+      "kind": "lemma",
+      "line": 2571,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardReaches_refl",
+      "kind": "lemma",
+      "line": 2579,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardReaches_trans",
+      "kind": "lemma",
+      "line": 2582,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardReaches_acceleratedStep",
+      "kind": "lemma",
+      "line": 2591,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardReaches_acceleratedOrbit",
+      "kind": "lemma",
+      "line": 2604,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.standardConverges_of_acceleratedConverges",
+      "kind": "theorem",
+      "line": 2614,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedCollatzConjecture_of_uniformNegativeDrift",
+      "kind": "theorem",
+      "line": 2623,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.collatzConjectures_of_uniformNegativeDrift",
+      "kind": "theorem",
+      "line": 2649,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.collatzConjectures_of_barrierPotentialDrift",
+      "kind": "theorem",
+      "line": 2661,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    }
+  ],
+  "private_count": 0,
+  "standalone_attributes": [],
+  "apostrophe_declarations": [],
+  "attributed_declarations": [
+    {
+      "name": "CollatzCarryBarrier.popCount_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_bit",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_two_mul",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_two_mul_add_one",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ]
+}

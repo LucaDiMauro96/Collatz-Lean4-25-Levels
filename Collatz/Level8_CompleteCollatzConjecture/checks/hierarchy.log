@@ -1,0 +1,1 @@
+'CollatzMaster.deltaZFC_collatz_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]

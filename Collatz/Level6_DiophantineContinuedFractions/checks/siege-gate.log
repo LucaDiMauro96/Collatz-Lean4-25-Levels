@@ -1,0 +1,5 @@
+PROVED #11. The argument was checked by: lean, model.
+  self: PASS: lettura della copia pulita, quantificatori, tutti i casi, soglie e confini condizionati; nessun gap trovato
+  compute: PASS: 59879 assertion indipendenti su piccoli periodi, 2176 bilanci, 8191 parole, CF, potenze e contromodelli
+  lean: PASS: build diretta senza warning, Collatz 8712 job, completa 8724 job, 334/334 report standard piu' un privato e tipi confrontati
+  model: PASS: quattro direzioni finali Ultramath accettate dopo riesecuzione; gap inductive dell'audit corretto e verificato 334/334

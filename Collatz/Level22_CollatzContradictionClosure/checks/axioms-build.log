@@ -1,0 +1,493 @@
+'CollatzContradictionClosure.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.parityBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.parityVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.parityWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.cycleCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.cycleOdds_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.cycleCorrection_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.parityWord_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.parityWord_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.parityWord_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.parityBit_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.parityBit_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.cycleOdds_eq_count_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.wordNext' depends on axioms: [propext]
+'CollatzContradictionClosure.wordData' depends on axioms: [propext]
+'CollatzContradictionClosure.wordOdds' does not depend on any axioms
+'CollatzContradictionClosure.wordCorrection' depends on axioms: [propext]
+'CollatzContradictionClosure.wordData_nil' depends on axioms: [propext]
+'CollatzContradictionClosure.wordOdds_nil' does not depend on any axioms
+'CollatzContradictionClosure.wordCorrection_nil' depends on axioms: [propext]
+'CollatzContradictionClosure.wordData_snoc' depends on axioms: [propext, Quot.sound]
+'CollatzContradictionClosure.foldl_wordNext_fst' depends on axioms: [propext, Quot.sound]
+'CollatzContradictionClosure.wordData_time' depends on axioms: [propext, Quot.sound]
+'CollatzContradictionClosure.wordOdds_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.wordCorrection_snoc' depends on axioms: [propext, Quot.sound]
+'CollatzContradictionClosure.cycleCorrection_eq_wordCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.two_mul_acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.two_mul_acceleratedStep_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.affine_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.IsMinimalCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.two_le_size_of_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.size_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.size_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussClass' depends on axioms: [propext, Quot.sound]
+'CollatzContradictionClosure.gaussCanonicalResidue' depends on axioms: [propext, Quot.sound]
+'CollatzContradictionClosure.three_pow_coprime_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.three_pow_mul_gcdA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussCanonicalResidue_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussCanonicalResidue_eq_emod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussCanonicalResidue_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussCanonicalResidue_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.eq_gaussCanonicalResidue_of_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.eq_gaussCanonicalResidue_of_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.gaussCanonicalResidue_parityWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.gaussCanonicalResidue_mem_size_shell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.gaussCanonicalResidue_high_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.minimalCounterexample_gauss_shell_and_high_bits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.cycleOdds_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.cycleOdds_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.two_mul_acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.two_pow_mul_orbit_eq_three_pow_mul_add_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.correctionCap_odd' depends on axioms: [propext, Quot.sound]
+'CollatzContradictionClosure.cycleCorrection_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.cycleCorrection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.affine_tsub_mul_le' depends on axioms: [propext]
+'CollatzContradictionClosure.affine_endpoint_lt_iff_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.orbit_lt_iff_correction_add_three_pow_mul_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.affine_endpoint_lt_iff_tsub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.orbit_lt_iff_correction_lt_of_three_pow_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.orbit_lt_iff_correction_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.minimal_counterexample_correction_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.size_eq_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.minimal_counterexample_shell_gap_le_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.minimal_counterexample_not_cap_lt_shell_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.minimal_counterexample_not_cap_lt_own_shell_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.cycleOdds_eventually_constant_of_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.cycleCorrection_eventually_constant_of_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.affine_numerator_eventually_constant_of_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.bounded_odds_forces_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.minimal_counterexample_no_bounded_odds_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.minimal_counterexample_not_exists_bounded_odds_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.exists_descent_of_bounded_cycleOdds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.tendsto_cycleOdds_of_no_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.tendsto_cycleOdds_minimalCounterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.IsRebelWord' depends on axioms: [propext]
+'CollatzContradictionClosure.realizedParityWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.rebelShellResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.mem_rebelShellResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.rebelShellResidues_card_eq_natCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.two_pow_shell_eq' depends on axioms: [propext, Quot.sound]
+'CollatzContradictionClosure.mem_rebelShellResidues_lt_two_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_zero_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_card_eq_rebelShellResidues_of_gauss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_eq_natCount_of_gauss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_eq_natCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_3_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_5_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_6_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_7_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_6_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_7_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_8_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_4_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_5_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_6_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_7_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_8_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_9_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_3_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_4_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_5_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_6_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_7_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_8_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_9_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_10_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_1_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_3_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_4_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_5_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_7_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_8_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_9_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_11_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_1_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_2_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_3_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_5_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_6_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_7_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_8_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_9_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_10_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_11_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordNatCount_12_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_3_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_5_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_6_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_7_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_6_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_7_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_8_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_4_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_5_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_6_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_7_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_8_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_9_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_3_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_4_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_5_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_6_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_7_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_8_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_9_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_10_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_1_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_3_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_4_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_5_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_7_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_8_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_9_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_11_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_1_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_2_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_3_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_5_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_6_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_7_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_8_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_9_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_10_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_11_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_12_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_edge_L0_k0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordCount_edge_L1_k0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.parityVectorResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.parityVectorResidue_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.parityVectorResidue_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.exists_parityWord_eq_of_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.parityWord_gaussCanonicalResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.mem_realizedParityWords_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.mem_gaussRebelWordSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_3_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_4_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_3_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_4_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_1_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_3_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_4_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_1_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_2_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_3_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_empty_4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.FiniteSupportNonTrapping' depends on axioms: [propext, Quot.sound]
+'CollatzContradictionClosure.not_isRebelWord_parityWord_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.eventually_not_isRebelWord_parityWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.eventually_nonrebel_growth_of_nonTrapping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.correction_lower_bound_of_le_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.minimalCounterexample_eventually_nonrebel_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.minimalCounterexample_rebelSteps_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.minimalCounterexample_rebelSteps_not_infinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.minimalCounterexample_correctedNonrebelSteps_infinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.minimalCounterexample_nonrebelSteps_infinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.acceleratedOrbit_succ_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedOrbit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedStep_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedOrbit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedStep_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedStep_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedStep_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedOrbit_zero_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.acceleratedOrbit_two_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.ReachesOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.NeverReachesOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_of_reachesOneFuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_1_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_257_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_513_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_769_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_1025_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_1281_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_1537_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_1793_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_2049_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_2305_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_2561_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_2817_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_3073_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_3329_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_3585_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_all_3841_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_of_mem_fuel_chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_of_pos_of_le_4096' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.neverReachesOne_iff_forall_orbit_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.neverReachesOne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_of_orbit_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.neverReachesOne_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.neverReachesOne_of_orbit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.neverReachesOne_tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_of_orbit_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_of_orbit_eq_one_or_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.reachesOne_of_orbit_lt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.exists_pos_orbit_lt_of_reachesOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.neverReachesOne_of_forall_le_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.minimalCounterexample_4097_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.minimalCounterexample_thirteen_le_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.DefinitiveRebelBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.CompensatedOscillatingBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.minimal_counterexample_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.no_definitive_rebel_branch_of_nonTrapping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.NonreachingFromThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.minimalNonreaching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.minimalNonreaching_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.minimalNonreaching_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.minimalNonreaching_neverReachesOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.not_nonreachingFromThree_of_lt_minimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.minimalNonreaching_le_of_nonreaching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.minimalNonreaching_le_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_of_lt_minimalNonreaching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.minimalNonreaching_isMinimalCounterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.exists_minimalCounterexample_of_nonreaching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.OscillatingNonCompensation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.no_minimal_counterexample_of_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.collatz_reaches_one_of_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.GaussInShell' depends on axioms: [propext, Quot.sound]
+'CollatzContradictionClosure.not_gaussInShell_of_set_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_two_empty_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_three_empty_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_four_empty_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.finiteSupportCutoff' does not depend on any axioms
+'CollatzContradictionClosure.no_rebel_shell_of_finiteSupportCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.gaussRebelWordSet_nonempty_at_twelve_of_five_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.FiniteSupportCompatibilityThrough12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.finiteSupportCompatibilityThrough12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_bounded_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_bounded_of_mem_fuel_chunk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.reachesOneFuel_sharp_3711' depends on axioms: [propext, Classical.choice, Quot.sound]

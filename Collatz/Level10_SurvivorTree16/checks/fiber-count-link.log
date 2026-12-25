@@ -1,0 +1,4 @@
+'CollatzSurvivorTree16.Audit.count_eq_fiberCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Audit.fiberCounts_eq_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Audit.fiber_mod256' depends on axioms: [propext, Quot.sound]
+'CollatzSurvivorTree16.Audit.count_tree_eq_parent_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]

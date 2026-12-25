@@ -1,0 +1,30 @@
+'CollatzCarryBarrier.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.AcceleratedConverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.StandardConverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.StandardReaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.AcceleratedCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.StandardCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.UniformNegativeDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.acceleratedOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.acceleratedOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.acceleratedStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.acceleratedOrbit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardReaches_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardReaches_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardReaches_acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardReaches_acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardConverges_of_acceleratedConverges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCarryBarrier.acceleratedCollatzConjecture_of_uniformNegativeDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCarryBarrier.collatzConjectures_of_uniformNegativeDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

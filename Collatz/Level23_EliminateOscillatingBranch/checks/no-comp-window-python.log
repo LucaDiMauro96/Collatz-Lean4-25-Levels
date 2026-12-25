@@ -1,0 +1,30 @@
+{
+  "arithmetic": {
+    "affine_identities": 4815,
+    "growth_cases": 3321,
+    "non_drop_natural_gap_lower_bounds": 1518,
+    "strict_descent_equivalences": 3321,
+    "window_branch_exclusions_at_non_drop_times": 24,
+    "zero_time_growth_rejections": 321
+  },
+  "lean_or_lake_invoked": false,
+  "static": {
+    "banned_tokens_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "opaque",
+      "unsafe",
+      "partial",
+      "axiom",
+      "\u03bb"
+    ],
+    "fragment_sha256": "5d5edc7fbd36742e6d8f7f4005eccc02bf8ef1511fcfbed00552354bf5030d69",
+    "level22_apis_checked": 9,
+    "new_declarations": [
+      "NoCompensatedDropWindow",
+      "oscillatingNonCompensation_of_noCompensatedDropWindow",
+      "collatz_of_single_nonTrapping_and_noCompWindow"
+    ]
+  }
+}

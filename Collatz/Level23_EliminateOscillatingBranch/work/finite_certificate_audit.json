@@ -1,0 +1,46 @@
+{
+  "accelerated_semantics": "n//2 if n is even, else (3*n+1)//2; time zero included",
+  "bound_150_failures": [
+    3711
+  ],
+  "certificate_at_150": false,
+  "certificate_at_151": true,
+  "first_times_encoding": "4096 unsigned 16-bit little-endian values in increasing n order",
+  "first_times_uint16_le_sha256": "b66b0b76b22592c89319cc1967c171200b2aaf7c32d684586c40e37f0bb62530",
+  "fused_direct_boundary_comparisons": 24571,
+  "grouped_ordinary_time_checks": 4096,
+  "max_first_accelerated_time": 150,
+  "max_time_maximizers": [
+    3711
+  ],
+  "max_value_starts": [
+    1819,
+    1915,
+    2047,
+    2155,
+    2425,
+    2553,
+    2729,
+    2873,
+    3071,
+    3233,
+    3638,
+    3639,
+    3830,
+    3831,
+    4094,
+    4095
+  ],
+  "max_value_through_first_hit": 638468,
+  "start_range": {
+    "first": 1,
+    "last": 4096,
+    "length": 4096
+  },
+  "time_range": {
+    "bound": 151,
+    "first": 0,
+    "last": 150
+  },
+  "total_fused_scan_checks_at_151": 209867
+}

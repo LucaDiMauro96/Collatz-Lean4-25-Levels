@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 8569634816,
+  "elapsed_seconds": 21.56927227496635,
+  "exit_code": 1,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 11500000000,
+  "sampled_peak_rss_bytes": 8569765888,
+  "source": ".ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean"
+}

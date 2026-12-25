@@ -1,0 +1,6 @@
+Wrote Collatz/Level6_DiophantineContinuedFractions/CollatzContinuedFractions.lean
+PASS: assembler is byte-idempotent
+Generated 334 public checks; private declarations: 1
+PASS: axiom generator and manifest are byte-idempotent
+Inserted 334 verified axiom rows into VERIFICATION.md
+PASS: complete axiom-table updater is byte-idempotent

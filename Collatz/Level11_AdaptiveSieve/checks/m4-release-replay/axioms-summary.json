@@ -1,0 +1,16 @@
+{
+  "declarations": 501,
+  "reports": 501,
+  "coverage": "501/501",
+  "allowed_axioms_seen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "unexpected_axioms": [],
+  "apostrophe_declarations_checked": [
+    "CollatzAdaptiveSieve.orbit_succ'",
+    "CollatzLevel11OddRuns.orbit_succ'"
+  ],
+  "private_declarations_checked_by_module_build": 0
+}

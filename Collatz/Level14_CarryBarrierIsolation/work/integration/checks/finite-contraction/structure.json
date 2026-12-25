@@ -1,0 +1,40 @@
+{
+  "source": "components/FiniteContraction.lean",
+  "source_sha256": "66bf1a7f667171e289c37862743672b76fbb4864a7299b529e4e28e8f5b8ed72",
+  "csv": "../m3/results/all_starts.csv",
+  "csv_sha256": "61f74bcf3bbe999257aedea1af3315d36ec03a6dee980fcce67db85b6b4f9e7d",
+  "coverage": {
+    "first": 3,
+    "past_last": 16384,
+    "entries": 16381,
+    "contiguous_without_overlap": true
+  },
+  "chunks": 127,
+  "chunk_size_histogram": {
+    "128": 2,
+    "129": 125
+  },
+  "balanced": true,
+  "allChunks_order_checked": true,
+  "lean_times_equal_csv_earliest_drop_times": true,
+  "time_bounds_checked_from_nat_size": true,
+  "ordinary_chunk_decide_proofs": 127,
+  "other_single_row_or_anchor_decide_declarations": [
+    "checkChunk",
+    "test_19",
+    "test_27",
+    "test_850",
+    "warning_19_k8",
+    "warning_35_k3",
+    "warning_850_k3"
+  ],
+  "global_decide_in_composition_or_final_theorem": false,
+  "mandatory_lean_anchors": [
+    "test_19",
+    "test_27",
+    "test_850",
+    "warning_19_k8",
+    "warning_35_k3",
+    "warning_850_k3"
+  ]
+}

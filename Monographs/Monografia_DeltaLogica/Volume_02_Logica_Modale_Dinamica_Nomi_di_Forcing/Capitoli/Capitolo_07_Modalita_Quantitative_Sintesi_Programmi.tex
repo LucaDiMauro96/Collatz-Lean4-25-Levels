@@ -1,0 +1,1399 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CAPITOLO 7 — Modalità quantitative asintotiche e sintesi di programmi
+% ============================================================
+\chapter{Modalità Quantitative Asintotiche e Sintesi di Programmi}
+\label{ch:quantitative-synthesis}
+
+\begin{intuizione}[La verità come misura]
+Nel Capitolo~6 l'operatore $\Box_{\mathrm{as}}$ dice che una formula vale in \emph{tutti} gli stati tipici: è una modalità booleana, senza sfumature. Il Volume~I aveva insegnato che la verità lungo una traiettoria si misura: una formula può valere quasi ovunque, oppure con frequenza $1/2$, oppure solo su un insieme di misura nulla. Questo capitolo introduce la versione quantitativa del linguaggio: $\Box_{>p}\varphi$ dice che l'insieme degli stati in cui vale $\varphi$ ha misura strettamente maggiore di $p$; $\Box_{\ge p}\varphi$ dice che ha misura almeno $p$. Le soglie $p$ sono numeri reali; il caso $p=1$ corrisponde alla necessità quasi ovunque (misura $1$), il caso $p=0$ alla possibilità di misura positiva. Accanto alle soglie, il capitolo studia la sintesi automatica di programmi di forcing: una funzione esplicita che, data una specifica $\Pi^1_2$, produce un programma che la realizza.
+\end{intuizione}
+
+\noindent
+Il Capitolo~6 ha costruito la logica qualitativa $\Delta\mathrm{ML\text{-}D}$: i programmi di forcing, le formule dinamiche, la semantica di Kripke, il calcolo di Hilbert--Segerberg e la correttezza. Questo capitolo aggiunge la dimensione quantitativa. Il linguaggio si arricchisce di due operatori di soglia, $\Box_{>p}$ e $\Box_{\ge p}$, la cui semantica è una disuguaglianza tra la misura dell'insieme di soddisfazione e un numero reale $p$; si studiano poi gli assiomi che li governano, la correttezza del calcolo quantitativo, l'additività finita della probabilità, il collasso $0$--$1$ delle formule ergodiche e la sintesi di programmi di forcing.
+
+Il capitolo risponde a sei domande.
+\begin{enumerate}
+  \item Come si estende la sintassi e la semantica con gli operatori di soglia (\S\ref{sec:cap7-sintassi})?
+  \item Quali assiomi generano il calcolo quantitativo (\S\ref{sec:cap7-calcolo})?
+  \item Il calcolo è corretto rispetto alla semantica a misura (\S\ref{sec:cap7-correttezza})?
+  \item Come si comportano le soglie sotto unione e disgiunzione (\S\ref{sec:cap7-additivita})?
+  \item Che cosa succede quando la misura è $0$--$1$, e che cosa distingue le formule oscillanti (\S\ref{sec:cap7-01})?
+  \item Come si sintetizza un programma di forcing da una specifica $\Pi^1_2$ (\S\ref{sec:cap7-sintesi})?
+\end{enumerate}
+
+\noindent
+Il capitolo è il settimo del Volume~II e chiude la trattazione della logica modale del forcing. Salvo diversa indicazione, tutte le dichiarazioni citate vivono nel modulo \leanfile{DeltaLog/DLModalDynamic.lean}. I namespace interessati sono: \leanid{DeltaModalDynamic.Quantitative} per \S\S\ref{sec:cap7-sintassi}--\ref{sec:cap7-01}; \leanid{DeltaModalDynamic.QuantitativeAxioms} per \S\S\ref{sec:cap7-calcolo}--\ref{sec:cap7-additivita}; \leanid{DeltaModalDynamic.Synthesis} per il \S\ref{sec:cap7-sintesi}. Lo stile tipografico è quello dei capitoli precedenti: intuizione, definizione, esempio, teorema con dimostrazione, riquadro \textsf{Lean~4}.
+
+% ------------------------------------------------------------
+\section{Sintassi e semantica quantitativa}
+\label{sec:cap7-sintassi}
+
+\subsection{Gli operatori di soglia}
+
+La logica qualitativa del Capitolo~6 ha due operatori modali: $[\alpha]$, che quantifica sugli stati raggiungibili da un programma, e $\Box_{\mathrm{as}}$, che quantifica sugli stati asintoticamente tipici. Entrambi sono universali: una formula $[\alpha]\varphi$ vale se $\varphi$ vale in \emph{tutti} gli stati raggiungibili. La logica quantitativa sostituisce all'universale una soglia: $\Box_{>p}\varphi$ afferma che l'insieme degli stati che soddisfano $\varphi$ ha misura maggiore di $p$. Si tratta di una modalità ``globale'': la sua verità non dipende dallo stato in cui ci si trova, ma solo dal modello e dalla misura.
+
+\begin{definizione}[Formule della logica quantitativa $\Delta\mathrm{ML\text{-}DQ}$]
+\label{def:cap7-quantformula}
+Siano $\mathrm{AtomF}$ e $\mathrm{AtomP}$ due tipi di atomi. Le \emph{formule della $\Delta$-Logica Modale Dinamica Quantitativa} sono generate da
+\[
+  \varphi ::= a \mid \bot \mid \varphi \to \psi \mid \varphi \wedge \psi \mid \varphi \leftrightarrow \psi \mid [\alpha]\varphi \mid \Box_{\mathrm{as}}\varphi \mid \Box_{>p}\varphi \mid \Box_{\ge p}\varphi ,
+\]
+dove $a : \mathrm{AtomF}$, $\alpha : \mathrm{ForcingProg}\ \mathrm{AtomP}$ e $p : \mathbb{R}$. I due nuovi costruttori sono \leanid{boxGt} (soglia stretta) e \leanid{boxGe} (soglia debole).
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{QuantModalFormula}]
+\label{lean:quantformula}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Quantitative}:
+\begin{lstlisting}
+inductive QuantModalFormula (AtomF AtomP : Type u) : Type u where
+  | atom : AtomF → QuantModalFormula AtomF AtomP
+  | bot : QuantModalFormula AtomF AtomP
+  | imp : QuantModalFormula AtomF AtomP → QuantModalFormula AtomF AtomP →
+      QuantModalFormula AtomF AtomP
+  | andDyn : QuantModalFormula AtomF AtomP → QuantModalFormula AtomF AtomP →
+      QuantModalFormula AtomF AtomP
+  | iffDyn : QuantModalFormula AtomF AtomP → QuantModalFormula AtomF AtomP →
+      QuantModalFormula AtomF AtomP
+  | boxProg : ForcingProg AtomP → QuantModalFormula AtomF AtomP →
+      QuantModalFormula AtomF AtomP
+  | boxAs : QuantModalFormula AtomF AtomP → QuantModalFormula AtomF AtomP
+  | boxGt : ℝ → QuantModalFormula AtomF AtomP → QuantModalFormula AtomF AtomP
+  | boxGe : ℝ → QuantModalFormula AtomF AtomP → QuantModalFormula AtomF AtomP
+
+infixr:25 " ⇒q " => QuantModalFormula.imp
+prefix:80 " □_{>" => fun p => QuantModalFormula.boxGt p
+prefix:80 " □_{≥" => fun p => QuantModalFormula.boxGe p
+\end{lstlisting}
+I primi sette costruttori ripetono quelli di \leanid{DynModalFormula} (Capitolo~6): atomi, falso, implicazione, congiunzione, biimplicazione, operatore di programma e necessità asintotica. Gli ultimi due aggiungono una soglia reale: \leanid{boxGt p} per la disuguaglianza stretta, \leanid{boxGe p} per quella debole. Le notazioni per l'implicazione quantitativa e per i due prefissi di soglia sono dichiarate in coda al blocco.
+\end{leanboxlong}
+
+\subsection{La semantica a misura}
+
+La semantica quantitativa richiede un modello dinamico-modale e una misura sullo spazio degli stati. La struttura \leanid{KripkeForcingModel} del Capitolo~6 resta il modello di Kripke; la misura è un parametro aggiuntivo, con la sua $\sigma$-algebra.
+
+\begin{definizione}[Semantica quantitativa]
+\label{def:cap7-quantsatisfies}
+Sia $M$ un modello dinamico-modale su uno spazio di stati $\mathrm{State}$ dotato di una struttura misurabile, e sia $\mu$ una misura su $\mathrm{State}$. Fissati $M$ e $\mu$, scriviamo $w \models \varphi$ per $(M, \mu), w \models_q \varphi$; in Lean la relazione è $\leanid{QuantSatisfies}\ M\ \mu\ w\ \varphi$. La definizione è per ricorsione:
+\[
+\begin{aligned}
+  w \models a &\iff M.\mathrm{satAtom}\ a\ w, \\
+  w \models \bot &\iff \bot, \\
+  w \models \varphi \to \psi &\iff (w \models \varphi \Rightarrow w \models \psi),\\
+  w \models \varphi \wedge \psi &\iff (w \models \varphi \wedge w \models \psi),\\
+  w \models \varphi \leftrightarrow \psi &\iff \bigl((w \models \varphi \to w \models \psi) \wedge (w \models \psi \to w \models \varphi)\bigr),\\
+  w \models [\alpha]\varphi &\iff \forall v,\ \mathrm{evalProg}\ M\ \alpha\ w\ v \Rightarrow v \models \varphi,\\
+  w \models \Box_{\mathrm{as}}\varphi &\iff \forall v,\ M.\mathrm{asTypical}\ v \Rightarrow v \models \varphi,\\
+  w \models \Box_{>p}\varphi &\iff \mathrm{ENNReal.ofReal}(p) < \mu\{\, v \mid v \models \varphi \,\},\\
+  w \models \Box_{\ge p}\varphi &\iff \mathrm{ENNReal.ofReal}(p) \le \mu\{\, v \mid v \models \varphi \,\}.
+\end{aligned}
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{QuantSatisfies}]
+\label{lean:quantsatisfies}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Quantitative}:
+\begin{lstlisting}
+def QuantSatisfies {State AtomF AtomP : Type u}
+    [MeasurableSpace State] (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    (w : State) : QuantModalFormula AtomF AtomP → Prop
+  | .atom a => M.satAtom a w
+  | .bot => False
+  | .imp φ ψ => QuantSatisfies M μ w φ → QuantSatisfies M μ w ψ
+  | .andDyn φ ψ => QuantSatisfies M μ w φ ∧ QuantSatisfies M μ w ψ
+  | .iffDyn φ ψ =>
+      (QuantSatisfies M μ w φ → QuantSatisfies M μ w ψ) ∧
+        (QuantSatisfies M μ w ψ → QuantSatisfies M μ w φ)
+  | .boxProg α φ => ∀ v : State, evalProg M α w v → QuantSatisfies M μ v φ
+  | .boxAs φ => ∀ v : State, M.asTypical v → QuantSatisfies M μ v φ
+  | .boxGt p φ =>
+      ENNReal.ofReal p < μ {v : State | QuantSatisfies M μ v φ}
+  | .boxGe p φ =>
+      ENNReal.ofReal p ≤ μ {v : State | QuantSatisfies M μ v φ}
+\end{lstlisting}
+La semantica è quella del Capitolo~6 per i costruttori comuni; per \leanid{boxGt} e \leanid{boxGe} compare la misura dell'insieme di soddisfazione. Il confronto avviene in \leanid{ENNReal}, il semianello esteso dei reali non negativi di Mathlib: \leanid{ENNReal.ofReal p} converte il reale $p$ nella sua immagine in $[0, \infty]$ (per $p < 0$ il valore è $0$).
+\end{leanboxlong}
+
+\begin{definizione}[Insieme di soddisfazione]
+\label{def:cap7-satset}
+Per un modello $M$, una misura $\mu$ e una formula $\varphi$, si pone
+\[
+  \mathrm{satSet}\ M\ \mu\ \varphi := \{\, v : \mathrm{State} \mid (M, \mu), v \models_q \varphi \,\}.
+\]
+In Lean: $\leanid{satSet}\ M\ \mu\ \varphi$.
+\end{definizione}
+
+\begin{leanbox}[\leanid{satSet}]
+\label{lean:satset}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Quantitative}:
+\begin{lstlisting}
+def satSet {State AtomF AtomP : Type u}
+    [MeasurableSpace State] (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    (φ : QuantModalFormula AtomF AtomP) : Set State :=
+  {v : State | QuantSatisfies M μ v φ}
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[Clausole di \leanid{boxGt} e \leanid{boxGe}]
+\label{prop:cap7-iff}
+Per ogni modello $M$, misura $\mu$, stato $w$, soglia $p$ e formula $\varphi$:
+\[
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \varphi)
+  \iff \mathrm{ENNReal.ofReal}\ p < \mu(\mathrm{satSet}\ M\ \mu\ \varphi),
+\]
+\[
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGe}\ p\ \varphi)
+  \iff \mathrm{ENNReal.ofReal}\ p \le \mu(\mathrm{satSet}\ M\ \mu\ \varphi).
+\]
+Le due equivalenze sono registrate come lemmi \leanid{@[simp]}: \leanid{quantSatisfies_boxGt_iff} e \leanid{quantSatisfies_boxGe_iff}.
+\end{proposizione}
+
+\begin{proof}
+Sono le clausole della Definizione~\ref{def:cap7-quantsatisfies} riscritte con la notazione \leanid{satSet}. In Lean la dimostrazione è \leanid{Iff.rfl}, perché entrambi i membri sono definizionalmente uguali.
+\end{proof}
+
+\begin{leanbox}[\leanid{quantSatisfies_boxGt_iff}, \leanid{quantSatisfies_boxGe_iff}]
+\label{lean:quantsatisfies-iff}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Quantitative}:
+\begin{lstlisting}
+@[simp]
+lemma quantSatisfies_boxGt_iff {State AtomF AtomP : Type u}
+    [MeasurableSpace State] (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    (w : State) (p : ℝ) (φ : QuantModalFormula AtomF AtomP) :
+    QuantSatisfies M μ w (.boxGt p φ) ↔ ENNReal.ofReal p < μ (satSet M μ φ) :=
+  Iff.rfl
+
+@[simp]
+lemma quantSatisfies_boxGe_iff {State AtomF AtomP : Type u}
+    [MeasurableSpace State] (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    (w : State) (p : ℝ) (φ : QuantModalFormula AtomF AtomP) :
+    QuantSatisfies M μ w (.boxGe p φ) ↔ ENNReal.ofReal p ≤ μ (satSet M μ φ) :=
+  Iff.rfl
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent\textbf{Osservazione (Una modalità globale).}\label{oss:cap7-globale}
+Le clausole di $\Box_{>p}\varphi$ e $\Box_{\ge p}\varphi$ non menzionano lo stato $w$: la verità di una formula di soglia è la stessa in tutti gli stati del modello. In altre parole, $\Box_{>p}$ e $\Box_{\ge p}$ non sono operatori modali nel senso di Kripke (non guardano i successori di $w$), ma proposizioni sulla coppia $(M, \mu)$. La cosa è voluta: la soglia misura una proprietà globale del modello, mentre gli operatori $[\alpha]$ e $\Box_{\mathrm{as}}$ continuano a guardare gli stati.
+% ------------------------------------------------------------
+\section{Il calcolo quantitativo}
+\label{sec:cap7-calcolo}
+
+La semantica del \S\ref{sec:cap7-sintassi} dice che cosa significa che una formula quantitativa è vera in un modello misurato. Il calcolo che ora presentiamo dice quali formule sono derivabili dagli assiomi delle soglie. Il namespace è \leanidb{DeltaModalDynamic.QuantitativeAxioms}; le abbreviazioni proposizionali sono in un sottonamespace \leanid{QuantModalFormula}.
+
+\subsection{Abbreviazioni e nozioni globali}
+
+\begin{definizione}[Abbreviazioni proposizionali quantitative]
+\label{def:cap7-abbreviazioni}
+Nel namespace \leanid{QuantModalFormula} si pone
+\[
+  \top := \bot \to_q \bot, \qquad
+  \neg\varphi := \varphi \to_q \bot, \qquad
+  \varphi \vee \psi := \neg\varphi \to_q \psi, \qquad
+  \varphi \wedge \psi := \mathrm{andDyn}\ \varphi\ \psi ,
+\]
+e si identifica \leanid{iff} con il costruttore \leanid{iffDyn}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{QuantModalFormula.top}, \leanid{neg}, \leanid{and}, \leanid{or}, \leanid{iff}]
+\label{lean:quant-abbreviazioni}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.QuantitativeAxioms}, sottonamespace \leanid{QuantModalFormula}:
+\begin{lstlisting}
+def top : QuantModalFormula AtomF AtomP := .bot ⇒q .bot
+def neg (φ : QuantModalFormula AtomF AtomP) : QuantModalFormula AtomF AtomP := φ ⇒q .bot
+def and (φ ψ : QuantModalFormula AtomF AtomP) : QuantModalFormula AtomF AtomP := .andDyn φ ψ
+def or (φ ψ : QuantModalFormula AtomF AtomP) : QuantModalFormula AtomF AtomP := neg φ ⇒q ψ
+def iff (φ ψ : QuantModalFormula AtomF AtomP) : QuantModalFormula AtomF AtomP := .iffDyn φ ψ
+\end{lstlisting}
+\end{leanbox}
+
+\begin{definizione}[Validità, tautologie e mutua esclusività]
+\label{def:cap7-validita}
+Si definiscono:
+\begin{itemize}
+  \item la \emph{validità globale} $\mathrm{QuantValidOn}\ M\ \mu\ \varphi := \forall w,\ (M, \mu), w \models_q \varphi$;
+  \item la \emph{tautologia proposizionale quantitativa} $\mathrm{QuantPropTautology}\ \varphi$: per ogni spazio misurabile, ogni modello $M$, ogni misura $\mu$ e ogni stato $w$, vale $(M, \mu), w \models_q \varphi$;
+  \item la \emph{mutua esclusività} $\mathrm{MutuallyExclusive}\ M\ \mu\ \varphi\ \psi$: gli insiemi di soddisfazione di $\varphi$ e $\psi$ sono disgiunti, cioè $\mathrm{Disjoint}\ (\mathrm{satSet}\ M\ \mu\ \varphi)\ (\mathrm{satSet}\ M\ \mu\ \psi)$.
+\end{itemize}
+\end{definizione}
+
+\begin{leanbox}[\leanid{QuantValidOn}, \leanid{QuantPropTautology}, \leanid{MutuallyExclusive}]
+\label{lean:quant-validita}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.QuantitativeAxioms}:
+\begin{lstlisting}
+def QuantValidOn {State AtomF AtomP : Type u} [MeasurableSpace State]
+    (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    (φ : QuantModalFormula AtomF AtomP) : Prop :=
+  ∀ w : State, QuantSatisfies M μ w φ
+
+def QuantPropTautology {AtomF AtomP : Type u} (φ : QuantModalFormula AtomF AtomP) : Prop :=
+  ∀ {State : Type u} [MeasurableSpace State]
+    (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State) (w : State),
+    QuantSatisfies M μ w φ
+
+def MutuallyExclusive {State AtomF AtomP : Type u} [MeasurableSpace State]
+    (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    (φ ψ : QuantModalFormula AtomF AtomP) : Prop :=
+  Disjoint (satSet M μ φ) (satSet M μ ψ)
+\end{lstlisting}
+La definizione di \leanid{QuantPropTautology} è \emph{semantica}: una tautologia proposizionale quantitativa è una formula vera in tutti i modelli misurati e in tutti gli stati. Non è uno schema sintattico di assiomi come \leanid{PropTautology} del Capitolo~6.
+\end{leanbox}
+
+\subsection{Gli assiomi delle soglie}
+
+\begin{definizione}[Calcolo \leanid{QuantDerivable}]
+\label{def:cap7-quantderivable}
+La relazione \leanid{QuantDerivable} è la più piccola famiglia di formule quantitative chiusa per le seguenti regole:
+\begin{itemize}
+  \item \textbf{tautologie:} se $\varphi$ è una tautologia proposizionale quantitativa, allora $\vdash_q \varphi$;
+  \item \textbf{modus ponens:} da $\vdash_q \varphi \to_q \psi$ e $\vdash_q \varphi$ segue $\vdash_q \psi$;
+  \item \textbf{monotonia stretta nei pesi:} se $p \le q$, allora $\vdash_q \Box_{>q}\varphi \to_q \Box_{>p}\varphi$;
+  \item \textbf{monotonia debole nei pesi:} se $p \le q$, allora $\vdash_q \Box_{\ge q}\varphi \to_q \Box_{\ge p}\varphi$;
+  \item \textbf{stretto implica debole:} $\vdash_q \Box_{>p}\varphi \to_q \Box_{\ge p}\varphi$;
+  \item \textbf{bordo inferiore:} $\vdash_q \Box_{\ge 0}\varphi$;
+  \item \textbf{bordo superiore:} $\vdash_q \Box_{\ge 1}\top$;
+  \item \textbf{impossibilità della soglia $1$ stretta:} $\vdash_q \neg\,\Box_{>1}\varphi$.
+\end{itemize}
+Si scrive $\vdash_q \varphi$ per $\leanid{QuantDerivable}\ \varphi$.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{QuantDerivable}]
+\label{lean:quantderivable}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.QuantitativeAxioms}:
+\begin{lstlisting}
+inductive QuantDerivable {AtomF AtomP : Type u} :
+    QuantModalFormula AtomF AtomP → Prop where
+  | propTaut {φ : QuantModalFormula AtomF AtomP} :
+      QuantPropTautology φ → QuantDerivable φ
+  | mp {φ ψ : QuantModalFormula AtomF AtomP} :
+      QuantDerivable (φ ⇒q ψ) → QuantDerivable φ → QuantDerivable ψ
+  | boxGtMonoWeight {p q : ℝ} (hpq : p ≤ q) (φ : QuantModalFormula AtomF AtomP) :
+      QuantDerivable (QuantModalFormula.imp
+        (.boxGt q φ) (.boxGt p φ))
+  | boxGeMonoWeight {p q : ℝ} (hpq : p ≤ q) (φ : QuantModalFormula AtomF AtomP) :
+      QuantDerivable (QuantModalFormula.imp
+        (.boxGe q φ) (.boxGe p φ))
+  | boxGtImpBoxGe (p : ℝ) (φ : QuantModalFormula AtomF AtomP) :
+      QuantDerivable (QuantModalFormula.imp
+        (.boxGt p φ) (.boxGe p φ))
+  | boxGeZero (φ : QuantModalFormula AtomF AtomP) :
+      QuantDerivable (.boxGe 0 φ)
+  | boxGeOneTop :
+      QuantDerivable (.boxGe 1 QuantModalFormula.top)
+  | notBoxGtOne (φ : QuantModalFormula AtomF AtomP) :
+      QuantDerivable (QuantModalFormula.neg (.boxGt 1 φ))
+\end{lstlisting}
+I costruttori sono otto: i due schemi generali (\leanid{propTaut}, \leanid{mp}) e sei assiomi specifici delle soglie. Il \leanid{boxGtImpBoxGe} è l'assioma ``stretto implica debole''; \leanid{boxGeZero} e \leanid{boxGeOneTop} fissano i bordi inferiore e superiore; \leanid{notBoxGtOne} dice che nessuna formula può avere misura strettamente maggiore di $1$.
+\end{leanboxlong}
+
+\subsection{Che cosa dicono gli assiomi}
+
+\medskip
+\noindent\textbf{Monotonia nei pesi.}\label{oss:cap7-mono}
+Se $p \le q$, allora $\Box_{>q}\varphi$ è una condizione più forte di $\Box_{>p}\varphi$: la misura di $\mathrm{satSet}\ M\ \mu\ \varphi$ deve superare $q$, dunque supera anche $p$. La monotonia debole è l'analogo con $\le$. I due assiomi \leanid{boxGtMonoWeight} e \leanid{boxGeMonoWeight} traducono questa ovvietà numerica in formule del linguaggio.
+
+\medskip
+\noindent\textbf{Stretto implica debole.}\label{oss:cap7-stretto}
+L'assioma \leanid{boxGtImpBoxGe} dice che $\Box_{>p}\varphi$ implica $\Box_{\ge p}\varphi$: se una misura è strettamente maggiore di $p$, è in particolare almeno $p$. La conversa non vale: una misura può essere esattamente uguale a $p$.
+
+\medskip
+\noindent\textbf{I bordi.}\label{oss:cap7-bordi}
+L'assioma \leanid{boxGeZero} dice che $\Box_{\ge 0}\varphi$ vale per ogni formula: la misura di un insieme è sempre $\ge 0$. L'assioma \leanid{boxGeOneTop} dice che $\Box_{\ge 1}\top$ vale: l'insieme di soddisfazione di $\top$ è l'intero spazio, che ha misura $1$ per una misura di probabilità. L'assioma \leanid{notBoxGtOne} dice che $\Box_{>1}\varphi$ non è mai derivabile: nessun insieme ha misura strettamente maggiore di $1$.
+
+\medskip
+\noindent\textbf{Osservazione (Un commento da non prendere alla lettera).}\label{oss:cap7-completo}
+Il commento che accompagna \leanid{QuantDerivable} nel sorgente lo chiama ``calcolo assiomatico completo''. Completo rispetto a che cosa? Il modulo non contiene alcun teorema di completezza per \leanid{QuantDerivable}: l'unico teorema di correttezza è \leanid{quant_soundness}, discusso nel \S\ref{sec:cap7-correttezza}. Il commento va quindi letto come una dichiarazione di intenti, non come un risultato formalizzato. Anche la parola ``completo'' per l'elenco degli assiomi è ottimistica: il calcolo contiene le regole di monotonia e di bordo, e non contiene, per esempio, un assioma di additività finita (che è dimostrato semanticamente nel \S\ref{sec:cap7-additivita}).
+
+% ------------------------------------------------------------
+\section{Correttezza e proprietà di soglia}
+\label{sec:cap7-correttezza}
+
+\begin{intuizione}[Che cosa significa correttezza quantitativa]
+Il calcolo del \S\ref{sec:cap7-calcolo} produce formule a partire dagli assiomi delle soglie. La semantica a misura del \S\ref{sec:cap7-sintassi} assegna a ogni formula un insieme di stati e ne confronta la misura con la soglia. La correttezza dice che gli assiomi non producono falsità: tutto ciò che il calcolo deriva è valido in ogni modello misurato.
+\end{intuizione}
+
+Prima del teorema di correttezza registriamo le proprietà di monotonia delle soglie, che sono la controparte semantica degli assiomi \leanid{boxGtMonoWeight} e \leanid{boxGeMonoWeight}.
+
+\begin{lemma}[Monotonia nei pesi per $\Box_{>p}$]
+\label{lem:cap7-monoweight}
+Per ogni modello $M$, misura $\mu$, formula $\varphi$ e soglie $p \le q$:
+\[
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ q\ \varphi)
+  \;\Longrightarrow\;
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \varphi).
+\]
+In Lean: \leanid{boxGt_mono_weight}.
+\end{lemma}
+
+\begin{proof}
+Per la Proposizione~\ref{prop:cap7-iff} si deve mostrare che $\mathrm{ENNReal.ofReal}\ p < \mu(\mathrm{satSet}\ M\ \mu\ \varphi)$ segue da $\mathrm{ENNReal.ofReal}\ q < \mu(\mathrm{satSet}\ M\ \mu\ \varphi)$. Poiché $p \le q$, si ha $\mathrm{ENNReal.ofReal}\ p \le \mathrm{ENNReal.ofReal}\ q$ per monotonia di \leanid{ENNReal.ofReal}; si conclude per transitività.
+\end{proof}
+
+\begin{lemma}[Monotonia nei pesi per $\Box_{\ge p}$]
+\label{lem:cap7-monoweight-ge}
+Per ogni modello $M$, misura $\mu$, formula $\varphi$ e soglie $p \le q$:
+\[
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGe}\ q\ \varphi)
+  \;\Longrightarrow\;
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGe}\ p\ \varphi).
+\]
+In Lean: \leanid{boxGe_mono_weight}.
+\end{lemma}
+
+\begin{proof}
+Come sopra, usando $\mathrm{ENNReal.ofReal}\ p \le \mathrm{ENNReal.ofReal}\ q$ e la transitività di $\le$.
+\end{proof}
+
+\begin{leanbox}[\leanid{boxGt_mono_weight} e \leanid{boxGe_mono_weight}]
+\label{lean:mono-weight}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Quantitative}:
+\begin{lstlisting}
+theorem boxGt_mono_weight {State AtomF AtomP : Type u}
+    [MeasurableSpace State] (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    {p q : ℝ} (hpq : p ≤ q) (φ : QuantModalFormula AtomF AtomP) (w : State) :
+    QuantSatisfies M μ w (.boxGt q φ) → QuantSatisfies M μ w (.boxGt p φ) := by
+  intro hq
+  exact lt_of_le_of_lt (ENNReal.ofReal_le_ofReal hpq) hq
+
+theorem boxGe_mono_weight {State AtomF AtomP : Type u}
+    [MeasurableSpace State] (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    {p q : ℝ} (hpq : p ≤ q) (φ : QuantModalFormula AtomF AtomP) (w : State) :
+    QuantSatisfies M μ w (.boxGe q φ) → QuantSatisfies M μ w (.boxGe p φ) := by
+  intro hq
+  exact le_trans (ENNReal.ofReal_le_ofReal hpq) hq
+\end{lstlisting}
+\end{leanbox}
+
+\begin{lemma}[Monotonia nelle formule per $\Box_{>p}$]
+\label{lem:cap7-monoformula}
+Siano $M$ un modello, $\mu$ una misura, $p$ una soglia e $\varphi, \psi$ formule quantitative. Supponiamo che
+\[
+  \forall v,\ (M, \mu), v \models_q \varphi \;\Longrightarrow\; (M, \mu), v \models_q \psi,
+\]
+e che gli insiemi di soddisfazione di $\varphi$ e $\psi$ siano misurabili. Allora
+\[
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \varphi)
+  \;\Longrightarrow\;
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \psi).
+\]
+In Lean: \leanid{boxGt_mono_formula}.
+\end{lemma}
+
+\begin{proof}
+L'ipotesi puntuale dà l'inclusione $\mathrm{satSet}\ M\ \mu\ \varphi \subseteq \mathrm{satSet}\ M\ \mu\ \psi$; per monotonia della misura, $\mu(\mathrm{satSet}\ M\ \mu\ \varphi) \le \mu(\mathrm{satSet}\ M\ \mu\ \psi)$. Combinando con $\mathrm{ENNReal.ofReal}\ p < \mu(\mathrm{satSet}\ M\ \mu\ \varphi)$ si conclude.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{boxGt_mono_formula}]
+\label{lean:mono-formula}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Quantitative}:
+\begin{lstlisting}
+theorem boxGt_mono_formula {State AtomF AtomP : Type u} [MeasurableSpace State]
+    (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    (p : ℝ) {φ ψ : QuantModalFormula AtomF AtomP}
+    (hImpAll : ∀ v : State, QuantSatisfies M μ v φ → QuantSatisfies M μ v ψ)
+    (_hMeasPhi : MeasurableSet (satSet M μ φ))
+    (_hMeasPsi : MeasurableSet (satSet M μ ψ))
+    (w : State) :
+    QuantSatisfies M μ w (.boxGt p φ) → QuantSatisfies M μ w (.boxGt p ψ) := by
+  intro hPhiGt
+  have hSub : satSet M μ φ ⊆ satSet M μ ψ := fun v hv => hImpAll v hv
+  have hLe : μ (satSet M μ φ) ≤ μ (satSet M μ ψ) := measure_mono hSub
+  exact lt_of_lt_of_le hPhiGt hLe
+\end{lstlisting}
+Le due ipotesi di misurabilità sono prefissate con un underscore: compaiono nel tipo del teorema, ma la dimostrazione non le usa. La monotonia della misura vale infatti senza ipotesi di misurabilità.
+\end{leanboxlong}
+
+\begin{teorema}[Correttezza del calcolo quantitativo]
+\label{thm:cap7-soundness}
+Siano $M$ un modello dinamico-modale, $\mu$ una misura di probabilità su $\mathrm{State}$ e $\varphi$ una formula quantitativa. Se $\varphi$ è derivabile in \leanid{QuantDerivable}, allora $\varphi$ è valida su $(M, \mu)$:
+\[
+  \mathrm{QuantDerivable}\ \varphi \;\Longrightarrow\; \mathrm{QuantValidOn}\ M\ \mu\ \varphi .
+\]
+In Lean: \leanid{quant_soundness}.
+\end{teorema}
+
+\begin{proof}
+Per induzione sulla derivazione $\mathrm{QuantDerivable}\ \varphi$. Esaminiamo i casi.
+\begin{itemize}
+  \item \leanid{propTaut}: si applica la definizione stessa di \leanid{QuantPropTautology}.
+  \item \leanid{mp}: se $\psi$ e $\varphi \to_q \psi$ sono valide in $w$, allora $\psi$ è valida in $w$.
+  \item \leanid{boxGtMonoWeight}: si applica il Lemma~\ref{lem:cap7-monoweight}.
+  \item \leanid{boxGeMonoWeight}: si applica il Lemma~\ref{lem:cap7-monoweight-ge}.
+  \item \leanid{boxGtImpBoxGe}: se $\mu(S) > p$, allora $\mu(S) \ge p$; è la proprietà di ordine dei reali estesi.
+  \item \leanid{boxGeZero}: $\mathrm{ENNReal.ofReal}\ 0 = 0 \le \mu(S)$ per ogni insieme $S$.
+  \item \leanid{boxGeOneTop}: l'insieme di soddisfazione di $\top$ è l'intero spazio, che ha misura $1$ per una misura di probabilità.
+  \item \leanid{notBoxGtOne}: se $\mathrm{ENNReal.ofReal}\ 1 < \mu(S)$, allora $1 < \mu(S)$, contro $\mu(S) \le 1$.
+\end{itemize}
+L'ipotesi di misurabilità globale \leanid{_hMeasAll} compare nel tipo ma non è usata dalla dimostrazione (è prefissata con un underscore nel sorgente).
+\end{proof}
+
+\begin{leanboxlong}[\leanid{quant_soundness}]
+\label{lean:quant-soundness}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.QuantitativeAxioms}:
+\begin{lstlisting}
+theorem quant_soundness {State AtomF AtomP : Type u} [MeasurableSpace State]
+    (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    [IsProbabilityMeasure μ]
+    (_hMeasAll : ∀ ψ : QuantModalFormula AtomF AtomP, MeasurableSet (satSet M μ ψ))
+    {φ : QuantModalFormula AtomF AtomP} (hDer : QuantDerivable φ) :
+    QuantValidOn M μ φ := by
+  induction hDer with
+  | propTaut hTaut =>
+      intro w
+      exact hTaut M μ w
+  | mp _ _ ihImp ihAnt =>
+      intro w
+      exact ihImp w (ihAnt w)
+  | boxGtMonoWeight hpq ψ =>
+      intro w hq
+      exact boxGt_mono_weight M μ hpq ψ w hq
+  | boxGeMonoWeight hpq ψ =>
+      intro w hq
+      exact boxGe_mono_weight M μ hpq ψ w hq
+  | boxGtImpBoxGe p ψ =>
+      intro w hGt
+      exact le_of_lt hGt
+  | boxGeZero ψ =>
+      intro w
+      rw [quantSatisfies_boxGe_iff, ENNReal.ofReal_zero]
+      simp
+  | boxGeOneTop =>
+      intro w
+      rw [quantSatisfies_boxGe_iff, ENNReal.ofReal_one]
+      have hTop : satSet M μ QuantModalFormula.top = Set.univ := by
+        ext v
+        simp [satSet, QuantModalFormula.top, QuantSatisfies]
+      rw [hTop, measure_univ]
+  | notBoxGtOne ψ =>
+      intro w hGt
+      rw [quantSatisfies_boxGt_iff, ENNReal.ofReal_one] at hGt
+      have hLeOne : μ (satSet M μ ψ) ≤ 1 := prob_le_one
+      exact not_lt_of_ge hLeOne hGt
+\end{lstlisting}
+\end{leanboxlong}
+% ------------------------------------------------------------
+\section{Additività finita e decomposizione}
+\label{sec:cap7-additivita}
+
+\begin{intuizione}[La probabilità è additiva]
+La misura di un'unione di insiemi disgiunti è la somma delle misure. Tradotta nel linguaggio delle soglie, questa proprietà elementare dice che se $\varphi$ e $\psi$ sono mutuamente esclusive e $\Box_{>p}\varphi$, $\Box_{>q}\psi$ valgono, allora vale $\Box_{>p+q}(\varphi \vee \psi)$. La conversa, in forma di contrapposizione, dice che da $\Box_{>p+q}(\varphi \vee \psi)$ segue $\Box_{>p}\varphi$ oppure $\Box_{>q}\psi$. Sono le due facce della disuguaglianza di inclusione-esclusione per due insiemi.
+\end{intuizione}
+
+Cominciamo con un lemma di traduzione tra la disgiunzione del linguaggio e l'unione degli insiemi di soddisfazione.
+
+\begin{lemma}[Insieme di soddisfazione della disgiunzione]
+\label{lem:cap7-satSet-or}
+Per ogni modello $M$, misura $\mu$ e formule $\varphi, \psi$:
+\[
+  \mathrm{satSet}\ M\ \mu\ (\mathrm{or}\ \varphi\ \psi)
+  \;=\;
+  \mathrm{satSet}\ M\ \mu\ \varphi \cup \mathrm{satSet}\ M\ \mu\ \psi .
+\]
+In Lean: \leanid{satSet_or}.
+\end{lemma}
+
+\begin{proof}
+Per estensionalità: un $v$ soddisfa $\mathrm{or}\ \varphi\ \psi$, cioè $\neg\varphi \to \psi$, se e solo se soddisfa $\varphi$ oppure $\psi$. La dimostrazione in Lean è un \leanid{ext} seguito da \leanid{simp} e \leanid{tauto}.
+\end{proof}
+
+\begin{leanbox}[\leanid{satSet_or}]
+\label{lean:satset-or}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.QuantitativeAxioms}:
+\begin{lstlisting}
+lemma satSet_or {State AtomF AtomP : Type u} [MeasurableSpace State]
+    (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    (φ ψ : QuantModalFormula AtomF AtomP) :
+    satSet M μ (QuantModalFormula.or φ ψ) = satSet M μ φ ∪ satSet M μ ψ := by
+  ext v
+  simp only [satSet, Set.mem_ofPred_eq, Set.mem_union, QuantModalFormula.or,
+    QuantModalFormula.neg, QuantSatisfies]
+  tauto
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Additività finita per $\Box_{>p}$]
+\label{thm:cap7-additivita}
+Siano $M$ un modello, $\mu$ una misura, $p, q \ge 0$, e siano $\varphi, \psi$ formule quantitative con insiemi di soddisfazione disgiunti, con $\mathrm{satSet}\ M\ \mu\ \psi$ misurabile. Se
+\[
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \varphi)
+  \quad\text{e}\quad
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ q\ \psi),
+\]
+allora
+\[
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ (p + q)\ (\mathrm{or}\ \varphi\ \psi)).
+\]
+In Lean: \leanid{boxGt_finite_additivity}.
+\end{teorema}
+
+\begin{proof}
+Per la Proposizione~\ref{prop:cap7-iff}, le due ipotesi dicono
+\[
+  \mathrm{ENNReal.ofReal}\ p < \mu(\mathrm{satSet}\ M\ \mu\ \varphi),
+  \qquad
+  \mathrm{ENNReal.ofReal}\ q < \mu(\mathrm{satSet}\ M\ \mu\ \psi).
+\]
+Per il Lemma~\ref{lem:cap7-satSet-or}, $\mathrm{satSet}\ M\ \mu\ (\mathrm{or}\ \varphi\ \psi) = \mathrm{satSet}\ M\ \mu\ \varphi \cup \mathrm{satSet}\ M\ \mu\ \psi$. Poiché i due insiemi sono disgiunti e il secondo è misurabile, $\mu$ dell'unione è la somma delle misure (\leanid{measure_union}). Infine $\mathrm{ENNReal.ofReal}\ (p + q) = \mathrm{ENNReal.ofReal}\ p + \mathrm{ENNReal.ofReal}\ q$ perché $p, q \ge 0$, e la somma di due disuguaglianze strette è stretta (\leanid{ENNReal.add_lt_add}).
+\end{proof}
+
+\begin{leanboxlong}[\leanid{boxGt_finite_additivity}]
+\label{lean:additivita}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.QuantitativeAxioms}:
+\begin{lstlisting}
+theorem boxGt_finite_additivity {State AtomF AtomP : Type u} [MeasurableSpace State]
+    (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
+    {φ ψ : QuantModalFormula AtomF AtomP}
+    (hDisj : Disjoint (satSet M μ φ) (satSet M μ ψ))
+    (hMeasPsi : MeasurableSet (satSet M μ ψ)) (w : State)
+    (hPhi : QuantSatisfies M μ w (.boxGt p φ))
+    (hPsi : QuantSatisfies M μ w (.boxGt q ψ)) :
+    QuantSatisfies M μ w (.boxGt (p + q) (QuantModalFormula.or φ ψ)) := by
+  rw [quantSatisfies_boxGt_iff] at hPhi hPsi ⊢
+  rw [satSet_or, measure_union hDisj hMeasPsi, ENNReal.ofReal_add hp hq]
+  exact ENNReal.add_lt_add hPhi hPsi
+\end{lstlisting}
+La dimostrazione richiede la misurabilità del solo secondo insieme: nella formula \leanid{measure_union} di Mathlib, la disgiunzione è già un'ipotesi e la misurabilità serve per l'additività.
+\end{leanboxlong}
+
+\begin{teorema}[Decomposizione di una soglia]
+\label{thm:cap7-decomposizione}
+Siano $M$ un modello, $\mu$ una misura, $p, q \ge 0$ e $\varphi, \psi$ formule quantitative. Se
+\[
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ (p + q)\ (\mathrm{or}\ \varphi\ \psi)),
+\]
+allora
+\[
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{or}\ (\mathrm{boxGt}\ p\ \varphi)\ (\mathrm{boxGt}\ q\ \psi)).
+\]
+In Lean: \leanid{boxGt_union_decomposition}.
+\end{teorema}
+
+\begin{proof}
+Supponiamo per assurdo che non valga né $\Box_{>p}\varphi$ né $\Box_{>q}\psi$. Allora
+\[
+  \mu(\mathrm{satSet}\ M\ \mu\ \varphi) \le \mathrm{ENNReal.ofReal}\ p,
+  \qquad
+  \mu(\mathrm{satSet}\ M\ \mu\ \psi) \le \mathrm{ENNReal.ofReal}\ q.
+\]
+Per subadditività della misura (\leanid{measure_union_le}),
+\[
+\begin{aligned}
+  \mu(\mathrm{satSet}\ M\ \mu\ \varphi \cup \mathrm{satSet}\ M\ \mu\ \psi)
+  &\le \mu(\mathrm{satSet}\ M\ \mu\ \varphi) + \mu(\mathrm{satSet}\ M\ \mu\ \psi)\\
+  &\le \mathrm{ENNReal.ofReal}\ (p + q),
+\end{aligned}
+\]
+contro l'ipotesi $\Box_{>(p+q)}(\varphi \vee \psi)$, che per il Lemma~\ref{lem:cap7-satSet-or} è proprio la disuguaglianza stretta.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{boxGt_union_decomposition}]
+\label{lean:decomposizione}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.QuantitativeAxioms}:
+\begin{lstlisting}
+theorem boxGt_union_decomposition {State AtomF AtomP : Type u} [MeasurableSpace State]
+    (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
+    (φ ψ : QuantModalFormula AtomF AtomP) (w : State)
+    (hUnion : QuantSatisfies M μ w (.boxGt (p + q) (QuantModalFormula.or φ ψ))) :
+    QuantSatisfies M μ w (QuantModalFormula.or (.boxGt p φ) (.boxGt q ψ)) := by
+  rw [quantSatisfies_boxGt_iff, satSet_or] at hUnion
+  simp only [QuantModalFormula.or, QuantModalFormula.neg, QuantSatisfies]
+  intro hNotPhi
+  have hLePhi : μ (satSet M μ φ) ≤ ENNReal.ofReal p := le_of_not_gt hNotPhi
+  by_contra hNotPsi
+  have hLePsi : μ (satSet M μ ψ) ≤ ENNReal.ofReal q := le_of_not_gt hNotPsi
+  have hSumLe : μ (satSet M μ φ ∪ satSet M μ ψ) ≤ ENNReal.ofReal (p + q) := by
+    calc
+      μ (satSet M μ φ ∪ satSet M μ ψ) ≤ μ (satSet M μ φ) + μ (satSet M μ ψ) :=
+        measure_union_le _ _
+      _ ≤ ENNReal.ofReal p + ENNReal.ofReal q := add_le_add hLePhi hLePsi
+      _ = ENNReal.ofReal (p + q) := (ENNReal.ofReal_add hp hq).symm
+  exact not_lt_of_ge hSumLe hUnion
+\end{lstlisting}
+La dimostrazione di \leanid{boxGt_union_decomposition} non usa alcuna ipotesi di misurabilità: la subadditività \leanid{measure_union_le} vale per ogni coppia di insiemi.
+\end{leanboxlong}
+
+\subsection{Mutua esclusività e chiusura probabilistica}
+
+La forma precedente dell'additività usa la condizione insiemistica \leanid{Disjoint}. La stessa ipotesi è disponibile nel linguaggio tramite la nozione \leanid{MutuallyExclusive}:
+
+\begin{definizione}[Mutua esclusività]
+\label{def:cap7-mutuallyexclusive}
+$\mathrm{MutuallyExclusive}\ M\ \mu\ \varphi\ \psi$ abbrevia $\mathrm{Disjoint}\ (\mathrm{satSet}\ M\ \mu\ \varphi)\ (\mathrm{satSet}\ M\ \mu\ \psi)$.
+\end{definizione}
+
+\begin{teorema}[Additività per formule mutuamente esclusive]
+\label{thm:cap7-additivita-excl}
+Nelle ipotesi del Teorema~\ref{thm:cap7-additivita}, con \leanid{hExcl} : $\mathrm{MutuallyExclusive}\ M\ \mu\ \varphi\ \psi$ al posto della disgiunzione:
+\[
+\begin{aligned}
+  &\mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \varphi)
+  \to \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ q\ \psi)\\
+  &\to \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ (p + q)\ (\mathrm{or}\ \varphi\ \psi)).
+\end{aligned}
+\]
+In Lean: \leanid{boxGt_finite_additivity_of_mutuallyExclusive}.
+\end{teorema}
+
+\begin{proof}
+È il Teorema~\ref{thm:cap7-additivita} con \leanid{hExcl} al posto di \leanid{hDisj}: le due nozioni di disgiunzione coincidono per definizione.
+\end{proof}
+
+\begin{leanbox}[\leanid{boxGt_finite_additivity_of_mutuallyExclusive}]
+\label{lean:additivita-excl}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.QuantitativeAxioms}:
+\begin{lstlisting}
+theorem boxGt_finite_additivity_of_mutuallyExclusive
+    {State AtomF AtomP : Type u} [MeasurableSpace State]
+    (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
+    {φ ψ : QuantModalFormula AtomF AtomP}
+    (hExcl : MutuallyExclusive M μ φ ψ)
+    (hMeasPsi : MeasurableSet (satSet M μ ψ)) (w : State)
+    (hPhi : QuantSatisfies M μ w (.boxGt p φ))
+    (hPsi : QuantSatisfies M μ w (.boxGt q ψ)) :
+    QuantSatisfies M μ w (.boxGt (p + q) (QuantModalFormula.or φ ψ)) := by
+  rw [quantSatisfies_boxGt_iff] at hPhi hPsi ⊢
+  rw [satSet_or, measure_union hExcl hMeasPsi, ENNReal.ofReal_add hp hq]
+  exact ENNReal.add_lt_add hPhi hPsi
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Chiusura probabilistica di $\Box_{>p}$]
+\label{thm:cap7-chiusura}
+Siano $M$ un modello, $\mu$ una misura, $p, q \ge 0$ e $\varphi, \psi$ formule quantitative con $\mathrm{MutuallyExclusive}\ M\ \mu\ \varphi\ \psi$ e $\mathrm{satSet}\ M\ \mu\ \psi$ misurabile. Allora valgono insieme:
+\[
+\begin{aligned}
+  &\mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \varphi)
+    \to \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ q\ \psi)\\
+  &\qquad\to \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ (p + q)\ (\mathrm{or}\ \varphi\ \psi)),\\
+  &\mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ (p + q)\ (\mathrm{or}\ \varphi\ \psi))\\
+  &\qquad\to \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{or}\ (\mathrm{boxGt}\ p\ \varphi)\ (\mathrm{boxGt}\ q\ \psi)).
+\end{aligned}
+\]
+In Lean: \leanid{boxGt_probabilistic_closure}.
+\end{teorema}
+
+\begin{proof}
+Il primo congiunto è il Teorema~\ref{thm:cap7-additivita-excl}; il secondo è il Teorema~\ref{thm:cap7-decomposizione}, la cui conclusione è esattamente la disgiunzione $\mathrm{or}\ (\mathrm{boxGt}\ p\ \varphi)\ (\mathrm{boxGt}\ q\ \psi)$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{boxGt_probabilistic_closure}]
+\label{lean:chiusura}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.QuantitativeAxioms}:
+\begin{lstlisting}
+theorem boxGt_probabilistic_closure
+    {State AtomF AtomP : Type u} [MeasurableSpace State]
+    (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
+    {φ ψ : QuantModalFormula AtomF AtomP}
+    (hExcl : MutuallyExclusive M μ φ ψ)
+    (hMeasPsi : MeasurableSet (satSet M μ ψ)) (w : State) :
+    (QuantSatisfies M μ w (.boxGt p φ) →
+      QuantSatisfies M μ w (.boxGt q ψ) →
+      QuantSatisfies M μ w (.boxGt (p + q) (QuantModalFormula.or φ ψ))) ∧
+    (QuantSatisfies M μ w (.boxGt (p + q) (QuantModalFormula.or φ ψ)) →
+      QuantSatisfies M μ w (QuantModalFormula.or (.boxGt p φ) (.boxGt q ψ))) := by
+  refine ⟨?_, ?_⟩
+  · intro hPhi hPsi
+    exact boxGt_finite_additivity_of_mutuallyExclusive M μ hp hq hExcl hMeasPsi w hPhi hPsi
+  · intro hUnion
+    rw [quantSatisfies_boxGt_iff, satSet_or] at hUnion
+    simp only [QuantModalFormula.or, QuantModalFormula.neg, QuantSatisfies]
+    intro hNotPhi
+    have hLePhi : μ (satSet M μ φ) ≤ ENNReal.ofReal p := le_of_not_gt hNotPhi
+    by_contra hNotPsi
+    have hLePsi : μ (satSet M μ ψ) ≤ ENNReal.ofReal q := le_of_not_gt hNotPsi
+    have hSumLe : μ (satSet M μ φ ∪ satSet M μ ψ) ≤ ENNReal.ofReal (p + q) := by
+      calc
+        μ (satSet M μ φ ∪ satSet M μ ψ) ≤ μ (satSet M μ φ) + μ (satSet M μ ψ) :=
+          measure_union_le _ _
+        _ ≤ ENNReal.ofReal p + ENNReal.ofReal q := add_le_add hLePhi hLePsi
+        _ = ENNReal.ofReal (p + q) := (ENNReal.ofReal_add hp hq).symm
+    exact not_lt_of_ge hSumLe hUnion
+\end{lstlisting}
+\end{leanboxlong}
+
+% ------------------------------------------------------------
+\section{Collasso \texorpdfstring{$0$--$1$}{0-1} e formule oscillanti}
+\label{sec:cap7-01}
+
+\begin{intuizione}[Due regimi opposti]
+Le soglie si comportano in modo molto diverso a seconda della misura dell'insieme di soddisfazione. Se la misura è $0$ o $1$ (il regime ergodico della legge $0$--$1$), tutte le soglie intermedie collassano: $\Box_{>p}\varphi$ per $p < 1$ equivale a $\Box_{\ge 1}\varphi$. Se invece la misura è esattamente $1/2$ (il regime oscillante della formula di parità), $\Box_{>p}\varphi$ vale per ogni $p < 1/2$ e fallisce per ogni $p \ge 1/2$. I due teoremi di questa sezione formalizzano i due regimi.
+\end{intuizione}
+
+\begin{teorema}[Collasso $0$--$1$]
+\label{thm:cap7-collasso}
+Siano $M$ un modello, $\mu$ una misura di probabilità, $\varphi$ una formula quantitativa e $p \in [0, 1)$. Se
+\[
+  \mu(\mathrm{satSet}\ M\ \mu\ \varphi) = 0 \;\vee\; \mu(\mathrm{satSet}\ M\ \mu\ \varphi) = 1,
+\]
+allora per ogni stato $w$
+\[
+\begin{aligned}
+  &\Bigl(\mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \varphi)
+    \iff \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGe}\ 1\ \varphi)\Bigr)\\
+  &\quad\wedge\; \Bigl(\mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGe}\ 1\ \varphi)
+    \iff \mu(\mathrm{satSet}\ M\ \mu\ \varphi) = 1\Bigr).
+\end{aligned}
+\]
+In Lean: \leanid{ergodic_zero_one_collapse_boxGt_boxGe1}.
+\end{teorema}
+
+\begin{proof}
+Due casi. Se $\mu(\mathrm{satSet}\ M\ \mu\ \varphi) = 0$, allora $\Box_{>p}\varphi$ è falsa (perché $\mathrm{ENNReal.ofReal}\ p \ge 0$ non è strettamente minore di $0$) e $\Box_{\ge 1}\varphi$ è falsa (perché $1 \not\le 0$); entrambe le equivalenze sono vere perché entrambi i membri sono falsi. Se $\mu(\mathrm{satSet}\ M\ \mu\ \varphi) = 1$, allora $\Box_{>p}\varphi$ è vera perché $p < 1$; $\Box_{\ge 1}\varphi$ è vera perché $1 \le 1$; e la seconda equivalenza è la stessa cosa.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{ergodic_zero_one_collapse_boxGt_boxGe1}]
+\label{lean:collasso}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Quantitative}:
+\begin{lstlisting}
+public theorem ergodic_zero_one_collapse_boxGt_boxGe1 {State AtomF AtomP : Type u}
+    [MeasurableSpace State] (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    [IsProbabilityMeasure μ]
+    (φ : QuantModalFormula AtomF AtomP) {p : ℝ} (_hp0 : 0 ≤ p) (hp1 : p < 1)
+    (hZeroOne : μ (satSet M μ φ) = 0 ∨ μ (satSet M μ φ) = 1) (w : State) :
+    (QuantSatisfies M μ w (.boxGt p φ) ↔ QuantSatisfies M μ w (.boxGe 1 φ)) ∧
+      (QuantSatisfies M μ w (.boxGe 1 φ) ↔ μ (satSet M μ φ) = 1) := by
+  have hpLtOne : ENNReal.ofReal p < 1 := by
+    exact (ENNReal.ofReal_lt_one).2 hp1
+  have hOneEqTop : ENNReal.ofReal (1 : ℝ) = 1 := ENNReal.ofReal_one
+  rcases hZeroOne with hZero | hOne
+  · constructor
+    · constructor
+      · intro hGt
+        rw [quantSatisfies_boxGt_iff, hZero] at hGt
+        exact False.elim ((not_lt_of_ge (by simp)) hGt)
+      · intro hGe
+        rw [quantSatisfies_boxGe_iff, hZero, hOneEqTop] at hGe
+        exact False.elim (not_le_of_gt zero_lt_one hGe)
+    · constructor
+      · intro hGe
+        rw [quantSatisfies_boxGe_iff, hZero, hOneEqTop] at hGe
+        exact False.elim (not_le_of_gt zero_lt_one hGe)
+      · intro hEqOne
+        exact False.elim (zero_ne_one (hZero.symm.trans hEqOne))
+  · constructor
+    · constructor
+      · intro _
+        rw [quantSatisfies_boxGe_iff, hOne, hOneEqTop]
+      · intro _
+        rw [quantSatisfies_boxGt_iff, hOne]
+        exact hpLtOne
+    · constructor
+      · intro _
+        exact hOne
+      · intro _
+        rw [quantSatisfies_boxGe_iff, hOne, hOneEqTop]
+\end{lstlisting}
+Il parametro \leanid{_hp0} (la condizione $0 \le p$) compare nel tipo ma non è usato nella dimostrazione: ciò che serve è soltanto $p < 1$.
+\end{leanboxlong}
+
+\begin{teorema}[Separazione delle formule oscillanti]
+\label{thm:cap7-oscillanti}
+Siano $M$ un modello, $\mu$ una misura, $\varphi$ una formula quantitativa con
+\[
+  \mu(\mathrm{satSet}\ M\ \mu\ \varphi) = \mathrm{ENNReal.ofReal}(1/2).
+\]
+Allora per ogni stato $w$
+\[
+\begin{aligned}
+  &\Bigl(\forall p,\ p < 1/2 \to \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \varphi)\Bigr)\\
+  &\quad\wedge\; \Bigl(\forall p,\ 1/2 \le p \to \neg\,\mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \varphi)\Bigr).
+\end{aligned}
+\]
+In Lean: \leanid{oscillating_formula_boxGt_separation}.
+\end{teorema}
+
+\begin{proof}
+Se $p < 1/2$, allora $\mathrm{ENNReal.ofReal}\ p < \mathrm{ENNReal.ofReal}(1/2)$ per la monotonia stretta di \leanid{ENNReal.ofReal}; sostituendo l'ipotesi si ottiene $\Box_{>p}\varphi$. Se $1/2 \le p$, allora $\mathrm{ENNReal.ofReal}(1/2) \le \mathrm{ENNReal.ofReal}\ p$, dunque $\mathrm{ENNReal.ofReal}\ p < \mu(\mathrm{satSet}\ M\ \mu\ \varphi)$ sarebbe in contraddizione con l'ipotesi.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{oscillating_formula_boxGt_separation}]
+\label{lean:oscillanti}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Quantitative}:
+\begin{lstlisting}
+theorem oscillating_formula_boxGt_separation {State AtomF AtomP : Type u}
+    [MeasurableSpace State] (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    (φ : QuantModalFormula AtomF AtomP)
+    (hHalf : μ (satSet M μ φ) = ENNReal.ofReal (1 / 2)) (w : State) :
+    (∀ p : ℝ, p < 1 / 2 → QuantSatisfies M μ w (.boxGt p φ)) ∧
+      (∀ p : ℝ, 1 / 2 ≤ p → ¬ QuantSatisfies M μ w (.boxGt p φ)) := by
+  constructor
+  · intro p hp
+    rw [quantSatisfies_boxGt_iff, hHalf]
+    exact (ENNReal.ofReal_lt_ofReal_iff'.2 ⟨hp, by norm_num⟩)
+  · intro p hp hGt
+    rw [quantSatisfies_boxGt_iff, hHalf] at hGt
+    exact not_lt_of_ge (ENNReal.ofReal_le_ofReal hp) hGt
+\end{lstlisting}
+Il caso guida è la formula di parità del Volume~I (Capitolo~7), la cui frequenza limite è $1/2$: il teorema dice che nessuna soglia stretta diversa da $1/2$ può ``catturare'' il suo comportamento. Il valore esatto $1/2$ non è catturato da nessuna soglia stretta: $\Box_{>1/2}\varphi$ è falsa, mentre $\Box_{\ge 1/2}\varphi$ è vera per definizione.
+\end{leanboxlong}
+
+\begin{teorema}[Compatibilità con il linguaggio di $CH$]
+\label{thm:cap7-ch}
+Sia $M$ un modello sul linguaggio di $CH$ (Capitolo~6), $\mu$ una misura di probabilità, $\varphi_{CH}$ una formula quantitativa su \leanid{CHModalAtom} e \leanid{ForcingAtom}, e $p \in [0, 1)$. Se
+\[
+  \mu(\mathrm{satSet}\ M\ \mu\ \varphi_{CH}) = 0 \;\vee\; \mu(\mathrm{satSet}\ M\ \mu\ \varphi_{CH}) = 1,
+\]
+allora per ogni stato $w$
+\[
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \varphi_{CH})
+  \iff
+  \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGe}\ 1\ \varphi_{CH}).
+\]
+In Lean: \leanid{chModal_boxGt_iff_boxGe1_of_zero_one}.
+\end{teorema}
+
+\begin{proof}
+È il primo congiunto del Teorema~\ref{thm:cap7-collasso}, specializzato al linguaggio di $CH$.
+\end{proof}
+
+\begin{leanbox}[\leanid{chModal_boxGt_iff_boxGe1_of_zero_one}]
+\label{lean:ch-boxgt}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Quantitative}:
+\begin{lstlisting}
+public theorem chModal_boxGt_iff_boxGe1_of_zero_one {State : Type u}
+    [MeasurableSpace State]
+    (M : KripkeForcingModel State DeltaModalDynamic.CHModal.CHModalAtom
+      DeltaModalDynamic.CHModal.ForcingAtom)
+    (μ : Measure State) [IsProbabilityMeasure μ]
+    (φCH : QuantModalFormula DeltaModalDynamic.CHModal.CHModalAtom
+      DeltaModalDynamic.CHModal.ForcingAtom)
+    {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1)
+    (hZeroOne : μ (satSet M μ φCH) = 0 ∨ μ (satSet M μ φCH) = 1) (w : State) :
+    QuantSatisfies M μ w (.boxGt p φCH) ↔ QuantSatisfies M μ w (.boxGe 1 φCH) :=
+  (ergodic_zero_one_collapse_boxGt_boxGe1 M μ φCH hp0 hp1 hZeroOne w).1
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent\textbf{Osservazione (Dal qualitativo al quantitativo).}\label{oss:cap7-qual}
+Il Capitolo~6 ha mostrato che, per un insieme misurabile $A$ con legge $0$--$1$, esiste una formula $\Box_{\mathrm{as}}\psi$ con $\psi \in \{\top, \bot\}$ tale che $\mu(A \triangle \mathrm{boxAsSet}\ M\ \psi) = 0$ (\leanid{ergodic_invariant_language_completeness}). Il Teorema~\ref{thm:cap7-collasso} dice qualcosa di analogo nel linguaggio delle soglie: se $\mu(\mathrm{satSet}\ M\ \mu\ \varphi)$ è $0$ o $1$, allora tutte le soglie $p < 1$ collassano su $\Box_{\ge 1}\varphi$. I due teoremi non sono uno conseguenza dell'altro: il primo concerne l'approssimazione di insiemi arbitrari con formule booleane $\Box_{\mathrm{as}}\psi$, il secondo concerne il comportamento delle soglie su una formula fissata.
+% ------------------------------------------------------------
+\section{Sintesi di programmi di forcing}
+\label{sec:cap7-sintesi}
+
+\begin{intuizione}[Dalla specifica al programma]
+Un problema di sintesi si presenta così: data una proprietà che il programma deve realizzare, trovare un programma che la realizzi. Nel nostro contesto la proprietà è una formula del linguaggio qualitativo del Capitolo~6, il programma è un termine di \leanid{ForcingProg} costruito con atomi, composizione, scelta e stella, e la specifica è un record di tipo \leanid{Pi12Spec}. La funzione \leanid{synthesizeForcing} traduce il record in un programma; il teorema \leanid{synthesis_soundness} dice che, se il programma traduce fedelmente la specifica, allora la formula a scatola $[\mathrm{prog}]\mathrm{target}$ vale.
+\end{intuizione}
+
+Il namespace è \leanidb{DeltaModalDynamic.Synthesis}. Esso riusa il linguaggio di \leanid{CHModal} (Capitolo~6) e gli operatori quantitativi del \leanid{Quantitative}.
+
+\subsection{Le specifiche \texorpdfstring{$\Pi^1_2$}{Pi12}}
+
+\begin{definizione}[Specifica di sintesi]
+\label{def:cap7-pi12spec}
+Una \emph{specifica} $\Pi^1_2$ su $\mathrm{AtomF}$ e $\mathrm{AtomP}$ è una struttura con i campi:
+\begin{itemize}
+  \item \leanid{target} : una formula qualitativa (tipo \leanid{DynModalFormula}, Capitolo~6), l'obiettivo da realizzare;
+  \item \leanid{thresholdSteps} : un numero naturale, la soglia di iterazioni o di complessità del programma;
+  \item \leanid{quantThreshold} : un valore opzionale di soglia reale, di default \leanid{none};
+  \item \leanid{baseProg} : un programma di forcing di base;
+  \item \leanid{altProg} : un'eventuale alternativa compositiva, di default \leanid{none};
+  \item \leanid{useStar} : un booleano che decide se applicare la stella, di default \leanid{true};
+  \item \leanid{realizable} : un booleano che dichiara se la specifica è realizzabile, di default \leanid{true}.
+\end{itemize}
+In Lean: \leanid{Pi12Spec}.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{Pi12Spec}]
+\label{lean:pi12spec}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Synthesis}:
+\begin{lstlisting}
+structure Pi12Spec (AtomF AtomP : Type u) : Type u where
+  target : DynModalFormula AtomF AtomP
+  thresholdSteps : Nat
+  quantThreshold : Option ℝ := none
+  baseProg : ForcingProg AtomP
+  altProg : Option (ForcingProg AtomP) := none
+  useStar : Bool := true
+  realizable : Bool := true
+\end{lstlisting}
+Il campo \leanid{target} è una formula qualitativa del Capitolo~6, non una formula quantitativa: la sintesi produce un programma che realizza un obiettivo espresso con gli operatori $[\alpha]$ e $\Box_{\mathrm{as}}$. La parte quantitativa entra solo nel teorema \leanid{synthesis_soundness_quantitative}, che aggiunge una formula quantitativa scelta all'esterno.
+\end{leanboxlong}
+
+\subsection{Il compilatore}
+
+\begin{definizione}[Compilazione di una specifica in programma]
+\label{def:cap7-compile}
+Si definisce $\leanid{compileSpecProg}\ \mathrm{baseProg}\ \mathrm{altProg}\ \mathrm{thresholdSteps}\ \mathrm{useStar}$:
+\begin{itemize}
+  \item se \leanid{altProg} è \leanid{none}, si prende $\mathrm{combined} := \mathrm{baseProg}$;
+  \item se \leanid{altProg} è \leanid{some} $a$, si prende
+  \[
+    \mathrm{combined} :=
+    \begin{cases}
+      \mathrm{baseProg} \sqcup a & \text{se } \mathrm{thresholdSteps} = 0,\\
+      \mathrm{baseProg} \mathbin{\texttt{;;}} a & \text{altrimenti};
+    \end{cases}
+  \]
+  \item infine si restituisce $\mathrm{combined}^{\star}$ se \leanid{useStar} è vero, $\mathrm{combined}$ altrimenti.
+\end{itemize}
+La scelta fra $\sqcup$ e $\mathbin{\texttt{;;}}$ è convenzionale: quando la soglia di iterazioni è zero la specifica usa la scelta non deterministica, altrimenti la composizione sequenziale.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{compileSpecProg}]
+\label{lean:compile}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Synthesis}:
+\begin{lstlisting}
+def compileSpecProg {AtomP : Type u} (baseProg : ForcingProg AtomP)
+    (altProg : Option (ForcingProg AtomP)) (thresholdSteps : Nat) (useStar : Bool) :
+    ForcingProg AtomP :=
+  let combined : ForcingProg AtomP :=
+    match altProg with
+    | none => baseProg
+    | some alt =>
+        if thresholdSteps = 0 then baseProg ⨆ alt else baseProg ;; alt
+  if useStar then combined.star else combined
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{definizione}[Sintesi]
+\label{def:cap7-synthesize}
+La funzione \leanid{synthesizeForcing} restituisce \leanid{some} del programma compilato se la specifica è dichiarata realizzabile, e \leanid{none} altrimenti:
+\[
+  \mathrm{synthesizeForcing}\ \mathrm{spec}
+  =
+  \begin{cases}
+    \mathrm{some}\ (\mathrm{compileSpecProg}\ \mathrm{spec}) & \text{se } \mathrm{spec.realizable} = \mathrm{true},\\
+    \mathrm{none} & \text{altrimenti}.
+  \end{cases}
+\]
+In Lean: \leanid{synthesizeForcing}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{synthesizeForcing}]
+\label{lean:synthesize}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Synthesis}:
+\begin{lstlisting}
+def synthesizeForcing {AtomF AtomP : Type u} (spec : Pi12Spec AtomF AtomP) :
+    Option (ForcingProg AtomP) :=
+  if spec.realizable then
+    some (compileSpecProg spec.baseProg spec.altProg spec.thresholdSteps spec.useStar)
+  else
+    none
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{La correttezza della sintesi}
+
+\begin{teorema}[Correttezza della sintesi]
+\label{thm:cap7-synthesis-soundness}
+Siano $M$ un modello, $\mathrm{spec}$ una specifica e $\mathrm{prog}$ un programma. Se
+\[
+  \mathrm{synthesizeForcing}\ \mathrm{spec} = \mathrm{some}\ \mathrm{prog}
+\]
+e se ogni stato $v$ raggiungibile da $w$ tramite $\mathrm{prog}$ soddisfa l'obiettivo $\mathrm{spec.target}$, allora
+\[
+  \mathrm{Satisfies}\ M\ w\ (\mathrm{DynModalFormula.boxProg}\ \mathrm{prog}\ \mathrm{spec.target}).
+\]
+In Lean: \leanid{synthesis_soundness}.
+\end{teorema}
+
+\begin{proof}
+Sia $v$ uno stato con $\mathrm{evalProg}\ M\ \mathrm{prog}\ w\ v$. Per ipotesi $\mathrm{Satisfies}\ M\ v\ \mathrm{spec.target}$. Questo è esattamente il corpo della quantificazione universale nella clausola di \leanid{Satisfies} per \leanid{boxProg}. La dimostrazione in Lean è \leanid{intro v hv; exact hRealizes v hv}.
+\end{proof}
+
+\begin{leanbox}[\leanid{synthesis_soundness}]
+\label{lean:synthesis-soundness}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Synthesis}:
+\begin{lstlisting}
+theorem synthesis_soundness {State AtomF AtomP : Type u}
+    (M : KripkeForcingModel State AtomF AtomP)
+    (spec : Pi12Spec AtomF AtomP) {prog : ForcingProg AtomP}
+    (w : State)
+    (hSynth : synthesizeForcing spec = some prog)
+    (hRealizes : ∀ v : State, evalProg M prog w v → Satisfies M v spec.target) :
+    Satisfies M w (DynModalFormula.boxProg prog spec.target) := by
+  have _hNonEmptySynth : synthesizeForcing spec = some prog := hSynth
+  intro v hv
+  exact hRealizes v hv
+\end{lstlisting}
+La dimostrazione non usa \leanid{hSynth}: l'ipotesi \leanid{hRealizes} è già la conclusione, e il legame tra \leanid{synthesizeForcing} e \leanid{compileSpecProg} non entra nel teorema. In altre parole, \leanid{synthesis_soundness} dice che se il programma compilato realizza l'obiettivo, allora la formula $[\mathrm{prog}]\mathrm{target}$ vale: è una forma di correttezza per costruzione, non una garanzia che il programma compilato realizzi davvero l'obiettivo.
+\end{leanbox}
+
+\begin{corollario}[Programmi iterati]
+\label{cor:cap7-synthesis-star}
+Siano $M$ un modello, $\mathrm{spec}$ una specifica, $\mathrm{baseProg}$ un programma e $w$ uno stato. Se
+\[
+  \mathrm{synthesizeForcing}\ \mathrm{spec} = \mathrm{some}\ (\mathrm{baseProg}^{\star})
+\]
+e ogni $v$ con $\mathrm{evalProg}\ M\ \mathrm{baseProg}^{\star}\ w\ v$ soddisfa $\mathrm{spec.target}$, allora
+\[
+  \mathrm{Satisfies}\ M\ w\ (\mathrm{DynModalFormula.boxProg}\ \mathrm{baseProg}^{\star}\ \mathrm{spec.target}).
+\]
+In Lean: \leanid{synthesis_soundness_star}.
+\end{corollario}
+
+\begin{proof}
+È il Teorema~\ref{thm:cap7-synthesis-soundness} con $\mathrm{prog} = \mathrm{baseProg}^{\star}$.
+\end{proof}
+
+\begin{leanbox}[\leanid{synthesis_soundness_star}]
+\label{lean:synthesis-star}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Synthesis}:
+\begin{lstlisting}
+theorem synthesis_soundness_star {State AtomF AtomP : Type u}
+    (M : KripkeForcingModel State AtomF AtomP)
+    (spec : Pi12Spec AtomF AtomP) {baseProg : ForcingProg AtomP}
+    (w : State)
+    (hSynth : synthesizeForcing spec = some baseProg.star)
+    (hStarRealizes : ∀ v : State, evalProg M baseProg.star w v → Satisfies M v spec.target) :
+    Satisfies M w (DynModalFormula.boxProg baseProg.star spec.target) :=
+  synthesis_soundness M spec w hSynth hStarRealizes
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Correttezza quantitativa della sintesi]
+\label{thm:cap7-synthesis-quant}
+Nelle ipotesi del Teorema~\ref{thm:cap7-synthesis-soundness}, sia $\mu$ una misura su $\mathrm{State}$, $p$ una soglia reale e $\mathrm{qTarget}$ una formula quantitativa. Se
+\[
+  \mathrm{ENNReal.ofReal}\ p < \mu(\mathrm{satSet}\ M\ \mu\ \mathrm{qTarget}),
+\]
+allora valgono congiuntamente
+\[
+\begin{aligned}
+  &\mathrm{Satisfies}\ M\ w\ (\mathrm{DynModalFormula.boxProg}\ \mathrm{prog}\ \mathrm{spec.target})\\
+  &\quad\wedge\quad \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \mathrm{qTarget}).
+\end{aligned}
+\]
+In Lean: \leanid{synthesis_soundness_quantitative}.
+\end{teorema}
+
+\begin{proof}
+Il primo congiunto è il Teorema~\ref{thm:cap7-synthesis-soundness}; il secondo è l'ipotesi sulla misura, riscritta con la Proposizione~\ref{prop:cap7-iff}.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{synthesis_soundness_quantitative}]
+\label{lean:synthesis-quant}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Synthesis}:
+\begin{lstlisting}
+theorem synthesis_soundness_quantitative {State AtomF AtomP : Type u}
+    [MeasurableSpace State] (M : KripkeForcingModel State AtomF AtomP) (μ : Measure State)
+    (spec : Pi12Spec AtomF AtomP) {prog : ForcingProg AtomP}
+    (w : State)
+    (hSynth : synthesizeForcing spec = some prog)
+    (hRealizes : ∀ v : State, evalProg M prog w v → Satisfies M v spec.target)
+    (p : ℝ) (qTarget : QuantModalFormula AtomF AtomP)
+    (hProbGt : ENNReal.ofReal p < μ (satSet M μ qTarget)) :
+    Satisfies M w (DynModalFormula.boxProg prog spec.target) ∧
+      QuantSatisfies M μ w (.boxGt p qTarget) := by
+  refine ⟨synthesis_soundness M spec w hSynth hRealizes, ?_⟩
+  rw [quantSatisfies_boxGt_iff]
+  exact hProbGt
+\end{lstlisting}
+La formula quantitativa \leanid{qTarget} è indipendente da \leanid{spec.target}: il teorema congiunge la correttezza qualitativa della sintesi con una disuguaglianza di misura sulla formula scelta all'esterno.
+\end{leanboxlong}
+
+\subsection{Le specifiche per \texorpdfstring{$CH$}{CH}}
+
+\begin{definizione}[Le due specifiche guida]
+\label{def:cap7-spec-ch}
+Si pongono, con parametro \leanid{thresholdSteps} di default $1$:
+\[
+\begin{aligned}
+  \mathrm{specNotCHCohenStar}(n) &:= \{\, \mathrm{target} := \mathrm{formNotCH},\ \mathrm{baseProg} := \mathrm{progCohen},\\
+  &\qquad \mathrm{useStar} := \mathrm{true},\ \mathrm{realizable} := \mathrm{true} \,\},\\
+  \mathrm{specCHCollapseStar}(n) &:= \{\, \mathrm{target} := \mathrm{formCH},\ \mathrm{baseProg} := \mathrm{progCollapse},\\
+  &\qquad \mathrm{useStar} := \mathrm{true},\ \mathrm{realizable} := \mathrm{true} \,\}.
+\end{aligned}
+\]
+In entrambi i casi \leanid{altProg} è \leanid{none} e \leanid{quantThreshold} è \leanid{none}.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{specNotCHCohenStar} e \leanid{specCHCollapseStar}]
+\label{lean:spec-ch}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Synthesis}:
+\begin{lstlisting}
+def specNotCHCohenStar (thresholdSteps : Nat := 1) :
+    Pi12Spec CHModalAtom.{u} ForcingAtom.{u} where
+  target := formNotCH
+  thresholdSteps := thresholdSteps
+  quantThreshold := none
+  baseProg := progCohen
+  altProg := none
+  useStar := true
+  realizable := true
+
+def specCHCollapseStar (thresholdSteps : Nat := 1) :
+    Pi12Spec CHModalAtom.{u} ForcingAtom.{u} where
+  target := formCH
+  thresholdSteps := thresholdSteps
+  quantThreshold := none
+  baseProg := progCollapse
+  altProg := none
+  useStar := true
+  realizable := true
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{lemma}[Compilazione delle specifiche di $CH$]
+\label{lem:cap7-spec-simp}
+Per ogni numero naturale $n$:
+\[
+\begin{aligned}
+  \mathrm{synthesizeForcing}\ (\mathrm{specNotCHCohenStar}\ n) &= \mathrm{some}\ (\mathrm{progCohen}^{\star}),\\
+  \mathrm{synthesizeForcing}\ (\mathrm{specCHCollapseStar}\ n) &= \mathrm{some}\ (\mathrm{progCollapse}^{\star}).
+\end{aligned}
+\]
+In Lean: i lemmi \leanidb{synthesize_specNotCHCohenStar} e \leanidb{synthesize_specCHCollapseStar}, marcati \leanid{@[simp]}.
+\end{lemma}
+
+\begin{proof}
+Per \leanid{useStar} $= \mathrm{true}$ e \leanid{altProg} $= \mathrm{none}$, \leanid{compileSpecProg} restituisce $\mathrm{baseProg}^{\star}$; per \leanid{realizable} $= \mathrm{true}$, \leanid{synthesizeForcing} restituisce \leanid{some} del risultato. La dimostrazione in Lean usa \leanid{simp} con i tre nomi \leanid{synthesizeForcing}, \leanid{specNotCHCohenStar} e \leanid{compileSpecProg}.
+\end{proof}
+
+\begin{leanbox}[\leanid{synthesize_specNotCHCohenStar} e \leanid{synthesize_specCHCollapseStar}]
+\label{lean:synthesize-spec}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Synthesis}:
+\begin{lstlisting}
+@[simp]
+lemma synthesize_specNotCHCohenStar (thresholdSteps : Nat) :
+    synthesizeForcing (specNotCHCohenStar.{u} thresholdSteps) = some progCohen.star := by
+  simp [synthesizeForcing, specNotCHCohenStar, compileSpecProg]
+
+@[simp]
+lemma synthesize_specCHCollapseStar (thresholdSteps : Nat) :
+    synthesizeForcing (specCHCollapseStar.{u} thresholdSteps) = some progCollapse.star := by
+  simp [synthesizeForcing, specCHCollapseStar, compileSpecProg]
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Certificazione concreta per $\neg CH$ e $CH$]
+\label{thm:cap7-certified}
+Siano $M$ un modello sul linguaggio di $CH$, $\mathrm{threshNotCH}, \mathrm{threshCH}$ numeri naturali e $w$ uno stato. Se
+\[
+  \forall v,\ \mathrm{evalProg}\ M\ \mathrm{progCohen}^{\star}\ w\ v \to \mathrm{Satisfies}\ M\ v\ \mathrm{formNotCH},
+\]
+\[
+  \forall v,\ \mathrm{evalProg}\ M\ \mathrm{progCollapse}^{\star}\ w\ v \to \mathrm{Satisfies}\ M\ v\ \mathrm{formCH},
+\]
+allora
+\[
+\begin{aligned}
+  &\mathrm{Satisfies}\ M\ w\ (\mathrm{DynModalFormula.boxProg}\ \mathrm{progCohen}^{\star}\ \mathrm{formNotCH})\\
+  &\quad\wedge\; \mathrm{Satisfies}\ M\ w\ (\mathrm{DynModalFormula.boxProg}\ \mathrm{progCollapse}^{\star}\ \mathrm{formCH}).
+\end{aligned}
+\]
+In Lean: \leanid{compiled_notCH_and_CH_certified}.
+\end{teorema}
+
+\begin{proof}
+I due congiunti sono il Teorema~\ref{thm:cap7-synthesis-soundness} applicato alle due specifiche, usando il Lemma~\ref{lem:cap7-spec-simp} per identificare i programmi compilati.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{compiled_notCH_and_CH_certified}]
+\label{lean:certified}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, namespace \leanidb{DeltaModalDynamic.Synthesis}:
+\begin{lstlisting}
+theorem compiled_notCH_and_CH_certified {State : Type u}
+    (M : KripkeForcingModel State CHModalAtom.{u} ForcingAtom.{u})
+    (threshNotCH threshCH : Nat)
+    (w : State)
+    (hCohenNotCH : ∀ v : State, evalProg M progCohen.star w v → Satisfies M v formNotCH)
+    (hCollapseCH : ∀ v : State, evalProg M progCollapse.star w v → Satisfies M v formCH) :
+    Satisfies M w (DynModalFormula.boxProg progCohen.star formNotCH) ∧
+      Satisfies M w (DynModalFormula.boxProg progCollapse.star formCH) := by
+  refine ⟨synthesis_soundness M (specNotCHCohenStar.{u} threshNotCH)
+    w (synthesize_specNotCHCohenStar threshNotCH) hCohenNotCH,
+    synthesis_soundness M (specCHCollapseStar.{u} threshCH)
+    w (synthesize_specCHCollapseStar threshCH) hCollapseCH⟩
+\end{lstlisting}
+\end{leanboxlong}
+
+\medskip
+\noindent\textbf{Osservazione (Che cosa è e che cosa non è la sintesi).}\label{oss:cap7-sintesi}
+Il nome ``sintesi'' potrebbe suggerire un algoritmo di ricerca che, dato un obiettivo, cerca un programma. La funzione \leanid{synthesizeForcing} non fa questo: è una funzione totale che legge il campo \leanid{realizable} e applica \leanid{compileSpecProg}. In particolare:
+\begin{itemize}
+  \item il campo \leanid{quantThreshold} di \leanid{Pi12Spec} non è usato né da \leanid{compileSpecProg} né da \leanid{synthesizeForcing};
+  \item il campo \leanid{realizable} è un booleano dichiarato dalla specifica, non una proprietà dimostrata: se è \leanid{false}, \leanid{synthesizeForcing} restituisce \leanid{none};
+  \item il teorema \leanid{synthesis_soundness} prende come ipotesi \leanid{hRealizes}, cioè che il programma compilato realizzi davvero l'obiettivo; non dimostra che tale ipotesi sia vera per una specifica concreta;
+  \item il commento nel sorgente richiama un ``Teorema di Compilazione Universale, Sez. 9.2'': non esiste nel modulo una dichiarazione con quel nome, e il teorema non è formalizzato qui.
+\end{itemize}
+La sintesi è dunque un \emph{compilatore di specifiche}: una mappa esplicita da record a programmi, con una proprietà di correttezza condizionata alla realizzazione dell'obiettivo. È il punto di partenza per una teoria della sintesi vera e propria, non il suo punto di arrivo.
+% ------------------------------------------------------------
+\section{Bilancio della formalizzazione}
+\label{sec:cap7-bilancio}
+
+Il capitolo ha attraversato quattro livelli: la sintassi e la semantica quantitativa, il calcolo delle soglie con la sua correttezza, le leggi di additività e di collasso, e la sintesi di programmi di forcing. È utile fare il punto su che cosa il progetto Lean~4 dimostra e che cosa assume.
+
+\subsection{Che cosa è formalizzato}
+
+Le dichiarazioni del modulo \leanfile{DeltaLog/DLModalDynamic.lean} che questo capitolo ha usato sono:
+\begin{itemize}
+  \item \textbf{sintassi e semantica}: \leanidb{QuantModalFormula}, \leanidb{QuantSatisfies}, \leanidb{satSet}, i lemmi \leanidb{quantSatisfies_boxGt_iff} e \leanidb{quantSatisfies_boxGe_iff};
+  \item \textbf{calcolo}: le abbreviazioni \leanidb{QuantModalFormula.top}, \leanidb{neg}, \leanidb{and}, \leanidb{or}, \leanidb{iff}, le nozioni \leanidb{QuantValidOn}, \leanidb{QuantPropTautology}, \leanidb{MutuallyExclusive}, il calcolo \leanidb{QuantDerivable};
+  \item \textbf{correttezza e proprietà}: \leanidb{boxGt_mono_weight}, \leanidb{boxGe_mono_weight}, \leanidb{boxGt_mono_formula}, \leanidb{quant_soundness};
+  \item \textbf{additività}: \leanidb{satSet_or}, \leanidb{boxGt_finite_additivity}, \leanidb{boxGt_union_decomposition}, \leanidb{boxGt_finite_additivity_of_mutuallyExclusive}, \leanidb{boxGt_probabilistic_closure};
+  \item \textbf{collasso e oscillazione}: \leanidb{ergodic_zero_one_collapse_boxGt_boxGe1}, \leanidb{oscillating_formula_boxGt_separation}, \leanidb{chModal_boxGt_iff_boxGe1_of_zero_one};
+  \item \textbf{sintesi}: \leanidb{Pi12Spec}, \leanidb{compileSpecProg}, \leanidb{synthesizeForcing}, \leanidb{synthesis_soundness},\newline
+  \leanidb{synthesis_soundness_star}, \leanidb{synthesis_soundness_quantitative},\newline
+  \leanidb{specNotCHCohenStar}, \leanidb{specCHCollapseStar}, \leanidb{synthesize_specNotCHCohenStar},\newline
+  \leanidb{synthesize_specCHCollapseStar}, \leanidb{compiled_notCH_and_CH_certified}.
+\end{itemize}
+
+\subsection{Che cosa non è formalizzato}
+
+\begin{enumerate}
+  \item \textbf{La completezza del calcolo quantitativo.} Il commento al codice chiama \leanid{QuantDerivable} ``calcolo assiomatico completo'', ma il modulo contiene soltanto il teorema di correttezza \leanid{quant_soundness}: non c'è una dimostrazione di completezza rispetto alla semantica a misura.
+  \item \textbf{Le tautologie proposizionali sintattiche.} \leanid{QuantPropTautology} è definita semanticamente (vera in tutti i modelli misurati e in tutti gli stati), non come uno schema di assiomi come \leanid{PropTautology} del Capitolo~6.
+  \item \textbf{Le ipotesi inerti.} In \leanid{quant_soundness} l'ipotesi \leanid{_hMeasAll} di misurabilità globale compare nel tipo ma non è usata; in \leanid{ergodic_zero_one_collapse_boxGt_boxGe1} l'ipotesi \leanid{_hp0} ($0 \le p$) è inerte; in \leanid{boxGt_mono_formula} le ipotesi \leanid{_hMeasPhi} e \leanid{_hMeasPsi} non sono usate.
+  \item \textbf{Il Teorema di Compilazione Universale.} Il commento a \leanid{synthesis_soundness} richiama un ``Teorema di Compilazione Universale, Sez. 9.2'': non è una dichiarazione del modulo e non è dimostrato.
+  \item \textbf{Il campo \leanid{quantThreshold}.} Il campo \leanid{quantThreshold} di \leanid{Pi12Spec} non è consumato né da \leanid{compileSpecProg} né da \leanid{synthesizeForcing}; la parte quantitativa della sintesi compare solo in \leanid{synthesis_soundness_quantitative}, che prende la soglia $p$ e la formula \leanid{qTarget} come argomenti esterni.
+  \item \textbf{La realizzabilità.} Il campo \leanid{realizable} è un booleano dichiarato dalla specifica; il modulo non dimostra che una specifica concreta sia realizzabile, né che esista un modello che soddisfi le ipotesi di \leanid{compiled_notCH_and_CH_certified}.
+  \item \textbf{La gerarchia analitica.} Il nome $\Pi^1_2$ della struttura \leanid{Pi12Spec} è un'etichetta: il modulo non formalizza la gerarchia proiettiva né una nozione di definibilità del secondo ordine.
+\end{enumerate}
+
+\begin{leanbox}[Stato della formalizzazione]
+\label{lean:bilancio-cap7}
+In sintesi: la sintassi e la semantica quantitativa sono complete; il calcolo \leanid{QuantDerivable} ha otto regole ed è corretto (\leanid{quant_soundness}); le leggi di monotonia, di additività e di decomposizione sono dimostrate; il collasso $0$--$1$ e la separazione delle formule oscillanti sono dimostrati sotto le rispettive ipotesi; la sintesi è una funzione esplicita da specifiche a programmi, con una correttezza condizionata all'ipotesi di realizzazione. Nessun file Lean è stato modificato per scrivere questo capitolo.
+\end{leanbox}
+
+\medskip
+\noindent\textbf{Osservazione (Il confronto con il Capitolo 6).}\label{oss:cap7-confronto}
+Il Capitolo~6 aveva un teorema di correttezza incondizionato (\leanid{soundness}) e una riduzione della completezza a due ipotesi. Qui la situazione è analoga ma con un'accortezza in più: la correttezza \leanid{quant_soundness} richiede una misura di probabilità, e le leggi di additività richiedono la misurabilità degli insiemi coinvolti. Il motivo è che la semantica quantitativa non è puramente relazionale: la misura non è definita su tutti i sottoinsiemi, e le formule devono poter essere confrontate con soglie reali.
+
+% ------------------------------------------------------------
+\section{Esempi, esercizi e riepilogo}
+\label{sec:cap7-esempi}
+
+\subsection{Esempi guidati}
+
+\begin{esempio}[Una formula di misura $1/2$]
+\label{es:cap7-misura-mezzo}
+Sia $\mathrm{State} = \{0, 1\}$ con la struttura misurabile discreta e sia $\mu = \frac{1}{2}\delta_0 + \frac{1}{2}\delta_1$ la misura uniforme. Sia $a$ un atomo enunciativo con $\mathrm{satAtom}\ a\ 0 := \top$ e $\mathrm{satAtom}\ a\ 1 := \bot$. Allora $\mathrm{satSet}\ M\ \mu\ a = \{0\}$ e $\mu(\{0\}) = 1/2 = \mathrm{ENNReal.ofReal}(1/2)$. Per il Teorema~\ref{thm:cap7-oscillanti}, per ogni stato $w$:
+\[
+\begin{aligned}
+  &\forall p < 1/2,\ \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ a),\\
+  &\forall p \ge 1/2,\ \neg\,\mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ a).
+\end{aligned}
+\]
+In particolare $\Box_{>0} a$ è vera, $\Box_{>1/2} a$ è falsa, $\Box_{\ge 1/2} a$ è vera e $\Box_{>1} a$ è falsa.
+\end{esempio}
+
+\begin{esempio}[Il collasso $0$--$1$ su $\top$]
+\label{es:cap7-collasso-top}
+Sia $M$ un modello qualunque con misura di probabilità $\mu$. L'insieme di soddisfazione di $\top$ è l'intero spazio, che ha misura $1$. Per il Teorema~\ref{thm:cap7-collasso}, per ogni $p \in [0, 1)$ e ogni $w$ valgono $\Box_{>p}\top$ e $\Box_{\ge 1}\top$. Il secondo è l'assioma \leanid{boxGeOneTop}; il primo segue dal collasso perché la misura di $\top$ è $1$.
+\end{esempio}
+
+\begin{esempio}[Additività su due metà disgiunte]
+\label{es:cap7-additivita-esempio}
+Sia $\mathrm{State} = \{0, 1, 2, 3\}$ con la misura uniforme e siano $a, b$ atomi enunciativi con $\mathrm{satSet}\ M\ \mu\ a = \{0, 1\}$ e $\mathrm{satSet}\ M\ \mu\ b = \{2, 3\}$. I due insiemi sono disgiunti e misurabili, ciascuno di misura $1/2$. Per il Teorema~\ref{thm:cap7-additivita} con $p = q = 1/2$:
+\[
+  \Box_{>1/2} a \ \wedge\ \Box_{>1/2} b \;\Longrightarrow\; \Box_{>1}(a \vee b).
+\]
+Dunque $\Box_{>1}(a \vee b)$ è derivabile dalle due ipotesi; per il Teorema~\ref{thm:cap7-decomposizione}, la stessa ipotesi implica $\Box_{>1/2} a \vee \Box_{>1/2} b$.
+\end{esempio}
+
+\begin{esempio}[Compilazione di una specifica per $CH$]
+\label{es:cap7-compilazione}
+Per il Lemma~\ref{lem:cap7-spec-simp}, $\mathrm{synthesizeForcing}\ (\mathrm{specNotCHCohenStar}\ 1) = \mathrm{some}\ (\mathrm{progCohen}^{\star})$ e $\mathrm{synthesizeForcing}\ (\mathrm{specCHCollapseStar}\ 0) = \mathrm{some}\ (\mathrm{progCollapse}^{\star})$. Nel secondo caso $\mathrm{thresholdSteps} = 0$, ma poiché $\mathrm{altProg} = \mathrm{none}$ la clausola \leanid{compileSpecProg} restituisce comunque $\mathrm{baseProg}$, e \leanid{useStar} $= \mathrm{true}$ applica la stella.
+\end{esempio}
+
+\begin{esempio}[Sintesi quantitativa con una soglia]
+\label{es:cap7-sintesi-quant}
+Sia $M$ un modello sul linguaggio di $CH$, $\mu$ una misura di probabilità, $\mathrm{qTarget}$ una formula quantitativa con $\mu(\mathrm{satSet}\ M\ \mu\ \mathrm{qTarget}) > 1/2$ (per esempio $\mathrm{qTarget} = \top$). Sia $\mathrm{spec} = \mathrm{specNotCHCohenStar}\ 1$, $\mathrm{prog} = \mathrm{progCohen}^{\star}$. Se ogni stato raggiungibile da $w$ tramite $\mathrm{progCohen}^{\star}$ soddisfa $\mathrm{formNotCH}$, allora il Teorema~\ref{thm:cap7-synthesis-quant} con $p = 1/2$ dà congiuntamente
+\[
+\begin{aligned}
+  &\mathrm{Satisfies}\ M\ w\ (\mathrm{DynModalFormula.boxProg}\ \mathrm{progCohen}^{\star}\ \mathrm{formNotCH})\\
+  &\quad\wedge\quad \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ (1/2)\ \top).
+\end{aligned}
+\]
+\end{esempio}
+
+\begin{intuizione}[Che cosa gli esempi insegnano]
+Gli esempi mostrano tre fatti. (1) La semantica delle soglie è interamente determinata dalla misura dell'insieme di soddisfazione: il modello a due punti con misura uniforme realizza il regime oscillante $1/2$. (2) Il collasso $0$--$1$ è il ponte tra il linguaggio booleano del Capitolo~6 e il linguaggio a soglie: quando la misura è $0$ o $1$, tutte le soglie $p < 1$ dicono la stessa cosa. (3) La sintesi compila specifiche in programmi, ma la sua correttezza è condizionata all'ipotesi che il programma realizzi l'obiettivo: è un teorema di correttezza del compilatore, non una garanzia di esistenza del programma per una specifica arbitraria.
+\end{intuizione}
+
+\subsection{Esercizi}
+
+\begin{enumerate}[label=\textbf{Esercizio 7.\arabic*.},leftmargin=2.2em]
+  \item Dimostrare che $\mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \varphi)$ non dipende da $w$.
+  \item Dimostrare che $\mathrm{satSet}\ M\ \mu\ (\mathrm{QuantModalFormula.top}) = \mathrm{univ}$ per ogni $M$ e $\mu$.
+  \item Dimostrare che $\mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGe}\ 0\ \varphi)$ per ogni $\varphi$ e ogni $w$.
+  \item Dimostrare che $\mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \varphi)\Rightarrow \mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGe}\ p\ \varphi)$.
+  \item Dimostrare che $\neg\,\mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ 1\ \varphi)$ per ogni misura di probabilità $\mu$ e ogni stato $w$.
+  \item Dimostrare la monotonia nei pesi per $\Box_{>p}$ a partire dalla definizione.
+  \item Dimostrare il Lemma~\ref{lem:cap7-satSet-or}.
+  \item Dimostrare il Teorema~\ref{thm:cap7-synthesis-soundness}.
+  \item Dimostrare che se $\mathrm{synthesizeForcing}\ \mathrm{spec} = \mathrm{none}$, allora $\mathrm{spec.realizable} = \mathrm{false}$.
+  \item Dimostrare il Teorema~\ref{thm:cap7-additivita-excl} a partire dal Teorema~\ref{thm:cap7-additivita}.
+\end{enumerate}
+
+\subsection{Soluzioni di tre esercizi scelti}
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 7.1.} Per definizione, $\mathrm{QuantSatisfies}\ M\ \mu\ w\ (\mathrm{boxGt}\ p\ \varphi)$ è la proposizione
+\[
+  \mathrm{ENNReal.ofReal}\ p < \mu\{\, v \mid \mathrm{QuantSatisfies}\ M\ \mu\ v\ \varphi \,\},
+\]
+che non contiene alcuna occorrenza di $w$. Dunque, per ogni coppia di stati $w, w'$, le due formule hanno lo stesso valore di verità. La stessa osservazione vale per $\Box_{\ge p}$.
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 7.4.} Per la Proposizione~\ref{prop:cap7-iff}, l'ipotesi è $\mathrm{ENNReal.ofReal}\ p < \mu(\mathrm{satSet}\ M\ \mu\ \varphi)$; per la definizione di $\Box_{\ge p}$ la tesi è $\mathrm{ENNReal.ofReal}\ p \le \mu(\mathrm{satSet}\ M\ \mu\ \varphi)$. La conclusione è \leanid{le_of_lt} applicato all'ipotesi.
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 7.10.} Per definizione $\mathrm{MutuallyExclusive}\ M\ \mu\ \varphi\ \psi$ è $\mathrm{Disjoint}\ (\mathrm{satSet}\ M\ \mu\ \varphi)\ (\mathrm{satSet}\ M\ \mu\ \psi)$, che è esattamente l'ipotesi \leanid{hDisj} del Teorema~\ref{thm:cap7-additivita}. Basta quindi applicare quel teorema all'ipotesi \leanid{hExcl}.
+
+\subsection{Riepilogo del Capitolo 7}
+
+La Tabella~\ref{tab:v2-cap7-map} raccoglie le dichiarazioni Lean usate nel capitolo. Il modulo è sempre \textbf{MD} = \leanfile{DeltaLog/DLModalDynamic.lean}. Lo stato \texttt{[P]} segna i teoremi dimostrati a partire dalle definizioni e dagli assiomi della misura, \texttt{[C]} i teoremi condizionati a ipotesi esplicite (legge $0$--$1$, misura $1/2$, ipotesi di realizzazione), \texttt{def} le definizioni.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.40\textwidth} p{0.38\textwidth} c c@{}}
+\caption{Le dichiarazioni del Capitolo 7.}\label{tab:v2-cap7-map}\\
+\toprule
+\textbf{Dichiarazione} & \textbf{Contenuto} & \textbf{Stato} & \textbf{Mod.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Dichiarazione} & \textbf{Contenuto} & \textbf{Stato} & \textbf{Mod.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanidb{QuantModalFormula} & formule quantitative con soglie & def & MD \\
+\leanidb{QuantSatisfies} & semantica a misura & def & MD \\
+\leanidb{satSet} & insieme di soddisfazione & def & MD \\
+\leanidb{quantSatisfies_boxGt_iff} & clausola di $\Box_{>p}$ & [P] & MD \\
+\leanidb{quantSatisfies_boxGe_iff} & clausola di $\Box_{\ge p}$ & [P] & MD \\
+\leanidb{boxGt_mono_weight} & monotonia stretta nei pesi & [P] & MD \\
+\leanidb{boxGe_mono_weight} & monotonia debole nei pesi & [P] & MD \\
+\leanidb{boxGt_mono_formula} & monotonia nelle formule & [P] & MD \\
+\leanidb{ergodic_zero_one_collapse_boxGt_boxGe1} & collasso $0$--$1$ delle soglie & [C] & MD \\
+\leanidb{oscillating_formula_boxGt_separation} & separazione a $1/2$ & [C] & MD \\
+\leanidb{chModal_boxGt_iff_boxGe1_of_zero_one} & soglie sul linguaggio di $CH$ & [C] & MD \\
+\leanidb{QuantModalFormula.top} & abbreviazione $\top$ & def & MD \\
+\leanidb{QuantModalFormula.neg} & abbreviazione $\neg$ & def & MD \\
+\leanidb{QuantModalFormula.and} & abbreviazione $\wedge$ & def & MD \\
+\leanidb{QuantModalFormula.or} & abbreviazione $\vee$ & def & MD \\
+\leanidb{QuantModalFormula.iff} & abbreviazione $\leftrightarrow$ & def & MD \\
+\leanidb{QuantValidOn} & validità globale & def & MD \\
+\leanidb{QuantPropTautology} & tautologia semantica & def & MD \\
+\leanidb{MutuallyExclusive} & insiemi di soddisfazione disgiunti & def & MD \\
+\leanidb{QuantDerivable} & calcolo quantitativo & def & MD \\
+\leanidb{satSet_or} & insieme di soddisfazione di $\vee$ & [P] & MD \\
+\leanidb{boxGt_finite_additivity} & additività finita & [P] & MD \\
+\leanidb{boxGt_union_decomposition} & decomposizione di una soglia & [P] & MD \\
+\leanidb{quant_soundness} & correttezza del calcolo & [P] & MD \\
+\leanidb{boxGt_finite_additivity_of_mutuallyExclusive} & additività con \leanid{MutuallyExclusive} & [P] & MD \\
+\leanidb{boxGt_probabilistic_closure} & chiusura probabilistica & [P] & MD \\
+\leanidb{Pi12Spec} & specifica di sintesi & def & MD \\
+\leanidb{compileSpecProg} & compilazione di una specifica & def & MD \\
+\leanidb{synthesizeForcing} & funzione di sintesi & def & MD \\
+\leanidb{synthesis_soundness} & correttezza della sintesi & [C] & MD \\
+\leanidb{synthesis_soundness_star} & correttezza per programmi iterati & [C] & MD \\
+\leanidb{synthesis_soundness_quantitative} & correttezza quantitativa & [C] & MD \\
+\leanidb{specNotCHCohenStar} & specifica per $\neg CH$ & def & MD \\
+\leanidb{specCHCollapseStar} & specifica per $CH$ & def & MD \\
+\leanidb{synthesize_specNotCHCohenStar} & compilazione di $\neg CH$ & [P] & MD \\
+\leanidb{synthesize_specCHCollapseStar} & compilazione di $CH$ & [P] & MD \\
+\leanidb{compiled_notCH_and_CH_certified} & certificazione concreta & [C] & MD \\
+\end{longtable}
+}
+
+\begin{intuizione}[Verso l'Appendice B]
+Il capitolo chiude la trattazione della logica modale del forcing. Il percorso del Volume~II è ora completo: dai modelli transitivi interni (Capitolo~1) al forcing con i filtri generici (Capitolo~2), dai nomi e dalla valutazione (Capitolo~3) al lemma di verità e al teorema di forcing (Capitolo~4), dalle conseguenze del forcing (Capitolo~5) alla logica modale dinamica (Capitolo~6), fino alle soglie quantitative e alla sintesi (Capitolo~7). L'Appendice~B raccoglierà la mappa completa delle dichiarazioni Lean~4 del volume, con lo stato di ciascuna e il confronto con il Paper~II.
+\end{intuizione}

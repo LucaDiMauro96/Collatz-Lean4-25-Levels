@@ -1,0 +1,8 @@
+data/all_starts.csv: OK
+data/barrier-audit.log: OK
+data/d_independent_audit.json: OK
+data/f_d_audit.json: OK
+data/f_mandatory_summary.json: OK
+data/islands-audit.txt: OK
+data/mandatory_trajectories.csv: OK
+data/potential_comparison.json: OK

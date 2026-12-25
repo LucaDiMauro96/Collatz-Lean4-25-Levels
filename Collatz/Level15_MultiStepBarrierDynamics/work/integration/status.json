@@ -1,0 +1,116 @@
+{
+  "literalObjective": "REFUTED",
+  "mainModule": {
+    "path": "Collatz/Level15_MultiStepBarrierDynamics/CollatzBarrierDynamics.lean",
+    "publicDeclarations": 418,
+    "axiomReports": 418,
+    "localReplay": "VERIFIED",
+    "includesFiniteC13": true,
+    "includesRevisedBlockPotentialSigns": true
+  },
+  "finiteModule": {
+    "path": "Collatz/Level15_MultiStepBarrierDynamics/FiniteC13.lean",
+    "publicDeclarations": 271,
+    "axiomReports": 271,
+    "range": "3 <= n < 65536",
+    "constant": 13,
+    "leastConstantTheorem": "finite_c13_isLeast",
+    "localReplay": "VERIFIED",
+    "integratedIntoMain": true
+  },
+  "items": [
+    {
+      "name": "even island invariance",
+      "status": "REFUTED",
+      "theorem": "requestedEvenIslandInvariance_refuted"
+    },
+    {
+      "name": "even drop one",
+      "status": "REFUTED",
+      "theorem": "requestedEvenPotentialDropOne_refuted"
+    },
+    {
+      "name": "odd run plus two",
+      "status": "REFUTED",
+      "theorem": "requestedOddRunPlusTwo_refuted"
+    },
+    {
+      "name": "unadjusted e-step potential",
+      "status": "REFUTED",
+      "theorem": "not_barrierPotential_div_two_pow_uncorrected"
+    },
+    {
+      "name": "unadjusted block potential",
+      "status": "REFUTED",
+      "theorem": "requestedBlockPotentialDrop_refuted"
+    },
+    {
+      "name": "c12",
+      "status": "REFUTED",
+      "theorem": "global_c12_refuted"
+    },
+    {
+      "name": "corrected even and odd-run laws",
+      "status": "PROVED",
+      "theorem": "barrierPotential_div_two_pow"
+    },
+    {
+      "name": "block orbit and corrected block potential",
+      "status": "PROVED",
+      "theorem": "block_potential_corrected"
+    },
+    {
+      "name": "double-zero shift",
+      "status": "PROVED",
+      "theorem": "hasDoubleZeroAt_div_two"
+    },
+    {
+      "name": "small blocks and signed difference",
+      "status": "PROVED",
+      "theorem": "acceleratedOrbit_odd_then_even_scaled_difference"
+    },
+    {
+      "name": "all small-block potential signs",
+      "status": "PROVED",
+      "theorem": "smallBlock_residue_all_potential_signs"
+    },
+    {
+      "name": "finite c13 and least constant",
+      "status": "PROVED",
+      "theorem": "finite_c13_isLeast"
+    },
+    {
+      "name": "barrier bounded-drop closure",
+      "status": "CONDITIONAL",
+      "theorem": "collatzConjectures_of_boundedBarrierPotentialDrop",
+      "premise": "c >= 1 and BoundedBarrierPotentialDrop c for every n >= 3"
+    },
+    {
+      "name": "weighted Level12-shaped closure",
+      "status": "CONDITIONAL",
+      "theorem": "collatzConjectures_of_bitPotentialDrift",
+      "premise": "BitPotentialDriftHypothesis with alpha,beta,c >= 1"
+    },
+    {
+      "name": "global P-drop implies weighted drift",
+      "status": "NOT_YET"
+    },
+    {
+      "name": "general non-divisibility merge correction",
+      "status": "NOT_YET"
+    },
+    {
+      "name": "uniform global drift",
+      "status": "NOT_YET"
+    },
+    {
+      "name": "unconditional Collatz",
+      "status": "NOT_YET"
+    },
+    {
+      "name": "full finite numerical audit",
+      "status": "EXTERNAL",
+      "data": "checks/finite-structure.json"
+    }
+  ]
+}

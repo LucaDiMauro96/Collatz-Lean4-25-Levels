@@ -1,0 +1,106 @@
+'CollatzBarrierDynamics.standardReaches_acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.acceleratedCollatzConjecture_of_boundedBarrierPotentialDrop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.acceleratedCollatzConjecture_of_barrierPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.standardCollatzConjecture_of_barrierPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.collatzConjectures_of_boundedBarrierPotentialDrop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.collatzConjectures_of_barrierPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.barrier_drop_same_time_weighted_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.acceleratedCollatzConjecture_of_bitPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.standardCollatzConjecture_of_bitPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.collatzConjectures_of_bitPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.bitIslands_div_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.bitIslands_div_two_of_mod_four_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.bitIslands_div_two_of_mod_four_eq_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.barrierPotential_div_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.barrierPotential_div_two_of_mod_four_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.barrierPotential_div_two_of_mod_four_eq_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.barrierPotential_mul_two_pow_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.barrierPotential_div_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.barrierPotential_div_two_pow_uncorrected_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.barrierPotential_div_two_pow_of_odd_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.size_mul_two_pow' depends on axioms: [propext, Quot.sound]
+'CollatzBarrierDynamics.popCount_mul_two_pow' depends on axioms: [propext, Quot.sound]
+'CollatzBarrierDynamics.bitIslands_mul_two_pow_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.not_even_step_bitIslands_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.not_even_step_barrierPotential_drop_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.not_barrierPotential_div_two_pow_uncorrected' depends on axioms: [propext, Quot.sound]
+'CollatzBarrierDynamics.not_barrierPotential_div_two_pow_popCount_only_correction' depends on axioms: [propext,
+ Quot.sound]
+'CollatzBarrierDynamics.popCount_zero' depends on axioms: [propext, Quot.sound]
+'CollatzBarrierDynamics.popCount_bit' depends on axioms: [propext, Quot.sound]
+'CollatzBarrierDynamics.xor_shiftRight_one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.bitIslands_zero' depends on axioms: [propext, Quot.sound]
+'CollatzBarrierDynamics.barrierPotential_zero' depends on axioms: [propext, Quot.sound]
+'CollatzBarrierDynamics.bitIslands_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.popCount_two_mul_add_one' depends on axioms: [propext, Quot.sound]
+'CollatzBarrierDynamics.bitIslands_two_mul_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.size_two_mul_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.two_pow_succ_mul_sub_one' depends on axioms: [propext, Quot.sound]
+'CollatzBarrierDynamics.popCount_two_pow_mul_sub_one' depends on axioms: [propext, Quot.sound]
+'CollatzBarrierDynamics.size_two_pow_mul_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.bitIslands_two_mul_add_one_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.bitIslands_two_mul_add_one_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.bitIslands_two_pow_succ_mul_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.bitIslands_odd_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.bitIslands_odd_run_ne_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.barrierPotential_odd_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.bitIslands_two_pow_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.popCount_two_pow_sub_one' depends on axioms: [propext, Quot.sound]
+'CollatzBarrierDynamics.size_two_pow_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.barrierPotential_two_pow_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.requestedOddRunIslandLaw_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.confirmed_requested_add_two_failures' depends on axioms: [propext, Quot.sound]
+'CollatzBarrierDynamics.unguarded_even_potential_formula_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.requestedBlockPotentialDrop_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.minimal_block_orbit_and_potential_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.block_potential_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.even_counterexample_at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.even_counterexample_at_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.requestedEvenIslandInvariance_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.requestedEvenPotentialDropOne_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBarrierDynamics.requestedOddRunPlusTwo_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.no_drop_31_through_61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.earliest_drop_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.requestedC12_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBarrierDynamics.literal_core_objective_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=3.31 MAXRSS_KB=6877728 EXIT=0

@@ -1,0 +1,29 @@
+'Collatz.Level10.SurvivorTree16.Audit.treeSurvives16_implies_survives8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.hierarchy_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.hierarchy_counterexample'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.literal_hierarchy_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.literal_N16_as_binomial_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.survivor_parent_table_arithmetic' does not depend on any axioms
+'Collatz.Level10.SurvivorTree16.Audit.uniform_ratio_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.good16_nondescent_below_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.joint_nondescent_below_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.level9_exceptions_descend_at_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.joint_cutoff_lower_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

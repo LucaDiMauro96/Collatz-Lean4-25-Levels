@@ -1,0 +1,7 @@
+Binomial entropy bound passed for k=0..12, every j.
+Upper-tail entropy bound passed for five thresholds and k=1..12.
+Exact Nat.choose dyadic fiber counts passed for k=0..8.
+Sublinear Lyapunov estimate passed for theta=.8,.9,.95 and k=1..6.
+theta=0.999, k=16: no-descent/high-tail inclusion passed; bad=2114
+theta=0.999, k=17: no-descent/high-tail inclusion passed; bad=4228
+All finite Level 2 checks passed.

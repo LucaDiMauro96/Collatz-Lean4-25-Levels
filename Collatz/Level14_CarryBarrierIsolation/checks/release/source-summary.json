@@ -1,0 +1,591 @@
+{
+  "source": "Collatz/Level14_CarryBarrierIsolation/CollatzCarryBarrier.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": [],
+  "public_declarations": 352,
+  "private_declarations": 0,
+  "apostrophe_declarations": [],
+  "attributed_declarations": [
+    {
+      "name": "CollatzCarryBarrier.popCount_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_bit",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_two_mul",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_two_mul_add_one",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ],
+  "standalone_attribute_commands": [],
+  "decide_sites": [
+    {
+      "line": 264,
+      "text": "| k :: ks => decide (GoodAt start k) && checkChunk (start + 1) ks"
+    },
+    {
+      "line": 341,
+      "text": "decide"
+    },
+    {
+      "line": 354,
+      "text": "decide"
+    },
+    {
+      "line": 367,
+      "text": "decide"
+    },
+    {
+      "line": 380,
+      "text": "decide"
+    },
+    {
+      "line": 393,
+      "text": "decide"
+    },
+    {
+      "line": 406,
+      "text": "decide"
+    },
+    {
+      "line": 419,
+      "text": "decide"
+    },
+    {
+      "line": 432,
+      "text": "decide"
+    },
+    {
+      "line": 445,
+      "text": "decide"
+    },
+    {
+      "line": 458,
+      "text": "decide"
+    },
+    {
+      "line": 471,
+      "text": "decide"
+    },
+    {
+      "line": 484,
+      "text": "decide"
+    },
+    {
+      "line": 497,
+      "text": "decide"
+    },
+    {
+      "line": 510,
+      "text": "decide"
+    },
+    {
+      "line": 523,
+      "text": "decide"
+    },
+    {
+      "line": 536,
+      "text": "decide"
+    },
+    {
+      "line": 549,
+      "text": "decide"
+    },
+    {
+      "line": 562,
+      "text": "decide"
+    },
+    {
+      "line": 575,
+      "text": "decide"
+    },
+    {
+      "line": 588,
+      "text": "decide"
+    },
+    {
+      "line": 601,
+      "text": "decide"
+    },
+    {
+      "line": 614,
+      "text": "decide"
+    },
+    {
+      "line": 627,
+      "text": "decide"
+    },
+    {
+      "line": 640,
+      "text": "decide"
+    },
+    {
+      "line": 653,
+      "text": "decide"
+    },
+    {
+      "line": 666,
+      "text": "decide"
+    },
+    {
+      "line": 679,
+      "text": "decide"
+    },
+    {
+      "line": 692,
+      "text": "decide"
+    },
+    {
+      "line": 705,
+      "text": "decide"
+    },
+    {
+      "line": 718,
+      "text": "decide"
+    },
+    {
+      "line": 731,
+      "text": "decide"
+    },
+    {
+      "line": 744,
+      "text": "decide"
+    },
+    {
+      "line": 757,
+      "text": "decide"
+    },
+    {
+      "line": 770,
+      "text": "decide"
+    },
+    {
+      "line": 783,
+      "text": "decide"
+    },
+    {
+      "line": 796,
+      "text": "decide"
+    },
+    {
+      "line": 809,
+      "text": "decide"
+    },
+    {
+      "line": 822,
+      "text": "decide"
+    },
+    {
+      "line": 835,
+      "text": "decide"
+    },
+    {
+      "line": 848,
+      "text": "decide"
+    },
+    {
+      "line": 861,
+      "text": "decide"
+    },
+    {
+      "line": 874,
+      "text": "decide"
+    },
+    {
+      "line": 887,
+      "text": "decide"
+    },
+    {
+      "line": 900,
+      "text": "decide"
+    },
+    {
+      "line": 913,
+      "text": "decide"
+    },
+    {
+      "line": 926,
+      "text": "decide"
+    },
+    {
+      "line": 939,
+      "text": "decide"
+    },
+    {
+      "line": 952,
+      "text": "decide"
+    },
+    {
+      "line": 965,
+      "text": "decide"
+    },
+    {
+      "line": 978,
+      "text": "decide"
+    },
+    {
+      "line": 991,
+      "text": "decide"
+    },
+    {
+      "line": 1004,
+      "text": "decide"
+    },
+    {
+      "line": 1017,
+      "text": "decide"
+    },
+    {
+      "line": 1030,
+      "text": "decide"
+    },
+    {
+      "line": 1043,
+      "text": "decide"
+    },
+    {
+      "line": 1056,
+      "text": "decide"
+    },
+    {
+      "line": 1069,
+      "text": "decide"
+    },
+    {
+      "line": 1082,
+      "text": "decide"
+    },
+    {
+      "line": 1095,
+      "text": "decide"
+    },
+    {
+      "line": 1108,
+      "text": "decide"
+    },
+    {
+      "line": 1121,
+      "text": "decide"
+    },
+    {
+      "line": 1134,
+      "text": "decide"
+    },
+    {
+      "line": 1147,
+      "text": "decide"
+    },
+    {
+      "line": 1160,
+      "text": "decide"
+    },
+    {
+      "line": 1173,
+      "text": "decide"
+    },
+    {
+      "line": 1186,
+      "text": "decide"
+    },
+    {
+      "line": 1199,
+      "text": "decide"
+    },
+    {
+      "line": 1212,
+      "text": "decide"
+    },
+    {
+      "line": 1225,
+      "text": "decide"
+    },
+    {
+      "line": 1238,
+      "text": "decide"
+    },
+    {
+      "line": 1251,
+      "text": "decide"
+    },
+    {
+      "line": 1264,
+      "text": "decide"
+    },
+    {
+      "line": 1277,
+      "text": "decide"
+    },
+    {
+      "line": 1290,
+      "text": "decide"
+    },
+    {
+      "line": 1303,
+      "text": "decide"
+    },
+    {
+      "line": 1316,
+      "text": "decide"
+    },
+    {
+      "line": 1329,
+      "text": "decide"
+    },
+    {
+      "line": 1342,
+      "text": "decide"
+    },
+    {
+      "line": 1355,
+      "text": "decide"
+    },
+    {
+      "line": 1368,
+      "text": "decide"
+    },
+    {
+      "line": 1381,
+      "text": "decide"
+    },
+    {
+      "line": 1394,
+      "text": "decide"
+    },
+    {
+      "line": 1407,
+      "text": "decide"
+    },
+    {
+      "line": 1420,
+      "text": "decide"
+    },
+    {
+      "line": 1433,
+      "text": "decide"
+    },
+    {
+      "line": 1446,
+      "text": "decide"
+    },
+    {
+      "line": 1459,
+      "text": "decide"
+    },
+    {
+      "line": 1472,
+      "text": "decide"
+    },
+    {
+      "line": 1485,
+      "text": "decide"
+    },
+    {
+      "line": 1498,
+      "text": "decide"
+    },
+    {
+      "line": 1511,
+      "text": "decide"
+    },
+    {
+      "line": 1524,
+      "text": "decide"
+    },
+    {
+      "line": 1537,
+      "text": "decide"
+    },
+    {
+      "line": 1550,
+      "text": "decide"
+    },
+    {
+      "line": 1563,
+      "text": "decide"
+    },
+    {
+      "line": 1576,
+      "text": "decide"
+    },
+    {
+      "line": 1589,
+      "text": "decide"
+    },
+    {
+      "line": 1602,
+      "text": "decide"
+    },
+    {
+      "line": 1615,
+      "text": "decide"
+    },
+    {
+      "line": 1628,
+      "text": "decide"
+    },
+    {
+      "line": 1641,
+      "text": "decide"
+    },
+    {
+      "line": 1654,
+      "text": "decide"
+    },
+    {
+      "line": 1667,
+      "text": "decide"
+    },
+    {
+      "line": 1680,
+      "text": "decide"
+    },
+    {
+      "line": 1693,
+      "text": "decide"
+    },
+    {
+      "line": 1706,
+      "text": "decide"
+    },
+    {
+      "line": 1719,
+      "text": "decide"
+    },
+    {
+      "line": 1732,
+      "text": "decide"
+    },
+    {
+      "line": 1745,
+      "text": "decide"
+    },
+    {
+      "line": 1758,
+      "text": "decide"
+    },
+    {
+      "line": 1771,
+      "text": "decide"
+    },
+    {
+      "line": 1784,
+      "text": "decide"
+    },
+    {
+      "line": 1797,
+      "text": "decide"
+    },
+    {
+      "line": 1810,
+      "text": "decide"
+    },
+    {
+      "line": 1823,
+      "text": "decide"
+    },
+    {
+      "line": 1836,
+      "text": "decide"
+    },
+    {
+      "line": 1849,
+      "text": "decide"
+    },
+    {
+      "line": 1862,
+      "text": "decide"
+    },
+    {
+      "line": 1875,
+      "text": "decide"
+    },
+    {
+      "line": 1888,
+      "text": "decide"
+    },
+    {
+      "line": 1901,
+      "text": "decide"
+    },
+    {
+      "line": 1914,
+      "text": "decide"
+    },
+    {
+      "line": 1927,
+      "text": "decide"
+    },
+    {
+      "line": 1940,
+      "text": "decide"
+    },
+    {
+      "line": 1953,
+      "text": "decide"
+    },
+    {
+      "line": 1965,
+      "text": "decide"
+    },
+    {
+      "line": 1977,
+      "text": "decide"
+    },
+    {
+      "line": 2256,
+      "text": "decide"
+    },
+    {
+      "line": 2262,
+      "text": "decide"
+    },
+    {
+      "line": 2268,
+      "text": "decide"
+    },
+    {
+      "line": 2274,
+      "text": "decide"
+    },
+    {
+      "line": 2280,
+      "text": "decide"
+    },
+    {
+      "line": 2286,
+      "text": "decide"
+    },
+    {
+      "line": 2568,
+      "text": "exact Nat.div_pos (Nat.le_of_dvd hn hdvd) (by decide)"
+    },
+    {
+      "line": 2569,
+      "text": "\u00b7 exact Nat.div_pos (by omega) (by decide)"
+    }
+  ]
+}

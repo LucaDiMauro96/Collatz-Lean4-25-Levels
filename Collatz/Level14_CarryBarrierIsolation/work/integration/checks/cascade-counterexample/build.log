@@ -1,0 +1,7 @@
+'CollatzCarryBarrierAudit.seventeen_nineteen_one_affine_high_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCarryBarrierAudit.seventeen_nineteen_not_an_orbit_cascade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCarryBarrierAudit.seventeen_nineteen_orbit_values' depends on axioms: [propext, Classical.choice, Quot.sound]

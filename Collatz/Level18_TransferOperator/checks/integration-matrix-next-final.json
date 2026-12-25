@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 7685332992,
+  "elapsed_seconds": 75.77366439800244,
+  "exit_code": 0,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 8250000000,
+  "sampled_peak_rss_bytes": 7685398528,
+  "source": "Collatz/Level18_TransferOperator/work/IntegrationMatrixNext.lean"
+}

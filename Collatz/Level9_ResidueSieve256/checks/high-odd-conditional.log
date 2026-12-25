@@ -1,0 +1,10 @@
+'CollatzResidueSieve256.affine_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.criticalDescentAt_iff_orbit_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.small_descent_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.carryOverflowNonPersistence_of_highOddDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256.acceleratedCollatz_of_highOddDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.highOddDensity_iff_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

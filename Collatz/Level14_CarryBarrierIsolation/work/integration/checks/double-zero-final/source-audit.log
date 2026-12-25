@@ -1,0 +1,7 @@
+PASS source: sole Mathlib import; warningAsError; 7 public declarations
+PASS attributes/apostrophes: 0 attributed; 0 with apostrophes
+INVENTORY ordinary decide sites: 0; chunk size/coverage requires the separate chunk-manifest audit
+PASS source: sole Mathlib import; warningAsError; 7 public declarations
+PASS attributes/apostrophes: 0 attributed; 0 with apostrophes
+INVENTORY ordinary decide sites: 0; chunk size/coverage requires the separate chunk-manifest audit
+PASS axioms: 7/7; only Classical.choice, Quot.sound, propext

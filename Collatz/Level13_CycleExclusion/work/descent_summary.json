@@ -1,0 +1,120 @@
+{
+  "range": {
+    "lower_inclusive": 3,
+    "upper_exclusive": 65536
+  },
+  "count": 65533,
+  "definition": "least k >= 1 with acceleratedOrbit n k < n; size = bit_length",
+  "all_within_15_size": true,
+  "max_ratio": {
+    "numerator": 59,
+    "denominator": 5,
+    "decimal": 11.8,
+    "extremal_inputs": [
+      27
+    ]
+  },
+  "n27": {
+    "first_descent": 59,
+    "first_value": 23,
+    "witness_70_value": 1,
+    "size": 5,
+    "bound": 75
+  },
+  "maxima_by_size": {
+    "2": {
+      "max_first_descent": 4,
+      "inputs": [
+        3
+      ]
+    },
+    "3": {
+      "max_first_descent": 7,
+      "inputs": [
+        7
+      ]
+    },
+    "4": {
+      "max_first_descent": 7,
+      "inputs": [
+        15
+      ]
+    },
+    "5": {
+      "max_first_descent": 59,
+      "inputs": [
+        27
+      ]
+    },
+    "6": {
+      "max_first_descent": 54,
+      "inputs": [
+        47,
+        63
+      ]
+    },
+    "7": {
+      "max_first_descent": 51,
+      "inputs": [
+        71
+      ]
+    },
+    "8": {
+      "max_first_descent": 40,
+      "inputs": [
+        155
+      ]
+    },
+    "9": {
+      "max_first_descent": 40,
+      "inputs": [
+        447
+      ]
+    },
+    "10": {
+      "max_first_descent": 81,
+      "inputs": [
+        703
+      ]
+    },
+    "11": {
+      "max_first_descent": 81,
+      "inputs": [
+        1407
+      ]
+    },
+    "12": {
+      "max_first_descent": 80,
+      "inputs": [
+        2111
+      ]
+    },
+    "13": {
+      "max_first_descent": 77,
+      "inputs": [
+        7279
+      ]
+    },
+    "14": {
+      "max_first_descent": 105,
+      "inputs": [
+        10087
+      ]
+    },
+    "15": {
+      "max_first_descent": 81,
+      "inputs": [
+        22559
+      ]
+    },
+    "16": {
+      "max_first_descent": 135,
+      "inputs": [
+        35655
+      ]
+    }
+  },
+  "profile_encoding": "for each n ascending: n uint16 LE, size uint8, k uint8, value uint32 LE",
+  "profile_sha256": "19550f0dda918aa6c31350633642a4352ab0c83376717b344db9354d78013e5b",
+  "csv_sha256": "3505ec2aa94ecf67af4d5e375d1327308ddbcbb34dc37d775bb226adf9daa408"
+}

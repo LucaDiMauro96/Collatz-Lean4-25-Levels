@@ -1,0 +1,13 @@
+PASS: axiom report uses only permitted axioms: ['Classical.choice', 'Quot.sound', 'propext']
+PASS: axiom report uses only permitted axioms: ['Classical.choice', 'Quot.sound', 'propext']
+PASS: axiom report uses only permitted axioms: ['Classical.choice', 'Quot.sound', 'propext']
+PASS: axiom report uses only permitted axioms: ['Classical.choice', 'Quot.sound', 'propext']
+PASS: axiom report uses only permitted axioms: ['Classical.choice', 'Quot.sound', 'propext']
+PASS: axiom report uses only permitted axioms: ['Classical.choice', 'Quot.sound', 'propext']
+PASS: axiom report uses only permitted axioms: ['Classical.choice', 'Quot.sound', 'propext']
+PASS: timed Lean invocation exited with status 0
+PASS: resource log records peak RSS (13274120 kB)
+PASS: resource log records wall time (25:34.71)
+SHA256: 8f9012388f47ccc350bba5d3e520971b724db940229bb6aa169432c584c8f1fa  Collatz/Level15_MultiStepBarrierDynamics/CollatzBarrierDynamics.lean
+RESULT: all source, certificate-data, compile-log, and axiom-policy scans passed.
+Full scan: /workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/.ultramath/smy04kdb7/m5/results/source_scan.log (803 checks)

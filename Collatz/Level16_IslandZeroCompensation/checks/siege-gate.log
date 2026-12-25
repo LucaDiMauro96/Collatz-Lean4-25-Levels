@@ -1,0 +1,4 @@
+REFUTED #11. The argument was checked by: lean, model.
+  lean: PASS: refutazioni Lean dei 5 GrowthWitness e di 79->202 con soli assiomi standard
+  compute: PASS: tutti i 16 growth e i valori 79->202 ricalcolati da due algoritmi indipendenti
+  model: PASS: clean copy e prefisso verificati; REFUTED non nega i teoremi corretti o c_reg

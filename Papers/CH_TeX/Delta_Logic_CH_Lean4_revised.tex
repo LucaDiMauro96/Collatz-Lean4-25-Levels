@@ -1,0 +1,2069 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+\documentclass[11pt,a4paper]{article}
+
+% ---------------- Preprint preamble (matching Paper 2) ----------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper, margin=2.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,bookmarks=false]{hyperref}
+
+% ---------------- Packages for Lean markup and tables ----------------
+\usepackage{seqsplit}
+\setlength{\emergencystretch}{2.5em}
+
+% ---------------- Lean markup and mathematical macros ----------------
+\newcommand{\Lean}{\textsc{Lean}\,4}
+\newcommand{\lean}[1]{\ifmmode\texttt{#1}\else\texttt{\seqsplit{#1}}\fi}
+\newcommand{\leanfile}[1]{\textsf{\small\seqsplit{#1}}}
+\newcommand{\leanm}[1]{\texttt{#1}}
+\newcommand{\leanid}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\hasfreq}[2]{\mathop{\mathrm{freq}}(#1,#2)}
+
+% ---------------- Status labels (matching Paper 2) ----------------
+\newcommand{\statP}{\textsf{[P]}}
+\newcommand{\statC}{\textsf{[C]}}
+\newcommand{\statH}{\textsf{[H]}}
+
+% ---------------- Theorem environments (matching Paper 2) ----------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{axiom}[theorem]{Axiom}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Formalizing \(\Delta \)-Dynamical Set Theory and \(\Delta \)-Quantum Logic in Lean 4: From Classical Fragility to Chiral Selection of the Continuum Hypothesis}
+
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+
+\author{Luca Di Mauro\thanks{University of Catania, Catania, Italy. Research developed within the Open Math OS international research programme (SAIR Foundation). Lean 4 source code and verification artifacts available at \url{https://github.com/LucaDiMauro96/Delta-Logic-Lean4}.}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The undecidability of the Continuum Hypothesis (CH) in ZFC has led many to search for new axioms that might decide its truth value. We propose a different approach: rather than deciding CH statically, we read its undecidability as a dynamical phenomenon. We introduce \emph{Delta Logic}, a meta-theoretic framework in which the truth value of a sentence is determined by its asymptotic behaviour along \emph{coherent trajectories} (successions of ZFC models obtained by iterated forcing), equipped with an ergodic, mixing measure on Baire space and an ordinal-valued notion of $\Delta$-complexity.
+
+The framework and its main consequences are formalized in \Lean{} against \texttt{mathlib4}, with no \texttt{sorry} and with every assumption exposed as a class field or as an explicit hypothesis. We prove: (i) a dynamical trichotomy for arbitrary sentences (intermediate frequency, $\Delta$-true, $\Delta$-false) under an axiomatized Birkhoff hypothesis; (ii) that if CH admits a fragile threshold $\alpha$ with respect to canonical complexity, and $\alpha$ is strictly below the unbounded-growth threshold $\kappa$, then CH is $\Delta$-false for almost every trajectory (\lean{ch\_fragile\_ae}); (iii) that the parity sentence is a sentence of the framework, evaluated in an explicit multiverse on $\mathbb{N}$, whose Ces\`aro frequency is exactly $1/2$ (\lean{parity\_traj\_freq}); (iv) that the chiral reading of CH is governed by a \emph{parametrized} Hamiltonian $H(s) = (-\varepsilon s)\cdot\chi_{CL}$ with spectral projector $P_{\mathrm{CH}} = \frac{1}{2}(1 + \chi_{CL})$, whose ground projector is unique and whose ground-state trace satisfies $\operatorname{Tr}(\rho_{\mathrm{ground}}(s) P_{\mathrm{CH}}) = (1+s)/2$, so that the value $s = +1$ is characterized by unit trace (\lean{groundProj\_unique}, \lean{ground\_proj\_eq\_one\_iff}); (v) that vector AIR, together with the modelling hypothesis that the reversed operational order requires a pure cardinal-collapse step, forces $s=+1$ and hence unit trace (\lean{air\_imp\_ground\_ch}); (vi) an internal definition of CH over transitive models of $\mathrm{ZFSet}$, in which the external $\aleph_1$ is replaced by an internally defined $\omega_1^M$ and external cardinality by internal bijection, so that the predicate is invariant under external countability (\lean{CH\_internal}); and (vii) that the infinite-dimensional chirality operator $\hat\chi = (2i)^{-1}(W - W^{\dagger})$ is self-adjoint for \emph{every} pair of unitary operators on any complex Hilbert space (\lean{weyl\_chi\_selfAdjoint}). 
+
+Item (ii) is complemented by a concrete non-degenerate model in \S\ref{sec:method-bernoulli}: over the Bernoulli product measure on $\{0,1\}^{\mathbb{N}}$, the cardinal tower model satisfies the hypotheses of \lean{ch\_fragile\_ae} and proves \lean{tower\_ch\_fragile\_ae} with no class hypothesis left.
+
+Items (ii) and (iv)--(v) concern distinct regimes. They do not imply one another: the paper establishes a conditional implication inside the chiral regime and a conjunction between the two regimes, and it says so explicitly.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} Continuum Hypothesis, Lean 4, Multiverse Set Theory, Ergodic Theory, Non-Commutative Logic, Chirality
+
+
+\section{Introduction}
+\label{sec:intro}
+
+The discovery of the undecidability of the Continuum Hypothesis (CH) in ZFC, obtained through the work of G\"odel \cite{Godel1940} and Cohen \cite{Cohen1963,Cohen1964}, marked a watershed in the foundations of mathematics. Since then, a substantial part of set-theoretic research has been organized around a guiding question: if CH is undecidable in ZFC, is there a natural axiomatic principle that determines its truth value canonically?
+
+The \emph{set-theoretic multiverse} programme of Hamkins \cite{Hamkins2012} answers negatively: the class of ZFC models is not a partial order with a privileged ``intended'' model, but a multiverse in which every forcing extension is as legitimate as any other. From this perspective CH has no stable truth value; it \emph{depends} on the model in which it is evaluated. The price of this position is that the notion of ``truth'' loses its classical connotation: there is no longer a fact of the matter, only a fact-relative-to-a-model.
+
+The present work starts from a third position, which we call \emph{Delta Logic}: the truth of a sentence is neither a static fact of a single model nor a structureless model-relative fact, but an \emph{asymptotic phenomenon} along successions of generic extensions. Formally, a sentence $\varphi$ is $\Delta$-true along a trajectory $T$ if the Boolean truth value $v_T(\varphi, n) \in \{0,1\}$ has asymptotic frequency $1$ along $T$; it is $\Delta$-false if the frequency is $0$; it is \emph{indeterminate} if the limit is intermediate. This notion requires neither a privileged model nor a relativistic ontology: it requires a measure on the multiverse of trajectories and a notion of growing complexity along them.
+
+\subsection{Contributions}
+\label{sec:contributions}
+
+The paper presents the following contributions, each formalized in \Lean{} and checked against \texttt{mathlib4}. For each contribution we indicate, in brackets, the main \Lean{} identifier and the section in which it is discussed. Contributions 5, 6 and 7 are new relative to the earlier presentation of this framework: they replace, respectively, the single trace computation, the opaque treatment of CH, and the programme of an infinite-dimensional model.
+
+\begin{enumerate}
+
+\item \textbf{Foundational framework} (\S\ref{sec:framework}). We introduce a hierarchy of classes --- \lean{MetaMultiverse}, \lean{SymbolicMultiverse}, \lean{MetaMultiverseTrans}, \lean{SymbolicMultiverseTrans}, \lean{FaithfulSymbolicMultiverse} --- capturing respectively the existence of a model, the addition of reals, the transitivity of extensions, and the injectivity of the encoding map $s(T)$ into Baire space. Each extension of the hierarchy is \emph{non-breaking} with respect to the previous theorems. Without injectivity of $s(T)$ the notion of an almost-everywhere property on trajectories is vacuous; without transitivity the monotonicity of complexity along a trajectory is not derivable from the local principles (\lean{ext\_of\_le}, \lean{mono\_trajectory\_of\_ext}).
+
+\item \textbf{Dynamical trichotomy} (\S\ref{sec:tricotomy}). Under an axiomatized Birkhoff hypothesis (\lean{BirkhoffMultiverse}), for every sentence $\varphi$ and $\mu$-almost every trajectory $T$, the asymptotic behaviour of $\varphi$ along $T$ falls into one of three cases: intermediate frequency $\ell \notin \{0,1\}$; $\Delta$-true ($\ell = 1$); $\Delta$-false ($\ell = 0$) (\lean{exists\_attractor\_ae}). The Birkhoff hypothesis is not derived from ZFC: it is a class field, and \S\ref{sec:limits} discusses its scope and the fact that the class is inhabited (\lean{instBirkhoffNat}).
+
+\item \textbf{Asymptotic fragility of CH} (\S\ref{sec:ch-fragile}). Under the joint hypotheses that (i) CH is linked to the canonical complexity $C_{\mathrm{canon}}$ by a declared axiom (\lean{CHMultiverse}), (ii) there is a threshold $\alpha$ with $\mathrm{CH} \leftrightarrow C_{\mathrm{canon}} < \alpha$ (\lean{HasCHThreshold}), and (iii) $\alpha$ is strictly below the unbounded-growth threshold $\kappa$ of the ergodic framework (\lean{ForcingDirectionMultiverseV2}), CH is $\Delta$-false for $\mu$-almost every trajectory (\lean{ch\_fragile\_ae}). The theorem is conditional on (i)--(iii); none of the three is derivable in ZFC.
+
+\item \textbf{Non-vacuity: the parity sentence} (\S\ref{sec:parity}). The framework would be vacuous if every sentence with unbounded threshold nevertheless converged. The parity formula, which flips at every real-adding step (\lean{infinite\_flips\_of\_infinitely\_many\_reals}), is now a \emph{sentence of the framework}: it is evaluated in an explicit multiverse on the model type $\mathbb{N}$, whose generic-extension relation is $\le$, whose real-adding relation is $<$, and whose encoding is injective (\lean{FaithfulSymbolicMultiverse} on $\mathbb{N}$). Along the identity trajectory $T_n = n$ its Ces\`aro frequency is exactly $1/2$ (\lean{parity\_traj\_freq}); the value is computed, not postulated.
+
+\item \textbf{The chiral bridge, parametrized} (\S\ref{sec:chiral}). On $M_2(\mathbb{C})$ the orientation $s \in \{+1, -1\}$ of the two forcing operations is a parameter of the Hamiltonian $H(s) = (-\varepsilon s)\cdot\chi_{CL}$, where $\chi_{CL} = -\sigma_Y$ is the chirality operator. The spectral projector onto CH is $P_{\mathrm{CH}} = \frac{1}{2}(1 + \chi_{CL})$ and the ground projector of $H(s)$ is $\rho_{\mathrm{ground}}(s) = \tfrac12(\mathbf{1}+s\chi_{CL})$. We prove that the ground projector is \emph{unique} (\lean{groundProj\_unique}), that $\operatorname{Tr}(\rho_{\mathrm{ground}}(s)P_{\mathrm{CH}}) = (1+s)/2$, and hence that the trace equals $1$ if and only if $s = +1$ (\lean{ground\_proj\_eq\_one\_iff}). We further prove that vector AIR selects the orientation: if the reversed operational order requires a pure cardinal-collapse step (\lean{ReversedOrderForcesTypeB}), then $s=+1$ and the trace is $1$ (\lean{air\_imp\_ground\_ch}). This is a conditional implication, not a derivation of CH.
+
+\item \textbf{Internal CH over $\mathrm{ZFSet}$} (\S\ref{sec:limits-opaque}). For models presented as transitive sets of $\mathrm{ZFSet}$ we define an \emph{internal} notion of bijection (\lean{InternalBij}) whose witness is an element of the model, an internal $\omega_1^M$ (\lean{IsInternalOmega1}), and $\mathrm{CH}^{\mathrm{int}}$ as the existence of an internal bijection between $\mathcal{P}(\omega)^M$ and $\omega_1^M$ (\lean{CH\_internal}). No external cardinal occurs, so the predicate is invariant under relabelling of the carrier (\lean{ch\_internal\_congr}). We also record why the external formulation was defective: it is false on every countable model (\lean{not\_ch\_internal\_ext\_of\_countable}).
+
+\item \textbf{The infinite-dimensional Weyl system} (\S\ref{sec:limits-chiral}). For an arbitrary pair of unitary operators $U_C, U_L$ on a complex Hilbert space, with Weyl relation $U_CU_L = e^{i\theta}U_LU_C$, the operator $\hat\chi = (2i)^{-1}(W - W^{\dagger})$, where $W = U_CU_L$, is self-adjoint (\lean{weyl\_chi\_selfAdjoint}). No self-adjointness of $U_C, U_L$ is required, and the proof uses unitarity only. We also show that the commutator-based formula of the earlier presentation is a scalar multiple of $W$ (\lean{oldChi\_eq\_smul}), which is why that formula could not be used in this generality.
+
+\item \textbf{Mechanized verification, methodology, and a non-degenerate Bernoulli model} (\S\ref{sec:methodology}). All results above are verified in \Lean{} against \texttt{mathlib4} with no \texttt{sorry} and no undeclared axioms beyond those introduced as class fields. The artifact is a seven-module Lake package; \S\ref{sec:methodology} documents the class hierarchy, the design choices, the file organization and the reproducibility of the build, and \S\ref{sec:method-bernoulli} constructs a non-degenerate Bernoulli-shift model of \lean{ErgodicCHMultiverseV2} in which CH holds initially, fails past a threshold, and is proved $\Delta$-false almost everywhere (\lean{tower\_ch\_fragile\_ae}) without class hypotheses.
+
+\end{enumerate}
+
+\subsection{What this paper does \emph{not} claim}
+\label{sec:not-claim}
+
+We list explicitly what the paper does \emph{not} assert.
+
+\begin{itemize}
+\item We do not claim that CH has a static truth value. The main result (\S\ref{sec:ch-fragile}) shows that CH is $\Delta$-false along almost every trajectory, which is the opposite of a static fact.
+
+\item We do not claim that CH is derivable in ZFC: hypotheses (i)--(iii) of \S\ref{sec:ch-fragile} are not, and neither is the modelling premise of \S\ref{sec:chiral-air}.
+
+\item We do not claim that the chiral reading of \S\ref{sec:chiral} is a physical derivation of CH. It is an explicit finite-dimensional model exhibiting a possibility of coherence with fragility, not a necessity.
+
+\item We do not claim that the two regimes are connected by an unconditional logical arrow. There is a formal implication inside the chiral regime, from vector AIR to the unit trace, but it is conditional on \lean{ReversedOrderForcesTypeB} (\S\ref{sec:chiral-air}); between the two regimes the paper establishes a conjunction (\lean{fragile\_ae\_conj}), not an implication.
+
+\item We do not claim that the internal notion of \S\ref{sec:limits-opaque} is absolute. The existence of $\omega_1^M$ requires Hartogs' theorem inside $\mathrm{ZFSet}$ and is not derived; the transport of $\mathrm{CH}^{\mathrm{int}}$ along extensions is not established.
+
+\item We do not claim that the full Birkhoff hypothesis is realized by the non-degenerate Bernoulli model. The instance of \S\ref{sec:parity-ergodic} is a Dirac mass at a shift-fixed point; the Bernoulli-shift instance of \S\ref{sec:method-bernoulli} is non-degenerate and satisfies \lean{ErgodicCHMultiverseV2}, but the universal \lean{birkhoff} field is not discharged there (only the threshold fragment of \S\ref{sec:method-bernoulli} is proved).
+
+\item We do not claim that the framework is complete. \S\ref{sec:limits} lists the open points, in particular the Birkhoff axiom, the value of the threshold $\alpha$, the existence of $\omega_1^M$, the absence of a concrete Weyl pair, and the absence of a set-theoretic sentence of intermediate frequency.
+\end{itemize}
+
+\subsection{Organization}
+\label{sec:organization}
+
+The paper is organized as follows. \S\ref{sec:framework} introduces the foundational framework and the notions of complexity and trajectory. \S\ref{sec:tricotomy} presents the dynamical trichotomy. \S\ref{sec:ch-fragile} proves the asymptotic fragility of CH. \S\ref{sec:parity} establishes non-vacuity via the parity sentence and its frequency. \S\ref{sec:chiral} develops the parametrized chiral bridge. \S\ref{sec:methodology} documents the formalization. \S\ref{sec:limits} lists limitations, the internal treatment of CH and the infinite-dimensional Weyl system, and the status of every claim. \S\ref{sec:conclusions} concludes.
+\section{The foundational framework}
+\label{sec:framework}
+
+This section lays out the foundational notions on which
+\S\S\ref{sec:tricotomy}--\ref{sec:chiral} rest. Every definition and
+lemma is formalized in the \Lean{} package \leanfile{DeltaLog} (module
+\lean{DeltaLogicBase}) and checked against \texttt{mathlib4}. A reader who wishes to follow the technical
+arguments can use this section as a reference; a reader interested only
+in the main theorem can read \S\ref{sec:ch-fragile} directly, using the
+statements below as a glossary.
+
+\subsection{The multiverse}
+\label{sec:framework-multiverse}
+
+\begin{definition}[MetaMultiverse; \lean{MetaMultiverse}]
+\label{def:metamultiverse}
+A \emph{multiverse} on a type of models $M$ consists of a witness
+\lean{nonempty\_model} of $M \neq \emptyset$, a binary relation
+\lean{$\mathrm{IsGenericExtension} : M \to M \to \mathrm{Prop}$} (denoted $M \subseteq N$), and a reflexivity witness
+$\lean{ext\_refl} : \forall M,\ M \subseteq M$.
+\end{definition}
+
+Transitivity of $\subseteq$ is \emph{not} required at this stage: it is
+a theorem of forcing theory (product forcing), not a definitional
+property of the multiverse, and it is added as an extending class
+\lean{MetaMultiverseTrans} (\S\ref{sec:method-trans}) where needed.
+
+\begin{definition}[Symbolic multiverse; \lean{SymbolicMultiverse}]
+\label{def:symbolicmultiverse}
+A \emph{symbolic multiverse} extends a multiverse with a real-adding
+relation $\lean{AddsReal} : M \to M \to \mathrm{Prop}$ such that every
+real-adding extension is generic (\lean{addsReal\_imp\_ext}), an
+admissible space $\lean{AdmissibleSpace} : \mathrm{Set}\ \mathrm{BaireSpace}$
+that is closed and shift-invariant (\lean{isClosed\_admissible},
+\lean{shift\_invariant}), and an encoding
+$\lean{encode} : \mathrm{Trajectory}\ M \to \mathrm{BaireSpace}$ whose
+image lies in \lean{AdmissibleSpace} and that commutes with shift
+(\lean{encode\_mem}, \lean{encode\_shift}).
+\end{definition}
+
+Here $\mathrm{BaireSpace} := \mathbb{N} \to \mathbb{N}$, and the shift
+is $\sigma(s)(n) := s(n+1)$; the shift is continuous
+(\lean{continuous\_baireShift}).
+
+\begin{definition}[Faithful multiverse; \lean{FaithfulSymbolicMultiverse}]
+\label{def:faithful}
+A symbolic multiverse is \emph{faithful} if $\lean{encode}$ is
+injective (\lean{encode\_inj}).
+\end{definition}
+
+As discussed in \S\ref{sec:method-inj}, injectivity is a
+\emph{constraint of intent} making explicit the desideratum that the
+encoding identify trajectories, not merely classify them. The main
+theorem of \S\ref{sec:ch-fragile} is stated under weaker hypotheses
+(\lean{ErgodicCHMultiverseV2}, which does not extend
+\lean{FaithfulSymbolicMultiverse}); the injectivity hypothesis is
+available for future refinements (\S\ref{sec:limits}) but is not
+required by the results proved here.
+
+\subsection{Trajectories}
+\label{sec:framework-trajectories}
+
+\begin{definition}[Trajectory; \lean{Trajectory}]
+\label{def:trajectory}
+A \emph{trajectory} on a multiverse $M$ is a sequence
+$T : \mathbb{N} \to M$ such that $T_n \subseteq T_{n+1}$ for every $n$.
+We write $T_n$ for $T(n)$.
+\end{definition}
+
+Every trajectory has a shift $(T.\mathrm{shift})_n := T_{n+1}$, which is
+again a trajectory. The truth value of a sentence $\varphi$ at stage
+$n$ along $T$ is the indicator of $T_n \models \varphi$:
+\[
+  \lean{truthValue}\ \varphi\ T_n
+  \;=\;
+  \begin{cases} 1 & \text{if } T_n \models \varphi, \\ 0 & \text{otherwise.} \end{cases}
+\]
+
+\subsection{Transitivity and monotonicity}
+\label{sec:framework-trans}
+
+\begin{definition}[Transitive multiverse; \lean{MetaMultiverseTrans}]
+\label{def:transitive}
+A multiverse is \emph{transitive} if $\subseteq$ is transitive.
+\end{definition}
+
+\begin{lemma}[Reachability; \lean{ext\_of\_le}]
+\label{lem:ext-of-le}
+Under transitivity, for every trajectory $T$ and every $m \le n$,
+$T_m \subseteq T_n$.
+\end{lemma}
+
+\begin{proof}
+Induction on $n$: the base case is reflexivity, the inductive step
+composes transitivity with the step-validity of $T$.
+\end{proof}
+
+\begin{corollary}[Monotonicity along a trajectory; \lean{mono\_trajectory\_of\_ext}]
+\label{cor:mono-trajectory}
+Let $f : M \to \alpha$ be monotone with respect to $\subseteq$, into a
+preorder $\alpha$. Then for every trajectory $T$ and every $m \le n$,
+$f(T_m) \le f(T_n)$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:ext-of-le} and the monotonicity of $f$.
+\end{proof}
+
+The importance of Corollary~\ref{cor:mono-trajectory} is methodological:
+monotonicity along a trajectory is \emph{derived} from transitivity
+plus the local monotonicity of $f$, not assumed as a separate axiom.
+This is the structural content of the design choice discussed in
+\S\ref{sec:method-trans}.
+
+\subsection{$\Delta$-complexity}
+\label{sec:framework-complexity}
+
+\begin{definition}[Admissible complexity; \lean{AdmissibleComplexity}]
+\label{def:complexity}
+An \emph{admissible complexity} on a symbolic multiverse $M$ is a
+function $\lean{val} : M \to \mathrm{Ordinal}$ satisfying:
+\begin{enumerate}
+\item \emph{(mono)} $\lean{mono} : M \subseteq N \implies \lean{val}\ M \le \lean{val}\ N$;
+\item \emph{(strict\_of\_addsReal)} $\lean{strict\_of\_addsReal} : \lean{AddsReal}\ M\ N \implies \lean{val}\ M < \lean{val}\ N$;
+\item \emph{(inv\_of\_trivial)} $\lean{inv\_of\_trivial} : M \subseteq N \implies \neg\, \lean{AddsReal}\ M\ N \implies \lean{val}\ M = \lean{val}\ N$.
+\end{enumerate}
+\end{definition}
+
+The three axioms capture the intended reading: complexity grows along
+generic extensions, strictly grows when a real is added, and is
+invariant under trivial extensions. Their interaction is measured by two
+lemmas.
+
+\begin{lemma}[Irreversibility; \lean{irreversible}]
+\label{lem:irreversible}
+No generic extension strictly decreases the complexity:
+$M \subseteq N \implies \neg\,(\lean{val}\ N < \lean{val}\ M)$.
+\end{lemma}
+
+\begin{proof}
+Immediate from \lean{mono} and \lean{not\_lt\_of\_ge}.
+\end{proof}
+
+\begin{lemma}[Strict growth characterizes real-adding steps; \lean{strict\_iff\_addsReal}]
+\label{lem:strict-iff-addsReal}
+Under a generic extension $M \subseteq N$,
+$\lean{val}\ M < \lean{val}\ N \iff \lean{AddsReal}\ M\ N$.
+\end{lemma}
+
+\begin{proof}
+($\Leftarrow$) is \lean{strict\_of\_addsReal}.
+($\Rightarrow$) If $\neg\, \lean{AddsReal}\ M\ N$, then by
+\lean{inv\_of\_trivial} $\lean{val}\ M = \lean{val}\ N$, contradicting
+the strict inequality.
+\end{proof}
+
+This lemma is the precise sense in which $\Delta$-complexity
+\emph{measures} the addition of reals: along an extension, a strict
+increase is not just consistent with the addition of a real, it is
+\emph{equivalent} to it. This equivalence is used in
+\S\ref{sec:ch-fragile} to translate the hypothesis on CH (H2) into a
+statement about $\lean{Ccanon}$.
+
+\subsection{Vector complexity and orthogonality}
+\label{sec:framework-vector}
+
+\begin{definition}[Vector complexity; \lean{VectorComplexity}]
+\label{def:vector-complexity}
+A \emph{vector complexity} over a type of indices $I$ is a family of
+admissible complexities $\lean{comp} : I \to \lean{AdmissibleComplexity}\ M$.
+\end{definition}
+
+\begin{definition}[Independence; \lean{VectorComplexity.IsIndependent}]
+\label{def:independent}
+A vector complexity is \emph{independent} if for every index $i$, every
+model $M$, and every ordinal $\alpha$ above $\lean{comp}\ i\ M$, there
+exists an extension $N$ with $\lean{comp}\ i\ N \ge \alpha$ and
+$\lean{comp}\ j\ N = \lean{comp}\ j\ M$ for every $j \ne i$.
+\end{definition}
+
+\begin{definition}[Orthogonal extension; \lean{IsOrthogonalExtension}]
+\label{def:orthogonal}
+An extension $M \subseteq N$ is \emph{$i$-orthogonal} if no other
+component of the vector complexity increases from $M$ to $N$.
+\end{definition}
+
+\begin{proposition}[From independence to orthogonal extension]
+\label{prop:independent-orth}
+
+\lean{IsIndependent.has\_orthogonal\_extension}
+
+If a vector complexity is independent, then for every $i$, $M$ and
+$\alpha > \lean{comp}\ i\ M$, there exists an $i$-orthogonal extension
+$N$ with $\lean{comp}\ i\ N \ge \alpha$.
+\end{proposition}
+
+\begin{proof}
+Unfold Definition~\ref{def:independent}.
+\end{proof}
+
+Vector complexity is not used in the main theorem of
+\S\ref{sec:ch-fragile}; it appears in the chiral discussion of
+\S\ref{sec:chiral-motivation}, where the lexicographic order on the
+vector complexity is the structural content of the asymmetry between
+Cohen and L\'evy forcing.
+
+\subsection{$\Delta$-dependence and thresholds}
+\label{sec:framework-thresholds}
+
+\begin{definition}[$\Delta$-independence; \lean{DeltaIndependentOn}]
+\label{def:delta-independent}
+A sentence $\varphi$ is \emph{$\Delta$-independent} of a complexity $C$
+if $\varphi$ factors through $C$: there exists
+$f : \mathrm{Ordinal} \to \mathrm{Prop}$ with
+$\varphi(M) \iff f(C(M))$ for all $M$.
+\end{definition}
+
+\begin{definition}[$\Delta$-dependence; \lean{DeltaDependsOn}]
+\label{def:delta-depends}
+A sentence is \emph{$\Delta$-dependent} if it is not
+$\Delta$-independent: there exist $M, N$ with $C(M) = C(N)$ and
+$\varphi(M) \ne \varphi(N)$.
+\end{definition}
+
+\begin{definition}[Fragile threshold; \lean{HasThreshold}]
+\label{def:fragile}
+A sentence $\varphi$ has a \emph{fragile threshold} $\alpha$ with
+respect to a complexity $C$ if
+$\forall M,\ \varphi(M) \iff C(M) < \alpha$.
+\end{definition}
+
+\begin{definition}[Emergent threshold; \lean{HasThresholdAbove}]
+\label{def:emergent}
+A sentence $\varphi$ has an \emph{emergent threshold} $\alpha$ with
+respect to $C$ if
+$\forall M,\ \varphi(M) \iff \alpha \le C(M)$.
+\end{definition}
+
+\begin{lemma}[Threshold implies independence]
+\label{lem:threshold-independent}
+
+\lean{HasThreshold.deltaIndependentOn},
+
+\lean{HasThresholdAbove.deltaIndependentOn}
+Every sentence with a fragile or emergent threshold is $\Delta$-independent.
+\end{lemma}
+
+\begin{proof}
+Take $f(x) := x < \alpha$ (resp.\ $f(x) := \alpha \le x$).
+\end{proof}
+
+\subsection{Truth values, frequencies, $\Delta$-truth}
+\label{sec:framework-frequencies}
+
+For a trajectory $T$ and a sentence $\varphi$, define the partial sum
+and the Ces\`aro frequency:
+\[
+  \lean{partialSum}\ T\ \varphi\ N := \sum_{n < N} \lean{truthValue}\ \varphi\ T_n,
+\]
+\[
+  \lean{partialFrequency}\ T\ \varphi\ N := \frac{\lean{partialSum}\ T\ \varphi\ N}{N}.
+\]
+
+\begin{definition}[Asymptotic frequency; \lean{HasFrequency}]
+\label{def:frequency}
+The \emph{asymptotic frequency} of $\varphi$ along $T$ is $\ell$ if
+$\lean{partialFrequency}\ T\ \varphi\ N \to \ell$ as $N \to \infty$.
+\end{definition}
+
+\begin{definition}[$\Delta$-truth; \lean{HasAttractor}, \lean{DeltaTrue}, \lean{DeltaFalse}]
+\label{def:delta-truth}
+Along a trajectory $T$, the sentence $\varphi$ is:
+\begin{itemize}
+\item \emph{$\Delta$-true} ($\lean{DeltaTrue}$) if it has frequency $1$;
+\item \emph{$\Delta$-false} ($\lean{DeltaFalse}$) if it has frequency $0$;
+\item \emph{indeterminate} if its frequency lies strictly between $0$ and $1$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}[Eventual stability implies frequency; \lean{EventuallyStable.hasFrequency}]
+\label{lem:stable-implies-frequency}
+If $\lean{truthValue}\ \varphi\ T_n$ is eventually constant with value
+$c \in \{0,1\}$, then its Ces\`aro frequency is $c$.
+\end{lemma}
+
+\begin{proof}
+Direct computation: split the partial sum into an initial finite
+segment and a tail of length $N - N_0$, showing that the frequency
+equals $c + (S - N_0 c)/N$ for $N \ge N_0$, then apply
+\texttt{tendsto\_const\_nhds.div\_atTop}.
+\end{proof}
+
+\begin{corollary}[Eventual stability implies $\Delta$-truth or $\Delta$-falsity; \lean{EventuallyStable.deltaTrue}, \lean{EventuallyStable.deltaFalse}]
+\label{cor:stable-delta}
+If $\lean{EventuallyStable}\ T\ \varphi\ b$ for $b \in \{\mathrm{true},
+\mathrm{false}\}$, then $T$ is respectively $\Delta$-true or
+$\Delta$-false for $\varphi$.
+\end{corollary}
+
+\begin{remark}[The central question]
+\label{rem:central}
+The framework of this section is compatible with both possible answers
+to the central question of the paper: does \emph{every} sentence have a
+$\Delta$-value, or do some sentences oscillate? \S\ref{sec:tricotomy}
+shows that, under a Birkhoff hypothesis, every sentence has a
+$\Delta$-value. \S\ref{sec:parity} shows that, without that hypothesis,
+the framework admits sentences with no $\Delta$-value. The main theorem
+of \S\ref{sec:ch-fragile} applies to a specific sentence (CH) under
+specific hypotheses; it does not rely on the trichotomy, but is
+strengthened by it.
+\end{remark}
+
+\section{The dynamical trichotomy}
+\label{sec:tricotomy}
+
+\S\ref{sec:framework} defined the asymptotic frequency of a sentence
+along a trajectory, and the notions of $\Delta$-truth, $\Delta$-falsity
+and indeterminacy. This section establishes that, under a suitable
+ergodic hypothesis, \emph{every} sentence falls into exactly one of
+these three categories for almost every trajectory. The result is not
+used in the main theorem of \S\ref{sec:ch-fragile}; its role is to give
+the main theorem its conceptual frame.
+
+\subsection{The ergodic framework}
+\label{sec:tricotomy-ergodic}
+
+\begin{definition}[Ergodic multiverse; \lean{ErgodicMultiverse}]
+\label{def:ergodic-multiverse}
+An \emph{ergodic multiverse} extends a symbolic multiverse with a
+probability measure $\mu$ on Baire space, supported on the admissible
+space (\lean{$\mu$ AdmissibleSpace = 1}), shift-preserving
+(\lean{Measure.map baireShift $\mu$ = $\mu$}), ergodic, and mixing.
+\end{definition}
+
+The mixing condition is the standard one: for measurable sets $A, B$,
+$\mu(A \cap \sigma^{-n} B) \to \mu(A)\mu(B)$ as $n \to \infty$. This
+is the hypothesis used to lift pointwise Birkhoff statements to
+almost-everywhere statements along trajectories.
+
+\begin{definition}[Almost-everywhere trajectory property; \lean{AETrajectoryProp}]
+\label{def:ae-trajectory}
+A property $P$ of trajectories holds \emph{$\mu$-almost everywhere} if
+for $\mu$-almost every $s \in \mathrm{BaireSpace}$ and every trajectory
+$T$ with $\lean{encode}\ T = s$, $P(T)$ holds.
+\end{definition}
+
+The formulation quantifies over $s$ rather than over $T$ because the
+measure $\mu$ is on Baire space, not on the space of trajectories. This
+is the precise point where the encoding $\lean{encode}$ is used: a
+property of trajectories is lifted to a property of Baire sequences via
+the encoding. As discussed in \S\ref{sec:method-inj}, if
+$\lean{encode}$ is not injective, the almost-everywhere formulation is
+weaker than intended (properties can be vacuously satisfied on Baire
+sequences that are not in the image of $\lean{encode}$). We have chosen
+to state the results under the weaker ergodic hypothesis only, and to
+leave the stronger faithful hypothesis to future refinements
+(\S\ref{sec:limits}).
+
+\subsection{The Birkhoff hypothesis}
+\label{sec:tricotomy-birkhoff}
+
+\begin{definition}[Birkhoff multiverse; \lean{BirkhoffMultiverse}]
+\label{def:birkhoff-multiverse}
+A \emph{Birkhoff multiverse} extends an ergodic multiverse with the
+axiom that for every sentence $\varphi$ there exists
+$\ell \in \mathbb{R}$ such that, $\mu$-almost everywhere, the frequency
+of $\varphi$ along $T$ converges to $\ell$:
+\[
+  \lean{birkhoff} : \forall \varphi,\
+  \exists \ell,\
+  \lean{AETrajectoryProp}\
+  \bigl(\lambda T.\ T \hasfreq{\varphi}{\ell}\bigr).
+\]
+\end{definition}
+
+The Birkhoff hypothesis is a specialization of the pointwise ergodic
+theorem to the Boolean observable $\lean{truthValue}\ \varphi$. In an
+intended reading, it is a \emph{theorem} of ergodic theory, which could
+in principle be proved in \Lean{} from \texttt{mathlib4} results. We
+have chosen to axiomatize it, for two reasons discussed in
+\S\ref{sec:limits}: (a) modularity, since the full pointwise ergodic
+theorem is not needed for the results of this paper; (b) honesty, since
+we prefer not to sketch an incomplete proof. The results of this
+section are therefore \emph{conditional} on the Birkhoff hypothesis,
+and \S\ref{sec:limits} flags its replacement by a proof as a
+substantial open problem.
+
+\subsection{The trichotomy}
+\label{sec:tricotomy-main}
+
+\begin{theorem}[Dynamical trichotomy; \lean{exists\_attractor\_ae}]
+\label{thm:tricotomy}
+Let $M$ be a Birkhoff multiverse and $\varphi$ a sentence. Then, for
+$\mu$-almost every trajectory $T$, exactly one of the following holds:
+\begin{enumerate}
+\item $\varphi$ is indeterminate along $T$: its frequency is
+  $\ell \notin \{0,1\}$;
+\item $\varphi$ is $\Delta$-true along $T$;
+\item $\varphi$ is $\Delta$-false along $T$.
+\end{enumerate}
+More precisely, there exists a trichotomy at the level of
+\lean{AETrajectoryProp}:
+\begin{multline*}
+  \bigl(\exists \ell,\ \ell \ne 0 \wedge \ell \ne 1 \wedge
+  \lean{AETrajectoryProp}\ (T \mapsto T \hasfreq{\varphi}{\ell})\bigr) \\
+  {}\vee\;
+  \lean{AETrajectoryProp}\ (\lean{DeltaTrue}\ \varphi)
+  \;\vee\;
+  \lean{AETrajectoryProp}\ (\lean{DeltaFalse}\ \varphi).
+\end{multline*}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Apply the Birkhoff hypothesis to obtain $\ell$ with
+$\lean{AETrajectoryProp}\ (T \mapsto T \hasfreq{\varphi}{\ell})$. Case
+split on $\ell = 0$ and $\ell = 1$:
+\begin{itemize}
+\item If $\ell = 0$: rewrite using the definitional equivalence
+  \lean{hasFrequency\_zero\_iff\_deltaFalse} to obtain the third
+  disjunct.
+\item If $\ell = 1$: rewrite using
+  \lean{hasFrequency\_one\_iff\_deltaTrue} to obtain the second
+  disjunct.
+\item Otherwise: the first disjunct holds, with the given $\ell$.
+\end{itemize}
+The proof is a direct case analysis on the limit; the two equivalences
+are definitional (\texttt{Iff.rfl}).
+\end{proof}
+
+\begin{remark}[On the role of the trichotomy]
+\label{rem:tricotomy-role}
+The trichotomy is \emph{not} used in the proof of the main theorem
+\lean{ch\_fragile\_ae} (\S\ref{sec:ch-fragile}). Its role is
+conceptual: it shows that, under the ergodic hypothesis, \emph{every}
+sentence has a definite asymptotic status, either determinate ($\Delta$-true
+or $\Delta$-false) or indeterminate. The main theorem then identifies
+the specific status of CH (namely, $\Delta$-false) among the three
+possibilities. In other words, the trichotomy gives the main theorem its
+logical frame; the main theorem fills in the content.
+\end{remark}
+
+\begin{remark}[On the Birkhoff hypothesis, revisited]
+\label{rem:birkhoff-revisited}
+The Birkhoff hypothesis is not only a technical device: it is the
+precise hypothesis under which the trichotomy is non-vacuous. Without
+it, the framework admits sentences with no definite $\Delta$-value
+(\S\ref{sec:parity} exhibits one). The two results are complementary:
+the trichotomy says that, under ergodicity, indeterminacy is
+\emph{quantitatively negligible} in the sense that it has a definite
+frequentist limit; the parity countermodel says that, without
+ergodicity, indeterminacy can be \emph{pervasive} in the sense that the
+formula oscillates indefinitely. The paper does not choose between the
+two; it presents both, and uses the ergodic framework for the main
+theorem.
+\end{remark}
+
+\subsection{$\Delta$-truth, $\Delta$-falsity, and their incompatibility}
+\label{sec:tricotomy-incompatibility}
+
+The following lemma formalizes an elementary fact: a sentence cannot be
+both $\Delta$-true and $\Delta$-false along the same trajectory.
+
+\begin{lemma}[Incompatibility of $\Delta$-truth and $\Delta$-falsity; \lean{mutually\_exclusive\_stability}]
+\label{lem:incompatibility}
+For any trajectory $T$ and sentence $\varphi$, it is not the case that
+$T$ is both eventually stable at $\mathrm{true}$ for $\varphi$ and
+eventually stable at $\mathrm{false}$ for $\varphi$.
+\end{lemma}
+
+\begin{proof}
+If $T$ were eventually true from $N_1$ and eventually false from
+$N_2$, then at $k = \max(N_1, N_2)$ we would have both
+$\lean{truthValue}\ \varphi\ T_k = 1$ and
+$\lean{truthValue}\ \varphi\ T_k = 0$, contradiction.
+\end{proof}
+
+\begin{corollary}[Incompatibility at the $\Delta$ level]
+\label{cor:incompatibility-delta}
+Along any trajectory, a sentence cannot be both $\Delta$-true and
+$\Delta$-false.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:stable-delta} and
+Lemma~\ref{lem:incompatibility}, since each of the two $\Delta$-notions
+would imply eventual stability at the corresponding Boolean value.
+\end{proof}
+
+The corollary is elementary, but its role in the paper is not: it is
+used in \S\ref{sec:ch-fragile} (Corollary~\ref{cor:mutually-exclusive})
+to make precise that the fragility of CH excludes, along the same
+trajectory, a ``$\Delta$-true'' reading of CH.
+
+\section{Asymptotic fragility of the Continuum Hypothesis}
+\label{sec:ch-fragile}
+
+This section presents the main result of the paper. We begin with the
+three structural hypotheses it requires, discuss their scope, and
+conclude with the theorem \lean{ch\_fragile\_ae} and its
+corollaries.
+
+\subsection{The three structural hypotheses}
+\label{sec:ch-hypotheses}
+
+The main theorem requires three classes of hypotheses.
+
+\paragraph{(H1) Axiomatic link between CH and canonical complexity.}
+The first layer is the class \lean{CHMultiverse}, extending
+\lean{SymbolicMultiverse} with:
+\begin{itemize}
+\item an opaque sentence \lean{CH : Sentence Model}, representing the
+  Continuum Hypothesis as a predicate on models;
+\item a canonical complexity
+  \lean{Ccanon : AdmissibleComplexity Model}, representing externally the
+  Hartogs ordinal of $\mathcal{P}(\omega)$;
+\item a \emph{declared axiom}
+  \[
+    \lean{CH\_iff\_canon} : \forall M,\ \mathrm{CH}(M) \leftrightarrow
+    C_{\mathrm{canon}}(M) = \aleph_2.
+  \]
+\end{itemize}
+This axiom is not internally derivable: it expresses the external fact
+that the cardinality of the power set of $\omega$ is $\aleph_1$ if and
+only if the Hartogs ordinal of $\mathcal{P}(\omega)$ is $\aleph_2$. In
+the framework, which has no access to $\mathcal{P}(\omega)^M$, the axiom
+is the only bridge between the opaque predicate and ordinal complexity.
+\S\ref{sec:limits} discusses the scope of this choice.
+
+\paragraph{(H2) Fragile threshold of CH.}
+The second layer is the hypothesis
+\[
+  \lean{HasCHThreshold}\ \alpha :
+  \quad \forall M,\ \mathrm{CH}(M) \leftrightarrow C_{\mathrm{canon}}(M) < \alpha.
+\]
+This is a \emph{structural} hypothesis, not a trivial one. It does not
+follow from (H1): in (H1) CH is characterized as a pointwise equality to
+$\aleph_2$; in (H2) it is characterized as a strict inequality with
+respect to a threshold $\alpha$. The two are compatible only if
+$\alpha > \aleph_2$ and if no model has canonical complexity in
+$[\aleph_2, \alpha)$ \emph{other than the value} $\aleph_2$. In other
+words, (H2) requires the canonical complexity of models to be
+concentrated in two regions separated by the threshold $\alpha$, with
+$\aleph_2$ as the sole value in the lower region. This is a strong but
+non-contradictory property: it is satisfied, for example, if the class
+of models has canonical complexity in
+$\{\aleph_2\} \cup [\alpha, \infty)$.
+
+In the code, \lean{HasCHThreshold} is a \lean{def}, not a theorem: it is
+\emph{assumed} as a hypothesis of the main theorem. The observation in
+the source
+\begin{quote}\small
+\emph{``if $\alpha = \aleph_2$, then \lean{HasCHThreshold} $\aleph_2$
+is not equivalent to \lean{CH\_iff\_canon}, because
+$\mathrm{CH}(M) \leftrightarrow C_{\mathrm{canon}}(M) < \aleph_2$
+is stronger than $\mathrm{CH}(M) \leftrightarrow C_{\mathrm{canon}}(M) = \aleph_2$''}
+\end{quote}
+clarifies that the precise choice of $\alpha$ is a matter of future work
+(\S\ref{sec:limits}).
+
+\paragraph{(H3) Unbounded growth up to $\kappa$.}
+The third layer is the class \lean{ForcingDirectionMultiverseV2}, which
+extends both \lean{ErgodicMultiverse} and \lean{SymbolicMultiverseTrans}
+with an ordinal $\kappa$ and the axiom
+\[
+  \lean{unbounded\_ae\_upto} :
+  \quad \forall C,\
+  \forall^{\mathrm{a.e.}}\, T,\
+  \lean{BoundedUnboundedComplexity}\ C\ T\ \kappa,
+\]
+where
+\[
+  \lean{BoundedUnboundedComplexity}\ C\ T\ \kappa
+  \;:\equiv\;
+  \forall \alpha < \kappa,\ \exists n,\ \alpha \le C(T_n).
+\]
+In words: for $\mu$-almost every trajectory $T$, and for every
+admissible complexity $C$, the sequence $C(T_n)$ eventually exceeds
+every ordinal $\alpha < \kappa$. This is the \emph{unbounded growth}
+hypothesis, and it is the only one connecting the ordinal structure of
+the model to the ergodic measure.
+
+\subsection{The main theorem}
+\label{sec:ch-main}
+
+\begin{theorem}[Asymptotic fragility of CH; \lean{ch\_fragile\_ae}]
+\label{thm:ch-fragile}
+Let $\mathrm{Model}$ be a type with the structure of
+\lean{ErgodicCHMultiverseV2}, i.e.\ with the joint structure of
+\lean{ForcingDirectionMultiverseV2} and \lean{CHMultiverse}. Let $\alpha$
+and $\kappa$ be ordinals with $\alpha < \kappa$, and suppose (H2) holds,
+i.e.\ $\lean{HasCHThreshold}\ \alpha$. Then
+\[
+  \lean{AETrajectoryProp}\
+  \bigl(\lambda T.\ T \models \Delta\text{-}\mathrm{False}(\mathrm{CH})\bigr),
+\]
+that is: for $\mu$-almost every trajectory $T$, the sentence CH is
+$\Delta$-false along $T$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The proof consists of three steps, each corresponding to an intermediate
+lemma of module \lean{DeltaLogicBase}.
+
+\emph{Step 1 (from reached threshold to eventual falsity).}
+Let $T$ be a trajectory and suppose that for some $N$ we have
+$\alpha \le C_{\mathrm{canon}}(T_N)$. Then, by monotonicity of
+complexity along $T$ (\lean{mono\_trajectory\_of\_ext}, which uses the
+transitivity of extensions from \lean{SymbolicMultiverseTrans}), we get
+$\alpha \le C_{\mathrm{canon}}(T_n)$ for every $n \ge N$. By (H2), this
+implies $\neg \mathrm{CH}(T_n)$ for every $n \ge N$, hence
+$\lean{EventuallyStable}\ T\ \mathrm{CH}\ \mathrm{false}$. This is the
+lemma \lean{eventuallyFalse\_of\_threshold\_reached}.
+
+\emph{Step 2 (from unbounded growth to reached threshold).}
+If \lean{BoundedUnboundedComplexity} holds of $C_{\mathrm{canon}}$, $T$
+and $\kappa$, and $\alpha < \kappa$, then there exists $N$ with
+$\alpha \le C_{\mathrm{canon}}(T_N)$ (by definition of
+\lean{BoundedUnboundedComplexity} applied to $\alpha$). Combining with
+Step 1 gives $\lean{DeltaFalse}\ T\ \mathrm{CH}$. This is the lemma
+
+
+\lean{deltaFalse\_of\_boundedUnbounded}.
+
+\emph{Step 3 (lifting to almost everywhere).}
+By (H3), \lean{BoundedUnboundedComplexity} holds of $C_{\mathrm{canon}}$,
+$T$ and $\kappa$ for $\mu$-almost every $T$. Hence, by Step 2,
+$\lean{DeltaFalse}\ T\ \mathrm{CH}$ holds for $\mu$-almost every $T$.
+This concludes.
+\end{proof}
+
+\begin{remark}[On the structure of the hypotheses]
+The theorem is conditional on (H1)--(H3). Of these, (H1) is a declared
+axiom (the external bridge between CH and canonical complexity); (H2) is
+a structural hypothesis on the distribution of canonical complexity
+across models; (H3) is a hypothesis of unbounded growth along almost
+every trajectory. None of the three is derivable in ZFC, and the theorem
+is not to be read as an unconditional assertion about CH. Rather, it is
+to be read as: \emph{if} the framework satisfies (H1)--(H3),
+\emph{then} CH is asymptotically false. The plausibility of (H1)--(H3) is
+discussed in \S\ref{sec:limits}.
+\end{remark}
+
+\subsection{Corollaries}
+\label{sec:ch-corollaries}
+
+\begin{corollary}[CH is $\Delta$-false almost everywhere; \lean{ch\_deltaFalse\_ae}]
+\label{cor:ch-ae}
+Under the same hypotheses as Theorem~\ref{thm:ch-fragile},
+\[
+  \lean{AETrajectoryProp}\
+  \bigl(\lambda T.\ T \models \Delta\text{-}\mathrm{False}(\mathrm{CH})\bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+Immediate from Theorem~\ref{thm:ch-fragile}: \lean{ch\_deltaFalse\_ae} is
+a renaming of \lean{ch\_fragile\_ae}.
+\end{proof}
+
+\begin{corollary}[Incompatibility with eventual truth]
+\label{cor:mutually-exclusive}
+Let $T$ be a trajectory and $\varphi$ a sentence. Then it cannot be the
+case that $T$ satisfies both
+$\lean{EventuallyStable}\ T\ \varphi\ \mathrm{false}$ and
+$\lean{eventuallyTrueAlong}\ T\ \varphi$
+(\lean{mutually\_exclusive\_stability}).
+\end{corollary}
+
+\begin{proof}
+By definition, \lean{eventuallyTrueAlong} is
+$\lean{EventuallyStable}\ T\ \varphi\ \mathrm{true}$. If both held, there
+would exist $N_1, N_2$ with $v_T(\varphi, n) = 0$ for $n \ge N_1$ and
+$v_T(\varphi, n) = 1$ for $n \ge N_2$. Taking
+$k = \max(N_1, N_2)$ would give $0 = v_T(\varphi, k) = 1$, a
+contradiction.
+\end{proof}
+
+\begin{remark}[On the combination with \lean{exists\_attractor\_ae}]
+\label{rem:tricotomy-ch}
+If the framework is further enriched with the structure
+\lean{BirkhoffMultiverse}, then the trichotomy
+\lean{exists\_attractor\_ae} (\S\ref{sec:tricotomy}) applies to CH.
+Combined with Theorem~\ref{thm:ch-fragile}, it yields a coherent picture:
+for $\mu$-almost every $T$, CH has limit frequency $\ell$; by
+Theorem~\ref{thm:ch-fragile}, $\ell = 0$; by the trichotomy, the other two
+cases (intermediate frequency, $\Delta$-true) are excluded. In
+particular, the trichotomy is not necessary for
+Theorem~\ref{thm:ch-fragile}, but its presence strengthens the reading of
+the result: CH is not merely ``often false'', it is $\Delta$-false with
+limit frequency exactly $0$.
+\end{remark}
+
+\subsection{Why fragility is not the end of the story}
+\label{sec:ch-not-end}
+
+Theorem~\ref{thm:ch-fragile} might suggest that CH is ``simply false'' in
+the Delta Logic framework. That reading would be hasty, for three
+reasons.
+
+\emph{First}: fragility is \emph{asymptotic}, not pointwise. CH can hold
+in specific models (indeed, by (H2), it holds in every model with
+canonical complexity $< \alpha$): it is the limit frequency along generic
+trajectories that is $0$.
+
+\emph{Second}: fragility is \emph{relative to a measure}. The theorem
+asserts $\Delta$-falsity for $\mu$-almost every $T$, where $\mu$ is the
+ergodic measure of the \lean{ErgodicMultiverse} framework. Under
+different measures, the limit value can differ (\S\ref{sec:parity}
+discusses a concrete example).
+
+\emph{Third}: fragility \emph{does not exhaust} the possible readings of
+CH. \S\ref{sec:chiral} shows that, in an explicit finite-dimensional
+model, CH admits a stable reading (chiral ground state, unit trace,
+positive gap). The two results do not contradict each other: fragility
+concerns asymptotic behaviour along trajectories in the multiverse;
+stability concerns a specific model in a different regime. The paper
+argues for their joint coherence (\lean{fragile\_ae\_conj}); the only
+implication established in this direction is internal to the chiral regime
+(\S\ref{sec:chiral-air}) and is conditional.
+
+This distinction is, in our view, the conceptually most delicate point of
+the paper, and we return to it in \S\ref{sec:limits}.
+
+
+\section{Non-vacuity: the parity sentence and its frequency}
+\label{sec:parity}
+
+A framework that assigned a $\Delta$-value to every sentence would be uninteresting: it would be a complicated way of saying that every sentence has a limit. The framework of \S\ref{sec:ch-fragile} would be vulnerable to this objection if, under (H1)--(H3), every sentence with a threshold behaved like CH. This section shows that it does not. The parity sentence is exhibited as a sentence of the framework, evaluated in an explicit multiverse, and its Ces\`aro frequency is computed exactly.
+
+\subsection{The multiverse on $\mathbb{N}$ and the parity sentence}
+\label{sec:parity-sentence}
+
+\begin{definition}[The $\mathbb{N}$-multiverse; \lean{DeltaLogic.ParityBridge}]
+\label{def:NatModel}
+On the model type $\mathbb{N}$, read as the number of reals added so far, define
+\[
+  M \sqsubseteq N \;:\Longleftrightarrow\; M \le N,
+  \qquad
+  \lean{AddsReal}\ M\ N \;:\Longleftrightarrow\; M < N .
+\]
+Let the admissible space be all of $\Sigma^{\omega} = \mathbb{N}^{\mathbb{N}}$, and let the encoding be the model map itself, $\lean{encode}(T)(n) := T_n$. Then every real-adding extension is generic, the admissible space is closed and shift-invariant, and $\lean{encode}$ commutes with the shift. Moreover $\lean{encode}$ is injective (\lean{encode\_nat\_inj}); the bundled instance therefore inhabits \lean{FaithfulSymbolicMultiverse} $\mathbb{N}$.
+\end{definition}
+
+\begin{definition}[Identity trajectory; \lean{identityTraj}]
+\label{def:identityTraj}
+The trajectory $T : \mathbb{N} \to \mathbb{N}$ is given by $T_n := n$; step validity is $n \le n+1$. Thus exactly one real is added at each stage.
+\end{definition}
+
+\begin{definition}[Parity sentence; \lean{paritySentence}]
+\label{def:paritySentence}
+$\lean{paritySentence} : \lean{Sentence}\ \mathbb{N}$ is defined by $\lean{paritySentence}(n) :\Longleftrightarrow \mathrm{Odd}(n)$: the sentence holds at the model $n$ when the number of reals added so far is odd.
+\end{definition}
+
+The Boolean counter of the earlier presentation is retained, but it is now connected to the sentence rather than standing in for it. For $r : \lean{RealStepSeq} = \mathbb{N} \to \mathrm{Bool}$ and $n : \mathbb{N}$, put
+\[
+  \lean{realCount}\ r\ n \;:=\; \bigl|\{\,k < n \mid r(k) = \mathrm{true}\,\}\bigr|,
+\]
+\[
+  \lean{parityFormula}\ r\ n \;:=\; \mathrm{decide}\bigl(\mathrm{Odd}(\lean{realCount}\ r\ n)\bigr).
+\]
+
+\begin{lemma}[Bridge; \lean{parityFormula\_true\_iff}]
+\label{lem:parityFormula-bridge}
+For every $r : \lean{RealStepSeq}$ and every $n$,
+\[
+  \lean{parityFormula}\ r\ n = \mathrm{true} \;\Longleftrightarrow\; \lean{paritySentence}\bigl(\lean{realCount}\ r\ n\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Unfolding both sides, $\lean{parityFormula}\ r\ n = \mathrm{decide}(\mathrm{Odd}(\lean{realCount}\ r\ n))$ and $\mathrm{decide}(P) = \mathrm{true} \iff P$.
+\end{proof}
+
+Two step-by-step lemmas, by direct computation on \texttt{Finset.range}, describe the dynamics of the counter.
+
+\begin{lemma}[\lean{realCount\_succ\_of\_false}, \lean{realCount\_succ\_of\_true}]
+\label{lem:realCount}
+For all $r : \lean{RealStepSeq}$ and $n : \mathbb{N}$:
+\begin{align*}
+  r(n) = \mathrm{false} &\implies \lean{realCount}\ r\ (n+1) = \lean{realCount}\ r\ n, \\
+  r(n) = \mathrm{true}  &\implies \lean{realCount}\ r\ (n+1) = \lean{realCount}\ r\ n + 1.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Both follow from \texttt{Finset.range\_add\_one} and \texttt{Finset.filter\_insert}, together with $n \notin \mathrm{Finset.range}\ n$.
+\end{proof}
+
+\begin{lemma}[\lean{parityFormula\_succ\_of\_false}, \lean{parityFormula\_succ\_of\_true}]
+\label{lem:parityFormula}
+For all $r : \lean{RealStepSeq}$ and $n : \mathbb{N}$:
+\begin{align*}
+  r(n) = \mathrm{false} &\implies \lean{parityFormula}\ r\ (n+1) = \lean{parityFormula}\ r\ n, \\
+  r(n) = \mathrm{true}  &\implies \lean{parityFormula}\ r\ (n+1) = \neg\,\lean{parityFormula}\ r\ n.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Immediate from Lemma~\ref{lem:realCount}, since adding one toggles the parity.
+\end{proof}
+
+\subsection{The Ces\`aro frequency of the parity sentence is $1/2$}
+\label{sec:parity-frequency}
+
+Write $c(N) := \bigl|\{k < N : \mathrm{Odd}(k)\}\bigr|$ (\lean{countOdd}).
+
+\begin{lemma}[Odd count; \lean{countOdd\_eq}]
+\label{lem:countOdd}
+For every $N$, $\;c(N) = N/2$.
+\end{lemma}
+
+\begin{proof}
+The identity $\lfloor (n+1)/2 \rfloor - \lfloor n/2 \rfloor = 1$ for $n$ odd and $0$ for $n$ even (\lean{div\_two\_succ\_sub}) makes the indicator of ``$n$ is odd'' telescopic. Hence
+\[
+  \sum_{n<N} \mathbf{1}_{\mathrm{Odd}}(n)
+  = \sum_{n<N}\Bigl(\bigl\lfloor \tfrac{n+1}{2}\bigr\rfloor - \bigl\lfloor \tfrac{n}{2}\bigr\rfloor\Bigr)
+  = \bigl\lfloor \tfrac{N}{2}\bigr\rfloor
+\]
+by \texttt{Finset.sum\_range\_sub}. Casting to $\mathbb{R}$ and comparing with $c(N)$ (\lean{countOdd\_cast}) gives the claim.
+\end{proof}
+
+\begin{lemma}[Partial sums; \lean{partialSum\_identity}, \lean{partialFrequency\_identity}]
+\label{lem:partial-identity}
+Along the identity trajectory $T$,
+\[
+  \lean{partialSum}\ T\ \lean{paritySentence}\ N = c(N),
+\]
+\[
+  \lean{partialFrequency}\ T\ \lean{paritySentence}\ N = \frac{\lfloor N/2\rfloor}{N}
+\]
+for every $N$.
+\end{lemma}
+
+\begin{proof}
+The $n$-th term of the partial sum is $\lean{truthValue}\ \lean{paritySentence}\ T_n = \mathbf{1}_{\mathrm{Odd}}(n)$; then apply Lemma~\ref{lem:countOdd} and the definition of Ces\`aro frequency.
+\end{proof}
+
+\begin{theorem}[Frequency $1/2$; \lean{parity\_traj\_freq}]
+\label{thm:parity-freq}
+Along the identity trajectory,
+\[
+  \lean{HasFrequency}\ \lean{identityTraj}\ \lean{paritySentence}\ \tfrac12,
+\]
+that is, $\lean{partialFrequency}\ T\ \lean{paritySentence}\ N \to \tfrac12$ as $N \to \infty$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:partial-identity} the sequence is $\lfloor N/2\rfloor/N$. From $2\lfloor N/2\rfloor \le N \le 2\lfloor N/2\rfloor + 1$ we obtain
+\[
+  \tfrac12 - \tfrac1N \;\le\; \frac{\lfloor N/2\rfloor}{N} \;\le\; \tfrac12 \qquad (N \ge 1),
+\]
+and both bounds tend to $\tfrac12$; the squeeze theorem for filters (\lean{tendsto\_of\_tendsto\_of\_tendsto\_of\_le\_of\_le'}) yields the limit (\lean{tendsto\_div\_two}).
+\end{proof}
+
+\begin{remark}[Frequency versus oscillation]
+\label{rem:freq-vs-osc}
+Theorem~\ref{thm:parity-freq} is strictly stronger than the infinite-flip statement of Theorem~\ref{thm:parity-flips}: the latter says that the parity sentence never stabilizes, the former computes its asymptotic frequency. The two are compatible: at every odd stage the value flips, and the proportion of stages at which the sentence holds converges to $1/2$. ``No definite $\Delta$-value'' therefore means that the limit is neither $0$ nor $1$, not that the limit fails to exist.
+\end{remark}
+
+\subsection{Infinite flips}
+\label{sec:parity-flips}
+
+\begin{theorem}[Infinite flips; \lean{infinite\_flips\_of\_infinitely\_many\_reals}]
+\label{thm:parity-flips}
+Let $r : \lean{RealStepSeq}$ with $\forall N,\ \exists m \ge N,\ r(m) = \mathrm{true}$. Then for every $N$ there exists $m \ge N$ such that
+\[
+  \lean{parityFormula}\ r\ (m+1) = \neg\,\lean{parityFormula}\ r\ m .
+\]
+\end{theorem}
+
+\begin{proof}
+Apply the hypothesis to $N$ to obtain $m \ge N$ with $r(m) = \mathrm{true}$, then Lemma~\ref{lem:parityFormula}.
+\end{proof}
+
+\begin{corollary}[No eventual stabilization]
+\label{cor:no-delta-value}
+Under the hypotheses of Theorem~\ref{thm:parity-flips} the parity formula is not eventually stable, hence not $\Delta$-true and not $\Delta$-false.
+\end{corollary}
+
+\begin{proof}
+If the formula were eventually stable its value would be constant from some $N$ onward; Theorem~\ref{thm:parity-flips} produces a flip at some $m \ge N$.
+\end{proof}
+
+\begin{remark}[A concrete witness: the alternating sequence]
+\label{rem:alternating}
+The hypothesis of Theorem~\ref{thm:parity-flips} is non-vacuous. The sequence $\lean{alternatingSeq}\ k := \mathrm{decide}(k \bmod 2 = 0)$ has $r(m) = \mathrm{true}$ for every even $m$, and \lean{alternatingSeq\_inf\_true} records that $\forall N,\ \exists m \ge N,\ \lean{alternatingSeq}\ (2m) = \mathrm{true}$.
+\end{remark}
+
+\subsection{A taxonomy of countermodels}
+\label{sec:parity-taxonomy}
+
+The parity sentence is one of four qualitative behaviours the framework can represent. Table~\ref{tab:countermodels} summarizes them.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.195\textwidth}>{\raggedright\arraybackslash}p{0.245\textwidth}@{}}
+\toprule
+\textbf{Model} & \textbf{Finite threshold} & \textbf{Limit under $\mu_1$} & \textbf{Limit under $\mu_2$} \\
+\midrule
+A (\leanid{modelA\_\allowbreak FiniteThreshold}) & yes & $0$ & $0$ \\
+B (\leanid{modelB\_\allowbreak ParityOscillator}) & no & $1/2$ & $1/2$ \\
+C (\leanid{modelC\_\allowbreak MeasureSensitive} $p\,q$) & no & $p$ & $q$ \ ($p \neq q$) \\
+D (\leanid{modelD\_\allowbreak CH\_\allowbreak ComplexitySplit}) & no & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\caption{Four countermodels in the \Lean{} namespace \leanid{Step4\_\allowbreak CountermodelsRoadmap}. Model A represents a sentence with a finite threshold and a measure-invariant limit; Model B the parity oscillator of \S\ref{sec:parity-flips}; Model C a measure-sensitive limit; Model D the CH case of \S\ref{sec:ch-fragile} (Hartogs threshold finite, $C^*$ threshold infinite), which agrees with Model A on the value of the limit but differs on whether the threshold is finite.}
+\label{tab:countermodels}
+\end{table}
+
+Each model is a structure \lean{CountermodelWitness} recording a label, a Boolean \texttt{finiteThreshold}, and two rational limits \texttt{limitUnderMu1}, \texttt{limitUnderMu2} under two distinguished exploratory measures. The associated coherence lemmas are \lean{modelA\_agrees} (the two limits of Model A coincide), \lean{modelC\_separates\_measures} (for $p \neq q$ the limits of Model C are distinct) and \lean{modelA\_vs\_modelD\_threshold\_split} (Models A and D share the limit $0$ but differ in \texttt{finiteThreshold}).
+
+\subsection{An ergodic and Birkhoff instance}
+\label{sec:parity-ergodic}
+
+\begin{theorem}[Instances; \lean{instErgodicNat}, \lean{instBirkhoffNat}]
+\label{thm:ergodic-instance}
+Let $s_0 \in \Sigma^{\omega}$ be the constant zero sequence and $\mu := \delta_{s_0}$. Then $\mu$ is a probability measure on $\Sigma^{\omega}$ with $\mu(\Sigma^{\omega}) = 1$, it is shift-invariant, ergodic and mixing, so the data determine an \lean{ErgodicMultiverse} $\mathbb{N}$; it extends to a \lean{BirkhoffMultiverse} $\mathbb{N}$.
+\end{theorem}
+
+\begin{proof}
+Shift-invariance is $\sigma(s_0) = s_0$. Ergodicity is immediate because a Dirac measure takes only the values $0$ and $1$. For mixing, $\sigma^{n}(s_0) = s_0$ for every $n$, hence $\mu(A \cap \sigma^{-n}B) = \mu(A \cap B) = \mu(A)\mu(B)$ for every $n$: the limit is an identity. The Birkhoff field is discharged by observing that along the only trajectory encoded by $s_0$ the truth value of any sentence is constant, so its frequency exists (\lean{hasFrequency\_of\_const}).
+\end{proof}
+
+\begin{remark}[Scope of the instance]
+\label{rem:ergodic-caveat}
+The instance is a consistency witness: it shows that the ergodic and Birkhoff layers are inhabited and that the almost-everywhere statements of \S\ref{sec:tricotomy} are not vacuous. It is not a Bernoulli shift: because $\mu$ is a Dirac mass at a fixed point, almost-everywhere statements reduce to statements about the single trajectory $T \equiv 0$; the reduction is the content of \lean{aeTrajectoryProp\_iff}. A non-degenerate Bernoulli-shift instance, with a genuine product measure on $\{0,1\}^{\mathbb{N}}$, is constructed separately in \S\ref{sec:method-bernoulli} (\leanfile{DLNonTrivialModel}); the Dirac instance of this section is retained as the Birkhoff-inhabited example.
+\end{remark}
+
+\subsection{What this section shows and what it does not}
+\label{sec:parity-what}
+
+What \S\ref{sec:parity} shows:
+\begin{enumerate}
+\item \emph{The framework is non-vacuous.} The parity sentence is a sentence of the framework, evaluated in an explicit multiverse, and it has Ces\`aro frequency exactly $1/2$ along the identity trajectory (Theorem~\ref{thm:parity-freq}); it is therefore neither $\Delta$-true nor $\Delta$-false.
+\item \emph{A frequency is computed, not postulated.} The value $1/2$ is a theorem about the framework.
+\item \emph{The ergodic layer is inhabited.} Theorem~\ref{thm:ergodic-instance} provides a Birkhoff multiverse, so the trichotomy of \S\ref{sec:tricotomy} has a model.
+\item \emph{The framework distinguishes measures and thresholds.} Model~C separates two exploratory measures; Models A and D share the limit but differ in threshold finiteness. Limit values and threshold finiteness are logically independent.
+\end{enumerate}
+
+What \S\ref{sec:parity} does not show:
+\begin{itemize}
+\item The parity sentence is \emph{not} CH: it lives on the model $\mathbb{N}$, not on a model of ZFC. It witnesses indeterminacy, not the status of CH.
+\item The ergodic instance of this section is degenerate as a measure (Remark~\ref{rem:ergodic-caveat}); the non-degenerate Bernoulli-shift instance is given in \S\ref{sec:method-bernoulli}.
+\item No set-theoretic sentence with intermediate frequency is exhibited (\S\ref{sec:limits-parity}).
+\end{itemize}
+
+\section{A chiral reading of CH: orientation, projector and ground state}
+\label{sec:chiral}
+
+This section presents a finite-dimensional model in which CH admits a \emph{stable} reading, in contrast with the fragile reading of \S\ref{sec:ch-fragile}. The treatment is more structured than a single trace computation: the orientation of the two forcing operations is a \emph{parameter} $s \in \{+1, -1\}$ of a Hamiltonian $H(s)$; CH is the spectral projector $P_{\mathrm{CH}}$; the ground state of $H(s)$ is the projector $\rho_{\mathrm{ground}}(s)$; the ground projector is proved unique; and the value of the orientation is characterized by the trace against $P_{\mathrm{CH}}$.
+
+\paragraph{What the model is.} A $2 \times 2$ model over $M_2(\mathbb{C})$ in which the orientation of the two forcing operations is encoded by the sign $s$ and CH by the chirality operator $\chi_{CL} = -\sigma_Y$. Within this model every statement below is a theorem of linear algebra.
+
+\paragraph{What the model is not.} It is not a derivation of CH from ZFC, nor from physics. The identifications $U_C = \sigma_X$, $U_L = \sigma_Z$ and $\mathrm{CH} = \chi_{CL}$ are modelling choices. The model shows that the fragile and the stable readings are jointly coherent (\S\ref{sec:chiral-coexistence}); it does not derive one from the other.
+
+\subsection{Motivation: two forcing operations and their non-commutation}
+\label{sec:chiral-motivation}
+
+The multiverse of \S\ref{sec:framework} is generated by two operations: adding reals (Cohen forcing), denoted $U_C$, which increases the size of $\mathcal{P}(\omega)$ without collapsing cardinals; and collapsing cardinals (L\'evy collapse), denoted $U_L$, which reduces the size of a cardinal without adding reals in a controlled way.
+
+An independent line of results establishes that the lexicographic order of vector complexity forbids applying $U_L$ before $U_C$. This is the content of \lean{typeB\_impossible\_under\_air} and of its bridge \lean{DeltaLogic.typeB\_impossible\_of\_irrev}: a step of \emph{type B} is one with $\lean{IsTypeBStep}\ V\ M\ M_B$, i.e.\ $V.c_A(M_B) = V.c_A(M)$ and $V.c_B(M_B) < V.c_B(M)$; it strictly decreases the second component while keeping the first fixed, contradicting the lexicographic no-decrease axiom of \lean{VectorAIR}.
+
+The algebraic question is then whether the asymmetry between the operations admits a $2 \times 2$ model in which the orientation is a parameter and the value of CH is read spectrally. The Pauli pair $(U_C, U_L) = (\sigma_X, \sigma_Z)$ is the minimal algebraic encoding: it anticommutes, and the sign of the anticommutation is the orientation of \S\ref{sec:chiral-hamiltonian}.
+
+\begin{remark}[Higher-dimensional extensions ($3 \times 3$, $4 \times 4$, and $n \times n$)]
+\label{rem:higher-dim}
+The $2 \times 2$ construction over $M_2(\mathbb{C})$ analyzed in this section represents the minimal irreducible active sector of the chiral algebra. The extension of the normalized commutator $\chi_{\mathrm{CL},n}$ and effective Hamiltonian $H_{Q,n}(\varepsilon,\delta)$ to dimensions $n = 3$, $n = 4$, and arbitrary finite dimension $n \in \mathbb{N}$---where $\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n}$ for $n > 1$ and the orthogonal complement $P_{\mathrm{comp},n}$ decouples from the active $2 \times 2$ subspace---is already formalized in the companion module \texttt{ImproveModel} (\texttt{chiCLN}, \texttt{chiN\_sq\_eq\_active\_projector}) and will be developed in detail in a dedicated paper of this series on finite- and infinite-dimensional $\Delta$-Quantum Logic.
+\end{remark}
+
+\subsection{The chiral operator}
+\label{sec:chiral-operator}
+
+On $M_2(\mathbb{C})$ let
+\[
+  \sigma_X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad
+  \sigma_Y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad
+  \sigma_Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+
+\begin{lemma}[Anticommutation; \lean{sigmaX\_mul\_sigmaZ\_eq\_neg}]
+\label{lem:anticomm}
+$\sigma_X \sigma_Z = -\,\sigma_Z \sigma_X$.
+\end{lemma}
+
+\begin{proof}
+Direct computation on matrix entries (\texttt{ext}, \texttt{fin\_cases}, \texttt{simp}).
+\end{proof}
+
+Define the \emph{chiral operator} as the normalized commutator
+\[
+  \lean{chiCL} \;:=\; \frac{1}{2i}\bigl(U_C U_L - U_L U_C\bigr) \;=\; \frac{1}{2i}\bigl(\sigma_X \sigma_Z - \sigma_Z \sigma_X\bigr),
+\]
+and its reverse-order counterpart $\lean{chiLC} := -\lean{chiCL}$.
+
+\begin{lemma}[Explicit form; \lean{chiCL\_eq\_neg\_sigmaY}]
+\label{lem:chiCL}
+$\lean{chiCL} = -\,\sigma_Y$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:anticomm} the commutator equals $2\sigma_X\sigma_Z$; the scalar identity $\frac{1}{2i}\cdot 2 = -i$ (\lean{two\_I\_inv}, \lean{one\_div\_two\_I\_mul\_two}, \lean{one\_div\_two\_I\_mul\_neg\_two}) gives $\lean{chiCL} = -i\sigma_X\sigma_Z = -\sigma_Y$, verified entrywise.
+\end{proof}
+
+\begin{lemma}[Properties of $\chi_{CL}$; \lean{chiCL\_isHermitian}, \lean{chiCL\_sq}, \lean{chiLC\_eq\_neg\_chiCL}]
+\label{lem:chi-props}
+With $\chi := \lean{chiCL}$:
+\[
+  \chi^{\dagger} = \chi, \qquad \chi^{2} = 1, \qquad \lean{chiLC} = -\chi .
+\]
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:chiCL} reduces all three to $\sigma_Y^{\dagger} = \sigma_Y$ and $\sigma_Y^{2} = 1$; the third is the definition of \lean{chiLC}.
+\end{proof}
+
+\begin{remark}[No uniqueness claim]
+\label{rem:no-uniqueness}
+We do not claim that $\chi$ is the unique operator anticommuting with $\sigma_X, \sigma_Y, \sigma_Z$. The lemma \lean{entries\_of\_anticomm\_pauli} establishes a conditional fact: if $Q : M_2(\mathbb{C})$ anticommutes with $\sigma_Y$ and $\sigma_Z$ and has anti-diagonal form $Q_{10} = -Q_{01}$, then $Q$ has zero diagonal entries. The anti-diagonal form is a hypothesis, not a consequence of the anticommutation relations. The choice $\mathrm{CH} = \chi$ is a modelling choice (Remark~\ref{rem:ground-trace-name}).
+\end{remark}
+
+\subsection{The oriented Hamiltonian and the spectral projector onto CH}
+\label{sec:chiral-hamiltonian}
+
+\begin{definition}[Orientation; \lean{Step5\_ChiralBridge.IsOrientation}]
+\label{def:orientation}
+\lean{IsOrientation} holds of $s$ if and only if $s = 1 \vee s = -1$. The value $s = +1$ is the order ``Cohen before L\'evy''; $s = -1$ is the reversed order.
+\end{definition}
+
+\begin{definition}[Hamiltonian, projector, ground state; \lean{H}, \lean{P\_CH}, \lean{rhoGround}]
+\label{def:H-P-rho}
+For $\varepsilon, s \in \mathbb{R}$ put
+\[
+  H(\varepsilon, s) := (-\varepsilon s)\cdot\chi_{CL},
+  \qquad
+  P_{\mathrm{CH}} := \tfrac12\bigl(\mathbf{1} + \chi_{CL}\bigr),
+  \qquad
+  \rho_{\mathrm{ground}}(s) := \tfrac12\bigl(\mathbf{1} + s\,\chi_{CL}\bigr).
+\]
+$P_{\mathrm{CH}}$ is the orthogonal projector onto the $+1$-eigenspace of $\chi_{CL}$; for $s = \pm 1$, $\rho_{\mathrm{ground}}(s)$ is the orthogonal projector onto the $s$-eigenspace of $\chi_{CL}$.
+\end{definition}
+
+\begin{lemma}[Spectral decomposition; \lean{H\_spectral\_decomp}]
+\label{lem:spectral-decomp}
+For $\lean{IsOrientation}\ s$ and all $\varepsilon$,
+\[
+  H(\varepsilon, s) \;=\; (-\varepsilon)\cdot\rho_{\mathrm{ground}}(s) \;+\; \varepsilon\cdot\bigl(\mathbf{1} - \rho_{\mathrm{ground}}(s)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $s^{2} = 1$, $\chi_{CL}\,\rho_{\mathrm{ground}}(s) = s\,\rho_{\mathrm{ground}}(s)$ and $\rho_{\mathrm{ground}}(s)$ is a projector; both sides agree entrywise.
+\end{proof}
+
+\begin{lemma}[Eigen-equation; \lean{H\_mul\_rhoGround}]
+\label{lem:eigen}
+For $\lean{IsOrientation}\ s$, we have
+\[
+  H(\varepsilon, s)\,\rho_{\mathrm{ground}}(s) = (-\varepsilon)\cdot\rho_{\mathrm{ground}}(s).
+\]
+\end{lemma}
+
+\begin{lemma}[Distinct energies; \lean{ground\_energy\_lt}]
+\label{lem:energies}
+For $\varepsilon > 0$ the eigenvalues $-\varepsilon$ and $\varepsilon$ of $H(\varepsilon, s)$ are distinct.
+\end{lemma}
+
+\begin{proof}
+If $-\varepsilon = \varepsilon$ in $\mathbb{C}$ then $-\varepsilon = \varepsilon$ in $\mathbb{R}$, hence $\varepsilon = 0$, contrary to $\varepsilon > 0$.
+\end{proof}
+
+Lemmas~\ref{lem:spectral-decomp}--\ref{lem:energies} state that $H(\varepsilon,s)$ has spectrum $\{-\varepsilon, +\varepsilon\}$ and that $\rho_{\mathrm{ground}}(s)$ is the projector onto the \emph{lower} eigenvalue. This is the formal content of the word ``ground''. The next definition isolates the property that characterizes the ground projector, so that uniqueness can be stated without reference to the particular matrix used to construct it.
+
+\begin{definition}[Ground projector]
+\label{def:ground-proj}
+The predicate \lean{Step5\_ChiralBridge.IsGroundProj} (written \lean{IsGroundProj} below) holds of $\varepsilon$, $s$, $\rho$ if and only if
+\[
+  \rho^{2} = \rho, \qquad \rho^{\dagger} = \rho, \qquad \operatorname{Tr}\rho = 1, \qquad
+  H(\varepsilon,s) = (-\varepsilon)\cdot\rho + \varepsilon\cdot(\mathbf{1}-\rho).
+\]
+\end{definition}
+
+\begin{lemma}[\lean{rhoGround\_isGroundProj}]
+\label{lem:rho-is-ground}
+If \lean{IsOrientation} holds of $s$, then \lean{IsGroundProj} holds of $\varepsilon$, $s$ and $\rho_{\mathrm{ground}}(s)$.
+\end{lemma}
+
+\begin{theorem}[Uniqueness of the ground projector; \lean{groundProj\_unique}]
+\label{thm:ground-unique}
+Let $\varepsilon > 0$, let $\lean{IsOrientation}\ s$, and let $\rho$ satisfy $\lean{IsGroundProj}\ \varepsilon\ s\ \rho$. Then
+\[
+  \rho = \rho_{\mathrm{ground}}(s).
+\]
+\end{theorem}
+
+\begin{proof}
+The decomposition of Definition~\ref{def:ground-proj} is equivalent to $H(\varepsilon,s) = \varepsilon\cdot\mathbf{1} - 2\varepsilon\cdot\rho$; the same identity holds with $\rho_{\mathrm{ground}}(s)$ in place of $\rho$. Subtracting and cancelling the scalar $2\varepsilon \neq 0$ gives $\rho = \rho_{\mathrm{ground}}(s)$.
+\end{proof}
+
+Theorem~\ref{thm:ground-unique} is the precise sense in which the ground state of $H(\varepsilon,s)$ is unique: any orthogonal projector of trace one carrying the spectral decomposition of $H(\varepsilon,s)$ \emph{is} $\rho_{\mathrm{ground}}(s)$. Consequently the value of any trace against the ground projector is independent of the representative chosen.
+
+\subsection{The trace characterization and the derivation from vector AIR}
+\label{sec:chiral-air}
+
+\begin{lemma}[Trace against $P_{\mathrm{CH}}$; \lean{trace\_rhoGround\_mul\_PCH}]
+\label{lem:trace-PCH}
+For $\lean{IsOrientation}\ s$,
+\[
+  \operatorname{Tr}\bigl(\rho_{\mathrm{ground}}(s)\cdot P_{\mathrm{CH}}\bigr) = \frac{1+s}{2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding, $\rho_{\mathrm{ground}}(s)P_{\mathrm{CH}} = \tfrac14(\mathbf{1}+s\chi_{CL})(\mathbf{1}+\chi_{CL})$. Since $\chi_{CL}^{2} = 1$ and $\operatorname{Tr}\chi_{CL} = 0$ (\lean{chiCL\_trace}), the product equals $\tfrac{1+s}{4}(\mathbf{1}+\chi_{CL})$, whose trace is $\tfrac{1+s}{2}$.
+\end{proof}
+
+\begin{theorem}[Characterization of the orientation; \lean{ground\_proj\_eq\_one\_iff}, \lean{ground\_proj\_eq\_zero}]
+\label{thm:ground-proj-iff}
+Let $\varepsilon > 0$ and $\lean{IsOrientation}\ s$. Then
+\[
+  \operatorname{Tr}\bigl(\rho_{\mathrm{ground}}(s)\cdot P_{\mathrm{CH}}\bigr) = 1 \iff s = +1,
+\]
+and consequently $\operatorname{Tr}(\rho_{\mathrm{ground}}(s)\cdot P_{\mathrm{CH}}) = 0$ when $s = -1$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:trace-PCH} the trace is $\tfrac{1+s}{2}$; for $s = \pm 1$ this equals $1$ exactly when $s = +1$ and $0$ exactly when $s = -1$.
+\end{proof}
+
+\begin{remark}[The role of $\varepsilon$]
+\label{rem:epsilon}
+The hypothesis $\varepsilon > 0$ does not enter the value $\tfrac{1+s}{2}$ of the trace: Lemma~\ref{lem:trace-PCH} holds for every $\varepsilon$. It is needed only to make $\rho_{\mathrm{ground}}(s)$ \emph{the ground} projector, that is, to give the decomposition of Lemma~\ref{lem:spectral-decomp} a lower and an upper eigenvalue (Lemma~\ref{lem:energies}). Theorem~\ref{thm:ground-proj-iff} therefore separates the spectral datum $\varepsilon$ from the value of CH, which is the sign $s$.
+\end{remark}
+
+It remains to connect Theorem~\ref{thm:ground-proj-iff} with the dynamics. The bridge requires one modelling hypothesis, stated explicitly.
+
+\begin{definition}[Reversed order forces a type-B step; \lean{ReversedOrderForcesTypeB}]
+\label{def:reversed-order}
+For a vector AIR $A$ and an orientation $s$,
+\begin{multline*}
+  \lean{ReversedOrderForcesTypeB}\ A\ s \;:\Longleftrightarrow\; \\
+  \Bigl(s = -1 \Rightarrow \exists M\, M_B,\ A.\mathrm{IsExt}\ M\ M_B \wedge \lean{IsTypeBStep}\ A.V\ M\ M_B\Bigr).
+\end{multline*}
+The reversed order $U_L$ before $U_C$ is thus assumed to require a pure cardinal-collapse step.
+\end{definition}
+
+\begin{theorem}[AIR implies positive orientation; \lean{air\_imp\_pos\_orient}]
+\label{thm:air-pos}
+Let $A$ be a \lean{VectorAIR}, $\lean{IsOrientation}\ s$ and $\lean{ReversedOrderForcesTypeB}\ A\ s$. Then $s = +1$.
+\end{theorem}
+
+\begin{proof}
+If $s = -1$, the hypothesis produces an extension $M \to M_B$ carrying a type-B step, which \lean{typeB\_impossible\_under\_air} refutes. Hence $s \neq -1$, and since $s \in \{+1, -1\}$ we obtain $s = +1$.
+\end{proof}
+
+\begin{theorem}[AIR implies unit trace; \lean{air\_imp\_ground\_ch}]
+\label{thm:air-ground}
+Let $A$ be a \lean{VectorAIR}, $\lean{IsOrientation}\ s$, $\lean{ReversedOrderForcesTypeB}\ A\ s$ and $\varepsilon > 0$. Then
+\[
+  s = +1 \;\wedge\; \operatorname{Tr}\bigl(\rho_{\mathrm{ground}}(s)\cdot P_{\mathrm{CH}}\bigr) = 1 .
+\]
+\end{theorem}
+
+\begin{proof}
+The first conjunct is Theorem~\ref{thm:air-pos}; the second is Theorem~\ref{thm:ground-proj-iff} applied to $s = +1$.
+\end{proof}
+
+\begin{remark}[Status of the arrow]
+\label{rem:arrow-status}
+Theorem~\ref{thm:air-ground} is the implication
+\[
+  \lean{VectorAIR} \;\Rightarrow\; s = +1 \;\Rightarrow\; \operatorname{Tr}\bigl(\rho_{\mathrm{ground}}(s)\cdot P_{\mathrm{CH}}\bigr) = 1
+\]
+\emph{under the hypothesis} \lean{ReversedOrderForcesTypeB}. That hypothesis is not derived; it is the formal statement of the claim that the reversed operational order requires a cardinal-collapse step. What is derived is that, once the necessity of that step is assumed, AIR selects $s = +1$ and hence forces the unit trace. Removing the hypothesis is the open problem of \S\ref{sec:limits-arrow}.
+\end{remark}
+
+\subsection{The diagonal reading and its convergence}
+\label{sec:chiral-model}
+
+We record the diagonalized variant, in which the chirality is taken to be $\sigma_Z$ rather than $-\sigma_Y$; it is the case in which the chiral operator is diagonal and the spectral computation is immediate.
+
+\begin{definition}[Diagonal chirality and ground state; \lean{chiDiag}, \lean{H\_Q}, \lean{rhoGround}]
+\label{def:chiDiag}
+\[
+  \lean{chiDiag} := \sigma_Z, \qquad
+  \lean{H\_Q}\ \varepsilon := (-\varepsilon)\cdot\sigma_Z, \qquad
+  \lean{rhoGround} := |0\rangle\langle 0| = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}.
+\]
+\end{definition}
+
+\begin{lemma}[Traces; \lean{trace\_rhoGround\_mul\_HQ}, \lean{trace\_rhoGround\_mul\_chiDiag}]
+\label{lem:trace}
+For all $\varepsilon$:
+\[
+  \operatorname{Tr}\bigl(\rho_{\mathrm{ground}}\cdot H_Q(\varepsilon)\bigr) = -\varepsilon,
+  \qquad
+  \operatorname{Tr}\bigl(\rho_{\mathrm{ground}}\cdot\lean{chiDiag}\bigr) = 1.
+\]
+\end{lemma}
+
+\begin{proof}
+Direct computation on $2 \times 2$ matrices.
+\end{proof}
+
+\begin{lemma}[Positive gap; \lean{energy\_gap\_eq\_two}]
+\label{lem:gap}
+For $\varepsilon > 0$: $\;\varepsilon - (-\varepsilon) = 2\varepsilon$ and $0 < \varepsilon - (-\varepsilon)$.
+\end{lemma}
+
+\begin{proof}
+Ring and linear arithmetic.
+\end{proof}
+
+\begin{theorem}[Diagonal ground state; \lean{ground\_trace\_one}]
+\label{thm:ch-chiral}
+For $\varepsilon > 0$,
+\[
+  0 < \varepsilon - (-\varepsilon) \;\wedge\; \operatorname{Tr}\bigl(\rho_{\mathrm{ground}}\cdot\lean{chiDiag}\bigr) = 1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Combine Lemma~\ref{lem:gap} and Lemma~\ref{lem:trace}.
+\end{proof}
+
+\begin{remark}[Name and content]
+\label{rem:ground-trace-name}
+The identifier is \lean{ground\_trace\_one}: the theorem asserts a positive gap and a unit trace. It does not assert that CH is true, and it is not a derivation of CH from first principles. The two readings --- diagonal (Theorem~\ref{thm:ch-chiral}) and orientation-parametrized (Theorem~\ref{thm:ground-proj-iff}) --- are related but distinct: the first computes against $\sigma_Z$, the second against $P_{\mathrm{CH}} = \frac{1}{2}(1-\sigma_Y)$.
+\end{remark}
+
+\begin{theorem}[Convergence; \lean{chiral\_tendsto\_conj}]
+\label{thm:chiral-tendsto}
+Let $\varepsilon > 0$ and let $\mathrm{chVal}, \mathrm{err} : \mathbb{N} \to \mathbb{R}$ satisfy $\mathrm{chVal}(n) = 1 - \mathrm{err}(n)$ for all $n$ and $\mathrm{err}(n) \to 0$. Then
+\[
+  \Bigl(0 < \varepsilon - (-\varepsilon) \wedge \operatorname{Tr}(\rho_{\mathrm{ground}}\cdot\lean{chiDiag}) = 1\Bigr)
+  \;\wedge\;
+  \mathrm{chVal}(n) \to 1 .
+\]
+\end{theorem}
+
+\begin{proof}
+The first conjunct is Theorem~\ref{thm:ch-chiral}. For the second, $\mathrm{chVal} = 1 - \mathrm{err} \to 1 - 0 = 1$ by continuity of subtraction (\texttt{tendsto\_const\_nhds.sub}).
+\end{proof}
+
+\begin{remark}[On the hypothesis on the error]
+\label{rem:tendsto-interpretation}
+The decay of the error is a modelling assumption, corresponding to a decoherence mechanism, not a consequence of the framework. The theorem isolates the elementary convergence step; it closes the loop between the static spectral picture of Theorem~\ref{thm:ch-chiral} and the asymptotic language of \S\ref{sec:ch-fragile}.
+\end{remark}
+
+\subsection{Coexistence of the two readings}
+\label{sec:chiral-coexistence}
+
+\begin{theorem}[Joint coherence; \lean{fragile\_ae\_conj}]
+\label{thm:coexistence}
+Let $P$ be a proposition (intended: the almost-everywhere $\Delta$-falsity of CH of \S\ref{sec:ch-fragile}), assume $P$, and let $\varepsilon > 0$. Then
+\[
+  P \;\wedge\; \Bigl(0 < \varepsilon - (-\varepsilon) \;\wedge\; \operatorname{Tr}(\rho_{\mathrm{ground}}\cdot\lean{chiDiag}) = 1\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Conjunction introduction: the left conjunct is the hypothesis, the right conjunct is Theorem~\ref{thm:ch-chiral}.
+\end{proof}
+
+\begin{remark}[What Theorem~\ref{thm:coexistence} does and does not say]
+\label{rem:coexistence}
+The theorem is deliberately elementary as a proof: its content is a conjunction introduction. Its purpose is to record in the formal system that the two regimes do not contradict each other. It does not derive the chiral result from the fragile one, it does not claim that CH is both fragile and stable, and it does not establish that either regime is a physical theory. \emph{Fragility} is the behaviour of CH along generic trajectories in the multiverse, under an ergodic measure and a growth hypothesis; \emph{stability} is the behaviour of an observable identified with CH in a finite-dimensional model, under a decoherence hypothesis. They concern different objects, different measures and different degrees of modelling. The only implication in this direction is Theorem~\ref{thm:air-ground}, and it is conditional on \lean{ReversedOrderForcesTypeB}.
+\end{remark}
+
+\subsection{What this section does not do}
+\label{sec:chiral-limits}
+
+\begin{itemize}
+\item \emph{No derivation of CH from physics.} The identification $\mathrm{CH} = \chi$ is a modelling choice.
+\item \emph{No uniqueness of $\chi$.} Remark~\ref{rem:no-uniqueness} explains that the algebraic lemma does not establish uniqueness.
+\item \emph{No unconditional derivation of the arrow.} Theorem~\ref{thm:air-ground} is conditional on \lean{ReversedOrderForcesTypeB}; deriving that premise is open (\S\ref{sec:limits-arrow}).
+\item \emph{No concrete infinite-dimensional instance.} The infinite-dimensional chirality is treated in \S\ref{sec:limits-chiral}, where self-adjointness is proved in full generality; a concrete Weyl pair is not exhibited.
+\end{itemize}
+
+\section{Formalization methodology}
+\label{sec:methodology}
+
+All results in \S\S\ref{sec:framework}--\ref{sec:chiral} are formalized in \Lean{} against \texttt{mathlib4}, with no \texttt{sorry} and no undeclared axioms beyond those introduced as class fields and the explicit hypotheses displayed in each statement. This section documents the design choices, the file organization and the reproducibility of the artifact. The goal is not to describe the code line by line --- the source is publicly available \cite{DiMauro2026DeltaLogic} --- but to make explicit the methodological decisions a reader who wishes to build on the framework will inherit.
+
+\subsection{The class hierarchy}
+\label{sec:method-classes}
+
+The framework is organized as a hierarchy of typeclasses, each extending the previous one with a single structural assumption. In order of extension:
+
+\begin{enumerate}
+\item \lean{MetaMultiverse Model}: existence of a model, a generic extension relation \lean{IsGenericExtension}, and reflexivity.
+\item \lean{SymbolicMultiverse Model}: a real-adding relation \lean{AddsReal}, a closed shift-invariant admissible space \lean{AdmissibleSpace} in Baire space, and an encoding map \lean{encode} commuting with shift.
+\item \lean{MetaMultiverseTrans Model}: transitivity of \lean{IsGenericExtension}.
+\item \lean{SymbolicMultiverseTrans Model}: the conjunction of (2) and (3).
+\item \lean{FaithfulSymbolicMultiverse Model}: injectivity of \lean{encode}.
+\item \lean{ErgodicMultiverse Model}: a probability measure $\mu$ on Baire space, shift-preserving, ergodic and mixing.
+\item \lean{BirkhoffMultiverse Model}: the pointwise ergodic theorem, axiomatized as a class field.
+\item \lean{CHMultiverse Model}: an opaque sentence \lean{CH} and its axiomatic link to a canonical complexity \lean{Ccanon}.
+\item \lean{ForcingDirectionMultiverseV2 Model}: an ordinal $\kappa$ and the almost-everywhere unbounded-growth axiom up to $\kappa$.
+\item \lean{ErgodicCHMultiverseV2 Model}: the conjunction of (6), (7), (9) and (8), used by the main theorem.
+\end{enumerate}
+
+The layered design is non-breaking: a theorem proved under \lean{SymbolicMultiverse} remains valid under \lean{ErgodicCHMultiverseV2} without re-elaboration. This is the standard typeclass-extension pattern of \texttt{mathlib4}, and it permits the main theorem to be stated under the minimal combination of hypotheses it requires.
+
+Two layers lie outside the hierarchy and are treated separately. The \emph{internal layer} of \S\ref{sec:limits-opaque} is not a typeclass but a structure, \lean{TransZFModel}, whose carrier is a transitive set of $\mathrm{ZFSet}$; it is used to \emph{define} CH internally rather than to assume it. The \emph{operator layer} of \S\ref{sec:limits-chiral} is a structure, \lean{WeylForcingSystem}, independent of the multiverse hierarchy.
+
+\subsection{Design choice 1: transitivity as an extending class}
+\label{sec:method-trans}
+
+The first non-trivial design choice is to encode transitivity of
+generic extensions as an extending class
+\lean{MetaMultiverseTrans} rather than as a field of
+\lean{MetaMultiverse}. The choice is motivated by two considerations.
+
+\emph{First, non-breakingness.} Adding a field to
+\lean{MetaMultiverse} would have invalidated every existing instance of
+the class, including the many trivial examples used in
+\S\ref{sec:tricotomy}. The extending-class pattern leaves all existing
+theorems untouched.
+
+\emph{Second, mathematical honesty.} Transitivity of generic extensions
+is \emph{not} a definitional fact about forcing; it is a theorem of
+forcing theory (via product forcing: if $N = M[G]$ and $P = N[H]$,
+then $P = M[G \times H]$ is a generic extension of $M$). Encoding it as
+a field of \lean{MetaMultiverse} would have suggested that it is part of
+the \emph{definition} of a multiverse, which it is not. Encoding it as
+an \emph{extension} makes it a structural hypothesis that the main
+theorems can require or not, as needed.
+
+The consequence is that the main theorem
+\lean{ch\_fragile\_ae} is stated under
+\lean{ErgodicCHMultiverseV2}, which inherits transitivity via
+\lean{SymbolicMultiverseTrans}. The monotonicity of complexity along a
+trajectory (\lean{mono\_trajectory\_of\_ext}) is then a \emph{derived}
+fact, not a separate axiom: it follows from transitivity plus the local
+monotonicity of the complexity (a field of
+\lean{AdmissibleComplexity}). This is, in our view, the cleanest
+conceptual contribution of the formalization: it shows that the
+monotonicity of $\Delta$-complexity along a trajectory is not an extra
+assumption, but a consequence of the structure of the multiverse.
+
+\subsection{Design choice 2: injectivity of the encoding}
+\label{sec:method-inj}
+
+The second non-trivial design choice is to introduce
+\lean{FaithfulSymbolicMultiverse} as an extending class requiring
+injectivity of the encoding map
+$\lean{encode} : \lean{Trajectory}\ M \to \lean{BaireSpace}$.
+
+The motivation is vacuity. Without injectivity, the almost-everywhere
+formulation of properties on trajectories
+(\lean{AETrajectoryProp}, \S\ref{sec:tricotomy}) is vacuous: for any
+$s \in \lean{BaireSpace}$ that is not the image of some trajectory $T$,
+the implication
+\[
+  \forall T,\ \lean{encode}\ T = s \to P(T)
+\]
+is trivially satisfied, so the almost-everywhere quantifier
+$\forall^{\mathrm{a.e.}}\, s$ could be verified by a set of $s$ with no
+trajectorial content. Injectivity restores the intended reading: each
+$s$ in the image of \lean{encode} corresponds to at most one trajectory,
+so the almost-everywhere statement quantifies over a set of trajectories
+that is genuinely determined by the measure on Baire space.
+
+The design consequence is that \lean{ch\_fragile\_ae} is stated under
+\lean{ErgodicCHMultiverseV2}, which does \emph{not} extend
+\lean{FaithfulSymbolicMultiverse}. The injectivity hypothesis is
+therefore available for future refinements (e.g.\ a version of the
+trichotomy that excludes vacuity on Baire sets not in the image of
+\lean{encode}; see \S\ref{sec:limits}) but is \emph{not} required by
+the results proved in this paper. This is intentional: the main theorem
+should require as few hypotheses as possible, and we introduce
+\lean{FaithfulSymbolicMultiverse} as a \emph{constraint of intent}
+rather than as a \emph{hypothesis of the results}.
+
+\subsection{Design choice 3: \texttt{Ordinal} versus \texttt{Cardinal}}
+\label{sec:method-ord}
+
+The third design choice is to model $\Delta$-complexity as an
+ordinal-valued function
+$\lean{AdmissibleComplexity} : M \to \texttt{Ordinal}$ rather than as a
+cardinal-valued function. The choice is motivated by three
+considerations.
+
+\emph{First, the order-theoretic structure.} The axioms of
+\lean{AdmissibleComplexity} (\lean{mono}, \lean{strict\_of\_addsReal},
+\lean{inv\_of\_trivial}) are all formulated in terms of inequalities
+between complexity values. Ordinals have a total order that is
+well-founded; cardinals do not (the order of cardinals is not
+well-founded below any given cardinal). The well-foundedness is not used
+in the paper, but it is a desirable property for future work on
+threshold ordinals (\S\ref{sec:limits}).
+
+\emph{Second, the Hartogs correspondence.} The canonical complexity
+$C_{\mathrm{canon}}$ is intended to represent the Hartogs ordinal of
+$\mathcal{P}(\omega)^M$, which is an ordinal, not a cardinal. The
+choice of \texttt{Ordinal} aligns the type with the intended
+interpretation.
+
+\emph{Third, the \texttt{mathlib4} API.} The \texttt{Ordinal} API in
+\texttt{mathlib4} provides the order-theoretic lemmas
+(\texttt{le\_trans}, \texttt{lt\_irrefl}, \texttt{le\_antisymm}) that
+the proofs in \S\ref{sec:ch-fragile} use directly. The
+\texttt{Cardinal} API provides analogous lemmas, but with a different
+underlying order (cardinal order rather than ordinal order), which
+would have required additional casts.
+
+The cost of the choice is that the framework does not directly
+capture cardinal inequalities (e.g.\
+$|\mathcal{P}(\omega)| < |\mathcal{P}(\mathcal{P}(\omega))|$), which
+would require a separate cardinal-valued component. This is a
+limitation, discussed in \S\ref{sec:limits}.
+
+
+\subsection{File organization and modular blocks}
+\label{sec:method-files}
+
+The artifact is a Lake package named \leanfile{DeltaLog} with seven modules:
+
+\begin{itemize}
+\item \leanfile{DeltaLogicBase}: the multiverse hierarchy of \S\ref{sec:framework} and \S\ref{sec:tricotomy}, the CH fragility theorem of \S\ref{sec:ch-fragile}, the parity bridge of \S\ref{sec:parity}, the $2 \times 2$ chiral matrices, and the chiral bridge of \S\ref{sec:chiral}.
+\item \leanfile{ImproveModel}: the internal layer over $\mathrm{ZFSet}$ of \S\ref{sec:limits-opaque}.
+\item \leanfile{DLHilbertian}: the infinite-dimensional Weyl system of \S\ref{sec:limits-chiral}, together with the concrete Baire-space and Lindblad material.
+\item \leanfile{DLModalDynamic}: the Hilbert-style calculus $\Delta$ML-D, its consistency notions, and the completeness schema.
+\item \leanfile{DLSpectralALM}: the spectral and entropic bridge.
+\item \leanfile{DLForcingNames}: forcing notions, generic filters and names over transitive $\mathrm{ZFSet}$ models, the internal L\'evy collapse, Cohen extensions, and the forcing frame on $\mathrm{ZFSet}$ models.
+\item \leanfile{DLNonTrivialModel}: the non-degenerate Bernoulli-shift and cardinal-tower model of \S\ref{sec:method-bernoulli}, including \lean{tower\_ch\_fragile\_ae}.
+\end{itemize}
+
+Within each module, results are grouped into \emph{modular blocks} (\lean{ConcreteDeltaStep n}, $n \in \{1,\ldots,25\}$, and the \lean{Step1}--\lean{Step5} blocks), each corresponding to a conceptual component: monotone theories, threshold dynamics, Ces\`aro sums, structural complexity, $\Delta$-dependence, proof attractors, shift invariance, measure theory, selection operators, fragile and emergent thresholds, instability, modal operators, the vector AIR derivation, the Pauli matrices, the chiral ground state and the chiral bridge. The modular structure isolates dependencies: a theorem in \lean{ConcreteDeltaStep11} depends only on the definitions and results of \lean{ConcreteDeltaStep1}--\lean{ConcreteDeltaStep10} and on \texttt{mathlib4}, not on the main hierarchy \lean{MetaMultiverse}--\lean{ErgodicCHMultiverseV2}. A reader who wishes to use only the threshold dynamics, without committing to the full framework, can work directly in the corresponding block of \leanfile{DeltaLogicBase}. The cost is a localized redundancy, which is documented in the source.
+
+\subsection{Reproducibility}
+\label{sec:method-reproducibility}
+
+The artifact builds with \texttt{lake build} against a pinned \texttt{mathlib4}. The \Lean{} toolchain is \texttt{leanprover/lean4:v4.33.1}, pinned in \texttt{lean-toolchain}; the dependency on \texttt{mathlib4} is declared in \texttt{lakefile.toml} and resolved against a prebuilt mathlib, so that the build reuses the compiled library rather than rebuilding it. No dependency beyond \texttt{mathlib4} is required.
+
+The compilation produces no \texttt{sorry} warnings and no warnings of any kind, and it is checked in this environment with 0 errors. The only assumptions beyond the three standard axioms of \Lean{} (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) are the class fields \lean{CH\_iff\_canon}, \lean{unbounded\_ae\_upto}, \lean{birkhoff} and the structural hypotheses displayed in each statement. These are listed in Table~\ref{tab:honesty} and discussed individually in \S\ref{sec:limits}.
+
+\paragraph{A note on the module system.}
+In \Lean{} (v4.33) a declaration is visible to an importing module only when it
+is marked \lean{public} or lies inside a \lean{public}~section, and a public
+definition can be unfolded by an importing module only when it carries the
+\lean{@[expose]} annotation. Every identifier cited in this paper is exported:
+the class hierarchy of \S\ref{sec:framework}, the complexity and threshold
+vocabulary of \S\ref{sec:framework-thresholds}, the trajectory and parity
+blocks of \S\ref{sec:tricotomy}--\S\ref{sec:parity}, the countermodels of
+\S\ref{sec:parity-taxonomy}, and the chiral construction of
+\S\ref{sec:chiral} can be checked with \texttt{\#check} from a file importing the
+corresponding module of the package. The definitions whose unfolding is part
+of their meaning --- the complexity predicates \lean{DeltaIndependentOn},
+\lean{DeltaDependsOn}, \lean{HasThreshold}, \lean{HasThresholdAbove} and
+\lean{VectorComplexity.HasThreshold}, the vector-complexity predicates
+\lean{VectorComplexity.IsIndependent} and \lean{IsOrthogonalExtension}, the
+attractor predicates \lean{HasAttractor} and \lean{eventuallyTrueAlong}, and
+the countermodel witnesses --- carry \lean{@[expose]}. Some legacy blocks of
+\leanfile{DeltaLogicBase} that are not cited in the paper remain internal to
+the module; this is a packaging fact with no bearing on proof status, and no
+\lean{sorry} occurs anywhere in the module.
+
+\subsection{A map from concepts to Lean identifiers}
+\label{sec:method-map}
+
+Table~\ref{tab:concepts} maps the main concepts of the paper to their \Lean{} identifiers and to the section in which they are discussed.
+
+\begin{remark}[On the meaning of ``axiom'' in this paper]
+\label{rem:axioms}
+The class fields of the framework are of two types. \emph{Framework fields} define the structure: \lean{nonempty\_model}, \lean{IsGenericExtension}, \lean{AddsReal}, \lean{AdmissibleSpace}, \lean{encode}, $\mu$, \lean{isProb}, \lean{ergodic}, \lean{mixing}. These are requirements a structure must satisfy to count as a multiverse, not contentful axioms of the argument. \emph{Contentful fields} are the axioms specific to the argument: \lean{CH\_iff\_canon}, \lean{unbounded\_ae\_upto}, \lean{birkhoff}, together with the structural hypothesis \lean{HasCHThreshold}. Table~\ref{tab:honesty} lists the contentful ones, which are the ones a reader who wishes to challenge the paper's conclusions must examine. A framework field such as \lean{nonempty\_model} is a standard existence assumption, equivalent to $\mathrm{Con}(\mathrm{ZFC})$ in the intended reading; it is part of the definition of the framework, not a contentful hypothesis. In the formal system these fields are \emph{parameters} of a structure, not axioms of the logic: a theorem stated under \lean{BirkhoffMultiverse} is a theorem \emph{for} every instance of that class.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\toprule
+\textbf{Concept} & \textbf{Lean identifier} & \textbf{Section} \\
+\midrule
+Generic extension relation & \leanid{MetaMultiverse} & \S\ref{sec:framework} \\
+Adding reals & \leanid{SymbolicMultiverse} & \S\ref{sec:framework} \\
+Transitivity & \leanid{MetaMultiverseTrans} & \S\ref{sec:method-trans} \\
+Injective encoding & \leanid{FaithfulSymbolicMultiverse} & \S\ref{sec:method-inj} \\
+Complexity (scalar) & \leanid{AdmissibleComplexity} & \S\ref{sec:framework} \\
+Complexity (vector) & \leanid{VectorComplexity} & \S\ref{sec:framework} \\
+Monotonicity along $T$ & \leanid{mono\_\allowbreak trajectory\_\allowbreak of\_\allowbreak ext} & \S\ref{sec:method-trans} \\
+Trichotomy & \leanid{exists\_\allowbreak attractor\_\allowbreak ae} & \S\ref{sec:tricotomy} \\
+Fragile CH & \leanid{ch\_\allowbreak fragile\_\allowbreak ae} & \S\ref{sec:ch-fragile} \\
+CH $\Delta$-false a.e. & \leanid{ch\_\allowbreak deltaFalse\_\allowbreak ae} & \S\ref{sec:ch-corollaries} \\
+Mutual exclusion & \leanid{mutually\_\allowbreak exclusive\_\allowbreak stability} & \S\ref{sec:ch-corollaries} \\
+Parity sentence & \leanid{paritySentence} & \S\ref{sec:parity-sentence} \\
+Parity frequency $1/2$ & \leanid{parity\_\allowbreak traj\_\allowbreak freq} & \S\ref{sec:parity-frequency} \\
+Infinite flips & \leanid{infinite\_\allowbreak flips\_\allowbreak of\_\allowbreak infinitely\_\allowbreak many\_\allowbreak reals} & \S\ref{sec:parity-flips} \\
+Birkhoff instance & \leanid{instBirkhoffNat} & \S\ref{sec:parity-ergodic} \\
+Chiral operator & \leanid{chiCL} & \S\ref{sec:chiral-operator} \\
+Oriented Hamiltonian and projector & \leanid{H}, \leanid{P\_\allowbreak CH}, \leanid{rhoGround} & \S\ref{sec:chiral-hamiltonian} \\
+Ground projector is unique & \leanid{groundProj\_\allowbreak unique} & \S\ref{sec:chiral-hamiltonian} \\
+Trace characterization & \leanid{ground\_\allowbreak proj\_\allowbreak eq\_\allowbreak one\_\allowbreak iff} & \S\ref{sec:chiral-air} \\
+AIR $\Rightarrow$ unit trace & \leanid{air\_\allowbreak imp\_\allowbreak ground\_\allowbreak ch} & \S\ref{sec:chiral-air} \\
+Diagonal ground state & \leanid{ground\_\allowbreak trace\_\allowbreak one} & \S\ref{sec:chiral-model} \\
+Convergence to $1$ & \leanid{chiral\_\allowbreak tendsto\_\allowbreak conj} & \S\ref{sec:chiral-model} \\
+Joint coherence & \leanid{fragile\_\allowbreak ae\_\allowbreak conj} & \S\ref{sec:chiral-coexistence} \\
+Bernoulli shift measure & \leanid{bernoulli} & \S\ref{sec:method-bernoulli} \\
+Cardinal tower model & \leanid{CardinalTowerModel} & \S\ref{sec:method-bernoulli} \\
+CH fragile on the tower & \leanid{tower\_\allowbreak ch\_\allowbreak fragile\_\allowbreak ae} & \S\ref{sec:method-bernoulli} \\
+Internal bijection & \leanid{InternalBij} & \S\ref{sec:limits-opaque} \\
+Internal $\omega_1$ & \leanid{IsInternalOmega1} & \S\ref{sec:limits-opaque} \\
+Internal CH & \leanid{CH\_\allowbreak internal} & \S\ref{sec:limits-opaque} \\
+External formulation is degenerate & \leanid{not\_\allowbreak ch\_\allowbreak internal\_\allowbreak ext\_\allowbreak of\_\allowbreak countable} & \S\ref{sec:limits-opaque} \\
+Weyl system & \leanid{WeylForcingSystem} & \S\ref{sec:limits-chiral} \\
+Weyl chirality is self-adjoint & \leanid{weyl\_\allowbreak chi\_\allowbreak selfAdjoint} & \S\ref{sec:limits-chiral} \\
+AIR $\Rightarrow$ no type B & \leanid{typeB\_\allowbreak impossible\_\allowbreak of\_\allowbreak irrev} & \S\ref{sec:chiral-motivation} \\
+\bottomrule
+\end{tabular}
+\caption{Map from paper concepts to \Lean{} identifiers. Each row points to the identifier declared in the artifact; the section column points to the discussion in the paper.}
+\label{tab:concepts}
+\end{table}
+
+\subsection{The non-trivial Bernoulli model}
+\label{sec:method-bernoulli}
+
+A natural limitation of the parity instance of \S\ref{sec:parity-ergodic} is that
+its measure is a Dirac mass.  The companion module \leanfile{DLNonTrivialModel}
+removes this limitation and gives a concrete, non-degenerate inhabitant of the
+classes defining the fragile reading.  Its model type is the cardinal tower
+\lean{CardinalTowerModel}, whose states are ordinals; the generic-extension
+relation is $\alpha \le \beta$ and the real-adding relation is $\alpha < \beta$.
+The continuum at level $\alpha$ is
+\[
+  \lean{towerContinuum}\ \alpha := \aleph_{1+\alpha},
+  \qquad
+  \lean{towerCcanon}\ \alpha := (\operatorname{succ}\,\aleph_{1+\alpha}).\mathrm{ord}.
+\]
+The sentence \lean{towerCH} $\alpha$ (defined by
+$\lean{towerCcanon}\ \alpha = (\aleph_2).\mathrm{ord}$) is proved equivalent to
+$\alpha = 0$ (\lean{towerCH\_iff\_level\_zero}); hence CH holds at the initial
+level and fails at every positive level (\lean{tower\_ch\_changes\_truth}).
+Moreover \lean{HasCHThreshold} holds for \lean{towerCcanon} at the threshold
+$\alpha_0 = (\aleph_3).\mathrm{ord}$ (\lean{tower\_hasCHThreshold}).
+
+The admissible space is $\{0,1\}^{\mathbb{N}}$, and the measure is the genuine
+Bernoulli product measure
+\[
+  \lean{bernoulli} := \bigotimes_{n:\mathbb{N}}
+    \bigl(\tfrac12\delta_0+\tfrac12\delta_1\bigr)
+\]
+on $\mathrm{BaireSpace} = \mathbb{N}\to\mathbb{N}$.  It is proved to be a
+probability measure, shift invariant (\lean{shift\_measure\_preserving}), mixing
+(\lean{mixing}, via boxes and a $\pi$--$\lambda$ argument) and ergodic
+(\lean{ergodic}).  The step code \lean{towerEncode} is shift equivariant, and
+almost every code has infinitely many $1$s (\lean{ae\_infinitely\_many\_ones}).
+Two $1$s force the level above $\kappa = \lean{towerKappa} = (\aleph_\omega).\mathrm{ord}$;
+since every admissible complexity dominates the canonical lift
+(\lean{lift\_le\_admissibleComplexity}), one obtains
+\lean{tower\_unbounded\_ae\_upto} for every admissible complexity.  Applying
+\lean{ch\_fragile\_ae} yields \lean{tower\_ch\_fragile\_ae}: for
+\lean{bernoulli}-almost every code $s$ and every trajectory $T$ with
+$\lean{encode}\ T = s$, CH is $\Delta$-false along $T$, with no class
+hypothesis left.  The threshold fragment of the Birkhoff law is also proved:
+\lean{tower\_birkhoff\_threshold} (frequency $0$) and
+\lean{tower\_birkhoff\_threshold\_ge} (frequency $1$).
+
+Two limitations are recorded in the module.  First, the coding is not injective
+(\lean{encode\_not\_injective}): the constant trajectories at levels $0$ and $1$
+have the same all-zero code.  Second, the universal \lean{birkhoff} field of
+\lean{BirkhoffMultiverse} is not instantiated on this model: it quantifies over
+all sentences on the model type, and for the tower coding the freedom in the
+intermediate levels makes any prescribed frequency realizable inside a single
+code fibre; only the threshold fragment above is proved.
+
+\emph{Methodological takeaway.} Whereas \lean{ch\_fragile\_ae} is proved
+abstractly for every \lean{ErgodicCHMultiverseV2}, the module
+\leanfile{DLNonTrivialModel} exhibits a non-degenerate inhabitant over a
+Bernoulli shift where CH holds initially, fails past a threshold, and is proved
+$\Delta$-false almost everywhere without any unproved class axioms.
+
+
+\section{Limitations and future work}
+\label{sec:limits}
+
+This section lists the limitations of the present work in decreasing order of severity, and states for each claim whether it is proved, assumed, or open. A reader who wishes to extend or criticize the framework should be able to identify, here, the point of attack.
+
+\subsection{Internal CH and the residue of the axiom \texttt{CH\_iff\_canon}}
+\label{sec:limits-opaque}
+
+The framework has two layers of CH, and the limitation of the earlier presentation must be split accordingly.
+
+\paragraph{Layer 1: the abstract framework.} In \S\S\ref{sec:framework}--\ref{sec:ch-fragile} the type \lean{Model} is opaque and no set-theoretic structure is available. CH is a primitive sentence \lean{CH} linked to canonical complexity by the class field
+\[
+  \lean{CH\_iff\_canon} : \forall M,\ \mathrm{CH}(M) \Longleftrightarrow C_{\mathrm{canon}}(M) = \aleph_2 .
+\]
+This field is not derived in the abstract layer, and Theorem~\ref{thm:ch-fragile} depends on it. Nothing in this section removes that dependence.
+
+\paragraph{Layer 2: the internal layer over $\mathrm{ZFSet}$.} For models presented as transitive sets $M.\mathrm{carrier} \subseteq \mathrm{ZFSet}$, CH is now \emph{defined internally}, with no external cardinal in sight. The earlier formulation compared the external cardinality of $\mathcal{P}(\omega)^M$ with the external $\aleph_1$; that predicate is degenerate on countable models.
+
+\begin{theorem}[The external formulation is degenerate; \lean{not\_ch\_internal\_ext\_of\_countable}]
+\label{thm:ext-degenerate}
+Let $M$ be a \lean{TransZFModel} whose carrier is countable. Then $\neg\,\mathrm{CH}^{\mathrm{ext}}(M)$, where $\mathrm{CH}^{\mathrm{ext}}(M) :\Longleftrightarrow |\mathcal{P}(\omega)^{M}| = \aleph_1$.
+\end{theorem}
+
+\begin{proof}
+$|\mathcal{P}(\omega)^{M}| \le |M.\mathrm{carrier}| \le \aleph_0 < \aleph_1$; the two cardinals differ. The predicate is therefore false for reasons unrelated to CH.
+\end{proof}
+
+The internal formulation replaces equality of external cardinalities by existence of an internal bijection, and the external $\aleph_1$ by an element of the model.
+
+\begin{definition}[Internal function, internal bijection; \lean{IsInternalMap}, \lean{IsInternalBij}, \lean{InternalBij}]
+\label{def:internal-bij}
+For $a,b,f \in \mathrm{ZFSet}$,
+\[
+  \lean{IsInternalMap}\ M\ f\ a\ b :\Longleftrightarrow f \in M.\mathrm{carrier} \wedge \mathrm{ZFSet.IsFunc}\ a\ b\ f,
+\]
+$\lean{IsInternalBij}\ M\ f\ a\ b$ adds surjectivity onto $b$ and injectivity on $a$, and
+\[
+  \lean{InternalBij}\ M\ a\ b :\Longleftrightarrow \exists f,\ \lean{IsInternalBij}\ M\ f\ a\ b .
+\]
+The witness $f$ is an element of the model, not an external function.
+\end{definition}
+
+\begin{definition}[Internal ordinal; \lean{IsOrdinal}, \lean{IsInternalOrdinal}]
+\label{def:internal-ordinal}
+$\lean{IsOrdinal}\ x$ holds if and only if $x$ is transitive and every element of $x$ is transitive (von Neumann ordinals). $\lean{IsInternalOrdinal}\ M\ x :\Longleftrightarrow x \in M.\mathrm{carrier} \wedge \lean{IsOrdinal}\ x$.
+\end{definition}
+
+\begin{definition}[Internal $\omega_1$; \lean{IsInternalOmega1}]
+\label{def:internal-omega1}
+$\lean{IsInternalOmega1}\ M\ w$ holds if and only if
+\begin{enumerate}
+\item $\lean{IsInternalOrdinal}\ M\ w$;
+\item $\neg\,\lean{InternalBij}\ M\ \omega\ w$, i.e.\ $w$ is not internally countable;
+\item for every internally non-countable ordinal $y$ of $M$, $w \subseteq y$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Internal CH; \lean{CH\_internal}]
+\label{def:ch-internal}
+\[
+  \mathrm{CH}^{\mathrm{int}}(M) :\Longleftrightarrow \exists w,\ \lean{IsInternalOmega1}\ M\ w \wedge \lean{InternalBij}\ M\ \bigl(\mathcal{P}(\omega)^{M}\bigr)\ w,
+\]
+where $\mathcal{P}(\omega)^{M} := \mathrm{ZFSet.powerset}(\omega) \in M.\mathrm{carrier}$ (\lean{powersetOmegaObj}). No cardinal function of the ambient universe occurs.
+\end{definition}
+
+\begin{theorem}[Uniqueness of $\omega_1^{M}$; \lean{internalOmega1\_unique}]
+\label{thm:omega1-unique}
+If $\lean{IsInternalOmega1}\ M\ w_1$ and $\lean{IsInternalOmega1}\ M\ w_2$, then $w_1 = w_2$.
+\end{theorem}
+
+\begin{proof}
+The minimality clause gives $w_1 \subseteq w_2$ and $w_2 \subseteq w_1$; extensionality of $\mathrm{ZFSet}$ closes the goal.
+\end{proof}
+
+\begin{theorem}[Characterization; \lean{ch\_internal\_iff\_bij}]
+\label{thm:ch-internal-iff}
+If $\lean{IsInternalOmega1}\ M\ w$, then $\mathrm{CH}^{\mathrm{int}}(M) \Longleftrightarrow \lean{InternalBij}\ M\ (\mathcal{P}(\omega)^{M})\ w$.
+\end{theorem}
+
+\begin{proof}
+For the forward direction, replace the existential witness by $w$ using Theorem~\ref{thm:omega1-unique}; the converse exhibits $w$.
+\end{proof}
+
+\begin{theorem}[No external cardinality enters; \lean{ch\_internal\_congr}]
+\label{thm:ch-internal-congr}
+If two \lean{TransZFModel}s have the same carrier, they agree on $\mathrm{CH}^{\mathrm{int}}$.
+\end{theorem}
+
+\begin{proof}
+Every ingredient of Definition~\ref{def:ch-internal} refers only to $M.\mathrm{carrier}$ and to $\mathrm{ZFSet.powerset}(\omega)$; substituting the carrier equality in the definition closes the goal.
+\end{proof}
+
+Theorem~\ref{thm:ch-internal-congr} states formally that the repaired notion is invariant under relabelling of the carrier, hence in particular under the external countability that made Theorem~\ref{thm:ext-degenerate} trivial.
+
+\paragraph{Closure of the carrier.} The structure \lean{TransZFModel} carries no cardinal datum: it requires transitivity, membership of $\omega$, and closure under pairing, union, separation and power set. From these one derives closure under Cartesian product (\lean{prod\_mem}), intersection (\lean{inter\_mem}), separation of a product (\lean{pairSep\_mem}) and the Replacement schema in internal form.
+
+\begin{theorem}[Replacement; \lean{replacement\_mem}]
+\label{thm:replacement}
+Let $a,b \in M.\mathrm{carrier}$ and let $p$ be functional on $a$ with values in $b$. Then the graph $\mathrm{pairSep}(p,a,b)$ and the image $\{y \in b : \exists x \in a,\ p(x,y)\}$ are elements of $M.\mathrm{carrier}$.
+\end{theorem}
+
+\paragraph{Generic extensions.} The artifact contains a blueprint for extensions $M[G]$ by $\mathbb{P}$-names: a structure \lean{GenericExtension} $M$ carrying a forcing poset $\mathbb{P} \in M.\mathrm{carrier}$, a type of names, a valuation, a generic filter $G \subseteq \mathbb{P}$, the carrier of $M[G]$, the inclusion $M.\mathrm{carrier} \subseteq (M[G]).\mathrm{carrier}$, and the closure obligations. Discharging the obligations produces a transitive model extending $M$, through \lean{GenericExtension.toTransZFModel} and \lean{GenericExtension.ext\_toModel}. The recursion on $\mathbb{P}$-names that constructs the names and the valuation, and the truth lemma, are not formalized: this is a blueprint, not the forcing theorem.
+
+\paragraph{What remains open.}
+\begin{enumerate}
+\item \emph{Existence of $\omega_1^{M}$.} $\mathrm{CH}^{\mathrm{int}}$ is an existential: in a model with no internally non-countable ordinal it is false. Deriving existence is Hartogs' theorem inside $\mathrm{ZFSet}$; \texttt{mathlib4} provides neither a \texttt{replacement} primitive nor a separable \texttt{image}, so this is a separate construction.
+\item \emph{Absoluteness along extensions.} $\mathrm{CH}^{\mathrm{int}}$ is not transported along $M \subseteq N$: that would require $\lean{InternalBij}$ to be absolute, which is not assumed. Only the external variant is stable along trajectories (\lean{ch\_internal\_ext\_iff\_from}).
+\item \emph{Names.} The $\mathbb{P}$-name recursion and the truth lemma (\S\ref{sec:limits-roadmap}).
+\end{enumerate}
+
+\subsection{The Birkhoff hypothesis as an axiom}
+\label{sec:limits-birkhoff}
+
+The pointwise ergodic theorem is axiomatized as a class field in \lean{BirkhoffMultiverse} (\S\ref{sec:tricotomy-birkhoff}). In the intended reading the field is a theorem about shift-invariant measures on Baire space, provable in \Lean{} from existing \texttt{mathlib4} results on ergodic theory. It is not proved here, for two reasons: modularity, since the full pointwise ergodic theorem is not needed for the main theorem; and honesty, since we prefer an explicit axiom to an incomplete proof.
+
+Two remarks qualify the limitation. First, the class is \emph{inhabited}: \lean{instBirkhoffNat} is a \lean{BirkhoffMultiverse} on the model type $\mathbb{N}$ (\S\ref{sec:parity-ergodic}), so the trichotomy is not vacuous. Second, the field is a parameter, not an axiom of the logic: \lean{exists\_attractor\_ae} is a theorem for every instance of the class, and its dependence on the instance is visible in the binder $[\lean{BirkhoffMultiverse}\ \mathrm{Model}]$. The non-degenerate Bernoulli-shift model of \S\ref{sec:method-bernoulli} supplies an \lean{ErgodicCHMultiverseV2} and proves \lean{tower\_ch\_fragile\_ae} without class hypotheses, but it does not instantiate the universal \lean{birkhoff} field of \lean{BirkhoffMultiverse}; the field therefore remains open for non-degenerate shifts.
+
+A future work is to prove Birkhoff in \Lean{} against \texttt{mathlib4}, thereby removing the field. This is well-defined, if substantial.
+
+\subsection{The threshold hypothesis \texttt{HasCHThreshold}}
+\label{sec:limits-threshold}
+
+The hypothesis \lean{HasCHThreshold} (\S\ref{sec:ch-hypotheses}, (H2)) is assumed in the abstract layer, not derived there. It requires the canonical complexity of models to be concentrated in two regions separated by a threshold $\alpha$, with $\aleph_2$ as the sole value in the lower region. In the cardinal-tower model of \S\ref{sec:method-bernoulli}, \lean{tower\_hasCHThreshold} proves the instance of \lean{HasCHThreshold} at $\alpha_0 = (\aleph_3).\mathrm{ord}$; thus the hypothesis is satisfied in a concrete formal model of the framework. The paper does not establish that \lean{HasCHThreshold} is satisfiable in a model of ZFC, nor does it establish the precise value of $\alpha$ in general. The observation recorded in the source, that for $\alpha = \aleph_2$ the formulation is not equivalent to \lean{CH\_iff\_canon}, clarifies that the choice of $\alpha$ requires $\alpha > \aleph_2$.
+
+A future work is to identify, under additional set-theoretic hypotheses such as large cardinals or the Proper Forcing Axiom, a canonical value of $\alpha$ for which \lean{HasCHThreshold} is satisfiable in a model of ZFC.
+
+\subsection{The infinite-dimensional Weyl system}
+\label{sec:limits-chiral}
+
+The chiral model of \S\ref{sec:chiral} is a $2 \times 2$ model over $M_2(\mathbb{C})$. It is not a physical model, and the identifications $U_C = \sigma_X$, $U_L = \sigma_Z$, $\mathrm{CH} = -\sigma_Y$ are modelling choices motivated by the non-commutation of forcing operations, not forced by any mathematical principle. Its role is to exhibit the structure of the chiral reading: the parametrized Hamiltonian, the projector $P_{\mathrm{CH}}$, the uniqueness of the ground projector and the trace characterization of the orientation.
+
+The infinite-dimensional lift is now available for the operator that matters, namely the chirality. Let $H$ be a complex Hilbert space and let $U_C, U_L \in \mathcal{L}(H)$ be unitary with the Weyl relation $U_CU_L = e^{i\theta}U_LU_C$ and $\sin\theta \neq 0$.
+
+\begin{definition}[Weyl system; \lean{WeylForcingSystem}]
+\label{def:weyl-system}
+A \lean{WeylForcingSystem} on $H$ consists of bounded operators $U_C, U_L \in \mathcal{L}(H)$, a phase $\theta \in \mathbb{R}$ with $\sin\theta \neq 0$, the four unitarity identities $U_C^{\dagger}U_C = U_CU_C^{\dagger} = U_L^{\dagger}U_L = U_LU_L^{\dagger} = \mathbf{1}$, and the Weyl relation above. \emph{No self-adjointness of $U_C$ or $U_L$ is required.}
+\end{definition}
+
+\begin{definition}[Weyl product and chirality; \lean{W}, \lean{chi}]
+\label{def:weyl-chi}
+Put $W := U_CU_L$ and $\hat\chi := (2i)^{-1}\bigl(W - W^{\dagger}\bigr)$, the normalized anti-Hermitian part of $W$.
+\end{definition}
+
+\begin{theorem}[Self-adjointness; \lean{weyl\_chi\_selfAdjoint}, \lean{chi\_adjoint\_eq}]
+\label{thm:weyl-selfadjoint}
+For every \lean{WeylForcingSystem} on every complex Hilbert space $H$, $\hat\chi^{\dagger} = \hat\chi$. The statement uses unitarity only: no self-adjointness of $U_C, U_L$, and no condition on $\theta$ beyond $\sin\theta \neq 0$, enters the proof.
+\end{theorem}
+
+\begin{proof}
+$\hat\chi^{\dagger} = \overline{(2i)^{-1}}(W^{\dagger} - W)$; since $\overline{1/(2i)} = -1/(2i)$ and $(W^{\dagger})^{\dagger} = W$, this equals $(2i)^{-1}(W - W^{\dagger}) = \hat\chi$.
+\end{proof}
+
+\begin{theorem}[Weyl decomposition; \lean{W\_eq\_selfAdjointPart\_add\_I\_chi}]
+\label{thm:weyl-decomposition}
+Let $A := \tfrac12(W + W^{\dagger})$ (\lean{selfAdjointPart}). Then $A$ is self-adjoint and $W = A + i\hat\chi$.
+\end{theorem}
+
+\begin{theorem}[$W$ is unitary; \lean{W\_unitary\_left}, \lean{W\_unitary\_right}, \lean{W\_ne\_zero}]
+\label{thm:W-unitary}
+$W^{\dagger}W = WW^{\dagger} = \mathbf{1}$; on a non-trivial Hilbert space $W \neq 0$.
+\end{theorem}
+
+\begin{theorem}[The commutator is a scalar multiple of $W$; \lean{commutator\_eq\_smul}, \lean{oldChi\_eq\_smul}]
+\label{thm:old-chi}
+In any Weyl system,
+\[
+  U_LU_C = e^{-i\theta}W,
+  \qquad
+  U_CU_L - U_LU_C = \bigl(1 - e^{-i\theta}\bigr)W,
+\]
+and therefore
+\[
+  \frac{1}{2i\sin\theta}\bigl(U_CU_L - U_LU_C\bigr) = \frac{1 - e^{-i\theta}}{2i\sin\theta}\,W .
+\]
+\end{theorem}
+
+\begin{remark}[Why self-adjointness of $U_C, U_L$ was dropped]
+\label{rem:why-dropped}
+Theorem~\ref{thm:old-chi} shows that the commutator-based chirality of the earlier presentation is a scalar multiple of a unitary: its self-adjointness never followed from unitarity alone. Moreover the pair used in \S\ref{sec:chiral} is $U_C = \sigma_X$, $U_L = \sigma_Z$, which anticommute; the Weyl phase is then $e^{i\theta} = -1$, so $\theta = \pi$ and $\sin\theta = 0$, and the coefficient $1/(2i\sin\theta)$ is undefined. The anti-Hermitian definition of $\hat\chi$ removes the coefficient and makes the chirality self-adjoint for every unitary pair.
+\end{remark}
+
+\begin{remark}[What is still not formalized]
+\label{rem:weyl-open}
+No concrete instance of \lean{WeylForcingSystem} is exhibited --- for example a clock-and-shift pair on $\mathbb{C}^{n}$, which realizes $e^{i\theta} = e^{2\pi i/n}$ with $\sin\theta \neq 0$ for $n \ge 3$ --- and the class is not proved inhabited. What is proved is the conditional statement: every instance has a self-adjoint chirality satisfying Theorem~\ref{thm:weyl-decomposition}. Exhibiting an instance is a matter of writing down the matrices; connecting it to forcing is the representation-theoretic project of \S\ref{sec:limits-roadmap}.
+\end{remark}
+
+The higher-dimensional extensions of the finite-dimensional chiral sector ($3 \times 3$, $4 \times 4$, and $n \times n$) are described in Remark~\ref{rem:higher-dim}.
+
+\subsection{The arrow AIR $\Rightarrow$ AOT $\Rightarrow$ CH}
+\label{sec:limits-arrow}
+
+Part of the arrow is now closed. What is proved:
+\begin{itemize}
+\item \lean{typeB\_impossible\_under\_air} and its bridge \lean{DeltaLogic.typeB\_impossible\_of\_irrev} establish that, under \lean{VectorAIR}, no pure type-B step can occur along an admissible extension.
+\item \lean{air\_imp\_pos\_orient} and \lean{air\_imp\_ground\_ch} (Theorems~\ref{thm:air-pos}, \ref{thm:air-ground}) establish
+\[
+  \lean{VectorAIR} \;\Rightarrow\; s = +1 \;\Rightarrow\; \operatorname{Tr}\bigl(\rho_{\mathrm{ground}}(s)\cdot P_{\mathrm{CH}}\bigr) = 1,
+\]
+conditionally on \lean{ReversedOrderForcesTypeB} (Definition~\ref{def:reversed-order}).
+\end{itemize}
+
+What remains open is exactly one thing: deriving \lean{ReversedOrderForcesTypeB} from the forcing theory, that is, proving that the reversed operational order $U_L$ before $U_C$ requires a pure cardinal-collapse step. This is a statement about forcing orders, not about the linear algebra of \S\ref{sec:chiral}. The arrow is no longer a bare conjunction: the implication exists, and its sole gap is the modelling premise, which is displayed rather than hidden.
+
+\subsection{The parity sentence and CH}
+\label{sec:limits-parity}
+
+The parity formula is now a sentence of the framework (\S\ref{sec:parity-sentence}), evaluated in the multiverse $\mathbb{N}$, and its frequency $1/2$ is a theorem (Theorem~\ref{thm:parity-freq}). What remains open is the link with CH: the model $\mathbb{N}$ is not a model of ZFC, and no set-theoretic sentence with asymptotic frequency strictly between $0$ and $1$ is known. The parity sentence witnesses that indeterminacy is representable in the framework; it does not exhibit an indeterminate set-theoretic statement.
+
+\subsection{Status of the claims}
+\label{sec:limits-table}
+
+Table~\ref{tab:honesty} states, for each claim of the paper, its status in the formalization.  As in the companion paper, the status column uses four labels: \leanm{def} for a definition or structure, \statP{} for a theorem proved unconditionally, \statC{} for a theorem proved from a class field or a structural hypothesis displayed in its statement, and \statH{} for a class field or hypothesis that is carried rather than proved.  The table distinguishes, in particular, the class fields of the framework --- parameters of a structure, not axioms of the logic --- from the structural hypotheses of individual results.  Open problems are listed after the table.
+
+\subsection{Status table and future work}
+\label{sec:limits-roadmap}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.080\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\caption{Status of every claim of the paper. \texttt{def} marks a definition or structure; \statP{} a theorem proved unconditionally; \statC{} a theorem proved from hypotheses displayed in its statement; \statH{} a class field or a hypothesis carried rather than proved (a parameter of a structure, not an axiom of the logic). The only axioms of the logic involved are \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Open problems are listed after the table.}\label{tab:honesty}\\
+\toprule
+\textbf{Claim} & \textbf{Lean identifier} & \textbf{Status} & \textbf{Assumption or caveat} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Claim} & \textbf{Lean identifier} & \textbf{Status} & \textbf{Assumption or caveat} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{@{}l}{\emph{continued on next page}}\\
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{4}{@{}l}{\emph{(A) Definitions and structures (\texttt{def})}}\\
+\midrule
+Multiverse class & \leanid{MetaMultiverse} & def & nonempty model, extension relation, reflexivity \\
+Symbolic multiverse & \leanid{SymbolicMultiverse} & def & adds reals, admissible space, encoding \\
+Ergodic multiverse & \leanid{ErgodicMultiverse} & def & probability measure, shift invariance, ergodicity, mixing \\
+CH multiverse & \leanid{CHMultiverse} & def & CH linked to canonical complexity \\
+Birkhoff multiverse & \leanid{BirkhoffMultiverse} & def & carries the pointwise Birkhoff field \\
+Forcing-direction multiverse & \leanid{ForcingDirectionMultiverseV2} & def & threshold $\kappa$ and unbounded growth \\
+Ergodic CH multiverse & \leanid{ErgodicCHMultiverseV2} & def & combined class used by \leanid{ch\_\allowbreak fragile\_\allowbreak ae} \\
+Cardinal tower model & \leanid{CardinalTowerModel} & def & levels are ordinals \\
+Bernoulli product measure & \leanid{bernoulli} & def & infinite product of the fair coin \\
+Bernoulli tower instance & \leanid{instErgodicCHMultiverseV2Tower} & def & concrete instance of \S\ref{sec:method-bernoulli} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(B) Proved unconditionally (\statP)}}\\
+\midrule
+Parity sentence has frequency $1/2$ & \leanid{parity\_\allowbreak traj\_\allowbreak freq} & \statP & in the multiverse $\mathbb{N}$; explicit computation \\
+Odd count is $N/2$ & \leanid{countOdd\_\allowbreak eq} & \statP & --- \\
+Ergodic and Birkhoff instances on $\mathbb{N}$ & \leanid{instErgodicNat}, \leanid{instBirkhoffNat} & \statP & Dirac at a shift-fixed point \\
+Ground projector is unique & \leanid{groundProj\_\allowbreak unique} & \statP & $\varepsilon>0$, $s \in \{+1, -1\}$ \\
+Spectral decomposition of $H(s)$ & \leanid{H\_\allowbreak spectral\_\allowbreak decomp} & \statP & $s \in \{+1, -1\}$ \\
+Trace against $P_{\mathrm{CH}}$ is $(1+s)/2$ & \leanid{trace\_\allowbreak rhoGround\_\allowbreak mul\_\allowbreak PCH} & \statP & $s \in \{+1, -1\}$ \\
+$\operatorname{Tr}=1 \iff s=+1$ & \leanid{ground\_\allowbreak proj\_\allowbreak eq\_\allowbreak one\_\allowbreak iff} & \statP & $\varepsilon>0$, $s \in \{+1, -1\}$ \\
+$\operatorname{Tr}=0$ for $s=-1$ & \leanid{ground\_\allowbreak proj\_\allowbreak eq\_\allowbreak zero} & \statP & --- \\
+Diagonal ground state: trace $1$, gap $2\varepsilon$ & \leanid{ground\_\allowbreak trace\_\allowbreak one} & \statP & $\varepsilon>0$; $2 \times 2$ model \\
+No type-B step under AIR & \leanid{typeB\_\allowbreak impossible\_\allowbreak under\_\allowbreak air}, \leanid{typeB\_\allowbreak impossible\_\allowbreak of\_\allowbreak irrev} & \statP & \leanid{VectorAIR} \\
+Weyl chirality is self-adjoint & \leanid{weyl\_\allowbreak chi\_\allowbreak selfAdjoint} & \statP & any unitary pair, any Hilbert space \\
+Weyl decomposition $W = A + i\hat\chi$ & \leanid{W\_\allowbreak eq\_\allowbreak selfAdjointPart\_\allowbreak add\_\allowbreak I\_\allowbreak chi} & \statP & any unitary pair \\
+Commutator equals $(1-e^{-i\theta})W$ & \leanid{commutator\_\allowbreak eq\_\allowbreak smul}, \leanid{oldChi\_\allowbreak eq\_\allowbreak smul} & \statP & any Weyl system \\
+$\omega_1^{M}$ unique; $\mathrm{CH}^{\mathrm{int}}$ invariant & \leanid{internalOmega1\_\allowbreak unique}, \leanid{ch\_\allowbreak internal\_\allowbreak congr} & \statP & same carrier \\
+External CH false on countable models & \leanid{not\_\allowbreak ch\_\allowbreak internal\_\allowbreak ext\_\allowbreak of\_\allowbreak countable} & \statP & countable carrier \\
+Replacement closure & \leanid{replacement\_\allowbreak mem} & \statP & codomain in the carrier \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(C) Proved unconditionally: non-trivial Bernoulli model (\statP)}}\\
+\midrule
+Bernoulli shift invariance & \leanid{shift\_\allowbreak measure\_\allowbreak preserving} & \statP & product measure on $\{0,1\}^{\mathbb{N}}$ \\
+Mixing and ergodicity of the Bernoulli measure & \leanid{mixing}, \leanid{ergodic} & \statP & boxes and $\pi$--$\lambda$ argument \\
+Almost every code has infinitely many $1$s & \leanid{ae\_\allowbreak infinitely\_\allowbreak many\_\allowbreak ones} & \statP & product measure estimate \\
+Cardinal tower: CH iff level $0$ & \leanid{towerCH\_\allowbreak iff\_\allowbreak level\_\allowbreak zero}, \leanid{tower\_\allowbreak ch\_\allowbreak changes\_\allowbreak truth} & \statP & CH true at $0$, false at $1$ \\
+Threshold at $(\aleph_3).\mathrm{ord}$ & \leanid{tower\_\allowbreak hasCHThreshold} & \statP & \leanid{HasCHThreshold} for the tower \\
+Unbounded growth up to $\kappa=(\aleph_\omega).\mathrm{ord}$ & \leanid{tower\_\allowbreak unbounded\_\allowbreak ae\_\allowbreak upto} & \statP & every admissible complexity \\
+Bernoulli fragility of CH & \leanid{tower\_\allowbreak ch\_\allowbreak fragile\_\allowbreak ae} & \statP & no class hypotheses left \\
+Threshold Birkhoff fragment & \leanid{tower\_\allowbreak birkhoff\_\allowbreak threshold}, \leanid{tower\_\allowbreak birkhoff\_\allowbreak threshold\_\allowbreak ge} & \statP & frequency $0$ / $1$ below $\kappa$ \\
+Coding is not injective & \leanid{encode\_\allowbreak not\_\allowbreak injective} & \statP & constant trajectories at $0$ and $1$ share code \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(D) Proved conditionally (\statC)}}\\
+\midrule
+Dynamical trichotomy & \leanid{exists\_\allowbreak attractor\_\allowbreak ae} & \statC & class field \leanid{BirkhoffMultiverse.\allowbreak birkhoff} \\
+CH is $\Delta$-false a.e. & \leanid{ch\_\allowbreak fragile\_\allowbreak ae}, \leanid{ch\_\allowbreak deltaFalse\_\allowbreak ae} & \statC & \leanid{CH\_\allowbreak iff\_\allowbreak canon}, \leanid{HasCHThreshold} $\alpha$, \leanid{unbounded\_\allowbreak ae\_\allowbreak upto}, $\alpha<\kappa$ \\
+AIR $\Rightarrow s=+1$ & \leanid{air\_\allowbreak imp\_\allowbreak pos\_\allowbreak orient} & \statC & \leanid{ReversedOrderForcesTypeB} \\
+AIR $\Rightarrow \operatorname{Tr}=1$ & \leanid{air\_\allowbreak imp\_\allowbreak ground\_\allowbreak ch} & \statC & \leanid{ReversedOrderForcesTypeB}, $\varepsilon>0$ \\
+CH value converges to $1$ & \leanid{chiral\_\allowbreak tendsto\_\allowbreak conj} & \statC & decay of the error sequence \\
+Joint coherence of the two readings & \leanid{fragile\_\allowbreak ae\_\allowbreak conj} & \statC & the fragile statement is a hypothesis \\
+$\mathrm{CH}^{\mathrm{int}} \iff$ internal bijection with $\omega_1^{M}$ & \leanid{ch\_\allowbreak internal\_\allowbreak iff\_\allowbreak bij} & \statC & an internal $\omega_1$ exists \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{(E) Class fields and structural hypotheses (\statH)}}\\
+\midrule
+CH linked to $C_{\mathrm{canon}} = \aleph_2$ & \leanid{CH\_\allowbreak iff\_\allowbreak canon} & \statH & class field of \leanid{CHMultiverse} \\
+Unbounded growth up to $\kappa$ & \leanid{unbounded\_\allowbreak ae\_\allowbreak upto} & \statH & field of the forcing-direction multiverse class \\
+Pointwise ergodic theorem & \leanid{BirkhoffMultiverse.birkhoff} & \statH & class field of \leanid{BirkhoffMultiverse} \\
+Fragile threshold of CH & \leanid{HasCHThreshold} & \statH & value of $\alpha$ open in ZFC models \\
+Orientation & \leanid{IsOrientation} & \statH & $s \in \{+1, -1\}$ \\
+Reversed order needs a type-B step & \leanid{ReversedOrderForcesTypeB} & \statH & residue of \S\ref{sec:limits-arrow} \\
+\end{longtable}
+\end{center}
+
+The open problems of the framework, in decreasing order of tractability, are the following.
+\begin{enumerate}
+\item \emph{Proof of Birkhoff in Lean 4.} The pointwise ergodic theorem is provable from \texttt{mathlib4} results on ergodic theory; this would remove the field \lean{BirkhoffMultiverse.birkhoff}.
+\item \emph{Precise value of the threshold $\alpha$.} Identify, under additional set-theoretic hypotheses, a canonical value of $\alpha$ for which \lean{HasCHThreshold} is satisfiable.
+\item \emph{Existence and absoluteness of $\omega_1^{M}$.} Prove Hartogs' theorem inside $\mathrm{ZFSet}$ and establish the absoluteness of internal bijections, so that $\mathrm{CH}^{\mathrm{int}}$ is transported along extensions and \lean{CH\_iff\_canon} can be derived for the relevant layer.
+\item \emph{A concrete Weyl pair.} Exhibit an instance of \lean{WeylForcingSystem}, for example a clock-and-shift pair on $\mathbb{C}^{n}$.
+\item \emph{Birkhoff for the non-degenerate Bernoulli tower.} The Bernoulli-shift model of \S\ref{sec:method-bernoulli} supplies an \lean{ErgodicCHMultiverseV2} and proves \lean{tower\_ch\_fragile\_ae}, but does not instantiate \lean{BirkhoffMultiverse}; proving the pointwise ergodic theorem in \texttt{mathlib4} and adapting it to the tower coding remains open.
+\item \emph{Intermediate sentences.} Identify set-theoretic sentences whose $\Delta$-value lies strictly between $0$ and $1$, and relate them to the parity phenomenon.
+\item \emph{The premise of the arrow.} Derive \lean{ReversedOrderForcesTypeB} from the theory of forcing orders.
+\end{enumerate}
+
+The first four are, in our view, the most promising: they are well-defined, they do not require new mathematical ideas, and they would substantially strengthen the framework's claim to be a mathematical theory of CH rather than a formalization of a modelling scenario.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+We have presented Delta Logic, a meta-theoretic framework in which the truth value of a set-theoretic sentence is determined by its asymptotic behaviour along coherent trajectories of generic extensions. The framework is formalized in \Lean{} against \texttt{mathlib4}, with no \texttt{sorry} and with every assumption listed in Table~\ref{tab:honesty}. Within the framework we have proved that the Continuum Hypothesis is asymptotically fragile under three structural hypotheses; that the parity sentence is a sentence of the framework with Ces\`aro frequency exactly $1/2$ in an explicit multiverse, so that non-vacuity is a theorem rather than a desideratum; that the chiral reading of CH is governed by a parametrized Hamiltonian whose ground projector is unique and whose ground-state trace is $(1+s)/2$, so that the orientation $s=+1$ is characterized by unit trace; that vector AIR selects that orientation conditionally on the reversed order requiring a cardinal-collapse step; that CH admits an internal formulation over $\mathrm{ZFSet}$ whose predicate is invariant under external countability; and that the infinite-dimensional chirality operator is self-adjoint for every pair of unitary operators.  These abstract results are complemented by the non-degenerate Bernoulli-shift cardinal-tower model of \S\ref{sec:method-bernoulli}, where CH holds at the initial level, fails past the threshold $(\aleph_3).\mathrm{ord}$, and is proved $\Delta$-false almost everywhere (\lean{tower\_ch\_fragile\_ae}) without class hypotheses.
+
+The paper leaves several open problems, listed in \S\ref{sec:limits-roadmap}. The most pressing are: proving the pointwise ergodic theorem in \Lean{} against \texttt{mathlib4}, thereby removing the Birkhoff field; identifying a canonical value of the threshold $\alpha$ under additional set-theoretic hypotheses; proving the existence and absoluteness of $\omega_1^{M}$, so that the abstract link between CH and canonical complexity can be derived rather than assumed; and deriving the premise of the arrow of \S\ref{sec:chiral-air} from the theory of forcing orders. Each is well-defined.
+
+A wider question, which the paper does not settle, concerns the philosophical status of Delta Logic: whether it is a proposal about the \emph{truth} of set-theoretic sentences or about the \emph{dynamics} of forcing. The results are compatible with both readings, and we have deliberately avoided taking sides. What the paper does establish, independently of philosophical commitments, is that the asymptotic behaviour of a sentence along trajectories of generic extensions can be described with sufficient precision to yield non-trivial theorems, that these theorems can be mechanized, and that the assumptions on which they rest can be exhibited one by one.
+
+\begin{thebibliography}{99}
+
+\bibitem{Godel1940}
+K.~G\"odel,
+\emph{The Consistency of the Continuum Hypothesis},
+Annals of Mathematics Studies, vol.~3,
+Princeton University Press, Princeton, NJ, 1940.
+
+\bibitem{Cohen1963}
+P.~J. Cohen,
+The independence of the continuum hypothesis,
+\emph{Proceedings of the National Academy of Sciences USA},
+50(6):1143--1148, 1963.
+
+\bibitem{Cohen1964}
+P.~J. Cohen,
+The independence of the continuum hypothesis, II,
+\emph{Proceedings of the National Academy of Sciences USA},
+51(1):105--110, 1964.
+
+\bibitem{Hamkins2012}
+J.~D. Hamkins,
+The set-theoretic multiverse,
+\emph{The Review of Symbolic Logic},
+5(3):416--449, 2012.
+
+\bibitem{DiMauro2026DeltaLogic}
+L.~Di Mauro,
+Delta Logic: formalizing $\Delta$-Dynamical Set Theory and
+$\Delta$-Quantum Logic in Lean~4,
+\url{https://github.com/LucaDiMauro96/Delta-Logic-Lean4}, 2026.
+
+\bibitem{mathlib}
+The mathlib Community,
+The Lean mathematical library,
+in: \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, pp.~367--381, 2020.
+
+\end{thebibliography}
+
+\end{document}

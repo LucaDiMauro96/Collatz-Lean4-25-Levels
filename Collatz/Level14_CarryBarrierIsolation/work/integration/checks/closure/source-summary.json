@@ -1,0 +1,24 @@
+{
+  "source": "components/Closure.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": [],
+  "public_declarations": 24,
+  "private_declarations": 0,
+  "apostrophe_declarations": [],
+  "attributed_declarations": [],
+  "standalone_attribute_commands": [],
+  "decide_sites": [
+    {
+      "line": 79,
+      "text": "exact Nat.div_pos (Nat.le_of_dvd hn hdvd) (by decide)"
+    },
+    {
+      "line": 80,
+      "text": "\u00b7 exact Nat.div_pos (by omega) (by decide)"
+    }
+  ]
+}

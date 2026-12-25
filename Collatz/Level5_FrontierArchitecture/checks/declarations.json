@@ -1,0 +1,2075 @@
+{
+  "declarations": [
+    {
+      "name": "CollatzLevel5BitLength.bitLength",
+      "kind": "abbrev",
+      "line": 28,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.acceleratedStep",
+      "kind": "def",
+      "line": 31,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.two_mul_acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 35,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.two_mul_acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 44,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.size_acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 54,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.lt_acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 75,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.size_acceleratedStep_bounds_of_odd_pos",
+      "kind": "theorem",
+      "line": 83,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.size_acceleratedStep_eq_or_eq_add_one_of_odd_pos",
+      "kind": "theorem",
+      "line": 100,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.size_acceleratedStep_eq_add_one_iff_of_odd_pos",
+      "kind": "theorem",
+      "line": 108,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.size_acceleratedStep_eq_iff_of_odd_pos",
+      "kind": "theorem",
+      "line": 128,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.size_acceleratedStep_cases_of_odd_pos",
+      "kind": "theorem",
+      "line": 149,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.test_zero",
+      "kind": "theorem",
+      "line": 164,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.test_one",
+      "kind": "theorem",
+      "line": 168,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.test_three",
+      "kind": "theorem",
+      "line": 173,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.test_five",
+      "kind": "theorem",
+      "line": 178,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5BitLength.test_nine",
+      "kind": "theorem",
+      "line": 183,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.acceleratedStep",
+      "kind": "def",
+      "line": 204,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.acceleratedOrbit",
+      "kind": "def",
+      "line": 208,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 210,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.acceleratedStep_zero",
+      "kind": "theorem",
+      "line": 212,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.acceleratedOrbit_zero_start",
+      "kind": "theorem",
+      "line": 216,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.OrbitBounded",
+      "kind": "def",
+      "line": 220,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.PowerBounded",
+      "kind": "def",
+      "line": 224,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.SizeBounded",
+      "kind": "def",
+      "line": 228,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.FiniteBitSupport",
+      "kind": "def",
+      "line": 233,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.size_le_iff_lt_twoPow",
+      "kind": "theorem",
+      "line": 238,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.lt_twoPow_iff_testBit_window",
+      "kind": "theorem",
+      "line": 244,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.size_le_iff_testBit_window",
+      "kind": "theorem",
+      "line": 254,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.powerBounded_iff_sizeBounded",
+      "kind": "theorem",
+      "line": 259,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.powerBounded_iff_finiteBitSupport",
+      "kind": "theorem",
+      "line": 268,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.orbitBounded_iff_powerBounded",
+      "kind": "theorem",
+      "line": 277,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.orbitBounded_iff_sizeBounded",
+      "kind": "theorem",
+      "line": 290,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.orbitBounded_iff_finiteBitSupport",
+      "kind": "theorem",
+      "line": 294,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.sizeBounded_iff_finiteBitSupport",
+      "kind": "theorem",
+      "line": 298,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.zero_powerBounded",
+      "kind": "theorem",
+      "line": 303,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.zero_orbitBounded",
+      "kind": "theorem",
+      "line": 307,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.zero_sizeBounded",
+      "kind": "theorem",
+      "line": 310,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.zero_finiteBitSupport",
+      "kind": "theorem",
+      "line": 313,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.orbit_eq_zero_of_lt_twoPow_zero",
+      "kind": "theorem",
+      "line": 317,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.orbit_one_eq_zero_of_lt_twoPow_zero",
+      "kind": "theorem",
+      "line": 324,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.exists_fin_orbit_collision",
+      "kind": "theorem",
+      "line": 332,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.exists_lt_orbit_eq_of_powerBounded",
+      "kind": "theorem",
+      "line": 344,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.exists_positive_period_of_powerBounded",
+      "kind": "theorem",
+      "line": 358,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.exists_positive_period_of_orbitBounded",
+      "kind": "theorem",
+      "line": 371,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Bounded.zero_witness_of_positive_period_bound",
+      "kind": "theorem",
+      "line": 381,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Coherent.Coherent2AdicInt",
+      "kind": "structure",
+      "line": 399,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Coherent.natTo2Adic",
+      "kind": "def",
+      "line": 405,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Coherent.natTo2Adic_residue",
+      "kind": "theorem",
+      "line": 410,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Coherent.StabilizesFrom",
+      "kind": "def",
+      "line": 414,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Coherent.HighBitStabilization",
+      "kind": "def",
+      "line": 418,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Coherent.IsFinitaryProgram",
+      "kind": "abbrev",
+      "line": 422,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Coherent.acceleratedOrbit",
+      "kind": "abbrev",
+      "line": 425,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Coherent.stabilizesFrom_natTo2Adic_iff_lt_twoPow",
+      "kind": "theorem",
+      "line": 430,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Coherent.isFinitaryProgram_natTo2Adic",
+      "kind": "theorem",
+      "line": 451,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Coherent.stabilizesFrom_natTo2Adic_iff_testBit_window",
+      "kind": "theorem",
+      "line": 457,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Coherent.OrbitHighBitStabilization",
+      "kind": "def",
+      "line": 464,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Coherent.orbitBounded_iff_orbitHighBitStabilization",
+      "kind": "theorem",
+      "line": 468,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Coherent.orbitHighBitStabilization_iff_finiteBitSupport",
+      "kind": "theorem",
+      "line": 479,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.natResidue",
+      "kind": "def",
+      "line": 515,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.StableFrom",
+      "kind": "def",
+      "line": 518,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.FinitaryStream",
+      "kind": "def",
+      "line": 522,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.natResidue_eq_self_of_lt",
+      "kind": "lemma",
+      "line": 524,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.stableFrom_natResidue_iff",
+      "kind": "theorem",
+      "line": 530,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.StableFrom.mono",
+      "kind": "theorem",
+      "line": 551,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.finitaryStream_natResidue",
+      "kind": "theorem",
+      "line": 558,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.stableFrom_natResidue_zero_iff",
+      "kind": "theorem",
+      "line": 562,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.stabilization_boundary_tests",
+      "kind": "theorem",
+      "line": 568,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.finitaryStream_natResidue_iff",
+      "kind": "theorem",
+      "line": 578,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.PositivePeriodicPoint",
+      "kind": "def",
+      "line": 587,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.NontrivialPositivePeriodic",
+      "kind": "def",
+      "line": 591,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.OnlyTrivialPositiveCycles",
+      "kind": "def",
+      "line": 595,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.FinitaryNaturalCycleExclusion",
+      "kind": "def",
+      "line": 600,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.finitaryNaturalCycleExclusion_iff_onlyTrivialPositiveCycles",
+      "kind": "theorem",
+      "line": 607,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.finitaryStream_of_positivePeriodicPoint",
+      "kind": "theorem",
+      "line": 624,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.exists_uniform_stableFrom_of_fintype",
+      "kind": "theorem",
+      "line": 631,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.acceleratedStep",
+      "kind": "def",
+      "line": 640,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.NontrivialPeriodicPoint",
+      "kind": "def",
+      "line": 646,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.zero_nontrivialPeriodicPoint",
+      "kind": "theorem",
+      "line": 650,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.accelerated_one_positivePeriodicPoint",
+      "kind": "theorem",
+      "line": 655,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.accelerated_two_positivePeriodicPoint",
+      "kind": "theorem",
+      "line": 661,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.accelerated_trivial_cycles_are_finitary",
+      "kind": "theorem",
+      "line": 668,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.periodicLambda",
+      "kind": "def",
+      "line": 675,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.periodicAffineMap",
+      "kind": "def",
+      "line": 680,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.periodicAffineMap_fixed_iff_cycleEquation",
+      "kind": "theorem",
+      "line": 685,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.PositiveNaturalCycleEquation",
+      "kind": "def",
+      "line": 703,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.PositiveNaturalAffineFixed",
+      "kind": "def",
+      "line": 707,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.positiveNaturalAffineFixed_iff_cycleEquation",
+      "kind": "theorem",
+      "line": 712,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.positiveNaturalCycleEquation_iff_lambda_dvd_and_correction_pos",
+      "kind": "theorem",
+      "line": 726,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.PositivePeriodicData",
+      "kind": "structure",
+      "line": 753,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.positiveNaturalAffineFixed_iff_lambda_dvd",
+      "kind": "theorem",
+      "line": 762,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.positive_rational_affine_fixed_can_be_spurious",
+      "kind": "theorem",
+      "line": 771,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.negative_lambda_affine_fixed_is_not_positive",
+      "kind": "theorem",
+      "line": 784,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.PositiveCycleEquationData",
+      "kind": "def",
+      "line": 797,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.HeightFreeRank",
+      "kind": "def",
+      "line": 803,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.no_heightFreeRank",
+      "kind": "theorem",
+      "line": 810,
+      "protected": false
+    },
+    {
+      "name": "CollatzLevel5Periodic.stableFrom_of_height_bound",
+      "kind": "theorem",
+      "line": 827,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.acceleratedStep",
+      "kind": "def",
+      "line": 855,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.acceleratedOrbit",
+      "kind": "def",
+      "line": 859,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 861,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 863,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.oddBit",
+      "kind": "def",
+      "line": 868,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.oddCount",
+      "kind": "def",
+      "line": 871,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.cesaroMean",
+      "kind": "def",
+      "line": 875,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.thetaCrit",
+      "kind": "def",
+      "line": 879,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.HasOddFrequencyLimSupBelow",
+      "kind": "def",
+      "line": 882,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.DiophantineFinitePrefixRigidity",
+      "kind": "structure",
+      "line": 886,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.LyapunovDescentHypothesis",
+      "kind": "def",
+      "line": 891,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.BoundedOrbit",
+      "kind": "def",
+      "line": 896,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.EveryPositiveOrbitBounded",
+      "kind": "def",
+      "line": 900,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.ReachesOne",
+      "kind": "def",
+      "line": 904,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.PositivePeriodicPoint",
+      "kind": "def",
+      "line": 908,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.OnlyTrivialPositiveCycles",
+      "kind": "def",
+      "line": 912,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.StrictDescent",
+      "kind": "def",
+      "line": 916,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.iterate_pos",
+      "kind": "theorem",
+      "line": 920,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.exists_lt_iterate_eq_of_boundedOrbit",
+      "kind": "theorem",
+      "line": 929,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.boundedOrbit_meets_positive_period",
+      "kind": "theorem",
+      "line": 938,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.reachesOne_of_boundedOrbit",
+      "kind": "theorem",
+      "line": 948,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.boundedOrbit_of_period",
+      "kind": "theorem",
+      "line": 962,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.boundedOrbit_of_reaches_bounded",
+      "kind": "theorem",
+      "line": 973,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.acceleratedStep_pos",
+      "kind": "theorem",
+      "line": 989,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.acceleratedStep_zero",
+      "kind": "theorem",
+      "line": 995,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.acceleratedStep_one",
+      "kind": "theorem",
+      "line": 998,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.acceleratedStep_two",
+      "kind": "theorem",
+      "line": 1001,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.acceleratedOrbit_pos",
+      "kind": "theorem",
+      "line": 1005,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.acceleratedOrbit_zero_start",
+      "kind": "theorem",
+      "line": 1010,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.positivePeriodicPoint_one",
+      "kind": "theorem",
+      "line": 1014,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.positivePeriodicPoint_two",
+      "kind": "theorem",
+      "line": 1019,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.accelerated_one_bounded",
+      "kind": "theorem",
+      "line": 1024,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.boundedOrbit_of_reachesOne",
+      "kind": "theorem",
+      "line": 1029,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.boundedOrbit_of_strictDescent",
+      "kind": "theorem",
+      "line": 1035,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.collatz_bounded_of_strictDescent",
+      "kind": "theorem",
+      "line": 1059,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.strictDescent_of_rigidity_and_lyapunov",
+      "kind": "theorem",
+      "line": 1066,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.collatz_bounded_of_diophantine_rigidity_and_descent",
+      "kind": "theorem",
+      "line": 1074,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.reachesOne_of_bounded_positive_orbits",
+      "kind": "theorem",
+      "line": 1082,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.Level6",
+      "kind": "structure",
+      "line": 1091,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.Level7",
+      "kind": "def",
+      "line": 1097,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.level6_bounded",
+      "kind": "theorem",
+      "line": 1101,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.everyPositiveBounded_iff_level7",
+      "kind": "theorem",
+      "line": 1107,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.level6_implies_level7",
+      "kind": "theorem",
+      "line": 1117,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.level7_of_rigidity_and_lyapunov_and_cycles",
+      "kind": "theorem",
+      "line": 1122,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.reachesOne_one",
+      "kind": "theorem",
+      "line": 1129,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.reachesOne_two",
+      "kind": "theorem",
+      "line": 1132,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.zero_never_reachesOne",
+      "kind": "theorem",
+      "line": 1136,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.oddCountOn",
+      "kind": "def",
+      "line": 1156,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.cesaroMeanOn",
+      "kind": "def",
+      "line": 1160,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.HasOddFrequencyLimSupBelowOn",
+      "kind": "def",
+      "line": 1163,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.HasPositiveTimeDescent",
+      "kind": "def",
+      "line": 1166,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.NontrivialPositivePeriodicPoint",
+      "kind": "def",
+      "line": 1169,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.onlyTrivialPositiveCycles_iff_no_nontrivial",
+      "kind": "theorem",
+      "line": 1172,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.RefinedFinitaryCarryObstruction",
+      "kind": "structure",
+      "line": 1191,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.refinedCarry_iff_rigidity_and_cycles",
+      "kind": "theorem",
+      "line": 1196,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.refinedCarry_rigidity_projection",
+      "kind": "theorem",
+      "line": 1206,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.refinedCarry_cycle_projection",
+      "kind": "theorem",
+      "line": 1211,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.refinedCarry_of_rigidity_and_cycles",
+      "kind": "theorem",
+      "line": 1217,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.refinedCarry_iff_rigidity_and_no_nontrivial_cycles",
+      "kind": "theorem",
+      "line": 1225,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.RefinedCarryLyapunovInput",
+      "kind": "structure",
+      "line": 1234,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.refinedCarry_and_lyapunov_iff_input",
+      "kind": "theorem",
+      "line": 1239,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.RefinedCarryDescentBridge",
+      "kind": "def",
+      "line": 1249,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.RefinedFinitaryCarryObstructionOn",
+      "kind": "def",
+      "line": 1253,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.LyapunovDescentHypothesisOn",
+      "kind": "def",
+      "line": 1258,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.refinedCarryOn_accelerated_iff",
+      "kind": "theorem",
+      "line": 1263,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.lyapunovOn_accelerated_iff",
+      "kind": "theorem",
+      "line": 1273,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.refinedCarryLyapunovInput_iff_level6",
+      "kind": "theorem",
+      "line": 1279,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.strictDescent_of_refinedCarry_and_lyapunov",
+      "kind": "theorem",
+      "line": 1290,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.collatz_bounded_of_refinedCarry_and_lyapunov",
+      "kind": "theorem",
+      "line": 1299,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.reachesOne_of_refinedCarry_and_lyapunov",
+      "kind": "theorem",
+      "line": 1307,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.reachesOne_of_refinedCarryLyapunovInput",
+      "kind": "theorem",
+      "line": 1316,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.reachesOne_of_refinedCarry_and_descentBridge",
+      "kind": "theorem",
+      "line": 1322,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.reachesOne_iff_bounded_of_refinedCarry",
+      "kind": "theorem",
+      "line": 1329,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.accelerated_orbit_one_eq_one_or_two",
+      "kind": "theorem",
+      "line": 1341,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.lyapunov_of_reachesOne",
+      "kind": "theorem",
+      "line": 1355,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.onlyTrivialPositiveCycles_of_reachesOne",
+      "kind": "theorem",
+      "line": 1374,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.reachesOne_iff_bounded_and_cycles",
+      "kind": "theorem",
+      "line": 1405,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.zero_is_nontrivial_periodic_without_positivity",
+      "kind": "theorem",
+      "line": 1421,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.skipTwoDynamics",
+      "kind": "def",
+      "line": 1426,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.iterate_skipTwoDynamics",
+      "kind": "theorem",
+      "line": 1428,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.skipTwoDynamics_parity",
+      "kind": "theorem",
+      "line": 1438,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.skipTwoDynamics_onlyTrivialPositiveCycles",
+      "kind": "theorem",
+      "line": 1444,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.skipTwoDynamics_no_descent",
+      "kind": "theorem",
+      "line": 1452,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.skipTwoDynamics_oddCount_two",
+      "kind": "theorem",
+      "line": 1458,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.skipTwoDynamics_cesaroMean_two",
+      "kind": "theorem",
+      "line": 1463,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.skipTwoDynamics_limsup_two",
+      "kind": "theorem",
+      "line": 1468,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.thetaCrit_pos",
+      "kind": "theorem",
+      "line": 1476,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.skipTwoDynamics_low_frequency_two",
+      "kind": "theorem",
+      "line": 1480,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.low_frequency_and_cycle_exclusion_do_not_imply_descent",
+      "kind": "theorem",
+      "line": 1487,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.doubleShiftDynamics",
+      "kind": "def",
+      "line": 1505,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.le_iterate_doubleShiftDynamics",
+      "kind": "theorem",
+      "line": 1508,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.doubleShiftDynamics_onlyTrivialPositiveCycles",
+      "kind": "theorem",
+      "line": 1518,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.doubleShiftDynamics_no_descent",
+      "kind": "theorem",
+      "line": 1527,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.doubleShiftDynamics_iterate_even",
+      "kind": "theorem",
+      "line": 1534,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.doubleShiftDynamics_oddCount_of_pos",
+      "kind": "theorem",
+      "line": 1541,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.doubleShiftDynamics_cesaroMean_of_pos",
+      "kind": "theorem",
+      "line": 1567,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.doubleShiftDynamics_tendsto_zero",
+      "kind": "theorem",
+      "line": 1575,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.doubleShiftDynamics_limsup_zero",
+      "kind": "theorem",
+      "line": 1587,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.doubleShiftDynamics_refinedCarry",
+      "kind": "theorem",
+      "line": 1593,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.doubleShiftDynamics_not_lyapunov",
+      "kind": "theorem",
+      "line": 1601,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.refinedCarry_does_not_supply_lyapunov_in_general",
+      "kind": "theorem",
+      "line": 1611,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.thetaCrit_lt_one",
+      "kind": "theorem",
+      "line": 1627,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.skipTwoDynamics_oddCount_one",
+      "kind": "theorem",
+      "line": 1632,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.skipTwoDynamics_cesaroMean_one_of_pos",
+      "kind": "theorem",
+      "line": 1638,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.skipTwoDynamics_tendsto_one",
+      "kind": "theorem",
+      "line": 1646,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.skipTwoDynamics_limsup_one",
+      "kind": "theorem",
+      "line": 1653,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.skipTwoDynamics_not_low_frequency_one",
+      "kind": "theorem",
+      "line": 1658,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.binaryCount",
+      "kind": "def",
+      "line": 1664,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.binaryCesaroMean",
+      "kind": "def",
+      "line": 1668,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.HasBinaryFrequencyLimSupBelow",
+      "kind": "def",
+      "line": 1672,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.binaryCount_one",
+      "kind": "theorem",
+      "line": 1677,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.binaryCesaroMean_one_of_pos",
+      "kind": "theorem",
+      "line": 1690,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.binaryCesaroMean_one_tendsto",
+      "kind": "theorem",
+      "line": 1697,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.binaryCesaroMean_one_limsup",
+      "kind": "theorem",
+      "line": 1704,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.binary_one_low_frequency",
+      "kind": "theorem",
+      "line": 1709,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.binary_low_does_not_give_accelerated_low",
+      "kind": "theorem",
+      "line": 1715,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.alternating",
+      "kind": "def",
+      "line": 1749,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.alternating_nonneg",
+      "kind": "lemma",
+      "line": 1751,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.alternating_le_one",
+      "kind": "lemma",
+      "line": 1755,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.frequently_alternating_eq_one",
+      "kind": "lemma",
+      "line": 1759,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.frequently_alternating_eq_zero",
+      "kind": "lemma",
+      "line": 1765,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.liminf_alternating",
+      "kind": "theorem",
+      "line": 1772,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.limsup_alternating",
+      "kind": "theorem",
+      "line": 1782,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.thetaCrit",
+      "kind": "def",
+      "line": 1792,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.thetaCrit_pos",
+      "kind": "theorem",
+      "line": 1794,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.thetaCrit_lt_one",
+      "kind": "theorem",
+      "line": 1797,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.low_liminf_does_not_imply_low_limsup",
+      "kind": "theorem",
+      "line": 1803,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.prefixAverage",
+      "kind": "def",
+      "line": 1810,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.tendsto_prefixAverage_of_periodic",
+      "kind": "theorem",
+      "line": 1860,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.alternating_periodic",
+      "kind": "theorem",
+      "line": 1894,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.alternating_sum_two",
+      "kind": "theorem",
+      "line": 1901,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.alternating_tendsto_prefixAverage",
+      "kind": "theorem",
+      "line": 1907,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.orbitOddReal",
+      "kind": "def",
+      "line": 1917,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.HasOddFrequencyLimSupBelow",
+      "kind": "def",
+      "line": 1921,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.HasFiniteDescent",
+      "kind": "def",
+      "line": 1925,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.OnlyTrivialPositiveCycles",
+      "kind": "def",
+      "line": 1929,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.successorDynamics",
+      "kind": "def",
+      "line": 1933,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.iterate_successorDynamics",
+      "kind": "theorem",
+      "line": 1935,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.successorOdd_periodic",
+      "kind": "theorem",
+      "line": 1944,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.successorOdd_sum_two",
+      "kind": "theorem",
+      "line": 1953,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.successorOdd_tendsto",
+      "kind": "theorem",
+      "line": 1968,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.successorOdd_limsup",
+      "kind": "theorem",
+      "line": 1980,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.half_lt_thetaCrit",
+      "kind": "theorem",
+      "line": 1985,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.successorDynamics_low_frequency",
+      "kind": "theorem",
+      "line": 1999,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.successorDynamics_no_descent",
+      "kind": "theorem",
+      "line": 2005,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.successorDynamics_onlyTrivialPositiveCycles",
+      "kind": "theorem",
+      "line": 2012,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.low_frequency_and_cycle_exclusion_do_not_imply_descent",
+      "kind": "theorem",
+      "line": 2021,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.acceleratedStep",
+      "kind": "def",
+      "line": 2029,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.acceleratedOrbit",
+      "kind": "def",
+      "line": 2033,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.acceleratedOrbit_succ",
+      "kind": "lemma",
+      "line": 2035,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.acceleratedStep_one",
+      "kind": "theorem",
+      "line": 2039,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.acceleratedStep_two",
+      "kind": "theorem",
+      "line": 2042,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.acceleratedOrbit_one",
+      "kind": "theorem",
+      "line": 2046,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.accelerated_one_orbitOddReal",
+      "kind": "theorem",
+      "line": 2060,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.accelerated_one_parity_tendsto",
+      "kind": "theorem",
+      "line": 2069,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.binaryReal",
+      "kind": "def",
+      "line": 2076,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.binaryReal_one",
+      "kind": "theorem",
+      "line": 2080,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.sum_binaryReal_one",
+      "kind": "theorem",
+      "line": 2090,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.binary_one_tendsto_prefixAverage",
+      "kind": "theorem",
+      "line": 2102,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierCountermodels.accelerated_parity_frequency_ne_binary_frequency",
+      "kind": "theorem",
+      "line": 2112,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.acceleratedStep",
+      "kind": "def",
+      "line": 2143,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.acceleratedOrbit",
+      "kind": "def",
+      "line": 2147,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.size_step_zero",
+      "kind": "theorem",
+      "line": 2152,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.size_step_one_boundary",
+      "kind": "theorem",
+      "line": 2156,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.overflow_threshold_must_be_nonstrict",
+      "kind": "theorem",
+      "line": 2162,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.requested_size_tests",
+      "kind": "theorem",
+      "line": 2168,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.size_power_two_not_le_exponent",
+      "kind": "theorem",
+      "line": 2176,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.power_two_has_bit_at_exponent",
+      "kind": "theorem",
+      "line": 2181,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.one_shows_L_sub_one_window_is_too_short",
+      "kind": "theorem",
+      "line": 2185,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.odd_size_ne_zero",
+      "kind": "theorem",
+      "line": 2190,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.zero_testBit_window",
+      "kind": "theorem",
+      "line": 2197,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.cappedSucc",
+      "kind": "def",
+      "line": 2203,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.cappedSucc_le",
+      "kind": "theorem",
+      "line": 2205,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.cappedSucc_iterate_le",
+      "kind": "theorem",
+      "line": 2209,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.cappedSucc_iterate_of_le",
+      "kind": "theorem",
+      "line": 2217,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.weak_power_bound_has_no_forced_prefix_repeat",
+      "kind": "theorem",
+      "line": 2229,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.accelerated_zero_has_positive_period",
+      "kind": "theorem",
+      "line": 2244,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.AllPeriodicPointsTrivial",
+      "kind": "def",
+      "line": 2249,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.all_natural_cycle_exclusion_is_false",
+      "kind": "theorem",
+      "line": 2253,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.AffineMembership",
+      "kind": "def",
+      "line": 2261,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.PositiveAffineMembership",
+      "kind": "def",
+      "line": 2265,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.affine_membership_has_arbitrary_height",
+      "kind": "theorem",
+      "line": 2272,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.no_uniform_rank_from_affine_membership",
+      "kind": "theorem",
+      "line": 2279,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.OnlyTrivialPositiveCycles",
+      "kind": "def",
+      "line": 2288,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.LegacyCarryShape",
+      "kind": "def",
+      "line": 2293,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.oddCount",
+      "kind": "def",
+      "line": 2297,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.cesaroMean",
+      "kind": "def",
+      "line": 2301,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.thetaCrit",
+      "kind": "def",
+      "line": 2305,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.thetaCrit_pos",
+      "kind": "theorem",
+      "line": 2307,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.BinaryProgram",
+      "kind": "abbrev",
+      "line": 2311,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.binaryProgram",
+      "kind": "def",
+      "line": 2313,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.BinaryFinitary",
+      "kind": "def",
+      "line": 2315,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.binaryTrueCount",
+      "kind": "def",
+      "line": 2318,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.binaryFrequency",
+      "kind": "def",
+      "line": 2321,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.HighBinaryFrequency",
+      "kind": "def",
+      "line": 2325,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.binaryProgram_finitary",
+      "kind": "theorem",
+      "line": 2328,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.binaryTrueCount_eq_of_tail_false",
+      "kind": "theorem",
+      "line": 2333,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.binaryTrueCount_eventually_constant",
+      "kind": "theorem",
+      "line": 2343,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.binaryFrequency_eventually_eq",
+      "kind": "theorem",
+      "line": 2351,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.tendsto_binaryFrequency_of_finitary",
+      "kind": "theorem",
+      "line": 2359,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.not_highBinaryFrequency",
+      "kind": "theorem",
+      "line": 2366,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.LegacyNaturalCarry",
+      "kind": "def",
+      "line": 2372,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.HasOddFrequencyLimSupBelow",
+      "kind": "def",
+      "line": 2376,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.AcceleratedRigidity",
+      "kind": "def",
+      "line": 2380,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.oddStep",
+      "kind": "def",
+      "line": 2384,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.le_iterate_of_lt_step",
+      "kind": "theorem",
+      "line": 2386,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.no_positive_period_of_lt_step",
+      "kind": "theorem",
+      "line": 2395,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.oddStep_onlyTrivialPositiveCycles",
+      "kind": "theorem",
+      "line": 2402,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.oddStep_legacyNaturalCarry",
+      "kind": "theorem",
+      "line": 2410,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.oddStep_preserves_odd",
+      "kind": "theorem",
+      "line": 2413,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.oddStep_iterate_odd",
+      "kind": "theorem",
+      "line": 2417,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.oddStep_oddCount",
+      "kind": "theorem",
+      "line": 2425,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.oddStep_cesaroMean",
+      "kind": "theorem",
+      "line": 2430,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.oddStep_cesaroMean_tendsto",
+      "kind": "theorem",
+      "line": 2437,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.oddStep_limsup",
+      "kind": "theorem",
+      "line": 2444,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.thetaCrit_lt_one",
+      "kind": "theorem",
+      "line": 2448,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.oddStep_not_acceleratedRigidity",
+      "kind": "theorem",
+      "line": 2453,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.legacy_natural_carry_does_not_imply_accelerated_rigidity",
+      "kind": "theorem",
+      "line": 2462,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.RefinedNaturalCarry",
+      "kind": "def",
+      "line": 2468,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierAudit.rigidity_of_refinedNaturalCarry",
+      "kind": "theorem",
+      "line": 2471,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.bitLength",
+      "kind": "abbrev",
+      "line": 2478,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.OrbitBounded",
+      "kind": "abbrev",
+      "line": 2484,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.PowerBounded",
+      "kind": "abbrev",
+      "line": 2487,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.SizeBounded",
+      "kind": "abbrev",
+      "line": 2490,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.FiniteBitSupport",
+      "kind": "abbrev",
+      "line": 2493,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.acceleratedStep_eq_bitLength_component",
+      "kind": "theorem",
+      "line": 2496,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.bitLength_acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 2500,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.bitLength_acceleratedStep_eq_or_eq_add_one_of_odd_pos",
+      "kind": "theorem",
+      "line": 2505,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.bitLength_acceleratedStep_eq_add_one_iff_of_odd_pos",
+      "kind": "theorem",
+      "line": 2512,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.bitLength_acceleratedStep_eq_iff_of_odd_pos",
+      "kind": "theorem",
+      "line": 2519,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.orbitBounded_iff_powerBounded",
+      "kind": "theorem",
+      "line": 2526,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.orbitBounded_iff_sizeBounded",
+      "kind": "theorem",
+      "line": 2530,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.orbitBounded_iff_finiteBitSupport",
+      "kind": "theorem",
+      "line": 2534,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.exists_positive_period_of_powerBounded",
+      "kind": "theorem",
+      "line": 2539,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.exists_positive_period_of_orbitBounded",
+      "kind": "theorem",
+      "line": 2546,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.Coherent2AdicInt",
+      "kind": "abbrev",
+      "line": 2552,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.natTo2Adic",
+      "kind": "abbrev",
+      "line": 2555,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.StabilizesFrom",
+      "kind": "abbrev",
+      "line": 2558,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.OrbitHighBitStabilization",
+      "kind": "abbrev",
+      "line": 2562,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.stabilizesFrom_natTo2Adic_iff_lt_twoPow",
+      "kind": "theorem",
+      "line": 2566,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.orbitBounded_iff_orbitHighBitStabilization",
+      "kind": "theorem",
+      "line": 2571,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.isFinitaryProgram_natTo2Adic",
+      "kind": "theorem",
+      "line": 2577,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.orbitBounded_iff_boundedOrbit",
+      "kind": "theorem",
+      "line": 2582,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.PeriodicFinitaryObstruction",
+      "kind": "abbrev",
+      "line": 2586,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.periodicFinitaryObstruction_iff_onlyTrivialPositiveCycles",
+      "kind": "theorem",
+      "line": 2590,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.AperiodicHighTailObstruction",
+      "kind": "abbrev",
+      "line": 2596,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.refinedCarry_iff_periodic_and_aperiodic",
+      "kind": "theorem",
+      "line": 2600,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.Level6_PenultimateCarryAndBakerBridge",
+      "kind": "abbrev",
+      "line": 2613,
+      "protected": false
+    },
+    {
+      "name": "CollatzFrontierReduction.Level7_CompleteCollatzConjecture",
+      "kind": "abbrev",
+      "line": 2616,
+      "protected": false
+    }
+  ],
+  "private_count": 3
+}

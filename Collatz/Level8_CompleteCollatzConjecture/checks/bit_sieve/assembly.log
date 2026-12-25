@@ -1,0 +1,2 @@
+'BitRunSieve.size_descent_88_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitRunSieve.reachesOne_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

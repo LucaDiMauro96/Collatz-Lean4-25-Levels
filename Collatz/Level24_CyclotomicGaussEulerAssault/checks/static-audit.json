@@ -1,0 +1,51 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axiom_reports": 503,
+  "axiom_reports_without_axioms": 6,
+  "critical_formula": "proved for k >= 4; k = 3 explicitly refuted",
+  "declarations": 503,
+  "empty_finset_certificates": 30,
+  "failures": [],
+  "forbidden_hits": {
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0,
+    "opaque": 0,
+    "partial": 0,
+    "sorry": 0,
+    "unsafe": 0
+  },
+  "fuel_chunk_certificates": 16,
+  "independent_model_status": "PASS_PINNED_NO_GAP",
+  "independent_statement_pins": 26,
+  "joint_metric_certificates": 13,
+  "key_statement_checks": 55,
+  "lake_jobs": 8731,
+  "max_word_metrics_12": [
+    65888,
+    35
+  ],
+  "nat_certificates": 78,
+  "no_compensated_drop_window": "OPEN; no finite global consistency claim",
+  "nontrapping": "OPEN; only conditional implications proved",
+  "ordinary_decide_occurrences": 305,
+  "oscillating_non_compensation": "OPEN; derived only from explicit no-window premise",
+  "resources": {
+    "lake_jobs": 8731,
+    "limit_rss_bytes": 13000000000,
+    "mathlib_baseline_rss_bytes": 6908813312,
+    "max_overhead_rss_bytes": 4448849920,
+    "peak_check": "integration_full",
+    "peak_rss_bytes": 11357663232,
+    "peak_under_13000000000": true
+  },
+  "source_bytes": 164006,
+  "source_lines": 3828,
+  "source_sha256": "63c6b86dab81a5341ec5299915dd2ec71c573d7c384f11dc0cb9f8cc557487bf",
+  "status": "PASS",
+  "word_certificates": 78
+}

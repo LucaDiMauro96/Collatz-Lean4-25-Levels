@@ -1,0 +1,20 @@
+.ultramath/smy1f466l/m1/D_IntegratedReview.lean:19:75: error: unsolved goals
+n k : ℕ
+⊢ acceleratedStep (acceleratedStep^[k] n) = acceleratedStep (acceleratedOrbit n k)
+.ultramath/smy1f466l/m1/D_IntegratedReview.lean:236:67: error: unexpected token ':='; expected ':'
+.ultramath/smy1f466l/m1/D_IntegratedReview.lean:240:39: error: unexpected token ':='; expected ':'
+.ultramath/smy1f466l/m1/D_IntegratedReview.lean:256:2: error: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+.ultramath/smy1f466l/m1/D_IntegratedReview.lean:440:66: error: unexpected token '/--'; expected 'lemma'
+.ultramath/smy1f466l/m1/D_IntegratedReview.lean:484:69: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 3
+  0 ≤ b ≤ 2
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑(minimalNonreaching h)
+ b := ↑(acceleratedOrbit (minimalNonreaching h) k)
+ c := ↑(acceleratedOrbit (minimalNonreaching h) ?m.28)
+.ultramath/smy1f466l/m1/D_IntegratedReview.lean:529:84: error: unexpected token '/--'; expected 'lemma'

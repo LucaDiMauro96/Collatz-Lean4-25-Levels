@@ -1,0 +1,4086 @@
+{
+  "source": "Collatz/Level11_AdaptiveSieve/CollatzAdaptiveSieve.lean",
+  "module": "Collatz.Level11_AdaptiveSieve.CollatzAdaptiveSieve",
+  "declarations": [
+    {
+      "name": "CollatzAdaptiveSieve.acceleratedStep",
+      "kind": "def",
+      "line": 23,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit",
+      "kind": "def",
+      "line": 27,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleOdds",
+      "kind": "def",
+      "line": 30,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleCorrection",
+      "kind": "def",
+      "line": 35,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_zero",
+      "kind": "theorem",
+      "line": 42,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_succ",
+      "kind": "theorem",
+      "line": 44,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_succ'",
+      "kind": "theorem",
+      "line": 48,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": true
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_add",
+      "kind": "theorem",
+      "line": 52,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_one",
+      "kind": "theorem",
+      "line": 57,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 61,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 65,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.two_mul_acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 70,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.two_mul_acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 75,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleOdds_zero",
+      "kind": "theorem",
+      "line": 83,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleOdds_succ",
+      "kind": "theorem",
+      "line": 85,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleCorrection_zero",
+      "kind": "theorem",
+      "line": 89,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleCorrection_succ",
+      "kind": "theorem",
+      "line": 91,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleOdds_add",
+      "kind": "theorem",
+      "line": 98,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleCorrection_add",
+      "kind": "theorem",
+      "line": 110,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.affine_two_block",
+      "kind": "theorem",
+      "line": 127,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.affine_identity",
+      "kind": "theorem",
+      "line": 147,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.affine_identity_add",
+      "kind": "theorem",
+      "line": 183,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleOdds_le",
+      "kind": "theorem",
+      "line": 192,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.acceleratedStep_modEq",
+      "kind": "theorem",
+      "line": 200,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_modEq_full",
+      "kind": "theorem",
+      "line": 222,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_modEq_of_le",
+      "kind": "theorem",
+      "line": 234,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_parity_eq",
+      "kind": "theorem",
+      "line": 241,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleOdds_eq_of_modEq",
+      "kind": "theorem",
+      "line": 248,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleCorrection_eq_of_modEq",
+      "kind": "theorem",
+      "line": 264,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_eq_add_of_affine",
+      "kind": "theorem",
+      "line": 280,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_eq_residue_add",
+      "kind": "theorem",
+      "line": 294,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit8_fiber",
+      "kind": "theorem",
+      "line": 310,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit8_fiber_mod",
+      "kind": "theorem",
+      "line": 330,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit8_mod256_of_mod65536",
+      "kind": "theorem",
+      "line": 341,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit8_fiber_zmod",
+      "kind": "theorem",
+      "line": 350,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.three_pow_sixty_four_zmod",
+      "kind": "theorem",
+      "line": 359,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit8_fiber_quotient_zmod",
+      "kind": "theorem",
+      "line": 364,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.Survives8",
+      "kind": "def",
+      "line": 386,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.Survives16",
+      "kind": "def",
+      "line": 389,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.TreeSurvives16",
+      "kind": "def",
+      "line": 392,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeSurvives16_implies_survives8",
+      "kind": "theorem",
+      "line": 395,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.survives16_not_survives8_counterexample",
+      "kind": "theorem",
+      "line": 399,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.survives8Decidable",
+      "kind": "instance",
+      "line": 404,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.survives16Decidable",
+      "kind": "instance",
+      "line": 407,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeSurvives16Decidable",
+      "kind": "instance",
+      "line": 410,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.Survives24",
+      "kind": "def",
+      "line": 418,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.TreeSurvives24",
+      "kind": "def",
+      "line": 422,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.survives24Decidable",
+      "kind": "instance",
+      "line": 425,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeSurvives24Decidable",
+      "kind": "instance",
+      "line": 428,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.affine_identity_residue",
+      "kind": "theorem",
+      "line": 434,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_fiber",
+      "kind": "theorem",
+      "line": 445,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleCorrection_add_two_pow_le",
+      "kind": "theorem",
+      "line": 463,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleCorrection24_sharp",
+      "kind": "theorem",
+      "line": 508,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.descent_of_base",
+      "kind": "theorem",
+      "line": 514,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.correctionRatioBound24",
+      "kind": "theorem",
+      "line": 521,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.baseCertificate24",
+      "kind": "theorem",
+      "line": 533,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.survives24_of_not_descent_3019",
+      "kind": "theorem",
+      "line": 546,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.correctionRatioBound24_attained",
+      "kind": "theorem",
+      "line": 570,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.uniform_base_cutoff24_cannot_be_3018",
+      "kind": "theorem",
+      "line": 576,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.three_pow_fifteen_lt_two_pow_twenty_four",
+      "kind": "theorem",
+      "line": 584,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeSurvives24_mod_iff",
+      "kind": "theorem",
+      "line": 589,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleCorrection16_sharp",
+      "kind": "theorem",
+      "line": 602,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.baseCertificate8",
+      "kind": "theorem",
+      "line": 608,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.survives8_of_not_descent_130",
+      "kind": "theorem",
+      "line": 614,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.baseCertificate16",
+      "kind": "theorem",
+      "line": 635,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.survives16_of_not_descent_573",
+      "kind": "theorem",
+      "line": 647,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeSurvives24_of_not_descent_3019",
+      "kind": "theorem",
+      "line": 670,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallCertificateAll24_chunk_0",
+      "kind": "theorem",
+      "line": 679,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallCertificateAll24_chunk_256",
+      "kind": "theorem",
+      "line": 689,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallCertificateAll24_chunk_512",
+      "kind": "theorem",
+      "line": 699,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallCertificateAll24_chunk_768",
+      "kind": "theorem",
+      "line": 709,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallCertificateAll24_chunk_1024",
+      "kind": "theorem",
+      "line": 719,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallCertificateAll24_chunk_1280",
+      "kind": "theorem",
+      "line": 729,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallCertificateAll24_chunk_1536",
+      "kind": "theorem",
+      "line": 739,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallCertificateAll24_chunk_1792",
+      "kind": "theorem",
+      "line": 749,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallCertificateAll24_chunk_2048",
+      "kind": "theorem",
+      "line": 759,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallCertificateAll24_chunk_2304",
+      "kind": "theorem",
+      "line": 769,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallCertificateAll24_chunk_2560",
+      "kind": "theorem",
+      "line": 779,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallCertificateAll24_chunk_2816",
+      "kind": "theorem",
+      "line": 789,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallCertificateAll24",
+      "kind": "theorem",
+      "line": 799,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeSurvives24_of_not_descent",
+      "kind": "theorem",
+      "line": 878,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.counterexample_joint_2",
+      "kind": "theorem",
+      "line": 887,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.count_eq_sum_fibers24",
+      "kind": "theorem",
+      "line": 902,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentFiberCount24",
+      "kind": "def",
+      "line": 953,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.TreeN24",
+      "kind": "def",
+      "line": 957,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeN24_eq_sum_tree16_fibers",
+      "kind": "theorem",
+      "line": 962,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeN24_not_below_three_percent_of_exact",
+      "kind": "theorem",
+      "line": 978,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeN24_below_four_percent_of_exact",
+      "kind": "theorem",
+      "line": 985,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.acceleratedStep",
+      "kind": "def",
+      "line": 1007,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.orbit",
+      "kind": "def",
+      "line": 1011,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.cycleOdds",
+      "kind": "def",
+      "line": 1014,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.orbit_zero",
+      "kind": "theorem",
+      "line": 1018,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.orbit_succ",
+      "kind": "theorem",
+      "line": 1020,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.orbit_succ'",
+      "kind": "theorem",
+      "line": 1024,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": true
+    },
+    {
+      "name": "CollatzLevel11OddRuns.orbit_one",
+      "kind": "theorem",
+      "line": 1028,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.orbit_add",
+      "kind": "theorem",
+      "line": 1031,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.cycleOdds_zero",
+      "kind": "theorem",
+      "line": 1036,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.cycleOdds_succ_of_even",
+      "kind": "theorem",
+      "line": 1038,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.cycleOdds_succ_of_odd",
+      "kind": "theorem",
+      "line": 1042,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 1046,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 1050,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.acceleratedStep_of_even_mod",
+      "kind": "theorem",
+      "line": 1055,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.acceleratedStep_of_odd_mod",
+      "kind": "theorem",
+      "line": 1059,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.two_mul_acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 1064,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.two_mul_acceleratedStep_of_odd_mod",
+      "kind": "theorem",
+      "line": 1072,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.oddPrefix_data",
+      "kind": "theorem",
+      "line": 1079,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.oddPrefix_closedForm",
+      "kind": "theorem",
+      "line": 1128,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.two_pow_le_add_one_of_oddPrefix",
+      "kind": "theorem",
+      "line": 1136,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.oddPrefix_le_size",
+      "kind": "theorem",
+      "line": 1146,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.oddPrefix_lt_size_add_one",
+      "kind": "theorem",
+      "line": 1155,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.even_of_maximalOddPrefix",
+      "kind": "theorem",
+      "line": 1161,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.even_after_oddPrefix_of_eq_size",
+      "kind": "theorem",
+      "line": 1174,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.exists_even_orbit_le_size",
+      "kind": "theorem",
+      "line": 1188,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.not_all_first_size_add_one_odd",
+      "kind": "theorem",
+      "line": 1199,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.oddPrefix_of_add_one_eq",
+      "kind": "theorem",
+      "line": 1206,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.mersenne_oddPrefix",
+      "kind": "theorem",
+      "line": 1238,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.size_two_pow_sub_one",
+      "kind": "theorem",
+      "line": 1245,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.mersenne_attains_size_bound",
+      "kind": "theorem",
+      "line": 1261,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.exists_maximalOddPrefix",
+      "kind": "theorem",
+      "line": 1272,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.exists_maximalOddRun",
+      "kind": "theorem",
+      "line": 1283,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.oddRun_le_size",
+      "kind": "theorem",
+      "line": 1297,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.maximalOddRun_spec",
+      "kind": "theorem",
+      "line": 1307,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.maximalOddPrefix_spec",
+      "kind": "theorem",
+      "line": 1326,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.acceleratedStep_pos",
+      "kind": "theorem",
+      "line": 1334,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.orbit_pos",
+      "kind": "theorem",
+      "line": 1344,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.size_acceleratedStep_add_one_of_even_pos",
+      "kind": "theorem",
+      "line": 1352,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.lt_acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 1368,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.size_acceleratedStep_bounds_of_odd_pos",
+      "kind": "theorem",
+      "line": 1374,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.size_orbit_add_k_le",
+      "kind": "theorem",
+      "line": 1391,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.size_orbit_lt_of_two_mul_odds_lt",
+      "kind": "theorem",
+      "line": 1407,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.lt_of_size_lt",
+      "kind": "theorem",
+      "line": 1414,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.adaptive_boundary_tests",
+      "kind": "theorem",
+      "line": 1421,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.mersenne_boundary_tests",
+      "kind": "theorem",
+      "line": 1425,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11OddRuns.zero_bitBalance_counterexample",
+      "kind": "theorem",
+      "line": 1432,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.standardStep",
+      "kind": "def",
+      "line": 1441,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.standardOrbit",
+      "kind": "def",
+      "line": 1445,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.standardOrbit_zero",
+      "kind": "theorem",
+      "line": 1447,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.standardOrbit_succ",
+      "kind": "theorem",
+      "line": 1449,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.WindowedBitLengthDescent",
+      "kind": "def",
+      "line": 1455,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.CarryOverflowNonPersistence",
+      "kind": "def",
+      "line": 1460,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.AcceleratedCollatzConjecture",
+      "kind": "def",
+      "line": 1465,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StandardCollatzConjecture",
+      "kind": "def",
+      "line": 1469,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.OrbitBitBalance",
+      "kind": "def",
+      "line": 1474,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.LinearBitWindowCollatzConjecture",
+      "kind": "def",
+      "line": 1480,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.size_lt_of_bitBalance",
+      "kind": "theorem",
+      "line": 1487,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.carryOverflowNonPersistence_of_windowed",
+      "kind": "theorem",
+      "line": 1495,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.lt_of_size_lt",
+      "kind": "theorem",
+      "line": 1502,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StrictNumericalDescent",
+      "kind": "def",
+      "line": 1508,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.strictNumericalDescent_of_carry",
+      "kind": "theorem",
+      "line": 1511,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.acceleratedStep_pos",
+      "kind": "theorem",
+      "line": 1522,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_pos",
+      "kind": "theorem",
+      "line": 1533,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.acceleratedCollatzConjecture_of_carry",
+      "kind": "theorem",
+      "line": 1541,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.carryOverflowNonPersistence_of_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1557,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.carryOverflowNonPersistence_iff_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 1571,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.exists_standardOrbit_eq_orbit",
+      "kind": "theorem",
+      "line": 1577,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StandardView",
+      "kind": "def",
+      "line": 1599,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.exists_standardView",
+      "kind": "theorem",
+      "line": 1604,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.exists_orbit_eq_one_of_standard",
+      "kind": "theorem",
+      "line": 1629,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.acceleratedCollatz_iff_standardCollatz",
+      "kind": "theorem",
+      "line": 1637,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_27_tail",
+      "kind": "theorem",
+      "line": 1649,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleOdds_27_tail",
+      "kind": "theorem",
+      "line": 1664,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.two_mul_cycleOdds_27_ge",
+      "kind": "theorem",
+      "line": 1681,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.not_linearBitWindowCollatzConjecture",
+      "kind": "theorem",
+      "line": 1700,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_three_anchor",
+      "kind": "theorem",
+      "line": 1708,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_one_two_anchor",
+      "kind": "theorem",
+      "line": 1712,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StatementAudit.acceleratedStep",
+      "kind": "def",
+      "line": 1728,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StatementAudit.orbit",
+      "kind": "def",
+      "line": 1732,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StatementAudit.cycleOdds",
+      "kind": "def",
+      "line": 1735,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StatementAudit.fixed24_small_descent_counterexample",
+      "kind": "theorem",
+      "line": 1740,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StatementAudit.not_fixed24_small_descent",
+      "kind": "theorem",
+      "line": 1747,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StatementAudit.zero_bit_balance_counterexample",
+      "kind": "theorem",
+      "line": 1755,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StatementAudit.zero_strict_descent_counterexample",
+      "kind": "theorem",
+      "line": 1762,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StatementAudit.size_lt_of_bit_balance",
+      "kind": "theorem",
+      "line": 1769,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StatementAudit.strict_odd_count_at_one_iff_even",
+      "kind": "theorem",
+      "line": 1777,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StatementAudit.three_percent_bound_is_false_for_count_559690",
+      "kind": "theorem",
+      "line": 1788,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StatementAudit.sharp_threshold_arithmetic",
+      "kind": "theorem",
+      "line": 1793,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.StatementAudit.sharp_extremal_residue_profile",
+      "kind": "theorem",
+      "line": 1801,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.oddRuns_step_eq",
+      "kind": "theorem",
+      "line": 1813,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.oddRuns_orbit_eq",
+      "kind": "theorem",
+      "line": 1817,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.oddRuns_cycleOdds_eq",
+      "kind": "theorem",
+      "line": 1825,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.mersenne_oddPrefix",
+      "kind": "theorem",
+      "line": 1839,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.size_two_pow_sub_one",
+      "kind": "theorem",
+      "line": 1844,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.exists_even_orbit_le_size",
+      "kind": "theorem",
+      "line": 1848,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.not_all_first_size_add_one_odd",
+      "kind": "theorem",
+      "line": 1853,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.exists_maximalOddRun",
+      "kind": "theorem",
+      "line": 1858,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.size_orbit_add_k_le",
+      "kind": "theorem",
+      "line": 1864,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.size_orbit_lt_of_two_mul_odds_lt",
+      "kind": "theorem",
+      "line": 1870,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbitBitBalance",
+      "kind": "theorem",
+      "line": 1879,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.acceleratedStep",
+      "kind": "def",
+      "line": 1893,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.orbit",
+      "kind": "def",
+      "line": 1897,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.cycleOdds",
+      "kind": "def",
+      "line": 1902,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.descentFrom",
+      "kind": "def",
+      "line": 1909,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.descentFrom_sound",
+      "kind": "theorem",
+      "line": 1917,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.smallDescentWitness",
+      "kind": "def",
+      "line": 1938,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent_certificate_chunk_0",
+      "kind": "theorem",
+      "line": 1942,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent_certificate_chunk_256",
+      "kind": "theorem",
+      "line": 1947,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent_certificate_chunk_512",
+      "kind": "theorem",
+      "line": 1952,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent_certificate_chunk_768",
+      "kind": "theorem",
+      "line": 1957,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent_certificate_chunk_1024",
+      "kind": "theorem",
+      "line": 1962,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent_certificate_chunk_1280",
+      "kind": "theorem",
+      "line": 1967,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent_certificate_chunk_1536",
+      "kind": "theorem",
+      "line": 1972,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent_certificate_chunk_1792",
+      "kind": "theorem",
+      "line": 1977,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent_certificate_chunk_2048",
+      "kind": "theorem",
+      "line": 1982,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent_certificate_chunk_2304",
+      "kind": "theorem",
+      "line": 1987,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent_certificate_chunk_2560",
+      "kind": "theorem",
+      "line": 1992,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent_certificate_chunk_2816",
+      "kind": "theorem",
+      "line": 1997,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent_certificate",
+      "kind": "theorem",
+      "line": 2002,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzLevel11SmallDescent.small_descent",
+      "kind": "theorem",
+      "line": 2077,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallDescent_step_eq",
+      "kind": "theorem",
+      "line": 2093,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.smallDescent_orbit_eq",
+      "kind": "theorem",
+      "line": 2097,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.small_value_descent",
+      "kind": "theorem",
+      "line": 2106,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.ParityAudit.count_eq_count_of_inverse_maps",
+      "kind": "theorem",
+      "line": 2121,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.ParityAudit.complement256",
+      "kind": "def",
+      "line": 2147,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.ParityAudit.affineForward256",
+      "kind": "def",
+      "line": 2150,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.ParityAudit.affineBackward256",
+      "kind": "def",
+      "line": 2153,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.ParityAudit.complement256_spec",
+      "kind": "theorem",
+      "line": 2156,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.ParityAudit.affineBackward_forward",
+      "kind": "theorem",
+      "line": 2169,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.ParityAudit.affineForward_backward",
+      "kind": "theorem",
+      "line": 2187,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.ParityAudit.three_pow_inverse_modEq",
+      "kind": "theorem",
+      "line": 2210,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.ParityAudit.count_three_pow_affine",
+      "kind": "theorem",
+      "line": 2220,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentFiberCount24_eq_suffix_count",
+      "kind": "theorem",
+      "line": 2247,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.suffix_count_11",
+      "kind": "theorem",
+      "line": 2272,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.suffix_count_12",
+      "kind": "theorem",
+      "line": 2274,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.suffix_count_13",
+      "kind": "theorem",
+      "line": 2276,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.suffix_count_14",
+      "kind": "theorem",
+      "line": 2278,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.suffix_count_15",
+      "kind": "theorem",
+      "line": 2280,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.suffix_count_16",
+      "kind": "theorem",
+      "line": 2282,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.suffixValue",
+      "kind": "def",
+      "line": 2293,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentFiberCount24_eq_suffixValue",
+      "kind": "theorem",
+      "line": 2299,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.fastProfile",
+      "kind": "def",
+      "line": 2313,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.fastProfile_eq",
+      "kind": "theorem",
+      "line": 2320,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.fastCycleOdds",
+      "kind": "def",
+      "line": 2328,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.fastCycleOdds_eq",
+      "kind": "theorem",
+      "line": 2330,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.fastTreeSurvives16",
+      "kind": "def",
+      "line": 2334,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.fastTreeSurvives16Decidable",
+      "kind": "instance",
+      "line": 2337,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.weightedParent",
+      "kind": "def",
+      "line": 2342,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.weightedParent_eq",
+      "kind": "theorem",
+      "line": 2345,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.sum_range_mul",
+      "kind": "theorem",
+      "line": 2352,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal",
+      "kind": "def",
+      "line": 2364,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeN24_eq_parentChunkTotals",
+      "kind": "theorem",
+      "line": 2368,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_0",
+      "kind": "theorem",
+      "line": 2392,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_1",
+      "kind": "theorem",
+      "line": 2394,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_2",
+      "kind": "theorem",
+      "line": 2396,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_3",
+      "kind": "theorem",
+      "line": 2398,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_4",
+      "kind": "theorem",
+      "line": 2400,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_5",
+      "kind": "theorem",
+      "line": 2402,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_6",
+      "kind": "theorem",
+      "line": 2404,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_7",
+      "kind": "theorem",
+      "line": 2406,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_8",
+      "kind": "theorem",
+      "line": 2408,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_9",
+      "kind": "theorem",
+      "line": 2410,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_10",
+      "kind": "theorem",
+      "line": 2412,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_11",
+      "kind": "theorem",
+      "line": 2414,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_12",
+      "kind": "theorem",
+      "line": 2416,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_13",
+      "kind": "theorem",
+      "line": 2418,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_14",
+      "kind": "theorem",
+      "line": 2420,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_15",
+      "kind": "theorem",
+      "line": 2422,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_16",
+      "kind": "theorem",
+      "line": 2424,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_17",
+      "kind": "theorem",
+      "line": 2426,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_18",
+      "kind": "theorem",
+      "line": 2428,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_19",
+      "kind": "theorem",
+      "line": 2430,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_20",
+      "kind": "theorem",
+      "line": 2432,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_21",
+      "kind": "theorem",
+      "line": 2434,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_22",
+      "kind": "theorem",
+      "line": 2436,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_23",
+      "kind": "theorem",
+      "line": 2438,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_24",
+      "kind": "theorem",
+      "line": 2440,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_25",
+      "kind": "theorem",
+      "line": 2442,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_26",
+      "kind": "theorem",
+      "line": 2444,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_27",
+      "kind": "theorem",
+      "line": 2446,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_28",
+      "kind": "theorem",
+      "line": 2448,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_29",
+      "kind": "theorem",
+      "line": 2450,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_30",
+      "kind": "theorem",
+      "line": 2452,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_31",
+      "kind": "theorem",
+      "line": 2454,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_32",
+      "kind": "theorem",
+      "line": 2456,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_33",
+      "kind": "theorem",
+      "line": 2458,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_34",
+      "kind": "theorem",
+      "line": 2460,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_35",
+      "kind": "theorem",
+      "line": 2462,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_36",
+      "kind": "theorem",
+      "line": 2464,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_37",
+      "kind": "theorem",
+      "line": 2466,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_38",
+      "kind": "theorem",
+      "line": 2468,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_39",
+      "kind": "theorem",
+      "line": 2470,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_40",
+      "kind": "theorem",
+      "line": 2472,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_41",
+      "kind": "theorem",
+      "line": 2474,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_42",
+      "kind": "theorem",
+      "line": 2476,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_43",
+      "kind": "theorem",
+      "line": 2478,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_44",
+      "kind": "theorem",
+      "line": 2480,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_45",
+      "kind": "theorem",
+      "line": 2482,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_46",
+      "kind": "theorem",
+      "line": 2484,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_47",
+      "kind": "theorem",
+      "line": 2486,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_48",
+      "kind": "theorem",
+      "line": 2488,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_49",
+      "kind": "theorem",
+      "line": 2490,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_50",
+      "kind": "theorem",
+      "line": 2492,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_51",
+      "kind": "theorem",
+      "line": 2494,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_52",
+      "kind": "theorem",
+      "line": 2496,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_53",
+      "kind": "theorem",
+      "line": 2498,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_54",
+      "kind": "theorem",
+      "line": 2500,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_55",
+      "kind": "theorem",
+      "line": 2502,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_56",
+      "kind": "theorem",
+      "line": 2504,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_57",
+      "kind": "theorem",
+      "line": 2506,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_58",
+      "kind": "theorem",
+      "line": 2508,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_59",
+      "kind": "theorem",
+      "line": 2510,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_60",
+      "kind": "theorem",
+      "line": 2512,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_61",
+      "kind": "theorem",
+      "line": 2514,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_62",
+      "kind": "theorem",
+      "line": 2516,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_63",
+      "kind": "theorem",
+      "line": 2518,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_64",
+      "kind": "theorem",
+      "line": 2520,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_65",
+      "kind": "theorem",
+      "line": 2522,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_66",
+      "kind": "theorem",
+      "line": 2524,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_67",
+      "kind": "theorem",
+      "line": 2526,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_68",
+      "kind": "theorem",
+      "line": 2528,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_69",
+      "kind": "theorem",
+      "line": 2530,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_70",
+      "kind": "theorem",
+      "line": 2532,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_71",
+      "kind": "theorem",
+      "line": 2534,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_72",
+      "kind": "theorem",
+      "line": 2536,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_73",
+      "kind": "theorem",
+      "line": 2538,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_74",
+      "kind": "theorem",
+      "line": 2540,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_75",
+      "kind": "theorem",
+      "line": 2542,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_76",
+      "kind": "theorem",
+      "line": 2544,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_77",
+      "kind": "theorem",
+      "line": 2546,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_78",
+      "kind": "theorem",
+      "line": 2548,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_79",
+      "kind": "theorem",
+      "line": 2550,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_80",
+      "kind": "theorem",
+      "line": 2552,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_81",
+      "kind": "theorem",
+      "line": 2554,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_82",
+      "kind": "theorem",
+      "line": 2556,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_83",
+      "kind": "theorem",
+      "line": 2558,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_84",
+      "kind": "theorem",
+      "line": 2560,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_85",
+      "kind": "theorem",
+      "line": 2562,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_86",
+      "kind": "theorem",
+      "line": 2564,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_87",
+      "kind": "theorem",
+      "line": 2566,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_88",
+      "kind": "theorem",
+      "line": 2568,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_89",
+      "kind": "theorem",
+      "line": 2570,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_90",
+      "kind": "theorem",
+      "line": 2572,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_91",
+      "kind": "theorem",
+      "line": 2574,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_92",
+      "kind": "theorem",
+      "line": 2576,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_93",
+      "kind": "theorem",
+      "line": 2578,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_94",
+      "kind": "theorem",
+      "line": 2580,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_95",
+      "kind": "theorem",
+      "line": 2582,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_96",
+      "kind": "theorem",
+      "line": 2584,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_97",
+      "kind": "theorem",
+      "line": 2586,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_98",
+      "kind": "theorem",
+      "line": 2588,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_99",
+      "kind": "theorem",
+      "line": 2590,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_100",
+      "kind": "theorem",
+      "line": 2592,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_101",
+      "kind": "theorem",
+      "line": 2594,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_102",
+      "kind": "theorem",
+      "line": 2596,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_103",
+      "kind": "theorem",
+      "line": 2598,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_104",
+      "kind": "theorem",
+      "line": 2600,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_105",
+      "kind": "theorem",
+      "line": 2602,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_106",
+      "kind": "theorem",
+      "line": 2604,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_107",
+      "kind": "theorem",
+      "line": 2606,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_108",
+      "kind": "theorem",
+      "line": 2608,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_109",
+      "kind": "theorem",
+      "line": 2610,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_110",
+      "kind": "theorem",
+      "line": 2612,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_111",
+      "kind": "theorem",
+      "line": 2614,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_112",
+      "kind": "theorem",
+      "line": 2616,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_113",
+      "kind": "theorem",
+      "line": 2618,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_114",
+      "kind": "theorem",
+      "line": 2620,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_115",
+      "kind": "theorem",
+      "line": 2622,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_116",
+      "kind": "theorem",
+      "line": 2624,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_117",
+      "kind": "theorem",
+      "line": 2626,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_118",
+      "kind": "theorem",
+      "line": 2628,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_119",
+      "kind": "theorem",
+      "line": 2630,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_120",
+      "kind": "theorem",
+      "line": 2632,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_121",
+      "kind": "theorem",
+      "line": 2634,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_122",
+      "kind": "theorem",
+      "line": 2636,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_123",
+      "kind": "theorem",
+      "line": 2638,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_124",
+      "kind": "theorem",
+      "line": 2640,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_125",
+      "kind": "theorem",
+      "line": 2642,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_126",
+      "kind": "theorem",
+      "line": 2644,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_127",
+      "kind": "theorem",
+      "line": 2646,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_128",
+      "kind": "theorem",
+      "line": 2648,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_129",
+      "kind": "theorem",
+      "line": 2650,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_130",
+      "kind": "theorem",
+      "line": 2652,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_131",
+      "kind": "theorem",
+      "line": 2654,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_132",
+      "kind": "theorem",
+      "line": 2656,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_133",
+      "kind": "theorem",
+      "line": 2658,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_134",
+      "kind": "theorem",
+      "line": 2660,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_135",
+      "kind": "theorem",
+      "line": 2662,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_136",
+      "kind": "theorem",
+      "line": 2664,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_137",
+      "kind": "theorem",
+      "line": 2666,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_138",
+      "kind": "theorem",
+      "line": 2668,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_139",
+      "kind": "theorem",
+      "line": 2670,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_140",
+      "kind": "theorem",
+      "line": 2672,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_141",
+      "kind": "theorem",
+      "line": 2674,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_142",
+      "kind": "theorem",
+      "line": 2676,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_143",
+      "kind": "theorem",
+      "line": 2678,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_144",
+      "kind": "theorem",
+      "line": 2680,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_145",
+      "kind": "theorem",
+      "line": 2682,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_146",
+      "kind": "theorem",
+      "line": 2684,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_147",
+      "kind": "theorem",
+      "line": 2686,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_148",
+      "kind": "theorem",
+      "line": 2688,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_149",
+      "kind": "theorem",
+      "line": 2690,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_150",
+      "kind": "theorem",
+      "line": 2692,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_151",
+      "kind": "theorem",
+      "line": 2694,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_152",
+      "kind": "theorem",
+      "line": 2696,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_153",
+      "kind": "theorem",
+      "line": 2698,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_154",
+      "kind": "theorem",
+      "line": 2700,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_155",
+      "kind": "theorem",
+      "line": 2702,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_156",
+      "kind": "theorem",
+      "line": 2704,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_157",
+      "kind": "theorem",
+      "line": 2706,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_158",
+      "kind": "theorem",
+      "line": 2708,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_159",
+      "kind": "theorem",
+      "line": 2710,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_160",
+      "kind": "theorem",
+      "line": 2712,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_161",
+      "kind": "theorem",
+      "line": 2714,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_162",
+      "kind": "theorem",
+      "line": 2716,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_163",
+      "kind": "theorem",
+      "line": 2718,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_164",
+      "kind": "theorem",
+      "line": 2720,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_165",
+      "kind": "theorem",
+      "line": 2722,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_166",
+      "kind": "theorem",
+      "line": 2724,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_167",
+      "kind": "theorem",
+      "line": 2726,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_168",
+      "kind": "theorem",
+      "line": 2728,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_169",
+      "kind": "theorem",
+      "line": 2730,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_170",
+      "kind": "theorem",
+      "line": 2732,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_171",
+      "kind": "theorem",
+      "line": 2734,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_172",
+      "kind": "theorem",
+      "line": 2736,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_173",
+      "kind": "theorem",
+      "line": 2738,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_174",
+      "kind": "theorem",
+      "line": 2740,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_175",
+      "kind": "theorem",
+      "line": 2742,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_176",
+      "kind": "theorem",
+      "line": 2744,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_177",
+      "kind": "theorem",
+      "line": 2746,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_178",
+      "kind": "theorem",
+      "line": 2748,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_179",
+      "kind": "theorem",
+      "line": 2750,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_180",
+      "kind": "theorem",
+      "line": 2752,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_181",
+      "kind": "theorem",
+      "line": 2754,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_182",
+      "kind": "theorem",
+      "line": 2756,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_183",
+      "kind": "theorem",
+      "line": 2758,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_184",
+      "kind": "theorem",
+      "line": 2760,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_185",
+      "kind": "theorem",
+      "line": 2762,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_186",
+      "kind": "theorem",
+      "line": 2764,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_187",
+      "kind": "theorem",
+      "line": 2766,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_188",
+      "kind": "theorem",
+      "line": 2768,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_189",
+      "kind": "theorem",
+      "line": 2770,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_190",
+      "kind": "theorem",
+      "line": 2772,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_191",
+      "kind": "theorem",
+      "line": 2774,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_192",
+      "kind": "theorem",
+      "line": 2776,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_193",
+      "kind": "theorem",
+      "line": 2778,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_194",
+      "kind": "theorem",
+      "line": 2780,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_195",
+      "kind": "theorem",
+      "line": 2782,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_196",
+      "kind": "theorem",
+      "line": 2784,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_197",
+      "kind": "theorem",
+      "line": 2786,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_198",
+      "kind": "theorem",
+      "line": 2788,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_199",
+      "kind": "theorem",
+      "line": 2790,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_200",
+      "kind": "theorem",
+      "line": 2792,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_201",
+      "kind": "theorem",
+      "line": 2794,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_202",
+      "kind": "theorem",
+      "line": 2796,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_203",
+      "kind": "theorem",
+      "line": 2798,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_204",
+      "kind": "theorem",
+      "line": 2800,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_205",
+      "kind": "theorem",
+      "line": 2802,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_206",
+      "kind": "theorem",
+      "line": 2804,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_207",
+      "kind": "theorem",
+      "line": 2806,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_208",
+      "kind": "theorem",
+      "line": 2808,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_209",
+      "kind": "theorem",
+      "line": 2810,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_210",
+      "kind": "theorem",
+      "line": 2812,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_211",
+      "kind": "theorem",
+      "line": 2814,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_212",
+      "kind": "theorem",
+      "line": 2816,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_213",
+      "kind": "theorem",
+      "line": 2818,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_214",
+      "kind": "theorem",
+      "line": 2820,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_215",
+      "kind": "theorem",
+      "line": 2822,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_216",
+      "kind": "theorem",
+      "line": 2824,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_217",
+      "kind": "theorem",
+      "line": 2826,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_218",
+      "kind": "theorem",
+      "line": 2828,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_219",
+      "kind": "theorem",
+      "line": 2830,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_220",
+      "kind": "theorem",
+      "line": 2832,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_221",
+      "kind": "theorem",
+      "line": 2834,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_222",
+      "kind": "theorem",
+      "line": 2836,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_223",
+      "kind": "theorem",
+      "line": 2838,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_224",
+      "kind": "theorem",
+      "line": 2840,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_225",
+      "kind": "theorem",
+      "line": 2842,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_226",
+      "kind": "theorem",
+      "line": 2844,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_227",
+      "kind": "theorem",
+      "line": 2846,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_228",
+      "kind": "theorem",
+      "line": 2848,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_229",
+      "kind": "theorem",
+      "line": 2850,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_230",
+      "kind": "theorem",
+      "line": 2852,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_231",
+      "kind": "theorem",
+      "line": 2854,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_232",
+      "kind": "theorem",
+      "line": 2856,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_233",
+      "kind": "theorem",
+      "line": 2858,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_234",
+      "kind": "theorem",
+      "line": 2860,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_235",
+      "kind": "theorem",
+      "line": 2862,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_236",
+      "kind": "theorem",
+      "line": 2864,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_237",
+      "kind": "theorem",
+      "line": 2866,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_238",
+      "kind": "theorem",
+      "line": 2868,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_239",
+      "kind": "theorem",
+      "line": 2870,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_240",
+      "kind": "theorem",
+      "line": 2872,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_241",
+      "kind": "theorem",
+      "line": 2874,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_242",
+      "kind": "theorem",
+      "line": 2876,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_243",
+      "kind": "theorem",
+      "line": 2878,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_244",
+      "kind": "theorem",
+      "line": 2880,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_245",
+      "kind": "theorem",
+      "line": 2882,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_246",
+      "kind": "theorem",
+      "line": 2884,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_247",
+      "kind": "theorem",
+      "line": 2886,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_248",
+      "kind": "theorem",
+      "line": 2888,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_249",
+      "kind": "theorem",
+      "line": 2890,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_250",
+      "kind": "theorem",
+      "line": 2892,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_251",
+      "kind": "theorem",
+      "line": 2894,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_252",
+      "kind": "theorem",
+      "line": 2896,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_253",
+      "kind": "theorem",
+      "line": 2898,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_254",
+      "kind": "theorem",
+      "line": 2900,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotal_255",
+      "kind": "theorem",
+      "line": 2902,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.parentChunkTotals_sum",
+      "kind": "theorem",
+      "line": 2905,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeN24_exact",
+      "kind": "theorem",
+      "line": 2909,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeN24_not_below_three_percent",
+      "kind": "theorem",
+      "line": 2913,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeN24_three_percent_margin",
+      "kind": "theorem",
+      "line": 2919,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzAdaptiveSieve.treeN24_below_four_percent",
+      "kind": "theorem",
+      "line": 2924,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    }
+  ],
+  "private_count": 0,
+  "standalone_attributes": [],
+  "apostrophe_declarations": [
+    "CollatzAdaptiveSieve.orbit_succ'",
+    "CollatzLevel11OddRuns.orbit_succ'"
+  ],
+  "attributed_declarations": [
+    {
+      "name": "CollatzAdaptiveSieve.orbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleCorrection_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzLevel11OddRuns.orbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzLevel11OddRuns.orbit_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzLevel11OddRuns.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzAdaptiveSieve.standardOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ]
+}

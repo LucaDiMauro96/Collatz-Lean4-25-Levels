@@ -1,0 +1,11 @@
+{
+  "method": "Python arbitrary-precision integers; bit_count and bit_length; independent of Lean",
+  "range": "every odd n with 1 <= n < 65536, uniquely decomposed as n=2^r*m-1 with odd m",
+  "odd_run_instances_checked": 32768,
+  "corrected_add_one_failures": 0,
+  "requested_add_two_failures": 32768,
+  "popCount_formula_failures": 0,
+  "size_formula_failures": 0,
+  "potential_formula_failures": 0,
+  "mersenne_cases_checked": 16
+}

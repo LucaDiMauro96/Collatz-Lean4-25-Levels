@@ -1,0 +1,2 @@
+PASS source: sole Mathlib import; warningAsError; 338 public declarations
+PASS attributes/apostrophes: 16 attributed; 3 with apostrophes

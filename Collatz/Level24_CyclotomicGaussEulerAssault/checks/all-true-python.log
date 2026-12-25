@@ -1,0 +1,15 @@
+{
+  "fragment": {
+    "sha256": "a7a255540cc2383e50efdca499e49980a4780c039e249f495929d06e11ffe38f"
+  },
+  "lean_invoked": false,
+  "orbit_and_residue": {
+    "orbit_checks": 231,
+    "residue_checks": 21
+  },
+  "python_semantic_audit_only": true,
+  "size_escape": {
+    "size_word_checks": 3066
+  },
+  "status": "pass"
+}

@@ -1,0 +1,51 @@
+{
+  "source": "Collatz/Level14_CarryBarrierIsolation/CollatzCarryBarrier.lean",
+  "source_sha256": "d32a97074f569f72b6ae5d77bac0e1b5066782c0fb04fb0d73d75988b04f3556",
+  "csv": "Collatz/Level14_CarryBarrierIsolation/work/integration/data/all_starts.csv",
+  "csv_sha256": "61f74bcf3bbe999257aedea1af3315d36ec03a6dee980fcce67db85b6b4f9e7d",
+  "coverage": {
+    "first": 3,
+    "past_last": 16384,
+    "entries": 16381,
+    "contiguous_without_overlap": true
+  },
+  "chunks": 127,
+  "chunk_size_histogram": {
+    "128": 2,
+    "129": 125
+  },
+  "balanced": true,
+  "allChunks_order_checked": true,
+  "lean_times_equal_csv_earliest_drop_times": true,
+  "time_bounds_checked_from_nat_size": true,
+  "ordinary_chunk_decide_proofs": 127,
+  "other_single_row_or_anchor_decide_declarations": [
+    "acceleratedStep_pos",
+    "checkChunk",
+    "test_19",
+    "test_27",
+    "test_850",
+    "warning_19_k8",
+    "warning_35_k3",
+    "warning_850_k3"
+  ],
+  "other_decide_token_counts": {
+    "acceleratedStep_pos": 2,
+    "checkChunk": 1,
+    "test_19": 1,
+    "test_27": 1,
+    "test_850": 1,
+    "warning_19_k8": 1,
+    "warning_35_k3": 1,
+    "warning_850_k3": 1
+  },
+  "global_decide_in_composition_or_final_theorem": false,
+  "mandatory_lean_anchors": [
+    "test_19",
+    "test_27",
+    "test_850",
+    "warning_19_k8",
+    "warning_35_k3",
+    "warning_850_k3"
+  ]
+}

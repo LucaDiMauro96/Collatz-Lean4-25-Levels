@@ -1,0 +1,6 @@
+Wrote Collatz/Level8_CompleteCollatzConjecture/CollatzMasterArchitecture.lean
+PASS: assembler is byte-idempotent
+Generated 1878 public checks; private declarations: 10
+PASS: axiom generator and manifest are byte-idempotent
+Inserted 1878 verified axiom rows into VERIFICATION.md
+PASS: complete axiom-table updater is byte-idempotent

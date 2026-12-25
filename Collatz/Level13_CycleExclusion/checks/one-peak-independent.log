@@ -1,0 +1,10 @@
+certified rows: 63 (r=2..64)
+maximum e: 38
+maximum s: 102
+minimum gap: 2 at r=3
+minimum denominator/numerator ratio: 5/3 at r=3
+maximum gap: 1636918580620405121054085825280 at r=64
+r=1 positive solutions in e,m box: (e,m)=(1,1) only
+csv bytes: 3650
+csv sha256: b1a8f50aedc990cf6e7dd287e26f35a385451a684325e8ccb19b8b9222b817c4
+verifier sha256: 7994a746d40bf6dc1cdfdbd84d37ae8e6127e00cdbf756153dbb94fbf0678ed6

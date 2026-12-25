@@ -1,0 +1,125 @@
+{
+  "source": "components/CertificateAPI.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": [],
+  "public_declarations": 25,
+  "private_declarations": 0,
+  "apostrophe_declarations": [],
+  "attributed_declarations": [
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.acceleratedOrbit_succ",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.testBit_bitIslands_xor",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_bit0",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_bit1",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.checkOrbitWitness_eq_true",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.checkContractionWitness_eq_true",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ],
+  "standalone_attribute_commands": [],
+  "decide_sites": [
+    {
+      "line": 66,
+      "text": "decide"
+    },
+    {
+      "line": 69,
+      "text": "decide"
+    },
+    {
+      "line": 88,
+      "text": "decide (3 \u2264 w.n \u2227 w.n < 16384 \u2227 1 \u2264 w.k \u2227 w.k \u2264 15 * Nat.size w.n \u2227"
+    },
+    {
+      "line": 101,
+      "text": "decide ((3 \u2264 w.n \u2227 w.n < 16384 \u2227 1 \u2264 w.k \u2227 w.k \u2264 15 * Nat.size w.n \u2227"
+    },
+    {
+      "line": 112,
+      "text": "decide (128 \u2264 ws.length \u2227 ws.length \u2264 256 \u2227"
+    },
+    {
+      "line": 142,
+      "text": "example : Nat.bits 19 = [true, true, false, false, true] := by decide"
+    },
+    {
+      "line": 143,
+      "text": "example : Nat.size 0 = 0 := by decide"
+    },
+    {
+      "line": 144,
+      "text": "example : Nat.size 19 = 5 := by decide"
+    },
+    {
+      "line": 145,
+      "text": "example : acceleratedOrbit 19 8 = 20 := by decide"
+    },
+    {
+      "line": 146,
+      "text": "example : acceleratedOrbit 35 3 = 40 := by decide"
+    },
+    {
+      "line": 147,
+      "text": "example : acceleratedOrbit 850 3 = 319 := by decide"
+    },
+    {
+      "line": 148,
+      "text": "example : checkContractionWitness (fun _ => 0) \u27e819, 8, 20\u27e9 = false := by decide"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "source": "CollatzBitRunSieve.lean",
+  "lines": 1341,
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": []
+}

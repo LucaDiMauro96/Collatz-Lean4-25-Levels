@@ -1,0 +1,66 @@
+{
+  "source": "Collatz/Level11_AdaptiveSieve/CollatzAdaptiveSieve.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": [],
+  "public_declarations": 501,
+  "private_declarations": 0,
+  "apostrophe_declarations": [
+    "CollatzAdaptiveSieve.orbit_succ'",
+    "CollatzLevel11OddRuns.orbit_succ'"
+  ],
+  "attributed_declarations": [
+    {
+      "name": "CollatzAdaptiveSieve.orbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzAdaptiveSieve.orbit_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzAdaptiveSieve.cycleCorrection_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzLevel11OddRuns.orbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzLevel11OddRuns.orbit_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzLevel11OddRuns.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzAdaptiveSieve.standardOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ],
+  "standalone_attribute_commands": []
+}

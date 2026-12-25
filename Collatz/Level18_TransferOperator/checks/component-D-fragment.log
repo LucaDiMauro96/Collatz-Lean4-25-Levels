@@ -1,0 +1,7 @@
+Collatz/Level18_TransferOperator/work/ExpectedOddsStandalone.lean:266:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?f ↑i
+in the target expression
+  2 * ∑ n, ↑(cycleOdds (↑n) k) = ↑k * 2 ^ k
+
+k : ℕ
+⊢ 2 * ∑ n, ↑(cycleOdds (↑n) k) = ↑k * 2 ^ k

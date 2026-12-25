@@ -1,0 +1,3 @@
+PASS update_checksums.py byte-idempotent
+first=efdf90f0d34f7f98378c29ebb43766302072a11d0153ee7b1c725026ef49c37c
+second=efdf90f0d34f7f98378c29ebb43766302072a11d0153ee7b1c725026ef49c37c

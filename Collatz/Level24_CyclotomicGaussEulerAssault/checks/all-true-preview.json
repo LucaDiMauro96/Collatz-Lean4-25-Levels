@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 11094568960,
+  "elapsed_seconds": 60.930983047001064,
+  "exit_code": 0,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 13000000000,
+  "sampled_peak_rss_bytes": 11094585344,
+  "source": "Collatz/Level24_CyclotomicGaussEulerAssault/work/AllTruePreview.lean"
+}

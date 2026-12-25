@@ -1,0 +1,4 @@
+'BitRunSieve.no_size_descent_27_le_60' depends on axioms: [propext, Quot.sound]
+'BitRunSieve.descent_27_at_65' depends on axioms: [propext, Quot.sound]
+'BitRunSieve.no_descent_2223_at_87' depends on axioms: [propext, Quot.sound]
+'BitRunSieve.descent_2223_at_88' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,10 @@
+{
+  "source": "CollatzContinuedFractions.lean",
+  "lines": 3245,
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": []
+}

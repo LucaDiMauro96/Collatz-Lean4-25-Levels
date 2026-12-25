@@ -1,0 +1,15 @@
+'CollatzBitPotential.initial_even_run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zeroBits_eq_endpoint_add_padicValNat_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.padicValNat_two_le_zeroBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.edge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.initial_even_run_length_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.acceleratedOrbit_two_pow_mul_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.even_acceleratedOrbit_of_lt_padicValNat_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.size_eq_endpoint_add_padicValNat_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zeroBits_lt_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.edge_one_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.edge_zero_not_strict' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,20 @@
+{
+  "bytes": 1753,
+  "compile_status": "NOT_RUN_BY_ASSEMBLER",
+  "components": [
+    {
+      "bytes": 1401,
+      "label": "90_Integration",
+      "path": "components/90_Integration.inc.lean",
+      "sha256": "88a9f5b17854436650797ede11c1df54dd8c30a8f3ebe5a6a9859ae81abbebef"
+    }
+  ],
+  "lean_invoked": false,
+  "public_declaration_count": 2,
+  "public_declarations": [
+    "CollatzNonDescentRigidity.Release.n27_not_maximum_of_dropTime",
+    "CollatzNonDescentRigidity.Release.n27_not_unique_maximum_of_dropTime"
+  ],
+  "target": "build/CollatzNonDescentRigidity.lean",
+  "target_sha256": "9612e7b57dafc17c6241b2fd3b425bdc65afddfe6440b366fbff154b5c6b39ff"
+}

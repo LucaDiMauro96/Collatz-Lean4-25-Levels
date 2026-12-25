@@ -1,0 +1,66 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "bytes": 7920,
+      "path": "FiniteComponent.template.txt",
+      "sha256": "da96fce762902503c1b6f3bb9b087393bc642517279321ec456dfc40f9449bb1"
+    },
+    {
+      "bytes": 11698,
+      "path": "audit_certificate.py",
+      "sha256": "49c3d01fc2a01612234284d3b6e18ff012694717108d6a7ca262b9c2b09cd489"
+    },
+    {
+      "bytes": 17016,
+      "path": "generate_certificate.py",
+      "sha256": "9d3b186a2e83442f1f30110d994b38bab04f1211d3adee391764a9c6e2407dc9"
+    },
+    {
+      "bytes": 1464,
+      "path": "generated/ExtremalAffineChecks.inc.lean",
+      "sha256": "fd8e0a8f0822bb83d6a282534df068e5576f9a8554d1b4bc3de788e044a5847d"
+    },
+    {
+      "bytes": 12492,
+      "path": "generated/FiniteDescentCertificate.lean",
+      "sha256": "8d213498a7f2a3b7c64dfb90a66427f8e33853c2fe6071d82222d64dff5ef016"
+    },
+    {
+      "bytes": 11967,
+      "path": "generated/FiniteDescentComponent.inc.lean",
+      "sha256": "0911f56b2e18bf2816944a8cb03830d0559255cf35aa7813c77d45f598b6814d"
+    },
+    {
+      "bytes": 2046,
+      "path": "generated/certificate_manifest.json",
+      "sha256": "beab6a7a69baf19a55ec7bce243a5c644d45ac3aedf79f59c4f0b8c5486f2813"
+    },
+    {
+      "bytes": 8507,
+      "path": "generated/extremal_1407.csv",
+      "sha256": "0b8b7acfd40e2b9201b4aead42d73913464afe4cde5fd842bc752e2371bad41d"
+    },
+    {
+      "bytes": 8442,
+      "path": "generated/extremal_703.csv",
+      "sha256": "87cf357a59c3948949ed4a75b83cf1aba3d79400b40423ca01ec2786884c7dcd"
+    },
+    {
+      "bytes": 160628,
+      "path": "generated/first_descent_3_4095.csv",
+      "sha256": "99b6930803de10c1df8e6500db8e814df2d70f74f66a4c4d37f0bbd94a814fd8"
+    },
+    {
+      "bytes": 3851,
+      "path": "generated/summary.json",
+      "sha256": "e6ce8c6a084523d7c296d9db8d4f1530eede229bf29cc7c535056cf16352ffa4"
+    },
+    {
+      "bytes": 4760,
+      "path": "generated/trajectory_27.csv",
+      "sha256": "b9bad24971ceb591abcc7b67eb442c205f4d3b3736e1798dd9faaa23ab8a70a4"
+    }
+  ],
+  "note": "Manifest excludes itself and runtime logs; generated products are deterministic."
+}

@@ -1,0 +1,7 @@
+Level 8 independent finite recomputation
+Python 3.12.14; exact integer arithmetic only
+PASS standard/accelerated clock: 25600 states; 8995 accelerated hitting states; n=1..1000 hitting comparison
+PASS coherence: 5.824 diagonal laws; pigeonhole: 65 explicit ordered collisions with i+p<=2^L
+PASS finite periods: 10830 nontrivial cases; returns=[(1, 2), (1, 4), (1, 6), (1, 8), (1, 10), (1, 12), (1, 14), (1, 16), (1, 18), (2, 2), (2, 4), (2, 6), (2, 8), (2, 10), (2, 12), (2, 14), (2, 16), (2, 18)]; one-odd cases=[(1, 2), (2, 2)]
+PASS frontier examples: sharp scaled identities and conditional descent witnesses for 3<=n<=100
+PASS TOTAL: 59687 assertions; all scheduled checks completed

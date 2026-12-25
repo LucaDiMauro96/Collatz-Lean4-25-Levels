@@ -1,0 +1,7 @@
+PASS: two independently generated manifests are byte-identical
+9f872aaaa605368d3e6593e3059fe50b61a3ec0fa1f88befcec39653e69c278a  .scratch/level25/SHA256SUMS.first
+9f872aaaa605368d3e6593e3059fe50b61a3ec0fa1f88befcec39653e69c278a  .scratch/level25/SHA256SUMS.second
+9f872aaaa605368d3e6593e3059fe50b61a3ec0fa1f88befcec39653e69c278a  .scratch/level25/SHA256SUMS.third
+9f872aaaa605368d3e6593e3059fe50b61a3ec0fa1f88befcec39653e69c278a  Collatz/Level25_GaussFiniteSupportClosure/checks/SHA256SUMS
+PASS: 134 sorted unique allowlist entries
+PASS: installed manifest equals a third deterministic generation

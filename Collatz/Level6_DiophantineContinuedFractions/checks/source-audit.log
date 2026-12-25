@@ -1,0 +1,3 @@
+PASS: sole import Mathlib
+PASS: warningAsError enabled
+PASS: zero sorry/admit/native_decide/opaque/custom axiom declarations after stripping nested comments

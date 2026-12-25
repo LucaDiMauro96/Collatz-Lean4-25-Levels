@@ -1,0 +1,24 @@
+{
+  "arithmetic": {
+    "affine_identity_checks": 16705,
+    "non_drop_compensation_checks": 3631,
+    "nonrebel_growth_equivalence_checks": 16705
+  },
+  "cutoff_logic": {
+    "finite_cutoff_cases": 67578,
+    "nonrebel_witnesses": 57470
+  },
+  "direction": "A",
+  "lean_invoked": false,
+  "limitations": [
+    "Finite arithmetic audits do not replace Lean kernel elaboration.",
+    "The cutoff audit is the exact finite analogue, not a decision of an unbounded existential."
+  ],
+  "schema": 1,
+  "source": {
+    "bytes": 2856,
+    "forbidden_token_scan": "pass",
+    "required_declarations": 4,
+    "sha256": "f36f66251ebb2be7e134536c8241e2ad0fa1191b61933c5c91571849354b5b2a"
+  }
+}

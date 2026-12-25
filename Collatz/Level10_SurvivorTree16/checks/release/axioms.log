@@ -1,0 +1,690 @@
+'CollatzSurvivorTree16.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.cycleCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit_succ'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedStep_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.two_mul_acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.two_mul_acceleratedStep_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.cycleOdds_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.cycleOdds_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.cycleCorrection_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.cycleCorrection_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.cycleOdds_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.cycleCorrection_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.affine_two_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.affine_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.affine_identity_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.cycleOdds_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedStep_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit_modEq_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit_modEq_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit_parity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.cycleOdds_eq_of_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.cycleCorrection_eq_of_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit_eq_add_of_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit_eq_residue_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit8_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit8_fiber_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit8_mod256_of_mod65536' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit8_fiber_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.three_pow_sixty_four_zmod' depends on axioms: [propext, Quot.sound]
+'CollatzSurvivorTree16.acceleratedOrbit8_fiber_quotient_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Survives8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Survives16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.TreeSurvives16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.treeSurvives16_implies_survives8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.survives16_not_survives8_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.survives8Decidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.survives16Decidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.treeSurvives16Decidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.cycleOdds_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.cycleCorrection_add_two_pow_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Threshold.cycleCorrection16_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.descent_of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.correctionRatioBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.baseCertificate16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.survives_of_not_descent_573' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.correctionRatioBound_attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Threshold.uniform_base_cutoff_cannot_be_572' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Threshold.baseCertificate8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.survives8_of_not_descent_130' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Threshold.smallCertificate8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.survives8_of_not_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.counterexample_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.smallCertificate16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.survives16_of_not_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.counterexample_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.exceptionCertificate16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.smallCertificateBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.survives8_and_survives16_of_not_descent_573' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Threshold.survives8_and_survives16_of_not_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Threshold.survives16_of_not_descent_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Threshold.survives8_and_survives16_of_not_descent_573_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Threshold.survives8_and_survives16_of_not_descent_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Threshold.counterexample_both_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.small_descent_chunk_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.small_descent_chunk_73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.small_descent_chunk_146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.small_descent_chunk_219' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.small_descent_chunk_292' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.small_descent_chunk_365' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.small_descent_chunk_438' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.small_descent_chunk_511' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.small_descent_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Threshold.small_value_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.acceleratedOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.acceleratedOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.acceleratedOrbit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.acceleratedStep_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.two_mul_acceleratedStep_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.two_mul_acceleratedStep_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.cycleOdds_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.cycleOdds_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.cycleCorrection_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.cycleCorrection_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.affine_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.treeSurvives16_mod_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.CriticalDescentAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.criticalDescentAt_iff_orbit_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.HighOddDensityResidue16Conjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.SurvivorValueDescent16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.highOddDensity16_iff_survivorValueDescent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.HighOddDensityResidue256Conjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.SixteenStepDescentCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.SmallDescentCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.sixteenStepDescentCertificate_of_nonDescent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.large_value_descent_of_highOddDensity16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.CarryOverflowNonPersistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.AcceleratedCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.carryOverflowNonPersistence_of_highOddDensity16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.lt_of_size_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.StrictNumericalDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.strictNumericalDescent_of_carry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.acceleratedStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.acceleratedOrbit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.acceleratedCollatz_of_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Bridge.acceleratedCollatz_of_highOddDensity16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.carryOverflowNonPersistence_of_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.carryOverflowNonPersistence_iff_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.highOddDensity16_of_acceleratedCollatz_any_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.highOddDensity16_of_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.highOddDensity256_of_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.highOddDensity256_of_highOddDensity16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Bridge.highOddDensity16_iff_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.CriticalDescentAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.HighOddDensityResidue16Conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.SurvivorValueDescent16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.HighOddDensityResidue256Conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.SixteenStepDescentCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.SmallDescentCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.CarryOverflowNonPersistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.AcceleratedCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.StrictNumericalDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.criticalDescentAt_iff_orbit_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.treeSurvives16_mod_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.highOddDensity16_iff_survivorValueDescent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.sixteenStepDescentCertificate_of_nonDescent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.affine_identity8_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.affine_identity16_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.correctionRatioBound_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.uniform_base_cutoff_cannot_be_572' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.survives8_and_survives16_of_not_descent_573' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.survives8_and_survives16_of_not_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.counterexample_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.counterexample_both_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.sixteenStepDescentCertificate_573' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.sixteenStepDescentCertificate_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.smallDescentCertificate_573' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.smallDescentCertificate_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.sixteenStepDescentCertificate_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.smallDescentCertificate_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.not_sixteenStepDescentCertificate_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.not_sixteenStepDescentCertificate_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.large_value_descent_of_highOddDensity16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.carryOverflowNonPersistence_of_highOddDensity16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.acceleratedCollatz_of_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.acceleratedCollatz_of_highOddDensity16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.carryOverflowNonPersistence_of_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.carryOverflowNonPersistence_iff_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.highOddDensity16_of_acceleratedCollatz_any_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.highOddDensity16_of_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.highOddDensity256_of_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.highOddDensity256_of_highOddDensity16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.highOddDensity16_iff_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.acceleratedCollatz_of_highOddDensity16_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.highOddDensity16_iff_acceleratedCollatz_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.LiteralHighOddDensityResidue16Conjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.LiteralSurvivorValueDescent16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.literalHighOddDensity16_iff_survivorValueDescent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.highOddDensity16_of_literalHighOddDensity16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.literalHighOddDensity16_of_highOddDensity16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.literalHighOddDensity16_iff_highOddDensity16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.acceleratedCollatz_of_literalHighOddDensity16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.highOddDensity256_of_literalHighOddDensity16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.literalHighOddDensity16_of_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.literalHighOddDensity16_iff_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.acceleratedCollatz_of_highOddDensity16_573' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.carryOverflowNonPersistence_of_highOddDensity16_573' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.highOddDensity256_of_highOddDensity16_573' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.highOddDensity16_iff_acceleratedCollatz_573' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.acceleratedCollatz_of_literalHighOddDensity16_573' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.literalHighOddDensity16_iff_acceleratedCollatz_573' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.acceleratedCollatz_of_highOddDensity16_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.highOddDensity16_iff_acceleratedCollatz_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Kernel.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.ResidueProfile' does not depend on any axioms
+'CollatzSurvivorTree16.Kernel.residueProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.cycleOdds_eq_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.forwardCycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.acceleratedOrbit_succ_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.cycleOdds_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.cycleOdds_eq_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.affineCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.Survives8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.Survives16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.survives8Decidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.survives16Decidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.survives16b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.counterexample_73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.not_survives16_implies_survives8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Kernel.TreeSurvives16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.treeSurvives16Decidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.treeSurvives16_implies_survives8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Kernel.treeSurvives16_implies_survives16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Kernel.countBlocks' depends on axioms: [propext]
+'CollatzSurvivorTree16.Kernel.countBlocks_eq' depends on axioms: [propext, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.raw_count_eq_chunks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentResidues' does not depend on any axioms
+'CollatzSurvivorTree16.Kernel.parent_filter_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parent_count' does not depend on any axioms
+'CollatzSurvivorTree16.Kernel.rawChunkCount_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_74' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_75' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_85' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_95' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_97' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_99' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_104' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_106' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_107' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_108' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_109' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_110' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_112' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_114' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_115' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_116' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_117' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_118' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_119' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_122' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_123' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_126' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_129' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_130' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_131' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_132' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_133' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_134' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_136' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_138' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_139' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_140' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_145' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_148' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_149' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_150' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_151' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_152' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_154' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_155' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_156' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_157' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_158' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_161' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_162' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_163' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_164' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_165' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_166' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_168' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_169' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_171' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_172' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_174' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_175' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_176' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_178' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_179' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_180' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_181' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_182' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_183' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_184' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_185' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_186' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_187' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_188' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_190' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_191' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_193' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_194' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_195' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_196' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_197' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_198' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_201' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_202' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_203' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_204' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_205' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_206' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_207' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_209' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_210' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_211' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_212' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_213' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_214' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_215' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_216' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_217' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_218' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_219' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_220' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_221' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_222' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_223' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_224' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_225' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_226' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_227' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_228' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_229' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_230' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_231' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_232' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_233' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_234' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_235' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_236' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_237' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_238' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_239' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_240' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_241' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_242' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_243' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_244' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_245' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_246' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_247' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_248' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_249' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_250' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_251' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_252' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_253' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_254' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.rawChunkCount_255' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.raw_count_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.N16_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.raw_not_below_nine_percent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.raw_density_counterexample' does not depend on any axioms
+'CollatzSurvivorTree16.Kernel.parentFiberCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.TreeN16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_126' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_155' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_169' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_191' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_206' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_207' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_222' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_223' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_225' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_231' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_233' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_235' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_239' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_251' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_252' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_253' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_254' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.parentFiberCount_255' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.treeN16_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.treeN16_below_nine_percent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.raw_tree_count_difference' does not depend on any axioms
+'CollatzSurvivorTree16.Kernel.count_eq_sum_mod_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.treeN16_eq_finset_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.treeFiber_eq_zero_of_not_parent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSurvivorTree16.Kernel.treeFiber_eq_parentFiberCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.tree_count_eq_treeN16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.treeN16_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.Kernel.raw_count_sub_tree_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.cycleOdds_front_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.kernel_cycleOdds_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.kernel_survives8_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.kernel_survives16_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.kernel_treeSurvives16_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.raw_count_exact_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzSurvivorTree16.tree_count_exact_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.cycleCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.Survives8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.Survives16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.TreeSurvives16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.treeSurvives16_implies_survives8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.hierarchy_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.hierarchy_counterexample'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.literal_hierarchy_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.literal_N16_as_binomial_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.literal_density_not_below_nine_percent' does not depend on any axioms
+'Collatz.Level10.SurvivorTree16.Audit.tree_density_below_nine_percent' does not depend on any axioms
+'Collatz.Level10.SurvivorTree16.Audit.counterexample_count_arithmetic' does not depend on any axioms
+'Collatz.Level10.SurvivorTree16.Audit.survivor_parent_table_arithmetic' does not depend on any axioms
+'Collatz.Level10.SurvivorTree16.Audit.uniform_ratio_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.uniform_cutoff_573_sharp' does not depend on any axioms
+'Collatz.Level10.SurvivorTree16.Audit.good16_nondescent_below_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.joint_nondescent_below_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.level9_exceptions_descend_at_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz.Level10.SurvivorTree16.Audit.joint_cutoff_lower_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

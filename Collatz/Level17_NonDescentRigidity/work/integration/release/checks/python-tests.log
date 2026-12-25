@@ -1,0 +1,11 @@
+test_certificate_coverage (__main__.ReleaseAuditTests.test_certificate_coverage) ... ok
+test_missing_build_evidence_is_not_a_pass (__main__.ReleaseAuditTests.test_missing_build_evidence_is_not_a_pass) ... ok
+test_public_declarations_and_scopes (__main__.ReleaseAuditTests.test_public_declarations_and_scopes) ... ok
+test_release_rejects_bad_axiom_warning_and_rss (__main__.ReleaseAuditTests.test_release_rejects_bad_axiom_warning_and_rss) ... ok
+test_sanitizer_and_banned_constructs (__main__.ReleaseAuditTests.test_sanitizer_and_banned_constructs) ... ok
+test_static_and_mocked_release_pass (__main__.ReleaseAuditTests.test_static_and_mocked_release_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK

@@ -1,0 +1,10 @@
+$ python3 .skill/siege-workflow/scripts/ledger.py status .../work/bit_sieve
+goal: #6 PROVED: Modulo BitRunSieve autonomo: catene dispari e bound Nat.size, crivello modulo 4 corretto, certificati kernel finiti con W=88 e arrivo entro 150, equivalenza condizionale Windowed↔Carry e controesempi espliciti; nessuna asserzione globale di Collatz  [checks: compute, lean, model]
+#3 PROVED: Controesempio kernel: W=60 e' falso per n=27 (prima discesa a 65); n=2223 scende da 12 a 11 a k=88 dopo nessuna discesa a 87
+#4 PROVED [case]: Correzione #3 integrata nei certificati finiti: discesa Nat.size entro 88 per 3≤n<4096 e arrivo a 1 entro 150 per 1≤n<4096, tramite 16 blocchi da 256  [checks: lean]
+
+$ python3 .skill/siege-workflow/scripts/ledger.py gate .../work/bit_sieve
+PROVED #6. The argument was checked by: lean, model.
+  lean: PASS: compilazione diretta warningAsError, lake build Collatz 8715 job, lake build 8727 job, audit completo 141/141 con soli propext, Classical.choice, Quot.sound
+  compute: PASS: ricomputazione indipendente di tutti i 4093 casi discesa e 4095 arrivo, massimi 88/150, formule odd-prefix e modulo 4, frontiere e controesempio 27/60
+  model: PASS: lettura model del candidato m8 e audit avversario indipendente m5; quantificatori, casi, indici, ipotesi e limiti di scope controllati, nessun gap

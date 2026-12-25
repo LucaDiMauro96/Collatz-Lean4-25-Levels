@@ -1,0 +1,86 @@
+{
+  "model": "unique Gauss congruence solution and direct accelerated orbit",
+  "exhaustive_word_inverse_checks_through_length_12": 8191,
+  "independent_bruteforce_residue_checks_through_length_12": 8191,
+  "parity_word_reconstruction_checks_through_length_12": 8191,
+  "prefix_suffix_pairs_k0_le_6_m_le_5": 8001,
+  "left_true": 762,
+  "right_true": 762,
+  "both_true": 762,
+  "mismatches": 0,
+  "empty_prefix_boundary": [
+    {
+      "m": 0,
+      "stationary_suffixes": [
+        ""
+      ]
+    },
+    {
+      "m": 1,
+      "stationary_suffixes": [
+        "0"
+      ]
+    },
+    {
+      "m": 2,
+      "stationary_suffixes": [
+        "00"
+      ]
+    },
+    {
+      "m": 3,
+      "stationary_suffixes": [
+        "000"
+      ]
+    },
+    {
+      "m": 4,
+      "stationary_suffixes": [
+        "0000"
+      ]
+    },
+    {
+      "m": 5,
+      "stationary_suffixes": [
+        "00000"
+      ]
+    },
+    {
+      "m": 6,
+      "stationary_suffixes": [
+        "000000"
+      ]
+    },
+    {
+      "m": 7,
+      "stationary_suffixes": [
+        "0000000"
+      ]
+    },
+    {
+      "m": 8,
+      "stationary_suffixes": [
+        "00000000"
+      ]
+    }
+  ],
+  "empty_suffix": {
+    "checked": 127,
+    "result": "left and right are both true for every w0"
+  },
+  "sample_nonempty": {
+    "w0": "10",
+    "w1": "10",
+    "n0": 1,
+    "shifted_tail": "10",
+    "residue_full": 1
+  },
+  "orbit_shift_is_necessary": {
+    "w0": "11",
+    "n0": 3,
+    "unshifted_length_one_parity": "1",
+    "shifted_length_one_parity": "0",
+    "residue_after_false": 3,
+    "residue_after_true": 7
+  }
+}

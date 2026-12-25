@@ -1,0 +1,2 @@
+PASS update_checksums.py byte-idempotent over 79 release artifacts: a3a0e79067d6ae7742fce3dfdd1a35ba6f18097394abb5b40da7a67705f6be98
+PASS update_checksums.py byte-idempotent: 0533343a80b662409014ec7aa5cef5a4662944557b8658d2b3bea896f47b4fa6

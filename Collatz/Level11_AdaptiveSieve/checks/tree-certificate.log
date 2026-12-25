@@ -1,0 +1,28 @@
+'CollatzAdaptiveSieve.ParityAudit.count_eq_count_of_inverse_maps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdaptiveSieve.ParityAudit.affineBackward_forward' depends on axioms: [propext, Quot.sound]
+'CollatzAdaptiveSieve.ParityAudit.affineForward_backward' depends on axioms: [propext, Quot.sound]
+'CollatzAdaptiveSieve.ParityAudit.count_three_pow_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdaptiveSieve.parentFiberCount24_eq_suffix_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdaptiveSieve.suffix_count_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdaptiveSieve.suffix_count_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+.ultramath/smxyx5ov1/m8/TreeCountCertificateProbe.lean:5329:2: error: Tactic `decide` proved that the proposition
+  List.map (fun r => (r, cycleOdds r 16)) (List.filter (fun r => decide (TreeSurvives16 r)) (List.range 65536)) =
+    parentTable24
+is false
+.ultramath/smxyx5ov1/m8/TreeCountCertificateProbe.lean:5364:2: error: Type mismatch: After simplification, term
+  hmap
+ has type
+  @Eq ℕ
+    (List.map (fun x => suffixChoice (cycleOdds x 16))
+        (List.filter (fun r => decide (TreeSurvives16 r)) (List.range 65536))).sum
+    (List.map (fun ra => suffixChoice ra.2) parentTable24).sum
+but is expected to have type
+  @Eq ℕ
+    (List.map (fun r => suffixChoice (cycleOdds r 16))
+        (List.filter (fun r => decide (TreeSurvives16 r)) (List.range 65536))).sum
+    559690
+'CollatzAdaptiveSieve.parentTable24_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CollatzAdaptiveSieve.parentTable24_value_sum' depends on axioms: [propext]
+'CollatzAdaptiveSieve.treeN24_exact' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,81 @@
+{
+  "abstract_unbounded_family": {
+    "C": "3*(2^K-81)",
+    "K_range_checked": [
+      7,
+      999
+    ],
+    "S": 4,
+    "n": 3,
+    "properties": "exact equation, C>0, sharp correction bound; no parity realization claimed"
+  },
+  "actual_minimal_cycle_C_gt_three_pow": {
+    "C": 175,
+    "K": 8,
+    "S": 4,
+    "n": 1
+  },
+  "block_instances_checked": 386480,
+  "convergent_41_65_gap": 420491770248316829,
+  "horizon": 24,
+  "input_range": [
+    1,
+    4096
+  ],
+  "power_threshold_integer_lhs": 2800,
+  "prefixes_checked": 102400,
+  "profile_encoding": "for n=1..4096,K=0..24: uint16LE n,uint8 K,int128LE C",
+  "profile_sha256": "3959c17e73d6c8d21c4279f5bb21ad0c3ac734d62cd65f64c0d98d11609548c7",
+  "trivial_cycles": {
+    "n=1,K=16": {
+      "C": 58975,
+      "S": 8,
+      "blocks": 8
+    },
+    "n=1,K=2": {
+      "C": 1,
+      "S": 1,
+      "blocks": 1
+    },
+    "n=1,K=32": {
+      "C": 4251920575,
+      "S": 16,
+      "blocks": 16
+    },
+    "n=1,K=4": {
+      "C": 7,
+      "S": 2,
+      "blocks": 2
+    },
+    "n=1,K=8": {
+      "C": 175,
+      "S": 4,
+      "blocks": 4
+    },
+    "n=2,K=16": {
+      "C": 117950,
+      "S": 8,
+      "blocks": 9
+    },
+    "n=2,K=2": {
+      "C": 2,
+      "S": 1,
+      "blocks": 2
+    },
+    "n=2,K=32": {
+      "C": 8503841150,
+      "S": 16,
+      "blocks": 17
+    },
+    "n=2,K=4": {
+      "C": 14,
+      "S": 2,
+      "blocks": 3
+    },
+    "n=2,K=8": {
+      "C": 350,
+      "S": 4,
+      "blocks": 5
+    }
+  }
+}

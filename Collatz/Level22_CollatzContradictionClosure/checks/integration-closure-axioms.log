@@ -1,0 +1,15 @@
+'CollatzContradictionClosure.no_definitive_rebel_branch_of_nonTrapping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.no_minimal_counterexample_of_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.collatz_reaches_one_of_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.reachesOne_of_pos_of_le_4096' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.minimalCounterexample_4097_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContradictionClosure.minimalCounterexample_thirteen_le_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContradictionClosure.finiteSupportCompatibilityThrough12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

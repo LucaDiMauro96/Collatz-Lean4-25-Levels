@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "nice",
+    "-n",
+    "10",
+    "lean",
+    "/workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level17_NonDescentRigidity/work/release/CollatzNonDescentRigidity.lean"
+  ],
+  "exit_status": 0,
+  "finished_utc": "2026-12-23T18:48:24.876674+00:00",
+  "lake_invoked": false,
+  "lean_invoked": true,
+  "source": "/workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level17_NonDescentRigidity/work/release/CollatzNonDescentRigidity.lean",
+  "source_sha256": "a50e422f13033d513e1879ec3c2fd115f2cef1ef769dc9308b560f89687ebf5b",
+  "started_utc": "2026-12-23T18:48:16.489252+00:00"
+}

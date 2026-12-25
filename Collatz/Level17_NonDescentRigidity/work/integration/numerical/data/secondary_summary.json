@@ -1,0 +1,40 @@
+{
+  "all_first_drops_within_12_nat_size": true,
+  "checks": {
+    "affine_identities": 545277,
+    "correction_bounds": 545277,
+    "criterion_implications": 545277,
+    "prefixes": 545277,
+    "rational_comparisons": 545264
+  },
+  "chunk_records_compared": 4093,
+  "extremal_prefixes_compared": 224,
+  "global_collatz_or_drift_claim": false,
+  "implementation_independent_of_primary": true,
+  "maximum_drop_to_nat_size_ratio": {
+    "n": 27,
+    "ratio": "59/5"
+  },
+  "maximum_first_drop": 81,
+  "maximum_first_drop_inputs": [
+    703,
+    1407
+  ],
+  "method": "residue modulo decreasing 2-powers; closed correction sum; exact affine reconstruction",
+  "n27_first_drop": 59,
+  "n27_is_unique_maximum": false,
+  "records_compared": 4093,
+  "residue_class_audit": {
+    "all_words_unique_per_class": true,
+    "congruence_checks": 86012,
+    "least_residues_checked": 8191,
+    "lengths": "0..12"
+  },
+  "schema": "collatz-level17-secondary-residue-affine-audit-v1",
+  "status": "PASS",
+  "strictness_counterexample_n1_k2": {
+    "lhs": "4",
+    "rhs": "4",
+    "strict": false
+  }
+}

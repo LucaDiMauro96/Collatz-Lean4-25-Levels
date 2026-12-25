@@ -1,0 +1,4 @@
+PASS: 52 unique new declarations; no collisions with the selected shared API
+PASS: no forbidden constructs, propositional defs, imports, or duplicate table entries
+PASS: finite bounds, sharpness, high-shell obstruction, and explicit vacuity preserved
+PASS: generated certificate hash and 78-entry exact audit are current

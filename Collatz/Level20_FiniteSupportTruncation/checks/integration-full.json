@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 11504484352,
+  "elapsed_seconds": 57.201619522995315,
+  "exit_code": -9,
+  "killed_for_rss": true,
+  "rss_limit_bytes": 11500000000,
+  "sampled_peak_rss_bytes": 11504775168,
+  "source": "Collatz/Level20_FiniteSupportTruncation/work/IntegrationFull.lean"
+}

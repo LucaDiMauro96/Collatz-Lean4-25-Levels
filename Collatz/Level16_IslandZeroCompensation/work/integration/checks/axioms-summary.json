@@ -1,0 +1,2060 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "expected_count": 423,
+  "missing": [],
+  "nonstandard": {},
+  "report_count": 423,
+  "reports": {
+    "CollatzIslandCompensation.AcceleratedCollatzConjecture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.AcceleratedConverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.BoundedPotentialDrop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.HasInternalDoubleZero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.Nat.popCount_bit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.Nat.popCount_le_size": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.OneStepPlusTwoCompensationFailure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.PotentialDriftHypothesis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.RegDropWithin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.RegWorks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.RegularizedPotentialDriftHypothesis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.RequestedBlockIslandZeroCompensation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.RequestedGrowthWitnessDescentOrPrefixShortening": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.RequestedGrowthWitnessIslandZeroCompensation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.RequestedOneStepIslandZeroCompensation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.RequestedRegularizedDescentOrPrefixShortening": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.RequestedRegularizedEvenDrop": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.StandardCollatzConjecture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.StandardConverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.StandardReaches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.acceleratedCollatzConjecture_of_boundedPotentialDrop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.acceleratedCollatzConjecture_of_potentialDrift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.acceleratedOrbit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.acceleratedOrbit_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.acceleratedOrbit_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.acceleratedOrbit_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.acceleratedOrbit_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.acceleratedStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.acceleratedStep_of_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.acceleratedStep_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.acceleratedStep_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.acceleratedStep_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.alternating_sharpness_examples": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.barrierPotential": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.barrierPotentialChange": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.barrierPotentialChange_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.barrierPotentialChange_of_islands_plus_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.barrierPotentialChange_zero_pop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.barrierPotential_growth_iff_of_islands_plus_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitIslands": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitIslandsChange": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitIslands_add_bodd_le_two_popCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitIslands_bit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitIslands_bit_add_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitIslands_le_two_popCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitIslands_le_two_zeroBits_add_bodd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitIslands_le_two_zeroBits_add_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitIslands_le_two_zeroBits_add_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitIslands_le_two_zeroBits_refuted": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitIslands_mod_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitIslands_two_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitIslands_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.bitsBeforeDoubleZero": [
+      "propext"
+    ],
+    "CollatzIslandCompensation.bitsValueMSB": [],
+    "CollatzIslandCompensation.blockEndpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.blockPotentialChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.blockPotentialChange_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.blockPotentialChange_zero_pop_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.blockRegPotentialChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.blockRegPotentialChange_zero_pop_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.blockStart": [
+      "propext"
+    ],
+    "CollatzIslandCompensation.collatzConjectures_of_boundedPotentialDrop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.collatzConjectures_of_regularizedPotentialDrift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.counterexample_35_53": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.decidablePrefixShortens": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.double_zero_at_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.double_zero_iff_testBit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.exists_internal_double_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.exists_internal_double_zero_of_zeroBits_ge_bitIslands": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.finite_reg_c12_refuted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.finite_reg_c13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.finite_reg_c13_isLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.finite_reg_c13_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.finite_reg_c13_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.global_reg_c12_refuted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.growthWitness_2_2_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.growthWitness_plusTwo_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.growthWitness_plusTwo_zero_outcomes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.hasDoubleZeroAt": [
+      "propext"
+    ],
+    "CollatzIslandCompensation.hasDoubleZeroAt_iff_testBit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.internalDoubleZeroPrefix": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.internalDoubleZeroPrefixLength": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.internalDoubleZeroPrefixValue": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.internal_double_zero_does_not_imply_zero_dominance": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.internal_double_zero_without_strict_excess": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.internal_pigeonhole_hypothesis_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.internal_pigeonhole_requires_nonzero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.named_growth_case_actual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.named_growth_case_alleged_values_refuted": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.named_growth_case_canonical_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.named_growth_case_claimed_values_refuted": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.oneStep_counterexample_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.one_leading_zero_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.one_step_regularized_global_drift_refuted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.popCountChange": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.popCount_bit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.popCount_two_mul": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.popCount_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.powers_and_alternating_edge_values": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.prefixShortens": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.prefix_edge_examples": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regDropWithin_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotential": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotentialChange": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotentialChange_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotentialChange_of_islands_plus_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotentialChange_zero_pop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotential_acceleratedStep_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotential_acceleratedStep_even_drop_at_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotential_acceleratedStep_even_drop_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotential_acceleratedStep_even_drop_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotential_div_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotential_div_two_zero_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotential_even_counterexample_values": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotential_growth_iff_of_islands_plus_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regPotential_two_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_000": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_001": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_002": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_003": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_004": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_005": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_006": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_007": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_008": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_009": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_010": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_011": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_015": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_016": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_017": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_018": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_020": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_021": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_022": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_024": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_025": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_026": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_027": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_028": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_029": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_030": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_031": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_032": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_033": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_034": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_035": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_036": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_037": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_038": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_039": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_040": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_041": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_042": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_043": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_044": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_045": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_046": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_047": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_048": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_049": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_050": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_051": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_052": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_053": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_054": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_055": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_056": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_057": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_058": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_059": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_060": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_061": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_062": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_063": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_064": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_065": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_066": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_067": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_068": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_069": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_070": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_071": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_072": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_073": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_074": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_075": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_076": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_077": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_078": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_079": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_080": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_083": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_084": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_085": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_086": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_087": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_088": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_089": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_090": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_091": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_092": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_093": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_094": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_095": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_096": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_097": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_098": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_099": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_100": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_101": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_102": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_103": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_104": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_105": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_106": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_107": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_108": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_109": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_110": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_111": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_112": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_113": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_114": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_115": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_116": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_117": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_118": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_119": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_120": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_121": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_122": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_123": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_124": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_125": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_126": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_127": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_128": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_129": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_130": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_131": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_132": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_133": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_134": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_135": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_136": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_137": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_138": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_139": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_140": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_141": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_142": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_143": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_144": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_145": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_146": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_147": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_148": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_149": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_150": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_151": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_152": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_153": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_154": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_155": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_156": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_157": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_158": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_159": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_160": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_161": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_162": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_163": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_164": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_165": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_166": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_167": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_168": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_169": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_170": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_171": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_172": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_173": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_174": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_175": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_176": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_177": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_178": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_179": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_180": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_181": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_182": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_183": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_184": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_185": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_186": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_187": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_188": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_189": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_190": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_191": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_192": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_193": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_194": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_195": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_196": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_197": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_198": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_199": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_200": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_201": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_202": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_203": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_204": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_205": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_206": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_207": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_208": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_209": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_210": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_211": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_212": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_213": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_214": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_215": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_216": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_217": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_218": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_219": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_220": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_221": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_222": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_223": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_224": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_225": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_226": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_227": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_228": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_229": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_230": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_231": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_232": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_233": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_234": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_235": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_236": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_237": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_238": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_239": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_240": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_241": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_242": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_243": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_244": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_245": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_246": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_247": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_248": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_249": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_250": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_251": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_252": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_253": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_254": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_audit_chunk_255": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_n27_first_drop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_n27_no_drop_within_c12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_n31_first_drop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.reg_n31_no_drop_within_c12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regularizedBlockChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regularized_31_61_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regularized_growth_and_prefix_lengthening_79_202": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.regularized_w_sub_one_equality_refuted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.requestedBlockIslandZeroCompensation_refuted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.requestedGrowthWitnessDescentOrPrefixShortening_refuted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.requestedGrowthWitnessIslandZeroCompensation_refuted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.requestedOneStepIslandZeroCompensation_refuted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.requestedRegularizedDescentOrPrefixShortening_refuted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.requestedRegularizedEvenDrop_refuted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.sizeChange": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.sizeChange_eq_zeroBitsChange_add_popCountChange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.size_two_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.smallBlockGrowthDisjunctionFailures": [],
+    "CollatzIslandCompensation.smallBlockGrowthPrefixLengths": [],
+    "CollatzIslandCompensation.smallBlockGrowthRegValues": [],
+    "CollatzIslandCompensation.smallBlockGrowthWitness": [],
+    "CollatzIslandCompensation.smallBlockGrowthWitness_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.smallBlockGrowthWitness_orbit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.smallBlockGrowth_descent_or_prefixShortening_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.smallBlockGrowth_prefix_lengths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.smallBlockGrowth_regularized_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.standardCollatzConjecture_of_boundedPotentialDrop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.standardCollatzConjecture_of_potentialDrift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.standardConverges_of_acceleratedConverges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.standardOrbit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.standardOrbit_acceleratedStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.standardOrbit_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.standardOrbit_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.standardReaches_acceleratedOrbit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.standardReaches_acceleratedStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.standardReaches_acceleratedStep_one_or_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.standardReaches_refl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.standardReaches_trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.standardStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.testBit_transition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.unguarded_regularized_even_recurrence_refuted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.xor_shiftRight_one_bit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.zeroBits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.zeroBitsChange": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.zeroBits_add_popCount": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.zeroBits_bit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CollatzIslandCompensation.zero_leading_zero_edge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Nat.popCount": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Nat.popCount_le_size": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Nat.popCount_one": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Nat.popCount_zero": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "unexpected": []
+}

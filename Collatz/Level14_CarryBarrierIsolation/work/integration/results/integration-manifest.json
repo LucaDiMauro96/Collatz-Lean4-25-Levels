@@ -1,0 +1,33 @@
+{
+  "components": {
+    "finite": {
+      "path": "components/FiniteContraction.lean",
+      "sha256": "66bf1a7f667171e289c37862743672b76fbb4864a7299b529e4e28e8f5b8ed72"
+    },
+    "cut": {
+      "path": "components/PositionalCutFinal.lean",
+      "sha256": "f807e03ccafe6bd6904c927456bd654bd68bcd56acc3df6cf32ac29cbb695938"
+    },
+    "barrier": {
+      "path": "components/DoubleZeroFinal.lean",
+      "sha256": "0438d3ba79ed935163e673129f4f15dc04dd46a919b5036c2d304f8b0e012541"
+    },
+    "closure": {
+      "path": "components/Closure.lean",
+      "sha256": "75be84cf997d95f11d31d9a15f0634e19b84694f91c7ae8102f2ce5db995d942"
+    },
+    "islands": {
+      "path": "components/Islands.lean",
+      "sha256": "4d308bf88c4095d0a3f8b5f52591044cfe0502f306c57f6f3c4be2b0e9f1a3bf"
+    }
+  },
+  "adapters": [
+    "finite: named the existing Decidable GoodAt instance for complete axiom coverage",
+    "closure: removed duplicate canonical acceleratedStep/acceleratedOrbit prefix",
+    "islands: removed duplicate Nat.popCount/bitIslands prefix",
+    "barrier: moved Collatz.Level14 body into CollatzCarryBarrier",
+    "added only a specialization of checked generic conditional closure"
+  ],
+  "output": "results/Collatz/Level14_CarryBarrierIsolation/CollatzCarryBarrier.lean",
+  "output_sha256": "d32a97074f569f72b6ae5d77bac0e1b5066782c0fb04fb0d73d75988b04f3556"
+}

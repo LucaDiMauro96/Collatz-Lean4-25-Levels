@@ -1,0 +1,442 @@
+'CollatzDiophantineRigidity.acceleratedStep' does not depend on any axioms
+'CollatzDiophantineRigidity.acceleratedOrbit' does not depend on any axioms
+'CollatzDiophantineRigidity.acceleratedOrbit_zero' does not depend on any axioms
+'CollatzDiophantineRigidity.acceleratedOrbit_succ' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycleOdds' does not depend on any axioms
+'CollatzDiophantineRigidity.cycleCorrectionZ' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleCorrectionZ_zero' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleCorrectionZ_succ_of_even' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleCorrectionZ_succ_of_odd' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleOdds_zero' does not depend on any axioms
+'CollatzDiophantineRigidity.cycleOdds_succ_of_even' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleOdds_succ_of_odd' depends on axioms: [propext]
+'CollatzDiophantineRigidity.two_pow_mul_orbit_eq_three_pow_mul_add_correctionZ' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrection' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleCorrection_zero' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleCorrection_succ_of_even' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleCorrection_succ_of_odd' depends on axioms: [propext]
+'CollatzDiophantineRigidity.natCast_cycleCorrection' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleCorrectionZ_nonneg' depends on axioms: [propext]
+'CollatzDiophantineRigidity.cycleOdds_le' depends on axioms: [propext]
+'CollatzDiophantineRigidity.acceleratedStep_pos' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.acceleratedOrbit_pos' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrectionZ_eq_zero_of_cycleOdds_eq_zero' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrection_eq_zero_of_cycleOdds_eq_zero' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycle_eq_addZ' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycle_eq_subZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycle_eq_add' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycle_eq_sub' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.cycle_eq_add_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycle_eq_sub_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.three_pow_le_two_pow_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrection_pos_iff_gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycle_exp_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycle_log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycleOdds_pos_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.zero_time_closed_and_cycleOdds_zero' does not depend on any axioms
+'CollatzDiophantineRigidity.zero_orbit_closed_and_cycleOdds_zero' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.acceleratedStep_castZ_of_even' depends on axioms: [propext]
+'CollatzDiophantineRigidity.acceleratedStep_castZ_of_odd' depends on axioms: [propext]
+'CollatzDiophantineRigidity.two_mul_acceleratedStep_castZ_of_even' depends on axioms: [propext]
+'CollatzDiophantineRigidity.two_mul_acceleratedStep_castZ_of_odd' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.trivial_cycle_one_odd_step_at_zero' depends on axioms: [propext]
+'CollatzDiophantineRigidity.trivial_cycle_two_odd_step_at_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.trivial_cycle_from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.trivial_cycle_from_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.oddCount' does not depend on any axioms
+'CollatzDiophantineRigidity.cycleCorrection_pos_of_cycleOdds_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrection_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.exists_correction_eq_two_pow_of_cycleOdds_eq_one' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.single_odd_cycle_classify' depends on axioms: [propext, Quot.sound]
+'CollatzDiophantineRigidity.single_odd_cycle_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.single_odd_cycle_eq_one_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.diophantineLambda' depends on axioms: [propext]
+'CollatzDiophantineRigidity.diophantineLambda_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycle_le_correction_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrection_scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycleCorrection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycle_le_sharp_correction_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.logTwoOverLogThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.cycleLogGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.rationalSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.ratCast_rationalSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.rationalSlope_den_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.rationalSlope_den_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.rationalSlope_den_eq_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.logThree_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.logThree_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.cycleLogGap_eq_log_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.logRatio_sub_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.cycleLogGap_pos_of_power_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.slope_lt_logRatio_of_power_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.cycleLogGap_bounds_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.cycle_slope_lt_logRatio_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.cycle_abs_logRatio_sub_slope_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.cycle_logRatio_error_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.logRatio_error_lt_legendre_of_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6Integration.cycle_legendre_error_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.cycle_logRatio_error_lt_one_of_correction_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6Integration.cycle_legendre_error_of_correction_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6Integration.logRatio_legendre_error_reduced_denominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6Integration.cycle_exists_convs_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Integration.cycle_exists_convs_of_correction_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6.logRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.CFPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.cfValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.CFPrefix.head_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.CFPrefix.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.CFPrefix.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.convergent_eq_cfValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.PositiveTail' does not depend on any axioms
+'CollatzLevel6.cfPrefix_of_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.logPrefix' does not depend on any axioms
+'CollatzLevel6.cfPrefix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.cfPrefix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.logRatio_gt_of_threePow_lt_twoPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.logRatio_lt_of_twoPow_lt_threePow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.logRatio_lower_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.logRatio_upper_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.cfPrefix_logRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.convs_eq_cfValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.convs_logRatio_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.convs_logRatio_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.convs_logRatio_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.convs_logRatio_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.convs_logRatio_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.convs_logRatio_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.convs_logRatio_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.convs_logRatio_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.convs_logRatio_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.convs_logRatio_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.convs_logRatio_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.den_natCast_div_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.exists_convs_eq_natCast_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.logRatio_sub_natCast_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.exists_convs_of_log_gap_of_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6.exists_convs_of_log_gap_of_correction_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6LiteratureAudit.legendre_of_exact_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6LiteratureAudit.auditStep' does not depend on any axioms
+'CollatzLevel6LiteratureAudit.auditOrbit' does not depend on any axioms
+'CollatzLevel6LiteratureAudit.auditOdds' does not depend on any axioms
+'CollatzLevel6LiteratureAudit.auditCorrection' depends on axioms: [propext]
+'CollatzLevel6LiteratureAudit.auditOrbit_succ' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6LiteratureAudit.fourfold_trivial_cycle_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6LiteratureAudit.one_le_fourfold_trivial_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6LiteratureAudit.fourfold_trivial_gap_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6LiteratureAudit.fourfold_trivial_scaled_error_gt_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6LiteratureAudit.fourfold_trivial_integer_equation' depends on axioms: [propext]
+'CollatzLevel6LiteratureAudit.fourfold_trivial_correction_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6Correction.oddCount' does not depend on any axioms
+'CollatzLevel6Correction.correction' depends on axioms: [propext]
+'CollatzLevel6Correction.oddCount_zero' does not depend on any axioms
+'CollatzLevel6Correction.correction_zero' depends on axioms: [propext]
+'CollatzLevel6Correction.oddCount_succ' does not depend on any axioms
+'CollatzLevel6Correction.correction_succ' depends on axioms: [propext]
+'CollatzLevel6Correction.oddCount_succ_of_odd' depends on axioms: [propext]
+'CollatzLevel6Correction.oddCount_succ_of_even' depends on axioms: [propext]
+'CollatzLevel6Correction.correction_succ_of_odd' depends on axioms: [propext]
+'CollatzLevel6Correction.correction_succ_of_even' depends on axioms: [propext]
+'CollatzLevel6Correction.oddCount_le_length' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6Correction.oddCount_eq_zero_of_all_even' depends on axioms: [propext]
+'CollatzLevel6Correction.correction_eq_zero_of_all_even' depends on axioms: [propext]
+'CollatzLevel6Correction.OddSuffix' does not depend on any axioms
+'CollatzLevel6Correction.all_even_of_oddCount_eq_zero' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6Correction.correction_pos_of_oddCount_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Correction.oddSuffix_succ_of_odd' does not depend on any axioms
+'CollatzLevel6Correction.oddSuffix_succ_of_even' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6Correction.suffixFrom' does not depend on any axioms
+'CollatzLevel6Correction.suffixFrom_apply' does not depend on any axioms
+'CollatzLevel6Correction.oddCount_suffixFrom_self' depends on axioms: [propext]
+'CollatzLevel6Correction.correction_suffixFrom_self' depends on axioms: [propext]
+'CollatzLevel6Correction.suffixFrom_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Correction.correction_scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Correction.correction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Correction.correction_scaled_bound_eq_iff_oddSuffix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6Correction.correction_bound_eq_iff_oddSuffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Correction.correction_bound_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Correction.correction_scaled_bound_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Correction.correction_20_gt_three_pow_oddCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Correction.closed_eq_sharp_ratio_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6Correction.closed_eq_sharp_mul_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDiophantineRigidity.cycle_le_sharp_correction_ratio_sub_two_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.cycle_add_two_pow_div_gap_le_original_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.cycle_mul_gap_add_two_pow_le_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzDiophantineRigidity.actual_prefix_correction_bound_attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6BitBalance.acceleratedStep' does not depend on any axioms
+'CollatzLevel6BitBalance.acceleratedOrbit' does not depend on any axioms
+'CollatzLevel6BitBalance.acceleratedOrbit_zero' does not depend on any axioms
+'CollatzLevel6BitBalance.acceleratedOrbit_succ' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.cycleOdds' does not depend on any axioms
+'CollatzLevel6BitBalance.cycleOdds_zero' does not depend on any axioms
+'CollatzLevel6BitBalance.IsOddNonoverflow' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.isOddNonoverflowDecidable' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.oddNonoverflows' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.oddNonoverflows_zero' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.AllOddOverflow' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.NoOddOverflow' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.acceleratedStep_pos' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.acceleratedOrbit_pos' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.two_mul_acceleratedStep_of_even' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.two_mul_acceleratedStep_of_odd' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.size_acceleratedStep_add_one_of_even_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6BitBalance.lt_acceleratedStep_of_odd' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.size_acceleratedStep_bounds_of_odd_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6BitBalance.size_acceleratedStep_of_odd_overflow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6BitBalance.size_acceleratedStep_of_odd_nonoverflow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6BitBalance.cycleOdds_succ_of_even' depends on axioms: [propext]
+'CollatzLevel6BitBalance.cycleOdds_succ_of_odd' depends on axioms: [propext]
+'CollatzLevel6BitBalance.oddNonoverflows_succ_of_even' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.oddNonoverflows_succ_of_overflow' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.oddNonoverflows_succ_of_nonoverflow' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.size_orbit_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6BitBalance.size_orbit_add_k_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6BitBalance.oddNonoverflows_eq_zero_iff_allOddOverflow' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.size_orbit_add_k_eq_iff_allOddOverflow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6BitBalance.size_orbit_add_k_eq_of_allOddOverflow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6BitBalance.oddNonoverflows_eq_cycleOdds_of_noOddOverflow' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.size_orbit_add_k_eq_of_noOddOverflow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6BitBalance.test_zero_time' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.test_zero_counterexample' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.test_one_allOddOverflow' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.test_nine_noOddOverflow' depends on axioms: [propext, Quot.sound]
+'CollatzLevel6BitBalance.test_nine_two_steps' depends on axioms: [propext, Quot.sound]
+'CollatzLevel78Architecture.acceleratedStep' does not depend on any axioms
+'CollatzLevel78Architecture.acceleratedOrbit' does not depend on any axioms
+'CollatzLevel78Architecture.acceleratedOrbit_zero' does not depend on any axioms
+'CollatzLevel78Architecture.acceleratedOrbit_succ' depends on axioms: [propext, Quot.sound]
+'CollatzLevel78Architecture.oddBit' does not depend on any axioms
+'CollatzLevel78Architecture.oddCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.cesaroMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.thetaCrit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.HasOddFrequencyLimSupBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.DiophantineFinitePrefixRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.BoundedOrbit' does not depend on any axioms
+'CollatzLevel78Architecture.EveryPositiveOrbitBounded' does not depend on any axioms
+'CollatzLevel78Architecture.ReachesOne' does not depend on any axioms
+'CollatzLevel78Architecture.PositivePeriodicPoint' does not depend on any axioms
+'CollatzLevel78Architecture.OnlyTrivialPositiveCycles' does not depend on any axioms
+'CollatzLevel78Architecture.StrictDescent' does not depend on any axioms
+'CollatzLevel78Architecture.NoOddOverflowOrbit' depends on axioms: [propext, Quot.sound]
+'CollatzLevel78Architecture.NonoverflowLyapunovInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.ClosedPeriodRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.IsLogTwoDivLogThreeConvergent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.ConvergentPeriodicPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.SmallHeightPeriodicPoint' does not depend on any axioms
+'CollatzLevel78Architecture.SmallHeightResidualCycleExclusion' does not depend on any axioms
+'CollatzLevel78Architecture.ConvergentCycleExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.NonconvergentResidualCycleExclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel78Architecture.Level6_DiophantineContinuedFractionInput' does not depend on any axioms
+'CollatzLevel78Architecture.Level7_PenultimateBakerConvergentBridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel78Architecture.Level8_CompleteCollatzConjecture' does not depend on any axioms
+'CollatzLevel78Architecture.iterate_pos' depends on axioms: [propext, Quot.sound]
+'CollatzLevel78Architecture.exists_lt_iterate_eq_of_boundedOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel78Architecture.boundedOrbit_meets_positive_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel78Architecture.reachesOne_of_boundedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.boundedOrbit_of_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.boundedOrbit_of_reaches_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.acceleratedStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.acceleratedStep_zero' depends on axioms: [propext]
+'CollatzLevel78Architecture.acceleratedStep_one' depends on axioms: [propext]
+'CollatzLevel78Architecture.acceleratedStep_two' depends on axioms: [propext]
+'CollatzLevel78Architecture.acceleratedOrbit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.accelerated_one_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.boundedOrbit_of_reachesOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.boundedOrbit_of_strictDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.collatz_bounded_of_strictDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.strictDescent_of_level6_and_level7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel78Architecture.onlyTrivialPositiveCycles_of_level7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel78Architecture.level6_and_level7_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.level6_and_level7_implies_level8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.nonoverflowLyapunovInput_of_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel78Architecture.reachesOne_one' does not depend on any axioms
+'CollatzLevel78Architecture.reachesOne_two' depends on axioms: [propext]
+'CollatzLevel78Architecture.acceleratedOrbit_zero_start' depends on axioms: [propext]
+'CollatzLevel78Architecture.zero_never_reachesOne' depends on axioms: [propext]
+'CollatzLevel78Architecture.three_not_noOddOverflowOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6SmallPeriod.cycle_le_150_of_period_le_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6SmallPeriod.smallPeriod_fin_certificate' does not depend on any axioms
+'CollatzLevel6SmallPeriod.no_cycle_of_three_le_of_period_le_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzLevel6SmallPeriod.trivial_cycle_witnesses_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzLevel6SmallPeriod.eq_one_or_two_of_cycle_of_period_le_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.step' does not depend on any axioms
+'CollatzL6IndependentAudit.orbit' does not depend on any axioms
+'CollatzL6IndependentAudit.odds' does not depend on any axioms
+'CollatzL6IndependentAudit.correction' depends on axioms: [propext]
+'CollatzL6IndependentAudit.step_pos' depends on axioms: [propext, Quot.sound]
+'CollatzL6IndependentAudit.orbit_pos' depends on axioms: [propext, Quot.sound]
+'CollatzL6IndependentAudit.trivial_orbit_length_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzL6IndependentAudit.minimal_trivial_orbit_length_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.trivial_orbit_level3_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzL6IndependentAudit.sharp_correction_bound_does_not_bound_numerator_by_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.numerator_one_error_bound_false_on_actual_closed_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.corrected_error_bound_on_actual_closed_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.numerator_one_error_bound_false_on_minimal_closed_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.legendre_of_correction_error_of_exact_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.legendre_of_correction_error_of_threshold_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.correction_threshold_le_of_cycle_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.legendre_of_correction_error_of_cycle_power_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.exact_threshold_of_correction_le_three_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.abstract_threshold_countermodel_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.abstract_threshold_countermodel_correct_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.abstract_threshold_countermodel_legendre_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.zero_initial_convergent_fails_legendre_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.one_half_convergent_fails_legendre_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.forty_one_over_sixty_five_fails_legendre_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.threePow_le_twoPow_of_cycle_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzL6IndependentAudit.PowerLegendreCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzL6IndependentAudit.above_candidates_power_opposite' depends on axioms: [propext]
+'CollatzL6IndependentAudit.no_cycle_equation_one_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzL6IndependentAudit.no_cycle_equation_665_1054' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzL6IndependentAudit.powerLegendre_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzL6IndependentAudit.powerLegendre_306_485' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzL6IndependentAudit.powerLegendre_15601_24727' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzL6IndependentAudit.not_powerLegendre_0_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzL6IndependentAudit.not_powerLegendre_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzL6IndependentAudit.not_powerLegendre_41_65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.thetaCrit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.cycleLogGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.rationalSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.acceleratedStep' does not depend on any axioms
+'CollatzContinuedFractions.acceleratedOrbit' does not depend on any axioms
+'CollatzContinuedFractions.cycleOdds' does not depend on any axioms
+'CollatzContinuedFractions.AllOddOverflow' depends on axioms: [propext, Quot.sound]
+'CollatzContinuedFractions.NoOddOverflow' depends on axioms: [propext, Quot.sound]
+'CollatzContinuedFractions.size_orbit_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.size_orbit_add_k_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.size_orbit_add_k_eq_iff_allOddOverflow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContinuedFractions.size_orbit_add_k_eq_of_noOddOverflow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContinuedFractions.legendre_of_exact_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.cfPrefix_logRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.convs_logRatio_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.convs_logRatio_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.convs_logRatio_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.convs_logRatio_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.convs_logRatio_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.convs_logRatio_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.convs_logRatio_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.convs_logRatio_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.convs_logRatio_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.convs_logRatio_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.convs_logRatio_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.slope_lt_logRatio_of_power_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.cycle_logRatio_error_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.cycle_exists_convs_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.cycle_exists_convs_of_correction_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContinuedFractions.cycle_le_150_of_period_le_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.no_cycle_of_three_le_of_period_le_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContinuedFractions.eq_one_or_two_of_cycle_of_period_le_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContinuedFractions.cycle_add_two_pow_div_gap_le_original_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContinuedFractions.correction_bound_eq_iff_oddSuffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzContinuedFractions.cycle_exists_convs_of_power_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContinuedFractions.Level6_DiophantineContinuedFractionInput' does not depend on any axioms
+'CollatzContinuedFractions.Level7_PenultimateBakerConvergentBridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzContinuedFractions.Level8_CompleteCollatzConjecture' does not depend on any axioms
+'CollatzContinuedFractions.level6_and_level7_implies_level8' depends on axioms: [propext, Classical.choice, Quot.sound]

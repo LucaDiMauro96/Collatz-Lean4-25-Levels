@@ -1,0 +1,137 @@
+{
+  "scope": "independent integration checks; finite computations imply no global drift or convergence",
+  "definitions": "Python arbitrary-precision ints; bit_length/bit_count; XOR and right shift",
+  "evenCounterexamples": {
+    "2": {
+      "islands": 2,
+      "after": 1,
+      "potential": 5,
+      "potentialAfter": 3,
+      "actualDrop": 2
+    },
+    "6": {
+      "islands": 2,
+      "after": 1,
+      "potential": 7,
+      "potentialAfter": 5,
+      "actualDrop": 2
+    }
+  },
+  "oddRunRequestedPlusTwoFailures": [
+    {
+      "r": 1,
+      "m": 1,
+      "n": 1,
+      "difference": 1
+    },
+    {
+      "r": 1,
+      "m": 3,
+      "n": 5,
+      "difference": 1
+    },
+    {
+      "r": 2,
+      "m": 1,
+      "n": 3,
+      "difference": 1
+    },
+    {
+      "r": 2,
+      "m": 3,
+      "n": 11,
+      "difference": 1
+    },
+    {
+      "r": 2,
+      "m": 5,
+      "n": 19,
+      "difference": 1
+    },
+    {
+      "r": 3,
+      "m": 7,
+      "n": 55,
+      "difference": 1
+    }
+  ],
+  "oddRunFull": {
+    "oddStartsBelow65536": 32768,
+    "allFourIdentitiesExact": true
+  },
+  "evenLawFull": {
+    "positiveEvenStartsBelow65536": 32767,
+    "allExact": true
+  },
+  "blockOrbit": {
+    "checks": 988,
+    "range": "r=0..7, m=0..40, e=0..4 when divisible",
+    "allExact": true
+  },
+  "smallBlockResidues": {
+    "checks": 4096,
+    "range": "all 16 rows, positive m=1..256",
+    "allExact": true
+  },
+  "doubleZero": {
+    "checks": 2048,
+    "range": "n=0..255, p=0..6 plus mod-eight checks",
+    "allExact": true
+  },
+  "level12SameWitnessObstruction": {
+    "n": 27,
+    "k": 3,
+    "orbit": 31,
+    "barrierPotential": [
+      12,
+      11
+    ],
+    "size": [
+      5,
+      5
+    ],
+    "popCount": [
+      4,
+      5
+    ],
+    "consequence": "every alpha,beta with beta>=1 rises at this same time; no global implication refuted"
+  },
+  "n31": {
+    "size": 5,
+    "initialPotential": 11,
+    "dropTimesThrough61": [],
+    "earliestDrop": 62,
+    "orbitAt62": 10,
+    "potentialAt62": 10,
+    "localConsequence": "c=12 fails; any locally valid integer c is at least 13"
+  },
+  "standardSimulation": {
+    "starts": "1..64",
+    "timesPerStart": "0..25",
+    "checks": 1664,
+    "allExact": true
+  },
+  "excludedUnadjustedEStepLaw": [
+    {
+      "n": 2,
+      "e": 1,
+      "lhs": 4,
+      "rhs": 5,
+      "correctedLhs": 5
+    },
+    {
+      "n": 6,
+      "e": 1,
+      "lhs": 6,
+      "rhs": 7,
+      "correctedLhs": 7
+    },
+    {
+      "n": 12,
+      "e": 2,
+      "lhs": 7,
+      "rhs": 8,
+      "correctedLhs": 8
+    }
+  ]
+}

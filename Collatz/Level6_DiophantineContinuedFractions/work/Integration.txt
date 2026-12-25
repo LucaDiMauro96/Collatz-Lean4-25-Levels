@@ -1,0 +1,216 @@
+namespace CollatzContinuedFractions
+
+/-- The real threshold `log 2 / log 3`. -/
+noncomputable abbrev thetaCrit : ℝ := CollatzLevel6Integration.logTwoOverLogThree
+
+/-- The logarithmic gap of a cycle candidate. -/
+noncomputable abbrev cycleLogGap (k S : ℕ) : ℝ := CollatzLevel6Integration.cycleLogGap k S
+
+/-- The rational slope `S / k`. -/
+abbrev rationalSlope (S k : ℕ) : ℚ := CollatzLevel6Integration.rationalSlope S k
+
+/-- The common accelerated map. -/
+abbrev acceleratedStep (n : ℕ) : ℕ := CollatzLevel6BitBalance.acceleratedStep n
+
+/-- The common accelerated orbit. -/
+abbrev acceleratedOrbit (n : ℕ) (m : ℕ) : ℕ :=
+  CollatzLevel6BitBalance.acceleratedOrbit n m
+
+/-- Odd-step count of a finite accelerated prefix. -/
+abbrev cycleOdds (n : ℕ) (k : ℕ) : ℕ := CollatzLevel6BitBalance.cycleOdds n k
+
+/-- Every odd prefix step overflows its next binary threshold. -/
+abbrev AllOddOverflow (n : ℕ) (k : ℕ) : Prop :=
+  CollatzLevel6BitBalance.AllOddOverflow n k
+
+/-- No odd prefix step overflows its next binary threshold. -/
+abbrev NoOddOverflow (n : ℕ) (k : ℕ) : Prop :=
+  CollatzLevel6BitBalance.NoOddOverflow n k
+
+/-- [P] Exact block balance with the nonoverflow count exposed. -/
+theorem size_orbit_balance {n : ℕ} (hn : 0 < n) (k : ℕ) :
+    Nat.size (acceleratedOrbit n k) + k + CollatzLevel6BitBalance.oddNonoverflows n k =
+      Nat.size n + 2 * cycleOdds n k :=
+  CollatzLevel6BitBalance.size_orbit_balance hn k
+
+/-- [P] Non-truncated block upper bound. -/
+theorem size_orbit_add_k_le {n : ℕ} (hn : 0 < n) (k : ℕ) :
+    Nat.size (acceleratedOrbit n k) + k ≤ Nat.size n + 2 * cycleOdds n k :=
+  CollatzLevel6BitBalance.size_orbit_add_k_le hn k
+
+/-- [P] Equality in the block bound is exactly all-odd-overflow. -/
+theorem size_orbit_add_k_eq_iff_allOddOverflow {n : ℕ} (hn : 0 < n) (k : ℕ) :
+    Nat.size (acceleratedOrbit n k) + k = Nat.size n + 2 * cycleOdds n k ↔
+      AllOddOverflow n k :=
+  CollatzLevel6BitBalance.size_orbit_add_k_eq_iff_allOddOverflow hn k
+
+/-- [P] Exact no-odd-overflow block formula. -/
+theorem size_orbit_add_k_eq_of_noOddOverflow {n : ℕ} (hn : 0 < n) (k : ℕ)
+    (hnonoverflow : NoOddOverflow n k) :
+    Nat.size (acceleratedOrbit n k) + k = Nat.size n + cycleOdds n k :=
+  CollatzLevel6BitBalance.size_orbit_add_k_eq_of_noOddOverflow hn k hnonoverflow
+
+/-- [P] The installed Legendre theorem, used with its exact denominator. -/
+theorem legendre_of_exact_hypothesis {ξ : ℝ} {q : ℚ}
+    (h : |ξ - (q : ℝ)| < 1 / (2 * (q.den : ℝ) ^ 2)) :
+    ∃ j, (GenContFract.of ξ).convs j = (q : ℝ) :=
+  Real.exists_convs_eq_rat h
+
+/-- [P] Certified partial quotients of `log 2 / log 3`. -/
+theorem cfPrefix_logRatio : CollatzLevel6.CFPrefix thetaCrit CollatzLevel6.logPrefix :=
+  CollatzLevel6.cfPrefix_logRatio
+
+/-- [P] All requested convergents, evaluated directly in Mathlib. -/
+theorem convs_logRatio_0 :
+    (GenContFract.of thetaCrit).convs 0 = ((0 / 1 : ℚ) : ℝ) :=
+  CollatzLevel6.convs_logRatio_0
+
+theorem convs_logRatio_1 :
+    (GenContFract.of thetaCrit).convs 1 = ((1 / 1 : ℚ) : ℝ) :=
+  CollatzLevel6.convs_logRatio_1
+
+theorem convs_logRatio_2 :
+    (GenContFract.of thetaCrit).convs 2 = ((1 / 2 : ℚ) : ℝ) :=
+  CollatzLevel6.convs_logRatio_2
+
+theorem convs_logRatio_3 :
+    (GenContFract.of thetaCrit).convs 3 = ((2 / 3 : ℚ) : ℝ) :=
+  CollatzLevel6.convs_logRatio_3
+
+theorem convs_logRatio_4 :
+    (GenContFract.of thetaCrit).convs 4 = ((5 / 8 : ℚ) : ℝ) :=
+  CollatzLevel6.convs_logRatio_4
+
+theorem convs_logRatio_5 :
+    (GenContFract.of thetaCrit).convs 5 = ((12 / 19 : ℚ) : ℝ) :=
+  CollatzLevel6.convs_logRatio_5
+
+theorem convs_logRatio_6 :
+    (GenContFract.of thetaCrit).convs 6 = ((41 / 65 : ℚ) : ℝ) :=
+  CollatzLevel6.convs_logRatio_6
+
+theorem convs_logRatio_7 :
+    (GenContFract.of thetaCrit).convs 7 = ((53 / 84 : ℚ) : ℝ) :=
+  CollatzLevel6.convs_logRatio_7
+
+theorem convs_logRatio_8 :
+    (GenContFract.of thetaCrit).convs 8 = ((306 / 485 : ℚ) : ℝ) :=
+  CollatzLevel6.convs_logRatio_8
+
+theorem convs_logRatio_9 :
+    (GenContFract.of thetaCrit).convs 9 = ((665 / 1054 : ℚ) : ℝ) :=
+  CollatzLevel6.convs_logRatio_9
+
+theorem convs_logRatio_10 :
+    (GenContFract.of thetaCrit).convs 10 = ((15601 / 24727 : ℚ) : ℝ) :=
+  CollatzLevel6.convs_logRatio_10
+
+/-- [P] From a strict power inequality, the slope is below the threshold. -/
+theorem slope_lt_logRatio_of_power_lt {k S : ℕ} (hk : 0 < k)
+    (hpow : (3 : ℝ) ^ S < (2 : ℝ) ^ k) :
+    ((rationalSlope S k : ℚ) : ℝ) < thetaCrit :=
+  CollatzLevel6Integration.slope_lt_logRatio_of_power_lt hk hpow
+
+/-- [P] The exact correction-dependent cycle error bound. -/
+theorem cycle_logRatio_error_int {k S n : ℕ} {C : ℤ}
+    (hk : 0 < k) (hn : 0 < n) (hC : 0 ≤ C)
+    (hcycle : (2 : ℤ) ^ k * (n : ℤ) = (3 : ℤ) ^ S * (n : ℤ) + C) :
+    |thetaCrit - ((rationalSlope S k : ℚ) : ℝ)| <
+      (C : ℝ) / (((n : ℝ) * (3 : ℝ) ^ S) * ((k : ℝ) * Real.log 3)) :=
+  CollatzLevel6Integration.cycle_logRatio_error_int hk hn hC hcycle
+
+/-- [P] General correction-dependent convergent reduction. -/
+theorem cycle_exists_convs_int {k S n : ℕ} {C : ℤ}
+    (hk : 0 < k) (hn : 0 < n) (hC : 0 ≤ C)
+    (hcycle : (2 : ℤ) ^ k * (n : ℤ) = (3 : ℤ) ^ S * (n : ℤ) + C)
+    (hthreshold : 2 * (k : ℝ) * (C : ℝ) <
+      (n : ℝ) * (3 : ℝ) ^ S * Real.log 3) :
+    ∃ j, (GenContFract.of thetaCrit).convs j = ((rationalSlope S k : ℚ) : ℝ) :=
+  CollatzLevel6Integration.cycle_exists_convs_int hk hn hC hcycle hthreshold
+
+/-- [C] Numerator-one convergent reduction, conditional on `C ≤ 3^S`. -/
+theorem cycle_exists_convs_of_correction_le {k S n : ℕ} {C : ℤ}
+    (hk : 0 < k) (hn : 0 < n) (hC : 0 ≤ C)
+    (hcycle : (2 : ℤ) ^ k * (n : ℤ) = (3 : ℤ) ^ S * (n : ℤ) + C)
+    (hsmall : (C : ℝ) ≤ (3 : ℝ) ^ S)
+    (hnlarge : 2 * (k : ℝ) / Real.log 3 < (n : ℝ)) :
+    ∃ j, (GenContFract.of thetaCrit).convs j = ((rationalSlope S k : ℚ) : ℝ) :=
+  CollatzLevel6Integration.cycle_exists_convs_of_correction_le
+    hk hn hC hcycle hsmall hnlarge
+
+/-- [P] The sharp closed-orbit correction bound yields `n ≤ 150` for
+periods at most twelve. -/
+theorem cycle_le_150_of_period_le_12 {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
+    (hk12 : k ≤ 12) (hcycle : CollatzDiophantineRigidity.acceleratedOrbit n k = n) : n ≤ 150 :=
+  CollatzLevel6SmallPeriod.cycle_le_150_of_period_le_12 hn hk hk12 hcycle
+
+/-- [P] No value at least three has an accelerated return time at most twelve. -/
+theorem no_cycle_of_three_le_of_period_le_12 {n k : ℕ} (hn : 3 ≤ n)
+    (hk : 1 ≤ k) (hk12 : k ≤ 12) : CollatzDiophantineRigidity.acceleratedOrbit n k ≠ n :=
+  CollatzLevel6SmallPeriod.no_cycle_of_three_le_of_period_le_12 hn hk hk12
+
+/-- [P] Every positive point with return time at most twelve is trivial. -/
+theorem eq_one_or_two_of_cycle_of_period_le_12 {n k : ℕ} (hn : 0 < n)
+    (hk : 0 < k) (hk12 : k ≤ 12)
+    (hcycle : CollatzDiophantineRigidity.acceleratedOrbit n k = n) : n = 1 ∨ n = 2 :=
+  CollatzLevel6SmallPeriod.eq_one_or_two_of_cycle_of_period_le_12 hn hk hk12 hcycle
+
+/-- [P] The retained `2^k/Λ` term strengthens the original sharp ratio. -/
+theorem cycle_add_two_pow_div_gap_le_original_ratio {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
+    (hcycle : CollatzDiophantineRigidity.acceleratedOrbit n k = n)
+    (hS : 0 < CollatzDiophantineRigidity.cycleOdds n k) :
+    (n : ℝ) + (2 : ℝ) ^ k / ((2 : ℝ) ^ k - 3 ^ CollatzDiophantineRigidity.cycleOdds n k) ≤
+      ((3 ^ CollatzDiophantineRigidity.cycleOdds n k * 2 ^ (k - CollatzDiophantineRigidity.cycleOdds n k) : ℕ) : ℝ) /
+        ((2 : ℝ) ^ k - 3 ^ CollatzDiophantineRigidity.cycleOdds n k) :=
+  CollatzDiophantineRigidity.cycle_add_two_pow_div_gap_le_original_ratio hn hk hcycle hS
+
+/-- [P] Equality in the conventional correction bound is exactly odd-suffix. -/
+theorem correction_bound_eq_iff_oddSuffix (ω : ℕ → Bool) (k : ℕ) :
+    CollatzLevel6Correction.correction ω k + 2 ^ k =
+        3 ^ CollatzLevel6Correction.oddCount ω k * 2 ^ (k - CollatzLevel6Correction.oddCount ω k) ↔
+      CollatzLevel6Correction.OddSuffix ω k :=
+  CollatzLevel6Correction.correction_bound_eq_iff_oddSuffix ω k
+
+/-- [P] Power-only sufficient condition for a convergent, after cancelling
+the height in the exact cycle equation. -/
+theorem cycle_exists_convs_of_power_threshold {k S n : ℕ} {C : ℤ}
+    (hk : 0 < k) (hn : 0 < n)
+    (hpos : 0 < thetaCrit - (S : ℝ) / k)
+    (herror : thetaCrit - (S : ℝ) / k <
+      (C : ℝ) / ((n : ℝ) * k * (3 : ℝ) ^ S * Real.log 3))
+    (hcycle : (2 : ℤ) ^ k * (n : ℤ) = (3 : ℤ) ^ S * (n : ℤ) + C)
+    (hpower : 2 * (k : ℝ) * ((2 : ℝ) ^ k - 3 ^ S) ≤ (3 : ℝ) ^ S * Real.log 3) :
+    ∃ j, (GenContFract.of thetaCrit).convs j = (((S : ℚ) / (k : ℚ)) : ℝ) := by
+  have hkR : (0 : ℝ) < k := by exact_mod_cast hk
+  have hnR : (0 : ℝ) < n := by exact_mod_cast hn
+  have hden : (0 : ℝ) < (n : ℝ) * k * (3 : ℝ) ^ S * Real.log 3 := by
+    have hlog3 : (0 : ℝ) < Real.log 3 := Real.log_pos (by norm_num)
+    positivity
+  have hCR : (0 : ℝ) < C :=
+    (div_pos_iff_of_pos_right hden).mp (hpos.trans herror)
+  have hC : 0 ≤ C := by exact_mod_cast hCR.le
+  lift C to ℕ using hC
+  apply CollatzLevel6.exists_convs_eq_natCast_div S k hk
+  exact CollatzL6IndependentAudit.legendre_of_correction_error_of_cycle_power_threshold
+    hk hn hpos herror hcycle hpower
+
+/-- [H] New Level 6 input containing only finite-prefix rigidity. -/
+abbrev Level6_DiophantineContinuedFractionInput : Prop :=
+  CollatzLevel78Architecture.Level6_DiophantineContinuedFractionInput
+
+/-- [H] Penultimate convergent bridge at an explicit height cutoff. -/
+abbrev Level7_PenultimateBakerConvergentBridge (H : ℕ) : Prop :=
+  CollatzLevel78Architecture.Level7_PenultimateBakerConvergentBridge H
+
+/-- The final positive Collatz statement, not asserted without its inputs. -/
+abbrev Level8_CompleteCollatzConjecture : Prop :=
+  CollatzLevel78Architecture.Level8_CompleteCollatzConjecture
+
+/-- [C] Conditional Level 6 + Level 7 implies Level 8. -/
+theorem level6_and_level7_implies_level8 {H : ℕ}
+    (h6 : Level6_DiophantineContinuedFractionInput)
+    (h7 : Level7_PenultimateBakerConvergentBridge H) :
+    Level8_CompleteCollatzConjecture :=
+  CollatzLevel78Architecture.level6_and_level7_implies_level8 h6 h7
+
+end CollatzContinuedFractions

@@ -1,0 +1,4 @@
+assembled Collatz/Level15_MultiStepBarrierDynamics/CollatzBarrierDynamics.lean
+components: ['10_ConditionalClosure.inc.lean', '15_WeightedConditionalClosure.inc.lean', '20_EvenStep.inc.lean', '30_OddRun.inc.lean', '35_BlockPotentialAudit.inc.lean']
+bytes: 41594
+sha256: f17daafa1c77a87ec1cc4306cfa8300a226827b3c00a57be5d58519723c4d620

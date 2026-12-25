@@ -1,0 +1,21 @@
+LEVEL 17 FINAL BUILD SUMMARY
+source_sha256=a50e422f13033d513e1879ec3c2fd115f2cef1ef769dc9308b560f89687ebf5b
+source_lines=2519
+source_bytes=106186
+sole_import=Mathlib
+module_direct=PASS elapsed_seconds=9.16 maxrss_kib=7198784 reports=234/234 diagnostics=0
+lake_build_Collatz=PASS jobs=8724 elapsed_seconds=11.54 maxrss_kib=7173384 diagnostics=0
+lake_build_all=PASS jobs=8736 elapsed_seconds=2.31 diagnostics=0
+installed_axioms=PASS reports=234/234 elapsed_seconds=2.60 standard_axioms_only=true
+key_statements=PASS checks=21/21 elapsed_seconds=2.45
+public_declarations=234
+finite_inputs=4093 chunks=16 chunk_sizes=15x256+253 ordinary_decide=true
+generic_first_descent_unique=true generic_search_complete=true generic_none_characterization=true
+baseline_import_mathlib_rss_kib=6751848 baseline_exceeds_5GB=true
+candidate_release_rss_kib=7161832 candidate_release_gate_only_failure=RSS_below_5GB_not_met
+literal_gate=REFUTED_3 reason=n27_not_maximum_certified_703_81_greater_than_59
+strict_n_ge_3_k_ge_1=OPEN equivalent_to_nontrivial_cycle_exclusion
+first_drop_27=59 first_drop_703=81 first_drop_1407=81 maximum=81
+previous_manifests=PASS levels_4_through_16=13/13 levels_1_through_3=no_manifest
+sealed_level16_sha256=fb42f1eb177393325ef2a1396fb86f498005b385c05cdfd586b0f95b62a7ebef
+global_drift_inhabited=false collatz_unconditionally_claimed=false

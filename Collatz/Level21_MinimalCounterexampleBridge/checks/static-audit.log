@@ -1,0 +1,40 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axiom_reports": 298,
+  "axiom_reports_without_axioms": 2,
+  "declarations": 298,
+  "empty_finset_certificates": 30,
+  "failures": [],
+  "forbidden_hits": {
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0,
+    "opaque": 0,
+    "partial": 0,
+    "sorry": 0,
+    "unsafe": 0
+  },
+  "key_statement_checks": 36,
+  "lake_jobs": 8728,
+  "nat_certificates": 78,
+  "nontrapping": "OPEN; only conditional implications proved",
+  "ordinary_decide_occurrences": 244,
+  "resources": {
+    "lake_jobs": 8728,
+    "limit_rss_bytes": 12000000000,
+    "mathlib_baseline_rss_bytes": 6916497408,
+    "max_overhead_rss_bytes": 1916436480,
+    "peak_check": "direct_build",
+    "peak_rss_bytes": 8832933888,
+    "peak_under_12000000000": true
+  },
+  "source_bytes": 73310,
+  "source_lines": 1742,
+  "source_sha256": "675986d3e3faf5a6dcfb13c79b92f816b2d99b7143151b05a83d23b35f492885",
+  "status": "PASS",
+  "word_certificates": 78
+}

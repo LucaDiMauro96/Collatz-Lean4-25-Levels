@@ -1,0 +1,31 @@
+{
+  "candidate": "size + popCount + bitIslands",
+  "earliest_max": [
+    105,
+    13449
+  ],
+  "forbidden_token_lines": {},
+  "lean_chunk_count": 127,
+  "lean_chunk_lengths": {
+    "128": 2,
+    "129": 125
+  },
+  "lean_source_sha256": "5f1766aba3ba936319ddbe2c360bbb2fe0a7feab82dbbb1550ce817b04224a77",
+  "mandatory_mismatch_count": 0,
+  "mandatory_mismatches": [],
+  "mandatory_rows": 303,
+  "maximum_orbit_value": [
+    13557212,
+    9663,
+    26
+  ],
+  "note": "Independent numerical audit only; not a Lean proof.",
+  "start_range_expected": [
+    3,
+    16383
+  ],
+  "starts_checked": 16381,
+  "status": "PASS",
+  "witness_mismatch_count": 0,
+  "witness_mismatches": []
+}

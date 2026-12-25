@@ -1,0 +1,12 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "declarations": 383,
+  "reports": 383,
+  "sorryAx_present": false,
+  "status": "PASS",
+  "without_axioms": 3
+}

@@ -1,0 +1,18 @@
+LEVEL 16 FINAL BUILD SUMMARY
+source_sha256=fb42f1eb177393325ef2a1396fb86f498005b385c05cdfd586b0f95b62a7ebef
+source_lines=69971
+source_bytes=2853917
+sole_import=Mathlib
+module_direct=PASS elapsed_seconds=1403.36 maxrss_kib=14478964 reports=423/423 diagnostics=0
+lake_build_Collatz=PASS jobs=8723 elapsed_seconds=1419.23 maxrss_kib=14148728 diagnostics=0
+lake_build_all=PASS jobs=8735 elapsed_seconds=5.05 diagnostics=0
+installed_axioms=PASS reports=423/423 elapsed_seconds=6.92 standard_axioms_only=true
+key_statements=PASS checks=23/23 elapsed_seconds=2.77
+public_declarations=423 private_declarations=0 attributed_declarations=14 apostrophes=0
+finite_witnesses=65533 chunks=256 chunk_sizes=253+255x256 dispatch_branches=256
+previous_manifests=PASS levels_4_through_15=12/12 levels_1_through_3=no_manifest
+sealed_level14_sha256=d32a97074f569f72b6ae5d77bac0e1b5066782c0fb04fb0d73d75988b04f3556
+sealed_level15_sha256=d5865436ab7d10e5a94e55dc3a2e61c9f42ed59ade117c30e86d6a923cf5aa7b
+literal_gate=REFUTED_11
+global_drift_inhabited=false
+collatz_unconditionally_claimed=false

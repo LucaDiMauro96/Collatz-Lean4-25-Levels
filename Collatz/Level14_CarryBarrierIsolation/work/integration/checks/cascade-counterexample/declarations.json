@@ -1,0 +1,50 @@
+{
+  "source": "audits/CascadeCounterexample.lean",
+  "module": "CascadeCounterexample",
+  "declarations": [
+    {
+      "name": "CollatzCarryBarrierAudit.acceleratedStep",
+      "kind": "def",
+      "line": 8,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.acceleratedOrbit",
+      "kind": "def",
+      "line": 10,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.seventeen_nineteen_one_affine_high_quotient",
+      "kind": "theorem",
+      "line": 14,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.seventeen_nineteen_not_an_orbit_cascade",
+      "kind": "theorem",
+      "line": 24,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrierAudit.seventeen_nineteen_orbit_values",
+      "kind": "theorem",
+      "line": 31,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    }
+  ],
+  "private_count": 0,
+  "standalone_attributes": [],
+  "apostrophe_declarations": [],
+  "attributed_declarations": []
+}

@@ -1,0 +1,595 @@
+'CollatzEliminateOscillating.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.parityBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.parityVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.parityWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.cycleOdds_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.parityWord_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.parityWord_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.parityWord_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.parityBit_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.parityBit_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.cycleOdds_eq_count_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.wordNext' depends on axioms: [propext]
+'CollatzEliminateOscillating.wordData' depends on axioms: [propext]
+'CollatzEliminateOscillating.wordOdds' does not depend on any axioms
+'CollatzEliminateOscillating.wordCorrection' depends on axioms: [propext]
+'CollatzEliminateOscillating.wordData_nil' depends on axioms: [propext]
+'CollatzEliminateOscillating.wordOdds_nil' does not depend on any axioms
+'CollatzEliminateOscillating.wordCorrection_nil' depends on axioms: [propext]
+'CollatzEliminateOscillating.wordData_snoc' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.foldl_wordNext_fst' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.wordData_time' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.wordOdds_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.wordCorrection_snoc' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_eq_wordCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.two_mul_acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.two_mul_acceleratedStep_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.affine_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.IsMinimalCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.two_le_size_of_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.size_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.size_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussClass' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.gaussCanonicalResidue' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.three_pow_coprime_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.three_pow_mul_gcdA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussCanonicalResidue_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussCanonicalResidue_eq_emod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussCanonicalResidue_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussCanonicalResidue_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.eq_gaussCanonicalResidue_of_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.eq_gaussCanonicalResidue_of_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.gaussCanonicalResidue_parityWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.gaussCanonicalResidue_mem_size_shell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.gaussCanonicalResidue_high_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.minimalCounterexample_gauss_shell_and_high_bits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.cycleOdds_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.cycleOdds_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.two_mul_acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.two_pow_mul_orbit_eq_three_pow_mul_add_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.correctionCap_odd' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.affine_tsub_mul_le' depends on axioms: [propext]
+'CollatzEliminateOscillating.affine_endpoint_lt_iff_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.orbit_lt_iff_correction_add_three_pow_mul_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.affine_endpoint_lt_iff_tsub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.orbit_lt_iff_correction_lt_of_three_pow_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.orbit_lt_iff_correction_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.minimal_counterexample_correction_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.size_eq_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.minimal_counterexample_shell_gap_le_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.minimal_counterexample_not_cap_lt_shell_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.minimal_counterexample_not_cap_lt_own_shell_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.cycleOdds_eventually_constant_of_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_eventually_constant_of_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.affine_numerator_eventually_constant_of_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.bounded_odds_forces_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.minimal_counterexample_no_bounded_odds_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.minimal_counterexample_not_exists_bounded_odds_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.exists_descent_of_bounded_cycleOdds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.tendsto_cycleOdds_of_no_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.tendsto_cycleOdds_minimalCounterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.IsRebelWord' depends on axioms: [propext]
+'CollatzEliminateOscillating.realizedParityWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.rebelShellResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.mem_rebelShellResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.rebelShellResidues_card_eq_natCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.two_pow_shell_eq' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.mem_rebelShellResidues_lt_two_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_zero_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_card_eq_rebelShellResidues_of_gauss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_eq_natCount_of_gauss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_eq_natCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_3_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_5_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_6_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_7_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_6_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_7_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_8_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_4_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_5_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_6_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_7_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_8_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_9_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_3_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_4_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_5_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_6_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_7_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_8_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_9_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_10_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_1_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_3_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_4_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_5_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_7_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_8_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_9_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_11_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_1_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_2_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_3_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_5_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_6_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_7_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_8_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_9_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_10_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_11_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordNatCount_12_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_3_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_5_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_6_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_7_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_6_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_7_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_8_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_4_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_5_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_6_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_7_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_8_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_9_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_3_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_4_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_5_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_6_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_7_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_8_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_9_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_10_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_1_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_3_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_4_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_5_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_7_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_8_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_9_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_11_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_1_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_2_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_3_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_5_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_6_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_7_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_8_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_9_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_10_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_11_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_12_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_edge_L0_k0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordCount_edge_L1_k0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.parityVectorResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.parityVectorResidue_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.parityVectorResidue_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.exists_parityWord_eq_of_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.parityWord_gaussCanonicalResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.mem_realizedParityWords_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.mem_gaussRebelWordSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_3_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_4_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_3_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_4_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_1_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_3_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_4_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_1_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_2_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_3_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_empty_4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.FiniteSupportNonTrapping' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.not_isRebelWord_parityWord_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.eventually_not_isRebelWord_parityWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.eventually_nonrebel_growth_of_nonTrapping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.correction_lower_bound_of_le_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.minimalCounterexample_eventually_nonrebel_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.minimalCounterexample_rebelSteps_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.minimalCounterexample_rebelSteps_not_infinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.minimalCounterexample_correctedNonrebelSteps_infinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.minimalCounterexample_nonrebelSteps_infinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.acceleratedOrbit_succ_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedOrbit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedStep_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedOrbit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedStep_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedStep_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedStep_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedOrbit_zero_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.acceleratedOrbit_two_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.ReachesOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.NeverReachesOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_of_reachesOneFuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_1_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_257_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_513_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_769_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_1025_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_1281_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_1537_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_1793_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_2049_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_2305_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_2561_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_2817_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_3073_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_3329_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_3585_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_all_3841_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_of_mem_fuel_chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_of_pos_of_le_4096' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.neverReachesOne_iff_forall_orbit_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.neverReachesOne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_of_orbit_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.neverReachesOne_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.neverReachesOne_of_orbit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.neverReachesOne_tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_of_orbit_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_of_orbit_eq_one_or_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.reachesOne_of_orbit_lt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.exists_pos_orbit_lt_of_reachesOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.neverReachesOne_of_forall_le_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.minimalCounterexample_4097_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.minimalCounterexample_thirteen_le_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.DefinitiveRebelBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.CompensatedOscillatingBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.minimal_counterexample_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.no_definitive_rebel_branch_of_nonTrapping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.NonreachingFromThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.minimalNonreaching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.minimalNonreaching_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.minimalNonreaching_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.minimalNonreaching_neverReachesOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.not_nonreachingFromThree_of_lt_minimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.minimalNonreaching_le_of_nonreaching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.minimalNonreaching_le_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOne_of_lt_minimalNonreaching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.minimalNonreaching_isMinimalCounterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.exists_minimalCounterexample_of_nonreaching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.OscillatingNonCompensation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.no_minimal_counterexample_of_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.collatz_reaches_one_of_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.GaussInShell' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.not_gaussInShell_of_set_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_two_empty_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_three_empty_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_four_empty_of_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.finiteSupportCutoff' does not depend on any axioms
+'CollatzEliminateOscillating.no_rebel_shell_of_finiteSupportCutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.gaussRebelWordSet_nonempty_at_twelve_of_five_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.FiniteSupportCompatibilityThrough12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.finiteSupportCompatibilityThrough12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_bounded_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_bounded_of_mem_fuel_chunk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.reachesOneFuel_sharp_3711' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.exists_hit_time_le_150_of_pos_of_le_4096' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.NoCompensatedDropWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.noCompensatedDropWindow_implies_oscillatingNonCompensation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.oscillatingNonCompensation_of_noCompensatedDropWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.collatz_of_single_nonTrapping_and_noCompWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.exists_nonCompensatedDropWindow_of_three_le_le_4096' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.weightedOddTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.weightedOddSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.cycleOdds_lt_of_odd_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.weightedOddTerm_succ_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.weightedOddTerm_succ_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.weightedOddTerm_succ_self_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.weightedOddTerm_succ_self_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.weightedOddSum_succ_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.weightedOddSum_succ_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_eq_weighted_odd_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_mul_two_pow_le_geometric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_le_truncated_geometric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.two_pow_le_cycleCorrection_succ_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.two_pow_pred_le_cycleCorrection_of_odd_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.cycleOdds_add_of_even_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_add_of_even_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_add_of_range_even_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_le_geometric_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_odd_last_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.cycleCorrection_freeze_on_even_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.affine_identity_even_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.minimalCounterexample_no_even_tail_drop_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzEliminateOscillating.odd_pow_modEq_two_pow_succ' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.three_sq_modEq_eight' depends on axioms: [propext]
+'CollatzEliminateOscillating.three_pow_two_pow_sub_two_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.three_pow_two_pow_sub_two_not_modEq_two' depends on axioms: [propext]
+'CollatzEliminateOscillating.nonCompensationCritical' depends on axioms: [propext]
+'CollatzEliminateOscillating.gap_pos_of_not_isRebelWord' depends on axioms: [propext]
+'CollatzEliminateOscillating.wordCorrection_lt_gap_mul_iff_nonCompensationCritical_le' depends on axioms: [propext]
+'CollatzEliminateOscillating.wordCorrection_lt_gap_mul_iff_nonCompensationCritical_le_of_not_rebel' depends on axioms: [propext]
+'CollatzEliminateOscillating.boolWords' does not depend on any axioms
+'CollatzEliminateOscillating.mem_boolWords_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEliminateOscillating.natListMax' does not depend on any axioms
+'CollatzEliminateOscillating.le_natListMax' depends on axioms: [propext]
+'CollatzEliminateOscillating.natListMax_le' depends on axioms: [propext]
+'CollatzEliminateOscillating.nonRebelCorrection' depends on axioms: [propext]
+'CollatzEliminateOscillating.nonRebelCritical' depends on axioms: [propext]
+'CollatzEliminateOscillating.wordMetrics' depends on axioms: [propext]
+'CollatzEliminateOscillating.pairMax' does not depend on any axioms
+'CollatzEliminateOscillating.maxWordMetrics' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxWordCorrection' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxNonCompensationCritical' depends on axioms: [propext]
+'CollatzEliminateOscillating.le_pairFoldMax_left' depends on axioms: [propext]
+'CollatzEliminateOscillating.le_pairFoldMax_right' depends on axioms: [propext]
+'CollatzEliminateOscillating.nonRebelCorrection_le_maxWordCorrection' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.wordCorrection_le_maxWordCorrection_of_not_rebel' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.nonRebelCritical_le_maxNonCompensationCritical' depends on axioms: [propext, Quot.sound]
+'CollatzEliminateOscillating.nonCompensationCritical_le_maxNonCompensationCritical' depends on axioms: [propext,
+ Quot.sound]
+'CollatzEliminateOscillating.maxWordMetrics_0' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxWordMetrics_1' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxWordMetrics_2' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxWordMetrics_3' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxWordMetrics_4' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxWordMetrics_5' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxWordMetrics_6' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxWordMetrics_7' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxWordMetrics_8' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxWordMetrics_9' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxWordMetrics_10' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxWordMetrics_11' depends on axioms: [propext]
+'CollatzEliminateOscillating.maxWordMetrics_12' depends on axioms: [propext]

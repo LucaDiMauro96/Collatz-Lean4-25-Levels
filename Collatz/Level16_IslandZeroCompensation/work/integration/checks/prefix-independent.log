@@ -1,0 +1,5 @@
+PASS: all 16 rows, all orbits, all potentials, all prefix positions/values
+PASS: disjunction failure coordinates = [(2, 1), (2, 2), (3, 1), (4, 1), (4, 2)]
+PASS: 79 -> 202 gives reg3 34 -> 38 and prefix length/value 1/1 -> 2/3
+PASS: named case canonical reg3 83 -> 76, islands 9 -> 15, barrier 37 -> 38
+PASS: named case prefix length/value 3/7 -> absent

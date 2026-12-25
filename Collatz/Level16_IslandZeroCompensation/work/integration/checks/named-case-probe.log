@@ -1,0 +1,3 @@
+'NamedCaseProbe.named_case_canonical_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NamedCaseProbe.named_case_coordinator_values_refuted' depends on axioms: [propext, Quot.sound]
+'NamedCaseProbe.counterexample_35_canonical_values' depends on axioms: [propext, Classical.choice, Quot.sound]

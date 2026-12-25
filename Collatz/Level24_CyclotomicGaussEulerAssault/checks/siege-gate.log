@@ -1,0 +1,4 @@
+PROVED #11. The argument was checked by: lean, model.
+  lean: PASS: build diretta, lake env lean e lake build Collatz, 503/503 assiomi standard, 55/55 controlli e audit dei boundary
+  compute: PASS: ordine/iniettività, 8191 snoc, all-true, fasce Euler e 4096 tempi ri-calcolati; nessuna frontiera globale inferita
+  model: PASS: audit indipendente m5 sul sorgente installato, 26/26 enunciati, 503 assiomi e 55 controlli; metadati RSS corretti, nessun gap e frontiere OPEN

@@ -1,0 +1,10 @@
+'CollatzCycleExclusionAudit.acceleratedStep_eq_self_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusionAudit.trivial_two_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusionAudit.one_peak_iff_needs_even_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCycleExclusionAudit.one_peak_quotient_needs_divisibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCycleExclusionAudit.one_peak_nat_subtraction_needs_e_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCycleExclusionAudit.descent_27_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

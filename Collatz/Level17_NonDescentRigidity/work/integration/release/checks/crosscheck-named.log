@@ -1,0 +1,10 @@
+census n=27: D=G=m6 all exported fields PASS
+census n=703: D=G=m6 all exported fields PASS
+census n=1407: D=G=m6 all exported fields PASS
+census n=1055: D=G=m6 all exported fields PASS
+census n=2111: D=G=m6 all exported fields PASS
+prefixes n=27: 60 rows D=G=m6 PASS
+prefixes n=703: 82 rows D=G=m6 PASS
+prefixes n=1407: 82 rows D=G=m6 PASS
+PASS: five final census rows and all 224 named extremal prefixes agree
+scope=cross-check only; no Lean/Lake invocation and no independent full-range rerun

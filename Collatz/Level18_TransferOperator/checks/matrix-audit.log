@@ -1,0 +1,76 @@
+{
+  "note": "The conditional identity theorem does not apply to the concrete operator; finite-time mixing is the correct statement.",
+  "reports": [
+    {
+      "K": 1,
+      "first_uniform_power": 1,
+      "history": [
+        true
+      ],
+      "matrix_sha256": "cb0085a5d59711e1bf6fba50ea0768515eb9c3a2215ffe0d56e7666ce9745033",
+      "states": 2
+    },
+    {
+      "K": 2,
+      "first_uniform_power": 2,
+      "history": [
+        false,
+        true
+      ],
+      "matrix_sha256": "a8806352359dda3f1b1c26a9b69e50b55523971ade5853f8373246707128ef81",
+      "states": 4
+    },
+    {
+      "K": 3,
+      "first_uniform_power": 3,
+      "history": [
+        false,
+        false,
+        true
+      ],
+      "matrix_sha256": "a5de036916bf90cab638d4c09a05a22c995711df7afdcad37b233151a3bfca96",
+      "states": 8
+    },
+    {
+      "K": 4,
+      "first_uniform_power": 4,
+      "history": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "matrix_sha256": "adfc18726153a0e6e516108e8abf137aa2b6941ffadaf65fec088d361e3a3a5f",
+      "states": 16
+    },
+    {
+      "K": 5,
+      "first_uniform_power": 5,
+      "history": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "matrix_sha256": "dab0e34e922207af0e43ad559194fa2514092492eed84c8ffd3cfa467dba951a",
+      "states": 32
+    },
+    {
+      "K": 6,
+      "first_uniform_power": 6,
+      "history": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "matrix_sha256": "293bc015bf5a83349ae366e429e69cd574f0ad4b955116508097ccfebd6ee1e9",
+      "states": 64
+    }
+  ],
+  "semantics": "T mu(r)=1/2*(mu(2r mod 2^K)+mu(oddPreimage(r) mod 2^K))",
+  "status": "PASS"
+}

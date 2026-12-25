@@ -1,0 +1,30 @@
+import Closure
+
+/-! Generated: every named public source declaration. -/
+
+set_option warningAsError true
+
+#print axioms CollatzCarryBarrier.acceleratedStep
+#print axioms CollatzCarryBarrier.acceleratedOrbit
+#print axioms CollatzCarryBarrier.standardStep
+#print axioms CollatzCarryBarrier.standardOrbit
+#print axioms CollatzCarryBarrier.AcceleratedConverges
+#print axioms CollatzCarryBarrier.StandardConverges
+#print axioms CollatzCarryBarrier.StandardReaches
+#print axioms CollatzCarryBarrier.AcceleratedCollatzConjecture
+#print axioms CollatzCarryBarrier.StandardCollatzConjecture
+#print axioms CollatzCarryBarrier.UniformNegativeDrift
+#print axioms CollatzCarryBarrier.acceleratedOrbit_zero
+#print axioms CollatzCarryBarrier.acceleratedOrbit_succ
+#print axioms CollatzCarryBarrier.acceleratedOrbit_add
+#print axioms CollatzCarryBarrier.standardOrbit_zero
+#print axioms CollatzCarryBarrier.standardOrbit_add
+#print axioms CollatzCarryBarrier.acceleratedStep_pos
+#print axioms CollatzCarryBarrier.acceleratedOrbit_pos
+#print axioms CollatzCarryBarrier.standardReaches_refl
+#print axioms CollatzCarryBarrier.standardReaches_trans
+#print axioms CollatzCarryBarrier.standardReaches_acceleratedStep
+#print axioms CollatzCarryBarrier.standardReaches_acceleratedOrbit
+#print axioms CollatzCarryBarrier.standardConverges_of_acceleratedConverges
+#print axioms CollatzCarryBarrier.acceleratedCollatzConjecture_of_uniformNegativeDrift
+#print axioms CollatzCarryBarrier.collatzConjectures_of_uniformNegativeDrift

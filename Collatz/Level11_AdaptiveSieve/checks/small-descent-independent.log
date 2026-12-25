@@ -1,0 +1,32 @@
+{
+  "interval": "[3, 3019)",
+  "cases": 3016,
+  "fixed_horizon": 24,
+  "odd_count_bound": 15,
+  "fixed_horizon_exceptions": [],
+  "good_non_descents_in_0_through_3018": [
+    0,
+    1,
+    2
+  ],
+  "counterexample_to_unconditional_fixed_24_descent": {
+    "input": 27,
+    "odd_count": 18,
+    "orbit_24": 668
+  },
+  "first_descent_fuel": 81,
+  "worst_first_descent": 81,
+  "worst_inputs": [
+    703,
+    1407
+  ],
+  "at_1407": {
+    "orbit_80": 2512,
+    "orbit_81": 1256
+  },
+  "extremal_residue": 16776704,
+  "extremal_correction": 7329863168,
+  "denominator": 2428309,
+  "sharp_cutoff": 3019,
+  "status": "PASS"
+}

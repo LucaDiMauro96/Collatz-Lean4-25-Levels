@@ -1,0 +1,11 @@
+NumericalAudit.lean: OK
+Countermodels.lean: OK
+audit.py: OK
+residue_table.csv: OK
+small_descents.csv: OK
+audit_summary.json: OK
+AUDIT.md: OK
+NumericalAudit.log: OK
+Countermodels.log: OK
+checks/numerical/axioms-summary.json: OK
+checks/countermodels/axioms-summary.json: OK

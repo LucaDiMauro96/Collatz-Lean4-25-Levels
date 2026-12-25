@@ -1,0 +1,87 @@
+Nat.popCount (n : ℕ) : ℕ
+CollatzIslandCompensation.bitIslands_le_two_popCount (n : ℕ) : CollatzIslandCompensation.bitIslands n ≤ 2 * n.popCount
+CollatzIslandCompensation.bitIslands_le_two_zeroBits_add_two {n : ℕ} (_hn : 1 ≤ n) :
+  CollatzIslandCompensation.bitIslands n ≤ 2 * CollatzIslandCompensation.zeroBits n + 2
+CollatzIslandCompensation.exists_internal_double_zero_of_zeroBits_ge_bitIslands (n : ℕ) :
+  n ≠ 0 →
+    CollatzIslandCompensation.zeroBits n ≥ CollatzIslandCompensation.bitIslands n → ∃ p < n.size, n / 2 ^ p % 4 = 0
+CollatzIslandCompensation.exists_internal_double_zero {n : ℕ} (hn : 1 ≤ n)
+  (h : CollatzIslandCompensation.zeroBits n ≥ CollatzIslandCompensation.bitIslands n + 1) :
+  ∃ p < n.size, n / 2 ^ p % 4 = 0
+CollatzIslandCompensation.barrierPotentialChange_zero_pop (a b : ℕ) :
+  CollatzIslandCompensation.barrierPotentialChange a b =
+    CollatzIslandCompensation.zeroBitsChange a b + 2 * CollatzIslandCompensation.popCountChange a b +
+      CollatzIslandCompensation.bitIslandsChange a b
+CollatzIslandCompensation.regPotentialChange_zero_pop (w a b : ℕ) :
+  CollatzIslandCompensation.regPotentialChange w a b =
+    ↑w * CollatzIslandCompensation.zeroBitsChange a b + (↑w + 2) * CollatzIslandCompensation.popCountChange a b +
+      CollatzIslandCompensation.bitIslandsChange a b
+CollatzIslandCompensation.requestedOneStepIslandZeroCompensation_refuted :
+  ¬CollatzIslandCompensation.RequestedOneStepIslandZeroCompensation
+CollatzIslandCompensation.requestedGrowthWitnessIslandZeroCompensation_refuted :
+  ¬CollatzIslandCompensation.RequestedGrowthWitnessIslandZeroCompensation
+CollatzIslandCompensation.internalDoubleZeroPrefix (n : ℕ) : Option (List Bool)
+CollatzIslandCompensation.requestedGrowthWitnessDescentOrPrefixShortening_refuted :
+  ¬CollatzIslandCompensation.RequestedGrowthWitnessDescentOrPrefixShortening
+CollatzIslandCompensation.requestedRegularizedDescentOrPrefixShortening_refuted :
+  ¬CollatzIslandCompensation.RequestedRegularizedDescentOrPrefixShortening 3
+CollatzIslandCompensation.regPotential_acceleratedStep_even {w n : ℕ} (hn : Even n) (hq : n / 2 ≠ 0) :
+  CollatzIslandCompensation.regPotential w (CollatzIslandCompensation.acceleratedStep n) + w +
+      CollatzIslandCompensation.acceleratedStep n % 2 =
+    CollatzIslandCompensation.regPotential w n
+CollatzIslandCompensation.regPotential_acceleratedStep_even_drop_at_least {w n : ℕ} (hw : 3 ≤ w) (hn : Even n)
+  (hq : n / 2 ≠ 0) :
+  2 ≤ w - 1 ∧
+    CollatzIslandCompensation.regPotential w (CollatzIslandCompensation.acceleratedStep n) + (w - 1) ≤
+      CollatzIslandCompensation.regPotential w n
+CollatzIslandCompensation.collatzConjectures_of_boundedPotentialDrop (Φ : ℕ → ℕ) (c : ℕ) (hc : 1 ≤ c)
+  (hdrift : CollatzIslandCompensation.BoundedPotentialDrop Φ c) :
+  CollatzIslandCompensation.AcceleratedCollatzConjecture ∧ CollatzIslandCompensation.StandardCollatzConjecture
+CollatzIslandCompensation.collatzConjectures_of_regularizedPotentialDrift (w : ℕ)
+  (h : CollatzIslandCompensation.RegularizedPotentialDriftHypothesis w) :
+  CollatzIslandCompensation.AcceleratedCollatzConjecture ∧ CollatzIslandCompensation.StandardCollatzConjecture
+CollatzIslandCompensation.reg_n27_first_drop :
+  Nat.size 27 = 5 ∧
+    CollatzIslandCompensation.regPotential 3 27 = 26 ∧
+      CollatzIslandCompensation.acceleratedOrbit 27 64 = 20 ∧
+        CollatzIslandCompensation.regPotential 3 20 = 23 ∧
+          ∀ k ∈ Finset.Icc 1 63,
+            CollatzIslandCompensation.regPotential 3 27 ≤
+              CollatzIslandCompensation.regPotential 3 (CollatzIslandCompensation.acceleratedOrbit 27 k)
+CollatzIslandCompensation.reg_n31_first_drop :
+  Nat.size 31 = 5 ∧
+    CollatzIslandCompensation.regPotential 3 31 = 26 ∧
+      CollatzIslandCompensation.acceleratedOrbit 31 61 = 20 ∧
+        CollatzIslandCompensation.regPotential 3 20 = 23 ∧
+          ∀ k ∈ Finset.Icc 1 60,
+            CollatzIslandCompensation.regPotential 3 31 ≤
+              CollatzIslandCompensation.regPotential 3 (CollatzIslandCompensation.acceleratedOrbit 31 k)
+CollatzIslandCompensation.finite_reg_c13 : CollatzIslandCompensation.RegWorks 13
+CollatzIslandCompensation.finite_reg_c12_refuted : ¬CollatzIslandCompensation.RegWorks 12
+CollatzIslandCompensation.finite_reg_c13_isLeast : IsLeast {c | CollatzIslandCompensation.RegWorks c} 13
+CollatzIslandCompensation.named_growth_case_actual :
+  CollatzIslandCompensation.blockStart 1 116507 = 233013 ∧
+    CollatzIslandCompensation.blockEndpoint 1 4 116507 = 21845 ∧
+      Nat.size 233013 = 18 ∧
+        Nat.size 21845 = 15 ∧
+          Nat.popCount 233013 = 10 ∧
+            Nat.popCount 21845 = 8 ∧
+              CollatzIslandCompensation.bitIslands 233013 = 9 ∧
+                CollatzIslandCompensation.bitIslands 21845 = 15 ∧
+                  CollatzIslandCompensation.zeroBits 233013 = 8 ∧
+                    CollatzIslandCompensation.zeroBits 21845 = 7 ∧
+                      CollatzIslandCompensation.barrierPotential 233013 = 37 ∧
+                        CollatzIslandCompensation.barrierPotential 21845 = 38 ∧
+                          CollatzIslandCompensation.regPotential 3 233013 = 83 ∧
+                            CollatzIslandCompensation.regPotential 3 21845 = 76 ∧
+                              CollatzIslandCompensation.blockPotentialChange 1 4 116507 = 1 ∧
+                                CollatzIslandCompensation.blockRegPotentialChange 3 1 4 116507 = -7
+CollatzIslandCompensation.named_growth_case_alleged_values_refuted :
+  ¬(CollatzIslandCompensation.bitIslands 233013 = 7 ∧
+      CollatzIslandCompensation.bitIslands 21845 = 17 ∧
+        CollatzIslandCompensation.zeroBits 233013 = 7 ∧
+          CollatzIslandCompensation.zeroBits 21845 = 9 ∧
+            CollatzIslandCompensation.barrierPotential 233013 = 34 ∧
+              CollatzIslandCompensation.barrierPotential 21845 = 44 ∧
+                CollatzIslandCompensation.regPotential 3 233013 = 78 ∧
+                  CollatzIslandCompensation.regPotential 3 21845 = 89)

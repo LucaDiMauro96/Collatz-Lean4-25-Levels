@@ -1,0 +1,4 @@
+REFUTED #3. The argument was checked by: lean, model.
+  lean: PASS: componente D corretto compilato con refuto esplicito firstDescent_27_not_unique_maximum e rapporti standard verificati
+  compute: PASS: due implementazioni indipendenti confermano 27→59 ma massimo 81 a 703 e 1407 su tutti i 4093 input
+  model: PASS: lettura del testimone 81>59, della firstness e della distinzione fra massimo temporale e rapporto 59/5; nessuna inferenza su cicli o strictness

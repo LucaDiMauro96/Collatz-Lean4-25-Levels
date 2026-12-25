@@ -1,0 +1,93 @@
+{
+  "axiom_summary": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "expected_count": 423,
+    "missing": [],
+    "nonstandard": {},
+    "report_count": 423,
+    "unexpected": []
+  },
+  "gate": {
+    "failures": [],
+    "pass": true
+  },
+  "source": {
+    "apostrophes": [],
+    "attributes": [
+      {
+        "line": 291,
+        "text": "@[simp] theorem acceleratedOrbit_zero (n : \u2115) : acceleratedOrbit n 0 = n := rfl"
+      },
+      {
+        "line": 293,
+        "text": "@[simp] theorem standardOrbit_zero (n : \u2115) : standardOrbit n 0 = n := rfl"
+      },
+      {
+        "line": 309,
+        "text": "@[simp] theorem acceleratedStep_one : acceleratedStep 1 = 2 := by"
+      },
+      {
+        "line": 312,
+        "text": "@[simp] theorem acceleratedStep_two : acceleratedStep 2 = 1 := by"
+      },
+      {
+        "line": 450,
+        "text": "@[simp] theorem popCount_zero : Nat.popCount 0 = 0 := rfl"
+      },
+      {
+        "line": 452,
+        "text": "@[simp] theorem popCount_bit (b : Bool) (n : Nat) :"
+      },
+      {
+        "line": 468,
+        "text": "@[simp] theorem bitIslands_zero : bitIslands 0 = 0 := rfl"
+      },
+      {
+        "line": 476,
+        "text": "@[simp] theorem popCount_two_mul (n : Nat) :"
+      },
+      {
+        "line": 485,
+        "text": "@[simp] theorem size_two_mul {n : Nat} (hn : n \u2260 0) :"
+      },
+      {
+        "line": 681,
+        "text": "@[simp] theorem popCount_zero : popCount 0 = 0 := rfl"
+      },
+      {
+        "line": 682,
+        "text": "@[simp] theorem popCount_one : popCount 1 = 1 := rfl"
+      },
+      {
+        "line": 744,
+        "text": "@[simp] theorem zeroBits_add_popCount (n : \u2115) :"
+      },
+      {
+        "line": 1210,
+        "text": "@[reducible] def RegDropWithin (c n : \u2115) : Prop :="
+      },
+      {
+        "line": 1215,
+        "text": "@[reducible] def RegWorks (c : \u2115) : Prop :="
+      }
+    ],
+    "banned_hits": {},
+    "diagnostics": [],
+    "imports": [
+      "Mathlib"
+    ],
+    "options": [
+      "warningAsError true",
+      "autoImplicit false",
+      "maxRecDepth 10000",
+      "maxHeartbeats 1000000"
+    ],
+    "public_declaration_count": 423,
+    "sha256": "fb42f1eb177393325ef2a1396fb86f498005b385c05cdfd586b0f95b62a7ebef",
+    "target": "Collatz/Level16_IslandZeroCompensation/CollatzIslandCompensation.lean"
+  }
+}

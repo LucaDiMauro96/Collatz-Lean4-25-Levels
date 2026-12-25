@@ -1,0 +1,57 @@
+.scratch/level21/GaussDirectAdapterAxioms.lean:248:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.scratch/level21/GaussDirectAdapterAxioms.lean:257:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.scratch/level21/GaussDirectAdapterAxioms.lean:266:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.scratch/level21/GaussDirectAdapterAxioms.lean:274:46: error: Application type mismatch: The argument
+  fun a => List.count a w
+has type
+  Bool → ℕ
+but is expected to have type
+  ℕ
+in the application
+  three_pow_mul_gcdA fun a => List.count a w
+.scratch/level21/GaussDirectAdapterAxioms.lean:296:36: error: Application type mismatch: The argument
+  fun a => List.count a w
+has type
+  Bool → ℕ
+but is expected to have type
+  ℕ
+in the application
+  three_pow_coprime_two_pow fun a => List.count a w
+.scratch/level21/GaussDirectAdapterAxioms.lean:319:30: error: Application type mismatch: The argument
+  hk
+has type
+  n.size ≤ k
+but is expected to have type
+  n.size ≤ (parityWord n k).length
+in the application
+  size_lt_two_pow rfl hk
+'CollatzMinimalBridge.direct_parityWord_dividend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzMinimalBridge.gaussCanonicalResidue_parityWord_mod_direct' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CollatzMinimalBridge.gaussCanonicalResidue_parityWord_direct' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

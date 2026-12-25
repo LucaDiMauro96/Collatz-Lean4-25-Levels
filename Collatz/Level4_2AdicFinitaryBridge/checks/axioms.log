@@ -1,0 +1,761 @@
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedStep' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.oddBit' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedOrbit' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityVector' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedStep_of_even' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedStep_of_odd' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedOrbit_zero' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedOrbit_succ' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.oddBit_eq_decide' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_zero' depends on axioms: [Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_apply_zero' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_apply_succ' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_succ' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.acceleratedStep_modEq_of_modEq_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.modEq_two_pow_succ_of_acceleratedStep_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_mod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_eq_of_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_fin_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_eq_iff_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefix_fin_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefixFinEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefixFinEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.exists_unique_parityPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_natCast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefixZModEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.parityPrefixZModEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_apply' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_natCast' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_self' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_comp' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_surjective' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.isUnit_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.isUnit_three_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_inv_of_isUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordOdds' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordOdds_zero' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordOdds_succ_of_false' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordOdds_succ_of_true' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordCorrection' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordCorrection_zero' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordCorrection_succ_of_false' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordCorrection_succ_of_true' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordOdds_eq_of_prefix' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.wordCorrection_eq_of_prefix' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.two_pow_mul_orbit_eq_three_pow_mul_add_wordCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.cycle_eq_add_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.cycle_eq_subZ_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.two_pow_cast_self' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.modular_prefix_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.eulerLagariasResidue' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.eulerLagariasResidue_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.eulerLagariasResidue_parityVector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.eq_eulerLagariasResidue_of_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.eulerLagariasResidue_eq_natCast_of_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_eulerLagariasResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_eq_iff_eq_eulerLagariasResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.exists_unique_eulerLagariasResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.eulerLagariasResidue_zero' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.zmodPrefix_proj2Adic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_eulerLagariasResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_eulerLagariasResidue_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.IsCoherent2AdicFamily' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.isCoherent2AdicFamily_eulerLagariasResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzTwoAdicFinitary.proj2Adic_inv_three_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.acceleratedStep' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.acceleratedOrbit' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.acceleratedOrbit_zero' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.acceleratedOrbit_succ' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.acceleratedStep_of_even' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.acceleratedStep_of_odd' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt.ext' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt.residue_zero_eq_zero' depends on axioms: [propext,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt.castHom_val' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt.val_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natTo2Adic' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natTo2Adic_residue' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natTo2Adic_injective' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natTo2Adic_inj' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.IsFinitary' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.HasNaturalResidueTail' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.isFinitary_iff_hasNaturalResidueTail' depends on axioms: [propext,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.eq_natTo2Adic_of_residue_tail' depends on axioms: [propext,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natCast_div_two_eq_of_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicStepResidue' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt.two_dvd_val_of_residue_one_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.Coherent2AdicInt.two_dvd_three_mul_val_add_one_of_residue_one_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicStep_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicStep_natTo2Adic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicOrbit_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicOrbit_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.twoAdicOrbit_natTo2Adic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.IsFinitary.twoAdicStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.IsFinitary.twoAdicOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.HasBoundedResidues' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.isFinitary_iff_hasBoundedResidues' depends on axioms: [propext,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.negOneTo2Adic' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.negOneTo2Adic_residue_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.negOneTo2Adic_not_isFinitary' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.not_isFinitary_of_residue_one_agreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.periodicLambda' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordOdds' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordCorrection' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineRun_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordOdds_zero' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordCorrection_zero' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.two_pow_mul_affineRun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.cycle_equation_of_affine_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affine_fixed_of_cycle_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_int_affine_fixed_iff_lambda_dvd_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.odd_periodicLambda' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.periodicLambda_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.isUnit_periodicLambda_zmod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.periodicResidue' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.lambda_mul_periodicResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.residueProj' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.IsDyadicCoherent' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.periodicResidue_at_zero' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.isDyadicCoherent_periodicResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_int_cast_periodicResidue_iff_lambda_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordCorrection_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordCorrection_pos_of_wordOdds_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affine_fixed_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineRun_canonicalRational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.canonicalRational_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.int_affine_fixed_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.wordResidue' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.lambda_mul_wordResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.isDyadicCoherent_wordResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_int_affine_fixed_iff_exists_int_cast_wordResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_pos_int_affine_fixed_iff_lambda_dvd_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.EvenDenominatorForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.evenDenominatorForm_affineStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.evenDenominatorForm_affineRun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.not_evenDenominatorForm_intCast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineRun_succ_head' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.MatchesParityBit' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.RealizesParityWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineStep_true_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineStep_false_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.evenDenominatorForm_oddStep_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.evenDenominatorForm_evenStep_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.realizesParityWord_of_affineRun_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.realizesParityWord_of_affine_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.integerAcceleratedStep' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.integerAcceleratedOrbit' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.integerAcceleratedOrbit_zero' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.integerAcceleratedOrbit_succ' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.IsActualParityWord' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.cast_integerAcceleratedStep_of_matches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.integerAcceleratedStep_eq_of_matches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affineRun_eq_cast_integerOrbit_of_realizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.isActualParityWord_of_realizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.realizesParityWord_of_isActualParityWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.realizesParityWord_iff_isActualParityWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.affine_fixed_iff_integer_cycle_and_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_pos_int_cycle_with_parity_iff_lambda_dvd_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natAcceleratedStep' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natAcceleratedOrbit' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natAcceleratedOrbit_zero' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natAcceleratedOrbit_succ' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natCast_natAcceleratedStep' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.natCast_natAcceleratedOrbit' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_pos_nat_cycle_with_parity_iff_lambda_dvd_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzFinitaryBridge.exists_pos_nat_cycle_with_parity_iff_exists_int_cast_wordResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.Program' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.bitProgram' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.zeroProgram' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.IsFinitaryProgram' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.IsPositiveFinitaryProgram' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.prefixCode' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.prefixCode_zero' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.bitProgram_zero' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.testBit_prefixCode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.isFinitaryProgram_bitProgram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.isFinitaryProgram_iff_exists_bitProgram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.bitProgram_injective' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.bitProgram_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.isPositiveFinitaryProgram_iff_exists_bitProgram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.BoxFinitary' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.BoxPointwise' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.boxFinitary_iff_boxPointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.boxFinitary_iff_boxPointwise_of_natImage' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.all_finitary_box_is_stronger_than_positive_pointwise' depends on axioms: [propext,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.trueCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.cesaroFrequency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.IsErgodicTypicalAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.IsErgodicTypical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.HasUpperFrequencyBelow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.trueCount_eq_of_tail_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.trueCount_eventually_constant_of_finitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.cesaroFrequency_eventually_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.tendsto_cesaroFrequency_of_finitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.limsup_cesaroFrequency_of_finitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.hasUpperFrequencyBelow_of_finitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.not_isErgodicTypicalAt_of_finitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.FinitaryCarryObstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.finitaryCarryObstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.alternatingProgram' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.trueCount_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.trueCount_alternatingProgram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.tendsto_nat_div_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.alternating_isErgodicTypical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.alternating_not_isFinitaryProgram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.exists_isErgodicTypical_not_isFinitaryProgram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.PointwiseThresholdDescent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.hasUpperFrequencyBelow_one_bitProgram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.not_universal_carry_to_pointwiseThresholdDescent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Finitary.carryObstruction_and_countermodel_to_universal_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.acceleratedStep' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.acceleratedOrbit' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.oddBit' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.oddCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.cesaroMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.thetaCrit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.HasOddFrequencyLimSupBelow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.DiophantineFinitePrefixRigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.LyapunovDescentHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.BoundedOrbit' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.EveryPositiveOrbitBounded' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.ReachesOne' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.PositivePeriodicPoint' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.OnlyTrivialPositiveCycles' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.iterate_pos' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.exists_lt_iterate_eq_of_boundedOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.boundedOrbit_meets_positive_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.reachesOne_of_boundedOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.reachesOne_one' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.boundedOrbit_of_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.boundedOrbit_of_reaches_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.acceleratedStep_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.acceleratedStep_one' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.acceleratedStep_two' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.positivePeriodicPoint_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.positivePeriodicPoint_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.accelerated_one_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.boundedOrbit_of_reachesOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.boundedOrbit_of_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.collatz_bounded_of_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.strictDescent_of_rigidity_and_lyapunov' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.collatz_bounded_of_diophantine_rigidity_and_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.NoDivergentOrbitHypothesis' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.reachesOne_of_noDivergentOrbitHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.noDivergent_iff_reachesOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.reachesOne_of_rigidity_and_lyapunov_and_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.Level4ToLevel5Hypotheses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.reachesOne_of_level4ToLevel5Hypotheses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_zero' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_two' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_three' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_iterate_zero' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_iterate_of_step_eq_zero' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_onlyTrivialPositiveCycles' depends on axioms: [propext,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_bounded_three' depends on axioms: [propext,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.zeroCollapseStep_not_reachesOne_three' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Closure.bounded_cycles_without_positivity_do_not_imply_reachesOne' depends on axioms: [propext,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.WeakFinitary' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.level_zero_comparison_trivial' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.weakFinitary_every' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.zero_eq_twoPow_at_level' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.zero_ne_twoPow_at_next_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.one_level_comparison_cannot_determine_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.allOddCorrectionZ' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.allOddCorrectionZ_zero' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.allOddCorrectionZ_succ' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.allOddCorrectionZ_two' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.oddCount_pos_does_not_force_lambda_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.allOdd_rational_state_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.allOdd_no_positive_rational_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.positive_lambda_rational_state_need_not_be_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.BoundedOrbit' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.ReachesOne' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.OnlyTrivialPositiveCycles' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.HasFiniteDescent' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorDynamics' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.iterate_successorDynamics' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorDynamics_onlyTrivialPositiveCycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorDynamics_no_descent' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorDynamics_two_unbounded' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorDynamics_two_not_reachesOne' depends on axioms: [propext,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.cycle_exclusion_alone_is_insufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.orbitOddReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.prefixAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.tendsto_prefixAverage_of_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorOdd_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorOdd_sum_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorOdd_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorOdd_limsup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.thetaCrit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.half_lt_thetaCrit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.HasOddFrequencyLimSupBelow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.successorDynamics_low_frequency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.low_frequency_and_cycle_exclusion_do_not_imply_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.collatzAcceleratedStep' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.acceleratedParityBit' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.binary_digits_are_not_accelerated_parityVector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.BoxPointwise' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.BoxAllNat' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.positive_pointwise_not_all_nat' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.dyadicBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.BoxQuantDyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.BoxAsDyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.dyadicBlock_eq_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.card_dyadicBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.one_le_of_mem_dyadicBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.lower_le_of_mem_dyadicBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.boxQuantDyadic_of_forall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.boxAsDyadic_of_boxPointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.ne_two_of_mem_dyadicBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.boxAsDyadic_ne_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.not_boxPointwise_ne_two' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.CollatzLevel4Audit.not_universal_boxPointwise_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.proj2Adic' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.eulerLagariasResidue' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.oddPrefixCount' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.cycleCorrectionPrefix' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.Coherent2AdicInt' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.natTo2Adic' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.intTo2Adic' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.step2Adic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.orbit2Adic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.natTo2Adic_injective' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.natTo2Adic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.natTo2Adic_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.eulerLagariasResidue_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.proj2Adic_eulerLagariasResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.parityState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.parityState_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.parityState_parityVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.parityVector_shift' depends on axioms: [Quot.sound]
+'Collatz2AdicFinitaryBridge.parityState_shift_parityVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.IsFinitaryProgram' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.IsPositiveFinitaryProgram' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.isFinitaryProgram_iff_exists_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.isPositiveFinitaryProgram_iff_exists_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.BoxFinitary' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.BoxPointwise' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.boxFinitary_iff_boxPointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.binaryBits' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.binaryBits_natTo2Adic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.binaryBits_natTo2Adic_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.parityFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.parityFrequency_natTo2Adic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.IsErgodicTypical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.HighOddFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.tendsto_parityFrequency_of_finitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.not_isErgodicTypical_of_finitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.liminf_parityFrequency_of_finitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.thetaCrit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.not_highOddFrequency_of_finitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.NontrivialPeriodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.nontrivialPeriodic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.FinitaryCarryObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.FinitaryCycleExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.finitaryCarryObstruction_iff_cycleExclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.periodicLambda' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.periodicOddCount' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.periodicCorrection' depends on axioms: [propext]
+'Collatz2AdicFinitaryBridge.periodicResidue' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.periodicState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.periodicState_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.lambda_mul_periodicState_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.zmodSMul' depends on axioms: [propext, Quot.sound]
+'Collatz2AdicFinitaryBridge.periodic_cycle_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.periodicState_eq_natTo2Adic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz2AdicFinitaryBridge.int_cast_wordResidue_of_affine_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.affine_fixed_of_int_cast_wordResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.int_affine_fixed_iff_int_cast_wordResidue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.exists_nat_periodicState_iff_exists_nonneg_int_affine_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.exists_pos_nat_periodicState_iff_lambda_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.exists_pos_nat_periodicState_iff_exists_pos_nat_cycle_with_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.natAcceleratedStep_eq_closure' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.natAcceleratedOrbit_eq_closure' does not depend on any axioms
+'Collatz2AdicFinitaryBridge.collatz_global_convergence_of_finitary_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Collatz2AdicFinitaryBridge.boxFinitary_reachesOne_of_finitary_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

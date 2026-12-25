@@ -1,0 +1,64 @@
+{
+  "short_cycles": {
+    "inputs": 32765,
+    "steps": 1048480,
+    "returns": [],
+    "max_intermediate": 31355018,
+    "max_intermediate_at": [
+      28287,
+      20
+    ],
+    "final_state_sha256_16byte_big_endian": "d18627ed82d9c32da2adcd7376a7231e9ca33c9c8aca39e098d2872771e51138"
+  },
+  "correction_bounds": {
+    "arithmetic_pairs": 349,
+    "worst_K": 27,
+    "worst_S": 17,
+    "exact_max_numerator": 132105309184,
+    "exact_max_denominator": 5077565,
+    "floor": 26017,
+    "all_below_strict_32768_bound": true
+  },
+  "one_peak": {
+    "certified_r_range": [
+      2,
+      64
+    ],
+    "count": 63,
+    "all_positive_gap_and_nondivisible": true,
+    "minimum_D_over_rhs": {
+      "r": 3,
+      "e": 2,
+      "value": "5/3"
+    },
+    "r1_solutions_e_m_in_checked_box": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "edge_cases": {
+    "only_fixed_point_0_to_1000": [
+      0
+    ],
+    "small_closed_pairs_through_32": 64,
+    "trivial_representatives": [
+      1,
+      2
+    ],
+    "one_peak_divisibility_counterexample": true,
+    "nat_subtraction_e0_counterexample": true,
+    "two_has_no_odd_one_peak_representation": true,
+    "n27_orbit_58_59_70": [
+      46,
+      23,
+      1
+    ],
+    "abstract_unbounded_sharp_data_K": [
+      7,
+      999
+    ]
+  },
+  "canonical_report_sha256": "9c1db10d39ed471459ca03b53462cbbc0f1311da34949c04e05c83d7509853c3"
+}

@@ -1,0 +1,9 @@
+'CollatzMasterFrontier.onlyTrivialPositiveCycles_of_diophantineCycleFrontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzMasterFrontier.reachesOne_of_diophantineDescentFrontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzMasterFrontier.collatz_of_diophantine_and_descent_frontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

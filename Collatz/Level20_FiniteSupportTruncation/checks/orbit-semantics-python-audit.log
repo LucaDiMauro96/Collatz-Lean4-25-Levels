@@ -1,0 +1,1 @@
+{"iterate_identity_checks": 25186, "low_orbit_value_checks": 6252, "max_first_hit": 81, "minimal_candidates_refuted_3_through_128": 126, "output": "orbit_semantics_audit.json", "positive_drop_witnesses_n_at_least_3": 254, "positivity_checks": 12544, "tail_hit_checks": 16339, "tail_invariance_checks": 12593}

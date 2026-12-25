@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "ranges": {
+    "n": [
+      0,
+      4095
+    ],
+    "k": [
+      0,
+      12
+    ]
+  },
+  "affine_identity_checks": 53248,
+  "recursive_vs_explicit_sum_checks": 53248,
+  "correction_cap_checks": 53248,
+  "non_drop_capture_checks": 17861,
+  "capture_branch_counts": {
+    "q_le_p": 4105,
+    "p_lt_q": 13756
+  },
+  "odd_cap_identity_checks": 561,
+  "small_arithmetic_lemma_checks": 2168,
+  "quasi_not_rebel_example": {
+    "n": 1,
+    "k": 2,
+    "L": 1,
+    "S": 1,
+    "quasi_lhs": 4,
+    "quasi_rhs": 5,
+    "rebel_lhs": 4,
+    "rebel_rhs": 3
+  },
+  "L_zero_shell_empty_checks": 8191,
+  "claims_not_made": [
+    "QuasiRebelSet is a subset of RebelSet",
+    "the quasi-rebel inequality yields exponential decay",
+    "non-drop or quasi-rebel capture proves global Collatz",
+    "k>=L is needed for the numerical inequality itself"
+  ],
+  "sha256_before_this_field": "5915ef7ec3dbd2978b8bd5affe1e7556ed5b87c3bce32afd1ae3d47fabb07134"
+}

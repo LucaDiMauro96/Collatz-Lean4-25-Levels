@@ -1,0 +1,4 @@
+PROVED #10. The argument was checked by: lean, model.
+  lean: PASS: build diretta e Lake, 286 rapporti standard, 25 controlli pubblici e audit statico; picco 8,64 GB
+  compute: PASS: otto audit esterni rieseguiti e controllo deterministico di tutte le 78 coppie, 30 zeri, decomposizione e risorse
+  model: PASS: sette soluzioni indipendenti accettate dopo build; semantica e limiti verificati senza extrapolazioni oltre k=12

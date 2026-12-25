@@ -1,0 +1,4 @@
+'CollatzGaussEulerAssault.three_pow_two_pow_sub_three_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzGaussEulerAssault.three_pow_critical_not_modEq_three' depends on axioms: [propext]
+'CollatzGaussEulerAssault.three_pow_inj_mod_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzGaussEulerAssault.three_pow_maximal_order_mod_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]

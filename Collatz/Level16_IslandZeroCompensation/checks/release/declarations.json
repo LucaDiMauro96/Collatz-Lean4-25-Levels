@@ -1,0 +1,3507 @@
+{
+  "source": "Collatz/Level16_IslandZeroCompensation/CollatzIslandCompensation.lean",
+  "module": "Collatz.Level16_IslandZeroCompensation.CollatzIslandCompensation",
+  "declarations": [
+    {
+      "name": "Nat.popCount",
+      "kind": "def",
+      "line": 21,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.zeroBits",
+      "kind": "def",
+      "line": 29,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslands",
+      "kind": "def",
+      "line": 32,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.barrierPotential",
+      "kind": "def",
+      "line": 35,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotential",
+      "kind": "def",
+      "line": 39,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedStep",
+      "kind": "def",
+      "line": 43,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedOrbit",
+      "kind": "def",
+      "line": 47,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.Nat.popCount_le_size",
+      "kind": "lemma",
+      "line": 60,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.Nat.popCount_bit",
+      "kind": "lemma",
+      "line": 65,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.zeroBits_bit",
+      "kind": "lemma",
+      "line": 78,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslands_bit_add_right",
+      "kind": "lemma",
+      "line": 87,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.testBit_transition",
+      "kind": "theorem",
+      "line": 101,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslands_mod_two",
+      "kind": "theorem",
+      "line": 106,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslands_add_bodd_le_two_popCount",
+      "kind": "theorem",
+      "line": 116,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslands_le_two_popCount",
+      "kind": "theorem",
+      "line": 125,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslands_le_two_zeroBits_add_bodd",
+      "kind": "theorem",
+      "line": 131,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslands_le_two_zeroBits_add_one",
+      "kind": "theorem",
+      "line": 141,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslands_le_two_zeroBits_add_two",
+      "kind": "theorem",
+      "line": 148,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.exists_internal_double_zero_of_zeroBits_ge_bitIslands",
+      "kind": "theorem",
+      "line": 158,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.exists_internal_double_zero",
+      "kind": "theorem",
+      "line": 193,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.double_zero_at_size",
+      "kind": "theorem",
+      "line": 200,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.internal_pigeonhole_requires_nonzero",
+      "kind": "theorem",
+      "line": 204,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.internal_pigeonhole_hypothesis_sharp",
+      "kind": "theorem",
+      "line": 212,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.alternating_sharpness_examples",
+      "kind": "theorem",
+      "line": 224,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.double_zero_iff_testBit",
+      "kind": "theorem",
+      "line": 232,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.standardStep",
+      "kind": "def",
+      "line": 255,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.standardOrbit",
+      "kind": "def",
+      "line": 259,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.AcceleratedConverges",
+      "kind": "def",
+      "line": 262,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.StandardConverges",
+      "kind": "def",
+      "line": 265,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.StandardReaches",
+      "kind": "def",
+      "line": 268,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.AcceleratedCollatzConjecture",
+      "kind": "def",
+      "line": 271,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.StandardCollatzConjecture",
+      "kind": "def",
+      "line": 274,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.BoundedPotentialDrop",
+      "kind": "def",
+      "line": 279,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.PotentialDriftHypothesis",
+      "kind": "def",
+      "line": 284,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.RegularizedPotentialDriftHypothesis",
+      "kind": "def",
+      "line": 288,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 291,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.standardOrbit_zero",
+      "kind": "theorem",
+      "line": 293,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 295,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedOrbit_add",
+      "kind": "theorem",
+      "line": 299,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.standardOrbit_add",
+      "kind": "theorem",
+      "line": 304,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedStep_one",
+      "kind": "theorem",
+      "line": 309,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedStep_two",
+      "kind": "theorem",
+      "line": 312,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedStep_pos",
+      "kind": "theorem",
+      "line": 316,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedOrbit_pos",
+      "kind": "theorem",
+      "line": 326,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.standardReaches_refl",
+      "kind": "theorem",
+      "line": 334,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.standardReaches_trans",
+      "kind": "theorem",
+      "line": 336,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.standardOrbit_acceleratedStep",
+      "kind": "theorem",
+      "line": 344,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.standardReaches_acceleratedStep_one_or_two",
+      "kind": "theorem",
+      "line": 355,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.standardReaches_acceleratedStep",
+      "kind": "theorem",
+      "line": 361,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.standardReaches_acceleratedOrbit",
+      "kind": "theorem",
+      "line": 367,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.standardConverges_of_acceleratedConverges",
+      "kind": "theorem",
+      "line": 376,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedCollatzConjecture_of_boundedPotentialDrop",
+      "kind": "theorem",
+      "line": 384,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.standardCollatzConjecture_of_boundedPotentialDrop",
+      "kind": "theorem",
+      "line": 415,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.collatzConjectures_of_boundedPotentialDrop",
+      "kind": "theorem",
+      "line": 423,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedCollatzConjecture_of_potentialDrift",
+      "kind": "theorem",
+      "line": 431,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.standardCollatzConjecture_of_potentialDrift",
+      "kind": "theorem",
+      "line": 436,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.collatzConjectures_of_regularizedPotentialDrift",
+      "kind": "theorem",
+      "line": 442,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.popCount_zero",
+      "kind": "theorem",
+      "line": 450,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.popCount_bit",
+      "kind": "theorem",
+      "line": 452,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.xor_shiftRight_one_bit",
+      "kind": "theorem",
+      "line": 461,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslands_zero",
+      "kind": "theorem",
+      "line": 468,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslands_bit",
+      "kind": "theorem",
+      "line": 471,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.popCount_two_mul",
+      "kind": "theorem",
+      "line": 476,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslands_two_mul",
+      "kind": "theorem",
+      "line": 481,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.size_two_mul",
+      "kind": "theorem",
+      "line": 485,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotential_two_mul",
+      "kind": "theorem",
+      "line": 491,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotential_div_two",
+      "kind": "theorem",
+      "line": 500,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 506,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotential_acceleratedStep_even",
+      "kind": "theorem",
+      "line": 510,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotential_acceleratedStep_even_drop_cases",
+      "kind": "theorem",
+      "line": 518,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotential_acceleratedStep_even_drop_at_least",
+      "kind": "theorem",
+      "line": 528,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotential_acceleratedStep_even_drop_two",
+      "kind": "theorem",
+      "line": 536,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.RequestedRegularizedEvenDrop",
+      "kind": "def",
+      "line": 543,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.requestedRegularizedEvenDrop_refuted",
+      "kind": "theorem",
+      "line": 548,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotential_div_two_zero_counterexample",
+      "kind": "theorem",
+      "line": 556,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotential_even_counterexample_values",
+      "kind": "theorem",
+      "line": 562,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.hasDoubleZeroAt",
+      "kind": "def",
+      "line": 578,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.HasInternalDoubleZero",
+      "kind": "def",
+      "line": 581,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.hasDoubleZeroAt_iff_testBit",
+      "kind": "theorem",
+      "line": 585,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.zero_leading_zero_edge",
+      "kind": "theorem",
+      "line": 594,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.one_leading_zero_edge",
+      "kind": "theorem",
+      "line": 602,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.powers_and_alternating_edge_values",
+      "kind": "theorem",
+      "line": 612,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslands_le_two_zeroBits_refuted",
+      "kind": "theorem",
+      "line": 620,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.internal_double_zero_without_strict_excess",
+      "kind": "theorem",
+      "line": 626,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.internal_double_zero_does_not_imply_zero_dominance",
+      "kind": "theorem",
+      "line": 633,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regularized_31_61_witness",
+      "kind": "theorem",
+      "line": 639,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.unguarded_regularized_even_recurrence_refuted",
+      "kind": "theorem",
+      "line": 646,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regularized_w_sub_one_equality_refuted",
+      "kind": "theorem",
+      "line": 654,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.one_step_regularized_global_drift_refuted",
+      "kind": "theorem",
+      "line": 663,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_zero",
+      "kind": "theorem",
+      "line": 681,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_one",
+      "kind": "theorem",
+      "line": 682,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Nat.popCount_le_size",
+      "kind": "theorem",
+      "line": 686,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.blockStart",
+      "kind": "def",
+      "line": 696,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.blockEndpoint",
+      "kind": "def",
+      "line": 699,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.smallBlockGrowthWitness",
+      "kind": "def",
+      "line": 703,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.sizeChange",
+      "kind": "def",
+      "line": 723,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.popCountChange",
+      "kind": "def",
+      "line": 724,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.zeroBitsChange",
+      "kind": "def",
+      "line": 725,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslandsChange",
+      "kind": "def",
+      "line": 726,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.barrierPotentialChange",
+      "kind": "def",
+      "line": 729,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotentialChange",
+      "kind": "def",
+      "line": 733,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.blockPotentialChange",
+      "kind": "def",
+      "line": 737,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.blockRegPotentialChange",
+      "kind": "def",
+      "line": 741,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.zeroBits_add_popCount",
+      "kind": "theorem",
+      "line": 744,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.barrierPotentialChange_eq",
+      "kind": "theorem",
+      "line": 749,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotentialChange_eq",
+      "kind": "theorem",
+      "line": 757,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.sizeChange_eq_zeroBitsChange_add_popCountChange",
+      "kind": "theorem",
+      "line": 766,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.barrierPotentialChange_zero_pop",
+      "kind": "theorem",
+      "line": 777,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotentialChange_zero_pop",
+      "kind": "theorem",
+      "line": 784,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.barrierPotentialChange_of_islands_plus_two",
+      "kind": "theorem",
+      "line": 793,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotentialChange_of_islands_plus_two",
+      "kind": "theorem",
+      "line": 799,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.barrierPotential_growth_iff_of_islands_plus_two",
+      "kind": "theorem",
+      "line": 806,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regPotential_growth_iff_of_islands_plus_two",
+      "kind": "theorem",
+      "line": 813,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.RequestedOneStepIslandZeroCompensation",
+      "kind": "def",
+      "line": 821,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.RequestedBlockIslandZeroCompensation",
+      "kind": "def",
+      "line": 826,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.RequestedGrowthWitnessIslandZeroCompensation",
+      "kind": "def",
+      "line": 832,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.counterexample_35_53",
+      "kind": "theorem",
+      "line": 839,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.OneStepPlusTwoCompensationFailure",
+      "kind": "def",
+      "line": 851,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.oneStep_counterexample_family",
+      "kind": "theorem",
+      "line": 856,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.requestedOneStepIslandZeroCompensation_refuted",
+      "kind": "theorem",
+      "line": 867,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.requestedBlockIslandZeroCompensation_refuted",
+      "kind": "theorem",
+      "line": 874,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.smallBlockGrowthWitness_orbit",
+      "kind": "theorem",
+      "line": 882,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.smallBlockGrowthWitness_growth",
+      "kind": "theorem",
+      "line": 890,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.growthWitness_plusTwo_cases",
+      "kind": "theorem",
+      "line": 896,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.growthWitness_plusTwo_zero_outcomes",
+      "kind": "theorem",
+      "line": 905,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.requestedGrowthWitnessIslandZeroCompensation_refuted",
+      "kind": "theorem",
+      "line": 912,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.named_growth_case_actual",
+      "kind": "theorem",
+      "line": 921,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.named_growth_case_alleged_values_refuted",
+      "kind": "theorem",
+      "line": 935,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.blockPotentialChange_decomposition",
+      "kind": "theorem",
+      "line": 943,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.blockPotentialChange_zero_pop_decomposition",
+      "kind": "theorem",
+      "line": 951,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.blockRegPotentialChange_zero_pop_decomposition",
+      "kind": "theorem",
+      "line": 959,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitsBeforeDoubleZero",
+      "kind": "def",
+      "line": 985,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.internalDoubleZeroPrefix",
+      "kind": "def",
+      "line": 993,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.internalDoubleZeroPrefixLength",
+      "kind": "def",
+      "line": 997,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.bitsValueMSB",
+      "kind": "def",
+      "line": 1001,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.internalDoubleZeroPrefixValue",
+      "kind": "def",
+      "line": 1005,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.prefixShortens",
+      "kind": "def",
+      "line": 1010,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.decidablePrefixShortens",
+      "kind": "instance",
+      "line": 1015,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regularizedBlockChange",
+      "kind": "def",
+      "line": 1020,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.RequestedRegularizedDescentOrPrefixShortening",
+      "kind": "def",
+      "line": 1025,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.smallBlockGrowthRegValues",
+      "kind": "def",
+      "line": 1034,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.smallBlockGrowthPrefixLengths",
+      "kind": "def",
+      "line": 1054,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.smallBlockGrowthDisjunctionFailures",
+      "kind": "def",
+      "line": 1074,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.RequestedGrowthWitnessDescentOrPrefixShortening",
+      "kind": "def",
+      "line": 1078,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.prefix_edge_examples",
+      "kind": "theorem",
+      "line": 1088,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.smallBlockGrowth_regularized_values",
+      "kind": "theorem",
+      "line": 1099,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.smallBlockGrowth_prefix_lengths",
+      "kind": "theorem",
+      "line": 1108,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.smallBlockGrowth_descent_or_prefixShortening_iff",
+      "kind": "theorem",
+      "line": 1119,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.growthWitness_2_2_counterexample",
+      "kind": "theorem",
+      "line": 1131,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.requestedGrowthWitnessDescentOrPrefixShortening_refuted",
+      "kind": "theorem",
+      "line": 1142,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regularized_growth_and_prefix_lengthening_79_202",
+      "kind": "theorem",
+      "line": 1154,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.requestedRegularizedDescentOrPrefixShortening_refuted",
+      "kind": "theorem",
+      "line": 1164,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.named_growth_case_canonical_values",
+      "kind": "theorem",
+      "line": 1175,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.named_growth_case_claimed_values_refuted",
+      "kind": "theorem",
+      "line": 1191,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.RegDropWithin",
+      "kind": "def",
+      "line": 1210,
+      "protected": false,
+      "attributes": [
+        "reducible"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.RegWorks",
+      "kind": "def",
+      "line": 1215,
+      "protected": false,
+      "attributes": [
+        "reducible"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.regDropWithin_mono",
+      "kind": "theorem",
+      "line": 1219,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_n27_no_drop_within_c12",
+      "kind": "theorem",
+      "line": 1227,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_n27_first_drop",
+      "kind": "theorem",
+      "line": 1231,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_n31_no_drop_within_c12",
+      "kind": "theorem",
+      "line": 1239,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_n31_first_drop",
+      "kind": "theorem",
+      "line": 1243,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.finite_reg_c12_refuted",
+      "kind": "theorem",
+      "line": 1251,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.global_reg_c12_refuted",
+      "kind": "theorem",
+      "line": 1256,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_000",
+      "kind": "theorem",
+      "line": 1262,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_001",
+      "kind": "theorem",
+      "line": 1523,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_002",
+      "kind": "theorem",
+      "line": 1787,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_003",
+      "kind": "theorem",
+      "line": 2051,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_004",
+      "kind": "theorem",
+      "line": 2315,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_005",
+      "kind": "theorem",
+      "line": 2579,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_006",
+      "kind": "theorem",
+      "line": 2843,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_007",
+      "kind": "theorem",
+      "line": 3107,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_008",
+      "kind": "theorem",
+      "line": 3371,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_009",
+      "kind": "theorem",
+      "line": 3635,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_010",
+      "kind": "theorem",
+      "line": 3899,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_011",
+      "kind": "theorem",
+      "line": 4163,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_012",
+      "kind": "theorem",
+      "line": 4427,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_013",
+      "kind": "theorem",
+      "line": 4691,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_014",
+      "kind": "theorem",
+      "line": 4955,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_015",
+      "kind": "theorem",
+      "line": 5219,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_016",
+      "kind": "theorem",
+      "line": 5483,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_017",
+      "kind": "theorem",
+      "line": 5747,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_018",
+      "kind": "theorem",
+      "line": 6011,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_019",
+      "kind": "theorem",
+      "line": 6275,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_020",
+      "kind": "theorem",
+      "line": 6539,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_021",
+      "kind": "theorem",
+      "line": 6803,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_022",
+      "kind": "theorem",
+      "line": 7067,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_023",
+      "kind": "theorem",
+      "line": 7331,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_024",
+      "kind": "theorem",
+      "line": 7595,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_025",
+      "kind": "theorem",
+      "line": 7859,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_026",
+      "kind": "theorem",
+      "line": 8123,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_027",
+      "kind": "theorem",
+      "line": 8387,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_028",
+      "kind": "theorem",
+      "line": 8651,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_029",
+      "kind": "theorem",
+      "line": 8915,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_030",
+      "kind": "theorem",
+      "line": 9179,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_031",
+      "kind": "theorem",
+      "line": 9443,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_032",
+      "kind": "theorem",
+      "line": 9707,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_033",
+      "kind": "theorem",
+      "line": 9971,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_034",
+      "kind": "theorem",
+      "line": 10235,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_035",
+      "kind": "theorem",
+      "line": 10499,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_036",
+      "kind": "theorem",
+      "line": 10763,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_037",
+      "kind": "theorem",
+      "line": 11027,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_038",
+      "kind": "theorem",
+      "line": 11291,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_039",
+      "kind": "theorem",
+      "line": 11555,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_040",
+      "kind": "theorem",
+      "line": 11819,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_041",
+      "kind": "theorem",
+      "line": 12083,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_042",
+      "kind": "theorem",
+      "line": 12347,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_043",
+      "kind": "theorem",
+      "line": 12611,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_044",
+      "kind": "theorem",
+      "line": 12875,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_045",
+      "kind": "theorem",
+      "line": 13139,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_046",
+      "kind": "theorem",
+      "line": 13403,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_047",
+      "kind": "theorem",
+      "line": 13667,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_048",
+      "kind": "theorem",
+      "line": 13931,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_049",
+      "kind": "theorem",
+      "line": 14195,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_050",
+      "kind": "theorem",
+      "line": 14459,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_051",
+      "kind": "theorem",
+      "line": 14723,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_052",
+      "kind": "theorem",
+      "line": 14987,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_053",
+      "kind": "theorem",
+      "line": 15251,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_054",
+      "kind": "theorem",
+      "line": 15515,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_055",
+      "kind": "theorem",
+      "line": 15779,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_056",
+      "kind": "theorem",
+      "line": 16043,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_057",
+      "kind": "theorem",
+      "line": 16307,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_058",
+      "kind": "theorem",
+      "line": 16571,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_059",
+      "kind": "theorem",
+      "line": 16835,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_060",
+      "kind": "theorem",
+      "line": 17099,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_061",
+      "kind": "theorem",
+      "line": 17363,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_062",
+      "kind": "theorem",
+      "line": 17627,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_063",
+      "kind": "theorem",
+      "line": 17891,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_064",
+      "kind": "theorem",
+      "line": 18155,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_065",
+      "kind": "theorem",
+      "line": 18419,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_066",
+      "kind": "theorem",
+      "line": 18683,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_067",
+      "kind": "theorem",
+      "line": 18947,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_068",
+      "kind": "theorem",
+      "line": 19211,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_069",
+      "kind": "theorem",
+      "line": 19475,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_070",
+      "kind": "theorem",
+      "line": 19739,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_071",
+      "kind": "theorem",
+      "line": 20003,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_072",
+      "kind": "theorem",
+      "line": 20267,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_073",
+      "kind": "theorem",
+      "line": 20531,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_074",
+      "kind": "theorem",
+      "line": 20795,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_075",
+      "kind": "theorem",
+      "line": 21059,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_076",
+      "kind": "theorem",
+      "line": 21323,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_077",
+      "kind": "theorem",
+      "line": 21587,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_078",
+      "kind": "theorem",
+      "line": 21851,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_079",
+      "kind": "theorem",
+      "line": 22115,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_080",
+      "kind": "theorem",
+      "line": 22379,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_081",
+      "kind": "theorem",
+      "line": 22643,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_082",
+      "kind": "theorem",
+      "line": 22907,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_083",
+      "kind": "theorem",
+      "line": 23171,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_084",
+      "kind": "theorem",
+      "line": 23435,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_085",
+      "kind": "theorem",
+      "line": 23699,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_086",
+      "kind": "theorem",
+      "line": 23963,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_087",
+      "kind": "theorem",
+      "line": 24227,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_088",
+      "kind": "theorem",
+      "line": 24491,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_089",
+      "kind": "theorem",
+      "line": 24755,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_090",
+      "kind": "theorem",
+      "line": 25019,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_091",
+      "kind": "theorem",
+      "line": 25283,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_092",
+      "kind": "theorem",
+      "line": 25547,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_093",
+      "kind": "theorem",
+      "line": 25811,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_094",
+      "kind": "theorem",
+      "line": 26075,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_095",
+      "kind": "theorem",
+      "line": 26339,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_096",
+      "kind": "theorem",
+      "line": 26603,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_097",
+      "kind": "theorem",
+      "line": 26867,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_098",
+      "kind": "theorem",
+      "line": 27131,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_099",
+      "kind": "theorem",
+      "line": 27395,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_100",
+      "kind": "theorem",
+      "line": 27659,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_101",
+      "kind": "theorem",
+      "line": 27923,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_102",
+      "kind": "theorem",
+      "line": 28187,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_103",
+      "kind": "theorem",
+      "line": 28451,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_104",
+      "kind": "theorem",
+      "line": 28715,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_105",
+      "kind": "theorem",
+      "line": 28979,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_106",
+      "kind": "theorem",
+      "line": 29243,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_107",
+      "kind": "theorem",
+      "line": 29507,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_108",
+      "kind": "theorem",
+      "line": 29771,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_109",
+      "kind": "theorem",
+      "line": 30035,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_110",
+      "kind": "theorem",
+      "line": 30299,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_111",
+      "kind": "theorem",
+      "line": 30563,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_112",
+      "kind": "theorem",
+      "line": 30827,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_113",
+      "kind": "theorem",
+      "line": 31091,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_114",
+      "kind": "theorem",
+      "line": 31355,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_115",
+      "kind": "theorem",
+      "line": 31619,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_116",
+      "kind": "theorem",
+      "line": 31883,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_117",
+      "kind": "theorem",
+      "line": 32147,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_118",
+      "kind": "theorem",
+      "line": 32411,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_119",
+      "kind": "theorem",
+      "line": 32675,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_120",
+      "kind": "theorem",
+      "line": 32939,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_121",
+      "kind": "theorem",
+      "line": 33203,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_122",
+      "kind": "theorem",
+      "line": 33467,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_123",
+      "kind": "theorem",
+      "line": 33731,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_124",
+      "kind": "theorem",
+      "line": 33995,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_125",
+      "kind": "theorem",
+      "line": 34259,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_126",
+      "kind": "theorem",
+      "line": 34523,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_127",
+      "kind": "theorem",
+      "line": 34787,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_128",
+      "kind": "theorem",
+      "line": 35051,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_129",
+      "kind": "theorem",
+      "line": 35315,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_130",
+      "kind": "theorem",
+      "line": 35579,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_131",
+      "kind": "theorem",
+      "line": 35843,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_132",
+      "kind": "theorem",
+      "line": 36107,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_133",
+      "kind": "theorem",
+      "line": 36371,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_134",
+      "kind": "theorem",
+      "line": 36635,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_135",
+      "kind": "theorem",
+      "line": 36899,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_136",
+      "kind": "theorem",
+      "line": 37163,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_137",
+      "kind": "theorem",
+      "line": 37427,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_138",
+      "kind": "theorem",
+      "line": 37691,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_139",
+      "kind": "theorem",
+      "line": 37955,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_140",
+      "kind": "theorem",
+      "line": 38219,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_141",
+      "kind": "theorem",
+      "line": 38483,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_142",
+      "kind": "theorem",
+      "line": 38747,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_143",
+      "kind": "theorem",
+      "line": 39011,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_144",
+      "kind": "theorem",
+      "line": 39275,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_145",
+      "kind": "theorem",
+      "line": 39539,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_146",
+      "kind": "theorem",
+      "line": 39803,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_147",
+      "kind": "theorem",
+      "line": 40067,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_148",
+      "kind": "theorem",
+      "line": 40331,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_149",
+      "kind": "theorem",
+      "line": 40595,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_150",
+      "kind": "theorem",
+      "line": 40859,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_151",
+      "kind": "theorem",
+      "line": 41123,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_152",
+      "kind": "theorem",
+      "line": 41387,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_153",
+      "kind": "theorem",
+      "line": 41651,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_154",
+      "kind": "theorem",
+      "line": 41915,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_155",
+      "kind": "theorem",
+      "line": 42179,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_156",
+      "kind": "theorem",
+      "line": 42443,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_157",
+      "kind": "theorem",
+      "line": 42707,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_158",
+      "kind": "theorem",
+      "line": 42971,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_159",
+      "kind": "theorem",
+      "line": 43235,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_160",
+      "kind": "theorem",
+      "line": 43499,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_161",
+      "kind": "theorem",
+      "line": 43763,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_162",
+      "kind": "theorem",
+      "line": 44027,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_163",
+      "kind": "theorem",
+      "line": 44291,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_164",
+      "kind": "theorem",
+      "line": 44555,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_165",
+      "kind": "theorem",
+      "line": 44819,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_166",
+      "kind": "theorem",
+      "line": 45083,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_167",
+      "kind": "theorem",
+      "line": 45347,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_168",
+      "kind": "theorem",
+      "line": 45611,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_169",
+      "kind": "theorem",
+      "line": 45875,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_170",
+      "kind": "theorem",
+      "line": 46139,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_171",
+      "kind": "theorem",
+      "line": 46403,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_172",
+      "kind": "theorem",
+      "line": 46667,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_173",
+      "kind": "theorem",
+      "line": 46931,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_174",
+      "kind": "theorem",
+      "line": 47195,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_175",
+      "kind": "theorem",
+      "line": 47459,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_176",
+      "kind": "theorem",
+      "line": 47723,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_177",
+      "kind": "theorem",
+      "line": 47987,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_178",
+      "kind": "theorem",
+      "line": 48251,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_179",
+      "kind": "theorem",
+      "line": 48515,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_180",
+      "kind": "theorem",
+      "line": 48779,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_181",
+      "kind": "theorem",
+      "line": 49043,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_182",
+      "kind": "theorem",
+      "line": 49307,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_183",
+      "kind": "theorem",
+      "line": 49571,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_184",
+      "kind": "theorem",
+      "line": 49835,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_185",
+      "kind": "theorem",
+      "line": 50099,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_186",
+      "kind": "theorem",
+      "line": 50363,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_187",
+      "kind": "theorem",
+      "line": 50627,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_188",
+      "kind": "theorem",
+      "line": 50891,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_189",
+      "kind": "theorem",
+      "line": 51155,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_190",
+      "kind": "theorem",
+      "line": 51419,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_191",
+      "kind": "theorem",
+      "line": 51683,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_192",
+      "kind": "theorem",
+      "line": 51947,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_193",
+      "kind": "theorem",
+      "line": 52211,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_194",
+      "kind": "theorem",
+      "line": 52475,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_195",
+      "kind": "theorem",
+      "line": 52739,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_196",
+      "kind": "theorem",
+      "line": 53003,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_197",
+      "kind": "theorem",
+      "line": 53267,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_198",
+      "kind": "theorem",
+      "line": 53531,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_199",
+      "kind": "theorem",
+      "line": 53795,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_200",
+      "kind": "theorem",
+      "line": 54059,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_201",
+      "kind": "theorem",
+      "line": 54323,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_202",
+      "kind": "theorem",
+      "line": 54587,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_203",
+      "kind": "theorem",
+      "line": 54851,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_204",
+      "kind": "theorem",
+      "line": 55115,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_205",
+      "kind": "theorem",
+      "line": 55379,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_206",
+      "kind": "theorem",
+      "line": 55643,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_207",
+      "kind": "theorem",
+      "line": 55907,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_208",
+      "kind": "theorem",
+      "line": 56171,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_209",
+      "kind": "theorem",
+      "line": 56435,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_210",
+      "kind": "theorem",
+      "line": 56699,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_211",
+      "kind": "theorem",
+      "line": 56963,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_212",
+      "kind": "theorem",
+      "line": 57227,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_213",
+      "kind": "theorem",
+      "line": 57491,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_214",
+      "kind": "theorem",
+      "line": 57755,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_215",
+      "kind": "theorem",
+      "line": 58019,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_216",
+      "kind": "theorem",
+      "line": 58283,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_217",
+      "kind": "theorem",
+      "line": 58547,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_218",
+      "kind": "theorem",
+      "line": 58811,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_219",
+      "kind": "theorem",
+      "line": 59075,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_220",
+      "kind": "theorem",
+      "line": 59339,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_221",
+      "kind": "theorem",
+      "line": 59603,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_222",
+      "kind": "theorem",
+      "line": 59867,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_223",
+      "kind": "theorem",
+      "line": 60131,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_224",
+      "kind": "theorem",
+      "line": 60395,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_225",
+      "kind": "theorem",
+      "line": 60659,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_226",
+      "kind": "theorem",
+      "line": 60923,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_227",
+      "kind": "theorem",
+      "line": 61187,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_228",
+      "kind": "theorem",
+      "line": 61451,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_229",
+      "kind": "theorem",
+      "line": 61715,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_230",
+      "kind": "theorem",
+      "line": 61979,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_231",
+      "kind": "theorem",
+      "line": 62243,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_232",
+      "kind": "theorem",
+      "line": 62507,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_233",
+      "kind": "theorem",
+      "line": 62771,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_234",
+      "kind": "theorem",
+      "line": 63035,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_235",
+      "kind": "theorem",
+      "line": 63299,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_236",
+      "kind": "theorem",
+      "line": 63563,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_237",
+      "kind": "theorem",
+      "line": 63827,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_238",
+      "kind": "theorem",
+      "line": 64091,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_239",
+      "kind": "theorem",
+      "line": 64355,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_240",
+      "kind": "theorem",
+      "line": 64619,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_241",
+      "kind": "theorem",
+      "line": 64883,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_242",
+      "kind": "theorem",
+      "line": 65147,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_243",
+      "kind": "theorem",
+      "line": 65411,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_244",
+      "kind": "theorem",
+      "line": 65675,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_245",
+      "kind": "theorem",
+      "line": 65939,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_246",
+      "kind": "theorem",
+      "line": 66203,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_247",
+      "kind": "theorem",
+      "line": 66467,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_248",
+      "kind": "theorem",
+      "line": 66731,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_249",
+      "kind": "theorem",
+      "line": 66995,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_250",
+      "kind": "theorem",
+      "line": 67259,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_251",
+      "kind": "theorem",
+      "line": 67523,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_252",
+      "kind": "theorem",
+      "line": 67787,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_253",
+      "kind": "theorem",
+      "line": 68051,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_254",
+      "kind": "theorem",
+      "line": 68315,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.reg_audit_chunk_255",
+      "kind": "theorem",
+      "line": 68579,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.finite_reg_c13",
+      "kind": "theorem",
+      "line": 68843,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.finite_reg_c13_sharp",
+      "kind": "theorem",
+      "line": 69109,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.finite_reg_c13_lower",
+      "kind": "theorem",
+      "line": 69112,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzIslandCompensation.finite_reg_c13_isLeast",
+      "kind": "theorem",
+      "line": 69118,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    }
+  ],
+  "private_count": 0,
+  "standalone_attributes": [],
+  "apostrophe_declarations": [],
+  "attributed_declarations": [
+    {
+      "name": "CollatzIslandCompensation.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzIslandCompensation.standardOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedStep_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzIslandCompensation.acceleratedStep_two",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzIslandCompensation.popCount_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzIslandCompensation.popCount_bit",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzIslandCompensation.bitIslands_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzIslandCompensation.popCount_two_mul",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzIslandCompensation.size_two_mul",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Nat.popCount_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzIslandCompensation.zeroBits_add_popCount",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzIslandCompensation.RegDropWithin",
+      "attributes": [
+        "reducible"
+      ]
+    },
+    {
+      "name": "CollatzIslandCompensation.RegWorks",
+      "attributes": [
+        "reducible"
+      ]
+    }
+  ]
+}

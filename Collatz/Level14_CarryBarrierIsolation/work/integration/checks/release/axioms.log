@@ -1,0 +1,362 @@
+'Nat.popCount' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.carry' depends on axioms: [propext]
+'CollatzCarryBarrier.positional_cut' depends on axioms: [propext]
+'CollatzCarryBarrier.carry_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.carry_eq_zero_or_one_or_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.three_mul_add_one_positional_cut' depends on axioms: [propext]
+'CollatzCarryBarrier.three_mul_add_one_positional_cut_direct' depends on axioms: [propext]
+'CollatzCarryBarrier.three_mul_add_one_div_two_pow' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.three_mul_add_one_mod_two_pow' depends on axioms: [propext]
+'CollatzCarryBarrier.carry_mem_zero_one_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.odd_carry_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.odd_positional_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.carry_eq_two_of_odd_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.affine_carry_le_two' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.affine_low_block_lt' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.affine_positional_cut' depends on axioms: [propext]
+'CollatzCarryBarrier.affine_high_div_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.double_zero_blocks_carry_cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.double_zero_blocks_carry_cascade_shifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCarryBarrier.double_zero_high_testBit_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.bitIslands' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.barrierPotential' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.GoodAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.decidableGoodAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.checkChunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.ChunkValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.checkChunk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.ChunkValid.in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.totalLength' does not depend on any axioms
+'CollatzCarryBarrier.ChunksValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.ChunksValid.in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk000' does not depend on any axioms
+'CollatzCarryBarrier.chunk000_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk001' does not depend on any axioms
+'CollatzCarryBarrier.chunk001_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk002' does not depend on any axioms
+'CollatzCarryBarrier.chunk002_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk003' does not depend on any axioms
+'CollatzCarryBarrier.chunk003_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk004' does not depend on any axioms
+'CollatzCarryBarrier.chunk004_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk005' does not depend on any axioms
+'CollatzCarryBarrier.chunk005_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk006' does not depend on any axioms
+'CollatzCarryBarrier.chunk006_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk007' does not depend on any axioms
+'CollatzCarryBarrier.chunk007_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk008' does not depend on any axioms
+'CollatzCarryBarrier.chunk008_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk009' does not depend on any axioms
+'CollatzCarryBarrier.chunk009_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk010' does not depend on any axioms
+'CollatzCarryBarrier.chunk010_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk011' does not depend on any axioms
+'CollatzCarryBarrier.chunk011_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk012' does not depend on any axioms
+'CollatzCarryBarrier.chunk012_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk013' does not depend on any axioms
+'CollatzCarryBarrier.chunk013_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk014' does not depend on any axioms
+'CollatzCarryBarrier.chunk014_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk015' does not depend on any axioms
+'CollatzCarryBarrier.chunk015_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk016' does not depend on any axioms
+'CollatzCarryBarrier.chunk016_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk017' does not depend on any axioms
+'CollatzCarryBarrier.chunk017_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk018' does not depend on any axioms
+'CollatzCarryBarrier.chunk018_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk019' does not depend on any axioms
+'CollatzCarryBarrier.chunk019_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk020' does not depend on any axioms
+'CollatzCarryBarrier.chunk020_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk021' does not depend on any axioms
+'CollatzCarryBarrier.chunk021_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk022' does not depend on any axioms
+'CollatzCarryBarrier.chunk022_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk023' does not depend on any axioms
+'CollatzCarryBarrier.chunk023_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk024' does not depend on any axioms
+'CollatzCarryBarrier.chunk024_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk025' does not depend on any axioms
+'CollatzCarryBarrier.chunk025_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk026' does not depend on any axioms
+'CollatzCarryBarrier.chunk026_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk027' does not depend on any axioms
+'CollatzCarryBarrier.chunk027_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk028' does not depend on any axioms
+'CollatzCarryBarrier.chunk028_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk029' does not depend on any axioms
+'CollatzCarryBarrier.chunk029_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk030' does not depend on any axioms
+'CollatzCarryBarrier.chunk030_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk031' does not depend on any axioms
+'CollatzCarryBarrier.chunk031_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk032' does not depend on any axioms
+'CollatzCarryBarrier.chunk032_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk033' does not depend on any axioms
+'CollatzCarryBarrier.chunk033_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk034' does not depend on any axioms
+'CollatzCarryBarrier.chunk034_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk035' does not depend on any axioms
+'CollatzCarryBarrier.chunk035_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk036' does not depend on any axioms
+'CollatzCarryBarrier.chunk036_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk037' does not depend on any axioms
+'CollatzCarryBarrier.chunk037_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk038' does not depend on any axioms
+'CollatzCarryBarrier.chunk038_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk039' does not depend on any axioms
+'CollatzCarryBarrier.chunk039_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk040' does not depend on any axioms
+'CollatzCarryBarrier.chunk040_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk041' does not depend on any axioms
+'CollatzCarryBarrier.chunk041_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk042' does not depend on any axioms
+'CollatzCarryBarrier.chunk042_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk043' does not depend on any axioms
+'CollatzCarryBarrier.chunk043_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk044' does not depend on any axioms
+'CollatzCarryBarrier.chunk044_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk045' does not depend on any axioms
+'CollatzCarryBarrier.chunk045_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk046' does not depend on any axioms
+'CollatzCarryBarrier.chunk046_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk047' does not depend on any axioms
+'CollatzCarryBarrier.chunk047_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk048' does not depend on any axioms
+'CollatzCarryBarrier.chunk048_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk049' does not depend on any axioms
+'CollatzCarryBarrier.chunk049_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk050' does not depend on any axioms
+'CollatzCarryBarrier.chunk050_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk051' does not depend on any axioms
+'CollatzCarryBarrier.chunk051_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk052' does not depend on any axioms
+'CollatzCarryBarrier.chunk052_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk053' does not depend on any axioms
+'CollatzCarryBarrier.chunk053_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk054' does not depend on any axioms
+'CollatzCarryBarrier.chunk054_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk055' does not depend on any axioms
+'CollatzCarryBarrier.chunk055_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk056' does not depend on any axioms
+'CollatzCarryBarrier.chunk056_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk057' does not depend on any axioms
+'CollatzCarryBarrier.chunk057_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk058' does not depend on any axioms
+'CollatzCarryBarrier.chunk058_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk059' does not depend on any axioms
+'CollatzCarryBarrier.chunk059_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk060' does not depend on any axioms
+'CollatzCarryBarrier.chunk060_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk061' does not depend on any axioms
+'CollatzCarryBarrier.chunk061_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk062' does not depend on any axioms
+'CollatzCarryBarrier.chunk062_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk063' does not depend on any axioms
+'CollatzCarryBarrier.chunk063_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk064' does not depend on any axioms
+'CollatzCarryBarrier.chunk064_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk065' does not depend on any axioms
+'CollatzCarryBarrier.chunk065_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk066' does not depend on any axioms
+'CollatzCarryBarrier.chunk066_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk067' does not depend on any axioms
+'CollatzCarryBarrier.chunk067_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk068' does not depend on any axioms
+'CollatzCarryBarrier.chunk068_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk069' does not depend on any axioms
+'CollatzCarryBarrier.chunk069_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk070' does not depend on any axioms
+'CollatzCarryBarrier.chunk070_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk071' does not depend on any axioms
+'CollatzCarryBarrier.chunk071_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk072' does not depend on any axioms
+'CollatzCarryBarrier.chunk072_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk073' does not depend on any axioms
+'CollatzCarryBarrier.chunk073_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk074' does not depend on any axioms
+'CollatzCarryBarrier.chunk074_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk075' does not depend on any axioms
+'CollatzCarryBarrier.chunk075_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk076' does not depend on any axioms
+'CollatzCarryBarrier.chunk076_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk077' does not depend on any axioms
+'CollatzCarryBarrier.chunk077_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk078' does not depend on any axioms
+'CollatzCarryBarrier.chunk078_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk079' does not depend on any axioms
+'CollatzCarryBarrier.chunk079_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk080' does not depend on any axioms
+'CollatzCarryBarrier.chunk080_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk081' does not depend on any axioms
+'CollatzCarryBarrier.chunk081_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk082' does not depend on any axioms
+'CollatzCarryBarrier.chunk082_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk083' does not depend on any axioms
+'CollatzCarryBarrier.chunk083_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk084' does not depend on any axioms
+'CollatzCarryBarrier.chunk084_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk085' does not depend on any axioms
+'CollatzCarryBarrier.chunk085_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk086' does not depend on any axioms
+'CollatzCarryBarrier.chunk086_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk087' does not depend on any axioms
+'CollatzCarryBarrier.chunk087_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk088' does not depend on any axioms
+'CollatzCarryBarrier.chunk088_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk089' does not depend on any axioms
+'CollatzCarryBarrier.chunk089_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk090' does not depend on any axioms
+'CollatzCarryBarrier.chunk090_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk091' does not depend on any axioms
+'CollatzCarryBarrier.chunk091_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk092' does not depend on any axioms
+'CollatzCarryBarrier.chunk092_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk093' does not depend on any axioms
+'CollatzCarryBarrier.chunk093_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk094' does not depend on any axioms
+'CollatzCarryBarrier.chunk094_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk095' does not depend on any axioms
+'CollatzCarryBarrier.chunk095_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk096' does not depend on any axioms
+'CollatzCarryBarrier.chunk096_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk097' does not depend on any axioms
+'CollatzCarryBarrier.chunk097_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk098' does not depend on any axioms
+'CollatzCarryBarrier.chunk098_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk099' does not depend on any axioms
+'CollatzCarryBarrier.chunk099_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk100' does not depend on any axioms
+'CollatzCarryBarrier.chunk100_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk101' does not depend on any axioms
+'CollatzCarryBarrier.chunk101_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk102' does not depend on any axioms
+'CollatzCarryBarrier.chunk102_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk103' does not depend on any axioms
+'CollatzCarryBarrier.chunk103_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk104' does not depend on any axioms
+'CollatzCarryBarrier.chunk104_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk105' does not depend on any axioms
+'CollatzCarryBarrier.chunk105_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk106' does not depend on any axioms
+'CollatzCarryBarrier.chunk106_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk107' does not depend on any axioms
+'CollatzCarryBarrier.chunk107_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk108' does not depend on any axioms
+'CollatzCarryBarrier.chunk108_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk109' does not depend on any axioms
+'CollatzCarryBarrier.chunk109_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk110' does not depend on any axioms
+'CollatzCarryBarrier.chunk110_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk111' does not depend on any axioms
+'CollatzCarryBarrier.chunk111_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk112' does not depend on any axioms
+'CollatzCarryBarrier.chunk112_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk113' does not depend on any axioms
+'CollatzCarryBarrier.chunk113_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk114' does not depend on any axioms
+'CollatzCarryBarrier.chunk114_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk115' does not depend on any axioms
+'CollatzCarryBarrier.chunk115_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk116' does not depend on any axioms
+'CollatzCarryBarrier.chunk116_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk117' does not depend on any axioms
+'CollatzCarryBarrier.chunk117_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk118' does not depend on any axioms
+'CollatzCarryBarrier.chunk118_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk119' does not depend on any axioms
+'CollatzCarryBarrier.chunk119_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk120' does not depend on any axioms
+'CollatzCarryBarrier.chunk120_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk121' does not depend on any axioms
+'CollatzCarryBarrier.chunk121_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk122' does not depend on any axioms
+'CollatzCarryBarrier.chunk122_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk123' does not depend on any axioms
+'CollatzCarryBarrier.chunk123_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk124' does not depend on any axioms
+'CollatzCarryBarrier.chunk124_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk125' does not depend on any axioms
+'CollatzCarryBarrier.chunk125_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.chunk126' does not depend on any axioms
+'CollatzCarryBarrier.chunk126_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.allChunks' does not depend on any axioms
+'CollatzCarryBarrier.all_chunks_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.totalLength_allChunks' does not depend on any axioms
+'CollatzCarryBarrier.finite_barrier_contraction_below_16384' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.test_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.test_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.test_850' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.warning_19_k8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.warning_35_k3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.warning_850_k3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.transitionCount' does not depend on any axioms
+'CollatzCarryBarrier.oneRunsFrom' does not depend on any axioms
+'CollatzCarryBarrier.maximalOneRuns' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.popCount_zero' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.popCount_bit' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.xor_shiftRight_one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.bitIslands_zero' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.bitIslands_eq_transitionCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.oneRunsFrom_false' depends on axioms: [propext]
+'CollatzCarryBarrier.transitionCount_eq_two_sided_runs' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.transitionCount_add_low_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.bitIslands_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.bitIslands_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.bitIslands_add_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.weighted_island_potential_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.testBit_xor_shiftRight_one' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.bitIslands_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.popCount_two_mul' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.popCount_two_mul_add_one' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.bitIslands_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.bitIslands_two_mul_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.maximalOneRuns_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.maximalOneRuns_two_mul_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.maximalOneRuns_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.bitIslands_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.maximalOneRuns_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.bitIslands_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.oneRunsFrom_le_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.maximalOneRuns_le_popCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.bitIslands_le_two_popCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.transitionCount_le_length' depends on axioms: [propext, Quot.sound]
+'CollatzCarryBarrier.bitIslands_le_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.AcceleratedConverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.StandardConverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.StandardReaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.AcceleratedCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.StandardCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.UniformNegativeDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.acceleratedOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.acceleratedOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.acceleratedStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.acceleratedOrbit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardReaches_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardReaches_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardReaches_acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardReaches_acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrier.standardConverges_of_acceleratedConverges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCarryBarrier.acceleratedCollatzConjecture_of_uniformNegativeDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCarryBarrier.collatzConjectures_of_uniformNegativeDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCarryBarrier.collatzConjectures_of_barrierPotentialDrift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

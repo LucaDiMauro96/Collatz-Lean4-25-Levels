@@ -1,0 +1,96 @@
+CollatzEliminateOscillating.acceleratedStep (n : ℕ) : ℕ
+CollatzEliminateOscillating.acceleratedOrbit (n k : ℕ) : ℕ
+CollatzEliminateOscillating.cycleOdds (n : ℕ) : ℕ → ℕ
+CollatzEliminateOscillating.cycleCorrection (n : ℕ) : ℕ → ℕ
+CollatzEliminateOscillating.parityWord (n k : ℕ) : List Bool
+CollatzEliminateOscillating.wordCorrection (w : List Bool) : ℕ
+CollatzEliminateOscillating.gaussCanonicalResidue (w : List Bool) : ℕ
+CollatzEliminateOscillating.IsRebelWord (w : List Bool) : Prop
+CollatzEliminateOscillating.ReachesOne (n : ℕ) : Prop
+CollatzEliminateOscillating.NeverReachesOne (n : ℕ) : Prop
+CollatzEliminateOscillating.IsMinimalCounterexample (n : ℕ) : Prop
+CollatzEliminateOscillating.DefinitiveRebelBranch (n : ℕ) : Prop
+CollatzEliminateOscillating.CompensatedOscillatingBranch (n : ℕ) : Prop
+CollatzEliminateOscillating.FiniteSupportNonTrapping : Prop
+CollatzEliminateOscillating.OscillatingNonCompensation : Prop
+CollatzEliminateOscillating.NoCompensatedDropWindow : Prop
+CollatzEliminateOscillating.weightedOddTerm (n k j : ℕ) : ℕ
+CollatzEliminateOscillating.weightedOddSum (n k : ℕ) : ℕ
+CollatzEliminateOscillating.cycleCorrection_eq_weighted_odd_sum (n k : ℕ) :
+  CollatzEliminateOscillating.cycleCorrection n k = CollatzEliminateOscillating.weightedOddSum n k
+CollatzEliminateOscillating.cycleCorrection_le_geometric_window (n k : ℕ) :
+  CollatzEliminateOscillating.cycleCorrection n k * 2 ^ CollatzEliminateOscillating.cycleOdds n k ≤
+    (3 ^ CollatzEliminateOscillating.cycleOdds n k - 2 ^ CollatzEliminateOscillating.cycleOdds n k) * 2 ^ k
+CollatzEliminateOscillating.cycleCorrection_le_truncated_geometric (n k : ℕ) :
+  CollatzEliminateOscillating.cycleCorrection n k ≤
+    (3 ^ CollatzEliminateOscillating.cycleOdds n k - 2 ^ CollatzEliminateOscillating.cycleOdds n k) *
+      2 ^ (k - CollatzEliminateOscillating.cycleOdds n k)
+CollatzEliminateOscillating.cycleCorrection_odd_last_step {n k : ℕ} (hk : 1 ≤ k)
+  (hodd : Odd (CollatzEliminateOscillating.acceleratedOrbit n (k - 1))) :
+  2 ^ (k - 1) ≤ CollatzEliminateOscillating.cycleCorrection n k
+CollatzEliminateOscillating.cycleCorrection_freeze_on_even_tail (n k m : ℕ)
+  (htail : ∀ j < m, Even (CollatzEliminateOscillating.acceleratedOrbit n (k + j))) :
+  CollatzEliminateOscillating.cycleCorrection n (k + m) = CollatzEliminateOscillating.cycleCorrection n k
+CollatzEliminateOscillating.affine_identity_even_tail (n k m : ℕ)
+  (htail : ∀ j < m, Even (CollatzEliminateOscillating.acceleratedOrbit n (k + j))) :
+  2 ^ (k + m) * CollatzEliminateOscillating.acceleratedOrbit n (k + m) =
+    3 ^ CollatzEliminateOscillating.cycleOdds n k * n + CollatzEliminateOscillating.cycleCorrection n k
+CollatzEliminateOscillating.minimalCounterexample_no_even_tail_drop_window {n k m : ℕ}
+  (hmin : CollatzEliminateOscillating.IsMinimalCounterexample n)
+  (htail : ∀ j < m, Even (CollatzEliminateOscillating.acceleratedOrbit n (k + j))) :
+  ¬3 ^ CollatzEliminateOscillating.cycleOdds n k * n + CollatzEliminateOscillating.cycleCorrection n k < 2 ^ (k + m) * n
+CollatzEliminateOscillating.noCompensatedDropWindow_implies_oscillatingNonCompensation
+  (hwindow : CollatzEliminateOscillating.NoCompensatedDropWindow) :
+  CollatzEliminateOscillating.OscillatingNonCompensation
+CollatzEliminateOscillating.oscillatingNonCompensation_of_noCompensatedDropWindow
+  (hwindow : CollatzEliminateOscillating.NoCompensatedDropWindow) :
+  CollatzEliminateOscillating.OscillatingNonCompensation
+CollatzEliminateOscillating.collatz_of_single_nonTrapping_and_noCompWindow
+  (hnontrapping : CollatzEliminateOscillating.FiniteSupportNonTrapping)
+  (hwindow : CollatzEliminateOscillating.NoCompensatedDropWindow) (n : ℕ) :
+  1 ≤ n → CollatzEliminateOscillating.ReachesOne n
+CollatzEliminateOscillating.exists_hit_time_le_150_of_pos_of_le_4096 {n : ℕ} (hn : 1 ≤ n) (hmax : n ≤ 4096) :
+  ∃ k ≤ 150, CollatzEliminateOscillating.acceleratedOrbit n k = 1
+CollatzEliminateOscillating.exists_nonCompensatedDropWindow_of_three_le_le_4096 {n : ℕ} (hn3 : 3 ≤ n)
+  (hnmax : n ≤ 4096) :
+  ∃ k,
+    1 ≤ k ∧
+      k ≤ 150 ∧
+        3 ^ CollatzEliminateOscillating.cycleOdds n k < 2 ^ k ∧
+          CollatzEliminateOscillating.cycleCorrection n k < (2 ^ k - 3 ^ CollatzEliminateOscillating.cycleOdds n k) * n
+CollatzEliminateOscillating.nonCompensationCritical (w : List Bool) : ℕ
+CollatzEliminateOscillating.wordCorrection_lt_gap_mul_iff_nonCompensationCritical_le (w : List Bool) (n : ℕ)
+  (hgap : 0 < 2 ^ w.length - 3 ^ List.count true w) :
+  CollatzEliminateOscillating.wordCorrection w < (2 ^ w.length - 3 ^ List.count true w) * n ↔
+    CollatzEliminateOscillating.nonCompensationCritical w ≤ n
+CollatzEliminateOscillating.wordCorrection_lt_gap_mul_iff_nonCompensationCritical_le_of_not_rebel (w : List Bool)
+  (n : ℕ) (hw : ¬CollatzEliminateOscillating.IsRebelWord w) :
+  CollatzEliminateOscillating.wordCorrection w < (2 ^ w.length - 3 ^ List.count true w) * n ↔
+    CollatzEliminateOscillating.nonCompensationCritical w ≤ n
+CollatzEliminateOscillating.boolWords : ℕ → List (List Bool)
+CollatzEliminateOscillating.mem_boolWords_iff (w : List Bool) (k : ℕ) :
+  w ∈ CollatzEliminateOscillating.boolWords k ↔ w.length = k
+CollatzEliminateOscillating.nonRebelCorrection (w : List Bool) : ℕ
+CollatzEliminateOscillating.nonRebelCritical (w : List Bool) : ℕ
+CollatzEliminateOscillating.wordMetrics (w : List Bool) : ℕ × ℕ
+CollatzEliminateOscillating.maxWordMetrics (k : ℕ) : ℕ × ℕ
+CollatzEliminateOscillating.maxWordMetrics_0 : CollatzEliminateOscillating.maxWordMetrics 0 = (0, 0)
+CollatzEliminateOscillating.maxWordMetrics_2 : CollatzEliminateOscillating.maxWordMetrics 2 = (2, 3)
+CollatzEliminateOscillating.maxWordMetrics_12 : CollatzEliminateOscillating.maxWordMetrics 12 = (65888, 35)
+CollatzEliminateOscillating.nonCompensationCritical_le_maxNonCompensationCritical {w : List Bool} {k : ℕ}
+  (hw : w ∈ CollatzEliminateOscillating.boolWords k) (hwrebel : ¬CollatzEliminateOscillating.IsRebelWord w) :
+  CollatzEliminateOscillating.nonCompensationCritical w ≤ CollatzEliminateOscillating.maxNonCompensationCritical k
+CollatzEliminateOscillating.three_sq_modEq_eight : 3 ^ 2 ≡ 1 [MOD 8]
+CollatzEliminateOscillating.three_pow_two_pow_sub_two_modEq (k : ℕ) (hk : 3 ≤ k) : 3 ^ 2 ^ (k - 2) ≡ 1 [MOD 2 ^ k]
+CollatzEliminateOscillating.three_pow_two_pow_sub_two_not_modEq_two : ¬3 ^ 2 ^ (2 - 2) ≡ 1 [MOD 2 ^ 2]
+CollatzEliminateOscillating.wordCorrection_snoc (w : List Bool) (b : Bool) :
+  CollatzEliminateOscillating.wordCorrection (w ++ [b]) =
+    if b = true then 3 * CollatzEliminateOscillating.wordCorrection w + 2 ^ w.length
+    else CollatzEliminateOscillating.wordCorrection w
+CollatzEliminateOscillating.odd_pow_modEq_two_pow_succ {a e k : ℕ} (ha : Odd a) (h : a ^ e ≡ 1 [MOD 2 ^ k]) :
+  a ^ (2 * e) ≡ 1 [MOD 2 ^ (k + 1)]
+CollatzEliminateOscillating.minimalCounterexample_4097_le {n : ℕ}
+  (hmin : CollatzEliminateOscillating.IsMinimalCounterexample n) : 4097 ≤ n
+CollatzEliminateOscillating.minimal_counterexample_dichotomy {n : ℕ}
+  (hmin : CollatzEliminateOscillating.IsMinimalCounterexample n) :
+  CollatzEliminateOscillating.DefinitiveRebelBranch n ∨ CollatzEliminateOscillating.CompensatedOscillatingBranch n

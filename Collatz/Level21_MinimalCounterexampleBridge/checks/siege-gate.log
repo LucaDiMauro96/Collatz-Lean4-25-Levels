@@ -1,0 +1,4 @@
+PROVED #8. The argument was checked by: lean, model.
+  lean: PASS: build diretta e Lake, 298/298 rapporti di assiomi standard, 36/36 controlli pubblici e audit dei quantificatori
+  compute: PASS: 8191 parole, 78 coppie, 30 zeri, liste complete dei residui e campioni aritmetici ri-calcolati; NonTrapping resta OPEN
+  model: PASS: audit avversario indipendente m8 sul sorgente installato e sulla clean proof; nessun gap, NonTrapping OPEN

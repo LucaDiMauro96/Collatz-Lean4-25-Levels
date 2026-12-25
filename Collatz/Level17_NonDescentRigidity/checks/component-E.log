@@ -1,0 +1,9 @@
+.ultramath/smy0fiec6/m5/EdgeArithmetic.lean:29:12: error: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+.ultramath/smy0fiec6/m5/EdgeArithmetic.lean:178:10: error: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.ultramath/smy0fiec6/m5/EdgeArithmetic.lean:197:10: error: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`

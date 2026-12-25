@@ -1,0 +1,9 @@
+'Nat.popCount_le_size' depends on axioms: [propext, Quot.sound]
+'CollatzBitPotential.popCount_acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zeroBits_acceleratedStep_add_one_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitPotential.size_orbit_add_k_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zeroBits_orbit_block_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zero_even_step_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitPotential.zero_block_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

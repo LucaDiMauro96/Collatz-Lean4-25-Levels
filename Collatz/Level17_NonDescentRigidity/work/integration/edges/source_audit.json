@@ -1,0 +1,104 @@
+{
+  "external_api_findings": [
+    {
+      "declarations": [
+        "ratio_le_iff_le_of_affine",
+        "ratio_lt_iff_lt_of_affine"
+      ],
+      "issue": "direct use of mul_{le,lt}_mul_iff_left\u2080 has p*n versus n*p factor order",
+      "mathematical_statement_valid": true,
+      "repair": "simpa [mul_comm] using the iff theorem, or use the matching right-factor lemma",
+      "source": "../m7/NonDescentCore.lean (at audit time)"
+    }
+  ],
+  "files": [
+    {
+      "banned_tokens_found": [],
+      "bytes": 9700,
+      "comment_string_stripped_token_scan": "pass",
+      "declaration_count": 22,
+      "declarations": [
+        "NonDescent",
+        "endpoint_of_nonDescent",
+        "affine_le_of_endpoint",
+        "affine_le_of_nonDescent",
+        "affine_lt_of_endpoint",
+        "affine_eq_iff_return",
+        "affine_lt_iff_of_endpoint",
+        "affine_lt_of_nonDescent_of_ne",
+        "affine_tsub_mul_le",
+        "affine_tsub_mul_le_of_nonDescent",
+        "affine_sub_mul_le_int",
+        "exists_drop_of_correction_lt_tsub",
+        "exists_drop_of_two_mul_le_of_correction_lt",
+        "correction_le_tsub_mul_of_add_two_pow_le",
+        "affine_le_int",
+        "affine_le_rat_factored",
+        "affine_lt_rat_factored",
+        "strict_factored_rat_fails_at_zero_period",
+        "nonstrict_factored_rat_fails_at_zero_start",
+        "nonstrict_factored_nat_div_fails_on_trivial_cycle",
+        "nonstrict_factored_int_div_fails_on_trivial_cycle",
+        "trivial_cycle_affine_equality"
+      ],
+      "file": "EdgeArithmetic.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "lean_invoked": false,
+      "namespace_balance": "pass",
+      "ordinary_decide_tokens": 0,
+      "set_options": [
+        "warningAsError true"
+      ],
+      "sha256": "840ac06935b7de6b9defabf665c61eed1f0f0e1d2905a9be490cb0591a0b257b"
+    },
+    {
+      "banned_tokens_found": [],
+      "bytes": 4466,
+      "comment_string_stripped_token_scan": "pass",
+      "declaration_count": 13,
+      "declarations": [
+        "zero_period_edge_data",
+        "strict_factored_rat_counterexample_k_zero",
+        "zero_start_edge_data",
+        "nonstrict_factored_rat_counterexample_n_zero",
+        "trivial_cycle_edge_data",
+        "trivial_cycle_nonDescent",
+        "strict_factored_rat_counterexample_trivial_cycle",
+        "nonstrict_factored_nat_div_counterexample",
+        "nonstrict_factored_int_div_counterexample",
+        "drop_criterion_needs_strict_correction",
+        "odd_count_alone_does_not_characterize_bound_equality",
+        "all_even_positive_time_correction_edge_data",
+        "truncated_gap_sign_edge_data"
+      ],
+      "file": "Counterexamples.inc.lean",
+      "imports": [],
+      "lean_invoked": false,
+      "namespace_balance": "pass",
+      "ordinary_decide_tokens": 9,
+      "set_options": [],
+      "sha256": "da355c41bb15dd21841c3d3e5db393b66f8807f65d58dd0afa7cd679d62e4c2a"
+    }
+  ],
+  "limitations": [
+    "No Lean or Lake process was invoked; elaboration and warnings remain for the coordinator.",
+    "The standalone generic file duplicates C theory and is for independent audit only.",
+    "Counterexamples.inc.lean is the intended integration fragment.",
+    "Static scans are not kernel checks."
+  ],
+  "reference_declarations_checked": {
+    "Nat.le_div_iff_mul_le": "0 < k \u2192 (x \u2264 y / k \u2194 x * k \u2264 y)",
+    "Nat.le_sub_of_add_le": "{a b c : \u2115} \u2192 a + b \u2264 c \u2192 a \u2264 c - b",
+    "Nat.mul_lt_mul_left": "0 < a \u2192 (a * b < a * c \u2194 b < c)",
+    "Nat.sub_le_of_le_add": "{a b c : \u2115} \u2192 a \u2264 c + b \u2192 a - b \u2264 c",
+    "div_le_div_iff_of_pos_right": "0 < c \u2192 (a / c \u2264 b / c \u2194 a \u2264 b)",
+    "div_lt_div_iff_of_pos_right": "0 < c \u2192 (a / c < b / c \u2194 a < b)",
+    "mul_le_mul_iff_left\u2080": "0 < a \u2192 (b * a \u2264 c * a \u2194 b \u2264 c)",
+    "mul_left_cancel\u2080": "a \u2260 0 \u2192 a * b = a * c \u2192 b = c",
+    "mul_lt_mul_iff_left\u2080": "0 < a \u2192 (b * a < c * a \u2194 b < c)"
+  },
+  "schema": "level17-edge-source-audit-v1",
+  "status": "static-pass-not-a-compile"
+}

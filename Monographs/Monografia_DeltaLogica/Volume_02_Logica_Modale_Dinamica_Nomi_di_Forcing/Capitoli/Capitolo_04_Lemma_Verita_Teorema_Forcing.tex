@@ -1,0 +1,717 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CAPITOLO 4 — Lemma di verità e teorema di forcing
+% ============================================================
+\chapter{Lemma di Verità e Teorema di Forcing}
+\label{ch:truth-forcing}
+
+\begin{intuizione}[La verità passa per una condizione]
+Il Capitolo~3 ha costruito il modello esteso $M[G]$ come insieme dei valori dei $\mathbb{P}$-nomi appartenenti a $M$. Resta una domanda: come si riconosce se una formula $\varphi$ è vera in $M[G]$? La risposta di Cohen è una relazione, indicata con $p \Vdash \varphi$ e definita \emph{dentro} $M$: la condizione $p$ \emph{forza} $\varphi$ se ogni estensione generica che contiene $p$ soddisfa $\varphi$. Il lemma di verità è il ponte tra i due mondi: per un filtro generico $G$,
+\[
+  M[G] \models \varphi \quad:\Longleftrightarrow\quad \exists p \in G,\ p \Vdash \varphi.
+\]
+Il teorema di forcing è la sua forma globale: $p \Vdash \varphi$ se e solo se $\varphi$ vale in \emph{ogni} estensione generica che contiene $p$. Con questi due risultati il modello $M[G]$ smette di essere un insieme di valori di nomi e diventa un modello di cui si controlla la teoria: è il passo che rende possibile dimostrare l'indipendenza di $\CH$.
+\end{intuizione}
+
+\noindent
+Il Capitolo~3 si è fermato sulla soglia. Esso ha definito il linguaggio di forcing (Definizione~3.12), la relazione di forzamento (Definizione~3.13) e ha enunciato tre risultati: il lemma di definibilità (Teorema~3.6), il lemma di verità (Teorema~3.7) e il teorema di forcing (Teorema~3.8). Le dimostrazioni di quei teoremi sono state soltanto abbozzate. Questo capitolo le completa, introduce i lemmi intermedi che rendono possibile l'induzione sui nomi e discute il posto del teorema di forcing nel programma di formalizzazione.
+
+Le domande del capitolo sono:
+\begin{enumerate}
+  \item quale forma tecnica si dà alla relazione di forcing perché l'induzione sui nomi sia possibile (\S\ref{sec:forzamento-tecnico})?
+  \item quali proprietà elementari valgono per ogni formula: rafforzamento, coerenza, clausole derivate? (\S\ref{sec:forzamento-proprieta})?
+  \item che cosa afferma il lemma di definibilità e perché è il presupposto dell'induzione sulle formule (\S\ref{sec:definibilita})?
+  \item come si dimostrano la densità del forzamento e il lemma delle decisioni (\S\ref{sec:densita-decisione})?
+  \item come si dimostra il lemma di verità per le formule atomiche, per induzione sui nomi (\S\ref{sec:atomi-verita})?
+  \item come si estende il lemma di verità a tutte le formule e come si ottiene il teorema di forcing (\S\ref{sec:lemma-verita}, \S\ref{sec:teorema-forcing})?
+  \item che cosa rimane al di fuori della formalizzazione Lean~4 e perché (\S\ref{sec:bilancio-cap4})?
+  \item quali esempi, esercizi e controesempi si possono svolgere (\S\ref{sec:esempi-cap4})?
+\end{enumerate}
+
+\noindent
+Il capitolo è il quarto del Volume~II. Dopo i modelli interni (Capitolo~1), gli ordini di forcing (Capitolo~2) e i nomi (Capitolo~3), esso dimostra il teorema che lega la sintassi del forcing alla semantica dell'estensione. Il lettore ritroverà le stesse convenzioni tipografiche del Volume~I e dei capitoli precedenti: intuizione, definizione, esempio, teorema con dimostrazione, riquadro \textsf{Lean~4}.
+
+% ------------------------------------------------------------
+\section{La relazione di forcing in forma tecnica}
+\label{sec:forzamento-tecnico}
+
+\subsection{Convenzioni}
+
+Nel seguito $M$ è un modello transitivo interno, $\mathbb{P} = \leanid{ForcingPoset M}$ è un ordine di forcing interno a $M$ con condizione massima $\mathbf{1}$, e $G$ è un filtro $M$-generico su $\mathbb{P}$. Scriviamo $\mathrm{dom}(\tau)$ per l'insieme delle componenti di un $\mathbb{P}$-nome $\tau$:
+\[
+  \mathrm{dom}(\tau) \;=\; \{\, \sigma \;\mid\; \exists p \in P,\ \langle \sigma, p\rangle \in \tau \,\}.
+\]
+Ricordiamo che un nome è un insieme di coppie $\langle \sigma, p\rangle$ con $p \in P$ (Definizione~3.6) e che il primo componente di una coppia in un nome ha rango strettamente minore (Proposizione~3.1). Tutti i nomi che compaiono nelle definizioni di questo capitolo appartengono a $M$, salvo che sia indicato altrimenti.
+
+\begin{definizione}[Denso sotto $p$]
+\label{def:denso-sotto}
+Sia $D \subseteq P$ e sia $p \in P$. Diciamo che $D$ è \emph{denso sotto $p$} se
+\[
+  \forall r \le p\ \exists q \in D,\ q \le r.
+\]
+Se $S$ è una proprietà di condizioni, scriviamo anche ``l'insieme delle $q$ con la proprietà $S$ è denso sotto $p$'' intendendo che l'insieme $\{q \in P : S(q)\}$ lo è.
+\end{definizione}
+
+La nozione di densità sotto $p$ è la traduzione della densità del Capitolo~2 al di sotto di una condizione fissata: $D$ è denso in $\mathbb{P}$ se e solo se è denso sotto $\mathbf{1}$.
+
+\subsection{La definizione di Kunen}
+
+La Definizione~3.13 presenta la clausola dell'uguaglianza forzata come una condizione simmetrica sulle coppie dei due nomi. Per l'induzione sui nomi è più comoda la formulazione di Kunen, in cui l'uguaglianza forzata si esprime attraverso l'appartenenza forzata delle componenti.
+
+\begin{definizione}[Forzamento]
+\label{def:forzamento}
+Siano $\sigma, \tau$ $\mathbb{P}$-nomi in $M$ e sia $p \in P$. La relazione $p \Vdash \varphi$ (``$p$ forza $\varphi$'') è definita per ricorsione sulla complessità della formula $\varphi$ del linguaggio di forcing (Definizione~3.12):
+\begin{enumerate}
+  \item $p \Vdash \sigma \in \tau$ se e solo se
+  \[
+    \forall r \le p\ \exists q \le r\ \exists \sigma'\ \exists q'\ \bigl(\langle \sigma', q'\rangle \in \tau\ \wedge\ q \le q'\ \wedge\ q \Vdash \sigma = \sigma'\bigr);
+  \]
+  \item $p \Vdash \sigma = \tau$ se e solo se
+  \[
+    \forall s \in \mathrm{dom}(\sigma) \cup \mathrm{dom}(\tau)\ \forall r \le p\ \bigl(r \Vdash s \in \sigma \ \leftrightarrow\ r \Vdash s \in \tau\bigr);
+  \]
+  \item $p \Vdash \neg\varphi$ se e solo se non esiste $q \le p$ con $q \Vdash \varphi$;
+  \item $p \Vdash \varphi \wedge \psi$ se e solo se $p \Vdash \varphi$ e $p \Vdash \psi$;
+  \item $p \Vdash \exists x\,\varphi(x)$ se e solo se
+  \[
+    \forall r \le p\ \exists q \le r\ \exists \sigma\ \bigl(\sigma\ \text{è un $\mathbb{P}$-nome in } M\ \wedge\ q \Vdash \varphi(\sigma)\bigr).
+  \]
+\end{enumerate}
+\end{definizione}
+
+\medskip
+\noindent\textbf{Osservazione (sulla ricorsione della definizione).}\label{oss:forzamento-ricorsione}
+Le clausole (1) e (2) sono ricorsive sui nomi: in (1) il nome $\sigma'$ che compare in $\tau$ ha rango minore di $\tau$ (Proposizione~3.1); in (2) le componenti $s \in \mathrm{dom}(\sigma)\cup\mathrm{dom}(\tau)$ hanno rango minore di $\max(\mathrm{rank}\,\sigma, \mathrm{rank}\,\tau)$. La ricorsione è quindi ben fondata ed è governata dalla coppia dei ranghi $(\mathrm{rank}\,\sigma, \mathrm{rank}\,\tau)$ ordinata componente per componente. Le clausole (3)--(5) sono ricorsive sulla complessità di $\varphi$. La Definizione~\ref{def:forzamento} è equivalente alla Definizione~3.13: la clausola (2) sostituisce le due inclusioni simmetriche con l'equivalenza puntuale dell'appartenenza forzata delle componenti.
+
+\begin{intuizione}[Che cosa significa ``forzare un'appartenenza'']
+La clausola (1) dice che $p$ forza $\sigma \in \tau$ quando, comunque si raffini $p$ a una condizione $r$, si riesce a trovare un raffinamento ulteriore $q$ che ``vede'' $\sigma$ come una delle componenti di $\tau$: cioè $q$ garantisce che $\sigma$ è uguale a un nome $\sigma'$ che compare in $\tau$ con una condizione $q'$ che $q$ raffina. La clausola (2) dice che $p$ forza $\sigma = \tau$ quando, sotto ogni $r \le p$, i due nomi hanno esattamente le stesse componenti forzate. Sono clausole ``a densità'': non si chiede che il testimone sia $p$ stesso, ma che lo si possa trovare sotto ogni raffinamento di $p$.
+\end{intuizione}
+
+Conveniamo di usare le abbreviazioni classiche
+\[
+  \varphi \vee \psi := \neg(\neg\varphi \wedge \neg\psi), \qquad
+  \varphi \to \psi := \neg(\varphi \wedge \neg\psi), \qquad
+  \forall x\,\varphi(x) := \neg\exists x\,\neg\varphi(x),
+\]
+e di scrivere $\sigma \notin \tau$ per $\neg(\sigma \in \tau)$ e $\sigma \ne \tau$ per $\neg(\sigma = \tau)$. Le clausole derivate per questi connettivi sono discusse nella Sezione~\ref{sec:forzamento-proprieta}.
+
+% ------------------------------------------------------------
+\section{Le proprietà elementari}
+\label{sec:forzamento-proprieta}
+
+\subsection{Rafforzamento}
+
+La prima proprietà della relazione di forcing è che essa è monotona rispetto al raffinamento: se $p$ forza una formula, ogni condizione più forte di $p$ la forza a sua volta.
+
+\begin{lemma}[Rafforzamento]
+\label{lem:rafforzamento}
+Per ogni formula $\varphi$ e per ogni $p, q \in P$: se $p \Vdash \varphi$ e $q \le p$, allora $q \Vdash \varphi$.
+\end{lemma}
+
+\begin{proof}
+Per induzione sulla complessità di $\varphi$.
+
+\emph{$\varphi$ è $\sigma \in \tau$.} L'ipotesi $p \Vdash \sigma \in \tau$ dice che
+$\forall r \le p\ \exists u \le r\ \exists \sigma'\, q'\ (\langle\sigma',q'\rangle \in \tau \wedge u \le q' \wedge u \Vdash \sigma = \sigma')$.
+Se $q \le p$ e $r \le q$, allora $r \le p$ per transitività, dunque esiste $u \le r$ con le proprietà richieste. Questo è esattamente $q \Vdash \sigma \in \tau$.
+
+\emph{$\varphi$ è $\sigma = \tau$.} L'ipotesi dice che per ogni $s \in \mathrm{dom}(\sigma)\cup\mathrm{dom}(\tau)$ e ogni $r \le p$ vale $r \Vdash s \in \sigma \leftrightarrow r \Vdash s \in \tau$. Se $q \le p$ e $r \le q$, allora $r \le p$, dunque la stessa equivalenza vale per $r$: che è $q \Vdash \sigma = \tau$.
+
+\emph{$\varphi$ è $\neg\psi$.} Sappiamo che non esiste $r \le p$ con $r \Vdash \psi$. Se esistesse $r \le q$ con $r \Vdash \psi$, poiché $q \le p$ si avrebbe $r \le p$, contraddizione. Dunque $q \Vdash \neg\psi$.
+
+\emph{$\varphi$ è $\psi \wedge \chi$.} Da $p \Vdash \psi$ e $p \Vdash \chi$ si ottiene $q \Vdash \psi$ e $q \Vdash \chi$ per ipotesi induttiva, dunque $q \Vdash \psi \wedge \chi$.
+
+\emph{$\varphi$ è $\exists x\,\psi(x)$.} L'ipotesi dice che per ogni $r \le p$ esistono $u \le r$ e un nome $\sigma$ con $u \Vdash \psi(\sigma)$. Se $q \le p$ e $r \le q$, allora $r \le p$: lo stesso $u$ funziona, dunque $q \Vdash \exists x\,\psi(x)$.
+\end{proof}
+
+\begin{leanbox}[Stato della formalizzazione]
+\label{lean:rafforzamento-note}
+Il lemma di rafforzamento e, pi\`u in generale, l'intera relazione di forcing non hanno una dichiarazione nel progetto Lean~4. Le definizioni del Capitolo~3 (\leanid{IsPName}, \leanid{valG}, \leanid{mgCarrier}) costruiscono i nomi e la loro valutazione, ma non la relazione $p \Vdash \varphi$. Questo lemma e i successivi sono quindi enunciati e dimostrati nel testo come matematica classica; la Sezione~\ref{sec:bilancio-cap4} discute che cosa manca e perché.
+\end{leanbox}
+
+\subsection{Coerenza}
+
+\begin{lemma}[Coerenza]
+\label{lem:coerenza}
+Per ogni formula $\varphi$ e ogni $p \in P$ non si ha contemporaneamente $p \Vdash \varphi$ e $p \Vdash \neg\varphi$. Pi\`u in generale, se $p \Vdash \varphi$ e $q \Vdash \neg\varphi$, allora $p$ e $q$ sono incompatibili.
+\end{lemma}
+
+\begin{proof}
+Supponiamo $p \Vdash \varphi$, $q \Vdash \neg\varphi$ e $r \le p$, $r \le q$. Per il Lemma~\ref{lem:rafforzamento} si ha $r \Vdash \varphi$. D'altra parte $q \Vdash \neg\varphi$ significa che non esiste $s \le q$ con $s \Vdash \varphi$; ma $r \le q$ e $r \Vdash \varphi$, contraddizione. Dunque $p$ e $q$ non hanno un raffinamento comune. Il caso $p = q$ dà la prima parte.
+\end{proof}
+
+\begin{corollario}[Le formule forzate non sono negate da condizioni compatibili]
+\label{cor:coerenza}
+Se $p \Vdash \varphi$ e $q \le p$, allora non si dà $q \Vdash \neg\varphi$. Se $p \Vdash \varphi$, nessun raffinamento di $p$ forza $\neg\varphi$.
+\end{corollario}
+
+\subsection{Riflessività dell'uguaglianza forzata}
+
+\begin{lemma}[Riflessività]
+\label{lem:refl-forces-eq}
+Per ogni nome $\tau$ e ogni $p \in P$ si ha $p \Vdash \tau = \tau$.
+\end{lemma}
+
+\begin{proof}
+Si applica la clausola (2) della Definizione~\ref{def:forzamento}: per ogni $s \in \mathrm{dom}(\tau)\cup\mathrm{dom}(\tau)$ e ogni $r \le p$ si deve avere $r \Vdash s \in \tau \leftrightarrow r \Vdash s \in \tau$, che è tautologico.
+\end{proof}
+
+\begin{intuizione}[Che cosa si è guadagnato]
+Il Lemma~\ref{lem:refl-forces-eq} è l'analogo, sul piano sintattico, della riflessività dell'uguaglianza in una dimostrazione formale: la relazione di forcing non distingue un nome da sé stesso. Insieme al rafforzamento e alla coerenza, esso permette di trattare le clausole atomiche come un normale calcolo in cui si possono sostituire nomi uguali sotto un contesto di appartenenza. La sostituzione vera e propria, cioè la congruenza di $\Vdash$ rispetto all'uguaglianza forzata, sarà usata implicitamente nel lemma di verità atomico.
+\end{intuizione}
+
+\subsection{Le clausole derivate}
+
+Dalle clausole della Definizione~\ref{def:forzamento} si ottengono le clausole per i connettivi abbreviati. Le elenchiamo perché saranno usate nel Seguito.
+
+\begin{proposizione}[Clausole derivate per $\vee$ e $\to$]
+\label{prop:clausole-derivate}
+Sia $p \in P$. Allora:
+\begin{enumerate}
+  \item $p \Vdash \varphi \vee \psi$ se e solo se l'insieme $\{q \le p : q \Vdash \varphi \ \text{oppure}\ q \Vdash \psi\}$ è denso sotto $p$;
+  \item $p \Vdash \varphi \to \psi$ se e solo se per ogni $q \le p$ con $q \Vdash \varphi$ esiste $r \le q$ con $r \Vdash \psi$.
+\end{enumerate}
+\end{proposizione}
+
+\begin{proof}
+(1) Per definizione, $p \Vdash \neg(\neg\varphi \wedge \neg\psi)$ se e solo se non esiste $q \le p$ con $q \Vdash \neg\varphi \wedge \neg\psi$, cioè con $q \Vdash \neg\varphi$ e $q \Vdash \neg\psi$. Per la clausola (3), $q \Vdash \neg\varphi$ se e solo se non esiste $r \le q$ con $r \Vdash \varphi$. Dunque la condizione diventa: per ogni $q \le p$, esiste $r \le q$ con $r \Vdash \varphi$ oppure esiste $r \le q$ con $r \Vdash \psi$. Ciò equivale a dire che $\{q \le p : q \Vdash \varphi \text{ oppure } q \Vdash \psi\}$ è denso sotto $p$.
+
+(2) $p \Vdash \neg(\varphi \wedge \neg\psi)$ se e solo se non esiste $q \le p$ con $q \Vdash \varphi$ e $q \Vdash \neg\psi$. Per la clausola (3), $q \Vdash \neg\psi$ se e solo se non esiste $r \le q$ con $r \Vdash \psi$; la negazione di questo enunciato è: esiste $r \le q$ con $r \Vdash \psi$. Quindi la condizione diventa: per ogni $q \le p$, se $q \Vdash \varphi$ allora esiste $r \le q$ con $r \Vdash \psi$.
+\end{proof}
+
+\begin{intuizione}[Il caso del quantificatore universale]
+Il quantificatore universale è abbreviazione di $\neg\exists x\,\neg\varphi(x)$ e la sua clausola si ottiene da quella esistenziale con lo stesso calcolo; la lasciamo al lettore perché richiede, per l'implicazione inversa, il lemma delle decisioni della Sezione~\ref{sec:densita-decisione}. In particolare, se $p$ forza $\varphi(\sigma)$ per ogni nome $\sigma$, allora $p$ forza $\forall x\,\varphi(x)$: è la forma in cui il quantificatore universale verrà usato nelle applicazioni.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Il lemma di definibilità}
+\label{sec:definibilita}
+
+Prima di dimostrare il lemma di verità occorre fermarsi su un punto che abbiamo già incontrato nel Capitolo~3: la relazione di forcing è definibile dentro $M$. Non è un dettaglio tecnico: senza definibilità non si potrebbe applicare la genericità di $G$ agli insiemi di condizioni che compaiono nelle dimostrazioni, perché $G$ incontra solo gli insiemi densi che appartengono a $M$.
+
+\begin{teorema}[Lemma di definibilità]
+\label{thm:definibilita-cap4}
+Sia $M$ un modello transitivo interno, sia $\mathbb{P}$ un ordine di forcing interno a $M$ e sia $\varphi$ una formula del linguaggio di forcing con parametri in $M$. Allora esiste una formula $\varphi^*$ del linguaggio della teoria degli insiemi, con parametri in $M$, tale che per ogni $p \in P$:
+\[
+  M \models \varphi^*(p) \quad:\Longleftrightarrow\quad p \Vdash \varphi.
+\]
+\end{teorema}
+
+Il teorema è la versione estesa del Teorema~3.6 del Capitolo~3, di cui qui precisiamo l'idea della dimostrazione e il ruolo.
+
+\begin{proof}[Schizzo di dimostrazione]
+Si procede per induzione sulla complessità di $\varphi$; per le formule atomiche si procede per induzione sui ranghi dei nomi che vi compaiono (si veda la Sezione~\ref{sec:forzamento-tecnico}).
+
+Nel caso atomico $\sigma \in \tau$, la clausola (1) della Definizione~\ref{def:forzamento} è una formula che quantifica su $r \in P$, su $q \in P$, su coppie $\langle\sigma', q'\rangle \in \tau$ e sull'appartenenza del nome $\sigma'$ a $\mathrm{dom}(\tau)$. Tutti questi oggetti sono in $M$ (per la transitività di $M$ e perché $P \in M$). Analogamente, la clausola (2) per $\sigma = \tau$ quantifica su $s \in \mathrm{dom}(\sigma)\cup\mathrm{dom}(\tau)$ e su $r \in P$. Poiché i nomi coinvolti hanno rango minore, l'induzione sui ranghi è ben fondata e la formula che descrive $p \Vdash \sigma = \tau$ è ancora una formula del linguaggio della teoria degli insiemi con parametri in $M$.
+
+Per le clausole proposizionali e quantificazionali, l'ipotesi induttiva dà formule $\psi^*$, $\chi^*$ per le sottoformule; le clausole (3)--(5) si traducono direttamente in una formula che usa i quantificatori su $P$ e sui nomi in $M$. Qui si usa che la collezione dei nomi interni a $M$ è un insieme di $M$: è la Proposizione~3.13 (\leanid{PNameGenericExtension.names_small}).
+\end{proof}
+
+\begin{corollario}[Insiemi definibili di condizioni]
+\label{cor:definibili}
+Per ogni formula $\varphi$ con parametri in $M$ e ogni $p \in P$, gli insiemi
+\[
+  \{q \in P : q \Vdash \varphi\}, \qquad
+  \{q \in P : q \Vdash \neg\varphi\}, \qquad
+  D_\varphi = \{q \in P : q \Vdash \varphi \ \text{oppure}\ q \Vdash \neg\varphi\}
+\]
+appartengono a $M$.
+\end{corollario}
+
+\begin{proof}
+Per il Teorema~\ref{thm:definibilita-cap4} la condizione $q \Vdash \varphi$ è espressa da una formula con parametri in $M$; la chiusura per separazione (\leanid{sep_mem}) dà l'appartenenza a $M$. Lo stesso per $q \Vdash \neg\varphi$ e per l'unione dei due insiemi.
+\end{proof}
+
+\begin{intuizione}[Perché serve la definibilità]
+Nel corso delle dimostrazioni del lemma di verità si costruiscono insiemi di condizioni della forma
+\[
+  D = \{\, q \in P \mid \exists \langle \sigma', q'\rangle \in \tau,\ \ldots \,\},
+\]
+e si vuole che il filtro generico $G$ li incontri. La genericità del Capitolo~2 è definita solo per gli insiemi che appartengono al modello base: un insieme arbitrario di condizioni, definito usando $G$ o usando parametri esterni, non è detto che venga incontrato. Il lemma di definibilità garantisce che gli insiemi costruiti dalla relazione di forcing siano invece in $M$, e dunque soggetti alla genericità.
+\end{intuizione}
+
+% ------------------------------------------------------------
+\section{Densità e decisione}
+\label{sec:densita-decisione}
+
+In questa sezione raccogliamo i tre lemmi tecnici che reggono il caso atomico: la densità del forzamento per l'appartenenza, la densità per l'uguaglianza e il lemma delle decisioni. Il lettore può leggere le dimostrazioni come un'unica induzione intrecciata su formule e nomi.
+
+\subsection{La densità dell'appartenenza forzata}
+
+\begin{lemma}[Densità dell'appartenenza forzata]
+\label{lem:density-mem}
+Per ogni $\mathbb{P}$-nome $\sigma, \tau$ in $M$ e ogni $p \in P$:
+\[
+  p \Vdash \sigma \in \tau \quad:\Longleftrightarrow\quad
+  \{\, q \in P \mid q \le p\ \wedge\ q \Vdash \sigma \in \tau \,\}\ \text{è denso sotto } p.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Implicazione diretta.} Se $p \Vdash \sigma \in \tau$ e $q \le p$, il Lemma~\ref{lem:rafforzamento} dà $q \Vdash \sigma \in \tau$: ogni $q \le p$ appartiene all'insieme, che dunque è denso sotto $p$ (si prende $q$ stessa come testimone).
+
+\emph{Implicazione inversa.} Supponiamo che l'insieme $D = \{q \le p : q \Vdash \sigma \in \tau\}$ sia denso sotto $p$. Per la Definizione~\ref{def:forzamento}(1) dobbiamo mostrare che, per ogni $r \le p$, esistono $q \le r$, $\sigma'$ e $q'$ con $\langle \sigma', q'\rangle \in \tau$, $q \le q'$ e $q \Vdash \sigma = \sigma'$. Fissato $r \le p$, la densità di $D$ sotto $p$ fornisce $q_0 \le r$ con $q_0 \Vdash \sigma \in \tau$. Applicando ancora la Definizione~\ref{def:forzamento}(1) a $q_0$, con $r$ sostituito da $q_0$ (e usando la riflessività $q_0 \le q_0$), si trovano $q \le q_0$, $\sigma'$ e $q'$ con le proprietà richieste. Poiché $q \le q_0 \le r$, il testimone $q$ è sotto $r$: questo conclude.
+\end{proof}
+
+\subsection{La densità dell'uguaglianza forzata}
+
+\begin{lemma}[Densità dell'uguaglianza forzata]
+\label{lem:density-eq}
+Per ogni $\mathbb{P}$-nome $\sigma, \tau$ in $M$ e ogni $p \in P$:
+\[
+  p \Vdash \sigma = \tau \quad:\Longleftrightarrow\quad
+  \{\, q \in P \mid q \le p\ \wedge\ q \Vdash \sigma = \tau \,\}\ \text{è denso sotto } p.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Implicazione diretta.} Come nel lemma precedente: il rafforzamento (Lemma~\ref{lem:rafforzamento}) mostra che ogni $q \le p$ appartiene all'insieme.
+
+\emph{Implicazione inversa.} Supponiamo che $A = \{q \in P : q \Vdash \sigma = \tau\}$ sia denso sotto $p$. Per la Definizione~\ref{def:forzamento}(2), $q \in A$ significa:
+\[
+  \forall s \in \mathrm{dom}(\sigma) \cup \mathrm{dom}(\tau)\ \forall r \le q\ \bigl(r \Vdash s \in \sigma \ \leftrightarrow\ r \Vdash s \in \tau\bigr).
+\]
+Fissiamo $s \in \mathrm{dom}(\sigma) \cup \mathrm{dom}(\tau)$ e poniamo
+\[
+  A_s = \{q \in P : \forall r \le q\ (r \Vdash s \in \sigma \leftrightarrow r \Vdash s \in \tau)\}.
+\]
+Poiché $A \subseteq A_s$, l'insieme $A_s$ è denso sotto $p$: ogni sottoinsieme che contiene un insieme denso è denso.
+
+Mostriamo che per ogni $q \le p$ si ha
+\[
+  q \Vdash s \in \sigma \ \Longrightarrow\ q \Vdash s \in \tau.
+\]
+Fissiamo $q \le p$ con $q \Vdash s \in \sigma$. Per il Lemma~\ref{lem:density-mem} applicato a $q$, è sufficiente mostrare che l'insieme $B = \{u \le q : u \Vdash s \in \tau\}$ è denso sotto $q$. Sia $v \le q$. Poiché $A_s$ è denso sotto $p$ e $v \le q \le p$, esiste $q_1 \le v$ con $q_1 \in A_s$. Per il rafforzamento, da $q \Vdash s \in \sigma$ e $q_1 \le q$ segue $q_1 \Vdash s \in \sigma$. Poiché $q_1 \in A_s$, prendendo $r = q_1$ nella definizione di $A_s$ si ottiene $q_1 \Vdash s \in \tau$. Dunque ogni $v \le q$ ha un raffinamento in $B$, cioè $B$ è denso sotto $q$; per il Lemma~\ref{lem:density-mem}, $q \Vdash s \in \tau$.
+
+Scambiando $\sigma$ e $\tau$ si ottiene l'implicazione opposta. Pertanto, per ogni $s \in \mathrm{dom}(\sigma)\cup\mathrm{dom}(\tau)$ e ogni $r \le p$, vale $r \Vdash s \in \sigma \leftrightarrow r \Vdash s \in \tau$: per la Definizione~\ref{def:forzamento}(2), $p \Vdash \sigma = \tau$.
+\end{proof}
+
+\subsection{Il lemma delle decisioni}
+
+\begin{definizione}[Condizioni che decidono una formula]
+\label{def:decidono}
+Una condizione $q \in P$ \emph{decide} la formula $\varphi$ se $q \Vdash \varphi$ oppure $q \Vdash \neg\varphi$. L'insieme dei decisori di $\varphi$ è
+\[
+  D_\varphi = \{\, q \in P \mid q \Vdash \varphi \ \text{oppure}\ q \Vdash \neg\varphi \,\}.
+\]
+\end{definizione}
+
+\begin{lemma}[Lemma delle decisioni]
+\label{lem:decisioni}
+Per ogni formula $\varphi$ del linguaggio di forcing con parametri in $M$ e ogni $p \in P$, l'insieme $D_\varphi$ è denso sotto $p$: esiste $q \le p$ che decide $\varphi$.
+\end{lemma}
+
+\begin{proof}
+Per induzione sulla complessità di $\varphi$.
+
+\emph{$\varphi$ è $\sigma \in \tau$.} Se $p \Vdash \sigma \in \tau$, per il Lemma~\ref{lem:density-mem} l'insieme $\{q \le p : q \Vdash \sigma \in \tau\}$ è denso sotto $p$; in particolare $q = p$ decide $\varphi$. Se invece $p \not\Vdash \sigma \in \tau$, il Lemma~\ref{lem:density-mem} dice che l'insieme non è denso sotto $p$: esiste $q \le p$ tale che nessun $r \le q$ soddisfa $r \Vdash \sigma \in \tau$. Per la clausola (3) della Definizione~\ref{def:forzamento}, $q \Vdash \neg(\sigma \in \tau)$: dunque $q$ decide $\varphi$.
+
+\emph{$\varphi$ è $\sigma = \tau$.} Lo stesso argomento, usando il Lemma~\ref{lem:density-eq} al posto del Lemma~\ref{lem:density-mem}.
+
+\emph{$\varphi$ è $\neg\psi$.} Per ipotesi induttiva esiste $q \le p$ che decide $\psi$. Se $q \Vdash \neg\psi$, allora $q$ decide $\neg\psi$. Se $q \Vdash \psi$, allora $q \Vdash \neg\neg\psi$: se esistesse $r \le q$ con $r \Vdash \neg\psi$, il rafforzamento darebbe $r \Vdash \psi$, contro il Lemma~\ref{lem:coerenza}. Dunque in ogni caso $q$ decide $\neg\psi$.
+
+\emph{$\varphi$ è $\psi \wedge \chi$.} Per ipotesi induttiva si sceglie $q \le p$ che decide $\psi$; poi $r \le q$ che decide $\chi$. Se $r \Vdash \psi$ e $r \Vdash \chi$, allora $r \Vdash \psi \wedge \chi$. Se $r \Vdash \neg\psi$, allora $r \Vdash \neg(\psi \wedge \chi)$: ogni $s \le r$ che forzasse $\psi\wedge\chi$ forzerebbe $\psi$ per rafforzamento, contro $r \Vdash \neg\psi$ (clausola (3)). Analogamente se $r \Vdash \neg\chi$. In tutti i casi $r$ decide $\psi \wedge \chi$.
+
+\emph{$\varphi$ è $\exists x\,\psi(x)$.} Se $p \Vdash \exists x\,\psi(x)$, allora $q = p$ decide $\varphi$. Altrimenti, per la Definizione~\ref{def:forzamento}(5), esiste $q \le p$ tale che per ogni $u \le q$ e ogni nome $\sigma$ in $M$ non si ha $u \Vdash \psi(\sigma)$. Mostriamo che $q \Vdash \neg\exists x\,\psi(x)$: se $s \le q$ e $s \Vdash \exists x\,\psi(x)$, la Definizione~\ref{def:forzamento}(5) applicata a $s$ con $r = s$ fornirebbe $u \le s$ e un nome $\sigma$ con $u \Vdash \psi(\sigma)$, contro la scelta di $q$. Dunque $q$ decide $\varphi$.
+\end{proof}
+
+\begin{lemma}[Densità del forzamento]
+\label{lem:density-generale}
+Per ogni formula $\varphi$ con parametri in $M$ e ogni $p \in P$:
+\[
+  p \Vdash \varphi \quad:\Longleftrightarrow\quad
+  \{\, q \in P \mid q \le p\ \wedge\ q \Vdash \varphi\,\}\ \text{è denso sotto } p.
+\]
+\end{lemma}
+
+\begin{proof}
+Per induzione sulla complessità di $\varphi$. Per le formule atomiche è il contenuto dei Lemmi~\ref{lem:density-mem} e~\ref{lem:density-eq}.
+
+\emph{$\varphi$ è $\neg\psi$.} L'implicazione diretta è ancora il rafforzamento. Per l'inversa, supponiamo che $A = \{q \le p : q \Vdash \neg\psi\}$ sia denso sotto $p$. Dobbiamo mostrare che non esiste $r \le p$ con $r \Vdash \psi$. Se $r \le p$ e $r \Vdash \psi$, la densità di $A$ dà $q \le r$ con $q \Vdash \neg\psi$; il rafforzamento dà $q \Vdash \psi$, contro il Lemma~\ref{lem:coerenza}. Dunque $p \Vdash \neg\psi$.
+
+\emph{$\varphi$ è $\psi \wedge \chi$.} Supponiamo che $\{q \le p : q \Vdash \psi \wedge \chi\}$ sia denso sotto $p$. Allora anche $\{q \le p : q \Vdash \psi\}$ è denso sotto $p$, perché ogni condizione che forza la congiunzione forza $\psi$; per l'ipotesi induttiva $p \Vdash \psi$. Analogamente $p \Vdash \chi$, dunque $p \Vdash \psi \wedge \chi$.
+
+\emph{$\varphi$ è $\exists x\,\psi(x)$.} L'implicazione diretta è il rafforzamento. Per l'inversa, supponiamo che $\{q \le p : q \Vdash \exists x\,\psi(x)\}$ sia denso sotto $p$ e fissiamo $r \le p$. La densità fornisce $s \le r$ con $s \Vdash \exists x\,\psi(x)$; la Definizione~\ref{def:forzamento}(5) applicata a $s$ dà $q \le s$ e un nome $\sigma$ con $q \Vdash \psi(\sigma)$. Poiché $q \le s \le r$, la condizione $q$ testimonia la clausola (5) per $p$ e $r$. Dunque $p \Vdash \exists x\,\psi(x)$.
+\end{proof}
+
+\begin{corollario}[Forzare è equivalente a non essere negato da nessun raffinamento]
+\label{cor:non-negato}
+Per ogni formula $\varphi$, ogni $p \in P$:
+\[
+  p \Vdash \varphi \quad:\Longleftrightarrow\quad \neg\,\exists q \le p\ \bigl(q \Vdash \neg\varphi\bigr).
+\]
+\end{corollario}
+
+\begin{proof}
+L'implicazione da sinistra a destra è il Lemma~\ref{lem:coerenza}: se $q \le p$ e $q \Vdash \neg\varphi$, il rafforzamento da $p \Vdash \varphi$ darebbe $q \Vdash \varphi$, contraddizione. Per l'inversa, supponiamo che nessun $q \le p$ forzi $\neg\varphi$ e mostriamo che $\{q \le p : q \Vdash \varphi\}$ è denso sotto $p$. Sia $r \le p$; per il Lemma~\ref{lem:decisioni} esiste $s \le r$ che decide $\varphi$. Se $s \Vdash \neg\varphi$, allora $s \le p$ contraddice l'ipotesi; dunque $s \Vdash \varphi$. Per il Lemma~\ref{lem:density-generale}, $p \Vdash \varphi$.
+\end{proof}
+
+\begin{intuizione}[Che cosa si è guadagnato]
+Il Corollario~\ref{cor:non-negato} è la forma sintattica del principio del terzo escluso nel forcing: una condizione non forza $\varphi$ se e solo se un suo raffinamento forza $\neg\varphi$. È questo che permette di trattare la negazione come un operatore ``duale'' e che rende il lemma delle decisioni uno strumento operativo: ogni volta che una condizione non decide una formula, la si raffina fino a una condizione che la decide e che ne conosce anche il segno.
+\end{intuizione}
+
+% ------------------------------------------------------------
+\section{Il caso atomico: induzione sui nomi}
+\label{sec:atomi-verita}
+
+Siamo ora pronti per il cuore del capitolo. Fissiamo un filtro $M$-generico $G$ e studiamo le formule atomiche $\sigma = \tau$ e $\sigma \in \tau$. La dimostrazione procede per induzione ben fondata sui ranghi dei nomi; il punto delicato è che le due direzioni (dal forcing alla verità e dalla verità al forcing) si dimostrano simultaneamente.
+
+\subsection{Il principio di induzione sui nomi}
+
+Le dimostrazioni dei due teoremi procedono per induzione simultanea sui nomi: l'uguaglianza forzata dipende dall'appartenenza forzata delle componenti, e l'appartenenza forzata dipende dall'uguaglianza forzata con le componenti del secondo nome.
+
+\begin{proposizione}[Induzione sui nomi]
+\label{prop:induzione-nomi}
+Siano $Q$ e $R$ proprietà di coppie di nomi. Supponiamo che:
+\begin{enumerate}
+  \item[(Q)] per ogni coppia di nomi $\tau, \theta$, se $R(\sigma,\tau)$ e $R(\sigma,\theta)$ valgono per ogni $\sigma \in \mathrm{dom}(\tau)\cup\mathrm{dom}(\theta)$, allora vale $Q(\tau,\theta)$;
+  \item[(R)] per ogni coppia di nomi $\tau, \theta$, se $Q(\tau,\sigma)$ vale per ogni $\sigma \in \mathrm{dom}(\theta)$, allora vale $R(\tau,\theta)$.
+\end{enumerate}
+Allora $Q(\sigma,\tau)$ e $R(\sigma,\tau)$ valgono per ogni coppia di nomi $\sigma,\tau$.
+\end{proposizione}
+
+\begin{proof}
+Si tratta dell'induzione ben fondata sulla relazione generata dalle dipendenze (Q)--(R). Ogni passo di dipendenza sostituisce un nome con una sua componente, che ha rango strettamente minore per la Proposizione~3.1: in (Q) le premesse $R(\sigma,\tau)$ e $R(\sigma,\theta)$ riguardano un nome $\sigma$ che è componente di $\tau$ o di $\theta$; in (R) la premessa $Q(\tau,\sigma)$ riguarda una componente $\sigma$ di $\theta$. La buona fondatezza si dimostra per induzione sul rango dei nomi (oppure con la misura di rango usata nella formalizzazione Isabelle/HOL di Kunen, che pesa il massimo dei due ranghi con il tipo di formula, uguaglianza o appartenenza).
+\end{proof}
+
+\subsection{La genericità sotto una condizione}
+
+Ci serve una piccola variante della definizione di genericità: se $D \in M$ è denso sotto $p$ e $p \in G$, allora $G$ incontra $D$.
+
+\begin{lemma}[Genericità sotto una condizione]
+\label{lem:generico-sotto}
+Sia $G$ un filtro $M$-generico su $\mathbb{P}$, sia $p \in G$ e sia $D \in M$ un insieme di condizioni denso sotto $p$. Allora esistono $q \in G \cap D$ con $q \le p$.
+\end{lemma}
+
+\begin{proof}
+Poniamo
+\[
+  D' = \{\, r \in P \mid r \in D \ \text{oppure}\ r \perp p \,\},
+\]
+dove $r \perp p$ significa che $r$ e $p$ sono incompatibili (Definizione~2.3). Mostriamo che $D'$ è denso in $\mathbb{P}$. Sia $s \in P$. Se $s \perp p$, allora $s \in D'$. Altrimenti $s$ è compatibile con $p$: esiste $t \in P$ con $t \le s$ e $t \le p$. Poiché $D$ è denso sotto $p$, esiste $q \in D$ con $q \le t$. Allora $q \le s$ e $q \in D'$. Dunque $D'$ è denso in $\mathbb{P}$; inoltre $D' \in M$ perché è definito per separazione da $P$ con parametri $D, p \in M$.
+
+Per la genericità di $G$, esiste $q \in G \cap D'$. Poiché $p \in G$, le due condizioni $q$ e $p$ sono compatibili (un filtro è un insieme di condizioni a due a due compatibili). Dunque $q \notin \{r : r \perp p\}$, e quindi $q \in D$. Per concludere che $q \le p$, si applica lo stesso argomento all'insieme $D'' = \{r \in D : r \le p\}$: esso è denso sotto $p$ (se $s \le p$, la densità di $D$ dà $q_1 \le s$ con $q_1 \in D$; allora $q_1 \le p$ per transitività, e $q_1 \in D''$), è in $M$ e non contiene condizioni incompatibili con $p$; il filtro lo incontra in una condizione $q \in G \cap D''$, che soddisfa $q \in D$ e $q \le p$.
+\end{proof}
+
+\subsection{Forzare implica verità}
+
+\begin{teorema}[Lemma di verità per le formule atomiche, direzione diretta]
+\label{thm:atomi-diretta}
+Sia $G$ un filtro $M$-generico. Per ogni coppia di $\mathbb{P}$-nomi $\sigma, \tau$ in $M$ e ogni $p \in G$:
+\begin{enumerate}
+  \item se $p \Vdash \sigma = \tau$, allora $\mathrm{val}_G(\sigma) = \mathrm{val}_G(\tau)$;
+  \item se $p \Vdash \sigma \in \tau$, allora $\mathrm{val}_G(\sigma) \in \mathrm{val}_G(\tau)$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Per la Proposizione~\ref{prop:induzione-nomi}, con $Q(\sigma,\tau)$ l'affermazione (1) e $R(\sigma,\tau)$ l'affermazione (2) del teorema.
+
+\emph{(1) Uguaglianza.} Siano $p \in G$ con $p \Vdash \sigma = \tau$. Mostriamo $\mathrm{val}_G(\sigma) \subseteq \mathrm{val}_G(\tau)$. Sia $x \in \mathrm{val}_G(\sigma)$: per la Proposizione~3.7, $x = \mathrm{val}_G(\sigma')$ per qualche $\langle \sigma', q'\rangle \in \sigma$ con $q' \in G$. Poiché $p, q' \in G$ e $G$ è un filtro, esiste $q \in G$ con $q \le p$ e $q \le q'$.
+
+Affermiamo che $q \Vdash \sigma' \in \sigma$. Fissato $r \le q$, prendiamo come testimone della Definizione~\ref{def:forzamento}(1) la coppia $\langle \sigma', q'\rangle$ con $u = r$: si ha $r \le q \le q'$ e $r \Vdash \sigma' = \sigma'$ per il Lemma~\ref{lem:refl-forces-eq}.
+
+Dalla Definizione~\ref{def:forzamento}(2) applicata a $p \Vdash \sigma = \tau$ con $s = \sigma' \in \mathrm{dom}(\sigma)$ e $r = q \le p$, si ottiene
+\[
+  q \Vdash \sigma' \in \sigma \quad\Longleftrightarrow\quad q \Vdash \sigma' \in \tau.
+\]
+Dunque $q \Vdash \sigma' \in \tau$. Poiché $\sigma' \in \mathrm{dom}(\sigma)$, la clausola (Q) del principio di induzione sui nomi applicata a $Q(\sigma,\tau)$ fornisce l'ipotesi induttiva $R(\sigma',\tau)$, che è $\mathrm{val}_G(\sigma') \in \mathrm{val}_G(\tau)$; quindi $x \in \mathrm{val}_G(\tau)$. L'inclusione opposta si dimostra scambiando $\sigma$ e $\tau$; dunque $\mathrm{val}_G(\sigma) = \mathrm{val}_G(\tau)$.
+
+\emph{(2) Appartenenza.} Sia $p \in G$ con $p \Vdash \sigma \in \tau$. Poniamo
+\[
+  D = \{\, q \in P \mid \exists \sigma'\, q'\ (\langle \sigma', q'\rangle \in \tau \ \wedge\ q \le q' \ \wedge\ q \Vdash \sigma = \sigma') \,\}.
+\]
+Per la Definizione~\ref{def:forzamento}(1), $D$ è denso sotto $p$. Per il lemma di definibilità (Teorema~\ref{thm:definibilita-cap4}), $D \in M$. Per il Lemma~\ref{lem:generico-sotto} esistono $q \in G \cap D$ con $q \le p$. Scegliamo i testimoni $\sigma'$, $q'$ con $\langle \sigma', q'\rangle \in \tau$, $q \le q'$ e $q \Vdash \sigma = \sigma'$. Poiché $q \in G$ e $q \le q'$, la chiusura verso l'alto del filtro dà $q' \in G$. Poiché $\sigma' \in \mathrm{dom}(\tau)$, la clausola (R) del principio di induzione sui nomi applicata a $R(\sigma,\tau)$ dà l'ipotesi induttiva $Q(\sigma,\sigma')$, cioè $\mathrm{val}_G(\sigma) = \mathrm{val}_G(\sigma')$. Poiché $\langle \sigma', q'\rangle \in \tau$ e $q' \in G$, la Proposizione~3.7 dà $\mathrm{val}_G(\sigma') \in \mathrm{val}_G(\tau)$. Dunque $\mathrm{val}_G(\sigma) \in \mathrm{val}_G(\tau)$.
+\end{proof}
+
+\subsection{Verità implica forzare}
+
+\begin{teorema}[Lemma di verità per le formule atomiche, direzione inversa]
+\label{thm:atomi-inversa}
+Sia $G$ un filtro $M$-generico. Per ogni coppia di $\mathbb{P}$-nomi $\sigma, \tau$ in $M$:
+\begin{enumerate}
+  \item se $\mathrm{val}_G(\sigma) = \mathrm{val}_G(\tau)$, allora esiste $p \in G$ con $p \Vdash \sigma = \tau$;
+  \item se $\mathrm{val}_G(\sigma) \in \mathrm{val}_G(\tau)$, allora esiste $p \in G$ con $p \Vdash \sigma \in \tau$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Per la Proposizione~\ref{prop:induzione-nomi}, con $Q(\sigma,\tau)$ l'affermazione (1) e $R(\sigma,\tau)$ l'affermazione (2) del teorema.
+
+\emph{(2) Appartenenza.} Supponiamo $\mathrm{val}_G(\sigma) \in \mathrm{val}_G(\tau)$. Per la Proposizione~3.7 esistono $\sigma'$ e $q'$ con $\langle \sigma', q'\rangle \in \tau$, $q' \in G$ e $\mathrm{val}_G(\sigma) = \mathrm{val}_G(\sigma')$. Poiché $\sigma' \in \mathrm{dom}(\tau)$, la clausola (R) dà l'ipotesi induttiva $Q(\sigma,\sigma')$: esiste $p' \in G$ con $p' \Vdash \sigma = \sigma'$. Poiché $p', q' \in G$, esiste $p \in G$ con $p \le p'$ e $p \le q'$. Per il rafforzamento, $p \Vdash \sigma = \sigma'$.
+
+Mostriamo che $p \Vdash \sigma \in \tau$: fissato $r \le p$, la Definizione~\ref{def:forzamento}(1) chiede un raffinamento $q \le r$, un nome $\tau'$ e una condizione $q''$ con $\langle \tau', q''\rangle \in \tau$, $q \le q''$ e $q \Vdash \sigma = \tau'$. Prendiamo $q = r$, $\tau' = \sigma'$ e $q'' = q'$: si ha $r \le p \le q'$ per transitività, e $r \Vdash \sigma = \sigma'$ per il rafforzamento applicato a $p \Vdash \sigma = \sigma'$. Dunque $p \Vdash \sigma \in \tau$.
+
+\emph{(1) Uguaglianza.} Supponiamo $\mathrm{val}_G(\sigma) = \mathrm{val}_G(\tau)$. Sia $B = \mathrm{dom}(\sigma)\cup\mathrm{dom}(\tau)$ e definiamo
+\[
+  \begin{aligned}
+    D_1 &= \{\, p \in P \mid p \Vdash \sigma = \tau \,\}, \\
+    D_2 &= \{\, p \in P \mid \exists s \in B\ (p \Vdash s \in \sigma \ \wedge\ p \Vdash s \notin \tau) \,\}, \\
+    D_3 &= \{\, p \in P \mid \exists s \in B\ (p \Vdash s \in \tau \ \wedge\ p \Vdash s \notin \sigma) \,\}.
+  \end{aligned}
+\]
+Mostriamo che $D = D_1 \cup D_2 \cup D_3$ è denso in $\mathbb{P}$. Sia $p \in P$. Se $p \in D_1$, allora $p \in D$ e $p \le p$; supponiamo dunque $p \notin D_1$, cioè $\neg(p \Vdash \sigma = \tau)$. Per la Definizione~\ref{def:forzamento}(2), la negazione di $p \Vdash \sigma = \tau$ fornisce $s \in B$ e $r \le p$ con
+\[
+  \neg(r \Vdash s \in \sigma \ \leftrightarrow\ r \Vdash s \in \tau),
+\]
+cioè $r \Vdash s \in \sigma$ e $\neg(r \Vdash s \in \tau)$, oppure il contrario. Nel primo caso, per il Lemma~\ref{lem:density-mem} applicato a $r$, l'insieme $\{u \le r : u \Vdash s \in \tau\}$ non è denso sotto $r$; esiste quindi $v \le r$ tale che nessun $u \le v$ soddisfa $u \Vdash s \in \tau$. Per la Definizione~\ref{def:forzamento}(3), $v \Vdash s \notin \tau$; per il rafforzamento, da $r \Vdash s \in \sigma$ e $v \le r$ segue $v \Vdash s \in \sigma$. Dunque $v \in D_2$ e $v \le r \le p$. Nel secondo caso si ottiene analogamente $v \in D_3$ con $v \le p$. Pertanto $D$ è denso in $\mathbb{P}$.
+
+Per il lemma di definibilità (Teorema~\ref{thm:definibilita-cap4}) e il Corollario~\ref{cor:definibili}, $D_1, D_2, D_3 \in M$; dunque $D \in M$ (chiusura per unione, Capitolo~1). Per la genericità di $G$, esiste $p \in G \cap D$.
+
+Se $p \in D_1$, abbiamo finito. Supponiamo $p \in D_2$: esistono $s \in B$ con $p \Vdash s \in \sigma$ e $p \Vdash s \notin \tau$. Poiché $p \in G$, il Teorema~\ref{thm:atomi-diretta}(2) dà $\mathrm{val}_G(s) \in \mathrm{val}_G(\sigma) = \mathrm{val}_G(\tau)$. Poiché $s \in \mathrm{dom}(\sigma)\cup\mathrm{dom}(\tau)$, la clausola (Q) applicata a $Q(\sigma,\tau)$ fornisce l'ipotesi induttiva $R(s,\tau)$: esiste $q \in G$ con $q \Vdash s \in \tau$. Poiché $p, q \in G$, esiste $r \in G$ con $r \le p$ e $r \le q$. Per il rafforzamento, $r \Vdash s \in \tau$ (da $q$) e $r \Vdash s \notin \tau$ (da $p$), contro il Lemma~\ref{lem:coerenza}. Il caso $p \in D_3$ è simmetrico. Dunque l'unica possibilità è $p \in D_1$, cioè $p \Vdash \sigma = \tau$.
+\end{proof}
+
+\begin{intuizione}[Perché servono tre insiemi]
+Il Teorema~\ref{thm:atomi-inversa}(1) è il punto in cui la definizione di Kunen mostra la sua utilità. Per forzare l'uguaglianza $\sigma = \tau$ non basta dire che $\sigma$ e $\tau$ hanno gli stessi elementi sotto il filtro: occorre che, sotto una qualche condizione $p \in G$, essi abbiano le stesse componenti forzate. Se così non fosse, ci sarebbe una componente $s$ che appartiene a uno dei due nomi e non all'altro; e questa è precisamente l'informazione catturata dagli insiemi $D_2$ e $D_3$. La densità di $D_1 \cup D_2 \cup D_3$ dice che una condizione generica non può restare in una situazione di disaccordo: o forza l'uguaglianza, o testimonia il disaccordo.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Il lemma di verità}
+\label{sec:lemma-verita}
+
+Abbiamo tutti i pezzi per il lemma di verità. Ricordiamo che per una formula $\varphi$ del linguaggio di forcing con parametri in $M$ scriviamo $M[G] \models \varphi$ per la sua soddisfazione nella struttura $M[G]$, interpretando ogni nome $\sigma$ come $\mathrm{val}_G(\sigma)$ e il simbolo $\dot G$ come $\mathrm{val}_G(\dot G)$.
+
+\begin{teorema}[Lemma di verità]
+\label{thm:lemma-verita-cap4}
+Sia $M$ un modello transitivo interno, $\mathbb{P}$ un ordine di forcing interno a $M$ e $G$ un filtro $M$-generico. Per ogni formula $\varphi$ del linguaggio di forcing con parametri in $M$:
+\begin{enumerate}
+  \item se $p \in G$ e $p \Vdash \varphi$, allora $M[G] \models \varphi$;
+  \item se $M[G] \models \varphi$, allora esiste $p \in G$ con $p \Vdash \varphi$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Per induzione sulla complessità di $\varphi$, con i nomi che compaiono come parametri quantificati universalmente.
+
+\emph{Formule atomiche.} Sono i Teoremi~\ref{thm:atomi-diretta} e~\ref{thm:atomi-inversa}.
+
+\emph{Congiunzione: $\varphi$ è $\psi \wedge \chi$.} (1) Se $p \in G$ e $p \Vdash \psi \wedge \chi$, allora $p \Vdash \psi$ e $p \Vdash \chi$; per ipotesi induttiva $M[G] \models \psi$ e $M[G] \models \chi$, dunque $M[G] \models \psi \wedge \chi$. (2) Se $M[G] \models \psi \wedge \chi$, allora $M[G] \models \psi$ e $M[G] \models \chi$. Per ipotesi induttiva esistono $p, q \in G$ con $p \Vdash \psi$ e $q \Vdash \chi$. Poiché $G$ è un filtro, esiste $r \in G$ con $r \le p$ e $r \le q$; per il rafforzamento $r \Vdash \psi$ e $r \Vdash \chi$, dunque $r \Vdash \psi \wedge \chi$.
+
+\emph{Negazione: $\varphi$ è $\neg\psi$.} (1) Se $p \in G$ e $p \Vdash \neg\psi$, supponiamo $M[G] \models \psi$. Per ipotesi induttiva (2) esiste $q \in G$ con $q \Vdash \psi$. Poiché $p, q \in G$, esiste $r \in G$ con $r \le p$ e $r \le q$. Il rafforzamento dà $r \Vdash \psi$ e $r \Vdash \neg\psi$, contro il Lemma~\ref{lem:coerenza}. Dunque $M[G] \models \neg\psi$.
+
+(2) Supponiamo $M[G] \models \neg\psi$ e supponiamo, per assurdo, che nessun $p \in G$ forzi $\neg\psi$. L'insieme $D_\psi$ dei decisori di $\psi$ (Definizione~\ref{def:decidono}) è denso in $\mathbb{P}$ per il Lemma~\ref{lem:decisioni} e appartiene a $M$ per il Corollario~\ref{cor:definibili}. Per la genericità di $G$ esiste $q \in G \cap D_\psi$. Se $q \Vdash \neg\psi$ avremmo un $p \in G$ che forza $\neg\psi$, contro l'ipotesi; dunque $q \Vdash \psi$. Per l'ipotesi induttiva (1), $M[G] \models \psi$, contro $M[G] \models \neg\psi$. Pertanto esiste $p \in G$ con $p \Vdash \neg\psi$.
+
+\emph{Quantificatore esistenziale: $\varphi$ è $\exists x\,\psi(x)$.} (1) Sia $p \in G$ con $p \Vdash \exists x\,\psi(x)$. Poniamo
+\[
+  D = \{\, q \in P \mid \exists \sigma\ (\sigma \text{ è un $\mathbb{P}$-nome in } M\ \wedge\ q \Vdash \psi(\sigma)) \,\}.
+\]
+Per la Definizione~\ref{def:forzamento}(5), $D$ è denso sotto $p$; per il Teorema~\ref{thm:definibilita-cap4}, $D \in M$. Per il Lemma~\ref{lem:generico-sotto} esistono $q \in G \cap D$ con $q \le p$. Sia $\sigma$ il nome testimone: $q \Vdash \psi(\sigma)$. Per l'ipotesi induttiva (1), $M[G] \models \psi(\sigma)$; poiché $\mathrm{val}_G(\sigma) \in M[G]$ (Proposizione~3.10), si ha $M[G] \models \exists x\,\psi(x)$.
+
+(2) Sia $M[G] \models \exists x\,\psi(x)$. Allora esiste $x \in M[G]$ con $M[G] \models \psi(x)$. Per definizione di $M[G]$ (Definizione~3.8), $x = \mathrm{val}_G(\sigma)$ per qualche $\mathbb{P}$-nome $\sigma$ in $M$. L'ipotesi induttiva (2) applicata a $\psi(\sigma)$ dà $q \in G$ con $q \Vdash \psi(\sigma)$. Mostriamo che $q \Vdash \exists x\,\psi(x)$: per ogni $r \le q$, la Definizione~\ref{def:forzamento}(5) richiede un raffinamento $u \le r$ e un nome $\tau$ con $u \Vdash \psi(\tau)$; si prende $u = r$ e $\tau = \sigma$, e $r \Vdash \psi(\sigma)$ segue dal rafforzamento applicato a $q \Vdash \psi(\sigma)$.
+\end{proof}
+
+\medskip
+\noindent\textbf{Osservazione (sull'ipotesi di numerabilità).}\label{oss:numerabilita-non-serve}
+Il Teorema~\ref{thm:lemma-verita-cap4} non usa la numerabilità di $M$: l'ipotesi era entrata nel Teorema~3.7 soltanto per garantire, tramite il lemma di Rasiowa--Sikorski (Teorema~2.2), l'esistenza di un filtro $M$-generico. Il lemma di verità vale per ogni filtro $M$-generico, numerabile o no il modello base.
+
+% ------------------------------------------------------------
+\section{Il teorema di forcing}
+\label{sec:teorema-forcing}
+
+Il lemma di verità riguarda un filtro generico fissato. Il teorema di forcing quantifica su tutti i filtri generici e riconduce la nozione sintattica di forzamento alla semantica delle estensioni generiche.
+
+\begin{teorema}[Teorema di forcing]
+\label{thm:teorema-forcing-cap4}
+Sia $M$ un modello transitivo interno numerabile, $\mathbb{P}$ un ordine di forcing interno a $M$, e sia $\varphi$ una formula del linguaggio di forcing con parametri in $M$. Per ogni $p \in P$:
+\[
+  p \Vdash \varphi \quad:\Longleftrightarrow\quad
+  \text{per ogni filtro $M$-generico $G$ con $p \in G$, si ha } M[G] \models \varphi.
+\]
+\end{teorema}
+
+\begin{proof}
+\emph{Implicazione diretta.} È il punto (1) del Lemma~\ref{thm:lemma-verita-cap4}.
+
+\emph{Implicazione inversa.} Supponiamo che $p \Vdash \varphi$ fallisca. Per il Lemma~\ref{lem:density-generale}, l'insieme $\{q \le p : q \Vdash \varphi\}$ non è denso sotto $p$: esiste $r \le p$ tale che nessun $q \le r$ soddisfa $q \Vdash \varphi$. Per il Lemma~\ref{lem:decisioni} applicato a $r$, esiste $q \le r$ che decide $\varphi$. Non può essere $q \Vdash \varphi$ per la scelta di $r$; dunque $q \Vdash \neg\varphi$.
+
+Poiché $M$ è numerabile, il lemma di Rasiowa--Sikorski (Teorema~2.2) applicato al poset $\mathbb{P}$ con condizione iniziale $q$ fornisce un filtro $M$-generico $G$ con $q \in G$. Poiché $q \le r \le p$, la chiusura verso l'alto del filtro dà $p \in G$. Per il punto (1) del Lemma~\ref{thm:lemma-verita-cap4}, $M[G] \models \neg\varphi$. Questo contraddice l'ipotesi che $M[G] \models \varphi$ per ogni filtro generico $G$ contenente $p$. Dunque $p \Vdash \varphi$.
+\end{proof}
+
+\begin{corollario}[La condizione massima e le formule valide]
+\label{cor:top-forcing}
+Nelle ipotesi del Teorema~\ref{thm:teorema-forcing-cap4}, per ogni formula $\varphi$ con parametri in $M$:
+\[
+  \mathbf{1} \Vdash \varphi \quad:\Longleftrightarrow\quad \text{per ogni filtro $M$-generico $G$, } M[G] \models \varphi.
+\]
+\end{corollario}
+
+\begin{proof}
+Si applica il teorema di forcing con $p = \mathbf{1}$, ricordando che $\mathbf{1} \in G$ per ogni filtro generico (campo \leanid{one_mem} di \leanid{IsMGenericFilter}).
+\end{proof}
+
+\begin{corollario}[Il forzamento è una nozione invariante]
+\label{cor:forzamento-invariante}
+Nelle ipotesi del Teorema~\ref{thm:teorema-forcing-cap4}, se $p \Vdash \varphi$ e $q \Vdash \neg\varphi$ allora $p$ e $q$ sono incompatibili. In particolare la relazione $p \Vdash \varphi$ dipende solo dall'insieme dei filtri generici che contengono $p$.
+\end{corollario}
+
+\begin{proof}
+La prima affermazione è il Lemma~\ref{lem:coerenza}. La seconda è la definizione stessa: $p \Vdash \varphi$ se e solo se ogni filtro generico contenente $p$ soddisfa $\varphi$.
+\end{proof}
+
+\begin{intuizione}[Che cosa si è ottenuto]
+Il teorema di forcing stabilisce che la relazione $\Vdash$ può essere definita in due modi equivalenti: per ricorsione sulla complessità delle formule (la Definizione~\ref{def:forzamento}), oppure semanticamente come ``verità in tutte le estensioni generiche che contengono la condizione''. La prima definizione è quella che si manipola nelle dimostrazioni; la seconda è quella che si usa nelle applicazioni. Il teorema di forcing è il ponte che permette di passare dall'una all'altra.
+\end{intuizione}
+
+% ------------------------------------------------------------
+\section{Bilancio della formalizzazione}
+\label{sec:bilancio-cap4}
+
+Che cosa contiene, e che cosa non contiene, il progetto Lean~4 rispetto ai risultati di questo capitolo? La risposta è netta: la costruzione dei nomi e della valutazione è formalizzata (Capitolo~3), mentre la relazione di forcing, il lemma di verità e il teorema di forcing non lo sono.
+
+\begin{leanbox}[Stato della formalizzazione]
+\label{lean:bilancio-cap4}
+Il progetto Lean~4 contiene le dichiarazioni del Capitolo~3: \leanid{IsPName}, \leanid{checkName}, \leanid{GName}, \leanid{valG}, \leanid{mgCarrier}, \leanid{PNameGenericExtension} con i suoi teoremi (\leanid{valG_checkName}, \leanid{valG_GName}, \leanid{subset_mgCarrier}, \leanid{PNameGenericExtension.toTransZFModel} e altri). Non contiene invece:
+\begin{itemize}
+  \item una definizione della relazione di forcing $p \Vdash \varphi$;
+  \item il lemma di definibilità (Teorema~\ref{thm:definibilita-cap4});
+  \item il lemma di verità (Teorema~\ref{thm:lemma-verita-cap4});
+  \item il teorema di forcing (Teorema~\ref{thm:teorema-forcing-cap4}).
+\end{itemize}
+Il motivo è dichiarato nel Paper~II: il teorema di forcing è il più grande pezzo mancante del programma di formalizzazione, e la sua assenza è un limite dichiarato del progetto, non una svista. Le definizioni e i teoremi di questo capitolo sono quindi matematica classica, non dichiarazioni Lean.
+\end{leanbox}
+
+L'unica occorrenza, nel progetto Lean~4, di una nozione chiamata ``lemma di verità'' riguarda la logica modale dinamica, non il forcing: nel modulo \leanfile{DeltaLog/DLModalDynamic.lean} la completezza del calcolo $\Delta\mathrm{ML\text{-}D}$ è ridotta a un'ipotesi \leanid{hTruth} che afferma la coincidenza tra soddisfazione nel modello canonico e appartenenza a un insieme massimale consistente. Riportiamo il teorema per distinguerlo con chiarezza dal lemma di verità del forcing.
+
+\begin{leanboxlong}[\leanid{completeness_from_canonical_truthLemma} e l'ipotesi \leanid{hTruth}]
+\label{lean:truth-lemma-modal}
+In \leanfile{DeltaLog/DLModalDynamic.lean}, sezione \leanid{CanonicalCompleteness}:
+\begin{lstlisting}
+theorem completeness_from_canonical_truthLemma
+    (C : ClosureSet AtomF AtomP)
+    (asTyp : {Γ : Set (DynModalFormula AtomF AtomP)} → MaximalConsistentIn C Γ → Prop)
+    (asTypInv : ∀ {p : AtomP}
+      {Γ₁ Γ₂ : {Γ : Set (DynModalFormula AtomF AtomP) // MaximalConsistentIn C Γ}},
+      asTyp Γ₁.2 → (∀ φ, DynModalFormula.boxProg (.atom p) φ ∈ Γ₁.1 → φ ∈ Γ₂.1) →
+      asTyp Γ₂.2)
+    (hTruth : ∀ (φ : DynModalFormula AtomF AtomP)
+      (Γ : {Γ : Set (DynModalFormula AtomF AtomP) // MaximalConsistentIn C Γ}),
+      Satisfies (canonicalModel C asTyp asTypInv) Γ φ ↔ φ ∈ Γ.1)
+    (hCompleteMCS : ∀ φ : DynModalFormula AtomF AtomP, φ ∈ C.carrier →
+      (∀ Γ : {Γ : Set (DynModalFormula AtomF AtomP) // MaximalConsistentIn C Γ},
+        φ ∈ Γ.1) → Derivable φ)
+    {φ : DynModalFormula AtomF AtomP} (hφC : φ ∈ C.carrier)
+    (hValidCanon : ValidOn (canonicalModel C asTyp asTypInv) φ) :
+    Derivable φ := by
+  apply hCompleteMCS φ hφC
+  intro Γ
+  exact (hTruth φ Γ).mp (hValidCanon Γ)
+\end{lstlisting}
+Qui \leanid{hTruth} è un'\emph{ipotesi} del teorema, non un risultato dimostrato: il teorema ne ricava la derivabilità di ogni formula valida sul modello canonico. Nulla a che vedere con il lemma di verità del forcing, che riguarda la relazione $p \Vdash \varphi$ e la soddisfazione in $M[G]$.
+\end{leanboxlong}
+
+\begin{intuizione}[Che cosa manca, in concreto]
+Per completare la formalizzazione del teorema di forcing in Lean~4 occorrerebbe: (i) definire per ricorsione la relazione $p \Vdash \varphi$ (con la buona fondatezza del §4.2); (ii) provare la definibilità (Teorema~\ref{thm:definibilita-cap4}); (iii) provare i lemmi di densità e di decisione; (iv) provare il lemma di verità per induzione sulle formule; (v) dedurre il teorema di forcing. Nessuno di questi cinque passi è oggi nel progetto. Il capitolo ha preparato il terreno matematico; la formalizzazione resta un obiettivo dichiarato.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Esempi, esercizi e riepilogo}
+\label{sec:esempi-cap4}
+
+\subsection{Esempi guidati}
+
+\begin{esempio}[Il bit generico in $\mathrm{Add}(\omega,1)$]
+\label{es:bit-generico}
+Sia $\mathbb{P} = \mathrm{Add}(\omega,1)$ il forcing di Cohen del Capitolo~2 e sia
+\[
+  \tau = \{\, \langle \check n, p\rangle \mid p \in P,\ n \in \mathrm{dom}(p),\ p(n) = 1 \,\}
+\]
+il nome del reale generico dell'Esempio~3.3. Sia $M$ un modello transitivo interno numerabile e sia $n \in \omega$. Per ogni condizione $p \in P$ con $n \in \mathrm{dom}(p)$:
+\[
+  p \Vdash \check n \in \tau \quad:\Longleftrightarrow\quad p(n) = 1.
+\]
+\emph{Dimostrazione.} ($\Leftarrow$) Supponiamo $p(n) = 1$. Sia $G$ un filtro $M$-generico con $p \in G$. Allora $p \in G$ e $\langle \check n, p\rangle \in \tau$, dunque $\mathrm{val}_G(\check n) = n \in \mathrm{val}_G(\tau)$ (Proposizione~3.7). Quindi $M[G] \models \check n \in \tau$. Per il teorema di forcing (Teorema~\ref{thm:teorema-forcing-cap4}), $p \Vdash \check n \in \tau$.
+
+($\Rightarrow$) Supponiamo $p(n) = 0$ e mostriamo che $p \not\Vdash \check n \in \tau$. Sia $G$ un filtro generico con $p \in G$. Se $n \in \mathrm{val}_G(\tau)$, esiste $q \in G$ con $n \in \mathrm{dom}(q)$ e $q(n) = 1$. Poiché $p, q \in G$, esiste $r \in G$ con $r \le p$ e $r \le q$; allora $r$ estende sia $p$ sia $q$, e quindi $p(n) = r(n) = q(n) = 1$, contro $p(n) = 0$. Dunque $n \notin \mathrm{val}_G(\tau)$, cioè $M[G] \models \check n \notin \tau$. Per il teorema di forcing, $p \not\Vdash \check n \in \tau$.
+\end{esempio}
+
+\begin{esempio}[Condizioni opposte sono incompatibili]
+\label{es:bit-incompatibili}
+Nelle ipotesi dell'esempio precedente, se $p(n) = 0$ e $q(n) = 1$ con $n \in \mathrm{dom}(p) \cap \mathrm{dom}(q)$, allora $p$ e $q$ sono incompatibili. Infatti un raffinamento comune $r$ dovrebbe soddisfare $r(n) = p(n) = 0$ e $r(n) = q(n) = 1$. Coerentemente con il Lemma~\ref{lem:coerenza}, $p$ forza $\check n \notin \tau$ e $q$ forza $\check n \in \tau$: due condizioni incompatibili possono forzare formule contraddittorie.
+\end{esempio}
+
+\begin{esempio}[Il nome generico non è un nome canonico]
+\label{es:gname-non-canonico}
+Sia $G$ un filtro $M$-generico su un ordine di forcing non atomico $\mathbb{P}$. Allora non esiste alcun $x \in M$ con $\dot G = \check x$. Infatti, se $\dot G = \check x$ con $x \in M$, applicando $\mathrm{val}_G$ si otterrebbe
+\[
+  \{p \in P \mid p \in G\} = \mathrm{val}_G(\dot G) = \mathrm{val}_G(\check x) = x \in M
+\]
+per il Teorema~3.2 e il Teorema~3.1 del Capitolo~3. Ma allora $G = \{p \in P : p \in x\}$ apparterrebbe a $M$ per separazione, contro il Teorema~2.3 (il filtro generico non è interno). Dunque $\dot G$ non è il nome canonico di nessun elemento di $M$: è un nome genuinamente nuovo.
+\end{esempio}
+
+\begin{esempio}[La decisione è densa ma non immediata]
+\label{es:decisione-densa}
+In $\mathrm{Add}(\omega,1)$, per ogni $n$ la condizione massima $\mathbf{1}$ non decide se $n \in \tau$: non forza né $\check n \in \tau$ né $\check n \notin \tau$. Infatti, se $\mathbf{1} \Vdash \check n \in \tau$, il rafforzamento darebbe $p \Vdash \check n \in \tau$ per ogni $p$ con $p(n)=0$, contro l'Esempio~\ref{es:bit-generico}. Se invece $\mathbf{1} \Vdash \check n \notin \tau$, allora per ogni $q$ con $q(n)=1$ si avrebbe $q \Vdash \check n \notin \tau$ per rafforzamento, ma l'Esempio~\ref{es:bit-generico} dà $q \Vdash \check n \in \tau$, contro la coerenza (Lemma~\ref{lem:coerenza}). Il lemma delle decisioni garantisce però che l'insieme $D_n = \{p : n \in \mathrm{dom}(p)\}$, che è denso, contiene condizioni che decidono: la decisione è densa, non universale.
+\end{esempio}
+
+\begin{intuizione}[Che cosa gli esempi insegnano]
+Gli esempi mostrano il teorema di forcing in azione: per calcolare $p \Vdash \varphi$ si sceglie un filtro generico $G \ni p$ e si calcola $M[G] \models \varphi$; per mostrare che $p \not\Vdash \varphi$ si trova un $G \ni p$ con $M[G] \models \neg\varphi$. La condizione $p$ funziona come un ``frammento di informazione'': $p(n)=1$ è esattamente l'informazione che il bit generico in $n$ è $1$. L'Esempio~\ref{es:gname-non-canonico} mostra invece che il nome generico non può essere ricondotto a un nome canonico: il filtro generico non è un insieme del modello base.
+\end{intuizione}
+
+\subsection{Esercizi}
+
+\begin{enumerate}[label=\textbf{Esercizio 4.\arabic*.},leftmargin=2.2em]
+  \item Dimostrare il Lemma~\ref{lem:rafforzamento} per le sole formule atomiche, direttamente dalla Definizione~\ref{def:forzamento}.
+  \item Dimostrare che se $p \Vdash \varphi \to \psi$ e $p \Vdash \varphi$, allora $p \Vdash \psi$ (suggerimento: usare il Lemma~\ref{lem:density-generale}).
+  \item Dimostrare che $p \Vdash \neg\neg\varphi$ se e solo se $p \Vdash \varphi$.
+  \item Dimostrare che se $p \Vdash \varphi \vee \psi$, allora esiste $q \le p$ con $q \Vdash \varphi$ oppure $q \Vdash \psi$.
+  \item Dimostrare che se $p \Vdash \exists x\,\varphi(x)$, allora esistono $q \le p$ e un nome $\sigma$ in $M$ con $q \Vdash \varphi(\sigma)$.
+  \item Dimostrare che per ogni formula $\varphi$ l'insieme $D_\varphi$ dei decisori è denso in $\mathbb{P}$ e appartiene a $M$.
+  \item Dimostrare che $\mathbf{1} \Vdash \varphi \vee \neg\varphi$ per ogni formula $\varphi$ con parametri in $M$.
+  \item Dimostrare che se $p \Vdash \varphi$ allora $p \Vdash \neg\neg\varphi$.
+  \item Dimostrare che se $p \Vdash \varphi$ e $q \le p$ allora $q \Vdash \varphi$ (Lemma~\ref{lem:rafforzamento}), usando il Lemma~\ref{lem:density-generale} e non l'induzione.
+  \item Dimostrare che se $M$ è numerabile e $p \Vdash \varphi$, allora esistono un filtro $M$-generico $G$ con $p \in G$ e $M[G] \models \varphi$.
+\end{enumerate}
+
+\subsection{Soluzioni di tre esercizi scelti}
+
+\noindent\textbf{Soluzione dell'Esercizio 4.1.} Per $\sigma \in \tau$: se $p \Vdash \sigma \in \tau$ e $q \le p$, allora per ogni $r \le q$ si ha $r \le p$ per transitività, e quindi esistono $u \le r$, $\sigma'$, $q'$ con $\langle \sigma', q'\rangle \in \tau$, $u \le q'$ e $u \Vdash \sigma = \sigma'$; questo è esattamente $q \Vdash \sigma \in \tau$. Per $\sigma = \tau$: se $p \Vdash \sigma = \tau$ e $q \le p$, allora per ogni $s \in \mathrm{dom}(\sigma)\cup\mathrm{dom}(\tau)$ e ogni $r \le q$ si ha $r \le p$, dunque $r \Vdash s \in \sigma \leftrightarrow r \Vdash s \in \tau$; che è $q \Vdash \sigma = \tau$.
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 4.3.} Per il Corollario~\ref{cor:non-negato}, $p \Vdash \neg\neg\varphi$ se e solo se non esiste $q \le p$ con $q \Vdash \neg\varphi$; per lo stesso corollario (applicato a $p$ e $\neg\varphi$), questo è equivalente a $p \Vdash \varphi$. In modo diretto: se $p \Vdash \neg\neg\varphi$ e $p \not\Vdash \varphi$, il Lemma~\ref{lem:density-generale} fornisce un raffinamento $q \le p$ che forza $\neg\varphi$, contro $p \Vdash \neg\neg\varphi$.
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 4.7.} Per la Proposizione~\ref{prop:clausole-derivate}(1), $\mathbf{1} \Vdash \varphi \vee \neg\varphi$ se e solo se l'insieme $\{q \le \mathbf{1} : q \Vdash \varphi \text{ oppure } q \Vdash \neg\varphi\}$ è denso sotto $\mathbf{1}$. Ma $\{q \le \mathbf{1} : \ldots\}$ è l'insieme $D_\varphi$ dei decisori, che è denso in $\mathbb{P}$ per il Lemma~\ref{lem:decisioni}. Insieme all'osservazione che ogni $q \in P$ soddisfa $q \le \mathbf{1}$ (campo \leanid{one_le} di \leanid{ForcingPoset}), questo conclude.
+
+\subsection{Riepilogo del Capitolo 4}
+
+La Tabella~\ref{tab:v2-cap4-map} riassume lo stato dei risultati del capitolo: per ogni risultato classico indica se esso è formalizzato nel progetto Lean~4 e quale dichiarazione del Capitolo~3 lo prepara.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.36\textwidth} p{0.17\textwidth} p{0.37\textwidth}@{}}
+\caption{Risultati del Capitolo 4 e loro stato di formalizzazione.}\label{tab:v2-cap4-map}\\
+\toprule
+\textbf{Risultato} & \textbf{Stato} & \textbf{Riferimento Lean} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Risultato} & \textbf{Stato} & \textbf{Riferimento Lean} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Relazione di forcing $p \Vdash \varphi$ & non formalizzata & -- \\
+Rafforzamento (Lemma~\ref{lem:rafforzamento}) & non formalizzato & -- \\
+Coerenza (Lemma~\ref{lem:coerenza}) & non formalizzato & -- \\
+Riflessività dell'uguaglianza forzata & non formalizzato & -- \\
+Clausole derivate per $\vee$ e $\to$ & non formalizzate & -- \\
+Lemma di definibilità (Teorema~\ref{thm:definibilita-cap4}) & non formalizzato & nomi in $M$: \leanid{IsPName}, \leanid{checkName} \\
+Densità dell'appartenenza forzata & non formalizzato & \leanid{valG}, \leanid{mem_valG} \\
+Densità dell'uguaglianza forzata & non formalizzato & \leanid{valG}, \leanid{mem_valG} \\
+Lemma delle decisioni & non formalizzato & -- \\
+Lemma di verità per le formule atomiche & non formalizzato & \leanid{valG} (Capitolo~3) \\
+Lemma di verità (Teorema~\ref{thm:lemma-verita-cap4}) & non formalizzato & \leanid{mgCarrier} (Capitolo~3) \\
+Teorema di forcing (Teorema~\ref{thm:teorema-forcing-cap4}) & non formalizzato & -- \\
+\midrule
+Costruzione del carrier $M[G]$ & formalizzata & \leanid{mgCarrier} \\
+Valutazione del nome canonico & formalizzata & \leanid{valG_checkName} \\
+Valutazione del nome generico & formalizzata & \leanid{valG_GName} \\
+Modello esteso $M[G]$ come \leanid{TransZFModel} & formalizzata & \leanidb{PNameGenericExtension.toTransZFModel} \\
+Estensione $M \hookrightarrow_t M[G]$ & formalizzata & \leanid{PNameGenericExtension.ext_toModel} \\
+\midrule
+Lemma di verità modale (ipotesi) & assunto come ipotesi & \leanid{hTruth} in \leanidb{completeness_from_canonical_truthLemma} \\
+\end{longtable}
+}
+
+\noindent
+La tabella separa due livelli che conviene non confondere: i risultati \emph{formalizzati} del Capitolo~3 (nomi, valutazione, carrier, modello esteso) e i risultati \emph{classici} di questo capitolo (forzamento, definibilità, verità, teorema di forcing), che il testo dimostra ma che il progetto Lean~4 non contiene ancora. L'unica occorrenza di una nozione di ``lemma di verità'' nel codice riguarda la logica modale dinamica ed è un'ipotesi, non un teorema: la distinzione è ribadita nella Sezione~\ref{sec:bilancio-cap4}.
+
+\begin{intuizione}[Verso il prossimo capitolo]
+Con il lemma di verità e il teorema di forcing a disposizione, il programma del Volume~II si chiude: i capitoli successivi applicano la macchina ai due esempi guida del Capitolo~2, il forcing di Cohen e il collasso di Lévy, per studiare l'aggiunta di reali, la preservazione dei cardinali e la confutazione interna dell'ipotesi del continuo. Il lettore che ha seguito il percorso riconosce ora la struttura complessiva: i modelli transitivi interni (Capitolo~1) sono gli stati; gli ordini di forcing e i filtri generici (Capitolo~2) sono le frecce; i nomi e la valutazione (Capitolo~3) costruiscono l'estensione; il teorema di forcing (questo capitolo) dà la semantica; la logica modale dinamica del prossimo capitolo darà la sintassi.
+\end{intuizione}

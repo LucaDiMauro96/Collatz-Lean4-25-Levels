@@ -1,0 +1,20 @@
+PASS: exact direction-C audit for all 1<=K<=6
+[REFUTED] C truncTransfer identity
+[REFUTED] C requested nonunique-stationary and no-mixing
+[PASS] C actual truncation and noncontraction K4,K6
+REFUTED: identity; every-vector stationarity; nonuniform stationarity K<=6; no-mixing K<=6
+PROVED: row/column stochasticity, mass, positivity, uniform invariance
+K=1: T^1=mass/uniform projection; T delta1 support=[[0, '1/2'], [1, '1/2']]
+K=2: T^2=mass/uniform projection; T delta1 support=[[0, '1/2'], [2, '1/2']]
+K=3: T^3=mass/uniform projection; T delta1 support=[[2, '1/2'], [6, '1/2']]
+K=4: T^4=mass/uniform projection; T delta1 support=[[2, '1/2'], [10, '1/2']]
+  contraction witness output=[[2, '1'], [5, '-1'], [10, '1'], [13, '-1']]
+  mass=0; sup 1->1; l1 4->4; l2^2 4->4; no one-step c<1
+K=5: T^5=mass/uniform projection; T delta1 support=[[2, '1/2'], [18, '1/2']]
+K=6: T^6=mass/uniform projection; T delta1 support=[[2, '1/2'], [34, '1/2']]
+  contraction witness output=[[2, '1'], [5, '-1'], [34, '1'], [37, '-1']]
+  mass=0; sup 1->1; l1 4->4; l2^2 4->4; no one-step c<1
+OPEN (Lean): general-K projection formula; compilation/warnings/axioms/RSS
+Python elapsed_seconds=0.729612; maxrss_KiB=19016
+JSON_sha256=ff17aef849d318c5793ea5f161976f775c43a6ae9a06e0d71bcbe9c976a9ac3d
+script_sha256=f7f15aa319eba7aa5df739a3d0a127024bb3f0fc5b9c627451aa10d0f520bca0

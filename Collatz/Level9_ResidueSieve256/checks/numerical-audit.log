@@ -1,0 +1,7 @@
+'CollatzResidueSieve256Audit.survivor_list_certificate' does not depend on any axioms
+'CollatzResidueSieve256Audit.small_descent_certificate' depends on axioms: [propext]
+'CollatzResidueSieve256Audit.exists_size_or_value_descent_of_small' depends on axioms: [propext, Quot.sound]
+'CollatzResidueSieve256Audit.good_count' does not depend on any axioms
+'CollatzResidueSieve256Audit.correction_bound_by_odds_certificate' depends on axioms: [propext]
+'CollatzResidueSieve256Audit.finite_nonDescent_certificate' does not depend on any axioms
+'CollatzResidueSieve256Audit.value_descent_does_not_imply_size_descent' depends on axioms: [propext, Quot.sound]

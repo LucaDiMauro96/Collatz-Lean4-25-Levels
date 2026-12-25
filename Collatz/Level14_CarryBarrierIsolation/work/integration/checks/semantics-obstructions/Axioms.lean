@@ -1,0 +1,22 @@
+import SemanticsObstructions
+
+/-! Generated: every named public source declaration. -/
+
+set_option warningAsError true
+
+#print axioms CollatzCarryBarrierAudit.Nat.popCount
+#print axioms CollatzCarryBarrierAudit.bitIslands
+#print axioms CollatzCarryBarrierAudit.acceleratedStep
+#print axioms CollatzCarryBarrierAudit.acceleratedOrbit
+#print axioms CollatzCarryBarrierAudit.true_mem_bits
+#print axioms CollatzCarryBarrierAudit.popCount_pos
+#print axioms CollatzCarryBarrierAudit.bitIslands_pos
+#print axioms CollatzCarryBarrierAudit.acceleratedStep_pos
+#print axioms CollatzCarryBarrierAudit.acceleratedOrbit_pos
+#print axioms CollatzCarryBarrierAudit.no_popCount_drop_of_eq_one
+#print axioms CollatzCarryBarrierAudit.no_bitIslands_drop_of_eq_one
+#print axioms CollatzCarryBarrierAudit.pure_bitIslands_fails_at_three
+#print axioms CollatzCarryBarrierAudit.pure_popCount_fails_at_four
+#print axioms CollatzCarryBarrierAudit.bitIslands_three_eq_one
+#print axioms CollatzCarryBarrierAudit.bitIslands_four_eq_two
+#print axioms CollatzCarryBarrierAudit.bitIslands_850_eq_eight

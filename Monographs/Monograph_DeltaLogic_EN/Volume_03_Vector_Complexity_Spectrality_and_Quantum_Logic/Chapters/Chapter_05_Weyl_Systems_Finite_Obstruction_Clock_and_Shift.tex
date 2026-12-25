@@ -1,0 +1,2123 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CAPITOLO 5 — Sistemi di Weyl su spazi di Hilbert, ostruzione finita e clock-and-shift
+% ============================================================
+\chapter{Weyl Systems on Hilbert Spaces, Finite Obstruction and Clock-and-Shift}
+\label{ch:sistemi-weyl}
+
+\begin{intuizione}[From matrices to unitary operators]
+Chapter~3 built $2\times 2$ chirality as $\chi_{\mathrm{CL}} = -\sigma_Y$, Chapter~4 carried it to $3\times 3$, $4\times 4$ and $n\times n$ with the Gell-Mann matrices. In all these cases the generators $U_C$ and $U_L$ were finite matrices, and the Weyl relation reduced to the anticommutation $U_C U_L = - U_L U_C$, that is, to the case $\theta = \pi$. This chapter leaves finite dimension: $U_C$ and $U_L$ become unitary operators on a complex Hilbert space $\mathcal{H}$, even infinite-dimensional, linked by the Weyl relation $U_C U_L = e^{i\theta} U_L U_C$ with $\sin\theta \ne 0$. The Weyl product $W = U_C U_L$ and its normalised anti-Hermitian part $\hat\chi = \frac{1}{2i}(W - W^\dagger)$ take the place of $W$ and $\chi_{\mathrm{CL}}$. The chapter then proves two complementary facts: in finite dimension a realisation exists only if $(e^{i\theta})^d = 1$ (obstruction), and in every dimension $d \ge 3$ the clock-and-shift pair realises it with $\theta = 2\pi/d$. The circle is closed by the Koopman lifting on $L^2(S,\mu)$ and by the unitary category with its functor to the groupoid of types.
+\end{intuizione}
+
+\noindent
+Chapter~4 closed the finite-dimensional chiral hierarchy: the Gell-Mann matrices, the complementary projector $P_{\mathrm{comp},n}$ and the identity $\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n}$. The present chapter makes the leap that Volume~II had prepared on the logical side and that Volume~III tackles on the analytic side: the forcing operators are no longer $n\times n$ matrices, but unitary operators on a complex Hilbert space $\mathcal{H}$, complete and with an inner product. The Weyl relation
+\[
+  U_C U_L = e^{i\theta} U_L U_C, \qquad \sin\theta \ne 0,
+\]
+generalises the anticommutation of Chapter~3: for $\theta = \pi$ one has $e^{i\theta} = -1$ and recovers $U_C U_L = - U_L U_C$, the case of the Pauli matrices. For $\theta \notin \pi\mathbb{Z}$ the two operators do not commute ``maximally'': the product $W = U_C U_L$ is a unitary operator whose normalised anti-Hermitian part is the chiral observable of the chapter.
+
+The chapter answers five questions.
+\begin{enumerate}
+  \item What is a unitary Weyl system on a Hilbert space, and why is chirality defined as $\hat\chi = \frac{1}{2i}(W - W^\dagger)$ and not with the normalised commutator (\S\ref{sec:cap5-weyl})?
+  \item Why does a Weyl system in finite dimension exist only if $(e^{i\theta})^d = 1$ (\S\ref{sec:cap5-ostruzione})?
+  \item How is the clock-and-shift pair concretely built on $\mathbb{C}^d$, and why is $d \ge 3$ needed (\S\ref{sec:cap5-clock})?
+  \item What does the uncertainty principle become for bounded operators, and how is the expectation value of a self-adjoint observable computed (\S\ref{sec:cap5-stati})?
+  \item How is the Baire shift lifted to a unitary operator on $L^2(S,\mu)$, and how is everything organised into a unitary category with a functor to the groupoid of types (\S\ref{sec:cap5-koopman} and \S\ref{sec:cap5-categoria})?
+\end{enumerate}
+
+\noindent
+The chapter is the fifth of Volume~III. It uses two modules: \leanfile{DeltaLog/DLHilbertian.lean} (namespace \leanidb{DeltaQuantumHilbert} and \leanidb{DeltaQuantumHilbert.WeylForcingSystem}; namespace \leanidb{DeltaQuantumHilbert.SpectralAndLindblad}; namespace \leanidb{DeltaQuantumHilbert.CategoricalHoTT}; namespace \leanidb{DeltaQuantumHilbert.DissipativeLifting}; and a set of declarations at the root of the module for the Koopman lifting and the product dynamics) and \leanfile{DeltaLog/DLQuantumComplete.lean} (namespace \leanid{DeltaQuantumComplete}: the finite-dimensional obstruction, the clock-and-shift pair and the unitary category). The typographic conventions are those of the preceding chapters; $\mathcal{H}$ denotes a complete complex Hilbert space, $H \to_L[\mathbb{C}] H$ the algebra of bounded operators, $\dagger$ the adjoint.
+
+% ------------------------------------------------------------
+\section{The unitary Weyl system}
+\label{sec:cap5-weyl}
+
+\begin{intuizione}[Why unitary, and why not self-adjoint]
+A Weyl system describes two forcing operations --- one Cohen, one Lévy --- acting on a vector state space. The choice of \emph{unitary} operators is the most economical: they preserve the inner product and hence probabilities; they do not require $U_C$ and $U_L$ to be self-adjoint, and indeed in the $2\times 2$ realisation of Chapter~3 the Pauli matrices $\sigma_X$ and $\sigma_Z$ are self-adjoint but their product $W = U_C U_L$ is not at all. It is the product $W$, not the factors, that carries the phase of the Weyl relation. The chirality $\hat\chi$ is the normalised anti-Hermitian part of $W$: it is the observable that measures how far $W$ is from being self-adjoint.
+\end{intuizione}
+
+\begin{definizione}[Unitary Weyl system]
+\label{def:cap5-weylsystem}
+Let $H$ be a complete complex Hilbert space. A \leanid{WeylForcingSystem} $H$ is a structure with the fields
+\begin{itemize}
+  \item two bounded operators $U_C, U_L : H \to_L[\mathbb{C}] H$;
+  \item a phase $\theta \in \mathbb{R}$ with $\sin\theta \ne 0$;
+  \item the four unitarity laws $U_C^\dagger U_C = U_C U_C^\dagger = U_L^\dagger U_L = U_L U_L^\dagger = 1$;
+  \item the Weyl relation $U_C U_L = e^{i\theta}\, U_L U_C$.
+\end{itemize}
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{WeylForcingSystem}]
+\label{lean:weylsystem}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert}:
+\begin{lstlisting}
+structure WeylForcingSystem (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] where
+  U_C : H →L[ℂ] H
+  U_L : H →L[ℂ] H
+  θ : ℝ
+  /-- Fase non banale: `θ ∉ πℤ` (le due unitarie non commutano). -/
+  sin_θ_ne_zero : Real.sin θ ≠ 0
+  U_C_unitary_left : ContinuousLinearMap.adjoint U_C * U_C = 1
+  U_C_unitary_right : U_C * ContinuousLinearMap.adjoint U_C = 1
+  U_L_unitary_left : ContinuousLinearMap.adjoint U_L * U_L = 1
+  U_L_unitary_right : U_L * ContinuousLinearMap.adjoint U_L = 1
+  weyl_comm : U_C * U_L = Complex.exp (Complex.I * (θ : ℂ)) • (U_L * U_C)
+\end{lstlisting}
+The adjoint of a bounded operator is \leanid{ContinuousLinearMap.adjoint}; the structure does not require $U_C$ and $U_L$ to be self-adjoint, nor their product. The condition $\sin\theta \ne 0$ excludes the trivial phases $\theta \in \pi\mathbb{Z}$: they are the cases in which the two operators commute or anticommute with real phase.
+\end{leanboxlong}
+
+\subsection{The Weyl product and the normalised chirality}
+
+\begin{definizione}[Weyl product and chirality]
+\label{def:cap5-W-chi}
+For a Weyl system $S : \leanid{WeylForcingSystem}\ H$ one sets
+\[
+  W := U_C U_L, \qquad
+  \hat\chi := \frac{1}{2i}\,\bigl(W - W^\dagger\bigr).
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{W} and \leanid{chi}]
+\label{lean:W-chi}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.WeylForcingSystem}:
+\begin{lstlisting}
+noncomputable def W (S : WeylForcingSystem H) : H →L[ℂ] H := S.U_C * S.U_L
+
+noncomputable def chi (S : WeylForcingSystem H) : H →L[ℂ] H :=
+  ((1 : ℂ) / (2 * Complex.I)) • (S.W - ContinuousLinearMap.adjoint S.W)
+\end{lstlisting}
+Chirality is the anti-Hermitian part of $W$ rescaled by $1/(2i)$: if $W = A + iB$ with $A$, $B$ self-adjoint, then $\hat\chi = B$.
+\end{leanbox}
+
+\subsection{Unitarity of the Weyl product}
+
+\begin{proposizione}[The adjoint of $W$]
+\label{prop:cap5-W-adjoint}
+One has $W^\dagger = U_L^\dagger U_C^\dagger$.
+In Lean: \leanid{W_adjoint}.
+\end{proposizione}
+
+\begin{proof}
+It is the rule $(AB)^\dagger = B^\dagger A^\dagger$ for the adjoint of a product of bounded operators: $W = U_C U_L$, hence $W^\dagger = (U_C U_L)^\dagger = U_L^\dagger U_C^\dagger$.
+\end{proof}
+
+\begin{leanbox}[\leanid{W_adjoint}]
+\label{lean:w-adjoint}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.WeylForcingSystem}:
+\begin{lstlisting}
+theorem W_adjoint (S : WeylForcingSystem H) :
+    ContinuousLinearMap.adjoint S.W =
+      ContinuousLinearMap.adjoint S.U_L * ContinuousLinearMap.adjoint S.U_C := by
+  rw [W, ← ContinuousLinearMap.star_eq_adjoint, star_mul, ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.star_eq_adjoint]
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[$W$ is unitary]
+\label{prop:cap5-W-unitary}
+One has
+\[
+  W^\dagger W = 1, \qquad W W^\dagger = 1.
+\]
+In Lean: \leanid{W_unitary_left} and \leanid{W_unitary_right}.
+\end{proposizione}
+
+\begin{proof}
+For the first identity: $W^\dagger W = U_L^\dagger U_C^\dagger U_C U_L = U_L^\dagger (U_C^\dagger U_C) U_L = U_L^\dagger U_L = 1$. The second is analogous: $W W^\dagger = U_C U_L U_L^\dagger U_C^\dagger = U_C (U_L U_L^\dagger) U_C^\dagger = U_C U_C^\dagger = 1$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{W_unitary_left} and \leanid{W_unitary_right}]
+\label{lean:w-unitary}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.WeylForcingSystem}:
+\begin{lstlisting}
+theorem W_unitary_left (S : WeylForcingSystem H) :
+    ContinuousLinearMap.adjoint S.W * S.W = 1 := by
+  calc ContinuousLinearMap.adjoint S.W * S.W
+      = (ContinuousLinearMap.adjoint S.U_L * ContinuousLinearMap.adjoint S.U_C) *
+          (S.U_C * S.U_L) := by rw [W_adjoint, W]
+    _ = ContinuousLinearMap.adjoint S.U_L *
+          ((ContinuousLinearMap.adjoint S.U_C * S.U_C) * S.U_L) := by noncomm_ring
+    _ = ContinuousLinearMap.adjoint S.U_L * ((1 : H →L[ℂ] H) * S.U_L) := by
+          rw [S.U_C_unitary_left]
+    _ = ContinuousLinearMap.adjoint S.U_L * S.U_L := by rw [one_mul]
+    _ = 1 := S.U_L_unitary_left
+
+theorem W_unitary_right (S : WeylForcingSystem H) :
+    S.W * ContinuousLinearMap.adjoint S.W = 1 := by
+  calc S.W * ContinuousLinearMap.adjoint S.W
+      = (S.U_C * S.U_L) *
+          (ContinuousLinearMap.adjoint S.U_L * ContinuousLinearMap.adjoint S.U_C) := by
+          rw [W_adjoint, W]
+    _ = S.U_C * (S.U_L * ContinuousLinearMap.adjoint S.U_L) *
+          ContinuousLinearMap.adjoint S.U_C := by noncomm_ring
+    _ = S.U_C * (1 : H →L[ℂ] H) * ContinuousLinearMap.adjoint S.U_C := by
+          rw [S.U_L_unitary_right]
+    _ = S.U_C * ContinuousLinearMap.adjoint S.U_C := by rw [mul_one]
+    _ = 1 := S.U_C_unitary_right
+\end{lstlisting}
+The two proofs are associative computations: one inserts the identities $U_C^\dagger U_C = 1$ and $U_L U_L^\dagger = 1$ at the right point and closes with \leanid{noncomm_ring}.
+\end{leanboxlong}
+
+\begin{proposizione}[$W$ is non-zero]
+\label{prop:cap5-W-ne-zero}
+If $H$ is non-trivial (\leanid{Nontrivial H}), then $W \ne 0$.
+In Lean: \leanid{W_ne_zero}.
+\end{proposizione}
+
+\begin{proof}
+If $W = 0$, then $W^\dagger W = 0$; but $W^\dagger W = 1$, against $1 \ne 0$ in a non-trivial space.
+\end{proof}
+
+\begin{leanbox}[\leanid{W_ne_zero}]
+\label{lean:w-ne-zero}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.WeylForcingSystem}:
+\begin{lstlisting}
+theorem W_ne_zero [Nontrivial H] (S : WeylForcingSystem H) : S.W ≠ 0 := by
+  intro h
+  have h1 := S.W_unitary_left
+  rw [h, mul_zero] at h1
+  exact one_ne_zero h1.symm
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{Chirality is self-adjoint}
+
+The first theorem of the chapter is the reason why the definition of $\hat\chi$ was chosen in the form $(1/(2i))(W - W^\dagger)$: it is self-adjoint for \emph{every} pair of unitary operators, without additional hypotheses on the phase.
+
+\begin{teorema}[The Weyl chirality is self-adjoint]
+\label{thm:cap5-chi-selfadjoint}
+For every Weyl system $S : \leanid{WeylForcingSystem}\ H$ one has
+\[
+  \hat\chi^\dagger = \hat\chi .
+\]
+In Lean: \leanid{weyl_chi_selfAdjoint} (form \leanid{IsSelfAdjoint}) and \leanid{chi_adjoint_eq}.
+\end{teorema}
+
+\begin{proof}
+One writes $\hat\chi = c\,(W - W^\dagger)$ with $c = 1/(2i)$. The conjugate of $c$ is $-c$: $\overline{1/(2i)} = 1/(-2i) = -1/(2i)$. The adjoint of $W - W^\dagger$ is $W^\dagger - W = -(W - W^\dagger)$. The product of the two signs gives $\hat\chi^\dagger = (-c)\cdot(-(W - W^\dagger)) = c(W - W^\dagger) = \hat\chi$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{weyl_chi_selfAdjoint} and \leanid{chi_adjoint_eq}]
+\label{lean:chi-selfadjoint}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.WeylForcingSystem}:
+\begin{lstlisting}
+theorem weyl_chi_selfAdjoint (S : WeylForcingSystem H) : IsSelfAdjoint S.chi := by
+  have hc : star ((1 : ℂ) / (2 * Complex.I)) = -((1 : ℂ) / (2 * Complex.I)) := by
+    have h : ((1 : ℂ) / (2 * Complex.I)) = - Complex.I / 2 := by
+      field_simp
+      norm_num [Complex.I_mul_I]
+    rw [h, star_div₀, star_neg, star_ofNat, Complex.star_def, Complex.conj_I]
+    ring
+  unfold chi
+  rw [IsSelfAdjoint, star_smul, hc, star_sub, ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.star_eq_adjoint,
+    ContinuousLinearMap.adjoint_adjoint]
+  module
+
+theorem chi_adjoint_eq (S : WeylForcingSystem H) :
+    ContinuousLinearMap.adjoint S.chi = S.chi := by
+  have h := S.weyl_chi_selfAdjoint
+  rwa [IsSelfAdjoint, ContinuousLinearMap.star_eq_adjoint] at h
+\end{lstlisting}
+For bounded operators Mathlib's star is the adjoint (\leanid{ContinuousLinearMap.star_eq_adjoint}): \leanid{IsSelfAdjoint S.chi} is equivalent to $S.\mathrm{chi}^\dagger = S.\mathrm{chi}$.
+\end{leanboxlong}
+
+\subsection{The Weyl decomposition}
+
+\begin{definizione}[Self-adjoint part of $W$]
+\label{def:cap5-selfadjointpart}
+One sets
+\[
+  A := \frac{1}{2}\,\bigl(W + W^\dagger\bigr).
+\]
+\end{definizione}
+
+\begin{proposizione}[$A$ is self-adjoint]
+\label{prop:cap5-A-selfadjoint}
+One has $A^\dagger = A$.
+In Lean: \leanid{selfAdjointPart_isSelfAdjoint}.
+\end{proposizione}
+
+\begin{proof}
+$(W + W^\dagger)^\dagger = W^\dagger + W = W + W^\dagger$ and the factor $1/2$ is real.
+\end{proof}
+
+\begin{teorema}[Weyl decomposition]
+\label{thm:cap5-weyl-decomp}
+One has
+\[
+  W = A + i\,\hat\chi .
+\]
+In Lean: \leanid{W_eq_selfAdjointPart_add_I_chi}.
+\end{teorema}
+
+\begin{proof}
+$A + i\hat\chi = \frac12(W + W^\dagger) + i\cdot\frac{1}{2i}(W - W^\dagger) = \frac12(W + W^\dagger) + \frac12(W - W^\dagger) = W$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{selfAdjointPart} and \leanid{W_eq_selfAdjointPart_add_I_chi}]
+\label{lean:weyl-decomp}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.WeylForcingSystem}:
+\begin{lstlisting}
+noncomputable def selfAdjointPart (S : WeylForcingSystem H) : H →L[ℂ] H :=
+  ((1 : ℂ) / 2) • (S.W + ContinuousLinearMap.adjoint S.W)
+
+theorem selfAdjointPart_isSelfAdjoint (S : WeylForcingSystem H) :
+    IsSelfAdjoint S.selfAdjointPart := by
+  have hc : star ((1 : ℂ) / 2) = ((1 : ℂ) / 2) := by
+    rw [star_div₀, star_one, star_ofNat]
+  unfold selfAdjointPart
+  rw [IsSelfAdjoint, star_smul, hc, star_add, ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.star_eq_adjoint,
+    ContinuousLinearMap.adjoint_adjoint]
+  rw [add_comm]
+
+theorem W_eq_selfAdjointPart_add_I_chi (S : WeylForcingSystem H) :
+    S.W = S.selfAdjointPart + Complex.I • S.chi := by
+  have hI : Complex.I * ((1 : ℂ) / (2 * Complex.I)) = ((1 : ℂ) / 2) := by
+    field_simp
+  unfold chi selfAdjointPart
+  rw [smul_smul, hI]
+  module
+\end{lstlisting}
+The decomposition says that $W$ is the sum of a self-adjoint part $A$ and of $i$ times a self-adjoint part $\hat\chi$: it is the operator version of $e^{i\theta} = \cos\theta + i\sin\theta$.
+\end{leanboxlong}
+
+\subsection{The Weyl relation solved, and why the commutator is not enough}
+
+\begin{proposizione}[Inverse form of the Weyl relation]
+\label{prop:cap5-weyl-inv}
+One has
+\[
+  U_L U_C = e^{-i\theta}\, U_C U_L .
+\]
+In Lean: \leanid{weyl_comm_inv}.
+\end{proposizione}
+
+\begin{proof}
+From the relation $U_C U_L = e^{i\theta} U_L U_C$ one multiplies on the left by $e^{-i\theta}$: $e^{-i\theta} U_C U_L = U_L U_C$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{weyl_comm_inv}]
+\label{lean:weyl-inv}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.WeylForcingSystem}:
+\begin{lstlisting}
+theorem weyl_comm_inv (S : WeylForcingSystem H) :
+    S.U_L * S.U_C =
+      Complex.exp (-(Complex.I * (S.θ : ℂ))) • (S.U_C * S.U_L) := by
+  have hc : Complex.exp (-(Complex.I * (S.θ : ℂ))) * Complex.exp (Complex.I * (S.θ : ℂ)) = 1 := by
+    rw [← Complex.exp_add]
+    simp
+  calc S.U_L * S.U_C
+      = (Complex.exp (-(Complex.I * (S.θ : ℂ))) *
+            Complex.exp (Complex.I * (S.θ : ℂ))) • (S.U_L * S.U_C) := by
+        rw [hc, one_smul]
+    _ = Complex.exp (-(Complex.I * (S.θ : ℂ))) •
+          (Complex.exp (Complex.I * (S.θ : ℂ)) • (S.U_L * S.U_C)) := by
+        rw [smul_smul]
+    _ = Complex.exp (-(Complex.I * (S.θ : ℂ))) • (S.U_C * S.U_L) := by
+        rw [← S.weyl_comm]
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{teorema}[The Weyl commutator is a scalar multiple of $W$]
+\label{thm:cap5-commutator}
+One has
+\[
+  U_C U_L - U_L U_C = \bigl(1 - e^{-i\theta}\bigr)\, U_C U_L .
+\]
+In Lean: \leanid{commutator_eq_smul}.
+\end{teorema}
+
+\begin{proof}
+One substitutes $U_L U_C = e^{-i\theta} U_C U_L$ and factors out $U_C U_L$: $U_C U_L - e^{-i\theta} U_C U_L = (1 - e^{-i\theta}) U_C U_L$.
+\end{proof}
+
+\begin{leanbox}[\leanid{commutator_eq_smul}]
+\label{lean:commutator}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.WeylForcingSystem}:
+\begin{lstlisting}
+theorem commutator_eq_smul (S : WeylForcingSystem H) :
+    S.U_C * S.U_L - S.U_L * S.U_C =
+      (1 - Complex.exp (-(Complex.I * (S.θ : ℂ)))) • (S.U_C * S.U_L) := by
+  rw [weyl_comm_inv S, sub_smul, one_smul]
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+The preceding theorem explains why the ``naive'' definition of chirality as a normalised commutator does not work in general.
+
+\begin{teorema}[The old chirality is a scalar multiple of $W$]
+\label{thm:cap5-oldchi}
+One has
+\[
+  \frac{1}{2i\sin\theta}\,\bigl(U_C U_L - U_L U_C\bigr)
+  = \frac{1 - e^{-i\theta}}{2i\sin\theta}\, U_C U_L .
+\]
+In Lean: \leanid{oldChi_eq_smul}.
+\end{teorema}
+
+\begin{proof}
+One inserts Theorem~\ref{thm:cap5-commutator} and factors out the scalar $1/(2i\sin\theta)$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{oldChi_eq_smul}]
+\label{lean:oldchi}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.WeylForcingSystem}:
+\begin{lstlisting}
+theorem oldChi_eq_smul (S : WeylForcingSystem H) :
+    ((1 : ℂ) / (2 * Complex.I * (Real.sin S.θ : ℂ))) •
+        (S.U_C * S.U_L - S.U_L * S.U_C)
+      = (((1 - Complex.exp (-(Complex.I * (S.θ : ℂ)))) /
+            (2 * Complex.I * (Real.sin S.θ : ℂ)))) • (S.U_C * S.U_L) := by
+  rw [commutator_eq_smul, smul_smul]
+  congr 1
+  ring
+\end{lstlisting}
+\end{leanboxlong}
+
+\medskip
+\noindent\textbf{Remark (Why the normalised commutator is the wrong choice).}\label{oss:cap5-perche-chi}
+Theorem~\ref{thm:cap5-oldchi} shows that $(1/(2i\sin\theta))[U_C,U_L]$ is a scalar multiple of the product $W = U_C U_L$, not a self-adjoint operator in general; its self-adjointness would follow only from additional hypotheses on $W$. Worse: in the concrete case of the Pauli matrices of Chapter~3, $U_C = \sigma_X$ and $U_L = \sigma_Z$ anticommute, that is $\theta = \pi$ and $\sin\theta = 0$: the coefficient $1/(2i\sin\theta)$ is not even defined. The definition $\hat\chi = \frac{1}{2i}(W - W^\dagger)$ avoids both problems: it is self-adjoint for every pair of unitaries (Theorem~\ref{thm:cap5-chi-selfadjoint}) and does not contain the sine of the phase. The price is that $\hat\chi$ is not the commutator of the factors but the anti-Hermitian part of their product: it is the choice that the rest of the volume adopts.
+
+% ------------------------------------------------------------
+\section{The finite-dimensional obstruction}
+\label{sec:cap5-ostruzione}
+
+\begin{intuizione}[The determinant does not forgive]
+In finite dimension $d$ the determinant is a multiplicative function. Applied to the Weyl relation $U_C U_L = e^{i\theta} U_L U_C$ it gives
+\[
+  \det(U_C)\det(U_L) = (e^{i\theta})^d \det(U_L)\det(U_C).
+\]
+If the two determinants are non-zero, one cancels the product and is left with $(e^{i\theta})^d = 1$. It is a purely algebraic obstruction: in finite dimension the only admissible phases are the $d$-th roots of unity. The clock-and-shift construction of \S\ref{sec:cap5-clock} shows that the obstruction is exact: with $\theta = 2\pi/d$ one has $(e^{i\theta})^d = 1$ and the realisation exists.
+\end{intuizione}
+
+\begin{teorema}[Constraint on the determinant]
+\label{thm:cap5-weyl-det}
+Let $d \ge 1$ and let $U_C, U_L$ be $d\times d$ matrices with complex entries such that
+\[
+  U_C U_L = e^{i\theta} \bullet (U_L U_C)
+\]
+for a real phase $\theta$. If $U_C$ and $U_L$ are invertible, then
+\[
+  \bigl(e^{i\theta}\bigr)^d = 1.
+\]
+In Lean: \leanid{weyl_det_constraint}.
+\end{teorema}
+
+\begin{proof}
+One takes the determinant of both sides. On the left: $\det(U_C U_L) = \det(U_C)\det(U_L)$. On the right: $\det(e^{i\theta} \bullet (U_L U_C)) = (e^{i\theta})^d \det(U_L)\det(U_C)$ by the rule $\det(c\bullet A) = c^d \det A$. Hence $\det(U_C)\det(U_L) = (e^{i\theta})^d \det(U_L)\det(U_C)$; since the product of the two determinants is non-zero, one cancels and is left with $(e^{i\theta})^d = 1$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{weyl_det_constraint}]
+\label{lean:weyl-det}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+theorem weyl_det_constraint (d : ℕ) (hd : 1 ≤ d)
+    (U_C U_L : Matrix (Fin d) (Fin d) ℂ) {θ : ℝ}
+    (h : U_C * U_L = Complex.exp (Complex.I * (θ : ℂ)) • (U_L * U_C))
+    (hC : U_C.det ≠ 0) (hL : U_L.det ≠ 0) :
+    (Complex.exp (Complex.I * (θ : ℂ))) ^ d = 1 := by
+  have _ := hd
+  have hdet := congrArg Matrix.det h
+  simp only [Matrix.det_mul, Matrix.det_smul, Fintype.card_fin] at hdet
+  rw [mul_comm U_L.det U_C.det] at hdet
+  have hprod : U_C.det * U_L.det ≠ 0 := mul_ne_zero hC hL
+  have h2 : (Complex.exp (Complex.I * (θ : ℂ))) ^ d * (U_C.det * U_L.det)
+      = 1 * (U_C.det * U_L.det) := by
+    rw [one_mul]
+    exact hdet.symm
+  exact mul_right_cancel₀ hprod h2
+\end{lstlisting}
+The proof applies \leanid{congrArg Matrix.det} to the Weyl relation, uses \leanid{Matrix.det_mul} and \leanid{Matrix.det_smul}, and cancels the non-zero factor with \texttt{mul\_right\_cancel}$_0$.
+\end{leanboxlong}
+
+\begin{teorema}[No finite-dimensional realisation]
+\label{thm:cap5-no-finite-dim}
+Let $d \ge 1$. If $(e^{i\theta})^d \ne 1$, there are no invertible $d\times d$ matrices $U_C$, $U_L$ with $U_C U_L = e^{i\theta}\bullet(U_L U_C)$.
+In Lean: \leanid{no_finite_dim_weyl_realization}.
+\end{teorema}
+
+\begin{proof}
+It is the immediate contrapositive of Theorem~\ref{thm:cap5-weyl-det}: the hypothesis $(e^{i\theta})^d \ne 1$ contradicts the conclusion of the determinant constraint.
+\end{proof}
+
+\begin{leanbox}[\leanid{no_finite_dim_weyl_realization}]
+\label{lean:no-finite-dim}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+theorem no_finite_dim_weyl_realization (d : ℕ) (hd : 1 ≤ d)
+    (U_C U_L : Matrix (Fin d) (Fin d) ℂ) {θ : ℝ}
+    (h : U_C * U_L = Complex.exp (Complex.I * (θ : ℂ)) • (U_L * U_C))
+    (hC : U_C.det ≠ 0) (hL : U_L.det ≠ 0)
+    (hnot : (Complex.exp (Complex.I * (θ : ℂ))) ^ d ≠ 1) : False :=
+  hnot (weyl_det_constraint d hd U_C U_L h hC hL)
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+The invertibility hypothesis can be weakened down to unitarity: a unitary matrix has non-zero determinant.
+
+\begin{proposizione}[A unitary matrix has non-zero determinant]
+\label{prop:cap5-det-unitary}
+If $U U^\dagger = 1$, then $\det U \ne 0$.
+In Lean: \leanid{det_ne_zero_of_mul_conjTranspose_eq_one}.
+\end{proposizione}
+
+\begin{proof}
+$\det(U)\det(U^\dagger) = \det(U U^\dagger) = \det 1 = 1$; hence $\det U$ cannot be $0$.
+\end{proof}
+
+\begin{leanbox}[\leanid{det_ne_zero_of_mul_conjTranspose_eq_one}]
+\label{lean:det-unitary}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+theorem det_ne_zero_of_mul_conjTranspose_eq_one {d : ℕ}
+    (U : Matrix (Fin d) (Fin d) ℂ) (hU : U * Uᴴ = 1) : U.det ≠ 0 := by
+  intro hdet
+  have h := congrArg Matrix.det hU
+  rw [Matrix.det_mul, Matrix.det_one] at h
+  rw [hdet, zero_mul] at h
+  exact zero_ne_one h
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[No finite-dimensional unitary realisation]
+\label{thm:cap5-no-unitary-finite-dim}
+Let $d \ge 1$. If $(e^{i\theta})^d \ne 1$, there are no $d\times d$ unitary matrices $U_C$, $U_L$ with $U_C U_L = e^{i\theta}\bullet(U_L U_C)$.
+In Lean: \leanid{no_unitary_finite_dim_weyl_realization}.
+\end{teorema}
+
+\begin{proof}
+One applies Theorem~\ref{thm:cap5-no-finite-dim} with the invertibility hypotheses provided by Proposition~\ref{prop:cap5-det-unitary}.
+\end{proof}
+
+\begin{leanbox}[\leanid{no_unitary_finite_dim_weyl_realization}]
+\label{lean:no-unitary-finite-dim}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+theorem no_unitary_finite_dim_weyl_realization (d : ℕ) (hd : 1 ≤ d)
+    (U_C U_L : Matrix (Fin d) (Fin d) ℂ) {θ : ℝ}
+    (h : U_C * U_L = Complex.exp (Complex.I * (θ : ℂ)) • (U_L * U_C))
+    (hC : U_C * U_Cᴴ = 1) (hL : U_L * U_Lᴴ = 1)
+    (hnot : (Complex.exp (Complex.I * (θ : ℂ))) ^ d ≠ 1) : False :=
+  no_finite_dim_weyl_realization d hd U_C U_L h
+    (det_ne_zero_of_mul_conjTranspose_eq_one U_C hC)
+    (det_ne_zero_of_mul_conjTranspose_eq_one U_L hL) hnot
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent\textbf{Remark (The obstruction is exact).}\label{oss:cap5-ostacolo-esatto}
+Theorem~\ref{thm:cap5-no-finite-dim} does not say that the Weyl relation is impossible in finite dimension: it says that the phase $e^{i\theta}$ must be a $d$-th root of unity. For $\theta = 2\pi/d$ one has $(e^{i\theta})^d = e^{2\pi i} = 1$ and the obstruction does not apply; for $\theta = \pi$ and $d = 2$ one has $(e^{i\pi})^2 = 1$, and indeed the Pauli matrices $\sigma_X, \sigma_Z$ realise the anticommutation. $\S\ref{sec:cap5-clock}$ builds the realisation for $\theta = 2\pi/d$ in every dimension $d$: the determinant obstruction is, in this sense, optimal.
+% ------------------------------------------------------------
+\section{The clock-and-shift pair}
+\label{sec:cap5-clock}
+
+\begin{intuizione}[The clock and the shift]
+The obstruction of \S\ref{sec:cap5-ostruzione} leaves only one possibility open in dimension $d$: the phase must be a $d$-th root of unity, that is $\theta = 2\pi k/d$. The choice $k = 1$ realises the Weyl system with two elementary matrices: the \emph{clock} $Z_d = \mathrm{diag}(1, \omega, \dots, \omega^{d-1})$, with $\omega = e^{2\pi i/d}$, and the cyclic \emph{shift} $X_d$, which sends the basis vector $e_j$ to $e_{j-1}$ (rotation by $d$ positions). The product $Z_d X_d$ differs from $X_d Z_d$ by the phase $\omega$: $Z_d X_d = \omega\, X_d Z_d$. It is the Weyl relation in its barest form: a clock that advances by one unit at every shift.
+\end{intuizione}
+
+\subsection{The phase of the clock}
+
+\begin{definizione}[The phase $\omega = e^{2\pi i/d}$]
+\label{def:cap5-clockphase}
+For $d : \mathbb{N}$ one sets
+\[
+  \omega_d := \exp\!\Bigl(\frac{2\pi}{d}\, i\Bigr) \in \mathbb{C}.
+\]
+In Lean: \leanid{clockPhase}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{clockPhase}]
+\label{lean:clockphase}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+noncomputable def clockPhase (d : ℕ) : ℂ :=
+  Complex.exp (((2 * Real.pi / (d : ℝ)) : ℝ) * Complex.I)
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[Elementary properties of $\omega_d$]
+\label{prop:cap5-clockphase-props}
+One has
+\[
+  \omega_d = \exp\!\bigl(i \cdot \tfrac{2\pi}{d}\bigr), \qquad \|\omega_d\| = 1, \qquad \omega_d \overline{\omega_d} = 1, \qquad \omega_d^d = 1 \ \ (d \ne 0).
+\]
+In Lean: \leanid{clockPhase_eq_exp}, \leanid{norm_clockPhase}, \leanid{clockPhase_mul_star}, \leanid{star_clockPhase_mul}, \leanid{clockPhase_pow_d}.
+\end{proposizione}
+
+\begin{proof}
+The first identity is the commutativity of the product. The second is the formula $\|e^{i\alpha}\| = 1$ for real $\alpha$. The third follows from $\omega\overline{\omega} = \|\omega\|^2 = 1$. The last is $\omega_d^d = e^{i \cdot d \cdot 2\pi/d} = e^{2\pi i} = 1$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{clockPhase_eq_exp}, \leanid{norm_clockPhase}, \leanid{clockPhase_mul_star}, \leanid{star_clockPhase_mul}, \leanid{clockPhase_pow_d}]
+\label{lean:clockphase-props}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+lemma clockPhase_eq_exp (d : ℕ) :
+    clockPhase d =
+      Complex.exp (Complex.I * ((2 * Real.pi / (d : ℝ) : ℝ) : ℂ)) := by
+  unfold clockPhase
+  congr 1
+  rw [mul_comm]
+
+lemma norm_clockPhase (d : ℕ) : ‖clockPhase d‖ = 1 := by
+  unfold clockPhase
+  exact Complex.norm_exp_ofReal_mul_I (2 * Real.pi / (d : ℝ))
+
+lemma clockPhase_mul_star (d : ℕ) : clockPhase d * star (clockPhase d) = 1 := by
+  have hnorm : ‖clockPhase d‖ = 1 := norm_clockPhase d
+  calc clockPhase d * star (clockPhase d)
+      = clockPhase d * (starRingEnd ℂ (clockPhase d)) := rfl
+    _ = ↑(Complex.normSq (clockPhase d)) := by rw [Complex.mul_conj]
+    _ = 1 := by
+      rw [Complex.normSq_eq_norm_sq, hnorm]
+      norm_num
+
+lemma star_clockPhase_mul (d : ℕ) : star (clockPhase d) * clockPhase d = 1 := by
+  rw [mul_comm, clockPhase_mul_star d]
+
+lemma clockPhase_pow_d {d : ℕ} (hd : d ≠ 0) : (clockPhase d) ^ d = 1 := by
+  unfold clockPhase
+  rw [← Complex.exp_nat_mul]
+  have harg : (↑d : ℂ) * (((2 * Real.pi / (d : ℝ)) : ℝ) * Complex.I)
+      = 2 * (Real.pi : ℂ) * Complex.I := by
+    have hdC : (d : ℂ) ≠ 0 := by exact_mod_cast hd
+    have hdR : (d : ℝ) ≠ 0 := by exact_mod_cast hd
+    push_cast
+    field_simp
+  rw [harg, Complex.exp_two_pi_mul_I]
+\end{lstlisting}
+\end{leanboxlong}
+
+\subsection{The clock and shift matrices}
+
+\begin{definizione}[Clock matrix and shift matrix]
+\label{def:cap5-clockmatrix}
+One sets, in $M_d(\mathbb{C})$,
+\[
+  Z_d := \mathrm{diag}\bigl(1,\ \omega_d,\ \omega_d^2,\ \dots,\ \omega_d^{d-1}\bigr),
+  \qquad
+  X_d := \bigl((\mathrm{finRotate}\ d)^{-1}\bigr)^{\mathrm{perm}} ,
+\]
+where $(\sigma)^{\mathrm{perm}}$ is the permutation matrix of $\sigma$: $(\sigma^{\mathrm{perm}})_{ij} = 1$ if $\sigma(i) = j$, otherwise $0$.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{clockMatrix}, \leanid{shiftMatrix} and \leanid{permMatrix_apply}]
+\label{lean:clockmatrix}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+noncomputable def clockMatrix (d : ℕ) : Matrix (Fin d) (Fin d) ℂ :=
+  Matrix.diagonal (fun k : Fin d => (clockPhase d) ^ (k : ℕ))
+
+noncomputable def shiftMatrix (d : ℕ) : Matrix (Fin d) (Fin d) ℂ :=
+  ((finRotate d)⁻¹).permMatrix ℂ
+
+lemma permMatrix_apply {n : Type*} [DecidableEq n]
+    (σ : Equiv.Perm n) (R : Type*) [Zero R] [One R] (i j : n) :
+    (σ.permMatrix R) i j = if σ i = j then 1 else 0 := by
+  simp [Equiv.Perm.permMatrix, Equiv.toPEquiv, PEquiv.toMatrix_apply]
+\end{lstlisting}
+The matrix $X_d$ is the matrix of the cyclic rotation $\mathrm{finRotate}\ d : i \mapsto i + 1 \bmod d$, taken with the inverse: $(X_d)_{ij} = 1$ if and only if $i - 1 = j$ in $\mathrm{Fin}\ d$.
+\end{leanboxlong}
+
+\begin{proposizione}[Unitarity of $Z_d$ and $X_d$]
+\label{prop:cap5-clock-shift-unitary}
+One has
+\[
+  Z_d Z_d^\dagger = Z_d^\dagger Z_d = 1, \qquad X_d X_d^\dagger = X_d^\dagger X_d = 1.
+\]
+In Lean: \leanid{clockMatrix_mul_conjTranspose}, \leanid{conjTranspose_clockMatrix_mul}, \leanid{shiftMatrix_mul_conjTranspose}, \leanid{conjTranspose_shiftMatrix_mul}.
+\end{proposizione}
+
+\begin{proof}
+$Z_d$ is diagonal with entries of modulus $1$: the two unitarity laws reduce to $\omega_d^k \overline{\omega_d^k} = (\omega_d\overline{\omega_d})^k = 1$. $X_d$ is a permutation matrix: the product with its conjugate transpose is the identity matrix because the permutation is bijective.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{clockMatrix_mul_conjTranspose}, \leanid{conjTranspose_clockMatrix_mul}, \leanid{shiftMatrix_mul_conjTranspose}, \leanid{conjTranspose_shiftMatrix_mul}]
+\label{lean:unitarity}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+lemma clockMatrix_mul_conjTranspose (d : ℕ) :
+    clockMatrix d * (clockMatrix d)ᴴ = 1 := by
+  unfold clockMatrix
+  rw [Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal,
+    Matrix.diagonal_eq_one]
+  funext i
+  simp only [Pi.one_apply, Pi.star_apply]
+  rw [star_pow, ← mul_pow, clockPhase_mul_star d, one_pow]
+
+lemma conjTranspose_clockMatrix_mul (d : ℕ) :
+    (clockMatrix d)ᴴ * clockMatrix d = 1 := by
+  unfold clockMatrix
+  rw [Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal,
+    Matrix.diagonal_eq_one]
+  funext i
+  simp only [Pi.one_apply, Pi.star_apply]
+  rw [star_pow, ← mul_pow, star_clockPhase_mul d, one_pow]
+
+lemma shiftMatrix_mul_conjTranspose (d : ℕ) :
+    shiftMatrix d * (shiftMatrix d)ᴴ = 1 := by
+  unfold shiftMatrix
+  rw [Matrix.conjTranspose_permMatrix, ← Matrix.permMatrix_mul]
+  simp
+
+lemma conjTranspose_shiftMatrix_mul (d : ℕ) :
+    (shiftMatrix d)ᴴ * shiftMatrix d = 1 := by
+  unfold shiftMatrix
+  rw [Matrix.conjTranspose_permMatrix, ← Matrix.permMatrix_mul]
+  simp
+\end{lstlisting}
+\end{leanboxlong}
+
+\medskip
+\noindent
+The heart of the construction is the relation between the exponents: when passing to the previous index, the exponent of $\omega_d$ grows by one.
+
+\begin{lemma}[Exponent relation]
+\label{lem:cap5-pow-pred}
+For every $i : \mathrm{Fin}\ d$,
+\[
+  \omega_d^{\,i} = \omega_d \cdot \omega_d^{\,(\mathrm{finRotate}\ d)^{-1}(i)} .
+\]
+In Lean: \leanid{clockPhase_pow_eq_mul_pred}.
+\end{lemma}
+
+\begin{proof}
+If $i \ne 0$, then $(\mathrm{finRotate}\ d)^{-1}(i) = i - 1$ and the identity is $\omega^i = \omega\cdot\omega^{i-1}$. If $i = 0$, the cyclic predecessor is $d - 1$: $\omega^{d-1} = \omega^{-1}$ because $\omega^d = 1$, and therefore $\omega \cdot \omega^{d-1} = \omega^d = 1 = \omega^0$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{clockPhase_pow_eq_mul_pred}]
+\label{lean:pow-pred}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+lemma clockPhase_pow_eq_mul_pred (d : ℕ) (i : Fin d) :
+    (clockPhase d) ^ (i : ℕ) =
+      clockPhase d * (clockPhase d) ^ (((finRotate d)⁻¹ i : Fin d) : ℕ) := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_zero_of_lt i.isLt)
+  rw [Equiv.Perm.inv_def]
+  by_cases hi : i = 0
+  · subst hi
+    rw [finRotate_symm_apply (0 : Fin (m + 1))]
+    simp only [zero_sub, Fin.coe_neg_one, Fin.val_zero, pow_zero]
+    rw [← pow_succ', clockPhase_pow_d (Nat.succ_ne_zero m)]
+  · rw [finRotate_symm_apply i]
+    rw [Fin.val_sub_one_of_ne_zero hi]
+    have hpos : 1 ≤ (i : ℕ) := by
+      have : (i : ℕ) ≠ 0 := by
+        intro h0
+        exact hi (Fin.ext h0)
+      omega
+    rw [← pow_succ']
+    congr 2
+    omega
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{teorema}[Weyl relation at the level of matrices]
+\label{thm:cap5-clock-weyl-matrix}
+One has
+\[
+  Z_d X_d = \omega_d\, (X_d Z_d).
+\]
+In Lean: \leanid{clockMatrix_mul_shiftMatrix}.
+\end{teorema}
+
+\begin{proof}
+Entrywise: $(Z_d X_d)_{ij} = \sum_k (Z_d)_{ik}(X_d)_{kj} = \omega_d^i\,(X_d)_{ij}$ and $(X_d Z_d)_{ij} = (X_d)_{ij}\,\omega_d^j$, because $Z_d$ is diagonal. If $(X_d)_{ij} = 0$ both sides are zero; if $(X_d)_{ij} = 1$, then $j = (\mathrm{finRotate}\ d)^{-1}(i)$ and Lemma~\ref{lem:cap5-pow-pred} gives $\omega_d^i = \omega_d\cdot\omega_d^j$.
+\end{proof}
+
+\begin{leanbox}[\leanid{clockMatrix_mul_shiftMatrix}]
+\label{lean:clock-weyl-matrix}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+lemma clockMatrix_mul_shiftMatrix (d : ℕ) :
+    clockMatrix d * shiftMatrix d =
+      clockPhase d • (shiftMatrix d * clockMatrix d) := by
+  ext i j
+  simp only [clockMatrix, shiftMatrix, Matrix.diagonal_mul, Matrix.mul_diagonal,
+    Matrix.smul_apply, smul_eq_mul, permMatrix_apply]
+  by_cases hij : (finRotate d)⁻¹ i = j
+  · rw [if_pos hij, ← hij, clockPhase_pow_eq_mul_pred d i]
+    ring
+  · rw [if_neg hij]
+    ring
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{From matrices to operators on \texorpdfstring{$\mathbb{C}^d$}{C to the d}}
+
+\begin{definizione}[Operator associated with a matrix]
+\label{def:cap5-matrixop}
+For $M \in M_d(\mathbb{C})$ we denote by $\mathrm{matrixOp}\ d\ M$ the continuous linear operator on $\mathbb{E}^d := \mathrm{EuclideanSpace}\ \mathbb{C}\ (\mathrm{Fin}\ d)$ induced by $M$ through the standard representation.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{matrixOp}]
+\label{lean:matrixop}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+noncomputable def matrixOp (d : ℕ) (M : Matrix (Fin d) (Fin d) ℂ) :
+    EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d) :=
+  LinearMap.toContinuousLinearMap M.toEuclideanLin
+\end{lstlisting}
+The space $\mathrm{EuclideanSpace}\ \mathbb{C}\ (\mathrm{Fin}\ d)$ is $\mathbb{C}^d$ with the standard inner product; \leanid{Matrix.toEuclideanLin} converts a matrix into a linear map and \leanid{LinearMap.toContinuousLinearMap} makes it bounded (in finite dimension every linear map is continuous).
+\end{leanboxlong}
+
+\begin{proposizione}[$\mathrm{matrixOp}$ is an algebra homomorphism]
+\label{prop:cap5-matrixop-props}
+One has
+\[
+  \begin{aligned}
+    &\mathrm{matrixOp}\ d\ 1 = 1, \qquad
+    \mathrm{matrixOp}\ d\ (A B) = \mathrm{matrixOp}\ d\ A\ \mathrm{matrixOp}\ d\ B,\\
+    &\mathrm{matrixOp}\ d\ (c A) = c\, \mathrm{matrixOp}\ d\ A,
+  \end{aligned}
+\]
+and the adjoint corresponds to the conjugate transpose:
+\[
+  \bigl(\mathrm{matrixOp}\ d\ A\bigr)^\dagger = \mathrm{matrixOp}\ d\ (A^\dagger).
+\]
+In Lean: \leanid{matrixOp_one}, \leanid{matrixOp_mul}, \leanid{matrixOp_smul}, \leanid{matrixOp_adjoint}.
+\end{proposizione}
+
+\begin{proof}
+The first three are the functoriality of $\mathrm{Matrix.toEuclideanLin}$ with respect to identities, products and scalars. The last is the compatibility of the adjoint with the conjugate transpose (\leanid{Matrix.toEuclideanLin_conjTranspose_eq_adjoint}).
+\end{proof}
+
+\begin{leanboxlong}[\leanid{matrixOp_one}, \leanid{matrixOp_mul}, \leanid{matrixOp_smul}, \leanid{matrixOp_adjoint}]
+\label{lean:matrixop-props}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+lemma matrixOp_one (d : ℕ) : matrixOp d 1 = 1 := by
+  simp only [matrixOp, Matrix.toEuclideanLin, Matrix.toLpLin_one]
+  ext x
+  rfl
+
+lemma matrixOp_mul (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ) :
+    matrixOp d (A * B) = matrixOp d A * matrixOp d B := by
+  unfold matrixOp
+  rw [show (A * B).toEuclideanLin = A.toEuclideanLin ∘ₗ B.toEuclideanLin by
+    simp [Matrix.toEuclideanLin, Matrix.toLpLin_mul_same]]
+  rfl
+
+lemma matrixOp_smul (d : ℕ) (c : ℂ) (A : Matrix (Fin d) (Fin d) ℂ) :
+    matrixOp d (c • A) = c • matrixOp d A := by
+  unfold matrixOp
+  rw [show (c • A).toEuclideanLin = c • A.toEuclideanLin by
+    simp [Matrix.toEuclideanLin]]
+  simp
+
+lemma matrixOp_adjoint (d : ℕ) (A : Matrix (Fin d) (Fin d) ℂ) :
+    ContinuousLinearMap.adjoint (matrixOp d A) = matrixOp d Aᴴ := by
+  unfold matrixOp
+  rw [← LinearMap.adjoint_toContinuousLinearMap,
+    Matrix.toEuclideanLin_conjTranspose_eq_adjoint]
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{definizione}[The clock and shift operators]
+\label{def:cap5-clockop}
+One sets
+\[
+  U_C^{(d)} := \mathrm{matrixOp}\ d\ Z_d, \qquad U_L^{(d)} := \mathrm{matrixOp}\ d\ X_d .
+\]
+In Lean: \leanid{clockOp} and \leanid{shiftOp}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{clockOp} and \leanid{shiftOp}]
+\label{lean:clockop}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+noncomputable def clockOp (d : ℕ) :
+    EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d) :=
+  matrixOp d (clockMatrix d)
+
+noncomputable def shiftOp (d : ℕ) :
+    EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d) :=
+  matrixOp d (shiftMatrix d)
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[Unitarity of the clock and shift operators]
+\label{prop:cap5-clockop-unitary}
+One has, for every $d$,
+\[
+  U_C^{(d)} (U_C^{(d)})^\dagger = (U_C^{(d)})^\dagger U_C^{(d)} = 1,
+  \qquad
+  U_L^{(d)} (U_L^{(d)})^\dagger = (U_L^{(d)})^\dagger U_L^{(d)} = 1.
+\]
+In Lean: \leanid{clockOp_mul_adjoint}, \leanid{clockOp_adjoint_mul}, \leanid{shiftOp_mul_adjoint}, \leanid{shiftOp_adjoint_mul}.
+\end{proposizione}
+
+\begin{proof}
+One transports the matrix unitarities of Proposition~\ref{prop:cap5-clock-shift-unitary} along $\mathrm{matrixOp}$, using \leanid{matrixOp_mul} and \leanid{matrixOp_adjoint}.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{clockOp_mul_adjoint}, \leanid{clockOp_adjoint_mul}, \leanid{shiftOp_mul_adjoint}, \leanid{shiftOp_adjoint_mul}]
+\label{lean:clockop-unitary}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+lemma clockOp_mul_adjoint (d : ℕ) :
+    clockOp d * ContinuousLinearMap.adjoint (clockOp d) = 1 := by
+  unfold clockOp
+  rw [matrixOp_adjoint, ← matrixOp_mul, clockMatrix_mul_conjTranspose, matrixOp_one]
+
+lemma clockOp_adjoint_mul (d : ℕ) :
+    ContinuousLinearMap.adjoint (clockOp d) * clockOp d = 1 := by
+  unfold clockOp
+  rw [matrixOp_adjoint, ← matrixOp_mul, conjTranspose_clockMatrix_mul, matrixOp_one]
+
+lemma shiftOp_mul_adjoint (d : ℕ) :
+    shiftOp d * ContinuousLinearMap.adjoint (shiftOp d) = 1 := by
+  unfold shiftOp
+  rw [matrixOp_adjoint, ← matrixOp_mul, shiftMatrix_mul_conjTranspose, matrixOp_one]
+
+lemma shiftOp_adjoint_mul (d : ℕ) :
+    ContinuousLinearMap.adjoint (shiftOp d) * shiftOp d = 1 := by
+  unfold shiftOp
+  rw [matrixOp_adjoint, ← matrixOp_mul, conjTranspose_shiftMatrix_mul, matrixOp_one]
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{teorema}[Weyl relation for the clock and shift operators]
+\label{thm:cap5-clockop-weyl}
+For every $d : \mathbb{N}$ one has
+\[
+  U_C^{(d)}\, U_L^{(d)} = \omega_d\, \bigl(U_L^{(d)}\, U_C^{(d)}\bigr).
+\]
+In Lean: \leanid{clockOp_mul_shiftOp}.
+\end{teorema}
+
+\begin{proof}
+One applies $\mathrm{matrixOp}$ to the matrix relation of Theorem~\ref{thm:cap5-clock-weyl-matrix}, using \leanid{matrixOp_mul} and \leanid{matrixOp_smul}.
+\end{proof}
+
+\begin{leanbox}[\leanid{clockOp_mul_shiftOp}]
+\label{lean:clockop-weyl}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+lemma clockOp_mul_shiftOp (d : ℕ) :
+    clockOp d * shiftOp d = clockPhase d • (shiftOp d * clockOp d) := by
+  unfold clockOp shiftOp
+  rw [← matrixOp_mul, ← matrixOp_mul, clockMatrix_mul_shiftMatrix, matrixOp_smul]
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{The non-degenerate phase: why \texorpdfstring{$d \ge 3$}{d at least 3}}
+
+\begin{lemma}[The sine of the phase is non-zero for $d \ge 3$]
+\label{lem:cap5-sin-ne-zero}
+For $d \ge 3$ one has
+\[
+  \sin\!\Bigl(\frac{2\pi}{d}\Bigr) \ne 0 .
+\]
+In Lean: \leanid{clockPhase_sin_ne_zero}.
+\end{lemma}
+
+\begin{proof}
+For $d \ge 3$ one has $0 < 2\pi/d < \pi$: the first inequality is $2\pi > 0$ and $d > 0$, the second is equivalent to $2\pi < \pi d$, that is $d > 2$. The sine is strictly positive on $(0,\pi)$.
+\end{proof}
+
+\begin{lemma}[The degenerate case $d = 2$]
+\label{lem:cap5-sin-two}
+One has $\sin(\pi) = 0$; in particular $\sin(2\pi/2) = 0$.
+In Lean: \leanid{sin_two_pi_div_two}.
+\end{lemma}
+
+\begin{proof}
+$2\pi/2 = \pi$ e $\sin\pi = 0$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{clockPhase_sin_ne_zero} and \leanid{sin_two_pi_div_two}]
+\label{lean:sin}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+lemma clockPhase_sin_ne_zero {d : ℕ} (hd : 3 ≤ d) :
+    Real.sin (2 * Real.pi / (d : ℝ)) ≠ 0 := by
+  have hdpos : (0 : ℝ) < (d : ℝ) := by exact_mod_cast (by omega : 0 < d)
+  have hpos : 0 < 2 * Real.pi / (d : ℝ) := by
+    exact div_pos (by positivity) hdpos
+  have hlt : 2 * Real.pi / (d : ℝ) < Real.pi := by
+    rw [div_lt_iff₀ hdpos]
+    have hd3 : (3 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
+    nlinarith [Real.pi_pos]
+  exact (Real.sin_pos_of_pos_of_lt_pi hpos hlt).ne'
+
+lemma sin_two_pi_div_two : Real.sin (2 * Real.pi / (2 : ℝ)) = 0 := by
+  have h : 2 * Real.pi / (2 : ℝ) = Real.pi := by ring
+  rw [h, Real.sin_pi]
+\end{lstlisting}
+\end{leanboxlong}
+
+\medskip
+\noindent
+With $d = 2$ the phase is $\theta = \pi$: the two operators anticommute and the field \texttt{sin\_$\theta$\_ne\_zero} of \leanid{WeylForcingSystem} cannot hold. It is the case of the Pauli matrices of Chapter~3, where the Weyl relation is the anticommutation.
+
+\subsection{The concrete Weyl system}
+
+\begin{teorema}[Existence: the clock-and-shift pair is a Weyl system]
+\label{thm:cap5-concrete-weyl}
+For every $d \ge 3$ the pair $\bigl(U_C^{(d)}, U_L^{(d)}\bigr)$ with phase $\theta = 2\pi/d$ is a \leanid{WeylForcingSystem} on $\mathrm{EuclideanSpace}\ \mathbb{C}\ (\mathrm{Fin}\ d)$.
+In Lean: \leanid{concreteWeylSystem}; the alias is \leanid{instClockShiftWeylSystem}.
+\end{teorema}
+
+\begin{proof}
+One must verify the six fields of Definition~\ref{def:cap5-weylsystem}: unitarity on the left and on the right of $U_C^{(d)}$ and $U_L^{(d)}$ (Proposition~\ref{prop:cap5-clockop-unitary}), $\sin\theta \ne 0$ (Lemma~\ref{lem:cap5-sin-ne-zero}) and the Weyl relation (Theorem~\ref{thm:cap5-clockop-weyl}, rewritten with \leanid{clockPhase_eq_exp}).
+\end{proof}
+
+\begin{leanboxlong}[\leanid{concreteWeylSystem} and \leanid{concreteWeyl_chi_selfAdjoint}]
+\label{lean:concrete-weyl}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+noncomputable def concreteWeylSystem (d : ℕ) (hd : 3 ≤ d) :
+    DeltaQuantumHilbert.WeylForcingSystem (EuclideanSpace ℂ (Fin d)) where
+  U_C := clockOp d
+  U_L := shiftOp d
+  θ := 2 * Real.pi / (d : ℝ)
+  sin_θ_ne_zero := clockPhase_sin_ne_zero hd
+  U_C_unitary_left := clockOp_adjoint_mul d
+  U_C_unitary_right := clockOp_mul_adjoint d
+  U_L_unitary_left := shiftOp_adjoint_mul d
+  U_L_unitary_right := shiftOp_mul_adjoint d
+  weyl_comm := by
+    rw [clockOp_mul_shiftOp, clockPhase_eq_exp]
+
+noncomputable def instClockShiftWeylSystem (d : ℕ) (hd : 3 ≤ d) :
+    DeltaQuantumHilbert.WeylForcingSystem (EuclideanSpace ℂ (Fin d)) :=
+  concreteWeylSystem d hd
+
+theorem concreteWeyl_chi_selfAdjoint (d : ℕ) (hd : 3 ≤ d) :
+    IsSelfAdjoint (concreteWeylSystem d hd).chi :=
+  DeltaQuantumHilbert.WeylForcingSystem.weyl_chi_selfAdjoint (concreteWeylSystem d hd)
+\end{lstlisting}
+The last theorem is the legacy of \S\ref{sec:cap5-weyl}: the normalised chirality of the clock-and-shift system is self-adjoint without anything having to be verified on the product $W = U_C U_L$.
+\end{leanboxlong}
+
+\begin{intuizione}[Why precisely $2\pi/d$]
+The phase $\theta = 2\pi/d$ is not an arbitrary choice: it is the only one, up to multiples, compatible with the determinant obstruction (Theorem~\ref{thm:cap5-weyl-det}), which imposes $(e^{i\theta})^d = 1$. The $d$-th roots of unity are $e^{2\pi i k/d}$ with $k = 0, \dots, d-1$; the case $k = 0$ gives $\theta = 0$, excluded by $\sin\theta \ne 0$; the case $k = d/2$ (when $d$ is even) gives $\theta = \pi$, another degenerate case; the cases $k = 1$ and $k = d-1$ give the non-degenerate phases $\pm 2\pi/d$. The clock-and-shift chooses $k = 1$: it is the root closest to zero, the one that maximises $\sin\theta$.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Algebraic states and the uncertainty principle}
+\label{sec:cap5-stati}
+
+\begin{intuizione}[Expectation values without density matrices]
+A quantum state can be described in two ways. The first is geometric: a unit vector $\psi$ in $\mathcal{H}$ and expectation values $\langle \psi, A\psi\rangle$. The second is algebraic: a positive normalised linear functional $\omega$ on the algebra of bounded operators, with $\omega(1) = 1$. The module adopts the second: \leanid{AlgebraicState} is a positive normalised $\mathbb{C}$-linear functional, without requiring that it be a trace or that it come from a vector. On this definition one proves that the expectation value of a self-adjoint observable is real (provided $\omega$ respects the adjoint) and one rewrites the Robertson--Schrödinger inequality in vector form, with Cauchy--Schwarz alone.
+\end{intuizione}
+
+\begin{definizione}[Algebraic state]
+\label{def:cap5-algebraicstate}
+An \leanid{AlgebraicState} on $H$ is a functional
+\[
+  \omega : (H \to_L[\mathbb{C}] H) \to \mathbb{C}
+\]
+additive, $\mathbb{C}$-homogeneous, positive ($\omega(A^\dagger A)$ real and non-negative for every $A$) and normalised ($\omega(1) = 1$).
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{AlgebraicState}]
+\label{lean:algebraicstate}
+In \leanfile{DeltaLog/DLHilbertian.lean} (root namespace):
+\begin{lstlisting}
+structure AlgebraicState (H : Type*)
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
+  toFun : (H →L[ℂ] H) → ℂ
+  map_add' : ∀ A B : H →L[ℂ] H, toFun (A + B) = toFun A + toFun B
+  map_smul' : ∀ (c : ℂ) (A : H →L[ℂ] H), toFun (c • A) = c * toFun A
+  pos_re : ∀ A : H →L[ℂ] H,
+    0 ≤ (toFun (ContinuousLinearMap.adjoint A * A)).re
+  pos_im : ∀ A : H →L[ℂ] H,
+    (toFun (ContinuousLinearMap.adjoint A * A)).im = 0
+  normalized : toFun 1 = 1
+\end{lstlisting}
+Positivity is the condition that the expectation value of $A^\dagger A$ be a non-negative real number; it is the algebraic version of the Cauchy--Schwarz inequality.
+\end{leanboxlong}
+
+\begin{proposizione}[The imaginary part of $\omega(B + B^\dagger)$ is zero]
+\label{prop:cap5-expect-adjoint}
+If $\omega$ respects the adjoint,
+\[
+  \omega(T^\dagger) = \overline{\omega(T)} \qquad \text{per ogni } T,
+\]
+then for every $B$ one has $\mathrm{Im}\,\omega(B + B^\dagger) = 0$.
+In Lean: \leanid{expect_add_adjoint_im_eq_zero}.
+\end{proposizione}
+
+\begin{proof}
+$\omega(B + B^\dagger) = \omega(B) + \omega(B^\dagger) = \omega(B) + \overline{\omega(B)}$, which is real.
+\end{proof}
+
+\begin{teorema}[Reality of the expectation value for self-adjoint observables]
+\label{thm:cap5-expectation-real}
+If $\omega$ respects the adjoint and $A^\dagger = A$, then $\mathrm{Im}\,\omega(A) = 0$.
+In Lean: \leanid{expectation_real_of_selfAdjoint}.
+\end{teorema}
+
+\begin{proof}
+$\omega(A) = \frac12\,\omega(A + A^\dagger)$ by additivity and $A^\dagger = A$; the imaginary part is zero by Proposition~\ref{prop:cap5-expect-adjoint}.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{expect_add_adjoint_im_eq_zero} and \leanid{expectation_real_of_selfAdjoint}]
+\label{lean:expectation-real}
+In \leanfile{DeltaLog/DLHilbertian.lean} (root namespace):
+\begin{lstlisting}
+lemma expect_add_adjoint_im_eq_zero {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (ω : AlgebraicState H)
+    (h_adj : ∀ T : H →L[ℂ] H,
+      ω.toFun (ContinuousLinearMap.adjoint T) = starRingEnd ℂ (ω.toFun T))
+    (B : H →L[ℂ] H) :
+    (ω.toFun (B + ContinuousLinearMap.adjoint B)).im = 0 := by
+    rw [ω.map_add', h_adj B]
+    simp [Complex.add_im, Complex.conj_im]
+
+theorem expectation_real_of_selfAdjoint {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (ω : AlgebraicState H)
+    (h_adj : ∀ T : H →L[ℂ] H,
+      ω.toFun (ContinuousLinearMap.adjoint T) = starRingEnd ℂ (ω.toFun T))
+    (A : H →L[ℂ] H) (hA : ContinuousLinearMap.adjoint A = A) :
+    (ω.toFun A).im = 0 := by
+  have h1 : ω.toFun A = (1/2 : ℂ) * ω.toFun (A + ContinuousLinearMap.adjoint A) := by
+    rw [hA]
+    have hadd : ω.toFun (A + A) = ω.toFun A + ω.toFun A := ω.map_add' A A
+    rw [hadd]
+    ring
+  rw [h1, ω.map_add', h_adj A]
+  simp [Complex.mul_im, Complex.add_im, Complex.conj_im]
+\end{lstlisting}
+\end{leanboxlong}
+
+\subsection{The vector form of Robertson--Schrödinger}
+
+\begin{lemma}[Squared modulus of a complex number]
+\label{lem:cap5-norm-sq}
+For every $z \in \mathbb{C}$ one has $\|z\|^2 = (\mathrm{Re}\,z)^2 + (\mathrm{Im}\,z)^2$.
+In Lean: \leanid{norm_sq_complex_eq_re_sq_add_im_sq}.
+\end{lemma}
+
+\begin{proof}
+It is the identity $\|z\|^2 = z\,\overline{z} = (\mathrm{Re}\,z)^2 + (\mathrm{Im}\,z)^2$.
+\end{proof}
+
+\begin{teorema}[Robertson--Schrödinger inequality, vector form]
+\label{thm:cap5-robertson}
+For every Hilbert space $H$, every pair of bounded operators $dA, dB : H \to_L[\mathbb{C}] H$ and every vector $u \in H$,
+\[
+  \bigl(\mathrm{Re}\,\langle dA\,u, dB\,u\rangle\bigr)^2
+  + \bigl(\mathrm{Im}\,\langle dA\,u, dB\,u\rangle\bigr)^2
+  \le \|dA\,u\|^2 \, \|dB\,u\|^2 .
+\]
+In Lean: \leanid{robertson_schrodinger_vector}.
+\end{teorema}
+
+\begin{proof}
+By the Cauchy--Schwarz inequality, $|\langle dA\,u, dB\,u\rangle| \le \|dA\,u\|\,\|dB\,u\|$. Squaring and using Lemma~\ref{lem:cap5-norm-sq} on the left gives the claim.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{norm_sq_complex_eq_re_sq_add_im_sq} and \leanid{robertson_schrodinger_vector}]
+\label{lean:robertson}
+In \leanfile{DeltaLog/DLHilbertian.lean} (root namespace):
+\begin{lstlisting}
+lemma norm_sq_complex_eq_re_sq_add_im_sq (z : ℂ) :
+    ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
+  have h1 : ‖z‖ ^ 2 = Complex.normSq z := by
+    simp [Complex.normSq_eq_norm_sq]
+  rw [h1, Complex.normSq_apply]
+  ring
+
+theorem robertson_schrodinger_vector
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (dA dB : H →L[ℂ] H) (u : H) :
+    (inner ℂ (dA u) (dB u)).re ^ 2 + (inner ℂ (dA u) (dB u)).im ^ 2 ≤
+      ‖dA u‖ ^ 2 * ‖dB u‖ ^ 2 := by
+  have hcs : ‖inner ℂ (dA u) (dB u)‖ ≤ ‖dA u‖ * ‖dB u‖ :=
+    norm_inner_le_norm (dA u) (dB u)
+  have hnonneg : 0 ≤ ‖inner ℂ (dA u) (dB u)‖ := norm_nonneg _
+  have hsq : ‖inner ℂ (dA u) (dB u)‖ ^ 2 ≤ (‖dA u‖ * ‖dB u‖) ^ 2 :=
+    pow_le_pow_left₀ hnonneg hcs 2
+  have hmul : (‖dA u‖ * ‖dB u‖) ^ 2 = ‖dA u‖ ^ 2 * ‖dB u‖ ^ 2 := by
+    ring
+  rw [← norm_sq_complex_eq_re_sq_add_im_sq (inner ℂ (dA u) (dB u))]
+  linarith [hsq, hmul]
+\end{lstlisting}
+The inequality is the vector form of the uncertainty principle: $dA$ and $dB$ are the deviations from the observable, and the product of their squared norms dominates the squared modulus of the inner product. In the chapter it is quoted as background: the formalisation does not build the deviation operators $A - \langle A\rangle$, which remain a datum of the theorem.
+\end{leanboxlong}
+
+% ------------------------------------------------------------
+\section{The Koopman lifting on \texorpdfstring{$L^2(S,\mu)$}{L2(S,mu)}}
+\label{sec:cap5-koopman}
+
+\begin{intuizione}[From the dynamical system to the Hilbert space]
+Volume~I studied the Baire shift $\sigma : \Sigma^\omega \to \Sigma^\omega$ as a measurable transformation. The Koopman lifting turns the shift into a unitary operator on the Hilbert space $L^2(S,\mu)$: to every function $f$ it associates the composition $f \circ \sigma$. The map $f \mapsto f \circ \sigma$ preserves norm and inner product if $\sigma$ preserves the measure $\mu$; in that case it is a unitary operator $U_\sigma$ on $L^2(S,\mu)$. The chapter builds this operator in the concrete form $L^2(\Sigma^\omega, \mu)$, couples it with the two-level sector $\mathbb{C}^2$ and proves that the product dynamics commutes with the qubit observables that commute with the evolution matrix.
+\end{intuizione}
+
+\subsection{The pointwise Koopman operator on \texorpdfstring{$\Sigma^\omega$}{Sigma-omega}}
+
+Let $\Sigma^\omega := \mathrm{BaireSpace} = \mathbb{N} \to \mathbb{N}$ be the Baire space of Volume~I, with the one-sided shift $\sigma := \mathrm{baireShift}$, $\sigma(s)(n) = s(n+1)$.
+
+\begin{definizione}[Pointwise Koopman operator]
+\label{def:cap5-koopmanbaire}
+For $f : \mathrm{BaireSpace} \to \mathbb{C}$ one sets
+\[
+  (\mathrm{koopmanBaire}\ f)(s) := f(\sigma(s)).
+\]
+One then defines by recursion $\mathrm{iterateKoopmanBaire}\ 0\ f := f$ and $\mathrm{iterateKoopmanBaire}\ (k+1)\ f := \mathrm{koopmanBaire}\ (\mathrm{iterateKoopmanBaire}\ k\ f)$.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{koopmanBaire} and \leanid{iterateKoopmanBaire}]
+\label{lean:koopmanbaire}
+In \leanfile{DeltaLog/DLHilbertian.lean} (namespace radice):
+\begin{lstlisting}
+def koopmanBaire (f : BaireSpace → ℂ) : BaireSpace → ℂ :=
+  fun s => f (baireShift s)
+
+def iterateKoopmanBaire : ℕ → (BaireSpace → ℂ) → (BaireSpace → ℂ)
+  | 0, f => f
+  | k + 1, f => koopmanBaire (iterateKoopmanBaire k f)
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{lemma}[The iterate of Koopman is composition with the iterate of the shift]
+\label{lem:cap5-iterate-apply}
+For every $k : \mathbb{N}$, $f : \mathrm{BaireSpace} \to \mathbb{C}$ and $s : \mathrm{BaireSpace}$,
+\[
+  \mathrm{iterateKoopmanBaire}\ k\ f\ s = f\bigl(\sigma^k(s)\bigr).
+\]
+In Lean: \leanid{iterateKoopmanBaire_apply}.
+\end{lemma}
+
+\begin{proof}
+Induction on $k$: for $k = 0$ it is $f(s) = f(\sigma^0 s)$; for $k+1$ one applies the inductive hypothesis and the identity $\sigma^{k+1}(s) = \sigma^k(\sigma(s))$.
+\end{proof}
+
+\begin{proposizione}[Invariance]
+\label{prop:cap5-koopman-invariant}
+If $f$ is invariant under $\sigma$, that is $f(\sigma(s)) = f(s)$ for every $s$, then
+\[
+  \mathrm{iterateKoopmanBaire}\ k\ f\ s = f(s) \qquad \text{per ogni } k,\, s .
+\]
+In Lean: \leanid{iterateKoopmanBaire_eq_of_invariant}.
+\end{proposizione}
+
+\begin{proof}
+Induction on $k$: the step uses invariance and the inductive hypothesis.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{iterateKoopmanBaire_apply}, \leanid{iterateKoopmanBaire_eq_of_invariant}]
+\label{lean:iterate-koopman}
+In \leanfile{DeltaLog/DLHilbertian.lean} (root namespace):
+\begin{lstlisting}
+lemma iterateKoopmanBaire_apply (k : ℕ) (f : BaireSpace → ℂ) (s : BaireSpace) :
+    iterateKoopmanBaire k f s = f ((baireShift^[k]) s) := by
+  induction k generalizing f s with
+  | zero =>
+    rfl
+  | succ k ih =>
+    simp only [iterateKoopmanBaire, koopmanBaire, ih]
+    rw [Function.iterate_succ_apply]
+
+theorem iterateKoopmanBaire_eq_of_invariant {f : BaireSpace → ℂ}
+    (hInv : ∀ s : BaireSpace, f (baireShift s) = f s) (k : ℕ) (s : BaireSpace) :
+    iterateKoopmanBaire k f s = f s := by
+  induction k generalizing s with
+  | zero =>
+    rfl
+  | succ k ih =>
+    simp only [iterateKoopmanBaire, koopmanBaire, hInv, ih]
+\end{lstlisting}
+\end{leanboxlong}
+
+\subsection{The Koopman operator on \texorpdfstring{$L^2(\Sigma^\omega,\mu)$}{L2(Sigma-omega,mu)}}
+
+\begin{definizione}[The space $L^2(\Sigma^\omega, \mu)$]
+\label{def:cap5-bairel2}
+For a measure $\mu$ on $\mathrm{BaireSpace}$ we denote by $\mathrm{BaireL2}\ \mu$ the space $L^2(\Sigma^\omega, \mu)$ of square-integrable functions with values in $\mathbb{C}$.
+\end{definizione}
+
+\begin{leanbox}[\leanid{BaireL2}]
+\label{lean:bairel2}
+In \leanfile{DeltaLog/DLHilbertian.lean} (root namespace):
+\begin{lstlisting}
+public noncomputable abbrev BaireL2 (μ : Measure BaireSpace) := Lp ℂ 2 μ
+\end{lstlisting}
+\end{leanbox}
+
+\begin{definizione}[The Koopman operator on $L^2$]
+\label{def:cap5-koopmanlp}
+If $\sigma : \mathrm{BaireSpace} \to \mathrm{BaireSpace}$ preserves $\mu$ (Mathlib's hypothesis \leanid{MeasurePreserving}), one defines
+\[
+  U_\sigma : L^2(\Sigma^\omega,\mu) \to_L[\mathbb{C}] L^2(\Sigma^\omega,\mu),
+  \qquad
+  U_\sigma f := f \circ \sigma,
+\]
+the linear isometry induced by \texttt{Lp.compMeasurePreserving}$_{\ell i}$.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{koopmanBaireLp} and \leanid{koopmanBaireLp_apply}]
+\label{lean:koopmanlp}
+In \leanfile{DeltaLog/DLHilbertian.lean} (namespace radice):
+\begin{lstlisting}
+noncomputable abbrev koopmanBaireLp {μ : Measure BaireSpace}
+    (hMP : MeasurePreserving baireShift μ μ) :
+    BaireL2 μ →L[ℂ] BaireL2 μ :=
+  (Lp.compMeasurePreservingₗᵢ (𝕜 := ℂ) baireShift hMP).toContinuousLinearMap
+
+lemma koopmanBaireLp_apply {μ : Measure BaireSpace}
+    (hMP : MeasurePreserving baireShift μ μ) (f : BaireL2 μ) :
+    koopmanBaireLp hMP f = Lp.compMeasurePreserving baireShift hMP f :=
+  rfl
+\end{lstlisting}
+The hypothesis \texttt{MeasurePreserving baireShift} $\mu$ $\mu$ is the only hypothesis on the measure: when the shift preserves $\mu$, composition with the shift is an isometry of $L^2$, and \texttt{Lp.compMeasurePreserving}$_{\ell i}$ realises it as a continuous linear map.
+\end{leanboxlong}
+
+\subsection{The product dynamics with the two-level sector}
+
+\begin{definizione}[Product state and dynamics]
+\label{def:cap5-prodstate}
+One sets
+\[
+  \mathrm{QubitVec} := \mathbb{C}^2, \qquad \mathrm{QubitMat} := M_2(\mathbb{C}), \qquad
+  \mathrm{ProdState}\ H := H \times \mathbb{C}^2 .
+\]
+For $U_{\mathrm{cl}} : H \to_L[\mathbb{C}] H$ and $V_q : M_2(\mathbb{C})$ one defines
+\[
+  \mathrm{koopmanStepProd}\ U_{\mathrm{cl}}\ V_q\ (h, \psi) := \bigl(U_{\mathrm{cl}}\,h,\ V_q\,\psi\bigr),
+\]
+and analogously $\mathrm{applyQubitOp}\ M\ (h, \psi) := (h, M\psi)$.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{QubitVec}, \leanid{QubitMat}, \leanid{ProdState}, \leanid{koopmanStepProd}, \leanid{applyQubitOp}]
+\label{lean:prodstate}
+In \leanfile{DeltaLog/DLHilbertian.lean} (namespace radice):
+\begin{lstlisting}
+public abbrev QubitVec := Fin 2 → ℂ
+public abbrev QubitMat := Matrix (Fin 2) (Fin 2) ℂ
+public abbrev ProdState (H : Type*) := H × QubitVec
+
+def koopmanStepProd {H : Type*}
+    [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (U_cl : H →L[ℂ] H) (V_q : QubitMat)
+    (ψ : ProdState H) : ProdState H :=
+  (U_cl ψ.1, V_q *ᵥ ψ.2)
+
+def applyQubitOp {H : Type*} (M : QubitMat) (ψ : ProdState H) : ProdState H :=
+  (ψ.1, M *ᵥ ψ.2)
+\end{lstlisting}
+The product is tensorial in form: $U_{\mathrm{cl}}$ acts on the first factor and $V_q$ (a $2\times 2$ matrix) acts by matrix-vector multiplication on the second.
+\end{leanboxlong}
+
+\begin{definizione}[Iteration of the product dynamics]
+\label{def:cap5-iterateprod}
+One defines by recursion
+\[
+  \begin{aligned}
+    &\mathrm{iterateKoopmanProd}\ U_{\mathrm{cl}}\ V_q\ 0\ \psi := \psi,\\
+    &\mathrm{iterateKoopmanProd}\ U_{\mathrm{cl}}\ V_q\ (k+1)\ \psi\\
+    &\qquad := \mathrm{koopmanStepProd}\ U_{\mathrm{cl}}\ V_q\
+        \bigl(\mathrm{iterateKoopmanProd}\ U_{\mathrm{cl}}\ V_q\ k\ \psi\bigr).
+  \end{aligned}
+\]
+\end{definizione}
+
+\begin{proposizione}[Second component of the iterate]
+\label{prop:cap5-iterateprod-snd}
+For every $k$ and every product state $\psi$,
+\[
+  \bigl(\mathrm{iterateKoopmanProd}\ U_{\mathrm{cl}}\ V_q\ k\ \psi\bigr).2 = V_q^{\,k}\,\psi.2 .
+\]
+In Lean: \leanid{iterateKoopmanProd_snd}.
+\end{proposizione}
+
+\begin{proof}
+Induction on $k$: for $k = 0$ it is $\psi.2 = V_q^0\psi.2$; for $k+1$ one uses the inductive hypothesis and $V_q^{k+1} = V_q^k V_q$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{iterateKoopmanProd} and \leanid{iterateKoopmanProd_snd}]
+\label{lean:iterateprod}
+In \leanfile{DeltaLog/DLHilbertian.lean} (namespace radice):
+\begin{lstlisting}
+def iterateKoopmanProd {H : Type*}
+    [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (U_cl : H →L[ℂ] H) (V_q : QubitMat) :
+    ℕ → ProdState H → ProdState H
+  | 0, ψ => ψ
+  | k + 1, ψ => koopmanStepProd U_cl V_q (iterateKoopmanProd U_cl V_q k ψ)
+
+lemma iterateKoopmanProd_snd {H : Type*}
+    [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (U_cl : H →L[ℂ] H) (V_q : QubitMat)
+    (k : ℕ) (ψ : ProdState H) :
+    (iterateKoopmanProd U_cl V_q k ψ).2 = (V_q ^ k) *ᵥ ψ.2 := by
+  induction k generalizing ψ with
+  | zero =>
+    simp [iterateKoopmanProd]
+  | succ k ih =>
+    change (koopmanStepProd U_cl V_q (iterateKoopmanProd U_cl V_q k ψ)).2 = (V_q ^ (k + 1)) *ᵥ ψ.2
+    simp only [koopmanStepProd, ih, pow_succ', mulVec_mulVec]
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{teorema}[Commutation with the qubit observables]
+\label{thm:cap5-commute-qubit}
+If $M, V_q \in M_2(\mathbb{C})$ commute ($M V_q = V_q M$), then for every $k$ and every $\psi$
+\[
+  \begin{aligned}
+    &\mathrm{iterateKoopmanProd}\ U_{\mathrm{cl}}\ V_q\ k\ \bigl(\mathrm{applyQubitOp}\ M\ \psi\bigr)\\
+    &\qquad = \mathrm{applyQubitOp}\ M\ \bigl(\mathrm{iterateKoopmanProd}\ U_{\mathrm{cl}}\ V_q\ k\ \psi\bigr).
+  \end{aligned}
+\]
+In Lean: \leanid{koopmanStepProd_commute_qubitOp} (one step) and \leanid{iterateKoopmanProd_commute_qubitOp} (iterate).
+\end{teorema}
+
+\begin{proof}
+One step: the action on $H$ coincides trivially; on the second factor one uses the associativity of \leanid{Matrix.mulVec} and the hypothesis $M V_q = V_q M$. For the iterate one proceeds by induction on $k$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{iterateKoopmanProd_commute_qubitOp}]
+\label{lean:commute-qubit}
+In \leanfile{DeltaLog/DLHilbertian.lean} (root namespace):
+\begin{lstlisting}
+lemma koopmanStepProd_commute_qubitOp {H : Type*}
+    [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (U_cl : H →L[ℂ] H) (V_q M : QubitMat)
+    (hcomm : M * V_q = V_q * M) (ψ : ProdState H) :
+    koopmanStepProd U_cl V_q (applyQubitOp M ψ) =
+      applyQubitOp M (koopmanStepProd U_cl V_q ψ) := by
+  apply Prod.ext
+  · simp [koopmanStepProd, applyQubitOp]
+  · simp only [koopmanStepProd, applyQubitOp]
+    have h1 : Matrix.mulVec V_q (Matrix.mulVec M ψ.2) = Matrix.mulVec (V_q * M) ψ.2 := by
+      ext i
+      simp [Matrix.mulVec, Matrix.mul_apply, Fin.sum_univ_two]
+      ring
+    have h2 : Matrix.mulVec M (Matrix.mulVec V_q ψ.2) = Matrix.mulVec (M * V_q) ψ.2 := by
+      ext i
+      simp [Matrix.mulVec, Matrix.mul_apply, Fin.sum_univ_two]
+      ring
+    rw [h1, h2, hcomm]
+
+theorem iterateKoopmanProd_commute_qubitOp {H : Type*}
+    [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (U_cl : H →L[ℂ] H) (V_q M : QubitMat)
+    (hcomm : M * V_q = V_q * M) (k : ℕ) (ψ : ProdState H) :
+    iterateKoopmanProd U_cl V_q k (applyQubitOp M ψ) =
+      applyQubitOp M (iterateKoopmanProd U_cl V_q k ψ) := by
+  induction k generalizing ψ with
+  | zero =>
+    simp [iterateKoopmanProd]
+  | succ k ih =>
+    change koopmanStepProd U_cl V_q (iterateKoopmanProd U_cl V_q k (applyQubitOp M ψ)) =
+      applyQubitOp M (koopmanStepProd U_cl V_q (iterateKoopmanProd U_cl V_q k ψ))
+    rw [ih, koopmanStepProd_commute_qubitOp U_cl V_q M hcomm]
+\end{lstlisting}
+\end{leanboxlong}
+
+\subsection{The concrete dynamics on \texorpdfstring{$L^2(\Sigma^\omega,\mu) \times \mathbb{C}^2$}{L2 x C2}}
+
+\begin{definizione}[Concrete step and iterate]
+\label{def:cap5-baireprod}
+If $h_{\mathrm{MP}} : \mathrm{MeasurePreserving}\ \sigma\ \mu\ \mu$ and $V_q \in M_2(\mathbb{C})$, one sets
+\[
+  \begin{aligned}
+    &\mathrm{koopmanBaireProdStep}\ h_{\mathrm{MP}}\ V_q
+      := \mathrm{koopmanStepProd}\ (\mathrm{koopmanBaireLp}\ h_{\mathrm{MP}})\ V_q,\\
+    &\mathrm{iterateKoopmanBaireProd}\ h_{\mathrm{MP}}\ V_q\ k\\
+    &\qquad := \mathrm{iterateKoopmanProd}\ (\mathrm{koopmanBaireLp}\ h_{\mathrm{MP}})\ V_q\ k .
+  \end{aligned}
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{iterateKoopmanBaireProd}]
+\label{lean:baireprod}
+In \leanfile{DeltaLog/DLHilbertian.lean} (root namespace):
+\begin{lstlisting}
+noncomputable def koopmanBaireProdStep {μ : Measure BaireSpace}
+    (hMP : MeasurePreserving baireShift μ μ) (V_q : QubitMat)
+    (ψ : ProdState (BaireL2 μ)) : ProdState (BaireL2 μ) :=
+  koopmanStepProd (koopmanBaireLp hMP) V_q ψ
+
+noncomputable def iterateKoopmanBaireProd {μ : Measure BaireSpace}
+    (hMP : MeasurePreserving baireShift μ μ) (V_q : QubitMat)
+    (k : ℕ) (ψ : ProdState (BaireL2 μ)) : ProdState (BaireL2 μ) :=
+  iterateKoopmanProd (koopmanBaireLp hMP) V_q k ψ
+
+lemma iterateKoopmanBaireProd_snd {μ : Measure BaireSpace}
+    (hMP : MeasurePreserving baireShift μ μ) (V_q : QubitMat)
+    (k : ℕ) (ψ : ProdState (BaireL2 μ)) :
+    (iterateKoopmanBaireProd hMP V_q k ψ).2 = (V_q ^ k) *ᵥ ψ.2 :=
+  iterateKoopmanProd_snd (koopmanBaireLp hMP) V_q k ψ
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{teorema}[Commutation on the concrete evolution]
+\label{thm:cap5-baire-commute}
+If $M V_q = V_q M$, then for every $k$ and every $\psi : \mathrm{ProdState}\ (L^2(\Sigma^\omega,\mu))$,
+\[
+  \begin{aligned}
+    &\mathrm{iterateKoopmanBaireProd}\ h_{\mathrm{MP}}\ V_q\ k\ (\mathrm{applyQubitOp}\ M\ \psi)\\
+    &\qquad = \mathrm{applyQubitOp}\ M\ (\mathrm{iterateKoopmanBaireProd}\ h_{\mathrm{MP}}\ V_q\ k\ \psi).
+  \end{aligned}
+\]
+In Lean: \leanid{iterateKoopmanBaireProd_commute_qubitOp}.
+\end{teorema}
+
+\begin{proof}
+It is Theorem~\ref{thm:cap5-commute-qubit} with $U_{\mathrm{cl}} = \mathrm{koopmanBaireLp}\ h_{\mathrm{MP}}$.
+\end{proof}
+
+\begin{leanbox}[\leanid{iterateKoopmanBaireProd_commute_qubitOp}]
+\label{lean:baire-commute}
+In \leanfile{DeltaLog/DLHilbertian.lean} (namespace radice):
+\begin{lstlisting}
+theorem iterateKoopmanBaireProd_commute_qubitOp {μ : Measure BaireSpace}
+    (hMP : MeasurePreserving baireShift μ μ) (V_q M : QubitMat)
+    (hcomm : M * V_q = V_q * M) (k : ℕ) (ψ : ProdState (BaireL2 μ)) :
+    iterateKoopmanBaireProd hMP V_q k (applyQubitOp M ψ) =
+      applyQubitOp M (iterateKoopmanBaireProd hMP V_q k ψ) :=
+  iterateKoopmanProd_commute_qubitOp (koopmanBaireLp hMP) V_q M hcomm k ψ
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Bridge: chiral gap and concrete commutation]
+\label{thm:cap5-baire-gap}
+Under the hypotheses of Theorem~\ref{thm:cap5-baire-commute}, for every $0 < \varepsilon$,
+\[
+  \begin{aligned}
+    &0 < \varepsilon - (-\varepsilon)\\
+    &\quad\wedge\; \mathrm{iterateKoopmanBaireProd}\ h_{\mathrm{MP}}\ V_q\ k\ (\mathrm{applyQubitOp}\ M\ \psi)\\
+    &\qquad = \mathrm{applyQubitOp}\ M\ (\mathrm{iterateKoopmanBaireProd}\ h_{\mathrm{MP}}\ V_q\ k\ \psi).
+  \end{aligned}
+\]
+In Lean: \leanid{concrete_baire_gap_comm_conj}.
+\end{teorema}
+
+\begin{proof}
+The first component is $\varepsilon - (-\varepsilon) = 2\varepsilon > 0$; the second is Theorem~\ref{thm:cap5-baire-commute}.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{concrete_baire_gap_comm_conj}]
+\label{lean:baire-gap}
+In \leanfile{DeltaLog/DLHilbertian.lean} (namespace radice):
+\begin{lstlisting}
+theorem concrete_baire_gap_comm_conj {μ : Measure BaireSpace}
+    (hMP : MeasurePreserving baireShift μ μ) (V_q M : QubitMat)
+    (hcomm : M * V_q = V_q * M) (k : ℕ) (ψ : ProdState (BaireL2 μ))
+    {ε : ℝ} (hε : 0 < ε) :
+    0 < ε - (-ε) ∧
+      iterateKoopmanBaireProd hMP V_q k (applyQubitOp M ψ) =
+        applyQubitOp M (iterateKoopmanBaireProd hMP V_q k ψ) := by
+  constructor
+  · linarith
+  · exact iterateKoopmanBaireProd_commute_qubitOp hMP V_q M hcomm k ψ
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{teorema}[Synthesis of the concrete dynamics]
+\label{thm:cap5-baire-iterate-conj}
+For every $h_{\mathrm{MP}}$, $V_q$, $\varepsilon > 0$, $k$ and $\psi$,
+\[
+  \bigl(\mathrm{iterateKoopmanBaireProd}\ h_{\mathrm{MP}}\ V_q\ k\ \psi\bigr).2 = V_q^{\,k}\,\psi.2
+  \;\wedge\;
+  0 < 2\varepsilon .
+\]
+In Lean: \leanid{concrete_baire_iterate_conj}.
+\end{teorema}
+
+\begin{proof}
+The first component is \leanid{iterateKoopmanBaireProd_snd}; the second is $\varepsilon > 0 \Rightarrow 2\varepsilon > 0$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{concrete_baire_iterate_conj}]
+\label{lean:baire-iterate-conj}
+In \leanfile{DeltaLog/DLHilbertian.lean} (root namespace):
+\begin{lstlisting}
+theorem concrete_baire_iterate_conj {μ : Measure BaireSpace}
+    (hMP : MeasurePreserving baireShift μ μ) (V_q : QubitMat)
+    (_fPhi : BaireSpace → ℝ) (_ellPhi : ℝ) {ε : ℝ} (hε : 0 < ε)
+    (k : ℕ) (ψ : ProdState (BaireL2 μ)) :
+    (iterateKoopmanBaireProd hMP V_q k ψ).2 = (V_q ^ k) *ᵥ ψ.2 ∧ 0 < 2 * ε := by
+  refine ⟨iterateKoopmanBaireProd_snd hMP V_q k ψ, by linarith⟩
+\end{lstlisting}
+The parameters \leanid{_fPhi} and \leanid{_ellPhi} are present in the signature but not used in the proof: they are the remnant of the interface with Chapter~1, where $f_\varphi$ was the observable and $\ell_\varphi$ its limit frequency.
+\end{leanboxlong}
+% ------------------------------------------------------------
+\section{The unitary category and the functor to HoTT}
+\label{sec:cap5-categoria}
+
+\begin{intuizione}[Hilbert spaces as objects, unitaries as arrows]
+The unitary operators of a Weyl system are isomorphisms between Hilbert spaces. The natural thing is then to organise Hilbert spaces into a category whose morphisms are surjective linear isometries (unitary equivalences). The module builds two sister categories: \leanid{QForObj}, whose morphisms are the bounded operators between Hilbert spaces, and \leanid{UnitaryHilbertObj}, whose morphisms are the linear isometric equivalences. On the second one builds the forgetful functor to the groupoid of HoTT types: to every Hilbert space it associates its underlying type, to every unitary its equivalence of types. It is the formal bridge between the quantum logic of Volume~III and the homotopic reading of types.
+\end{intuizione}
+
+\subsection{The category \texorpdfstring{\leanid{QForObj}}{QForObj}}
+
+\begin{definizione}[Objects and morphisms]
+\label{def:cap5-qforobj}
+A \leanid{QForObj} is a complete complex Hilbert space: a type \leanid{carrier} with a normed space structure, inner product over $\mathbb{C}$ and completeness. The morphisms between $H_1$ and $H_2$ are the bounded operators
+\[
+  \mathrm{QForHom}\ H_1\ H_2 := H_1.\mathrm{carrier} \to_L[\mathbb{C}] H_2.\mathrm{carrier}.
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{QForObj}, \leanid{mkQForObj}, \leanid{QForHom} and \leanid{qforCategory}]
+\label{lean:qfor}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.CategoricalHoTT}:
+\begin{lstlisting}
+structure QForObj : Type (u + 1) where
+  carrier : Type u
+  [normedAddCommGroup : NormedAddCommGroup carrier]
+  [innerProductSpace : InnerProductSpace ℂ carrier]
+  [completeSpace : CompleteSpace carrier]
+
+attribute [instance] QForObj.normedAddCommGroup QForObj.innerProductSpace QForObj.completeSpace
+
+def mkQForObj (H : Type u) [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] : QForObj.{u} where
+  carrier := H
+
+abbrev QForHom (H₁ H₂ : QForObj.{u}) : Type u :=
+  H₁.carrier →L[ℂ] H₂.carrier
+
+instance qforCategory : Category QForObj.{u} where
+  Hom H₁ H₂ := QForHom H₁ H₂
+  id H := ContinuousLinearMap.id ℂ H.carrier
+  comp f g := g.comp f
+  id_comp f := by ext x; rfl
+  comp_id f := by ext x; rfl
+  assoc f g h := by ext x; rfl
+\end{lstlisting}
+The category has Hilbert spaces as objects and all bounded operators as morphisms: the identity is the identity operator and composition is composition of operators.
+\end{leanboxlong}
+
+\begin{definizione}[Koopman isomorphism and exchange law]
+\label{def:cap5-koopmaniso}
+We denote by $\mathrm{koopmanBaireLIsom}\ h_{\mathrm{MP}}$ the linear isometry on $L^2(\Sigma^\omega,\mu)$ induced by the shift that preserves $\mu$, and by $\mathrm{koopmanQForIso}\ h_{\mathrm{MP}}$ the isomorphism of the category \leanid{QForObj} between $\mathrm{mkQForObj}\ (L^2)$ and itself.
+We say that $U_C, U_L$ satisfy the exchange law up to a phase if
+\[
+  \mathrm{swapUpToPhase}\ U_C\ U_L\ \theta \;:\;\; U_C \circ_L U_L = e^{i\theta}\, (U_L \circ_L U_C).
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{koopmanQForIso} and \leanid{swapUpToPhase}]
+\label{lean:qfor-iso}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.CategoricalHoTT}:
+\begin{lstlisting}
+noncomputable def koopmanBaireLIsom {μ : Measure BaireSpace}
+    (hMP : MeasurePreserving baireShift μ μ) :
+    BaireL2 μ →L[ℂ] BaireL2 μ :=
+  (Lp.compMeasurePreservingₗᵢ (𝕜 := ℂ) baireShift hMP).toContinuousLinearMap
+
+noncomputable def koopmanQForIso {μ : Measure BaireSpace}
+    (_hMP : MeasurePreserving baireShift μ μ) :
+    mkQForObj (BaireL2 μ) ≅ mkQForObj (BaireL2 μ) where
+  hom := ContinuousLinearMap.id ℂ (BaireL2 μ)
+  inv := ContinuousLinearMap.id ℂ (BaireL2 μ)
+  hom_inv_id := by apply ContinuousLinearMap.ext; intro x; rfl
+  inv_hom_id := by apply ContinuousLinearMap.ext; intro x; rfl
+
+def swapUpToPhase {H : Type*} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (U_C U_L : H →L[ℂ] H) (θ : ℝ) : Prop :=
+  U_C ∘L U_L = (Complex.exp (Complex.I * (θ : ℂ))) • (U_L ∘L U_C)
+
+theorem swapUpToPhase_apply {H : Type*} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    {U_C U_L : H →L[ℂ] H} {θ : ℝ} (hSwap : swapUpToPhase U_C U_L θ) (v : H) :
+    U_C (U_L v) = (Complex.exp (Complex.I * (θ : ℂ))) • (U_L (U_C v)) := by
+  have h := congrArg (fun T : H →L[ℂ] H => T v) hSwap
+  simpa [ContinuousLinearMap.comp_apply, Pi.smul_apply] using h
+\end{lstlisting}
+Observation: the field \leanid{hom} of \leanid{koopmanQForIso} is the identity, not the Koopman operator: the name recalls the context (the Koopman isometry is defined above as \leanid{koopmanBaireLIsom}), but the isomorphism recorded is the trivial one of every object with itself.
+\end{leanboxlong}
+
+\subsection{The groupoid of types and transport}
+
+\begin{definizione}[Types, paths, transport]
+\label{def:cap5-hott}
+An \leanid{HoTTTypeObj} is a type \leanid{carrier} : \leanid{Type u}. A path between $A$ and $B$ is an equivalence $A.\mathrm{carrier} \simeq B.\mathrm{carrier}$ (\leanid{HoTTPathEquiv}); identity and composition are \leanid{Equiv.refl} and \leanid{Equiv.trans}, which give the groupoid structure (\leanid{hottTypeCategory}).
+For an equivalence $e : A \simeq B$ and a family $P : A \to \mathrm{Type}$, the transport \leanid{transportPath} is the equivalence
+\[
+  P\,a \;\simeq\; P\bigl(e^{-1}(e\,a)\bigr), \qquad p \mapsto \mathrm{cast}\bigl(\mathrm{congrArg}\ P\ (e.\mathrm{left\_inv}\ a)^{-1}\bigr)\,p .
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{HoTTTypeObj}, \leanid{HoTTPathEquiv}, \leanid{hottTypeCategory} and \leanid{transportPath}]
+\label{lean:hott}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.CategoricalHoTT}:
+\begin{lstlisting}
+structure HoTTTypeObj : Type (u + 1) where
+  carrier : Type u
+
+abbrev HoTTPathEquiv (A B : HoTTTypeObj.{u}) : Type u :=
+  A.carrier ≃ B.carrier
+
+instance hottTypeCategory : Category HoTTTypeObj.{u} where
+  Hom A B := HoTTPathEquiv A B
+  id A := Equiv.refl A.carrier
+  comp e₁ e₂ := Equiv.trans e₁ e₂
+  id_comp e := by
+    ext x
+    rfl
+  comp_id e := by
+    ext x
+    rfl
+  assoc e₁ e₂ e₃ := by
+    ext x
+    rfl
+
+def transportPath {A B : Type u} (e : A ≃ B) (P : A → Type v) (a : A) :
+    P a ≃ P (e.symm (e a)) where
+  toFun p := cast (congrArg P (e.left_inv a).symm) p
+  invFun q := cast (congrArg P (e.left_inv a)) q
+  left_inv p := by simp [cast_cast]
+  right_inv q := by simp [cast_cast]
+\end{lstlisting}
+The transport is formulated along the loop $e^{-1}\circ e$: the target is $P(e^{-1}(e\,a))$, not $P(e\,a)$. It is a weakened form of transport along a path, sufficient for the uses of the module.
+\end{leanboxlong}
+
+\subsection{Unitary conjugation and the transport of projectors}
+
+\begin{definizione}[Conjugation of an operator]
+\label{def:cap5-conjugate}
+For a surjective linear isometry $U : H_1 \simeq_{\mathrm{li}} H_2$ and a bounded operator $P : H_1 \to_L[\mathbb{C}] H_1$ one sets
+\[
+  \mathrm{conjugateLinearMap}\ U\ P := U \circ P \circ U^{-1} : H_2 \to_L[\mathbb{C}] H_2 .
+\]
+\end{definizione}
+
+\begin{proposizione}[Elementary properties of conjugation]
+\label{prop:cap5-conjugate}
+One has
+\[
+  \begin{aligned}
+    &\mathrm{conjugateLinearMap}\ U\ P\ (U x) = U(P x),\\
+    &\bigl(\mathrm{conjugateLinearMap}\ U\ P\bigr)^2 = \mathrm{conjugateLinearMap}\ U\ (P^2).
+  \end{aligned}
+\]
+In Lean: \leanid{conjugateLinearMap_apply_unitary} and \leanid{conjugateLinearMap_mul_self}.
+\end{proposizione}
+
+\begin{proof}
+The first is $U(P(U^{-1}(Ux))) = U(Px)$. The second follows by extensionality from $U P U^{-1} U P U^{-1} = U P^2 U^{-1}$.
+\end{proof}
+
+\begin{teorema}[Transport of projectors]
+\label{thm:cap5-transport-projector}
+Let $U : H_1 \simeq_{\mathrm{li}} H_2$ and $P$ idempotent ($P^2 = P$). Then $\mathrm{conjugateLinearMap}\ U\ P$ is idempotent and preserves the inner product:
+\[
+  \begin{aligned}
+    &\bigl(\mathrm{conjugateLinearMap}\ U\ P\bigr)^2 = \mathrm{conjugateLinearMap}\ U\ P\\
+    &\quad\wedge\; \bigl\langle U\psi,\ \mathrm{conjugateLinearMap}\ U\ P\,(U\psi)\bigr\rangle = \langle \psi, P\psi\rangle .
+  \end{aligned}
+\]
+In Lean: \leanid{transport_projector_idempotent_and_inner}.
+\end{teorema}
+
+\begin{proof}
+Idempotence is Proposition~\ref{prop:cap5-conjugate} with $P^2 = P$. For the inner product one uses that $U$ is a linear isometry (\leanid{LinearIsometryEquiv.inner_map_map}): $\langle U\psi, U(P\psi)\rangle = \langle\psi, P\psi\rangle$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{conjugateLinearMap} and \leanid{transport_projector_idempotent_and_inner}]
+\label{lean:conjugate}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.CategoricalHoTT}:
+\begin{lstlisting}
+noncomputable def conjugateLinearMap {H₁ H₂ : Type*}
+    [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂]
+    [FiniteDimensional ℂ H₁] [FiniteDimensional ℂ H₂]
+    (U : H₁ ≃ₗᵢ[ℂ] H₂) (P : H₁ →L[ℂ] H₁) : H₂ →L[ℂ] H₂ :=
+  U.toContinuousLinearMap.comp (P.comp U.symm.toContinuousLinearMap)
+
+lemma conjugateLinearMap_apply_unitary {H₁ H₂ : Type*}
+    [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂]
+    [FiniteDimensional ℂ H₁] [FiniteDimensional ℂ H₂]
+    (U : H₁ ≃ₗᵢ[ℂ] H₂) (P : H₁ →L[ℂ] H₁) (x : H₁) :
+    conjugateLinearMap U P (U x) = U (P x) := by
+  unfold conjugateLinearMap
+  simp [ContinuousLinearMap.comp_apply]
+
+lemma conjugateLinearMap_mul_self {H₁ H₂ : Type*}
+    [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂]
+    [FiniteDimensional ℂ H₁] [FiniteDimensional ℂ H₂]
+    (U : H₁ ≃ₗᵢ[ℂ] H₂) (P : H₁ →L[ℂ] H₁) :
+    conjugateLinearMap U P * conjugateLinearMap U P =
+      conjugateLinearMap U (P * P) := by
+  ext y
+  unfold conjugateLinearMap
+  simp [ContinuousLinearMap.comp_apply]
+
+theorem transport_projector_idempotent_and_inner
+    {H₁ H₂ : Type*}
+    [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂]
+    [FiniteDimensional ℂ H₁] [FiniteDimensional ℂ H₂]
+    (U : H₁ ≃ₗᵢ[ℂ] H₂) (P : H₁ →L[ℂ] H₁) (hIdem : P * P = P) (ψ : H₁) :
+    (conjugateLinearMap U P * conjugateLinearMap U P = conjugateLinearMap U P) ∧
+      inner ℂ (U ψ) (conjugateLinearMap U P (U ψ)) =
+        inner ℂ ψ (P ψ) := by
+  refine ⟨?_, ?_⟩
+  · rw [conjugateLinearMap_mul_self, hIdem]
+  · rw [conjugateLinearMap_apply_unitary, LinearIsometryEquiv.inner_map_map]
+\end{lstlisting}
+Conjugation requires the finite-dimensionality of the spaces: it is the hypothesis \leanid{FiniteDimensional} present in all three declarations.
+\end{leanboxlong}
+
+\begin{teorema}[Synthetic closure: projectors, Lindblad, transport]
+\label{thm:cap5-chiusura}
+Under the hypotheses of Theorem~\ref{thm:cap5-transport-projector} and with $H_S, \rho \in M_2(\mathbb{C})$, $\gamma, \Gamma, \ell_{CH}, \rho_{00}^{(0)} \in \mathbb{R}$ and $0 < \Gamma$,
+\[
+  \begin{aligned}
+    &\bigl(\mathrm{conjugateLinearMap}\ U\ P\bigr)^2 = \mathrm{conjugateLinearMap}\ U\ P\\
+    &\quad\wedge\; \bigl\langle U\psi,\ \mathrm{conjugateLinearMap}\ U\ P\,(U\psi)\bigr\rangle = \langle \psi, P\psi\rangle\\
+    &\quad\wedge\; \mathrm{Tr}\bigl(\mathcal{L}(H_S, \gamma, \Gamma, \rho)\bigr) = 0\\
+    &\quad\wedge\; \lim_{t \to +\infty}\bigl(\ell_{CH} + (\rho_{00}^{(0)} - \ell_{CH})e^{-\Gamma t}\bigr) = \ell_{CH}.
+  \end{aligned}
+\]
+In Lean: \leanid{spectral_lindblad_hott_conj}.
+\end{teorema}
+
+\begin{proof}
+The first conjunct is Theorem~\ref{thm:cap5-transport-projector}; the second is the trace conservation of the Lindblad generator (\leanid{trace_lindbladGenerator_zero}, in the namespace \leanid{DeltaQuantumHilbert.SpectralAndLindblad}); the third is the convergence of the exponential trajectory (\leanid{tendsto_popZeroTrajectory_atTop}).
+\end{proof}
+
+\begin{leanboxlong}[\leanid{spectral_lindblad_hott_conj}]
+\label{lean:chiusura}
+In \leanfile{DeltaLog/DLHilbertian.lean}, namespace \leanid{DeltaQuantumHilbert.CategoricalHoTT}:
+\begin{lstlisting}
+theorem spectral_lindblad_hott_conj
+    {H₁ H₂ : Type*}
+    [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂]
+    [FiniteDimensional ℂ H₁] [FiniteDimensional ℂ H₂]
+    (U : H₁ ≃ₗᵢ[ℂ] H₂) (P : H₁ →L[ℂ] H₁) (hIdem : P * P = P) (ψ : H₁)
+    (H_S ρ : QubitMat) (γ Γ ellCH ρ00_init : ℝ) (hΓ : 0 < Γ) :
+    ((conjugateLinearMap U P * conjugateLinearMap U P = conjugateLinearMap U P) ∧
+      inner ℂ (U ψ) (conjugateLinearMap U P (U ψ)) =
+        inner ℂ ψ (P ψ)) ∧
+      Matrix.trace (lindbladGenerator H_S γ Γ ρ) = 0 ∧
+      Filter.Tendsto (fun t : ℝ => popZeroTrajectory ellCH ρ00_init Γ t)
+        Filter.atTop (nhds ellCH) :=
+  ⟨transport_projector_idempotent_and_inner U P hIdem ψ,
+    trace_lindbladGenerator_zero H_S γ Γ ρ,
+    tendsto_popZeroTrajectory_atTop ellCH ρ00_init Γ hΓ⟩
+\end{lstlisting}
+It is a conjunction of three independent facts: the transport of projectors, the zero trace of the Lindblad generator and the convergence of the exponential trajectory. The last two belong to Chapter~6.
+\end{leanboxlong}
+
+\subsection{The strict unitary category and the functor to HoTT}
+
+\begin{definizione}[Unitary category]
+\label{def:cap5-unitarycat}
+A \leanid{UnitaryHilbertObj} is a complete complex Hilbert space; the morphisms are the linear isometric equivalences
+\[
+  \mathrm{UnitaryHilbertHom}\ H_1\ H_2 := H_1.\mathrm{carrier} \simeq_{\mathrm{li}}[\mathbb{C}] H_2.\mathrm{carrier}.
+\]
+Identity and composition are \leanid{LinearIsometryEquiv.refl} and \leanid{LinearIsometryEquiv.trans}: the category \leanid{UnitaryHilbertCat} is a groupoid.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{UnitaryHilbertObj}, \leanid{UnitaryHilbertHom} and \leanid{UnitaryHilbertCat}]
+\label{lean:unitarycat}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+structure UnitaryHilbertObj : Type (u + 1) where
+  carrier : Type u
+  [normedAddCommGroup : NormedAddCommGroup carrier]
+  [innerProductSpace : InnerProductSpace ℂ carrier]
+  [completeSpace : CompleteSpace carrier]
+
+attribute [instance] UnitaryHilbertObj.normedAddCommGroup
+  UnitaryHilbertObj.innerProductSpace UnitaryHilbertObj.completeSpace
+
+abbrev UnitaryHilbertHom (H₁ H₂ : UnitaryHilbertObj.{u}) : Type u :=
+  H₁.carrier ≃ₗᵢ[ℂ] H₂.carrier
+
+instance UnitaryHilbertCat : CategoryTheory.Category UnitaryHilbertObj.{u} where
+  Hom H₁ H₂ := UnitaryHilbertHom H₁ H₂
+  id H := LinearIsometryEquiv.refl ℂ H.carrier
+  comp f g := f.trans g
+  id_comp f := by ext x; rfl
+  comp_id f := by ext x; rfl
+  assoc f g h := by ext x; rfl
+\end{lstlisting}
+Unlike \leanid{QForObj}, whose morphisms are all bounded operators, here the morphisms are only the surjective isometries: every arrow is invertible, and the category is a groupoid.
+\end{leanboxlong}
+
+\begin{definizione}[The forgetful map]
+\label{def:cap5-unitarytotype}
+For a unitary map $f : H_1 \to H_2$ we denote by \leanid{unitaryToTypeEquiv} the underlying equivalence of types, obtained from \leanid{LinearIsometryEquiv.toLinearEquiv.toEquiv}.
+\end{definizione}
+
+\begin{proposizione}[The forgetful map respects identities and composition]
+\label{prop:cap5-unitarytotype}
+One has
+\[
+  \begin{aligned}
+    &\mathrm{unitaryToTypeEquiv}\ (\mathrm{id}\ H) = \mathrm{Equiv.refl}\ H.\mathrm{carrier},\\
+    &\mathrm{unitaryToTypeEquiv}\ (f \circ g)
+      = \mathrm{unitaryToTypeEquiv}\ f \circ \mathrm{unitaryToTypeEquiv}\ g .
+  \end{aligned}
+\]
+In Lean: \leanid{unitaryToTypeEquiv_id} and \leanid{unitaryToTypeEquiv_comp}.
+\end{proposizione}
+
+\begin{proof}
+Both identities are verified by extensionality on the argument $x$: the first is immediate, the second is the definition of composition of equivalences.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{unitaryToTypeEquiv} and \leanid{unitaryToTypeEquiv_id}]
+\label{lean:unitarytotype}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+def unitaryToTypeEquiv {H₁ H₂ : UnitaryHilbertObj.{u}}
+    (f : UnitaryHilbertHom H₁ H₂) : H₁.carrier ≃ H₂.carrier :=
+  f.toLinearEquiv.toEquiv
+
+theorem unitaryToTypeEquiv_id (H : UnitaryHilbertObj.{u}) :
+    unitaryToTypeEquiv (CategoryTheory.CategoryStruct.id H) = Equiv.refl H.carrier := by
+  ext x
+  rfl
+
+theorem unitaryToTypeEquiv_comp {H₁ H₂ H₃ : UnitaryHilbertObj.{u}}
+    (f : UnitaryHilbertHom H₁ H₂) (g : UnitaryHilbertHom H₂ H₃) :
+    unitaryToTypeEquiv (f.trans g) =
+      (unitaryToTypeEquiv f).trans (unitaryToTypeEquiv g) := by
+  ext x
+  rfl
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{teorema}[The unitary functor to HoTT]
+\label{thm:cap5-functor}
+The identities and composition preserved by Proposition~\ref{prop:cap5-unitarytotype} give a functor
+\[
+  \mathrm{unitaryHilbertToHoTT} : \mathrm{UnitaryHilbertObj} \longrightarrow \mathrm{HoTTTypeObj},
+\]
+which sends a Hilbert space $H$ to the type $H.\mathrm{carrier}$ and a unitary $f$ to its underlying equivalence of types.
+In Lean: \leanid{unitaryHilbertToHoTT}.
+\end{teorema}
+
+\begin{leanbox}[\leanid{unitaryHilbertToHoTT}]
+\label{lean:functor}
+In \leanfile{DeltaLog/DLQuantumComplete.lean}, namespace \leanid{DeltaQuantumComplete}:
+\begin{lstlisting}
+noncomputable def unitaryHilbertToHoTT :
+    CategoryTheory.Functor UnitaryHilbertObj.{u}
+      DeltaQuantumHilbert.CategoricalHoTT.HoTTTypeObj.{u} where
+  obj H := ⟨H.carrier⟩
+  map f := unitaryToTypeEquiv f
+  map_id H := unitaryToTypeEquiv_id H
+  map_comp f g := unitaryToTypeEquiv_comp f g
+\end{lstlisting}
+\end{leanbox}
+
+% ------------------------------------------------------------
+\section{Balance of the formalisation}
+\label{sec:cap5-bilancio}
+
+The chapter has traversed five levels: the abstract Weyl system with its chirality; the finite-dimensional obstruction; the clock-and-shift realisation; the algebraic states and indeterminacy; the Koopman lifting and the unitary category with the functor to HoTT. It is useful to take stock of what the Lean~4 project proves and what it assumes.
+
+\subsection{What is formalised}
+
+The declarations of the modules \leanfile{DeltaLog/DLHilbertian.lean} and \leanfile{DeltaLog/DLQuantumComplete.lean} that this chapter has used are:
+\begin{itemize}
+  \item \textbf{Weyl system} (namespace \leanidb{DeltaQuantumHilbert} and \leanidb{DeltaQuantumHilbert.WeylForcingSystem}): \leanidb{WeylForcingSystem}, \leanidb{W}, \leanidb{chi}, \leanidb{W_adjoint}\newline
+  \leanidb{W_unitary_left}, \leanidb{W_unitary_right}, \leanidb{W_ne_zero}, \leanidb{weyl_chi_selfAdjoint}\newline
+  \leanidb{chi_adjoint_eq}, \leanidb{selfAdjointPart}, \leanidb{selfAdjointPart_isSelfAdjoint}\newline
+  \leanidb{W_eq_selfAdjointPart_add_I_chi}, \leanidb{weyl_comm_inv}, \leanidb{commutator_eq_smul}\newline
+  \leanidb{oldChi_eq_smul};
+  \item \textbf{finite-dimensional obstruction} (namespace \leanidb{DeltaQuantumComplete}): \leanidb{weyl_det_constraint}\newline
+  \leanidb{no_finite_dim_weyl_realization}, \leanidb{det_ne_zero_of_mul_conjTranspose_eq_one}\newline
+  \leanidb{no_unitary_finite_dim_weyl_realization};
+  \item \textbf{clock-and-shift} (namespace \leanidb{DeltaQuantumComplete}): \leanidb{clockPhase}, \leanidb{clockPhase_eq_exp}, \leanidb{norm_clockPhase}\newline
+  \leanidb{clockPhase_mul_star}, \leanidb{star_clockPhase_mul}, \leanidb{clockPhase_pow_d}, \leanidb{clockMatrix}\newline
+  \leanidb{shiftMatrix}, \leanidb{permMatrix_apply}, \leanidb{clockMatrix_mul_conjTranspose}\newline
+  \leanidb{conjTranspose_clockMatrix_mul}, \leanidb{shiftMatrix_mul_conjTranspose}\newline
+  \leanidb{conjTranspose_shiftMatrix_mul}, \leanidb{clockPhase_pow_eq_mul_pred}\newline
+  \leanidb{clockMatrix_mul_shiftMatrix}, \leanidb{matrixOp}, \leanidb{matrixOp_one}, \leanidb{matrixOp_mul}\newline
+  \leanidb{matrixOp_smul}, \leanidb{matrixOp_adjoint}, \leanidb{clockOp}, \leanidb{shiftOp}, \leanidb{clockOp_mul_adjoint}\newline
+  \leanidb{clockOp_adjoint_mul}, \leanidb{shiftOp_mul_adjoint}, \leanidb{shiftOp_adjoint_mul}\newline
+  \leanidb{clockOp_mul_shiftOp}, \leanidb{clockPhase_sin_ne_zero}, \leanidb{sin_two_pi_div_two}\newline
+  \leanidb{concreteWeylSystem}, \leanidb{instClockShiftWeylSystem}\newline
+  \leanidb{concreteWeyl_chi_selfAdjoint};
+  \item \textbf{algebraic states and indeterminacy} (root of \leanfile{DLHilbertian.lean}): \leanidb{AlgebraicState}, \leanidb{expect_add_adjoint_im_eq_zero}\newline
+  \leanidb{expectation_real_of_selfAdjoint}, \leanidb{norm_sq_complex_eq_re_sq_add_im_sq}\newline
+  \leanidb{robertson_schrodinger_vector};
+  \item \textbf{Koopman and product dynamics} (root of \leanfile{DLHilbertian.lean}): \leanidb{koopmanBaire}, \leanidb{iterateKoopmanBaire}\newline
+  \leanidb{iterateKoopmanBaire_apply}, \leanidb{iterateKoopmanBaire_eq_of_invariant}, \leanidb{BaireL2}\newline
+  \leanidb{koopmanBaireLp}, \leanidb{koopmanBaireLp_apply}, \leanidb{QubitVec}, \leanidb{QubitMat}, \leanidb{ProdState}\newline
+  \leanidb{koopmanStepProd}, \leanidb{applyQubitOp}, \leanidb{iterateKoopmanProd}\newline
+  \leanidb{iterateKoopmanProd_snd}, \leanidb{koopmanStepProd_commute_qubitOp}\newline
+  \leanidb{iterateKoopmanProd_commute_qubitOp}, \leanidb{koopmanBaireProdStep}\newline
+  \leanidb{iterateKoopmanBaireProd}, \leanidb{iterateKoopmanBaireProd_snd}\newline
+  \leanidb{iterateKoopmanBaireProd_commute_qubitOp}, \leanidb{concrete_baire_gap_comm_conj}\newline
+  \leanidb{concrete_baire_iterate_conj};
+  \item \textbf{category and HoTT} (namespace \leanidb{DeltaQuantumHilbert.CategoricalHoTT}):\newline
+  \leanidb{QForObj}, \leanidb{mkQForObj}, \leanidb{QForHom}, \leanidb{qforCategory}\newline
+  \leanidb{koopmanBaireLIsom}, \leanidb{koopmanQForIso}, \leanidb{swapUpToPhase}, \leanidb{swapUpToPhase_apply}\newline
+  \leanidb{HoTTTypeObj}, \leanidb{HoTTPathEquiv}, \leanidb{hottTypeCategory}, \leanidb{transportPath}\newline
+  \leanidb{conjugateLinearMap}, \leanidb{conjugateLinearMap_apply_unitary}\newline
+  \leanidb{conjugateLinearMap_mul_self}, \leanidb{transport_projector_idempotent_and_inner}\newline
+  \leanidb{spectral_lindblad_hott_conj}, \leanidb{UnitaryHilbertObj}, \leanidb{UnitaryHilbertHom}\newline
+  \leanidb{UnitaryHilbertCat}, \leanidb{unitaryToTypeEquiv}, \leanidb{unitaryToTypeEquiv_id}\newline
+  \leanidb{unitaryToTypeEquiv_comp}, \leanidb{unitaryHilbertToHoTT}.
+\end{itemize}
+\subsection{What is not formalised}
+
+\begin{enumerate}
+  \item \textbf{The Weyl system is a structure, not a theorem.} \leanid{WeylForcingSystem} is a structure whose fields (unitarity, $\sin\theta \ne 0$, Weyl relation) are hypotheses. The module does not prove that such a system exists in infinite dimension: the only concrete instance is \leanid{concreteWeylSystem}, which lives on $\mathrm{EuclideanSpace}\ \mathbb{C}\ (\mathrm{Fin}\ d)$ with $d$ finite.
+  \item \textbf{The obstruction is only finite-dimensional.} \leanidb{weyl_det_constraint} and \leanidb{no_finite_dim_weyl_realization} concern $d\times d$ matrices over $\mathbb{C}$ and use the determinant; they neither exclude nor construct anything for bounded operators on infinite-dimensional Hilbert spaces. Moreover the hypothesis $1 \le d$ appears in the signature but is not used in the proof (it is absorbed by \texttt{have \_ := hd}): the case $d = 0$ is trivial and not excluded.
+  \item \textbf{The clock-and-shift exists only for $d \ge 3$.} The structure \leanid{WeylForcingSystem} requires $\sin\theta \ne 0$: for $\theta = 2\pi/d$ one needs $d \ge 3$. The case $d = 2$ is degenerate ($\sin\pi = 0$, Lemma~\ref{lem:cap5-sin-two}) and is the case of the Pauli matrices; for $d = 1$ the phase is $2\pi$ and the sine is zero. The matrices $Z_d$ and $X_d$ and the relation $Z_d X_d = \omega_d X_d Z_d$ exist for every $d$, but the instance of \leanid{WeylForcingSystem} does not.
+  \item \textbf{The spectrum of $\hat\chi$ is not studied.} The module proves that $\hat\chi$ is self-adjoint but does not compute its spectrum: there is no notion of eigenvalue or of spectrum of a bounded operator. In particular it is not proved that $\hat\chi$ has eigenvalues $\pm 1$ or that its spectrum is real in the operator sense.
+  \item \textbf{The Koopman operator on $L^2$ is a Mathlib isometry.} \leanid{koopmanBaireLp} is defined as \texttt{Lp.compMeasurePreserving}$_{\ell i}$.toContinuousLinearMap: the module does not state unitarity (surjectivity) as a theorem of its own, but relies on Mathlib's linear isometry. The link between the pointwise Koopman operator \leanid{koopmanBaire} (defined on all functions) and the one on $L^2$ is not formalised as a theorem (the two live in different settings: functions versus equivalence classes).
+  \item \textbf{Two categories, two notions of morphism.} \leanid{QForObj} has all bounded operators $H_1 \to_L[\mathbb{C}] H_2$ as morphisms; \leanid{UnitaryHilbertObj} has the linear isometric equivalences as morphisms. They are two distinct notions of ``category of quantum forcings'' present in the project; the functor to HoTT starts only from the second. Moreover \leanid{koopmanQForIso} has the identity as morphism, not the Koopman isometry \leanid{koopmanBaireLIsom}: the name is stronger than the content.
+  \item \textbf{The transport is along the loop.} \leanid{transportPath} is stated as an equivalence between $P\,a$ and $P(e^{-1}(e\,a))$, not between $P\,a$ and $P(e\,a)$: it is transport along the closed path $e^{-1}\circ e$, sufficient for the uses of the module but weaker than transport along a general path. The conjugation \leanid{conjugateLinearMap} requires finite dimensionality (\leanid{FiniteDimensional}).
+  \item \textbf{The synthetic closure is a conjunction.} \leanid{spectral_lindblad_hott_conj} gathers three independent facts (transport of projectors, zero trace of the Lindblad generator, convergence of \leanid{popZeroTrajectory}); the last two belong to Chapter~6 and are not proved here. The same holds for \leanid{robertson_schrodinger_vector}: it formalises the inequality for given deviation operators, it does not build the deviation operators from the observable.
+\end{enumerate}
+
+\begin{leanbox}[Status of the formalisation]
+\label{lean:bilancio-cap5}
+In summary: the structure of unitary Weyl system and the algebra of $W = U_C U_L$ and of $\hat\chi = \frac{1}{2i}(W - W^\dagger)$ are defined and proved (adjoint, unitarity, self-adjointness of chirality, decomposition $W = A + i\hat\chi$, inverse form of the Weyl relation, commutator as a scalar multiple of $W$); the determinant constraint and the finite-dimensional obstruction are proved in matrix and unitary form; the clock-and-shift pair is explicitly built on $\mathbb{C}^d$ with unitarity, Weyl relation, non-degenerate phase for $d \ge 3$ and a concrete instance of \leanid{WeylForcingSystem}; algebraic states, reality of the expectation value and the Robertson--Schrödinger inequality are proved; the Koopman lifting, the product dynamics on $L^2 \times \mathbb{C}^2$ and the commutation with the qubit are proved; the unitary category and the functor to HoTT are defined and the functor respects identities and composition. No Lean file was modified to write this chapter.
+\end{leanbox}
+
+% ------------------------------------------------------------
+\section{Exercises and summary}
+\label{sec:cap5-esercizi}
+
+\subsection{Exercises}
+
+\begin{enumerate}[label=\textbf{Exercise 5.\arabic*.},leftmargin=2.2em]
+  \item Prove that $W^\dagger = U_L^\dagger U_C^\dagger$, where $W = U_C U_L$.
+  \item Prove that $W^\dagger W = 1$ and $W W^\dagger = 1$.
+  \item Prove that $\hat\chi = \frac{1}{2i}(W - W^\dagger)$ is self-adjoint, computing $\overline{1/(2i)} = -1/(2i)$.
+  \item Prove that $\det(U_C U_L) = \det(U_L U_C)$ and deduce the constraint $(e^{i\theta})^d = 1$.
+  \item Prove that $|\omega_d| = 1$ and $\omega_d^d = 1$ for $\omega_d = e^{2\pi i/d}$.
+  \item Prove that $Z_d$ and $X_d$ are unitary.
+  \item Prove that $Z_d X_d = \omega_d (X_d Z_d)$ entrywise, using the exponent relation.
+  \item Prove that $\sin(2\pi/d) \ne 0$ for $d \ge 3$.
+  \item Prove by induction that $(\mathrm{iterateKoopmanProd}\ U_{\mathrm{cl}}\ V_q\ k\ \psi).2 = V_q^k \psi.2$.
+  \item Prove that \leanid{unitaryToTypeEquiv} preserves identities and composition.
+\end{enumerate}
+
+\subsection{Solutions to three selected exercises}
+
+\medskip
+\noindent\textbf{Solution of Exercise 5.1.} By the rule $(AB)^\dagger = B^\dagger A^\dagger$ for the adjoint of a product of bounded operators,
+\[
+  W^\dagger = (U_C U_L)^\dagger = U_L^\dagger U_C^\dagger.
+\]
+
+\medskip
+\noindent\textbf{Solution of Exercise 5.4.} By multiplicativity of the determinant, $\det(U_C U_L) = \det(U_C)\det(U_L)$ and $\det(U_L U_C) = \det(U_L)\det(U_C)$. From the Weyl relation $U_C U_L = e^{i\theta}\bullet(U_L U_C)$ one takes the determinant:
+\[
+  \det(U_C)\det(U_L) = \det\bigl(e^{i\theta}\bullet(U_L U_C)\bigr) = (e^{i\theta})^d \det(U_L)\det(U_C),
+\]
+using $\det(c\bullet A) = c^d \det A$ in dimension $d$. Since $\det(U_C)\det(U_L) \ne 0$, one cancels and is left with $(e^{i\theta})^d = 1$.
+
+\medskip
+\noindent\textbf{Solution of Exercise 5.7.} Entrywise: since $Z_d = \mathrm{diag}(\omega_d^k)$,
+\[
+  (Z_d X_d)_{ij} = \sum_k (Z_d)_{ik}(X_d)_{kj} = \omega_d^{\,i}\,(X_d)_{ij},
+  \qquad
+  (X_d Z_d)_{ij} = \sum_k (X_d)_{ik}(Z_d)_{kj} = (X_d)_{ij}\,\omega_d^{\,j}.
+\]
+If $(X_d)_{ij} = 0$ both sides are zero. If $(X_d)_{ij} = 1$, then $j = (\mathrm{finRotate}\ d)^{-1}(i)$ and the exponent relation (Lemma~\ref{lem:cap5-pow-pred}) gives $\omega_d^{\,i} = \omega_d\cdot\omega_d^{\,j}$; hence $(Z_d X_d)_{ij} = \omega_d\,(X_d Z_d)_{ij}$.
+
+\subsection{Summary of Chapter 5}
+
+Table~\ref{tab:v3-cap5-map} collects the Lean declarations used in the chapter. The modules are \textbf{HLB} = \leanfile{DeltaLog/DLHilbertian.lean} and \textbf{QCM} = \leanfile{DeltaLog/DLQuantumComplete.lean}. The status \texttt{[P]} marks the theorems proved from the definitions and the hypotheses declared in the chapter, \texttt{[H]} the structure fields assumed as hypotheses, \texttt{def} the definitions.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.40\textwidth} p{0.38\textwidth} c c@{}}
+\caption{The declarations of Chapter 5.}\label{tab:v3-cap5-map}\\
+\toprule
+\textbf{Declaration} & \textbf{Content} & \textbf{Status} & \textbf{Mod.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Declaration} & \textbf{Content} & \textbf{Status} & \textbf{Mod.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanidb{WeylForcingSystem} & unitary Weyl system & def & HLB \\
+\texttt{WeylForcingSystem.sin\_$\theta$\_ne\_zero} & non-degenerate phase & [H] & HLB \\
+\leanidb{W} & Weyl product $U_C U_L$ & def & HLB \\
+\leanidb{chi} & normalised chirality $\frac{1}{2i}(W - W^\dagger)$ & def & HLB \\
+\leanidb{W_adjoint} & $W^\dagger = U_L^\dagger U_C^\dagger$ & [P] & HLB \\
+\leanidb{W_unitary_left} & $W^\dagger W = 1$ & [P] & HLB \\
+\leanidb{W_unitary_right} & $W W^\dagger = 1$ & [P] & HLB \\
+\leanidb{weyl_chi_selfAdjoint} & $\hat\chi$ self-adjoint & [P] & HLB \\
+\leanidb{chi_adjoint_eq} & $\hat\chi^\dagger = \hat\chi$ & [P] & HLB \\
+\leanidb{selfAdjointPart} & self-adjoint part $A = \frac12(W + W^\dagger)$ & def & HLB \\
+\leanidb{W_eq_selfAdjointPart_add_I_chi} & $W = A + i\hat\chi$ & [P] & HLB \\
+\leanidb{weyl_comm_inv} & $U_L U_C = e^{-i\theta} U_C U_L$ & [P] & HLB \\
+\leanidb{commutator_eq_smul} & $[U_C, U_L] = (1 - e^{-i\theta}) U_C U_L$ & [P] & HLB \\
+\leanidb{oldChi_eq_smul} & the old chirality is a multiple of $W$ & [P] & HLB \\
+\leanidb{weyl_det_constraint} & determinant constraint $(e^{i\theta})^d = 1$ & [P] & QCM \\
+\leanidb{no_finite_dim_weyl_realization} & no finite-dim. realisation & [P] & QCM \\
+\leanidb{det_ne_zero_of_mul_conjTranspose_eq_one} & a unitary matrix has non-zero determinant & [P] & QCM \\
+\leanidb{no_unitary_finite_dim_weyl_realization} & unitary version of the obstruction & [P] & QCM \\
+\leanidb{clockPhase} & phase $\omega_d = e^{2\pi i/d}$ & def & QCM \\
+\leanidb{norm_clockPhase} & $\|\omega_d\| = 1$ & [P] & QCM \\
+\leanidb{clockPhase_mul_star} & $\omega_d\overline{\omega_d} = 1$ & [P] & QCM \\
+\leanidb{clockPhase_pow_d} & $\omega_d^d = 1$ & [P] & QCM \\
+\leanidb{clockMatrix} & clock matrix $Z_d$ & def & QCM \\
+\leanidb{shiftMatrix} & shift matrix $X_d$ & def & QCM \\
+\leanidb{clockMatrix_mul_conjTranspose} & $Z_d Z_d^\dagger = 1$ & [P] & QCM \\
+\leanidb{shiftMatrix_mul_conjTranspose} & $X_d X_d^\dagger = 1$ & [P] & QCM \\
+\leanidb{clockPhase_pow_eq_mul_pred} & exponent relation & [P] & QCM \\
+\leanidb{clockMatrix_mul_shiftMatrix} & $Z_d X_d = \omega_d X_d Z_d$ & [P] & QCM \\
+\leanidb{matrixOp} & operator associated with a matrix & def & QCM \\
+\leanidb{matrixOp_mul} & multiplicativity of $\mathrm{matrixOp}$ & [P] & QCM \\
+\leanidb{matrixOp_adjoint} & adjoint and conjugate transpose & [P] & QCM \\
+\leanidb{clockOp} & clock operator $U_C^{(d)}$ & def & QCM \\
+\leanidb{shiftOp} & shift operator $U_L^{(d)}$ & def & QCM \\
+\leanidb{clockOp_mul_adjoint} & $U_C^{(d)}(U_C^{(d)})^\dagger = 1$ & [P] & QCM \\
+\leanidb{shiftOp_mul_adjoint} & $U_L^{(d)}(U_L^{(d)})^\dagger = 1$ & [P] & QCM \\
+\leanidb{clockOp_mul_shiftOp} & $U_C^{(d)} U_L^{(d)} = \omega_d\, U_L^{(d)} U_C^{(d)}$ & [P] & QCM \\
+\leanidb{clockPhase_sin_ne_zero} & $\sin(2\pi/d) \ne 0$ for $d \ge 3$ & [P] & QCM \\
+\leanidb{sin_two_pi_div_two} & $\sin(2\pi/2) = 0$ & [P] & QCM \\
+\leanidb{concreteWeylSystem} & clock-and-shift Weyl system & def & QCM \\
+\leanidb{concreteWeyl_chi_selfAdjoint} & self-adjoint chirality of the concrete system & [P] & QCM \\
+\leanidb{AlgebraicState} & algebraic state (positive normalised functional) & def & HLB \\
+\leanidb{expect_add_adjoint_im_eq_zero} & $\mathrm{Im}\,\omega(B + B^\dagger) = 0$ & [P] & HLB \\
+\leanidb{expectation_real_of_selfAdjoint} & real expectation value for self-adjoint observables & [P] & HLB \\
+\leanidb{robertson_schrodinger_vector} & Robertson--Schrödinger inequality & [P] & HLB \\
+\leanidb{koopmanBaire} & pointwise Koopman on $\Sigma^\omega$ & def & HLB \\
+\leanidb{iterateKoopmanBaire} & iterate of \leanid{koopmanBaire} & def & HLB \\
+\leanidb{iterateKoopmanBaire_apply} & $K^k f(s) = f(\sigma^k s)$ & [P] & HLB \\
+\leanidb{iterateKoopmanBaire_eq_of_invariant} & invariance under the shift & [P] & HLB \\
+\leanidb{BaireL2} & $L^2(\Sigma^\omega, \mu)$ & def & HLB \\
+\leanidb{koopmanBaireLp} & Koopman on $L^2(\Sigma^\omega,\mu)$ & def & HLB \\
+\leanidb{QubitMat} & $M_2(\mathbb{C})$ & def & HLB \\
+\leanidb{ProdState} & $H \times \mathbb{C}^2$ & def & HLB \\
+\leanidb{koopmanStepProd} & product step $(U_{\mathrm{cl}}, V_q)$ & def & HLB \\
+\leanidb{applyQubitOp} & action on the two-level sector & def & HLB \\
+\leanidb{iterateKoopmanProd} & iterate of the product step & def & HLB \\
+\leanidb{iterateKoopmanProd_snd} & second component $V_q^k\psi.2$ & [P] & HLB \\
+\leanidb{iterateKoopmanProd_commute_qubitOp} & iterated commutation & [P] & HLB \\
+\leanidb{iterateKoopmanBaireProd} & concrete iterate & def & HLB \\
+\leanidb{iterateKoopmanBaireProd_commute_qubitOp} & concrete commutation & [P] & HLB \\
+\leanidb{concrete_baire_gap_comm_conj} & gap and concrete commutation & [P] & HLB \\
+\leanidb{concrete_baire_iterate_conj} & synthesis of the concrete dynamics & [P] & HLB \\
+\leanidb{QForObj} & object of the category of quantum forcings & def & HLB \\
+\leanidb{qforCategory} & category instance on \leanid{QForObj} & def & HLB \\
+\leanidb{koopmanQForIso} & isomorphism in \leanid{QForObj} & def & HLB \\
+\leanidb{swapUpToPhase} & exchange law up to a phase & def & HLB \\
+\leanidb{HoTTTypeObj} & objects of the groupoid of types & def & HLB \\
+\leanidb{hottTypeCategory} & category/groupoid of types & def & HLB \\
+\leanidb{transportPath} & transport along the loop $e^{-1}\circ e$ & def & HLB \\
+\leanidb{conjugateLinearMap} & conjugation $U P U^{-1}$ & def & HLB \\
+\leanidb{transport_projector_idempotent_and_inner} & transport of projectors and inner product & [P] & HLB \\
+\leanidb{spectral_lindblad_hott_conj} & synthetic closure (projectors, Lindblad, transport) & [P] & HLB \\
+\leanidb{UnitaryHilbertObj} & object of the unitary category & def & QCM \\
+\leanidb{UnitaryHilbertHom} & unitary morphisms & def & QCM \\
+\leanidb{UnitaryHilbertCat} & strict unitary category & def & QCM \\
+\leanidb{unitaryToTypeEquiv} & forgetful map to type equivalences & def & QCM \\
+\leanidb{unitaryToTypeEquiv_id} & preserves the identity & [P] & QCM \\
+\leanidb{unitaryToTypeEquiv_comp} & preserves composition & [P] & QCM \\
+\leanidb{unitaryHilbertToHoTT} & functor from the unitary category to HoTT & def & QCM \\\end{longtable}
+}
+
+\begin{intuizione}[Towards open dynamics]
+The chapter has built the scaffolding of the Hilbert space: Weyl unitaries, finite-dimensional obstruction, clock-and-shift, Koopman on $L^2(\Sigma^\omega,\mu)$, unitary category and functor to HoTT. The next chapter opens the system: the multiverse becomes an \emph{open} quantum system, with a Lindblad generator $\mathcal{L}(\rho)$ that preserves the trace and a dephasing semigroup $\mathrm{lindbladEvol}\ \gamma\ \rho_0\ t$ that damps the off-diagonal coherences like $e^{-\gamma t}$. The module \leanfile{DLQuantumComplete.lean} contains the master theorem \leanid{lindblad_master_ode} and the decay \leanid{lindbladEvol_offDiag_tendsto_zero}; the module \leanfile{DLHilbertian.lean} adds the trajectory \leanid{popZeroTrajectory} and the frame \leanid{PartialCollapseFrame}. The chirality of this chapter becomes the classical limit $\theta \to 0$ of that process.
+\end{intuizione}

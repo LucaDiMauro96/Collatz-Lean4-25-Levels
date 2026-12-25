@@ -1,0 +1,22 @@
+{
+  "baseline_import_mathlib": {
+    "bytes": 6913892352,
+    "exit_status": 0,
+    "kib": 6751848,
+    "log": "../../../Collatz/Level17_NonDescentRigidity/checks/release/baseline-build/time.log",
+    "lt_5GB_decimal": false,
+    "lt_5GiB": false
+  },
+  "final_module": {
+    "bytes": 7333715968,
+    "exit_status": 0,
+    "kib": 7161832,
+    "log": "../../../Collatz/Level17_NonDescentRigidity/checks/release/build/time.log",
+    "lt_5GB_decimal": false,
+    "lt_5GiB": false
+  },
+  "lean_invoked_by_this_report": false,
+  "observed_final_minus_baseline_bytes": 419823616,
+  "release_gate_uses": "final_module.bytes < 5000000000",
+  "warning": "The difference is descriptive, not a certificate-only maximum RSS measurement."
+}

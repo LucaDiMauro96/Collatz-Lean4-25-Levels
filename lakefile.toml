@@ -1,0 +1,55 @@
+name = "DeltaLog"
+version = "0.1.0"
+defaultTargets = ["DeltaLog", "Standalone", "Collatz"]
+
+[[require]]
+name = "mathlib"
+path = "/opt/mathlib"
+
+[[lean_lib]]
+name = "DeltaLog"
+roots = [
+  "DeltaLog.DeltaLogicBase",
+  "DeltaLog.ImproveModel",
+  "DeltaLog.DLHilbertian",
+  "DeltaLog.DLModalDynamic",
+  "DeltaLog.DLSpectralALM",
+  "DeltaLog.DLForcingNames",
+  "DeltaLog.DLNonTrivialModel",
+  "DeltaLog.DLQuantumComplete"
+]
+
+[[lean_lib]]
+name = "Standalone"
+roots = ["Standalone.PDLFiniteCompleteness", "Standalone.HamkinsLoweModal"]
+
+[[lean_lib]]
+name = "Collatz"
+roots = [
+  "Collatz.Level1_TerrasDensity.Standalone.CollatzDeltaErgodic",
+  "Collatz.Level2_SublinearEntropy.CollatzSublinearEntropy",
+  "Collatz.Level3_DiophantineRigidity.CollatzDiophantineRigidity",
+  "Collatz.Level4_2AdicFinitaryBridge.Collatz2AdicFinitaryBridge",
+  "Collatz.Level5_FrontierArchitecture.CollatzFrontierReduction",
+  "Collatz.Level6_DiophantineContinuedFractions.CollatzContinuedFractions",
+  "Collatz.Level7_PenultimateBridge.CollatzPenultimateBridge",
+  "Collatz.Level8_CompleteCollatzConjecture.CollatzMasterArchitecture",
+  "Collatz.Level8_CompleteCollatzConjecture.CollatzBitRunSieve",
+  "Collatz.Level9_ResidueSieve256.CollatzResidueSieve256",
+  "Collatz.Level10_SurvivorTree16.CollatzSurvivorTree16",
+  "Collatz.Level11_AdaptiveSieve.CollatzAdaptiveSieve",
+  "Collatz.Level12_BitEntropyPotential.CollatzBitPotential",
+  "Collatz.Level13_CycleExclusion.CollatzCycleExclusion",
+  "Collatz.Level14_CarryBarrierIsolation.CollatzCarryBarrier",
+  "Collatz.Level15_MultiStepBarrierDynamics.CollatzBarrierDynamics",
+  "Collatz.Level16_IslandZeroCompensation.CollatzIslandCompensation",
+  "Collatz.Level17_NonDescentRigidity.CollatzNonDescentRigidity",
+  "Collatz.Level18_TransferOperator.CollatzTransferOperator",
+  "Collatz.Level19_WeightedTransferConcentration.CollatzWeightedTransfer",
+  "Collatz.Level20_FiniteSupportTruncation.CollatzFiniteSupportTruncation",
+  "Collatz.Level21_MinimalCounterexampleBridge.CollatzMinimalBridge",
+  "Collatz.Level22_CollatzContradictionClosure.CollatzContradictionClosure",
+  "Collatz.Level23_EliminateOscillatingBranch.CollatzEliminateOscillating",
+  "Collatz.Level24_CyclotomicGaussEulerAssault.CollatzGaussEulerAssault",
+  "Collatz.Level25_GaussFiniteSupportClosure.CollatzGaussClosure"
+]

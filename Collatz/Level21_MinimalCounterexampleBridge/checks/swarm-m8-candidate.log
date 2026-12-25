@@ -1,0 +1,89 @@
+.ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean:491:78: error: unsolved goals
+n k : ℕ
+⊢ (fun i => parityBit (acceleratedStep (acceleratedOrbit n ↑i))) = fun j =>
+    parityBit (acceleratedOrbit (acceleratedStep n) ↑j)
+.ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean:492:50: error: This simp argument is unused:
+  acceleratedOrbit_succ_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [parityWord, parityVector, List.ofFn_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean:622:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean:631:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean:640:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean:648:46: error: Application type mismatch: The argument
+  fun a => List.count a w
+has type
+  Bool → ℕ
+but is expected to have type
+  ℕ
+in the application
+  three_pow_mul_gcdA fun a => List.count a w
+.ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean:670:36: error: Application type mismatch: The argument
+  fun a => List.count a w
+has type
+  Bool → ℕ
+but is expected to have type
+  ℕ
+in the application
+  three_pow_coprime_two_pow fun a => List.count a w
+.ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean:693:30: error: Application type mismatch: The argument
+  hk
+has type
+  n.size ≤ k
+but is expected to have type
+  n.size ≤ (parityWord n k).length
+in the application
+  size_lt_two_pow rfl hk
+.ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean:838:25: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 1
+  a - b ≥ 1
+where
+ a := ↑K
+ b := ↑k
+.ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean:899:71: error: unexpected token '/--'; expected 'lemma'
+.ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean:1085:2: error: `simp` made no progress
+.ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean:1112:2: error: `simp` made no progress
+.ultramath/smy1hbslf/m8/build/CollatzMinimalBridge.lean:1123:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => gaussCanonicalResidue _a = ↑n
+Error: Application type mismatch: The argument
+  n
+has type
+  Fin (2 ^ w.length)
+but is expected to have type
+  Fin (2 ^ _a.length)
+in the application
+  ↑n
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+w : List Bool
+n : Fin (2 ^ w.length)
+hn : parityWord (↑n) w.length = w
+⊢ gaussCanonicalResidue w = ↑n

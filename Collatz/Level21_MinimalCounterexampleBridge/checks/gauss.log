@@ -1,0 +1,84 @@
+.ultramath/smy1hbslf/m2/CollatzMinimalBridgeC.lean:248:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smy1hbslf/m2/CollatzMinimalBridgeC.lean:257:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smy1hbslf/m2/CollatzMinimalBridgeC.lean:266:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.ultramath/smy1hbslf/m2/CollatzMinimalBridgeC.lean:274:46: error: Application type mismatch: The argument
+  fun a => List.count a w
+has type
+  Bool → ℕ
+but is expected to have type
+  ℕ
+in the application
+  three_pow_mul_gcdA fun a => List.count a w
+.ultramath/smy1hbslf/m2/CollatzMinimalBridgeC.lean:296:36: error: Application type mismatch: The argument
+  fun a => List.count a w
+has type
+  Bool → ℕ
+but is expected to have type
+  ℕ
+in the application
+  three_pow_coprime_two_pow fun a => List.count a w
+.ultramath/smy1hbslf/m2/CollatzMinimalBridgeC.lean:319:30: error: Application type mismatch: The argument
+  hk
+has type
+  n.size ≤ k
+but is expected to have type
+  n.size ≤ (parityWord n k).length
+in the application
+  size_lt_two_pow rfl hk
+.ultramath/smy1hbslf/m2/CollatzMinimalBridgeC.lean:353:50: error: Tactic `decide` failed for proposition
+  Nat.gcdA 3 8 = 3
+because its `Decidable` instance
+  (Nat.gcdA 3 8).instDecidableEq 3
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `Int.decEq` and `Int.instDecidableEq`, reduction got stuck at the `Decidable` instance
+  match Nat.gcdA 3 8, 3 with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+.ultramath/smy1hbslf/m2/CollatzMinimalBridgeC.lean:355:53: error: Tactic `decide` failed for proposition
+  Nat.gcdA 9 16 = -7
+because its `Decidable` instance
+  (Nat.gcdA 9 16).instDecidableEq (-7)
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `Int.decEq` and `Int.instDecidableEq`, reduction got stuck at the `Decidable` instance
+  match Nat.gcdA 9 16, -7 with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯

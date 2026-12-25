@@ -1,0 +1,63 @@
+{
+  "survivor8_count": 37,
+  "survivor16_count": 6885,
+  "survivor16_fraction": 0.1050567626953125,
+  "survivor16_percent": 10.50567626953125,
+  "tree16_count": 4127,
+  "tree16_fraction": 0.0629730224609375,
+  "tree16_percent": 6.29730224609375,
+  "hierarchy_countermodels": 2758,
+  "hierarchy_counterexample_x73": {
+    "s8": 5,
+    "s16": 11,
+    "t8": 71,
+    "t16": 206
+  },
+  "s16_histogram": {
+    "0": 1,
+    "1": 16,
+    "2": 120,
+    "3": 560,
+    "4": 1820,
+    "5": 4368,
+    "6": 8008,
+    "7": 11440,
+    "8": 12870,
+    "9": 11440,
+    "10": 8008,
+    "11": 4368,
+    "12": 1820,
+    "13": 560,
+    "14": 120,
+    "15": 16,
+    "16": 1
+  },
+  "survivor16_first_block_histogram": {
+    "7": 1304,
+    "6": 2604,
+    "5": 2072,
+    "4": 630,
+    "8": 219,
+    "3": 56
+  },
+  "parent_fiber_pairs": 9472,
+  "parent_fiber_survivors": 4127,
+  "sharp_uniform_cutoff": 573,
+  "sharp_ratio_witness": {
+    "x": 65472,
+    "s16": 10,
+    "correction": 3713600,
+    "gap": 6487
+  },
+  "coarse_cutoff": 6636,
+  "good16_non_descents": [
+    0,
+    1,
+    2
+  ],
+  "least_global_joint_cutoff": 3,
+  "small_descent_cases": 570,
+  "small_descent_max_time": 59,
+  "small_descent_worst_input": 27,
+  "status": "PASS"
+}

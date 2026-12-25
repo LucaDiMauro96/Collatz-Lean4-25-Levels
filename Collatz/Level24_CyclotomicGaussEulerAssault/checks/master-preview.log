@@ -1,0 +1,8 @@
+'CollatzGaussEulerAssault.reachesOneWithin24_150_of_pos_of_le_4096' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzGaussEulerAssault.tower24_minimalCounterexample_range_and_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzGaussEulerAssault.collatz_master_theorem_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzGaussEulerAssault.no_minimalCounterexample_24' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1035 @@
+{
+  "A_preimages": [
+    {
+      "K": 1,
+      "even_reduction_false_witness_r": 1,
+      "odd_formula": [
+        1,
+        3
+      ],
+      "odd_reduction_false_witness_r": 0,
+      "preimages": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "sha256": "3284ef847460e435dd312bd7404449effaf6bf530323964d0071a2d044400971"
+    },
+    {
+      "K": 2,
+      "even_reduction_false_witness_r": 1,
+      "odd_formula": [
+        5,
+        3,
+        1,
+        7
+      ],
+      "odd_reduction_false_witness_r": 0,
+      "preimages": [
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "sha256": "970a4f3226e3e599d30a1970ef39029a541e8583905d04160a394f5d43ac2498"
+    },
+    {
+      "K": 3,
+      "even_reduction_false_witness_r": 1,
+      "odd_formula": [
+        5,
+        11,
+        1,
+        7,
+        13,
+        3,
+        9,
+        15
+      ],
+      "odd_reduction_false_witness_r": 0,
+      "preimages": [
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "sha256": "fdcb804731a9c1c2044ef0185d932d49870d07a31ba848f2988bfe70e689c557"
+    },
+    {
+      "K": 4,
+      "even_reduction_false_witness_r": 1,
+      "odd_formula": [
+        21,
+        11,
+        1,
+        23,
+        13,
+        3,
+        25,
+        15,
+        5,
+        27,
+        17,
+        7,
+        29,
+        19,
+        9,
+        31
+      ],
+      "odd_reduction_false_witness_r": 0,
+      "preimages": [
+        [
+          0,
+          21
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          23
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          7,
+          22
+        ],
+        [
+          24,
+          29
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          9,
+          28
+        ],
+        [
+          30,
+          31
+        ]
+      ],
+      "sha256": "93a527d3da230de18c9dd00d640a365ac92f35e204a259c9564b5547d784292b"
+    },
+    {
+      "K": 5,
+      "even_reduction_false_witness_r": 1,
+      "odd_formula": [
+        21,
+        43,
+        1,
+        23,
+        45,
+        3,
+        25,
+        47,
+        5,
+        27,
+        49,
+        7,
+        29,
+        51,
+        9,
+        31,
+        53,
+        11,
+        33,
+        55,
+        13,
+        35,
+        57,
+        15,
+        37,
+        59,
+        17,
+        39,
+        61,
+        19,
+        41,
+        63
+      ],
+      "odd_reduction_false_witness_r": 0,
+      "preimages": [
+        [
+          0,
+          21
+        ],
+        [
+          2,
+          43
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          23
+        ],
+        [
+          8,
+          45
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          14,
+          47
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          20,
+          49
+        ],
+        [
+          7,
+          22
+        ],
+        [
+          24,
+          29
+        ],
+        [
+          26,
+          51
+        ],
+        [
+          9,
+          28
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          32,
+          53
+        ],
+        [
+          11,
+          34
+        ],
+        [
+          33,
+          36
+        ],
+        [
+          38,
+          55
+        ],
+        [
+          13,
+          40
+        ],
+        [
+          35,
+          42
+        ],
+        [
+          44,
+          57
+        ],
+        [
+          15,
+          46
+        ],
+        [
+          37,
+          48
+        ],
+        [
+          50,
+          59
+        ],
+        [
+          17,
+          52
+        ],
+        [
+          39,
+          54
+        ],
+        [
+          56,
+          61
+        ],
+        [
+          19,
+          58
+        ],
+        [
+          41,
+          60
+        ],
+        [
+          62,
+          63
+        ]
+      ],
+      "sha256": "c209d8436086d2dad6ca148c0f537c248ea85066753b42ba39acdd3f36ee72d6"
+    },
+    {
+      "K": 6,
+      "even_reduction_false_witness_r": 1,
+      "odd_formula": [
+        85,
+        43,
+        1,
+        87,
+        45,
+        3,
+        89,
+        47,
+        5,
+        91,
+        49,
+        7,
+        93,
+        51,
+        9,
+        95,
+        53,
+        11,
+        97,
+        55,
+        13,
+        99,
+        57,
+        15,
+        101,
+        59,
+        17,
+        103,
+        61,
+        19,
+        105,
+        63,
+        21,
+        107,
+        65,
+        23,
+        109,
+        67,
+        25,
+        111,
+        69,
+        27,
+        113,
+        71,
+        29,
+        115,
+        73,
+        31,
+        117,
+        75,
+        33,
+        119,
+        77,
+        35,
+        121,
+        79,
+        37,
+        123,
+        81,
+        39,
+        125,
+        83,
+        41,
+        127
+      ],
+      "odd_reduction_false_witness_r": 0,
+      "preimages": [
+        [
+          0,
+          85
+        ],
+        [
+          2,
+          43
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          87
+        ],
+        [
+          8,
+          45
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          12,
+          89
+        ],
+        [
+          14,
+          47
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          18,
+          91
+        ],
+        [
+          20,
+          49
+        ],
+        [
+          7,
+          22
+        ],
+        [
+          24,
+          93
+        ],
+        [
+          26,
+          51
+        ],
+        [
+          9,
+          28
+        ],
+        [
+          30,
+          95
+        ],
+        [
+          32,
+          53
+        ],
+        [
+          11,
+          34
+        ],
+        [
+          36,
+          97
+        ],
+        [
+          38,
+          55
+        ],
+        [
+          13,
+          40
+        ],
+        [
+          42,
+          99
+        ],
+        [
+          44,
+          57
+        ],
+        [
+          15,
+          46
+        ],
+        [
+          48,
+          101
+        ],
+        [
+          50,
+          59
+        ],
+        [
+          17,
+          52
+        ],
+        [
+          54,
+          103
+        ],
+        [
+          56,
+          61
+        ],
+        [
+          19,
+          58
+        ],
+        [
+          60,
+          105
+        ],
+        [
+          62,
+          63
+        ],
+        [
+          21,
+          64
+        ],
+        [
+          66,
+          107
+        ],
+        [
+          65,
+          68
+        ],
+        [
+          23,
+          70
+        ],
+        [
+          72,
+          109
+        ],
+        [
+          67,
+          74
+        ],
+        [
+          25,
+          76
+        ],
+        [
+          78,
+          111
+        ],
+        [
+          69,
+          80
+        ],
+        [
+          27,
+          82
+        ],
+        [
+          84,
+          113
+        ],
+        [
+          71,
+          86
+        ],
+        [
+          29,
+          88
+        ],
+        [
+          90,
+          115
+        ],
+        [
+          73,
+          92
+        ],
+        [
+          31,
+          94
+        ],
+        [
+          96,
+          117
+        ],
+        [
+          75,
+          98
+        ],
+        [
+          33,
+          100
+        ],
+        [
+          102,
+          119
+        ],
+        [
+          77,
+          104
+        ],
+        [
+          35,
+          106
+        ],
+        [
+          108,
+          121
+        ],
+        [
+          79,
+          110
+        ],
+        [
+          37,
+          112
+        ],
+        [
+          114,
+          123
+        ],
+        [
+          81,
+          116
+        ],
+        [
+          39,
+          118
+        ],
+        [
+          120,
+          125
+        ],
+        [
+          83,
+          122
+        ],
+        [
+          41,
+          124
+        ],
+        [
+          126,
+          127
+        ]
+      ],
+      "sha256": "694cd88e20b918dbb720226a092dc166835a345828c283c7d0446a2eb75c8656"
+    }
+  ],
+  "B_duality": [
+    {
+      "K": 1,
+      "lhs": "-9/7",
+      "rhs": "-9/7"
+    },
+    {
+      "K": 2,
+      "lhs": "538/35",
+      "rhs": "538/35"
+    },
+    {
+      "K": 3,
+      "lhs": "37444/35",
+      "rhs": "37444/35"
+    },
+    {
+      "K": 4,
+      "lhs": "1331912/35",
+      "rhs": "1331912/35"
+    },
+    {
+      "K": 5,
+      "lhs": "8972624/7",
+      "rhs": "8972624/7"
+    },
+    {
+      "K": 6,
+      "lhs": "1442529568/35",
+      "rhs": "1442529568/35"
+    }
+  ],
+  "C_truncation": [
+    {
+      "K": 1,
+      "K_step_mixing": true,
+      "S^K_entries": "1/2",
+      "every_state_stationary": "REFUTED (delta_0)",
+      "identity": "REFUTED",
+      "matrix_sha256": "fb885a0a4b4340324f9123c4489f3757137308910a7e0f7bf81e732d6917736b",
+      "stationary_nullity": 1,
+      "uniform_stationary": true
+    },
+    {
+      "K": 2,
+      "K_step_mixing": true,
+      "S^K_entries": "1/4",
+      "every_state_stationary": "REFUTED (delta_0)",
+      "identity": "REFUTED",
+      "matrix_sha256": "bebbba466ab4394c0d3fb64f1ed12161597af68d8b91103b2ebb105a30da9fcc",
+      "stationary_nullity": 1,
+      "uniform_stationary": true
+    },
+    {
+      "K": 3,
+      "K_step_mixing": true,
+      "S^K_entries": "1/8",
+      "every_state_stationary": "REFUTED (delta_0)",
+      "identity": "REFUTED",
+      "matrix_sha256": "1bff533caa40882a302240fa36d345195c7ce7a1e874bfc814af86161b6ebdd7",
+      "stationary_nullity": 1,
+      "uniform_stationary": true
+    },
+    {
+      "K": 4,
+      "K_step_mixing": true,
+      "S^K_entries": "1/16",
+      "Sv_support": [
+        [
+          1,
+          "-1/2"
+        ],
+        [
+          2,
+          "1/2"
+        ],
+        [
+          9,
+          "-1/2"
+        ],
+        [
+          10,
+          "1/2"
+        ]
+      ],
+      "all_norms_noncontraction": {
+        "input": [
+          [
+            1,
+            "1"
+          ],
+          [
+            4,
+            "1"
+          ],
+          [
+            3,
+            "-1"
+          ],
+          [
+            10,
+            "-1"
+          ]
+        ],
+        "l1": "4",
+        "linf": "1",
+        "output": [
+          [
+            2,
+            "1"
+          ],
+          [
+            5,
+            "-1"
+          ],
+          [
+            10,
+            "1"
+          ],
+          [
+            13,
+            "-1"
+          ]
+        ],
+        "squared_l2": "4"
+      },
+      "every_state_stationary": "REFUTED (delta_0)",
+      "identity": "REFUTED",
+      "l1_noncontraction_witness": "e_1-e_2",
+      "l2_input_and_output_energy": "4",
+      "l2_noncontraction_support": [
+        0,
+        2,
+        5,
+        11
+      ],
+      "matrix_sha256": "b4a3bb1539f084d258e212c606cf8a377615d17d104f7aa9c6a064d34fc19295",
+      "stationary_nullity": 1,
+      "uniform_stationary": true
+    },
+    {
+      "K": 5,
+      "K_step_mixing": true,
+      "S^K_entries": "1/32",
+      "every_state_stationary": "REFUTED (delta_0)",
+      "identity": "REFUTED",
+      "matrix_sha256": "a0e45d4382170bef9dced9aa4131b662d72cd62d3a4f46dcb1e507f55a027108",
+      "stationary_nullity": 1,
+      "uniform_stationary": true
+    },
+    {
+      "K": 6,
+      "K_step_mixing": true,
+      "S^K_entries": "1/64",
+      "Sv_support": [
+        [
+          1,
+          "-1/2"
+        ],
+        [
+          2,
+          "1/2"
+        ],
+        [
+          33,
+          "-1/2"
+        ],
+        [
+          34,
+          "1/2"
+        ]
+      ],
+      "all_norms_noncontraction": {
+        "input": [
+          [
+            1,
+            "1"
+          ],
+          [
+            4,
+            "1"
+          ],
+          [
+            3,
+            "-1"
+          ],
+          [
+            10,
+            "-1"
+          ]
+        ],
+        "l1": "4",
+        "linf": "1",
+        "output": [
+          [
+            2,
+            "1"
+          ],
+          [
+            5,
+            "-1"
+          ],
+          [
+            34,
+            "1"
+          ],
+          [
+            37,
+            "-1"
+          ]
+        ],
+        "squared_l2": "4"
+      },
+      "every_state_stationary": "REFUTED (delta_0)",
+      "identity": "REFUTED",
+      "l1_noncontraction_witness": "e_1-e_2",
+      "l2_input_and_output_energy": "4",
+      "l2_noncontraction_support": [
+        0,
+        2,
+        21,
+        43
+      ],
+      "matrix_sha256": "e0cf7cf0e25ae8eb9c9ae1cbc5886137053536d255e3333c935e55b94d4dc637",
+      "stationary_nullity": 1,
+      "uniform_stationary": true
+    }
+  ],
+  "D_expected_odds": [
+    {
+      "counts_sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+      "expected": "0",
+      "k": 0,
+      "sum_cycleOdds": 0
+    },
+    {
+      "counts_sha256": "463f2998327eb3a694145e6014444480b2235be84aa6cfd57871cc64f1cd816c",
+      "expected": "1/2",
+      "k": 1,
+      "sum_cycleOdds": 1
+    },
+    {
+      "counts_sha256": "173872518c72d80c67fd84981df21b6c84a82f7c5d8f40bd60fa1f26dc6f7e32",
+      "expected": "1",
+      "k": 2,
+      "sum_cycleOdds": 4
+    },
+    {
+      "counts_sha256": "538ee4dd9412d0138268298e1729ae30fd2d3ec128ec3f1f05940bedda1fc450",
+      "expected": "3/2",
+      "k": 3,
+      "sum_cycleOdds": 12
+    },
+    {
+      "counts_sha256": "6fa757129868c5eee927286b6f2cbe43338d8f754a6a161ee530468a329a10e6",
+      "expected": "2",
+      "k": 4,
+      "sum_cycleOdds": 32
+    },
+    {
+      "counts_sha256": "34cab4c741902dcd7b27dbfa26a62bfbb9a5a2013fa760253a8d37306016cf1d",
+      "expected": "5/2",
+      "k": 5,
+      "sum_cycleOdds": 80
+    },
+    {
+      "counts_sha256": "a63f72df06327851e2fd1e049241adbb4e51d7b90e0257a0d7b2b3ebdc595759",
+      "expected": "3",
+      "k": 6,
+      "sum_cycleOdds": 192
+    }
+  ],
+  "E_support": [
+    {
+      "K": 0,
+      "count": 0,
+      "last": null,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "K": 1,
+      "count": 1,
+      "last": 1,
+      "sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+    },
+    {
+      "K": 2,
+      "count": 3,
+      "last": 3,
+      "sha256": "a615eeaee21de5179de080de8c3052c8da901138406ba71c38c032845f7d54f4"
+    },
+    {
+      "K": 3,
+      "count": 7,
+      "last": 7,
+      "sha256": "cc9cd81c3110bc37d6c9bfd30bce0267b6cbfc3ffef7fb9abdc8615e42d10575"
+    },
+    {
+      "K": 4,
+      "count": 15,
+      "last": 15,
+      "sha256": "c07779b55e171bdd485a125cbbb2a2b479c9f0d11b5c8f93187ab0c5c6e5a368"
+    },
+    {
+      "K": 5,
+      "count": 31,
+      "last": 31,
+      "sha256": "ccc72dfbc0a1fc67cabc4a3e771bcf51fd437abb12f79bc1a79faeea76fd486a"
+    },
+    {
+      "K": 6,
+      "count": 63,
+      "last": 63,
+      "sha256": "61e744ee4a20b43eeeabc4036fc439eb105b29af0ef27f5e7141d14722ac740d"
+    }
+  ],
+  "H_lean_static": {
+    "closed_small_decide_lines": [
+      34,
+      43,
+      59
+    ],
+    "compiled": false,
+    "forbidden_hits": [],
+    "sha256": "df1efffa8cff154b3a74eb7bf8faf872ea92165ef0a7d857a8752375017c9802",
+    "sole_import": "Mathlib",
+    "warningAsError": true
+  },
+  "coverage": [
+    "A_preimages_K_le_6",
+    "B_transfer_duality_K_le_6",
+    "C_actual_truncation_K_le_6",
+    "C_noncontraction_K4_K6",
+    "D_expected_odds_K_le_6",
+    "E_finite_support_K_le_6"
+  ],
+  "matrix_convention": "column vectors",
+  "status": "PASS exact Python computations; NOT a Lean compilation"
+}
+
+PASS: all exact assertions; wrote adversarial_audit.json
+Lean/Lake invocations: 0. Lean status of every declaration remains OPEN until coordinator compilation.

@@ -1,0 +1,8 @@
+Direction A semantic audit: PASS
+exact weighted-sum identities: 2665
+strict odd-count invariants: 25431
+odd old-term tripling updates: 13137
+truncated and cross-multiplied caps: 2665
+odd-last lower bounds: 1277
+finite even-tail double freezes: 1138
+boundary k=0, S=0, empty tails, and n=0 included

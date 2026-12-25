@@ -1,0 +1,563 @@
+ℹ [8718/8722] Replayed Collatz.Level2_SublinearEntropy.CollatzSublinearEntropy
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1971:0: 'CollatzSublinearEntropy.entropyGap_pos_of_ne_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1972:0: 'CollatzSublinearEntropy.entropyGap_pos_of_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1973:0: 'CollatzSublinearEntropy.binEntropy_le_of_le_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1974:0: 'CollatzSublinearEntropy.binEntropy_le_of_ge_of_half_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1975:0: 'CollatzSublinearEntropy.choose_mul_pow_mul_one_sub_pow_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1976:0: 'CollatzSublinearEntropy.choose_le_exp_mul_binEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1977:0: 'CollatzSublinearEntropy.choose_le_exp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1978:0: 'CollatzSublinearEntropy.choose_le_exp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1979:0: 'CollatzSublinearEntropy.mem_lowerTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1980:0: 'CollatzSublinearEntropy.mem_upperTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1981:0: 'CollatzSublinearEntropy.lowerTail_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1982:0: 'CollatzSublinearEntropy.upperTail_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1983:0: 'CollatzSublinearEntropy.sum_lowerTail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1984:0: 'CollatzSublinearEntropy.sum_upperTail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1985:0: 'CollatzSublinearEntropy.two_pow_eq_exp_mul_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1986:0: 'CollatzSublinearEntropy.normalized_lowerTail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1987:0: 'CollatzSublinearEntropy.normalized_upperTail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1988:0: 'CollatzSublinearEntropy.tendsto_succ_mul_exp_neg_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1989:0: 'CollatzSublinearEntropy.tendsto_normalized_lowerTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1990:0: 'CollatzSublinearEntropy.tendsto_normalized_upperTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1991:0: 'CollatzSublinearEntropy.sum_choose_upperHalf_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1992:0: 'CollatzSublinearEntropy.upperTail_half_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1993:0: 'CollatzSublinearEntropy.normalized_upperTail_half_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1994:0: 'CollatzSublinearEntropy.half_le_normalized_upperTail_of_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1995:0: 'CollatzSublinearEntropy.exists_normalized_upperTail_exp_violation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1996:0: 'CollatzSublinearEntropy.not_normalized_upperTail_exp_bound_of_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1997:0: 'CollatzSublinearEntropy.oddCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1998:0: 'CollatzSublinearEntropy.oddCount_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:1999:0: 'CollatzSublinearEntropy.oddBit_eq_decide' does not depend on any axioms
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2000:0: 'CollatzSublinearEntropy.parityPrefix_zero' depends on axioms: [Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2001:0: 'CollatzSublinearEntropy.parityPrefix_apply_zero' depends on axioms: [propext]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2002:0: 'CollatzSublinearEntropy.parityPrefix_apply_succ' depends on axioms: [propext]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2003:0: 'CollatzSublinearEntropy.parityPrefix_succ' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2004:0: 'CollatzSublinearEntropy.acceleratedStep_modEq_of_modEq_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2005:0: 'CollatzSublinearEntropy.modEq_two_pow_succ_of_acceleratedStep_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2006:0: 'CollatzSublinearEntropy.parityPrefix_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2007:0: 'CollatzSublinearEntropy.parityPrefix_eq_of_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2008:0: 'CollatzSublinearEntropy.parityPrefix_fin_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2009:0: 'CollatzSublinearEntropy.parityPrefix_eq_iff_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2010:0: 'CollatzSublinearEntropy.parityPrefix_fin_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2011:0: 'CollatzSublinearEntropy.parityPrefixFinEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2012:0: 'CollatzSublinearEntropy.exists_unique_parityPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2013:0: 'CollatzSublinearEntropy.zmodPrefix_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2014:0: 'CollatzSublinearEntropy.zmodPrefix_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2015:0: 'CollatzSublinearEntropy.zmodPrefix_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2016:0: 'CollatzSublinearEntropy.parityPrefixZModEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2017:0: 'CollatzSublinearEntropy.zmodPrefix_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2018:0: 'CollatzSublinearEntropy.prefix_eq_of_support_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2019:0: 'CollatzSublinearEntropy.oddCount_eq_card_prefixSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2020:0: 'CollatzSublinearEntropy.card_range_oddCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2021:0: 'CollatzSublinearEntropy.parityPrefix_add_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2022:0: 'CollatzSublinearEntropy.oddCount_add_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2023:0: 'CollatzSublinearEntropy.dyadicBlock_eq_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2024:0: 'CollatzSublinearEntropy.card_dyadicBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2025:0: 'CollatzSublinearEntropy.card_dyadicBlock_oddCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2026:0: 'CollatzSublinearEntropy.card_zmod_oddCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2027:0: 'CollatzSublinearEntropy.oddCount_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2028:0: 'CollatzSublinearEntropy.card_dyadicBlock_oddCount_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2029:0: 'CollatzSublinearEntropy.card_dyadicBlock_le_oddCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2030:0: 'CollatzSublinearEntropy.realLowerOddTail_eq_ceil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2031:0: 'CollatzSublinearEntropy.realUpperOddTail_eq_ceil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2032:0: 'CollatzSublinearEntropy.card_realLowerOddTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2033:0: 'CollatzSublinearEntropy.card_realUpperOddTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2034:0: 'CollatzSublinearEntropy.realUpperOddTail_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2035:0: 'CollatzSublinearEntropy.card_Ico_two_pow_oddCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2036:0: 'CollatzSublinearEntropy.card_dyadicBlock_oddCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2037:0: 'CollatzSublinearEntropy.card_dyadicBlock_oddCount_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2038:0: 'CollatzSublinearEntropy.card_dyadicBlock_oddCount_eq_zero_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2039:0: 'CollatzSublinearEntropy.binaryShannonEntropy_eq_binEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2040:0: 'CollatzSublinearEntropy.binaryShannonEntropy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2041:0: 'CollatzSublinearEntropy.binaryShannonEntropy_le_logTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2042:0: 'CollatzSublinearEntropy.binaryShannonEntropy_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2043:0: 'CollatzSublinearEntropy.choose_le_exp_mul_binaryShannonEntropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2044:0: 'CollatzSublinearEntropy.sum_upperTail_le_binaryShannonEntropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2045:0: 'CollatzSublinearEntropy.binaryEntropyGap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2046:0: 'CollatzSublinearEntropy.acceleratedOrbit_zero' does not depend on any axioms
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2047:0: 'CollatzSublinearEntropy.acceleratedOrbit_succ' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2048:0: 'CollatzSublinearEntropy.T_two_mul_add' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2049:0: 'CollatzSublinearEntropy.T_iterate_affine' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2050:0: 'CollatzSublinearEntropy.oddCountRecursive_add_two_pow_mul' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2051:0: 'CollatzSublinearEntropy.two_pow_mul_T_iterate_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2052:0: 'CollatzSublinearEntropy.T_iterate_lt_three_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2053:0: 'CollatzSublinearEntropy.sum_pow_oddCountRecursive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2054:0: 'CollatzSublinearEntropy.log_two_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2055:0: 'CollatzSublinearEntropy.log_three_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2056:0: 'CollatzSublinearEntropy.thetaKorec_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2057:0: 'CollatzSublinearEntropy.thetaKorec_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2058:0: 'CollatzSublinearEntropy.beta_gt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2059:0: 'CollatzSublinearEntropy.theta_pos_of_korec_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2060:0: 'CollatzSublinearEntropy.beta_thetaKorec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2061:0: 'CollatzSublinearEntropy.cTheta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2062:0: 'CollatzSublinearEntropy.cTheta_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2063:0: 'CollatzSublinearEntropy.cTheta_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2064:0: 'CollatzSublinearEntropy.exists_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2065:0: 'CollatzSublinearEntropy.card_badRes_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2066:0: 'CollatzSublinearEntropy.iterate_lt_rpow_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2067:0: 'CollatzSublinearEntropy.card_dyadicBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2068:0: 'CollatzSublinearEntropy.badBlockFraction_eq_card_div_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2069:0: 'CollatzSublinearEntropy.badBlockFraction_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2070:0: 'CollatzSublinearEntropy.badBlockFraction_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2071:0: 'CollatzSublinearEntropy.badBlockFraction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2072:0: 'CollatzSublinearEntropy.mem_badRes_of_mem_badBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2073:0: 'CollatzSublinearEntropy.badBlock_subset_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2074:0: 'CollatzSublinearEntropy.card_badBlock_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2075:0: 'CollatzSublinearEntropy.one_lt_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2076:0: 'CollatzSublinearEntropy.tilt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2077:0: 'CollatzSublinearEntropy.tilt_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2078:0: 'CollatzSublinearEntropy.decayRatio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2079:0: 'CollatzSublinearEntropy.decayRatio_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2080:0: 'CollatzSublinearEntropy.badBlockFraction_le_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2081:0: 'CollatzSublinearEntropy.chernoffDelta0_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2082:0: 'CollatzSublinearEntropy.korecDelta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2083:0: 'CollatzSublinearEntropy.tilt_le_korecK0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2084:0: 'CollatzSublinearEntropy.exp_neg_chernoffDelta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2085:0: 'CollatzSublinearEntropy.badBlockFraction_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2086:0: 'CollatzSublinearEntropy.badBlockFraction_le_chernoff_exp_of_k0_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2087:0: 'CollatzSublinearEntropy.korec_box_quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2088:0: 'CollatzSublinearEntropy.korec_dyadic_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2089:0: 'CollatzSublinearEntropy.boxQuantBadDyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2090:0: 'CollatzSublinearEntropy.tendsto_korec_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2091:0: 'CollatzSublinearEntropy.tendsto_badBlockFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2092:0: 'CollatzSublinearEntropy.boxAsBadDyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2093:0: 'CollatzSublinearEntropy.card_goodBlock_add_badBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2094:0: 'CollatzSublinearEntropy.goodBlockFraction_eq_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2095:0: 'CollatzSublinearEntropy.mem_goodBlock_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2096:0: 'CollatzSublinearEntropy.tendsto_goodBlockFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2097:0: 'CollatzSublinearEntropy.korec_dyadic_density_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2098:0: 'CollatzSublinearEntropy.acceleratedStep_cast_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2099:0: 'CollatzSublinearEntropy.acceleratedStep_cast_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2100:0: 'CollatzSublinearEntropy.log_acceleratedStep_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2101:0: 'CollatzSublinearEntropy.log_acceleratedStep_sub_log_le_sublinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2102:0: 'CollatzSublinearEntropy.log_acceleratedOrbit_sub_log_le_sublinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2103:0: 'CollatzSublinearEntropy.oddCountRecursive_eq_oddCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2104:0: 'CollatzSublinearEntropy.beta_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2105:0: 'CollatzSublinearEntropy.half_lt_korecEntropyC' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2106:0: 'CollatzSublinearEntropy.korecEntropyC_lt_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2107:0: 'CollatzSublinearEntropy.korecEntropyC_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2108:0: 'CollatzSublinearEntropy.korecEntropyGap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2109:0: 'CollatzSublinearEntropy.korecEntropyK0_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2110:0: 'CollatzSublinearEntropy.one_div_le_beta_sub_korecEntropyC' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2111:0: 'CollatzSublinearEntropy.korecEntropyC_mul_lt_oddCountRecursive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2112:0: 'CollatzSublinearEntropy.card_badBlock_le_realUpperOddTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2113:0: 'CollatzSublinearEntropy.sum_realUpperOddTail_eq_upperTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2114:0: 'CollatzSublinearEntropy.badBlockFraction_le_entropyGap_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2115:0: 'CollatzSublinearEntropy.korecEntropyGap_eq_binaryEntropyGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2116:0: 'CollatzSublinearEntropy.badBlockFraction_le_requestedEntropyGap_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2117:0: 'CollatzSublinearEntropy.korec_dyadic_entropy_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2118:0: 'CollatzSublinearEntropy.exists_korecEntropyDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2119:0: 'CollatzSublinearEntropy.goodBlock_eq_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2120:0: 'CollatzSublinearEntropy.exists_boxQuantDyadic_korec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2121:0: 'CollatzSublinearEntropy.boxAsDyadicFamily_korec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2122:0: 'CollatzSublinearEntropy.boxAsDyadic_korec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2123:0: 'CollatzSublinearEntropy.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2124:0: 'CollatzSublinearEntropy.korecDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2125:0: 'CollatzSublinearEntropy.korecK0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level2_SublinearEntropy/CollatzSublinearEntropy.lean:2126:0: 'CollatzSublinearEntropy.korecEntropyK0' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8719/8722] Replayed Collatz.Level3_DiophantineRigidity.CollatzDiophantineRigidity
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1462:0: 'CollatzDiophantineRigidity.acceleratedOrbit_zero' does not depend on any axioms
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1463:0: 'CollatzDiophantineRigidity.acceleratedOrbit_succ' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1464:0: 'CollatzDiophantineRigidity.cycleCorrectionZ_zero' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1465:0: 'CollatzDiophantineRigidity.cycleCorrectionZ_succ_of_even' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1466:0: 'CollatzDiophantineRigidity.cycleCorrectionZ_succ_of_odd' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1467:0: 'CollatzDiophantineRigidity.cycleOdds_zero' does not depend on any axioms
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1468:0: 'CollatzDiophantineRigidity.cycleOdds_succ_of_even' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1469:0: 'CollatzDiophantineRigidity.cycleOdds_succ_of_odd' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1470:0: 'CollatzDiophantineRigidity.two_pow_mul_orbit_eq_three_pow_mul_add_correctionZ' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1471:0: 'CollatzDiophantineRigidity.cycleCorrection_zero' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1472:0: 'CollatzDiophantineRigidity.cycleCorrection_succ_of_even' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1473:0: 'CollatzDiophantineRigidity.cycleCorrection_succ_of_odd' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1474:0: 'CollatzDiophantineRigidity.natCast_cycleCorrection' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1475:0: 'CollatzDiophantineRigidity.cycleCorrectionZ_nonneg' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1476:0: 'CollatzDiophantineRigidity.cycleOdds_le' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1477:0: 'CollatzDiophantineRigidity.acceleratedStep_pos' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1478:0: 'CollatzDiophantineRigidity.acceleratedOrbit_pos' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1479:0: 'CollatzDiophantineRigidity.cycleCorrectionZ_eq_zero_of_cycleOdds_eq_zero' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1480:0: 'CollatzDiophantineRigidity.cycleCorrection_eq_zero_of_cycleOdds_eq_zero' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1481:0: 'CollatzDiophantineRigidity.cycle_eq_addZ' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1482:0: 'CollatzDiophantineRigidity.cycle_eq_subZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1483:0: 'CollatzDiophantineRigidity.cycle_eq_add' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1484:0: 'CollatzDiophantineRigidity.cycle_eq_sub' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1485:0: 'CollatzDiophantineRigidity.cycle_eq_add_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1486:0: 'CollatzDiophantineRigidity.cycle_eq_sub_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1487:0: 'CollatzDiophantineRigidity.three_pow_le_two_pow_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1488:0: 'CollatzDiophantineRigidity.cycleCorrection_pos_iff_gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1489:0: 'CollatzDiophantineRigidity.cycle_exp_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1490:0: 'CollatzDiophantineRigidity.cycle_log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1491:0: 'CollatzDiophantineRigidity.cycleOdds_pos_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1492:0: 'CollatzDiophantineRigidity.zero_time_closed_and_cycleOdds_zero' does not depend on any axioms
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1493:0: 'CollatzDiophantineRigidity.zero_orbit_closed_and_cycleOdds_zero' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1494:0: 'CollatzDiophantineRigidity.acceleratedStep_castZ_of_even' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1495:0: 'CollatzDiophantineRigidity.acceleratedStep_castZ_of_odd' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1496:0: 'CollatzDiophantineRigidity.two_mul_acceleratedStep_castZ_of_even' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1497:0: 'CollatzDiophantineRigidity.two_mul_acceleratedStep_castZ_of_odd' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1498:0: 'CollatzDiophantineRigidity.trivial_cycle_one_odd_step_at_zero' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1499:0: 'CollatzDiophantineRigidity.trivial_cycle_two_odd_step_at_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1500:0: 'CollatzDiophantineRigidity.trivial_cycle_from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1501:0: 'CollatzDiophantineRigidity.trivial_cycle_from_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1502:0: 'CollatzDiophantineRigidity.cycleCorrection_pos_of_cycleOdds_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1503:0: 'CollatzDiophantineRigidity.cycleCorrection_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1504:0: 'CollatzDiophantineRigidity.exists_correction_eq_two_pow_of_cycleOdds_eq_one' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1505:0: 'CollatzDiophantineRigidity.single_odd_cycle_classify' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1506:0: 'CollatzDiophantineRigidity.single_odd_cycle_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1507:0: 'CollatzDiophantineRigidity.single_odd_cycle_eq_one_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1508:0: 'CollatzDiophantineRigidity.diophantineLambda_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1509:0: 'CollatzDiophantineRigidity.cycle_le_correction_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1510:0: 'CollatzDiophantineRigidity.cycleCorrection_scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1511:0: 'CollatzDiophantineRigidity.cycleCorrection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1512:0: 'CollatzDiophantineRigidity.cycle_le_sharp_correction_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1513:0: 'CollatzDiophantineRigidity.LogReduction.cycle_log_gap_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1514:0: 'CollatzDiophantineRigidity.LogReduction.cycle_log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1515:0: 'CollatzDiophantineRigidity.LogReduction.cycle_scaled_log_gap_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1516:0: 'CollatzDiophantineRigidity.LogReduction.two_div_three_lt_log_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1517:0: 'CollatzDiophantineRigidity.LogReduction.one_lt_log_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1518:0: 'CollatzDiophantineRigidity.LogReduction.four_div_three_lt_log_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1519:0: 'CollatzDiophantineRigidity.LogReduction.naive_log_lt_div_three_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1520:0: 'CollatzDiophantineRigidity.LogReduction.zero_period_cycle_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1521:0: 'CollatzDiophantineRigidity.Modal.dyadicBlock_eq_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1522:0: 'CollatzDiophantineRigidity.Modal.card_dyadicBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1523:0: 'CollatzDiophantineRigidity.Modal.one_le_of_mem_dyadicBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1524:0: 'CollatzDiophantineRigidity.Modal.lower_le_of_mem_dyadicBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1525:0: 'CollatzDiophantineRigidity.Modal.boxQuantDyadic_of_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1526:0: 'CollatzDiophantineRigidity.Modal.boxQuantDyadic_of_boxPointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1527:0: 'CollatzDiophantineRigidity.Modal.boxAsDyadic_of_boxPointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1528:0: 'CollatzDiophantineRigidity.Modal.boxQuantDyadic_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1529:0: 'CollatzDiophantineRigidity.Modal.boxAsDyadic_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1530:0: 'CollatzDiophantineRigidity.Modal.boxAsDyadic_of_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1531:0: 'CollatzDiophantineRigidity.Modal.boxAsDyadic_exists_of_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1532:0: 'CollatzDiophantineRigidity.Modal.exists_mem_of_boxQuantDyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1533:0: 'CollatzDiophantineRigidity.Modal.eventually_exists_mem_of_boxAsDyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1534:0: 'CollatzDiophantineRigidity.Modal.boxPointwise_of_boxAsDyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1535:0: 'CollatzDiophantineRigidity.Modal.boxQuantDyadic_good_add_bad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1536:0: 'CollatzDiophantineRigidity.Modal.boxPointwise_of_boxAsDyadic_of_failureDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1537:0: 'CollatzDiophantineRigidity.Modal.ne_two_of_mem_dyadicBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1538:0: 'CollatzDiophantineRigidity.Modal.boxAsDyadic_ne_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1539:0: 'CollatzDiophantineRigidity.Modal.not_boxPointwise_ne_two' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1540:0: 'CollatzDiophantineRigidity.Modal.exists_boxAsDyadic_not_boxPointwise_of_noDivergentOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1541:0: 'CollatzDiophantineRigidity.Modal.not_universal_boxPointwise_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1542:0: 'CollatzDiophantineRigidity.Conditional.iterate_pos' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1543:0: 'CollatzDiophantineRigidity.Conditional.exists_lt_iterate_eq_of_boundedOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1544:0: 'CollatzDiophantineRigidity.Conditional.boundedOrbit_meets_positive_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1545:0: 'CollatzDiophantineRigidity.Conditional.reachesOne_of_boundedOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1546:0: 'CollatzDiophantineRigidity.Conditional.boundedOrbit_of_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1547:0: 'CollatzDiophantineRigidity.Conditional.boundedOrbit_of_reaches_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1548:0: 'CollatzDiophantineRigidity.Conditional.acceleratedStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1549:0: 'CollatzDiophantineRigidity.Conditional.acceleratedStep_one' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1550:0: 'CollatzDiophantineRigidity.Conditional.acceleratedStep_two' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1551:0: 'CollatzDiophantineRigidity.Conditional.positivePeriodicPoint_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1552:0: 'CollatzDiophantineRigidity.Conditional.positivePeriodicPoint_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1553:0: 'CollatzDiophantineRigidity.Conditional.accelerated_one_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1554:0: 'CollatzDiophantineRigidity.Conditional.boundedOrbit_of_reachesOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1555:0: 'CollatzDiophantineRigidity.Conditional.reachesOne_of_noDivergentOrbitHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1556:0: 'CollatzDiophantineRigidity.Conditional.noDivergent_iff_reachesOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1557:0: 'CollatzDiophantineRigidity.Conditional.cycleEquation_one' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1558:0: 'CollatzDiophantineRigidity.Conditional.cycleEquation_two' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1559:0: 'CollatzDiophantineRigidity.Conditional.pow_two_lt_of_cycleEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1560:0: 'CollatzDiophantineRigidity.Conditional.cycleEquation_k_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1561:0: 'CollatzDiophantineRigidity.Conditional.log_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1562:0: 'CollatzDiophantineRigidity.Conditional.log_three_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1563:0: 'CollatzDiophantineRigidity.Conditional.logGap_eq_log_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1564:0: 'CollatzDiophantineRigidity.Conditional.logGap_pos_of_cycleEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1565:0: 'CollatzDiophantineRigidity.Conditional.logGap_lt_of_cycleEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1566:0: 'CollatzDiophantineRigidity.Conditional.baker_rigidity_of_cycleEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1567:0: 'CollatzDiophantineRigidity.Conditional.baker_upper_bound_of_cycleEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1568:0: 'CollatzDiophantineRigidity.Conditional.no_cycleEquation_of_baker_of_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1569:0: 'CollatzDiophantineRigidity.Conditional.onlyTrivialPositiveCycles_of_baker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1570:0: 'CollatzDiophantineRigidity.Conditional.reachesOne_of_noDivergent_and_baker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1571:0: 'CollatzDiophantineRigidity.Conditional.cycleEquation_scaled' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1572:0: 'CollatzDiophantineRigidity.Conditional.baker_incompatible_with_universal_nontrivial_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1573:0: 'CollatzDiophantineRigidity.Conditional.cycleEquation_with_correction_two' depends on axioms: [propext]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1574:0: 'CollatzDiophantineRigidity.boxAsDyadic_of_boxPointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1575:0: 'CollatzDiophantineRigidity.boxPointwise_of_boxAsDyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1576:0: 'CollatzDiophantineRigidity.no_nontrivial_cycle_of_diophantine_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean:1577:0: 'CollatzDiophantineRigidity.collatz_global_convergence_of_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8721/8722] Replayed Collatz.Level1_TerrasDensity.Standalone.CollatzDeltaErgodic
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1834:0: 'CollatzDeltaErgodic.oddBit_eq_true' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1835:0: 'CollatzDeltaErgodic.oddBit_zero' does not depend on any axioms
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1836:0: 'CollatzDeltaErgodic.oddBit_one' does not depend on any axioms
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1837:0: 'CollatzDeltaErgodic.collatzStep_of_even' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1838:0: 'CollatzDeltaErgodic.collatzStep_of_odd' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1839:0: 'CollatzDeltaErgodic.acceleratedStep_of_even' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1840:0: 'CollatzDeltaErgodic.acceleratedStep_of_odd' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1841:0: 'CollatzDeltaErgodic.collatzStep_eq_acceleratedStep_of_even' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1842:0: 'CollatzDeltaErgodic.collatzStep_eq_two_mul_acceleratedStep_of_odd' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1843:0: 'CollatzDeltaErgodic.collatzStep_collatzStep_of_odd' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1844:0: 'CollatzDeltaErgodic.collatzStep_pos' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1845:0: 'CollatzDeltaErgodic.acceleratedStep_pos' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1846:0: 'CollatzDeltaErgodic.acceleratedStep_le_two_mul' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1847:0: 'CollatzDeltaErgodic.acceleratedOrbit_zero' does not depend on any axioms
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1848:0: 'CollatzDeltaErgodic.acceleratedOrbit_succ' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1849:0: 'CollatzDeltaErgodic.acceleratedOrbit_succ'' does not depend on any axioms
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1850:0: 'CollatzDeltaErgodic.acceleratedOrbit_add' does not depend on any axioms
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1851:0: 'CollatzDeltaErgodic.acceleratedOrbit_pos' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1852:0: 'CollatzDeltaErgodic.shift_parityVector' depends on axioms: [Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1853:0: 'CollatzDeltaErgodic.oddCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1854:0: 'CollatzDeltaErgodic.oddCount_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1855:0: 'CollatzDeltaErgodic.oddCount_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1856:0: 'CollatzDeltaErgodic.cesaroMean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1857:0: 'CollatzDeltaErgodic.cesaroMean_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1858:0: 'CollatzDeltaErgodic.cesaroMean_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1859:0: 'CollatzDeltaErgodic.log_two_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1860:0: 'CollatzDeltaErgodic.log_three_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1861:0: 'CollatzDeltaErgodic.thetaCrit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1862:0: 'CollatzDeltaErgodic.thetaCrit_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1863:0: 'CollatzDeltaErgodic.thetaCrit_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1864:0: 'CollatzDeltaErgodic.three_rpow_thetaCrit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1865:0: 'CollatzDeltaErgodic.half_lt_thetaCrit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1866:0: 'CollatzDeltaErgodic.collatzStep_one' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1867:0: 'CollatzDeltaErgodic.collatzStep_four' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1868:0: 'CollatzDeltaErgodic.collatzStep_two' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1869:0: 'CollatzDeltaErgodic.acceleratedStep_one' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1870:0: 'CollatzDeltaErgodic.acceleratedStep_two' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1871:0: 'CollatzDeltaErgodic.acceleratedOrbit_one_add_two' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1872:0: 'CollatzDeltaErgodic.acceleratedOrbit_one_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1873:0: 'CollatzDeltaErgodic.exists_prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1874:0: 'CollatzDeltaErgodic.orbitBounded_of_reachesOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1875:0: 'CollatzDeltaErgodic.reachesOne_one' does not depend on any axioms
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1876:0: 'CollatzDeltaErgodic.reachesOne_two' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1877:0: 'CollatzDeltaErgodic.reachesOne_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1878:0: 'CollatzDeltaErgodic.orbitBounded_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1879:0: 'CollatzDeltaErgodic.orbitBounded_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1880:0: 'CollatzDeltaErgodic.orbitBounded_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1881:0: 'CollatzDeltaErgodic.oddBit_eq_decide' does not depend on any axioms
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1882:0: 'CollatzDeltaErgodic.parityPrefix_zero' depends on axioms: [Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1883:0: 'CollatzDeltaErgodic.parityPrefix_apply_zero' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1884:0: 'CollatzDeltaErgodic.parityPrefix_apply_succ' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1885:0: 'CollatzDeltaErgodic.parityPrefix_succ' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1886:0: 'CollatzDeltaErgodic.acceleratedStep_modEq_of_modEq_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1887:0: 'CollatzDeltaErgodic.modEq_two_pow_succ_of_acceleratedStep_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1888:0: 'CollatzDeltaErgodic.parityPrefix_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1889:0: 'CollatzDeltaErgodic.parityPrefix_eq_of_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1890:0: 'CollatzDeltaErgodic.parityPrefix_fin_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1891:0: 'CollatzDeltaErgodic.parityPrefix_eq_iff_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1892:0: 'CollatzDeltaErgodic.parityPrefix_fin_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1893:0: 'CollatzDeltaErgodic.parityPrefixFinEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1894:0: 'CollatzDeltaErgodic.exists_unique_parityPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1895:0: 'CollatzDeltaErgodic.zmodPrefix_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1896:0: 'CollatzDeltaErgodic.zmodPrefix_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1897:0: 'CollatzDeltaErgodic.zmodPrefix_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1898:0: 'CollatzDeltaErgodic.parityPrefixZModEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1899:0: 'CollatzDeltaErgodic.zmodPrefix_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1900:0: 'CollatzDeltaErgodic.card_range_parityPrefix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1901:0: 'CollatzDeltaErgodic.uniform_parityPrefix_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1902:0: 'CollatzDeltaErgodic.acceleratedStep_zero' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1903:0: 'CollatzDeltaErgodic.acceleratedStep_one_le' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1904:0: 'CollatzDeltaErgodic.acceleratedStep_iterate_pos' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1905:0: 'CollatzDeltaErgodic.acceleratedStep_iterate_one_le' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1906:0: 'CollatzDeltaErgodic.acceleratedStep_cast_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1907:0: 'CollatzDeltaErgodic.acceleratedStep_cast_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1908:0: 'CollatzDeltaErgodic.acceleratedStep_even' depends on axioms: [propext]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1909:0: 'CollatzDeltaErgodic.acceleratedStep_odd' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1910:0: 'CollatzDeltaErgodic.acceleratedStep_odd_le_two_mul' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1911:0: 'CollatzDeltaErgodic.acceleratedStep_cast_eq_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1912:0: 'CollatzDeltaErgodic.acceleratedStep_iterate_eq_factorProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1913:0: 'CollatzDeltaErgodic.log_acceleratedStep_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1914:0: 'CollatzDeltaErgodic.log_acceleratedStep_sub_log_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1915:0: 'CollatzDeltaErgodic.log_acceleratedStep_sub_log_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1916:0: 'CollatzDeltaErgodic.oddCountLyapunov_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1917:0: 'CollatzDeltaErgodic.oddCorrectionSum_le_correctionSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1918:0: 'CollatzDeltaErgodic.correctionSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1919:0: 'CollatzDeltaErgodic.log_iterate_sub_log_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1920:0: 'CollatzDeltaErgodic.log_iterate_sub_log_le_cesaro' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1921:0: 'CollatzDeltaErgodic.log_iterate_sub_log_le_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1922:0: 'CollatzDeltaErgodic.acceleratedStep_iterate_lt_of_oddCountLyapunov_le_of_negative_coarse_slope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1923:0: 'CollatzDeltaErgodic.log_iterate_le_two_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1924:0: 'CollatzDeltaErgodic.acceleratedStep_iterate_lt_of_two_oddCountLyapunov_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1925:0: 'CollatzDeltaErgodic.acceleratedStep_iterate_le_of_two_oddCountLyapunov_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1926:0: 'CollatzDeltaErgodic.exists_acceleratedStep_iterate_lt_of_eventually_oddCountLyapunov_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1927:0: 'CollatzDeltaErgodic.tendsto_prefixAverage_of_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1928:0: 'CollatzDeltaErgodic.classical_orbit_one_periodic' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1929:0: 'CollatzDeltaErgodic.accelerated_orbit_one_periodic' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1930:0: 'CollatzDeltaErgodic.trivial_cycle_cesaro_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1931:0: 'CollatzDeltaErgodic.accelerated_trivial_cycle_cesaro_frequency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1932:0: 'CollatzDeltaErgodic.accelerated_frequency_ne_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1933:0: 'CollatzDeltaErgodic.not_accelerated_trivial_cycle_frequency_one_third' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1934:0: 'CollatzDeltaErgodic.one_third_lt_log_two_div_log_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1935:0: 'CollatzDeltaErgodic.bounded_natSequence_of_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1936:0: 'CollatzDeltaErgodic.boundedOrbit_of_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1937:0: 'CollatzDeltaErgodic.accelerated_orbit_one_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1938:0: 'CollatzDeltaErgodic.collatz_bounded_of_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1939:0: 'CollatzDeltaErgodic.fairCoin_apply_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1940:0: 'CollatzDeltaErgodic.fairCoin_integral_bitValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1941:0: 'CollatzDeltaErgodic.cylinder_eq_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1942:0: 'CollatzDeltaErgodic.measurableSet_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1943:0: 'CollatzDeltaErgodic.bernMeasure_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1944:0: 'CollatzDeltaErgodic.card_prefix_fiber_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1945:0: 'CollatzDeltaErgodic.finitePrefix_fraction_eq_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1946:0: 'CollatzDeltaErgodic.rangePrefix_fraction_eq_cylinder_of_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1947:0: 'CollatzDeltaErgodic.measurePreserving_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1948:0: 'CollatzDeltaErgodic.measurable_bitValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1949:0: 'CollatzDeltaErgodic.measurable_coordinateIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1950:0: 'CollatzDeltaErgodic.integrable_coordinateIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1951:0: 'CollatzDeltaErgodic.identDistrib_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1952:0: 'CollatzDeltaErgodic.identDistrib_coordinateIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1953:0: 'CollatzDeltaErgodic.iIndepFun_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1954:0: 'CollatzDeltaErgodic.iIndepFun_coordinateIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1955:0: 'CollatzDeltaErgodic.integral_coordinateIndicator_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1956:0: 'CollatzDeltaErgodic.ae_tendsto_coordinate_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1957:0: 'CollatzDeltaErgodic.shift_preimage_cylinder' does not depend on any axioms
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1958:0: 'CollatzDeltaErgodic.bernMeasure_shift_preimage_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1959:0: 'CollatzDeltaErgodic.shift_iterate_apply' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1960:0: 'CollatzDeltaErgodic.coordinateIndicator_eq_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1961:0: 'CollatzDeltaErgodic.birkhoffAverage_eq_coordinate_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1962:0: 'CollatzDeltaErgodic.ae_tendsto_birkhoffAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1963:0: 'CollatzDeltaErgodic.log_acceleratedStep_sub_log_le_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1964:0: 'CollatzDeltaErgodic.log_orbit_sub_log_le_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1965:0: 'CollatzDeltaErgodic.eleven_twentieth_log_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1966:0: 'CollatzDeltaErgodic.high_average_of_noEarlyDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1967:0: 'CollatzDeltaErgodic.wordOddSum_parityPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1968:0: 'CollatzDeltaErgodic.symbolicAverage_eq_wordOddSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1969:0: 'CollatzDeltaErgodic.mem_highWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1970:0: 'CollatzDeltaErgodic.symbolicHigh_eq_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1971:0: 'CollatzDeltaErgodic.preimage_wordPrefix_singleton' depends on axioms: [propext, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1972:0: 'CollatzDeltaErgodic.measureReal_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1973:0: 'CollatzDeltaErgodic.measureReal_symbolicHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1974:0: 'CollatzDeltaErgodic.measurable_symbolicAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1975:0: 'CollatzDeltaErgodic.measurableSet_symbolicHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1976:0: 'CollatzDeltaErgodic.tendsto_measureReal_symbolicHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1977:0: 'CollatzDeltaErgodic.card_range_filter_highWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1978:0: 'CollatzDeltaErgodic.badResidues_subset_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1979:0: 'CollatzDeltaErgodic.card_badResidues_le_highWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1980:0: 'CollatzDeltaErgodic.badRatio_le_measureReal_symbolicHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1981:0: 'CollatzDeltaErgodic.tendsto_badRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1982:0: 'CollatzDeltaErgodic.badFraction_le_two_badRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1983:0: 'CollatzDeltaErgodic.tendsto_badFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1984:0: 'CollatzDeltaErgodic.terras_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1985:0: 'CollatzDeltaErgodic.oddCountLyapunov_eq_oddCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1986:0: 'CollatzDeltaErgodic.acceleratedOrbit_eq_eulerProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1987:0: 'CollatzDeltaErgodic.log_acceleratedOrbit_sub_log_le_cesaro' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1988:0: 'CollatzDeltaErgodic.acceleratedOrbit_lt_of_two_oddCount_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1989:0: 'CollatzDeltaErgodic.parityPrefix_fraction_eq_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1990:0: 'CollatzDeltaErgodic.collatz_bounded_of_diophantine_rigidity_and_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1991:0: 'CollatzDeltaErgodic.parityPrefixFinEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean:1992:0: 'CollatzDeltaErgodic.parityPrefixZModEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8722 jobs).

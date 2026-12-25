@@ -1,0 +1,8 @@
+Collatz/Level6_DiophantineContinuedFractions/CollatzContinuedFractions.lean:2898:61: error: Application type mismatch: The argument
+  hpos
+has type
+  0 < thetaCrit - ↑S / ↑k
+but is expected to have type
+  0 < ↑k * Real.log 2 - ↑?m.134 * Real.log 3
+in the application
+  CollatzLevel6.exists_convs_of_log_gap_of_scale hk hn hpos

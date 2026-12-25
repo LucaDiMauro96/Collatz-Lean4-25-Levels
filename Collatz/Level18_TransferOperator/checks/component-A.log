@@ -1,0 +1,73 @@
+.ultramath/smy0p78g3/m1/Preimages.lean:92:67: error: unsolved goals
+K : ℕ
+r : Fin (2 ^ K)
+N : ℕ := 2 ^ (K + 1)
+b : ℕ := 2 * ↑r + N - 1
+h : 3 * coprimeMulMod ⋯ b + 1 ≡ 2 * ↑r + N [MOD 2 ^ (K + 1)]
+hN : 0 < N
+hb : b + 1 = 2 * ↑r + N
+⊢ (2 * ↑r % 2 ^ (K + 1) % 2 ^ (K + 1) + N % 2 ^ (K + 1) % 2 ^ (K + 1)) % 2 ^ (K + 1) = 2 * ↑r % 2 ^ (K + 1)
+.ultramath/smy0p78g3/m1/Preimages.lean:121:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => 3 * ↑(oddPreimage K r) + 1 ≡ 2 * ↑r [MOD _a]
+Error: Application type mismatch: The argument
+  oddPreimage K r
+has type
+  Fin (2 ^ (K + 1))
+but is expected to have type
+  Fin _a
+in the application
+  ↑(oddPreimage K r)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+K : ℕ
+r : Fin (2 ^ K)
+h : 3 * ↑(oddPreimage K r) + 1 ≡ 2 * ↑r [MOD 2 ^ (K + 1)]
+hN : 2 ^ (K + 1) = 2 * 2 ^ K
+⊢ Odd ↑(oddPreimage K r)
+.ultramath/smy0p78g3/m1/Preimages.lean:139:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => 3 * ↑(oddPreimage K r) + 1 ≡ 2 * ↑r [MOD _a]
+Error: Application type mismatch: The argument
+  oddPreimage K r
+has type
+  Fin (2 ^ (K + 1))
+but is expected to have type
+  Fin _a
+in the application
+  ↑(oddPreimage K r)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+K : ℕ
+r : Fin (2 ^ K)
+h : 3 * ↑(oddPreimage K r) + 1 ≡ 2 * ↑r [MOD 2 ^ (K + 1)]
+hN : 2 ^ (K + 1) = 2 * 2 ^ K
+⊢ acceleratedStep ↑(oddPreimage K r) % 2 ^ K = ↑r
+.ultramath/smy0p78g3/m1/Preimages.lean:236:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  acceleratedStep ↑(evenPreimage ?K ?r) % 2 ^ ?K
+in the target expression
+  acceleratedStep ↑x ≡ acceleratedStep ↑(evenPreimage K r) [MOD 2 ^ K]
+
+K : ℕ
+x : Fin (2 ^ (K + 1))
+r : Fin (2 ^ K)
+hxEven : Even ↑x
+hx : acceleratedStep ↑x % 2 ^ K = ↑r
+hpar : ↑x % 2 = ↑(evenPreimage K r) % 2
+⊢ acceleratedStep ↑x ≡ acceleratedStep ↑(evenPreimage K r) [MOD 2 ^ K]
+.ultramath/smy0p78g3/m1/Preimages.lean:250:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  acceleratedStep ↑(oddPreimage ?K ?r) % 2 ^ ?K
+in the target expression
+  acceleratedStep ↑x ≡ acceleratedStep ↑(oddPreimage K r) [MOD 2 ^ K]
+
+K : ℕ
+x : Fin (2 ^ (K + 1))
+r : Fin (2 ^ K)
+hxOdd : Odd ↑x
+hx : acceleratedStep ↑x % 2 ^ K = ↑r
+hpar : ↑x % 2 = ↑(oddPreimage K r) % 2
+⊢ acceleratedStep ↑x ≡ acceleratedStep ↑(oddPreimage K r) [MOD 2 ^ K]

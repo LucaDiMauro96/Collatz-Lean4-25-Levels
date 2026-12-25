@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 6962622464,
+  "elapsed_seconds": 2.379705898987595,
+  "exit_code": 0,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 11500000000,
+  "sampled_peak_rss_bytes": 6962737152,
+  "source": ".scratch/level21/BoundedOddsAxioms.lean"
+}

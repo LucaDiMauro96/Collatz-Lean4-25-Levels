@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 7025954816,
+  "elapsed_seconds": 2.905385343998205,
+  "exit_code": 0,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 8250000000,
+  "sampled_peak_rss_bytes": 7026094080,
+  "source": "Collatz/Level18_TransferOperator/work/IntegrationComponents.lean"
+}

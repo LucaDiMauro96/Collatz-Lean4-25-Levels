@@ -1,0 +1,6 @@
+PASS: exact statement, integration-fragment identity, and forbidden-construct audit
+PASS: 1161 orbit/affine/Gauss/size-shell checks
+PASS: 8191 exhaustive chronological-word Gauss round trips (lengths 0..12)
+SHA256 0b92d039db7074b1b573c2d4062903a21d66310e8059fa018905d94dc29b33ae  B_Standalone.lean
+SHA256 4bba643087a258eb153353a9d5a87fa31bd12ae9e9a2421aebfd66ccd8828cb2  B_Theorem.inc.lean
+NOT RUN: Lean elaboration/axiom printing (prohibited for swarm members)

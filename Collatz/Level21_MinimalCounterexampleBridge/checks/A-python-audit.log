@@ -1,0 +1,139 @@
+{
+  "L_zero_nat_predecessor": 1,
+  "abstract_affine": {
+    "counts": {
+      "additive_equivalences": 1278,
+      "no_drop_lower_bounds": 864,
+      "tsub_equivalences": 900,
+      "unattached_tsub_inequalities": 4483
+    },
+    "p": [
+      1,
+      8
+    ],
+    "q_n_x_c": [
+      0,
+      8
+    ]
+  },
+  "cap_recurrences": {
+    "S": [
+      0,
+      40
+    ],
+    "checks": 861,
+    "k": [
+      0,
+      40
+    ]
+  },
+  "exhaustive": {
+    "counts": {
+      "additive_descent": 9747,
+      "cap_checks": 9747,
+      "cap_exclusions_observed": 6478,
+      "no_drop_lower_bounds": 2866,
+      "no_drop_shell_cap": 2847,
+      "nonnegative_gap_descent": 7442,
+      "strict_gap_descent": 6929
+    },
+    "k": [
+      0,
+      18
+    ],
+    "n": [
+      0,
+      512
+    ]
+  },
+  "fragments": {
+    "A_Descent.inc.lean": {
+      "exact_standalone_extract": true,
+      "sha256": "dab428dce8898f2cb735771bd6a65914724046e1f5202cc16d9cd06e454084d5"
+    },
+    "A_Minimal.inc.lean": {
+      "exact_standalone_extract": true,
+      "sha256": "f0dfbdc1af7ddbefa8afd614df15fafc1b16de42fde10148457b8cbdc80a843d"
+    }
+  },
+  "lean_invoked": false,
+  "lean_sha256": "e4bdf00c9a513806f0092bae7c86619b8d99d3c6a0e52d5b54b617c1580541ea",
+  "random": {
+    "counts": {
+      "additive_descent": 5000,
+      "cap_checks": 5000,
+      "cap_exclusions_observed": 4510,
+      "no_drop_lower_bounds": 490,
+      "no_drop_shell_cap": 490,
+      "nonnegative_gap_descent": 4567,
+      "strict_gap_descent": 4510
+    },
+    "k": [
+      0,
+      80
+    ],
+    "n_bits_exclusive": 96,
+    "samples": 5000,
+    "seed": 201398898
+  },
+  "semantics": "exact Python integers; Nat subtraction emulated by max(a-b,0)",
+  "static": {
+    "declarations": 28,
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "opaque",
+      "unsafe",
+      "partial",
+      "axiom",
+      "set_option debug.skipKernelTC",
+      "set_option maxRecDepth 0"
+    ],
+    "required_declarations": [
+      "affine_identity",
+      "cycleCorrection_le",
+      "affine_endpoint_lt_iff_add",
+      "orbit_lt_iff_correction_add_three_pow_mul_lt",
+      "orbit_lt_iff_correction_lt_of_three_pow_lt",
+      "minimal_counterexample_correction_lower_bound",
+      "minimal_counterexample_shell_gap_le_cap",
+      "minimal_counterexample_not_cap_lt_shell_gap",
+      "minimal_counterexample_not_cap_lt_own_shell_gap"
+    ],
+    "sole_import": "Mathlib"
+  },
+  "status": "PASS",
+  "zero_time_edges": [
+    {
+      "C": 0,
+      "S": 0,
+      "n": 0,
+      "orbit": 0
+    },
+    {
+      "C": 0,
+      "S": 0,
+      "n": 1,
+      "orbit": 1
+    },
+    {
+      "C": 0,
+      "S": 0,
+      "n": 2,
+      "orbit": 2
+    },
+    {
+      "C": 0,
+      "S": 0,
+      "n": 3,
+      "orbit": 3
+    },
+    {
+      "C": 0,
+      "S": 0,
+      "n": 17,
+      "orbit": 17
+    }
+  ]
+}

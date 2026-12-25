@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 11013644288,
+  "elapsed_seconds": 72.58605163299944,
+  "exit_code": 0,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 13000000000,
+  "sampled_peak_rss_bytes": 11012898816,
+  "source": "Collatz/Level24_CyclotomicGaussEulerAssault/work/CollatzGaussEulerAssaultAxioms.lean"
+}

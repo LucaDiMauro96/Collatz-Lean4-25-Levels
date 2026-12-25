@@ -1,0 +1,11 @@
+PASS source: sole Mathlib import; warningAsError; 418 public declarations
+PASS attributes/apostrophes: 15 attributed; 0 with apostrophes
+INVENTORY ordinary decide sites: 65608; chunk size/coverage requires the separate chunk-manifest audit
+PASS source: sole Mathlib import; warningAsError; 418 public declarations
+PASS attributes/apostrophes: 15 attributed; 0 with apostrophes
+INVENTORY ordinary decide sites: 65608; chunk size/coverage requires the separate chunk-manifest audit
+PASS axioms: 418/418; only Classical.choice, Quot.sound, propext
+PASS source: sole Mathlib import; warningAsError; 418 public declarations
+PASS attributes/apostrophes: 15 attributed; 0 with apostrophes
+INVENTORY ordinary decide sites: 65608; chunk size/coverage requires the separate chunk-manifest audit
+PASS axioms: 418/418; only Classical.choice, Quot.sound, propext

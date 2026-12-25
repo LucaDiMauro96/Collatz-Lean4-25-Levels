@@ -1,0 +1,46 @@
+{
+  "source": "components/Islands.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": [],
+  "public_declarations": 34,
+  "private_declarations": 0,
+  "apostrophe_declarations": [],
+  "attributed_declarations": [
+    {
+      "name": "CollatzCarryBarrier.popCount_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_bit",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_two_mul",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_two_mul_add_one",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ],
+  "standalone_attribute_commands": [],
+  "decide_sites": []
+}

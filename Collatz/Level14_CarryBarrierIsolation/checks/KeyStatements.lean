@@ -1,0 +1,17 @@
+import Collatz.Level14_CarryBarrierIsolation.CollatzCarryBarrier
+
+set_option warningAsError true
+
+#check CollatzCarryBarrier.positional_cut
+#check CollatzCarryBarrier.carry_le_two
+#check CollatzCarryBarrier.carry_mem_zero_one_two
+#check CollatzCarryBarrier.odd_positional_cut
+#check CollatzCarryBarrier.double_zero_blocks_carry_cascade
+#check CollatzCarryBarrier.double_zero_high_testBit_independent
+#check CollatzCarryBarrier.bitIslands_eq_zero_iff
+#check CollatzCarryBarrier.bitIslands_add_mod_two
+#check CollatzCarryBarrier.finite_barrier_contraction_below_16384
+#check CollatzCarryBarrier.test_19
+#check CollatzCarryBarrier.test_27
+#check CollatzCarryBarrier.test_850
+#check CollatzCarryBarrier.collatzConjectures_of_barrierPotentialDrift

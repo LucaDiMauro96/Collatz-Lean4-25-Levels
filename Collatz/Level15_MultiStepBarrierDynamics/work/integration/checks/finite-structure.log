@@ -1,0 +1,39 @@
+{
+  "source": "Collatz/Level15_MultiStepBarrierDynamics/FiniteC13.lean",
+  "sha256": "97415863177a40742fb1ad2fc2c4d07264f02de42d92fe376a74af450447eaa0",
+  "originSourceSha256BeforeGeneratedAxiomReports": "8f9012388f47ccc350bba5d3e520971b724db940229bb6aa169432c584c8f1fa",
+  "imports": [
+    "Mathlib"
+  ],
+  "publicDeclarationCount": 271,
+  "publicAxiomPrintCount": 271,
+  "missingPublicAxiomPrints": [],
+  "attributes": [
+    "reducible"
+  ],
+  "apostropheDeclarationNames": [],
+  "originRelationship": "origin + generated axiom reports + finite_c13_isLeast extension",
+  "leastConstantExtensionSeparatelyAudited": true,
+  "chunkCount": 256,
+  "chunkSizeMin": 253,
+  "chunkSizeMax": 256,
+  "dispatchCoversAllChunksInOrder": true,
+  "witnessesIndependentlyReplayed": 65533,
+  "allWitnessesEarliestAndWithinC13": true,
+  "c12Failures": [
+    31
+  ],
+  "leastIntegerC": 13,
+  "maximumFirstDrop": {
+    "k": 133,
+    "nValues": [
+      45127
+    ]
+  },
+  "maximumRatio": {
+    "n": 31,
+    "k": 62,
+    "size": 5
+  },
+  "scope": "Finite source/data audit only; no global drift or convergence claim"
+}

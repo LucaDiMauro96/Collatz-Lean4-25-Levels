@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "odd_run": {
+    "range": "0<=r<=8, 0<=m<=64",
+    "checks": 585,
+    "mismatches": [],
+    "note": "Includes even m and m=0; Odd m is unnecessary."
+  },
+  "composite_orbit": {
+    "range": "0<=r,e<=6, 0<=m<=40, exactly divisible cases",
+    "checks": 601,
+    "mismatches": []
+  },
+  "small_blocks": {
+    "range": "1<=r,e<=4, 1<=m<=4096",
+    "checks": 65536,
+    "classification_mismatches": [],
+    "signed_identity_mismatches": [],
+    "table_rows": 16
+  },
+  "small_block_potential": {
+    "range": "1<=r,e<=4, odd 1<=m<=4096 satisfying divisibility",
+    "formula_checks": 15360,
+    "formula_mismatches": [],
+    "sign_mismatches": [],
+    "witness_rows": 16,
+    "witness_signs_per_row": [
+      "drop",
+      "zero",
+      "growth"
+    ],
+    "conclusion": "Every valid divisibility residue admits all three signs."
+  },
+  "zero_multiplier_counterexample": {
+    "divisibility_side": true,
+    "residue_side": false
+  },
+  "zero_potential_counterexample": {
+    "change": 0,
+    "formula": -4
+  },
+  "scope": "Exact finite numerical audit only; no drift or convergence claim."
+}

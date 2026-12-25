@@ -1,0 +1,23 @@
+{
+  "all_python_checks_passed": true,
+  "component": "word-only correction and shared-word invariance",
+  "lean_or_lake_invoked": false,
+  "python": "3.12.14",
+  "script_sha256": "e8ab7425fc80cf2a5be7bbeb7565e80398f4c5610baa9c86d5085d79e5514712",
+  "semantic_audit": {
+    "all_binary_words_lengths_0_through_12": 8191,
+    "checks_passed": 314190,
+    "orbit_cases": 8481,
+    "shared_word_fiber_comparisons": 1793
+  },
+  "source": "WordCorrectionGlue.fragment.lean",
+  "source_audit": {
+    "imports": 0,
+    "kernel_status": "not checked; coordinator elaboration required",
+    "namespace_balanced": true,
+    "required_declarations": 14,
+    "rss": "not measured",
+    "set_options": 0
+  },
+  "source_sha256": "b7f2dfd23bb3c08fc64d6eb9b5a811e1e28d76b96d1f630d45b4814927e06ed2"
+}

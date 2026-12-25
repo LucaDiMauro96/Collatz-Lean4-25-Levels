@@ -1,0 +1,38 @@
+{
+  "modules": {
+    "CascadeCounterexample.lean": {
+      "axiom_report_count": 3,
+      "bad_axiom_reports": [],
+      "bytes": 1659,
+      "compile_diagnostics": [],
+      "custom_axiom_lines": [],
+      "errors": [],
+      "forbidden_token_lines": {},
+      "lines": 40,
+      "sha256": "fc3c5f0293e204da189d40155d829faaa2a406545b46d55a5499c39e12a3a6de"
+    },
+    "PotentialScope.lean": {
+      "axiom_report_count": 3,
+      "bad_axiom_reports": [],
+      "bytes": 1620,
+      "compile_diagnostics": [],
+      "custom_axiom_lines": [],
+      "errors": [],
+      "forbidden_token_lines": {},
+      "lines": 46,
+      "sha256": "4377f5632740bf4ef83b0c08017a003bb665c1cbc108e6fb6f6f81798e8c9711"
+    },
+    "SemanticsObstructions.lean": {
+      "axiom_report_count": 12,
+      "bad_axiom_reports": [],
+      "bytes": 4771,
+      "compile_diagnostics": [],
+      "custom_axiom_lines": [],
+      "errors": [],
+      "forbidden_token_lines": {},
+      "lines": 122,
+      "sha256": "d6517f0988a07cb20655271923b65b5608860ade23c7217b68603fd7b291dc00"
+    }
+  },
+  "status": "PASS"
+}

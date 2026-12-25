@@ -1,0 +1,74 @@
+CollatzNonDescentRigidity.two_pow_mul_orbit_eq_three_pow_mul_add_correction (n k : ℕ) :
+  2 ^ k * CollatzNonDescentRigidity.acceleratedOrbit n k =
+    3 ^ CollatzNonDescentRigidity.cycleOdds n k * n + CollatzNonDescentRigidity.cycleCorrection n k
+CollatzNonDescentRigidity.cycleCorrection_bound (n k : ℕ) :
+  CollatzNonDescentRigidity.cycleCorrection n k ≤
+    (3 ^ CollatzNonDescentRigidity.cycleOdds n k - 2 ^ CollatzNonDescentRigidity.cycleOdds n k) *
+      2 ^ (k - CollatzNonDescentRigidity.cycleOdds n k)
+CollatzNonDescentRigidity.parity_word_fixes_residue_mod_pow2 (n m k : ℕ) :
+  CollatzNonDescentRigidity.parityWord n k = CollatzNonDescentRigidity.parityWord m k ↔ n ≡ m [MOD 2 ^ k]
+CollatzNonDescentRigidity.non_descent_class_uniqueness {n m k : ℕ} {w : List Bool}
+  (hn : CollatzNonDescentRigidity.parityWord n k = w) (hm : CollatzNonDescentRigidity.parityWord m k = w) :
+  n ≡ m [MOD 2 ^ k]
+CollatzNonDescentRigidity.two_pow_dvd_three_pow_mul_add_correction (n k : ℕ) :
+  2 ^ k ∣ 3 ^ CollatzNonDescentRigidity.cycleOdds n k * n + CollatzNonDescentRigidity.cycleCorrection n k
+CollatzNonDescentRigidity.nonDescent_two_pow_mul_le {n k : ℕ} (hnd : CollatzNonDescentRigidity.NonDescentPrefix n k) :
+  2 ^ k * n ≤ 3 ^ CollatzNonDescentRigidity.cycleOdds n k * n + CollatzNonDescentRigidity.cycleCorrection n k
+CollatzNonDescentRigidity.nonDescent_gap_mul_le {n k : ℕ} (_hgap : 3 ^ CollatzNonDescentRigidity.cycleOdds n k < 2 ^ k)
+  (hnd : CollatzNonDescentRigidity.NonDescentPrefix n k) :
+  (2 ^ k - 3 ^ CollatzNonDescentRigidity.cycleOdds n k) * n ≤ CollatzNonDescentRigidity.cycleCorrection n k
+CollatzNonDescentRigidity.exists_descent_of_two_mul_le_of_correction_lt {n k : ℕ}
+  (hpow : 2 * 3 ^ CollatzNonDescentRigidity.cycleOdds n k ≤ 2 ^ k)
+  (hc : CollatzNonDescentRigidity.cycleCorrection n k < 3 ^ CollatzNonDescentRigidity.cycleOdds n k * n) :
+  ∃ j, 1 ≤ j ∧ j ≤ k ∧ CollatzNonDescentRigidity.acceleratedOrbit n j < n
+CollatzNonDescentRigidity.nonDescent_correction_ratio_le {n k : ℕ} (hn : 0 < n)
+  (hnd : CollatzNonDescentRigidity.NonDescentPrefix n k) :
+  2 ^ k ≤
+    3 ^ CollatzNonDescentRigidity.cycleOdds n k *
+      (1 + ↑(CollatzNonDescentRigidity.cycleCorrection n k) / (3 ^ CollatzNonDescentRigidity.cycleOdds n k * ↑n))
+CollatzNonDescentRigidity.correction_ratio_lt_iff {n k : ℕ} (hn : 0 < n) :
+  2 ^ k <
+      3 ^ CollatzNonDescentRigidity.cycleOdds n k *
+        (1 + ↑(CollatzNonDescentRigidity.cycleCorrection n k) / (3 ^ CollatzNonDescentRigidity.cycleOdds n k * ↑n)) ↔
+    n < CollatzNonDescentRigidity.acceleratedOrbit n k
+CollatzNonDescentRigidity.correction_ratio_eq_iff {n k : ℕ} (hn : 0 < n) :
+  2 ^ k =
+      3 ^ CollatzNonDescentRigidity.cycleOdds n k *
+        (1 + ↑(CollatzNonDescentRigidity.cycleCorrection n k) / (3 ^ CollatzNonDescentRigidity.cycleOdds n k * ↑n)) ↔
+    CollatzNonDescentRigidity.acceleratedOrbit n k = n
+CollatzNonDescentRigidity.Finite.exists_descent_below_4096 {n : ℕ} (hn3 : 3 ≤ n) (hn : n < 4096) :
+  ∃ k, 1 ≤ k ∧ k ≤ 12 * n.size ∧ CollatzNonDescentRigidity.acceleratedOrbit n k < n
+CollatzNonDescentRigidity.Finite.firstDescent_maximum_81 :
+  CollatzNonDescentRigidity.Finite.IsFirstDescent 703 81 ∧
+    CollatzNonDescentRigidity.Finite.IsFirstDescent 1407 81 ∧
+      ∀ (n : ℕ),
+        3 ≤ n →
+          n < 4096 → ∃ k, CollatzNonDescentRigidity.Finite.IsFirstDescent n k ∧ k ≤ 81 ∧ (k = 81 → n = 703 ∨ n = 1407)
+CollatzNonDescentRigidity.Finite.firstDescent_27_not_unique_maximum :
+  ∃ n, 3 ≤ n ∧ n < 4096 ∧ n ≠ 27 ∧ ∃ k, CollatzNonDescentRigidity.Finite.IsFirstDescent n k ∧ 59 < k
+CollatzNonDescentRigidity.Finite.trajectory_27_affine_numeric :
+  CollatzNonDescentRigidity.cycleOdds 27 59 = 37 ∧
+    CollatzNonDescentRigidity.cycleCorrection 27 59 = 1100931843921811423 ∧
+      2 ^ 59 * CollatzNonDescentRigidity.acceleratedOrbit 27 59 = 13258597302978740224 ∧
+        3 ^ 37 * 27 + 1100931843921811423 = 13258597302978740224
+CollatzNonDescentRigidity.Finite.extremal_703_affine_numeric :
+  CollatzNonDescentRigidity.cycleOdds 703 81 = 51 ∧
+    CollatzNonDescentRigidity.cycleCorrection 703 81 = 4363973393857133714501915 ∧
+      2 ^ 81 * CollatzNonDescentRigidity.acceleratedOrbit 703 81 = 1518410829435974243430957056 ∧
+        3 ^ 51 * 703 + 4363973393857133714501915 = 1518410829435974243430957056
+CollatzNonDescentRigidity.Finite.extremal_1407_affine_numeric :
+  CollatzNonDescentRigidity.cycleOdds 1407 81 = 51 ∧
+    CollatzNonDescentRigidity.cycleCorrection 1407 81 = 6574252824638709662693083 ∧
+      2 ^ 81 * CollatzNonDescentRigidity.acceleratedOrbit 1407 81 = 3036821658871948486861914112 ∧
+        3 ^ 51 * 1407 + 6574252824638709662693083 = 3036821658871948486861914112
+CollatzNonDescentRigidity.FirstDescent.isFirstDescent_unique {o : ℕ → ℕ} {j k : ℕ}
+  (hj : CollatzNonDescentRigidity.FirstDescent.IsFirstDescent o j)
+  (hk : CollatzNonDescentRigidity.FirstDescent.IsFirstDescent o k) : j = k
+CollatzNonDescentRigidity.FirstDescent.search_eq_none_iff (o : ℕ → ℕ) (b : ℕ) :
+  CollatzNonDescentRigidity.FirstDescent.search o b = none ↔ ∀ (d : ℕ), 1 ≤ d → d ≤ b → ¬o d < o 0
+CollatzNonDescentRigidity.Release.n27_not_maximum_of_dropTime (dropTime : ℕ → ℕ) (h27 : dropTime 27 = 59)
+  (h703 : dropTime 703 = 81) : ¬∀ (n : ℕ), 3 ≤ n → n < 4096 → dropTime n ≤ dropTime 27
+CollatzNonDescentRigidity.EdgeCases.strict_factored_rat_counterexample_k_zero :
+  3 ≤ 3 ∧
+    (∀ (j : ℕ), 1 ≤ j → j ≤ 0 → 3 ≤ CollatzNonDescentRigidity.acceleratedOrbit 3 j) ∧
+      ¬2 ^ 0 < 3 ^ 0 * (1 + 0 / (3 ^ 0 * 3))

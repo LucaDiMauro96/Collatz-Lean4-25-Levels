@@ -1,0 +1,14 @@
+.ultramath/smy0fiec6/m3/FirstDescentSearch.lean:112:26: error: Function expected at
+  ih hsd' hdf'
+but this term has type
+  ∃ j, searchFrom o (start + 1) fuel = some j
+
+Note: Expected a function because this term is being applied to the argument
+  hd
+.ultramath/smy0fiec6/m3/FirstDescentSearch.lean:112:15: error: Tactic `rcases` failed: `x✝ : ?m.126` is not an inductive datatype
+.ultramath/smy0fiec6/m3/FirstDescentSearch.lean:153:14: error: Type mismatch
+  hs
+has type
+  search o b = none
+but is expected to have type
+  none = none

@@ -1,0 +1,49 @@
+{
+  "adversarial_statements": {
+    "elapsed": "0:15.95",
+    "exit_status": 0,
+    "peak_rss_bytes": 8381349888
+  },
+  "axioms_build": {
+    "elapsed_seconds": 49.19508420903003,
+    "exit_status": 0,
+    "killed_for_rss": false,
+    "peak_rss_bytes": 8780849152
+  },
+  "direct_build": {
+    "elapsed_seconds": 46.26374082197435,
+    "exit_status": 0,
+    "killed_for_rss": false,
+    "peak_rss_bytes": 8846381056
+  },
+  "key_statements": {
+    "elapsed": "0:02.45",
+    "exit_status": 0,
+    "peak_rss_bytes": 6923014144
+  },
+  "lake_collatz": {
+    "elapsed": "0:51.18",
+    "exit_status": 0,
+    "peak_rss_bytes": 8799268864
+  },
+  "lake_env_direct": {
+    "elapsed": "0:49.24",
+    "exit_status": 0,
+    "peak_rss_bytes": 8847908864
+  },
+  "mathlib_baseline": {
+    "elapsed_seconds": 2.115023131016642,
+    "exit_status": 0,
+    "killed_for_rss": false,
+    "peak_rss_bytes": 6913314816
+  },
+  "summary": {
+    "lake_jobs": 8729,
+    "limit_rss_bytes": 13000000000,
+    "mathlib_baseline_rss_bytes": 6913314816,
+    "max_overhead_rss_bytes": 1934594048,
+    "peak_check": "lake_env_direct",
+    "peak_rss_bytes": 8847908864,
+    "peak_under_13000000000": true
+  }
+}

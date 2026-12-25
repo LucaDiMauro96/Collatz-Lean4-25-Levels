@@ -1,0 +1,468 @@
+{
+  "counts": {
+    "abstract_words": 8191,
+    "non_descent_prefixes": 329,
+    "nonstrict_Int_factored_failures": 8,
+    "nonstrict_Nat_factored_failures": 8,
+    "nonstrict_Q_zero_start_failures": 16,
+    "requested_criterion_witnesses": 828,
+    "sharp_bound_equality_words": 91,
+    "strict_Q_failures_all_n_positive": 104,
+    "strict_Q_failures_n_ge_3_k_positive": 0,
+    "trajectories": 1649,
+    "tsub_criterion_witnesses": 1159
+  },
+  "false_if_k_zero_allowed": {
+    "C": 0,
+    "S": 0,
+    "k": 0,
+    "lhs": "1",
+    "n": 3,
+    "nonDescent": true,
+    "orbit": 3,
+    "rhs": "1"
+  },
+  "first_failures": {
+    "Int_factored": [
+      {
+        "C": 1,
+        "S": 1,
+        "k": 2,
+        "lhs": 4,
+        "n": 1,
+        "rhs": 3
+      },
+      {
+        "C": 7,
+        "S": 2,
+        "k": 4,
+        "lhs": 16,
+        "n": 1,
+        "rhs": 9
+      },
+      {
+        "C": 37,
+        "S": 3,
+        "k": 6,
+        "lhs": 64,
+        "n": 1,
+        "rhs": 54
+      },
+      {
+        "C": 175,
+        "S": 4,
+        "k": 8,
+        "lhs": 256,
+        "n": 1,
+        "rhs": 243
+      },
+      {
+        "C": 781,
+        "S": 5,
+        "k": 10,
+        "lhs": 1024,
+        "n": 1,
+        "rhs": 972
+      },
+      {
+        "C": 3367,
+        "S": 6,
+        "k": 12,
+        "lhs": 4096,
+        "n": 1,
+        "rhs": 3645
+      },
+      {
+        "C": 14197,
+        "S": 7,
+        "k": 14,
+        "lhs": 16384,
+        "n": 1,
+        "rhs": 15309
+      },
+      {
+        "C": 58975,
+        "S": 8,
+        "k": 16,
+        "lhs": 65536,
+        "n": 1,
+        "rhs": 59049
+      }
+    ],
+    "Nat_factored": [
+      {
+        "C": 1,
+        "S": 1,
+        "k": 2,
+        "lhs": 4,
+        "n": 1,
+        "rhs": 3
+      },
+      {
+        "C": 7,
+        "S": 2,
+        "k": 4,
+        "lhs": 16,
+        "n": 1,
+        "rhs": 9
+      },
+      {
+        "C": 37,
+        "S": 3,
+        "k": 6,
+        "lhs": 64,
+        "n": 1,
+        "rhs": 54
+      },
+      {
+        "C": 175,
+        "S": 4,
+        "k": 8,
+        "lhs": 256,
+        "n": 1,
+        "rhs": 243
+      },
+      {
+        "C": 781,
+        "S": 5,
+        "k": 10,
+        "lhs": 1024,
+        "n": 1,
+        "rhs": 972
+      },
+      {
+        "C": 3367,
+        "S": 6,
+        "k": 12,
+        "lhs": 4096,
+        "n": 1,
+        "rhs": 3645
+      },
+      {
+        "C": 14197,
+        "S": 7,
+        "k": 14,
+        "lhs": 16384,
+        "n": 1,
+        "rhs": 15309
+      },
+      {
+        "C": 58975,
+        "S": 8,
+        "k": 16,
+        "lhs": 65536,
+        "n": 1,
+        "rhs": 59049
+      }
+    ],
+    "Q_zero_start": [
+      {
+        "C": 0,
+        "S": 0,
+        "k": 1,
+        "lhs": 2,
+        "n": 0,
+        "rhs": "1"
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 2,
+        "lhs": 4,
+        "n": 0,
+        "rhs": "1"
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 3,
+        "lhs": 8,
+        "n": 0,
+        "rhs": "1"
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 4,
+        "lhs": 16,
+        "n": 0,
+        "rhs": "1"
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 5,
+        "lhs": 32,
+        "n": 0,
+        "rhs": "1"
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 6,
+        "lhs": 64,
+        "n": 0,
+        "rhs": "1"
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 7,
+        "lhs": 128,
+        "n": 0,
+        "rhs": "1"
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 8,
+        "lhs": 256,
+        "n": 0,
+        "rhs": "1"
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 9,
+        "lhs": 512,
+        "n": 0,
+        "rhs": "1"
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 10,
+        "lhs": 1024,
+        "n": 0,
+        "rhs": "1"
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 11,
+        "lhs": 2048,
+        "n": 0,
+        "rhs": "1"
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 12,
+        "lhs": 4096,
+        "n": 0,
+        "rhs": "1"
+      }
+    ],
+    "strict_Q": [
+      {
+        "C": 0,
+        "S": 0,
+        "k": 0,
+        "n": 1,
+        "orbit": 1
+      },
+      {
+        "C": 1,
+        "S": 1,
+        "k": 2,
+        "n": 1,
+        "orbit": 1
+      },
+      {
+        "C": 7,
+        "S": 2,
+        "k": 4,
+        "n": 1,
+        "orbit": 1
+      },
+      {
+        "C": 37,
+        "S": 3,
+        "k": 6,
+        "n": 1,
+        "orbit": 1
+      },
+      {
+        "C": 175,
+        "S": 4,
+        "k": 8,
+        "n": 1,
+        "orbit": 1
+      },
+      {
+        "C": 781,
+        "S": 5,
+        "k": 10,
+        "n": 1,
+        "orbit": 1
+      },
+      {
+        "C": 3367,
+        "S": 6,
+        "k": 12,
+        "n": 1,
+        "orbit": 1
+      },
+      {
+        "C": 14197,
+        "S": 7,
+        "k": 14,
+        "n": 1,
+        "orbit": 1
+      },
+      {
+        "C": 58975,
+        "S": 8,
+        "k": 16,
+        "n": 1,
+        "orbit": 1
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 0,
+        "n": 2,
+        "orbit": 2
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 0,
+        "n": 3,
+        "orbit": 3
+      },
+      {
+        "C": 0,
+        "S": 0,
+        "k": 0,
+        "n": 4,
+        "orbit": 4
+      }
+    ]
+  },
+  "named_counterexamples": {
+    "drop_criterion_cannot_weaken_C_lt_to_le": {
+      "C": 0,
+      "S": 0,
+      "drop_exists": false,
+      "k": 1,
+      "n": 0,
+      "nonstrict_correction_hypothesis": true,
+      "power_hypothesis": true
+    },
+    "n27_is_not_even_the_maximum": {
+      "n1407": {
+        "firstDrop": 81,
+        "size": 11,
+        "value": 1256
+      },
+      "n27": {
+        "firstDrop": 59,
+        "size": 5,
+        "value": 23
+      },
+      "n703": {
+        "firstDrop": 81,
+        "size": 10,
+        "value": 628
+      },
+      "scope": "three independent direct trajectories only; no global maximum asserted here"
+    },
+    "nonstrict_Nat_div_trivial_cycle": {
+      "C": 1,
+      "S": 1,
+      "k": 2,
+      "lhs": 4,
+      "n": 1,
+      "nonDescent": true,
+      "orbit": 1,
+      "rhs": 3
+    },
+    "nonstrict_Q_n_zero_k_1": {
+      "C": 0,
+      "S": 0,
+      "k": 1,
+      "lhs": "2",
+      "n": 0,
+      "nonDescent": true,
+      "orbit": 0,
+      "rhs": "1"
+    },
+    "odd_count_alone_does_not_give_bound_equality": {
+      "C_early_odd": 1,
+      "C_odd_suffix": 2,
+      "S_early_odd": 1,
+      "S_odd_suffix": 1,
+      "bound_early_odd": 2,
+      "bound_odd_suffix": 2,
+      "k": 2,
+      "n_early_odd": 1,
+      "n_odd_suffix": 2
+    },
+    "positive_k_does_not_imply_positive_C": {
+      "C": 0,
+      "S": 0,
+      "k": 1,
+      "n": 2,
+      "orbit": 1
+    },
+    "strict_Q_k_zero_n_3": {
+      "C": 0,
+      "S": 0,
+      "k": 0,
+      "lhs": "1",
+      "n": 3,
+      "nonDescent": true,
+      "orbit": 3,
+      "rhs": "1"
+    },
+    "strict_Q_trivial_cycle": {
+      "C": 1,
+      "S": 1,
+      "k": 2,
+      "lhs": "4",
+      "n": 1,
+      "nonDescent": true,
+      "orbit": 1,
+      "rhs": "4"
+    },
+    "truncated_gap_without_sign_hypothesis": {
+      "C": 1,
+      "Int_gap_times_n": -3,
+      "Nat_gap_times_n": 0,
+      "S": 1,
+      "k": 1,
+      "n": 3,
+      "orbit": 5
+    }
+  },
+  "open_literal_subclaim": "For all n>=3, k>=1 and non-descent prefixes, strict Q affine inequality without a non-return hypothesis; it would exclude every nontrivial positive accelerated Collatz cycle.",
+  "ranges": {
+    "all_binary_words_max_length": 12,
+    "k": [
+      0,
+      16
+    ],
+    "n": [
+      0,
+      96
+    ]
+  },
+  "schema": "level17-edge-audit-v1",
+  "source_hashes_sha256": {
+    "Counterexamples.inc.lean": "da355c41bb15dd21841c3d3e5db393b66f8807f65d58dd0afa7cd679d62e4c2a",
+    "EdgeArithmetic.lean": "840ac06935b7de6b9defabf665c61eed1f0f0e1d2905a9be490cb0591a0b257b",
+    "edge_audit.py": "9d1db478b10893cfa370704e2db3ff97ba39edd1a9e23223006a88cf831cee10"
+  },
+  "verified": [
+    "affine identity and chronological odd-step correction sum",
+    "C positive exactly when S positive",
+    "subtraction-free, scaled, and truncated-subtraction correction bounds",
+    "sharp correction bound equality exactly for odd-last words",
+    "non-descent affine Nat/Int inequalities including truncated gap",
+    "equality iff return and strictness iff strict endpoint growth",
+    "both sufficient drop criteria and their bounded witnesses",
+    "non-strict Q factored form for n positive",
+    "strict Q form exactly under strict affine growth"
+  ]
+}

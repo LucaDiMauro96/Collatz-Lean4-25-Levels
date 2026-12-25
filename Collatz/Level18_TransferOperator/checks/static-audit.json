@@ -1,0 +1,33 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axiom_reports": 212,
+  "axiom_reports_without_axioms": 2,
+  "declarations": 212,
+  "failures": [],
+  "forbidden_hits": {
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0,
+    "opaque": 0,
+    "partial": 0,
+    "sorry": 0,
+    "unsafe": 0
+  },
+  "key_statement_checks": 31,
+  "lake_jobs": 8725,
+  "ordinary_decide_occurrences": 65,
+  "resources": {
+    "baseline_rss_bytes": 6911750144,
+    "maximum_overhead_bytes": 858259456,
+    "maximum_rss_bytes": 7770009600,
+    "overhead_under_1500000000": true,
+    "peak_under_8500000000": true
+  },
+  "source_lines": 2043,
+  "source_sha256": "589165900e4e9b26a41745cca91726e3e2a248c8718f8907098b8ce7a6f00a2d",
+  "status": "PASS"
+}

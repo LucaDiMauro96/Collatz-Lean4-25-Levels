@@ -1,0 +1,22 @@
+import Collatz.Level12_BitEntropyPotential.CollatzBitPotential
+
+#print Nat.popCount
+#print CollatzBitPotential.zeroBits
+#print CollatzBitPotential.bitPotential
+#print CollatzBitPotential.LinearBitWindowCollatzConjecture
+#print CollatzBitPotential.BitPotentialDriftHypothesis
+#check @CollatzBitPotential.popCount_acceleratedStep_of_even
+#check @CollatzBitPotential.zeroBits_acceleratedStep_add_one_of_even
+#check @CollatzBitPotential.zeroBits_orbit_block_le
+#check @CollatzBitPotential.initial_even_run_length_bounds
+#check @CollatzBitPotential.trailing_one_block
+#check @CollatzBitPotential.no_goodTime_27
+#check @CollatzBitPotential.bitWindow_12_16384_false
+#check @CollatzBitPotential.not_linearBitWindowCollatzConjecture
+#check @CollatzBitPotential.zeroBits_orbit_block_le_iff_size_orbit_add_k_le
+#check @CollatzBitPotential.acceleratedCollatzConjecture_of_bitPotentialDrift
+#check @CollatzBitPotential.standardCollatzConjecture_of_bitPotentialDrift
+#check @CollatzBitPotential.carryOverflowNonPersistence_of_bitPotentialDrift
+#check @CollatzBitPotential.Audit.sparse_size_drop_not_potential_drop_850
+#print axioms CollatzBitPotential.not_linearBitWindowCollatzConjecture
+#print axioms CollatzBitPotential.acceleratedCollatzConjecture_of_bitPotentialDrift

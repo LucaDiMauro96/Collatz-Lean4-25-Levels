@@ -1,0 +1,7 @@
+'CollatzMinimalBridge.direct_parityWord_dividend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzMinimalBridge.gaussCanonicalResidue_parityWord_mod_direct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzMinimalBridge.gaussCanonicalResidue_parityWord_direct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,23 @@
+	Command being timed: "lake env lean Collatz/Level24_CyclotomicGaussEulerAssault/CollatzGaussEulerAssault.lean"
+	User time (seconds): 125.06
+	System time (seconds): 2.85
+	Percent of CPU this job got: 176%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:12.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10817432
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 201
+	Minor (reclaiming a frame) page faults: 1203407
+	Voluntary context switches: 21818
+	Involuntary context switches: 11530
+	Swaps: 0
+	File system inputs: 5232
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,14 @@
+{
+  "all_witnesses_equal_independently_regenerated_first_drop_csv": true,
+  "chunks": 256,
+  "csv": "data/reg_audit/first_drops.csv",
+  "csv_sha256": "38d22de24de5a72f5a09ad1d8d9931badc62ec7898a378601d7d3305aeefa4b7",
+  "dispatch_branches": 256,
+  "entries": 65533,
+  "ordinary_kernel_witness_form": "exact <k, by decide, by decide>",
+  "scope": "Structural/data check only; Lean kernel validity is established separately by the compile log. Earliestness is audited in Python, not inferred from witness existence.",
+  "source": "components/50_FiniteRegCertificate.inc.lean",
+  "source_sha256": "8313560d35a335a2580866cf52078509e93eea73de8864592af07829c6473e0d",
+  "status": "PASS"
+}
+chunk sizes: [253, 256, 256, 256] ... [256, 256, 256, 256]

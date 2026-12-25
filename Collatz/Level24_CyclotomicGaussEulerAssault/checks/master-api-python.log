@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "declarations": 13,
+  "chunks": 16,
+  "values_checked": 4096,
+  "max_first_hit_time": 150,
+  "max_first_hit_witnesses": [
+    3711
+  ],
+  "output": "/workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/.ultramath/smy1p39xa/m7/master_api_audit.json"
+}

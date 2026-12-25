@@ -1,0 +1,323 @@
+{
+  "source": "components/Islands.lean",
+  "module": "Islands",
+  "declarations": [
+    {
+      "name": "Nat.popCount",
+      "kind": "def",
+      "line": 8,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands",
+      "kind": "def",
+      "line": 15,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.transitionCount",
+      "kind": "def",
+      "line": 19,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.oneRunsFrom",
+      "kind": "def",
+      "line": 24,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.maximalOneRuns",
+      "kind": "def",
+      "line": 29,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_zero",
+      "kind": "theorem",
+      "line": 31,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_bit",
+      "kind": "theorem",
+      "line": 33,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.xor_shiftRight_one_bit",
+      "kind": "theorem",
+      "line": 42,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_zero",
+      "kind": "theorem",
+      "line": 49,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_eq_transitionCount",
+      "kind": "theorem",
+      "line": 52,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.oneRunsFrom_false",
+      "kind": "theorem",
+      "line": 65,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.transitionCount_eq_two_sided_runs",
+      "kind": "theorem",
+      "line": 73,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.transitionCount_add_low_bit",
+      "kind": "theorem",
+      "line": 83,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_even",
+      "kind": "theorem",
+      "line": 90,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_odd",
+      "kind": "theorem",
+      "line": 96,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_add_mod_two",
+      "kind": "theorem",
+      "line": 102,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.weighted_island_potential_correction",
+      "kind": "theorem",
+      "line": 109,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.testBit_xor_shiftRight_one",
+      "kind": "theorem",
+      "line": 121,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_bit",
+      "kind": "theorem",
+      "line": 126,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_two_mul",
+      "kind": "theorem",
+      "line": 131,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_two_mul_add_one",
+      "kind": "theorem",
+      "line": 135,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_two_mul",
+      "kind": "theorem",
+      "line": 139,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_two_mul_add_one",
+      "kind": "theorem",
+      "line": 143,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.maximalOneRuns_two_mul",
+      "kind": "theorem",
+      "line": 148,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.maximalOneRuns_two_mul_add_one",
+      "kind": "theorem",
+      "line": 157,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.maximalOneRuns_pos",
+      "kind": "theorem",
+      "line": 164,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_pos",
+      "kind": "theorem",
+      "line": 178,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.maximalOneRuns_eq_zero_iff",
+      "kind": "theorem",
+      "line": 183,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_eq_zero_iff",
+      "kind": "theorem",
+      "line": 192,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.oneRunsFrom_le_count",
+      "kind": "theorem",
+      "line": 201,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.maximalOneRuns_le_popCount",
+      "kind": "theorem",
+      "line": 209,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_le_two_popCount",
+      "kind": "theorem",
+      "line": 213,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.transitionCount_le_length",
+      "kind": "theorem",
+      "line": 219,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_le_size",
+      "kind": "theorem",
+      "line": 227,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    }
+  ],
+  "private_count": 0,
+  "standalone_attributes": [],
+  "apostrophe_declarations": [],
+  "attributed_declarations": [
+    {
+      "name": "CollatzCarryBarrier.popCount_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_bit",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.bitIslands_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_two_mul",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzCarryBarrier.popCount_two_mul_add_one",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ]
+}

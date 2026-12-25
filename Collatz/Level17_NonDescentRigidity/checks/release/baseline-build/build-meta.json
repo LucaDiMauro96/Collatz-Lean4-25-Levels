@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "nice",
+    "-n",
+    "10",
+    "lean",
+    "/workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/.ultramath/smy0fiec6/m6/baseline/ImportMathlib.lean"
+  ],
+  "exit_status": 0,
+  "finished_utc": "2026-12-23T18:31:40.358404+00:00",
+  "lake_invoked": false,
+  "lean_invoked": true,
+  "source": "/workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/.ultramath/smy0fiec6/m6/baseline/ImportMathlib.lean",
+  "source_sha256": "8021c23ff38ec76cfeca50097c0d7e9389bd585da9f598287affb2104e29263d",
+  "started_utc": "2026-12-23T18:31:38.259530+00:00"
+}

@@ -1,0 +1,147 @@
+{
+  "all_python_checks_passed": true,
+  "api_audit": {
+    "entries": {
+      "Fin.val_cast": {
+        "kind": "theorem",
+        "module": "Init.Data.Fin.Lemmas",
+        "type": "Fin.val_cast {n m : \u2115} (h : n = m) (i : Fin n) : \u2191(Fin.cast h i) = \u2191i"
+      },
+      "Function.iterate_add_apply": {
+        "kind": "theorem",
+        "module": "Mathlib.Logic.Function.Iterate",
+        "type": "Function.iterate_add_apply.{u} {\u03b1 : Type u} (f : \u03b1 \u2192 \u03b1) (m n : \u2115) (x : \u03b1) : f^[m + n] x = f^[m] (f^[n] x)"
+      },
+      "Function.iterate_succ_apply": {
+        "kind": "theorem",
+        "module": "Mathlib.Logic.Function.Iterate",
+        "type": "Function.iterate_succ_apply.{u} {\u03b1 : Type u} (f : \u03b1 \u2192 \u03b1) (n : \u2115) (x : \u03b1) : f^[n.succ] x = f^[n] (f x)"
+      },
+      "Function.iterate_succ_apply'": {
+        "kind": "theorem",
+        "module": "Mathlib.Logic.Function.Iterate",
+        "type": "Function.iterate_succ_apply'.{u} {\u03b1 : Type u} (f : \u03b1 \u2192 \u03b1) (n : \u2115) (x : \u03b1) : f^[n.succ] x = f (f^[n] x)"
+      },
+      "List.concat_eq_append": {
+        "kind": "theorem",
+        "module": "Init.Data.List.Basic",
+        "type": "List.concat_eq_append.{u} {\u03b1 : Type u} {as : List \u03b1} {a : \u03b1} : as.concat a = as ++ [a]"
+      },
+      "List.count_append": {
+        "kind": "theorem",
+        "module": "Init.Data.List.Count",
+        "type": "List.count_append.{u_1} {\u03b1 : Type u_1} [BEq \u03b1] {a : \u03b1} {l\u2081 l\u2082 : List \u03b1} : List.count a (l\u2081 ++ l\u2082) = List.count a l\u2081 + List.count a l\u2082"
+      },
+      "List.count_cons": {
+        "kind": "theorem",
+        "module": "Init.Data.List.Count",
+        "type": "List.count_cons.{u_1} {\u03b1 : Type u_1} [BEq \u03b1] {a b : \u03b1} {l : List \u03b1} : List.count a (b :: l) = List.count a l + if (b == a) = true then 1 else 0"
+      },
+      "List.count_pos_iff": {
+        "kind": "theorem",
+        "module": "Init.Data.List.Count",
+        "type": "List.count_pos_iff.{u_1} {\u03b1 : Type u_1} [BEq \u03b1] [LawfulBEq \u03b1] {a : \u03b1} {l : List \u03b1} : 0 < List.count a l \u2194 a \u2208 l"
+      },
+      "List.count_true_add_count_false": {
+        "kind": "theorem",
+        "module": "Mathlib.Data.Bool.Count",
+        "type": "List.count_true_add_count_false (l : List Bool) : List.count true l + List.count false l = l.length"
+      },
+      "List.get_ofFn": {
+        "kind": "theorem",
+        "module": "Mathlib.Data.List.OfFn",
+        "type": "List.get_ofFn.{u} {\u03b1 : Type u} {n : \u2115} (f : Fin n \u2192 \u03b1) (i : Fin (List.ofFn f).length) : (List.ofFn f).get i = f (Fin.cast \u22ef i)"
+      },
+      "List.ofFn_inj": {
+        "kind": "theorem",
+        "module": "Mathlib.Data.List.OfFn",
+        "type": "List.ofFn_inj.{u} {\u03b1 : Type u} {n : \u2115} {f g : Fin n \u2192 \u03b1} : List.ofFn f = List.ofFn g \u2194 f = g"
+      },
+      "List.ofFn_succ": {
+        "kind": "theorem",
+        "module": "Init.Data.List.OfFn",
+        "type": "List.ofFn_succ.{u_1} {\u03b1 : Type u_1} {n : \u2115} {f : Fin (n + 1) \u2192 \u03b1} : List.ofFn f = f 0 :: List.ofFn fun i => f i.succ"
+      },
+      "List.ofFn_succ'": {
+        "kind": "theorem",
+        "module": "Mathlib.Data.List.OfFn",
+        "type": "List.ofFn_succ'.{u} {\u03b1 : Type u} {n : \u2115} (f : Fin n.succ \u2192 \u03b1) : List.ofFn f = (List.ofFn fun i => f i.castSucc).concat (f (Fin.last n))"
+      },
+      "Nat.dvd_iff_mod_eq_zero": {
+        "kind": "theorem",
+        "module": "Init.Data.Nat.Dvd",
+        "type": "Nat.dvd_iff_mod_eq_zero {m n : \u2115} : m \u2223 n \u2194 n % m = 0"
+      },
+      "Nat.even_iff": {
+        "kind": "theorem",
+        "module": "Mathlib.Algebra.Group.Nat.Even",
+        "type": "Nat.even_iff {n : \u2115} : Even n \u2194 n % 2 = 0"
+      },
+      "Nat.mul_div_cancel'": {
+        "kind": "theorem",
+        "module": "Init.Data.Nat.Dvd",
+        "type": "Nat.mul_div_cancel' {n m : \u2115} (H : n \u2223 m) : n * (m / n) = m"
+      },
+      "Nat.not_even_iff_odd": {
+        "kind": "theorem",
+        "module": "Mathlib.Algebra.Ring.Parity",
+        "type": "Nat.not_even_iff_odd {n : \u2115} : \u00acEven n \u2194 Odd n"
+      },
+      "Nat.not_odd_iff_even": {
+        "kind": "theorem",
+        "module": "Mathlib.Algebra.Ring.Parity",
+        "type": "Nat.not_odd_iff_even {n : \u2115} : \u00acOdd n \u2194 Even n"
+      },
+      "Nat.odd_iff": {
+        "kind": "theorem",
+        "module": "Mathlib.Algebra.Ring.Parity",
+        "type": "Nat.odd_iff {n : \u2115} : Odd n \u2194 n % 2 = 1"
+      },
+      "Nat.two_mul_div_two_of_even": {
+        "kind": "theorem",
+        "module": "Mathlib.Algebra.Group.Nat.Even",
+        "type": "Nat.two_mul_div_two_of_even {n : \u2115} : Even n \u2192 2 * (n / 2) = n"
+      },
+      "Nat.zero_add": {
+        "kind": "theorem",
+        "module": "Init.Data.Nat.Basic",
+        "type": "Nat.zero_add (n : \u2115) : 0 + n = n"
+      }
+    },
+    "found": 21,
+    "missing": [],
+    "note": "Reference lookup is not elaboration; the coordinator must use the active toolchain.",
+    "reference": "/opt/nucleus/docs/decls-full.tsv",
+    "reference_present": true,
+    "requested": 21
+  },
+  "component": "Level17 reusable orbit/parity/list infrastructure",
+  "lean_or_lake_invoked": false,
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+  "python": "3.12.14",
+  "script_sha256": "259e970196eff44d556b4cd503205675ac566732b686137bdc42ae9e2a4c15c1",
+  "semantic_audit": {
+    "checks_passed": 50243,
+    "edge_inputs": [
+      0,
+      1,
+      2
+    ],
+    "finite_orbit_inputs": "3 <= n < 4096, prefixes of length 16"
+  },
+  "source": "OrbitWordInfrastructure.lean",
+  "source_audit": {
+    "autoImplicitFalse": true,
+    "forbidden_hits": [],
+    "imports": [
+      "import Mathlib"
+    ],
+    "lean_compilation": "not run: prohibited during parallel swarm research",
+    "parsed_definition_and_theorem_count": 48,
+    "required_declarations": 32,
+    "rss": "not measured; no resource claim",
+    "warningAsError": true,
+    "warnings_errors_and_axioms": "source text only; kernel status requires coordinator build"
+  },
+  "source_sha256": "c7d56b55f8935ff89dda577034513cd0da8f5b4ddc758e216871ca5588178548"
+}

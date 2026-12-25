@@ -1,0 +1,7 @@
+'CollatzCarryBarrierAudit.value_lt_of_size_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCarryBarrierAudit.potential_drop_does_not_force_value_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCarryBarrierAudit.mandatory_27_potential_drop_has_value_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

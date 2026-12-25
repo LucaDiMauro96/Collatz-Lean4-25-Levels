@@ -1,0 +1,50 @@
+{
+  "one_peak_r1_solutions": [
+    [
+      1,
+      1
+    ]
+  ],
+  "one_peak_r_ge_2_archimedean_candidates": 0,
+  "one_peak_checked_r_max": 64,
+  "short_cycle_global_bound": {
+    "K": 27,
+    "S": 17,
+    "bound": "132105309184/5077565",
+    "bound_float": 26017.453087060432
+  },
+  "short_cycle_n_max_inclusive": 26017,
+  "short_cycle_cases": 832480,
+  "descent_cases": 65533,
+  "descent_multiplier": 15,
+  "descent_max_ratio": "59/5",
+  "descent_worst_n": 27,
+  "descent_max_k": 135,
+  "anchors": [
+    {
+      "n": 27,
+      "size": 5,
+      "k": 59,
+      "out": 23
+    },
+    {
+      "n": 703,
+      "size": 10,
+      "k": 81,
+      "out": 628
+    },
+    {
+      "n": 1407,
+      "size": 11,
+      "k": 81,
+      "out": 1256
+    },
+    {
+      "n": 65535,
+      "size": 16,
+      "k": 48,
+      "out": 47939
+    }
+  ],
+  "status": "PASS"
+}

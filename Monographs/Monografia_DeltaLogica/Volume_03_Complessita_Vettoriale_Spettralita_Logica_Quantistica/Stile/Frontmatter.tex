@@ -1,0 +1,128 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  Frontespizio, nota metodologica, indice, introduzione — Volume III
+% ============================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.2cm}
+
+{\color{intuizioneBlue}\rule{\textwidth}{1.4pt}}\\[0.35cm]
+{\small\scshape Collana di Logica Matematica e Sistemi Dinamici\par}
+{\color{intuizioneBlue}\rule{\textwidth}{0.5pt}}\\[1.8cm]
+
+{\Huge\bfseries Fondamenti e Sviluppi\\[0.35cm] della $\Delta$-Logica\par}
+
+\vspace{1.0cm}
+
+{\LARGE Volume III\par}
+\vspace{0.45cm}
+
+{\Large\itshape Analisi Spettrale ($\Delta\mathrm{-ALM}$)\\[0.15cm] e $\Delta$-Logica Quantistica ($\Delta\mathrm{-QL}$)\par}
+
+\vfill
+
+{\large Luca Di Mauro\par}
+\vspace{0.35cm}
+{\small Autore della teoria $\Delta$-Logica\par}
+
+\vspace{1.2cm}
+
+{\color{intuizioneBlue}\rule{0.55\textwidth}{0.5pt}}\\[0.35cm]
+{\small Edizione preliminare\ \textperiodcentered\ 2026\par}
+{\color{intuizioneBlue}\rule{\textwidth}{1.4pt}}\\[0.4cm]
+
+\end{titlepage}
+
+% ------------------------------------------------------------
+%  Nota metodologica e di trasparenza
+% ------------------------------------------------------------
+\chapter*{Nota Metodologica e di Trasparenza}
+\addcontentsline{toc}{chapter}{Nota Metodologica e di Trasparenza}
+\markboth{Nota Metodologica e di Trasparenza}{Nota Metodologica e di Trasparenza}
+
+Questo volume è il terzo tassello del trattato \emph{Fondamenti e Sviluppi della $\Delta$-Logica}. Il Volume~I ha studiato la verità di un enunciato come fenomeno asintotico lungo traiettorie di modelli generici, con gli strumenti della teoria della misura, delle medie di Cesàro e della teoria ergodica. Il Volume~II ha aperto la scatola nera del tipo \leanid{Model}: ha costruito i modelli transitivi interni, i nomi di forcing e la logica modale dinamica $\Delta\mathrm{ML\text{-}D}$. Il Volume~III compie il passo successivo: passa dal discreto al continuo e dal commutativo al non commutativo. Da un lato costruisce lo \emph{strato analitico} $\Delta\mathrm{-ALM}$: gli enunciati diventano osservabili su uno spazio di traiettorie, la loro frequenza limite diventa una misura, e la decomposizione spettrale di Lebesgue separa la parte atomica dalla parte diffusa. Dall'altro costruisce la \emph{logica quantistica} $\Delta\mathrm{-QL}$: la chiralità delle matrici di Pauli, la gerarchia finito-dimensionale $3\times 3$, $4\times 4$, $n\times n$, i sistemi di Weyl su spazi di Hilbert, l'equazione di Lindblad e il recupero del limite classico.
+
+\medskip
+\noindent\textbf{Redazione assistita.} Come per i volumi precedenti, la stesura del testo è stata sviluppata con il supporto di \emph{Open Math OS}, un ambiente di ricerca matematica assistito da modelli linguistici. Open Math OS ha collaborato alla stesura della prosa, alla verifica della coerenza notazionale e alla preparazione dei riquadri di collegamento con il codice. Le scelte matematiche e la responsabilità editoriale restano dell'autore.
+
+\medskip
+\noindent\textbf{Verifica formale.} Le definizioni e i teoremi richiamati nei riquadri \textsf{Lean~4} corrispondono a dichiarazioni del progetto Lean~4 \leanfile{DeltaLog}, in particolare ai moduli \leanfile{DeltaLog/DLSpectralALM.lean}, \leanfile{DeltaLog/DeltaLogicBase.lean}, \leanfile{DeltaLog/DLHilbertian.lean}, \leanfile{DeltaLog/DLQuantumComplete.lean} e alla parte chirale di \leanfile{DeltaLog/ImproveModel.lean}. Il progetto è compilato con \leanid{lake build} contro Mathlib~4; le dichiarazioni sono controllate con \leanid{#print axioms} e non contengono \leanid{sorry}, \leanid{admit} o assiomi dichiarati \emph{ad hoc}. Le assunzioni strutturali sono rese esplicite come campi di classe o come ipotesi di un teorema: sono parte della matematica che si studia, non scorciatoie di verifica.
+
+\medskip
+\noindent\textbf{Dichiarazioni pubbliche e dichiarazioni interne.} Il sistema di moduli di Lean~4.33 distingue le dichiarazioni esportate (\leanid{public} o dentro una \leanid{public section}) da quelle interne al modulo. Alcuni nomi citati nei riquadri \textsf{Lean~4} sono dichiarazioni interne: compaiono nel sorgente e sono citate per il loro contenuto matematico, ma non sono richiamabili da un file esterno senza prima renderle \leanid{public}. Le tabelle dell'Appendice~C segnalano questa distinzione con il simbolo $\dagger$.
+
+\medskip
+\noindent\textbf{Due livelli di lettura.} Il testo alterna il registro del matematico --- definizioni, esempi, proposizioni, dimostrazioni --- e il registro del verificatore: i riquadri \textsf{Lean~4} indicano il nome esatto della dichiarazione formale e il punto in cui essa vive nel codice. Una dimostrazione in prosa rende intelligibile il \emph{perché}; una dichiarazione Lean rende controllabile il \emph{che cosa}.
+
+\medskip
+\noindent\textbf{Onestà epistemica.} Il Volume~III non dimostra i teoremi classici di analisi funzionale, di teoria della misura o di teoria dell'informazione: quelli sono conoscenza di sfondo, citata con il nome del teorema. Il volume costruisce la controparte formale della $\Delta$-Logica: le strutture spettrali, i profili di esprimibilità, la chiralità, i sistemi di Weyl, il semigruppo di Lindblad. Il lettore troverà dichiarato con chiarezza che cosa è un teorema del framework formale, che cosa è condizionato a un'ipotesi strutturale, che cosa è un esempio costruito a mano e che cosa resta un limite dichiarato.
+
+\medskip
+\noindent\textbf{Convenzioni tipografiche.} I nomi tecnici di Lean~4 sono sempre racchiusi in \leanid{...} o nel riquadro \textsf{Lean~4}; non compaiono mai come testo matematico grezzo. Nei riquadri \textsf{Lean~4}, per compatibilità tipografica con \texttt{pdflatex}, i simboli Unicode sono resi talvolta in sintassi ASCII; i nomi delle dichiarazioni e le segnature sono quelli esatti del progetto. La numerazione dei riquadri è per capitolo: \emph{Definizione 1.1}, \emph{Teorema 1.1}, ecc.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% ------------------------------------------------------------
+%  Introduzione al Volume
+% ------------------------------------------------------------
+\chapter*{Introduzione al Volume}
+\addcontentsline{toc}{chapter}{Introduzione al Volume}
+\markboth{Introduzione al Volume}{Introduzione al Volume}
+
+\section*{Che cosa rimaneva aperto}
+
+Il Volume~I ha lasciato una teoria asintotica della verità: un enunciato $\varphi$ non è vero o falso in assoluto, ma lungo una traiettoria di modelli la sua frequenza limite $\ell_\varphi$ può essere $0$, $1$, oppure un valore intermedio; l'ipotesi del continuo è $\Delta$-falsa per quasi ogni codice sulla torre cardinale; il controesempio della parità mostra che esistono enunciati con frequenza $1/2$. Il Volume~II ha dato a quella teoria un fondamento interno: modelli transitivi di Zermelo--Fraenkel, nomi di forcing, estensioni generiche, logica modale dinamica del forcing.
+
+Rimaneva aperto un problema di natura diversa, che il Volume~I aveva sfiorato e il Volume~II aveva accantonato: che cosa significa, \emph{analiticamente}, che una formula ha frequenza $\ell$? Come si decompone la distribuzione delle frequenze di un enunciato? Che rapporto c'è tra la parte atomica e la parte diffusa di uno spettro, e che cosa distingue le formule esprimibili con strumenti finitari dai fenomeni caotici non predicativi? E che cosa diventa tutto questo quando si passa da un mondo commutativo a uno non commutativo, dove gli operatori non si scambiano e la relazione di Weyl $U_C U_L = e^{i\theta} U_L U_C$ sostituisce la commutatività?
+
+\section*{Il percorso del Volume III}
+
+Il volume è organizzato in sei capitoli e un'appendice.
+\begin{enumerate}
+  \item \textbf{Lo strato analitico ($\Delta\mathrm{-ALM}$): osservabili, decomposizione spettrale, atomi} (\leanfile{DLSpectralALM.lean}): l'enunciato come osservabile binaria $f_\varphi : S \to \{0,1\}$ sullo spazio delle traiettorie; media d'insieme e media temporale; la decomposizione spettrale di Lebesgue; il Teorema di Equivalenza Spettro--Atomo; i profili modali-spettrali \leanid{ModalSpectralProfile} e la Congettura~5; il confronto tra lo spettro degenere di $\CH$ e quello della parità. È il primo capitolo del presente volume.
+  \item \textbf{Entropia dinamica di Shannon, non-ricostruibilità e catene di Markov}: l'entropia binaria \leanid{binaryShannonEntropy}, l'entropia metrica di Kolmogorov--Sinai, la densità dell'algebra dei cilindri in $L^1$ ma la non-ricostruibilità esatta, le catene di Markov a due stati, il nucleo di Poisson e la separazione tra regime polarizzato e regime massimamente entropico. È il secondo capitolo del presente volume.
+  \item \textbf{Complessità vettoriale, irreversibilità causale e chiralità $2\times 2$} (\leanfile{DeltaLogicBase.lean}): la $\Delta$-complessità vettoriale, l'ordine lessicografico, l'assioma \leanid{VectorAIR}, l'impossibilità dei passi inversi di Tipo~B, l'algebra delle matrici di Pauli, la chiralità $\chi_{\mathrm{CL}} = -\sigma_Y$, la sua hermitianità e involutorietà, la rottura spontanea di simmetria e la selezione di $\CH$. È il terzo capitolo del presente volume.
+  \item \textbf{Gerarchia chirale finito-dimensionale ($3\times 3$, $4\times 4$, $n\times n$)} (\leanfile{ImproveModel.lean}): il qutrit logico, le matrici di Gell-Mann, la complessità vettoriale a tre componenti (\leanid{VectorAIR3}, \leanid{typeB_and_typeC_impossible_under_air3}), il settore quadridimensionale (\leanid{VectorAIR4}, \leanid{stepDown4_impossible_under_air4}), il caso generale $n\times n$ con i proiettori complementari $P_{\mathrm{comp},n}$, l'identità $\chi_{\mathrm{CL},n}^2 = I_n - P_{\mathrm{comp},n}$ e l'invarianza uniforme di gap e traccia. È il quarto capitolo del presente volume.
+  \item \textbf{Sistemi di Weyl su spazi di Hilbert, ostruzione finita e clock-and-shift} (\leanfile{DLHilbertian.lean}, \leanfile{DLQuantumComplete.lean}): gli operatori unitari di forcing $U_C, U_L \in \mathcal{U}(\mathcal{H})$ e le relazioni canoniche di Weyl; il prodotto di Weyl $W = U_C U_L$ e la chiralità normalizzata $\hat{\chi} = \frac{1}{2i}(W - W^\dagger)$; il Teorema di Ostruzione Finito-Dimensionale; la realizzazione costruttiva clock-and-shift su $\mathbb{C}^d$; il sollevamento di Koopman su $L^2(S,\mu)$ e il funtore unitario. È il quinto capitolo del presente volume.
+  \item \textbf{Dinamica quantistica aperta, equazione di Lindblad e limite classico} (\leanfile{DLQuantumComplete.lean}): il multiverso come sistema quantistico aperto; il generatore di Lindblad $\mathcal{L}(\rho)$ e l'equazione maestra matriciale $2\times 2$; il semigruppo di dephasing con conservazione di traccia e positività e decadimento esponenziale delle coerenze; il Teorema di Recupero Classico nel limite di decoerenza totale. È il sesto capitolo del presente volume.
+\end{enumerate}
+
+\noindent
+L'Appendice~C offre la mappa completa ai moduli Lean~4 del Volume~III e la sintesi dell'opera: architettura di \leanfile{DLSpectralALM.lean}, \leanfile{DLHilbertian.lean}, \leanfile{DLQuantumComplete.lean} e della sezione chirale di \leanfile{ImproveModel.lean}; tabella master dei teoremi con stato \texttt{[P]}, \texttt{[C]}, \texttt{[H]} e identificatore Lean~4; bilancio conclusivo della trilogia con la tavola sinottica delle tre fasi dell'indecidibilità (classica/ergodica, modale/interna, quantistica/chirale).
+
+\section*{Perché l'analisi spettrale}
+
+La ragione per cui il Volume~I non poteva fermarsi alla frequenza limite è la stessa per cui la teoria dei segnali non si ferma alla media: la media è il momento di ordine zero di una distribuzione, ma il contenuto informativo di un segnale sta nella distribuzione intera delle sue frequenze. Un enunciato con frequenza limite $1/2$ non è descritto dalla sola frase ``metà delle volte'': la sua distribuzione spettrale, la sua entropia, le sue correlazioni temporali dicono molto di più. Lo strato $\Delta\mathrm{-ALM}$ formalizza questa idea: la frequenza limite diventa un parametro reale $\ell \in [0,1]$, la decomposizione spettrale separa la parte atomica dalla parte continua, e il Teorema di Equivalenza Spettro--Atomo stabilisce che la presenza di massa continua è esattamente ciò che distingue le frequenze polarizzate $\{0,1\}$ dai regimi intermedi.
+
+Il secondo passaggio è il passaggio al non commutativo. Le matrici di Pauli $\sigma_X, \sigma_Y, \sigma_Z$ non commutano; le due operazioni di forcing $U_C$ (Cohen) e $U_L$ (Lévy) non commutano; la loro anticommutazione $U_C U_L = - U_L U_C$ è il segno di una struttura quantistica che nessuno scalare può catturare. La chiralità $\chi_{\mathrm{CL}} = -\sigma_Y$ è l'osservabile che misura questa struttura; la sua rottura spontanea di simmetria seleziona l'ipotesi del continuo.
+
+\section*{Come leggere questo libro}
+
+Il lettore che ha già letto il Volume~I e il Volume~II trova la stessa alternanza di intuizione, definizione, esempio, teorema con dimostrazione e riquadro \textsf{Lean~4}. I capitoli sono indipendenti nella misura del possibile: il Capitolo~1 usa soltanto la teoria della misura di Mathlib e le definizioni della $\Delta$-Logica richiamate di volta in volta; i capitoli successivi useranno i risultati del Capitolo~1 come prerequisito.
+
+\begin{itemize}
+  \item I riquadri \textsf{Intuizione} (azzurri) dicono \emph{perché} una nozione è quella giusta prima di formalizzarla.
+  \item I riquadri \textsf{Definizione} (verdi) isolano il contenuto formale, con ogni ipotesi dichiarata.
+  \item I riquadri \textsf{Esempio} (ambra) svolgono i conti su strutture concrete.
+  \item I riquadri \textsf{Teorema} (indaco) enunciano e dimostrano; la \emph{Dimostrazione} segue il riquadro.
+  \item I riquadri \textsf{Lean~4} (grigi) danno il nome esatto della dichiarazione, il modulo e, quando utile, il frammento di codice.
+\end{itemize}
+
+\section*{Notazione e prerequisiti}
+
+Supponiamo che il lettore conosca la teoria elementare degli insiemi e degli ordinali del Volume~I, la teoria della misura di base, l'algebra lineare complessa e una familiarità con il sistema di moduli di Lean~4. Per comodità fissiamo le convenzioni principali.
+\begin{itemize}
+  \item $S$ è lo spazio delle traiettorie; nel modello concreto del Capitolo~1, $S = \leanid{TrajSpace} = \mathbb{N} \to \mathbb{N}$, lo spazio di Baire delle successioni di naturali.
+  \item Una formula $\varphi$ definisce un'\emph{osservabile binaria} $f_\varphi : S \to \{0,1\}$; la sua frequenza limite lungo una traiettoria $s$ è $\ell_\varphi(s) = \lim_{N\to\infty} \frac{1}{N}\sum_{n<N} f_\varphi(\sigma^n s)$ quando il limite esiste.
+  \item $\sigma$ è lo shift temporale (\leanid{sigmaStep}); $\sigma^n$ la sua iterazione (\leanid{iterSigma}); $\mathrm{obsSymbol}\ a$ è l'osservabile che legge il simbolo $a$ nella coordinata $0$.
+  \item Un'\emph{osservabile con media} è un elemento di \leanid{MeanObservable}: una funzione \leanid{eval} : State $\to \mathbb{R}$ e un valore medio \leanid{meanVal} : $\mathbb{R}$; è \emph{polarizzata} (\leanid{PolarizedMean}) se \leanid{meanVal} $\in \{0,1\}$.
+  \item La decomposizione spettrale è un pacchetto \leanid{SpectralDecomposition} con parte discreta, assolutamente continua e singolare continua; il modello a frequenza limite è \leanid{LimitFrequencySpectrum}.
+  \item Un sistema di Weyl (Capitolo~5) è una coppia di operatori unitari su uno spazio di Hilbert complesso $\mathcal{H}$ con $U_C U_L = e^{i\theta} U_L U_C$ e $\sin\theta \ne 0$; la chiralità normalizzata è $\hat{\chi} = \frac{1}{2i}(W - W^\dagger)$ con $W = U_C U_L$.
+  \item Le matrici di Pauli sono $\sigma_X, \sigma_Y, \sigma_Z \in M_2(\mathbb{C})$; la chiralità del Capitolo~3 è $\chi_{\mathrm{CL}} = -\sigma_Y$.
+  \item $\mathcal{U}(\mathcal{H})$ è il gruppo degli operatori unitari su $\mathcal{H}$; $L^2(S,\mu)$ è lo spazio di Hilbert delle funzioni a quadrato integrabile rispetto alla misura $\mu$.
+\end{itemize}
+
+\clearpage

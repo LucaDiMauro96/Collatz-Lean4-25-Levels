@@ -1,0 +1,6 @@
+Wrote Collatz/Level7_PenultimateBridge/CollatzPenultimateBridge.lean
+PASS: assembler is byte-idempotent
+Generated 245 public checks; private declarations: 0
+PASS: axiom generator and manifest are byte-idempotent
+Inserted 245 verified axiom rows into VERIFICATION.md
+PASS: complete axiom-table updater is byte-idempotent

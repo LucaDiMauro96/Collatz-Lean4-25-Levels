@@ -1,0 +1,49 @@
+{
+  "scope": "exact numerical checks only; no global drift claim",
+  "definitions": {
+    "popCount": "int.bit_count",
+    "bitIslands": "popCount(n XOR (n >> 1))",
+    "barrierPotential": "bit_length + popCount + bitIslands"
+  },
+  "n_31": {
+    "size": 5,
+    "initialPotential": 11,
+    "testedWindow": "1 <= k <= 60 = 12 * size",
+    "dropInTestedWindow": false,
+    "earliestDrop": {
+      "time": 62,
+      "orbit": 10,
+      "potential": 10
+    },
+    "consequence": "any integer c valid at n=31 must satisfy c >= 13"
+  },
+  "sameWitnessReductionCounterexample": {
+    "start": 27,
+    "time": 3,
+    "end": 31,
+    "size": [
+      5,
+      5
+    ],
+    "popCount": [
+      4,
+      5
+    ],
+    "barrierPotential": [
+      12,
+      11
+    ],
+    "bitPotential_1_1": [
+      9,
+      10
+    ],
+    "generalIdentity": "bitPotential(alpha,beta,31) = bitPotential(alpha,beta,27) + beta",
+    "consequence": "a barrier drop at a witness does not imply a Level 12 bit-potential drop at that witness"
+  },
+  "standardSimulation": {
+    "starts": "1 <= n <= 64",
+    "acceleratedStepsPerStart": 25,
+    "checks": 1600,
+    "allExact": true
+  }
+}

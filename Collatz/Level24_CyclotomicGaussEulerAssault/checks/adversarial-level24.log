@@ -1,0 +1,224 @@
+{
+  "cyclotomic": {
+    "corrected_formula_checked_k_4_through_64": 61,
+    "full_exponent_k4_counterexample": {
+      "lhs_mod_16": 1,
+      "rhs_mod_16": 9
+    },
+    "injectivity_residue_index_checks": 131070,
+    "orders": [
+      {
+        "distinct_residues": 2,
+        "k": 3,
+        "order": 2
+      },
+      {
+        "distinct_residues": 4,
+        "k": 4,
+        "order": 4
+      },
+      {
+        "distinct_residues": 8,
+        "k": 5,
+        "order": 8
+      },
+      {
+        "distinct_residues": 16,
+        "k": 6,
+        "order": 16
+      },
+      {
+        "distinct_residues": 32,
+        "k": 7,
+        "order": 32
+      },
+      {
+        "distinct_residues": 64,
+        "k": 8,
+        "order": 64
+      },
+      {
+        "distinct_residues": 128,
+        "k": 9,
+        "order": 128
+      },
+      {
+        "distinct_residues": 256,
+        "k": 10,
+        "order": 256
+      },
+      {
+        "distinct_residues": 512,
+        "k": 11,
+        "order": 512
+      },
+      {
+        "distinct_residues": 1024,
+        "k": 12,
+        "order": 1024
+      },
+      {
+        "distinct_residues": 2048,
+        "k": 13,
+        "order": 2048
+      },
+      {
+        "distinct_residues": 4096,
+        "k": 14,
+        "order": 4096
+      },
+      {
+        "distinct_residues": 8192,
+        "k": 15,
+        "order": 8192
+      },
+      {
+        "distinct_residues": 16384,
+        "k": 16,
+        "order": 16384
+      },
+      {
+        "distinct_residues": 32768,
+        "k": 17,
+        "order": 32768
+      },
+      {
+        "distinct_residues": 65536,
+        "k": 18,
+        "order": 65536
+      }
+    ],
+    "original_formula_k3": {
+      "exponent": 1,
+      "lhs_mod_8": 3,
+      "rhs_mod_8": 5
+    },
+    "same_modulus_full_exponent_literal_failures_k_3_through_64": 62,
+    "shifted_factor_checked_k_3_through_64": 62,
+    "status": "PASS"
+  },
+  "euler": {
+    "band_failure_implies_drop_checks": 5801,
+    "crossmultiplied_cap_checks": 8704,
+    "even_tail_band_failure_implies_drop_checks": 12680,
+    "even_tail_original_cap_band_checks": 36,
+    "maximum_accelerated_steps_to_one_in_certificate_range": 150,
+    "missing_even_tail_non_drop_counterexample": {
+      "C": 1,
+      "L": 13,
+      "S": 1,
+      "k": 1,
+      "left": 8192,
+      "m": 1,
+      "n": 4097,
+      "orbit_at_tail_end": 3073,
+      "right": 2
+    },
+    "missing_non_drop_counterexample": {
+      "C": 1,
+      "L": 13,
+      "S": 1,
+      "k": 2,
+      "left": 8192,
+      "n": 4097,
+      "orbit_at_k": 3073,
+      "right": 4
+    },
+    "non_drop_compensation_band_checks": 27,
+    "reaches_one_checks_1_through_4096": 4096,
+    "size_bounds_checks": 8192,
+    "status": "PASS"
+  },
+  "gauss": {
+    "affine_reconstruction_checks": 8191,
+    "all_true_checks_k_0_through_24": 25,
+    "all_true_orbit_formula_checks": 325,
+    "canonical_and_parity_inverse_checks": 8191,
+    "escape_checks_k_at_least_L_plus_1": 8192,
+    "k_equal_L_counterexamples_n_below_4096": [
+      {
+        "L": 1,
+        "k": 1,
+        "n": 1
+      },
+      {
+        "L": 2,
+        "k": 2,
+        "n": 3
+      },
+      {
+        "L": 3,
+        "k": 3,
+        "n": 7
+      },
+      {
+        "L": 4,
+        "k": 4,
+        "n": 15
+      },
+      {
+        "L": 5,
+        "k": 5,
+        "n": 31
+      },
+      {
+        "L": 6,
+        "k": 6,
+        "n": 63
+      },
+      {
+        "L": 7,
+        "k": 7,
+        "n": 127
+      },
+      {
+        "L": 8,
+        "k": 8,
+        "n": 255
+      },
+      {
+        "L": 9,
+        "k": 9,
+        "n": 511
+      },
+      {
+        "L": 10,
+        "k": 10,
+        "n": 1023
+      },
+      {
+        "L": 11,
+        "k": 11,
+        "n": 2047
+      },
+      {
+        "L": 12,
+        "k": 12,
+        "n": 4095
+      }
+    ],
+    "smallest_weakened_escape_counterexample": {
+      "L": 2,
+      "k": 2,
+      "n": 3
+    },
+    "snoc_explicit_formula_checks": 8191,
+    "snoc_false_checks_words_through_length_12": 8191,
+    "snoc_true_congruence_checks_words_through_length_12": 8191,
+    "snoc_true_stationarity_checks_words_through_length_12": 8191,
+    "snoc_witness_true_false": {
+      "R": 1,
+      "R_snoc_false": 5,
+      "R_snoc_true": 1,
+      "next_orbit": 1,
+      "word": [
+        true,
+        false
+      ]
+    },
+    "status": "PASS"
+  },
+  "limitations": "Finite audits are not uniform proofs. FSNT and NoCompensatedDropWindow remain explicit open premises; no unconditional Collatz claim is made.",
+  "method": "Exact Python integers; no floating point and no Lean/Lake invocation.",
+  "status": "PASS"
+}

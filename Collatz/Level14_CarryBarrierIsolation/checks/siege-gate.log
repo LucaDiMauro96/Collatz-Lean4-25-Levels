@@ -1,0 +1,4 @@
+PROVED #31. The argument was checked by: lean, model.
+  lean: PASS: build diretta, Lake Collatz 8721, build completa 8733 e 352/352 assiomi standard sul modulo installato
+  compute: PASS: ricalcoli completi di 16381 input, 3194850 tempi, 127 chunk, anchor e integrita dei dati
+  model: PASS: lettura della clean copy e del sorgente, quantificatori e premesse corretti, nessun gap

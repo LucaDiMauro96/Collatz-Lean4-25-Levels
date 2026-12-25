@@ -1,0 +1,6 @@
+'CollatzMasterFrontier.collatz_of_diophantine_and_descent_frontier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzMasterFrontier.accelerated_of_legacy_rigidity_and_lyapunov' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,205 @@
+{
+  "all_growth_rows_increase_reg3": false,
+  "all_orbits_verified": true,
+  "definitions": "popCount=bit_count; size=bit_length; zeroBits=size-popCount; bitIslands=popCount(n XOR (n>>1))",
+  "growth_plus_two_compensation_violations": [
+    {
+      "delta_zero": 0,
+      "e": 1,
+      "m": 25,
+      "n": 49,
+      "q": 37,
+      "r": 1
+    },
+    {
+      "delta_zero": -3,
+      "e": 3,
+      "m": 97,
+      "n": 387,
+      "q": 109,
+      "r": 2
+    }
+  ],
+  "growth_row_count": 16,
+  "growth_rows_with_delta_islands_exactly_2": [
+    {
+      "delta_zero": 0,
+      "e": 1,
+      "m": 25,
+      "r": 1
+    },
+    {
+      "delta_zero": -3,
+      "e": 3,
+      "m": 97,
+      "r": 2
+    },
+    {
+      "delta_zero": 1,
+      "e": 1,
+      "m": 1,
+      "r": 3
+    }
+  ],
+  "named_growth_case": {
+    "barrier_n": 37,
+    "barrier_q": 38,
+    "delta_barrier": 1,
+    "delta_islands": 6,
+    "delta_reg3": -7,
+    "delta_zero": -1,
+    "e": 4,
+    "exact_islands_plus_two": false,
+    "islands_n": 9,
+    "islands_q": 15,
+    "m": 116507,
+    "n": 233013,
+    "orbit_ok": true,
+    "orbit_steps": 5,
+    "plus_two_compensation_violation": false,
+    "pop_n": 10,
+    "pop_q": 8,
+    "q": 21845,
+    "r": 1,
+    "reg3_n": 83,
+    "reg3_q": 76,
+    "size_n": 18,
+    "size_q": 15,
+    "zero_compensated": false,
+    "zero_n": 8,
+    "zero_q": 7
+  },
+  "named_growth_case_coordinator_claim_refuted": {
+    "actual_barrier": [
+      37,
+      38
+    ],
+    "actual_islands": [
+      9,
+      15
+    ],
+    "actual_reg3": [
+      83,
+      76
+    ],
+    "actual_zeros": [
+      8,
+      7
+    ],
+    "claimed_barrier": [
+      34,
+      44
+    ],
+    "claimed_islands": [
+      7,
+      17
+    ],
+    "claimed_reg3": [
+      78,
+      89
+    ],
+    "claimed_zeros": [
+      7,
+      9
+    ]
+  },
+  "one_step_counterexamples": [
+    {
+      "barrier_n": 12,
+      "barrier_q": 15,
+      "delta_barrier": 3,
+      "delta_islands": 2,
+      "delta_reg3": 4,
+      "delta_zero": -1,
+      "islands_n": 3,
+      "islands_q": 5,
+      "n": 35,
+      "q": 53,
+      "reg3_n": 27,
+      "reg3_q": 31,
+      "zero_n": 3,
+      "zero_q": 2
+    },
+    {
+      "barrier_n": 13,
+      "barrier_q": 16,
+      "delta_barrier": 3,
+      "delta_islands": 2,
+      "delta_reg3": 4,
+      "delta_zero": -1,
+      "islands_n": 3,
+      "islands_q": 5,
+      "n": 67,
+      "q": 101,
+      "reg3_n": 30,
+      "reg3_q": 34,
+      "zero_n": 4,
+      "zero_q": 3
+    },
+    {
+      "barrier_n": 14,
+      "barrier_q": 17,
+      "delta_barrier": 3,
+      "delta_islands": 2,
+      "delta_reg3": 4,
+      "delta_zero": -1,
+      "islands_n": 3,
+      "islands_q": 5,
+      "n": 71,
+      "q": 107,
+      "reg3_n": 32,
+      "reg3_q": 36,
+      "zero_n": 3,
+      "zero_q": 2
+    },
+    {
+      "barrier_n": 14,
+      "barrier_q": 17,
+      "delta_barrier": 3,
+      "delta_islands": 2,
+      "delta_reg3": 4,
+      "delta_zero": -1,
+      "islands_n": 3,
+      "islands_q": 5,
+      "n": 131,
+      "q": 197,
+      "reg3_n": 33,
+      "reg3_q": 37,
+      "zero_n": 5,
+      "zero_q": 4
+    },
+    {
+      "barrier_n": 15,
+      "barrier_q": 18,
+      "delta_barrier": 3,
+      "delta_islands": 2,
+      "delta_reg3": 4,
+      "delta_zero": -1,
+      "islands_n": 3,
+      "islands_q": 5,
+      "n": 135,
+      "q": 203,
+      "reg3_n": 35,
+      "reg3_q": 39,
+      "zero_n": 4,
+      "zero_q": 3
+    },
+    {
+      "barrier_n": 16,
+      "barrier_q": 19,
+      "delta_barrier": 3,
+      "delta_islands": 2,
+      "delta_reg3": 4,
+      "delta_zero": -1,
+      "islands_n": 3,
+      "islands_q": 5,
+      "n": 143,
+      "q": 215,
+      "reg3_n": 37,
+      "reg3_q": 41,
+      "zero_n": 3,
+      "zero_q": 2
+    }
+  ],
+  "scope": "Finite exact-integer audit only; no global drift or Collatz convergence claim."
+}

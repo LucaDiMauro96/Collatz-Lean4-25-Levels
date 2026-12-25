@@ -1,0 +1,1259 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CAPITOLO 2 — Entropia dinamica di Shannon, non-ricostruibilità e catene di Markov
+% ============================================================
+\chapter{Entropia Dinamica di Shannon, Non-Ricostruibilità e Catene di Markov}
+\label{ch:entropia}
+
+\begin{intuizione}[La sorpresa è una risorsa]
+Il Capitolo~1 ha descritto la geometria dello spettro: atomi, parte continua, frequenza limite. Questo capitolo aggiunge la misura dell'informazione. Un segnale binario con frequenza $\ell$ non è uguale a un altro segnale con la stessa frequenza: la sua \emph{entropia} dice quanti bit di sorpresa porta in media ogni simbolo. L'entropia binaria di Shannon $H_2(\ell)$ misura questa sorpresa; l'entropia dinamica $h_{\mathrm{Dyn}}$ la estende ai processi; le catene di Markov a due stati mostrano che il regime polarizzato ($H = 0$) e il regime massimamente entropico ($H = 1$ bit) sono i due estremi di un unico spettro di possibilità. E il nucleo di Poisson è l'oggetto analitico che separa i due regimi.
+\end{intuizione}
+
+\noindent
+Il Capitolo~1 ha stabilito che la frequenza limite $\ell_\varphi$ è un parametro spettrale: $\ell_\varphi \in \{0,1\}$ dà un regime polarizzato, $0 < \ell_\varphi < 1$ un regime oscillante. La domanda che ora si apre è quantitative: \emph{quanta informazione} porta un enunciato con frequenza $\ell$? Un enunciato sempre vero o sempre falso porta informazione nulla: il suo esito è noto in anticipo. Un enunciato che oscilla con frequenza $1/2$ porta il massimo dell'informazione: ogni passo è una sorpresa. Tra i due estremi si dispone tutta la scala dell'entropia.
+
+Il capitolo risponde a quattro domande.
+\begin{enumerate}
+  \item Che cos'è l'entropia binaria di Shannon e quali proprietà sono formalizzate in Lean~4 (\S\ref{sec:cap2-shannon})?
+  \item Che cos'è il Teorema di Non-Ricostruibilità Esatta, e perché non contraddice la densità dei cilindri in $L^1$ (\S\ref{sec:cap2-nonreconstruct})?
+  \item Come si comportano le catene di Markov a due stati, con la loro distribuzione stazionaria, il tempo di rilassamento spettrale e il tasso di entropia (\S\ref{sec:cap2-markov})?
+  \item Come separa il nucleo di Poisson il regime polarizzato di $\CH$ dal regime massimamente entropico della parità (\S\ref{sec:cap2-poisson})?
+\end{enumerate}
+
+\noindent
+Il capitolo è il secondo del Volume~III. Esso usa il modulo \leanfile{DeltaLog/DLSpectralALM.lean}, in particolare:
+\begin{itemize}
+  \item il namespace \leanid{DeltaLogic.SpectralALM}, sezioni \leanid{ShannonAndDynamicEntropy} e \leanid{NonReconstructibility};
+  \item il namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral};
+  \item il namespace \texttt{DeltaLogic.SpectralALM.\allowbreak CylinderAndMarkovBridge};
+  \item il namespace \leanid{DeltaLogic.SpectralALM.Density}.
+\end{itemize}
+Le convenzioni tipografiche sono quelle del Capitolo~1.
+
+% ------------------------------------------------------------
+\section{L'entropia binaria di Shannon}
+\label{sec:cap2-shannon}
+
+\subsection{Che cos'è l'entropia}
+
+In teoria dell'informazione l'entropia di una sorgente discreta misura l'incertezza media sull'esito di un'osservazione. Per una sorgente binaria che produce $1$ con probabilità $p$ e $0$ con probabilità $1-p$, l'entropia di Shannon \cite{Shannon1948,CoverThomas2006} è
+\[
+  H_2(p) = -p \log_2 p - (1-p)\log_2(1-p), \qquad 0 < p < 1,
+\]
+con la convenzione $H_2(0) = H_2(1) = 0$. La funzione è concava, simmetrica rispetto a $p = 1/2$, e raggiunge in $p = 1/2$ il massimo $1$ bit. È la funzione che il modulo chiama \leanid{binaryShannonEntropy}, con una differenza di base logaritmica: in Lean si usa il logaritmo naturale $\log$, non $\log_2$.
+
+\begin{definizione}[Entropia binaria di Shannon]
+\label{def:cap2-binaryentropy}
+Si definisce
+\[
+  \mathrm{binaryShannonEntropy}(p) :=
+  \begin{cases}
+    -p \log p - (1-p)\log(1-p) & \text{se } 0 < p < 1,\\
+    0 & \text{altrimenti.}
+  \end{cases}
+\]
+Il logaritmo è quello naturale. Il valore massimo è $\log 2$, che corrisponde a $1$ bit dopo la conversione $H_2 = H / \log 2$.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{binaryShannonEntropy}]
+\label{lean:binaryentropy}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \leanid{DeltaLogic.SpectralALM}:
+\begin{lstlisting}
+public noncomputable def binaryShannonEntropy (p : ℝ) : ℝ :=
+  if _h : 0 < p ∧ p < 1 then
+    -p * Real.log p - (1 - p) * Real.log (1 - p)
+  else
+    0
+\end{lstlisting}
+La definizione è estesa a tutti i reali: fuori dall'intervallo aperto $(0,1)$ il valore è posto a $0$. Le tre proprietà che seguono formalizzano i casi di bordo e la non negatività.
+\end{leanboxlong}
+
+\begin{proposizione}[Proprietà di base dell'entropia binaria]
+\label{prop:cap2-binaryentropy}
+Per ogni $p \in \mathbb{R}$:
+\begin{enumerate}
+  \item se $p \le 0$, allora $\mathrm{binaryShannonEntropy}\ p = 0$;
+  \item se $1 \le p$, allora $\mathrm{binaryShannonEntropy}\ p = 0$;
+  \item $0 \le \mathrm{binaryShannonEntropy}\ p$.
+\end{enumerate}
+In Lean: \leanid{binaryShannonEntropy_zero}, \leanid{binaryShannonEntropy_one}, \leanid{binaryShannonEntropy_nonneg}.
+\end{proposizione}
+
+\begin{proof}
+(1) e (2) sono immediati: la condizione $0 < p < 1$ è falsa, e il ramo \leanid{else} restituisce $0$. Per (3), se $0 < p < 1$ allora $\log p \le 0$ e $\log(1-p) \le 0$; dunque $-p \log p \ge 0$ e $-(1-p)\log(1-p) \ge 0$, e la somma è non negativa. Se $p \notin (0,1)$ il valore è $0$.
+\end{proof}
+
+\begin{leanbox}[\leanid{binaryShannonEntropy_zero}, \leanid{binaryShannonEntropy_one}, \leanid{binaryShannonEntropy_nonneg}]
+\label{lean:binaryentropy-props}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \leanid{DeltaLogic.SpectralALM}:
+\begin{lstlisting}
+lemma binaryShannonEntropy_zero {p : ℝ} (hp0 : p ≤ 0) :
+    binaryShannonEntropy p = 0 := by
+  unfold binaryShannonEntropy
+  have hNot : ¬ (0 < p ∧ p < 1) := by
+    rintro ⟨hPos, _⟩
+    linarith
+  simp [hNot]
+
+lemma binaryShannonEntropy_one {p : ℝ} (hp1 : 1 ≤ p) :
+    binaryShannonEntropy p = 0 := by
+  unfold binaryShannonEntropy
+  have hNot : ¬ (0 < p ∧ p < 1) := by
+    rintro ⟨_, hLt⟩
+    linarith
+  simp [hNot]
+
+lemma binaryShannonEntropy_nonneg (p : ℝ) :
+    0 ≤ binaryShannonEntropy p := by
+  unfold binaryShannonEntropy
+  split_ifs with h
+  · rcases h with ⟨hPos, hLt⟩
+    have hLogP : Real.log p ≤ 0 := Real.log_nonpos (le_of_lt hPos) (le_of_lt hLt)
+    have hOneMinusPos : 0 < 1 - p := by linarith
+    have hOneMinusLt : 1 - p < 1 := by linarith
+    have hLogOneMinus : Real.log (1 - p) ≤ 0 :=
+      Real.log_nonpos (le_of_lt hOneMinusPos) (le_of_lt hOneMinusLt)
+    have hTerm1 : 0 ≤ -p * Real.log p := by
+      have : 0 ≤ p * (-Real.log p) := mul_nonneg (le_of_lt hPos) (neg_nonneg.mpr hLogP)
+      linarith
+    have hTerm2 : 0 ≤ -(1 - p) * Real.log (1 - p) := by
+      have : 0 ≤ (1 - p) * (-Real.log (1 - p)) :=
+        mul_nonneg (le_of_lt hOneMinusPos) (neg_nonneg.mpr hLogOneMinus)
+      linarith
+    linarith
+  · exact le_rfl
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent\textbf{Osservazione (Logaritmo naturale e bit).}\label{oss:cap2-log}
+Il lettore abituato alla definizione con $\log_2$ non si sorprenda: la funzione di Lean usa il logaritmo naturale. Il massimo è $\log 2$ e non $1$; la conversione è la moltiplicazione per $1/\log 2$. Tutte le disuguaglianze del capitolo sono scritte nella convenzione del logaritmo naturale: per esempio $0 \le H_2(\ell) \le \log 2$ diventa $0 \le \mathrm{binaryShannonEntropy}\ \ell \le \log 2$.
+
+\subsection{Il profilo entropico dinamico}
+
+Un processo dinamico non è descritto da una sola probabilità $p$: ha una frequenza limite $\ell$ e un'entropia dinamica $h_{\mathrm{Dyn}}$ che misura la complessità del processo. Il modulo introduce una struttura che registra i vincoli tra i due.
+
+\begin{definizione}[Profilo entropico dinamico]
+\label{def:cap2-dynprofile}
+Un \leanid{DynamicEntropyProfile} è una struttura con i campi:
+\[
+  \begin{aligned}
+    &\mathrm{freq} : \mathbb{R}, \qquad
+      \mathrm{freq\_nonneg} : 0 \le \mathrm{freq}, \qquad
+      \mathrm{freq\_le\_one} : \mathrm{freq} \le 1,\\
+    &\mathrm{hDyn} : \mathbb{R}, \qquad
+      \mathrm{hDyn\_nonneg} : 0 \le \mathrm{hDyn},\\
+    &\mathrm{hDyn\_le\_H2} : \mathrm{hDyn} \le \mathrm{binaryShannonEntropy}\ \mathrm{freq},\\
+    &\mathrm{H2\_le\_logTwo} : \mathrm{binaryShannonEntropy}\ \mathrm{freq} \le \log 2.
+  \end{aligned}
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{DynamicEntropyProfile}]
+\label{lean:dynprofile}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \leanid{DeltaLogic.SpectralALM}:
+\begin{lstlisting}
+structure DynamicEntropyProfile where
+  freq : ℝ
+  freq_nonneg : 0 ≤ freq
+  freq_le_one : freq ≤ 1
+  hDyn : ℝ
+  hDyn_nonneg : 0 ≤ hDyn
+  hDyn_le_H2 : hDyn ≤ binaryShannonEntropy freq
+  H2_le_logTwo : binaryShannonEntropy freq ≤ Real.log 2
+\end{lstlisting}
+La struttura non definisce l'entropia metrica di Kolmogorov--Sinai di un sistema dinamico: ne registra i vincoli caratteristici. Il campo \leanid{hDyn} è l'entropia dinamica del processo; i campi \leanid{hDyn_le_H2} e \leanid{H2_le_logTwo} dicono che essa è dominata dall'entropia binaria della frequenza, a sua volta limitata da $\log 2$.
+\end{leanboxlong}
+
+\begin{lemma}[Limite superiore dell'entropia dinamica]
+\label{lem:cap2-hdyn-log2}
+Per ogni profilo $P : \leanid{DynamicEntropyProfile}$,
+\[
+  P.\mathrm{hDyn} \le \log 2.
+\]
+In Lean: \leanid{hDyn_le_logTwo}.
+\end{lemma}
+
+\begin{proof}
+Si compongono \leanid{hDyn_le_H2} e \leanid{H2_le_logTwo} per transitività.
+\end{proof}
+
+\begin{leanbox}[\leanid{hDyn_le_logTwo}]
+\label{lean:hdyn-log2}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \leanid{DeltaLogic.SpectralALM}:
+\begin{lstlisting}
+lemma hDyn_le_logTwo (P : DynamicEntropyProfile) :
+    P.hDyn ≤ Real.log 2 :=
+  le_trans P.hDyn_le_H2 P.H2_le_logTwo
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Entropia nulla nel regime polarizzato]
+\label{thm:cap2-hdyn-zero}
+Sia $P : \leanid{DynamicEntropyProfile}$. Se $P.\mathrm{freq} = 0$ oppure $P.\mathrm{freq} = 1$, allora
+\[
+  P.\mathrm{hDyn} = 0.
+\]
+In Lean: \leanid{hDyn_eq_zero_of_freq_in_zero_one}.
+\end{teorema}
+
+\begin{proof}
+Se $\mathrm{freq} = 0$ oppure $1$, la Proposizione~\ref{prop:cap2-binaryentropy} dà $\mathrm{binaryShannonEntropy}\ P.\mathrm{freq} = 0$. Per il campo \leanid{hDyn_le_H2}, $P.\mathrm{hDyn} \le 0$; per \leanid{hDyn_nonneg}, $0 \le P.\mathrm{hDyn}$. Dunque $P.\mathrm{hDyn} = 0$.
+\end{proof}
+
+\begin{leanbox}[\leanid{hDyn_eq_zero_of_freq_in_zero_one}]
+\label{lean:hdyn-zero}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \leanid{DeltaLogic.SpectralALM}:
+\begin{lstlisting}
+theorem hDyn_eq_zero_of_freq_in_zero_one (P : DynamicEntropyProfile)
+    (h01 : P.freq = 0 ∨ P.freq = 1) :
+    P.hDyn = 0 := by
+  have hH2Zero : binaryShannonEntropy P.freq = 0 := by
+    rcases h01 with h0 | h1
+    · rw [h0]
+      exact binaryShannonEntropy_zero le_rfl
+    · rw [h1]
+      exact binaryShannonEntropy_one le_rfl
+  have hLe : P.hDyn ≤ 0 := by
+    linarith [P.hDyn_le_H2, hH2Zero]
+  exact le_antisymm hLe P.hDyn_nonneg
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Entropia positiva implica frequenza intermedia]
+\label{thm:cap2-freq-intermedia}
+Sia $P : \leanid{DynamicEntropyProfile}$. Se $0 < P.\mathrm{hDyn}$, allora
+\[
+  P.\mathrm{freq} \ne 0 \;\wedge\; P.\mathrm{freq} \ne 1.
+\]
+In Lean: \leanid{freq_not_in_zero_one_of_pos_hDyn}.
+\end{teorema}
+
+\begin{proof}
+Per contrapposizione del Teorema~\ref{thm:cap2-hdyn-zero}: se $\mathrm{freq} = 0$ o $1$, l'entropia sarebbe nulla, contro l'ipotesi.
+\end{proof}
+
+\begin{leanbox}[\leanid{freq_not_in_zero_one_of_pos_hDyn}]
+\label{lean:freq-intermedia}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \leanid{DeltaLogic.SpectralALM}:
+\begin{lstlisting}
+theorem freq_not_in_zero_one_of_pos_hDyn (P : DynamicEntropyProfile)
+    (hPos : 0 < P.hDyn) :
+    P.freq ≠ 0 ∧ P.freq ≠ 1 := by
+  constructor
+  · intro h0
+    have hZero : P.hDyn = 0 := hDyn_eq_zero_of_freq_in_zero_one P (Or.inl h0)
+    linarith
+  · intro h1
+    have hZero : P.hDyn = 0 := hDyn_eq_zero_of_freq_in_zero_one P (Or.inr h1)
+    linarith
+\end{lstlisting}
+\end{leanbox}
+
+\begin{intuizione}[Il ponte tra spettro ed entropia]
+I due teoremi precedenti sono la versione entropica del Teorema di Equivalenza Spettro--Atomo del Capitolo~1. Là la parte continua si annullava esattamente per $\ell \in \{0,1\}$; qui l'entropia dinamica si annulla esattamente per $\ell \in \{0,1\}$ (almeno nella direzione $\ell \in \{0,1\} \Rightarrow h_{\mathrm{Dyn}} = 0$ e nella sua contrappositiva). Il linguaggio spettrale e quello entropico dicono la stessa cosa con due misure diverse: la massa della parte continua e l'informazione media per simbolo. Il Capitolo~2 costruisce il dizionario tra i due.
+\end{intuizione}
+
+\subsection{Che cosa è l'entropia metrica di Kolmogorov--Sinai}
+
+Nella teoria ergodica classica \cite{KatokHasselblatt1995,Walters1982} l'entropia metrica di un sistema dinamico $(S, \mathcal{B}, \mu, \sigma)$ si definisce attraverso le partizioni finite: per una partizione $\mathcal{P}$ si considera l'entropia $H_\mu(\mathcal{P})$ e la sua crescita lungo le iterazioni $\mathcal{P} \vee \sigma^{-1}\mathcal{P} \vee \cdots \vee \sigma^{-(n-1)}\mathcal{P}$; l'entropia di Kolmogorov--Sinai è il limite
+\[
+  h_\mu(\sigma) = \sup_{\mathcal{P}} \lim_{n \to \infty} \frac{1}{n} H_\mu\!\left(\bigvee_{k=0}^{n-1} \sigma^{-k}\mathcal{P}\right).
+\]
+Per una sorgente di Bernoulli di parametro $\ell$ l'entropia metrica vale $H_2(\ell)$; per un processo con memoria, come una catena di Markov, vale il tasso di entropia che il \S\ref{sec:cap2-markov} calcolerà.
+
+Il modulo \leanfile{DLSpectralALM.lean} non definisce l'entropia di Kolmogorov--Sinai come limite di partizioni: registra il profilo entropico dinamico attraverso i suoi vincoli (\leanid{DynamicEntropyProfile}) e, per il caso markoviano, definisce il tasso di entropia con una formula esplicita (\leanid{markovEntropyRate}, \S\ref{sec:cap2-markov}). È una scelta coerente con lo stile del Volume: la struttura formale dice che cosa si assume di un oggetto, e i teoremi dimostrano le conseguenze di quei vincoli.
+% ------------------------------------------------------------
+\section{Il Teorema di Non-Ricostruibilità Esatta}
+\label{sec:cap2-nonreconstruct}
+
+\begin{intuizione}[Denso non significa identico]
+Il Capitolo~1 ha dimostrato che l'algebra delle osservabili finitarie è densa in $L^1$: ogni funzione integrabile è approssimabile a meno di $\varepsilon$ da un elemento dell'algebra. Verrebbe da concludere che ``tutto è ricostruibile''. Il Teorema di Non-Ricostruibilità Esatta dice il contrario: nessuna singola osservabile polarizzata può ricostruire un'osservabile di media $1/2$; la distanza tra le medie è $1/2$, e nessuna approssimazione la cancella. Le due affermazioni non si contraddicono: la densità è un'affermazione \emph{approssimata} ($\forall \varepsilon > 0$ esiste un'approssimazione), la non-ricostruibilità è un'affermazione \emph{esatta} (esiste una soglia positiva che nessuna approssimazione supera).
+\end{intuizione}
+
+\subsection{La densità dei cilindri, riassunta}
+
+Richiamiamo dal Capitolo~1 i due risultati che fanno da sfondo. Per prima cosa, l'indicatrice di un cilindro si fattorizza in un prodotto di osservabili elementari shiftate (\leanid{cylinderIndicator_factorization}) e appartiene all'algebra asintotica generata da \leanid{baseSymbolObs} (\leanid{cylinderIndicator_mem_asymptoticAlgebra}). In secondo luogo, se $\mathrm{approx} : \leanid{CylinderSimpleApprox}\ \mu\ \mathcal{A}$ è una struttura di approssimazione semplice, allora per ogni $f \in L^1(\mathrm{TrajSpace}, \mu)$ e ogni $\varepsilon > 0$ esiste $a \in \mathcal{A}$ con
+\[
+  \mathrm{dist}(f, \mathrm{approx.toLp1}\ a) < \varepsilon .
+\]
+È il Teorema~1.2 del Capitolo~1 (\leanid{algebra_dense_in_L1}). La conclusione è che l'algebra finitaria \emph{approssima} ogni osservabile integrabile. Non dice che una singola formula polarizzata coincida con una data osservabile: la densità è una proprietà dell'algebra nel suo complesso, non delle sue singole componenti.
+
+\subsection{La non-ricostruibilità per media}
+
+\begin{teorema}[Non-ricostruibilità per media]
+\label{thm:cap2-nonreconstruct}
+Siano $f, g : \leanid{MeanObservable}\ \mathrm{State}$. Se $f$ è polarizzata (\leanid{PolarizedMean}\ f) e $g.\mathrm{meanVal} = 1/2$, allora
+\[
+  g.\mathrm{meanVal} \ne f.\mathrm{meanVal}
+  \qquad\wedge\qquad
+  \bigl|g.\mathrm{meanVal} - f.\mathrm{meanVal}\bigr| = \frac{1}{2}.
+\]
+In Lean: \leanid{non_reconstructible_half_mean_from_polarized}.
+\end{teorema}
+
+\begin{proof}
+Due casi. Se $f.\mathrm{meanVal} = 0$, allora $g.\mathrm{meanVal} - f.\mathrm{meanVal} = 1/2$; se $f.\mathrm{meanVal} = 1$, allora $g.\mathrm{meanVal} - f.\mathrm{meanVal} = -1/2$. In entrambi i casi il valore assoluto è $1/2$ e i due valori medi sono diversi.
+\end{proof}
+
+\begin{leanbox}[\leanid{non_reconstructible_half_mean_from_polarized}]
+\label{lean:nonreconstruct-cap2}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \leanid{DeltaLogic.SpectralALM}:
+\begin{lstlisting}
+public theorem non_reconstructible_half_mean_from_polarized
+    {State : Type u} (f g : MeanObservable State)
+    (hf : PolarizedMean f) (hg : g.meanVal = 1 / 2) :
+    g.meanVal ≠ f.meanVal ∧ |g.meanVal - f.meanVal| = 1 / 2 := by
+  rcases hf with h0 | h1
+  · constructor
+    · rw [hg, h0]
+      norm_num
+    · rw [hg, h0]
+      norm_num
+  · constructor
+    · rw [hg, h1]
+      norm_num
+    · rw [hg, h1]
+      have hSub : (1 / 2 : ℝ) - 1 = - (1 / 2) := by ring
+      rw [hSub, abs_neg]
+      norm_num
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+Il teorema misura la distanza tra il regime polarizzato e il regime oscillante nella metrica delle medie. La distanza è $1/2$: non è infinitesima, non dipende da $\varepsilon$, e non può essere colmata da un'approssimazione. Traduciamola in una disuguaglianza $L^1$, che rende esplicito il senso di ``esatta''.
+
+\begin{proposizione}[Distanza $L^1$ tra polarizzato e oscillante]
+\label{prop:cap2-l1}
+Sia $\mu$ una misura di probabilità su uno spazio $S$, e siano $f, g : S \to \mathbb{R}$ integrabili con $\int_S f\, d\mu \in \{0,1\}$ e $\int_S g\, d\mu = 1/2$. Allora
+\[
+  \int_S |g - f|\, d\mu \ge \frac{1}{2}.
+\]
+In particolare, nessuna successione di osservabili polarizzate può convergere a $g$ in $L^1(S,\mu)$.
+\end{proposizione}
+
+\begin{proof}
+Per la disuguaglianza di Jensen (o per la monotonia dell'integrale del valore assoluto),
+\[
+  \left| \int_S g\, d\mu - \int_S f\, d\mu \right|
+  \le \int_S |g - f|\, d\mu .
+\]
+Per il Teorema~\ref{thm:cap2-nonreconstruct} applicato alle medie, il membro di sinistra vale $1/2$. Dunque $\int |g-f| \ge 1/2$. Se una successione $f_n$ di osservabili polarizzate convergesse a $g$ in $L^1$, la distanza $L^1$ tenderebbe a $0$, contro il limite inferiore $1/2$.
+\end{proof}
+
+\medskip
+\noindent\textbf{Osservazione (Il passo $L^1$ e la sua formalizzazione).}\label{oss:cap2-l1-lean}
+La Proposizione~\ref{prop:cap2-l1} è matematica classica: il modulo \leanfile{DLSpectralALM.lean} formalizza il Teorema~\ref{thm:cap2-nonreconstruct}, cioè la separazione delle medie, non il passaggio all'integrale del valore assoluto. Il campo \leanid{meanVal} di \leanid{MeanObservable} è un dato, non un integrale definito nella struttura. Il lettore può comunque leggere la Proposizione~\ref{prop:cap2-l1} come il completamento naturale del teorema: la distanza tra i due regimi è un limite inferiore positivo per la distanza $L^1$.
+
+\subsection{L'ostruzione per invarianza entropica}
+
+La non-ricostruibilità non riguarda solo la media: riguarda anche l'informazione. Se due processi hanno entropie diverse, non possono essere collegati da un isomorfismo che preserva l'entropia.
+
+\begin{teorema}[Ostruzione per invarianza entropica]
+\label{thm:cap2-entropy-invariance}
+Per ogni $h_1, h_2 : \mathbb{R}$, se $h_1 = h_2$ e $h_1 \ne h_2$, allora $\mathrm{False}$.
+In Lean: \leanid{entropy_invariance_obstruction}.
+\end{teorema}
+
+\begin{proof}
+È la contraddizione immediata: l'ipotesi $h_1 = h_2$ e l'ipotesi $h_1 \ne h_2$ non possono valere insieme.
+\end{proof}
+
+\begin{leanbox}[\leanid{entropy_invariance_obstruction}]
+\label{lean:entropy-invariance}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \leanid{DeltaLogic.SpectralALM}:
+\begin{lstlisting}
+theorem entropy_invariance_obstruction {h₁ h₂ : ℝ}
+    (hPres : h₁ = h₂) (hDiff : h₁ ≠ h₂) : False :=
+  hDiff hPres
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent\textbf{Osservazione (Che cosa formalizza, e che cosa no).}\label{oss:cap2-entropy-invariance}
+Il teorema \leanidb{entropy_invariance_obstruction} è lo \emph{scheletro logico} del principio di invarianza: se un isomorfismo preserva l'entropia, allora due processi isomorfi devono avere la stessa entropia; dunque processi con entropie diverse non sono isomorfi. Il modulo non definisce la nozione di isomorfismo di sistemi dinamici né la preservazione dell'entropia: formalizza soltanto l'implicazione contraddittoria che costituisce il cuore del ragionamento. È un caso esemplare della strategia del progetto: isolare il principio logico e dichiarare esplicitamente che l'interpretazione geometrica resta a livello del testo.
+
+\subsection{La sintesi spettrale ed entropica}
+
+I tre fili del capitolo --- decomposizione spettrale, non-ricostruibilità per media, ostruzione entropica --- si intrecciano in un unico enunciato.
+
+\begin{teorema}[Sintesi spettrale ed entropica]
+\label{thm:cap2-sintesi}
+Siano $\alpha, \mathrm{State}$ tipi, $\nu_{\mathrm{leb}}, \sigma$ misure su $\alpha$, $\mathrm{spec} : \leanid{SpectralDecomposition}\ \nu_{\mathrm{leb}}\ \sigma$, $f, g : \leanid{MeanObservable}\ \mathrm{State}$ con $f$ polarizzata e $g.\mathrm{meanVal} = 1/2$, e $P : \leanid{DynamicEntropyProfile}$ con $0 < P.\mathrm{hDyn}$. Allora
+\[
+  \begin{aligned}
+    &\bigl(\sigma = \mathrm{spec.discretePart} + \mathrm{spec.acPart} + \mathrm{spec.scPart}\bigr)\\
+    &\quad\wedge\; \bigl(g.\mathrm{meanVal} \ne f.\mathrm{meanVal} \wedge |g.\mathrm{meanVal} - f.\mathrm{meanVal}| = 1/2\bigr)\\
+    &\quad\wedge\; \bigl(P.\mathrm{freq} \ne 0 \wedge P.\mathrm{freq} \ne 1\bigr).
+  \end{aligned}
+\]
+In Lean: \leanid{spectral_entropic_nonreconstructibility_conj}.
+\end{teorema}
+
+\begin{proof}
+Il primo congiunto è il campo \leanid{decomp_eq} di \leanid{spec}; il secondo è il Teorema~\ref{thm:cap2-nonreconstruct}; il terzo è il Teorema~\ref{thm:cap2-freq-intermedia}.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{spectral_entropic_nonreconstructibility_conj}]
+\label{lean:sintesi}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \leanid{DeltaLogic.SpectralALM}:
+\begin{lstlisting}
+theorem spectral_entropic_nonreconstructibility_conj
+    {α State : Type u} [MeasurableSpace α]
+    (ν_leb σ : Measure α) (spec : SpectralDecomposition ν_leb σ)
+    (f g : MeanObservable State) (hf : PolarizedMean f) (hg : g.meanVal = 1 / 2)
+    (P : DynamicEntropyProfile) (hPos : 0 < P.hDyn) :
+    (σ = spec.discretePart + spec.acPart + spec.scPart) ∧
+      (g.meanVal ≠ f.meanVal ∧ |g.meanVal - f.meanVal| = 1 / 2) ∧
+      (P.freq ≠ 0 ∧ P.freq ≠ 1) := by
+  exact ⟨spec.decomp_eq,
+    non_reconstructible_half_mean_from_polarized f g hf hg,
+    freq_not_in_zero_one_of_pos_hDyn P hPos⟩
+\end{lstlisting}
+\end{leanboxlong}
+
+\begin{intuizione}[Perché ``esatta'']
+La parola ``esatta'' nel titolo della sezione merita una spiegazione. L'approssimazione in $L^1$ è \emph{arbitrariamente buona}: per ogni $\varepsilon > 0$ c'è un elemento dell'algebra a distanza minore di $\varepsilon$. La non-ricostruibilità esatta dice che c'è una soglia $\delta = 1/2 > 0$ che nessun elemento polarizzato può superare: la distanza $L^1$ tra un'osservabile di media $1/2$ e una qualsiasi osservabile polarizzata è almeno $1/2$. Non è un fallimento dell'approssimazione: è un ostacolo strutturale. L'algebra finitaria è densa in $L^1$, ma la classe delle osservabili polarizzate non è densa nella classe delle osservabili di media $1/2$: tra le due classi c'è un muro di altezza $1/2$.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Catene di Markov a due stati}
+\label{sec:cap2-markov}
+
+\begin{intuizione}[La memoria del segnale]
+Un processo di Bernoulli non ha memoria: il bit di domani è indipendente dal bit di oggi. Molti fenomeni del multiverso hanno invece memoria: dopo un'estensione di Cohen la probabilità di un'estensione di Lévy cambia; dopo un collasso la probabilità di un nuovo collasso cambia. Il modello più semplice di memoria è una catena di Markov a due stati, con una matrice di transizione $2 \times 2$. Il suo studio rivela tre oggetti: la distribuzione stazionaria $\pi$, il parametro di correlazione $r = 1-2p$ (autovalore non banale della matrice), e il tasso di entropia. Sono i mattoni con cui il \S\ref{sec:cap2-poisson} costruirà il nucleo di Poisson e la separazione tra regime polarizzato e regime massimamente entropico.
+\end{intuizione}
+
+\subsection{La struttura di base}
+
+\begin{definizione}[Catena di Markov a due stati]
+\label{def:cap2-markov}
+Una \leanid{TwoStateMarkovProcess} è una struttura con due parametri $p, q \in \mathbb{R}$ che soddisfano
+\[
+  0 < p < 1, \qquad 0 < q < 1.
+\]
+La matrice di transizione è
+\[
+  P = \begin{pmatrix} 1-p & p \\ q & 1-q \end{pmatrix},
+\]
+dove $p$ è la probabilità di passare dallo stato $0$ allo stato $1$ e $q$ la probabilità di passare dallo stato $1$ allo stato $0$.
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{TwoStateMarkovProcess}]
+\label{lean:markov}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral}:
+\begin{lstlisting}
+structure TwoStateMarkovProcess where
+  p : ℝ
+  q : ℝ
+  hp_pos : 0 < p
+  hp_lt_one : p < 1
+  hq_pos : 0 < q
+  hq_lt_one : q < 1
+\end{lstlisting}
+I campi \leanid{hp_pos}, \leanid{hp_lt_one}, \leanid{hq_pos}, \leanid{hq_lt_one} sono le ipotesi di non degenerazione: escludono i casi $p=0,1$ e $q=0,1$ in cui la catena è riducibile o periodica.
+\end{leanboxlong}
+
+\begin{definizione}[Matrice di transizione e vettore stazionario]
+\label{def:cap2-transmat}
+Per $M : \leanid{TwoStateMarkovProcess}$ si definiscono
+\[
+  \mathrm{transMat}\ M := \begin{pmatrix} 1-M.p & M.p \\ M.q & 1-M.q \end{pmatrix},
+  \qquad
+  \mathrm{statVec}\ M := \bigl(\mathrm{pi0}\ M,\ \mathrm{pi1}\ M\bigr),
+\]
+con
+\[
+  \mathrm{pi0}\ M := \frac{M.q}{M.p + M.q}, \qquad
+  \mathrm{pi1}\ M := \frac{M.p}{M.p + M.q}.
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{pi0}, \leanid{pi1}, \leanid{transMat}, \leanid{statVec}]
+\label{lean:pi}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral.\allowbreak TwoStateMarkovProcess}:
+\begin{lstlisting}
+noncomputable def pi0 (M : TwoStateMarkovProcess) : ℝ := M.q / (M.p + M.q)
+noncomputable def pi1 (M : TwoStateMarkovProcess) : ℝ := M.p / (M.p + M.q)
+
+noncomputable def transMat (M : TwoStateMarkovProcess) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![1 - M.p, M.p; M.q, 1 - M.q]
+
+noncomputable def statVec (M : TwoStateMarkovProcess) : Fin 2 → ℝ :=
+  ![M.pi0, M.pi1]
+\end{lstlisting}
+\end{leanboxlong}
+
+\subsection{La distribuzione stazionaria}
+
+La distribuzione stazionaria di una catena a due stati è l'autovettore sinistro di $P$ con autovalore $1$. Le formule $\pi_0 = q/(p+q)$ e $\pi_1 = p/(p+q)$ si verificano direttamente.
+
+\begin{proposizione}[Normalizzazione e invarianza stazionaria]
+\label{prop:cap2-stazionaria}
+Per ogni $M : \leanid{TwoStateMarkovProcess}$:
+\[
+  \mathrm{pi0}\ M + \mathrm{pi1}\ M = 1, \qquad
+  \mathrm{statVec}\ M \cdot \mathrm{transMat}\ M = \mathrm{statVec}\ M .
+\]
+In Lean: \leanid{pi0_add_pi1}, \leanid{statVec_mulVec_zero}, \leanid{statVec_mulVec_one}, \leanid{statVec_mulVec}.
+\end{proposizione}
+
+\begin{proof}
+La normalizzazione è immediata: $q/(p+q) + p/(p+q) = (p+q)/(p+q) = 1$. Per l'invarianza, la prima componente di $\pi P$ è
+\[
+  \pi_0(1-p) + \pi_1 q = \frac{q(1-p)}{p+q} + \frac{pq}{p+q} = \frac{q}{p+q} = \pi_0,
+\]
+e la seconda è $\pi_0 p + \pi_1(1-q) = p/(p+q) = \pi_1$. In Lean la dimostrazione usa \leanid{field_simp} con l'ipotesi $p+q \ne 0$ (che segue da $0<p$, $0<q$) e \leanid{ring}.
+\end{proof}
+
+\begin{leanbox}[\leanid{pi0_add_pi1} e \leanid{statVec_mulVec}]
+\label{lean:stazionaria}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral.\allowbreak TwoStateMarkovProcess}:
+\begin{lstlisting}
+theorem pi0_add_pi1 (M : TwoStateMarkovProcess) : M.pi0 + M.pi1 = 1 := by
+  unfold pi0 pi1
+  have hne : M.p + M.q ≠ 0 := M.denom_pq_ne_zero
+  field_simp [hne]
+  ring
+
+theorem statVec_mulVec (M : TwoStateMarkovProcess) :
+    Matrix.vecMul M.statVec M.transMat = M.statVec := by
+  ext i
+  fin_cases i
+  · exact M.statVec_mulVec_zero
+  · exact M.statVec_mulVec_one
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{Autovalori, correlazione e tempo di rilassamento}
+
+Il parametro che governa la velocità di mescolamento della catena è l'autovalore non banale della matrice di transizione. Nel caso simmetrico $q = p$, la matrice
+\[
+  P = \begin{pmatrix} 1-p & p \\ p & 1-p \end{pmatrix}
+\]
+ha autovalori $1$ e $1-2p$. Il modulo chiama quest'ultimo \leanid{corrParam}\ p = 1-2p.
+
+\begin{definizione}[Parametro di correlazione]
+\label{def:cap2-corrparam}
+Si pone $\mathrm{corrParam}\ p := 1 - 2p$.
+\end{definizione}
+
+\begin{leanbox}[\leanid{corrParam}]
+\label{lean:corrparam}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral}:
+\begin{lstlisting}
+def corrParam (p : ℝ) : ℝ := 1 - 2 * p
+\end{lstlisting}
+\end{leanbox}
+
+\begin{lemma}[Contrazione del parametro di correlazione]
+\label{lem:cap2-contrazione}
+Per $0 < p < 1$ si ha $|\mathrm{corrParam}\ p| < 1$ e $0 < (1-|\mathrm{corrParam}\ p|)^2$.
+In Lean: \leanid{abs_corrParam_lt_one}, \leanid{sq_one_sub_abs_corrParam_pos}.
+\end{lemma}
+
+\begin{proof}
+$|\mathrm{corrParam}\ p| = |1-2p| < 1$ equivale a $-1 < 1-2p < 1$, cioè $0 < p < 1$. Ne segue $1 - |\mathrm{corrParam}\ p| > 0$, e il quadrato è positivo.
+\end{proof}
+
+\medskip
+\noindent
+Il parametro $r = \mathrm{corrParam}\ p$ è l'autovalore non banale di $P$ nel caso simmetrico. Il \emph{gap spettrale} è $1 - |r|$; il \emph{tempo di rilassamento} è $1/(1-|r|)$. Quando $p = 1/2$ si ha $r = 0$: la catena mescola in un passo. Quando $p \to 0$ o $p \to 1$ si ha $|r| \to 1$: il rilassamento diventa lento. Il modulo formalizza questa contrazione e la usa per dimostrare il decadimento esponenziale dell'autocorrelazione di parità.
+
+\begin{definizione}[Autocorrelazione di parità]
+\label{def:cap2-parityautocorr}
+Per $p \in \mathbb{R}$ e $n : \mathbb{N}$ si pone
+\[
+  \mathrm{parityAutocorr}\ p\ n := \frac{1}{4} + \frac{1}{4}\,(\mathrm{corrParam}\ p)^n .
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{parityAutocorr}]
+\label{lean:parityautocorr}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral}:
+\begin{lstlisting}
+noncomputable def parityAutocorr (p : ℝ) (n : ℕ) : ℝ :=
+  1 / 4 + (1 / 4) * (corrParam p) ^ n
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Decadimento esponenziale dell'autocorrelazione]
+\label{thm:cap2-decadimento}
+Per ogni $p$ e ogni $n : \mathbb{N}$,
+\[
+  \bigl|\mathrm{parityAutocorr}\ p\ n - (1/2)^2\bigr|
+  = \frac{1}{4}\,|\mathrm{corrParam}\ p|^n .
+\]
+In particolare, per $0 < p < 1$,
+\[
+  \lim_{n \to \infty} \mathrm{parityAutocorr}\ p\ n = \frac{1}{4}.
+\]
+In Lean: \leanid{parityAutocorr_decay_formula} e \leanid{parityAutocorr_tendsto_sq_half}.
+\end{teorema}
+
+\begin{proof}
+La formula di decadimento è un calcolo: $(1/2)^2 = 1/4$, dunque
+\[
+  \mathrm{parityAutocorr}\ p\ n - \frac{1}{4}
+  = \frac{1}{4}(\mathrm{corrParam}\ p)^n,
+\]
+e il valore assoluto porta a $\frac{1}{4}|\mathrm{corrParam}\ p|^n$. Per il limite, se $|r| < 1$ allora $r^n \to 0$; dunque l'autocorrelazione tende a $1/4$.
+\end{proof}
+
+\begin{leanbox}[\leanid{parityAutocorr_decay_formula} e \leanid{parityAutocorr_tendsto_sq_half}]
+\label{lean:decadimento}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral}:
+\begin{lstlisting}
+theorem parityAutocorr_decay_formula {p : ℝ} (n : ℕ) :
+    |parityAutocorr p n - (1 / 2 : ℝ) ^ 2| = (1 / 4 : ℝ) * |corrParam p| ^ n := by
+  unfold parityAutocorr
+  have hdiff : (1 / 4 : ℝ) + (1 / 4 : ℝ) * (corrParam p) ^ n - (1 / 2 : ℝ) ^ 2 =
+      (1 / 4 : ℝ) * (corrParam p) ^ n := by ring
+  rw [hdiff, abs_mul, abs_pow]
+  norm_num
+
+theorem parityAutocorr_tendsto_sq_half {p : ℝ} (hp_pos : 0 < p) (hp_lt_one : p < 1) :
+    Filter.Tendsto (fun n : ℕ => parityAutocorr p n) Filter.atTop
+      (nhds ((1 / 2 : ℝ) ^ 2)) := by
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  have hr_nonneg : 0 ≤ |corrParam p| := abs_nonneg (corrParam p)
+  have hr_lt_one : |corrParam p| < 1 := abs_corrParam_lt_one hp_pos hp_lt_one
+  have hPowZero : Filter.Tendsto (fun n : ℕ => |corrParam p| ^ n) Filter.atTop (nhds (0 : ℝ)) :=
+    tendsto_pow_atTop_nhds_zero_of_lt_one hr_nonneg hr_lt_one
+  rw [Metric.tendsto_atTop] at hPowZero
+  have h4ε : 0 < 4 * ε := by linarith
+  obtain ⟨N, hN⟩ := hPowZero (4 * ε) h4ε
+  refine ⟨N, fun n hn => ?_⟩
+  rw [dist_eq_norm, Real.norm_eq_abs, parityAutocorr_decay_formula]
+  have hBound : |corrParam p| ^ n < 4 * ε := by
+    have h := hN n hn
+    rw [dist_eq_norm, Real.norm_eq_abs, sub_zero] at h
+    rw [abs_of_nonneg (pow_nonneg hr_nonneg n)] at h
+    exact h
+  linarith
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent\textbf{Osservazione (Che cosa è il tempo di rilassamento).}\label{oss:cap2-rilassamento}
+La formula di decadimento dice che la correlazione si spegne come $|r|^n$. Il tempo caratteristico del rilassamento è l'inverso del gap spettrale,
+\[
+  \tau_{\mathrm{rel}} := \frac{1}{1-|r|},
+\]
+perché $|r|^n = e^{-n/\tau_{\mathrm{rel}}}$ (a meno di termini di ordine superiore). Per $p = 1/2$ si ha $r = 0$ e $\tau_{\mathrm{rel}} = 1$: massimo mescolamento. Per $p \to 0$ si ha $r \to 1$ e $\tau_{\mathrm{rel}} \to \infty$: il sistema resta a lungo nello stato iniziale. Il modulo formalizza la contrazione $|r|<1$ e il limite $r^n \to 0$, non la nozione di tempo di rilassamento come quantità a sé.
+
+\subsection{Il tasso di entropia di Markov}
+
+Per una catena di Markov a due stati, il tasso di entropia è la media delle entropie di riga pesata dalla distribuzione stazionaria:
+\[
+  h_{\mathrm{Markov}}(M) = \pi_0\, H_2(p) + \pi_1\, H_2(q).
+\]
+È la quantità che, nel caso simmetrico $q = p$, si riduce a $H_2(p)$.
+
+\begin{definizione}[Tasso di entropia di Markov]
+\label{def:cap2-markoventropy}
+Si definisce
+\[
+  \mathrm{markovEntropyRate}\ M :=
+  \mathrm{pi0}\ M \cdot \mathrm{binaryEntropy}\ M.p + \mathrm{pi1}\ M \cdot \mathrm{binaryEntropy}\ M.q,
+\]
+dove \leanid{binaryEntropy} è l'abbreviazione di \leanid{binaryShannonEntropy}.
+\end{definizione}
+
+\begin{leanbox}[\leanid{markovEntropyRate}]
+\label{lean:markoventropy}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral}:
+\begin{lstlisting}
+noncomputable abbrev binaryEntropy : ℝ → ℝ := binaryShannonEntropy
+
+noncomputable def markovEntropyRate (M : TwoStateMarkovProcess) : ℝ :=
+  M.pi0 * binaryEntropy M.p + M.pi1 * binaryEntropy M.q
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[Simmetria del tasso di entropia]
+\label{prop:cap2-markovsymmetric}
+Se $M.q = M.p$, allora
+\[
+  \mathrm{markovEntropyRate}\ M = \mathrm{binaryEntropy}\ M.p.
+\]
+In Lean: \leanid{markovEntropyRate_symmetric}.
+\end{proposizione}
+
+\begin{proof}
+Con $q = p$ si ha $\pi_0 = \pi_1 = 1/2$; dunque il tasso è $\frac{1}{2}H_2(p) + \frac{1}{2}H_2(p) = H_2(p)$.
+\end{proof}
+
+\begin{leanbox}[\leanid{markovEntropyRate_symmetric}]
+\label{lean:markovsymmetric}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral.\allowbreak TwoStateMarkovProcess}:
+\begin{lstlisting}
+theorem markovEntropyRate_symmetric (M : TwoStateMarkovProcess) (hqp : M.q = M.p) :
+    markovEntropyRate M = binaryEntropy M.p := by
+  unfold markovEntropyRate pi0 pi1
+  rw [hqp]
+  have hp_ne : M.p + M.p ≠ 0 := by linarith [M.hp_pos]
+  have hhalf : M.p / (M.p + M.p) = 1 / 2 := by
+    have hp_nep : M.p ≠ 0 := ne_of_gt M.hp_pos
+    field_simp [hp_nep]
+    norm_num
+  rw [hhalf]
+  ring
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Il profilo simmetrico a $p = q = 1/2$]
+\label{thm:cap2-half}
+Sia $M : \leanid{TwoStateMarkovProcess}$ con $M.p = M.q = 1/2$. Allora per ogni $\theta$
+\[
+\begin{gathered}
+  \mathrm{markovEntropyRate}\ M = \mathrm{binaryEntropy}\ (1/2),\qquad
+  \mathrm{parityAutocorr}\ M.p\ 0 = 1/2,\\
+  \mathrm{paritySpectralDensity}\ M.p\ \theta = 1/4 .
+\end{gathered}
+\]
+In Lean: \leanid{half_symmetric_profile}.
+\end{teorema}
+
+\begin{proof}
+Il primo congiunto è la Proposizione~\ref{prop:cap2-markovsymmetric} con $p=q=1/2$. Il secondo è un calcolo diretto: $\mathrm{parityAutocorr}\ p\ 0 = 1/4 + 1/4 = 1/2$. Il terzo è il calcolo della densità spettrale con $r = 1 - 2p = 0$: $\mathrm{paritySpectralDensity}\ p\ \theta = (1/4)(1-0)/1 = 1/4$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{half_symmetric_profile}]
+\label{lean:half}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral.\allowbreak TwoStateMarkovProcess}:
+\begin{lstlisting}
+theorem half_symmetric_profile (M : TwoStateMarkovProcess)
+    (hp : M.p = 1 / 2) (hq : M.q = 1 / 2) (θ : ℝ) :
+    markovEntropyRate M = binaryEntropy (1 / 2) ∧
+      parityAutocorr M.p 0 = 1 / 2 ∧
+      paritySpectralDensity M.p θ = 1 / 4 := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [markovEntropyRate_symmetric M (hq.trans hp.symm), hp]
+  · rw [parityAutocorr, hp]
+    norm_num
+  · unfold paritySpectralDensity poissonDenom corrParam
+    rw [hp]
+    have hcorr : 1 - 2 * (1 / 2 : ℝ) = 0 := by norm_num
+    rw [hcorr]
+    norm_num
+\end{lstlisting}
+\end{leanboxlong}
+
+\subsection{Il ponte con i cilindri e le funzioni semplici}
+
+Prima di passare al nucleo di Poisson, il modulo raccoglie in un namespace dedicato (\leanid{CylinderAndMarkovBridge}) una serie di risultati di raccordo tra il mondo dei cilindri del Capitolo~1 e quello delle catene di Markov: sono gli ingredienti tecnici del calcolo della densità spettrale.
+
+\begin{definizione}[Cilindro di prefisso]
+\label{def:cap2-prefix}
+Per $k : \mathbb{N}$ e $\mathrm{pref} : \mathrm{Fin}\ k \to \mathbb{N}$ si definisce
+\[
+  \mathrm{prefixCylinder}\ \mathrm{pref} :=
+  \{\, s : \mathrm{TrajSpace} \mid \forall i : \mathrm{Fin}\ k,\ s(i) = \mathrm{pref}(i) \,\}.
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{prefixCylinder} e \leanid{mem_prefixCylinder_sigmaStep_iff}]
+\label{lean:prefix}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak CylinderAndMarkovBridge}:
+\begin{lstlisting}
+def prefixCylinder {k : ℕ} (pref : Fin k → ℕ) : Set TrajSpace :=
+  {s : TrajSpace | ∀ i : Fin k, s i = pref i}
+
+lemma mem_prefixCylinder_sigmaStep_iff {k : ℕ} (pref : Fin k → ℕ) (s : TrajSpace) :
+    sigmaStep s ∈ prefixCylinder pref ↔ ∀ i : Fin k, s (i.val + 1) = pref i := by
+  simp [prefixCylinder, sigmaStep]
+\end{lstlisting}
+\end{leanbox}
+
+\begin{leanbox}[\leanid{twoValuedSimpleFunc}]
+\label{lean:twovalued}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak CylinderAndMarkovBridge}:
+\begin{lstlisting}
+noncomputable def twoValuedSimpleFunc {A : Set TrajSpace} (hA : MeasurableSet A)
+    (c₁ c₂ : ℝ) : SimpleFunc TrajSpace ℝ :=
+  SimpleFunc.piecewise A hA (SimpleFunc.const TrajSpace c₁) (SimpleFunc.const TrajSpace c₂)
+\end{lstlisting}
+\end{leanbox}
+
+\begin{leanbox}[\leanid{geom_sum_complex_one_sub} e \leanid{poissonDenom_zero}]
+\label{lean:geom}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak CylinderAndMarkovBridge}:
+\begin{lstlisting}
+theorem geom_sum_complex_one_sub (z : ℂ) (hz : z ≠ 1) (n : ℕ) :
+    (∑ i ∈ Finset.range n, z ^ i) = (1 - z ^ n) / (1 - z)
+
+theorem poissonDenom_zero (p : ℝ) :
+    TwoStateMarkovProcess.poissonDenom p 0 = (1 - (1 - 2 * p)) ^ 2
+\end{lstlisting}
+\end{leanbox}
+
+\medskip
+\noindent
+Il risultato di sintesi del namespace è un teorema congiunto che riunisce i quattro ingredienti: la caratterizzazione del cilindro spostato, il valore della funzione semplice su un insieme, l'identità della somma geometrica e la simmetria del tasso di entropia di Markov. Ne citiamo l'enunciato come esempio di come il progetto organizzi i ponti tra capitoli.
+
+\begin{leanboxlong}[\leanid{cylinder_geomSum_entropy_conj}]
+\label{lean:bridge}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak CylinderAndMarkovBridge}:
+\begin{lstlisting}
+theorem cylinder_geomSum_entropy_conj
+    {k : ℕ} (pref : Fin k → ℕ) (s : TrajSpace)
+    {A : Set TrajSpace} (hA : MeasurableSet A) (hsA : s ∈ A) (c₁ c₂ : ℝ)
+    (z : ℂ) (hz : z ≠ 1) (n : ℕ)
+    (M : TwoStateMarkovProcess) (hqp : M.q = M.p) :
+    (sigmaStep s ∈ prefixCylinder pref ↔ ∀ i : Fin k, s (i.val + 1) = pref i) ∧
+      (twoValuedSimpleFunc hA c₁ c₂) s = c₁ ∧
+      (∑ i ∈ Finset.range n, z ^ i) = (1 - z ^ n) / (1 - z) ∧
+        TwoStateMarkovProcess.markovEntropyRate M = binaryEntropy M.p :=
+  ⟨mem_prefixCylinder_sigmaStep_iff pref s,
+    twoValuedSimpleFunc_apply_mem hA c₁ c₂ hsA,
+    geom_sum_complex_one_sub z hz n,
+    TwoStateMarkovProcess.markovEntropyRate_symmetric M hqp⟩
+\end{lstlisting}
+\end{leanboxlong}
+% ------------------------------------------------------------
+\section{Il nucleo di Poisson e la separazione dei regimi}
+\label{sec:cap2-poisson}
+
+\begin{intuizione}[La formula che separa i regimi]
+C'è una formula dell'analisi armonica che compare ogni volta che un segnale ha memoria esponenziale: il nucleo di Poisson
+\[
+  P_r(\theta) = \frac{1-r^2}{1-2r\cos\theta + r^2}
+  = 1 + 2\sum_{n=1}^{\infty} r^n \cos(n\theta).
+\]
+Per $|r|<1$ la serie converge, e il nucleo è una densità di probabilità concentrata sull'angolo $\theta$ quando $r \to 1$. Nel nostro caso $r = 1-2p$ è il parametro di correlazione della catena di Markov: la densità spettrale di parità è $(1/4)P_r(2\pi\theta)$. Il nucleo di Poisson separa due regimi: quando $r = 0$ (processo di Bernoulli bilanciato) la densità è costante $1/4$ e l'entropia è massima; quando $r \to \pm 1$ (processo polarizzato) la densità si concentra e l'entropia crolla a $0$.
+\end{intuizione}
+
+\subsection{La densità spettrale di parità}
+
+\begin{definizione}[Denominatore di Poisson e densità spettrale]
+\label{def:cap2-poisson}
+Per $p, \theta \in \mathbb{R}$ si definiscono
+\[
+  \mathrm{poissonDenom}\ p\ \theta := 1 - 2\,(\mathrm{corrParam}\ p)\cos(2\pi\theta) + (\mathrm{corrParam}\ p)^2,
+\]
+\[
+  \mathrm{paritySpectralDensity}\ p\ \theta
+  := \frac{1}{4}\cdot\frac{1-(\mathrm{corrParam}\ p)^2}{\mathrm{poissonDenom}\ p\ \theta}.
+\]
+\end{definizione}
+
+\begin{leanboxlong}[\leanid{poissonDenom} e \leanid{paritySpectralDensity}]
+\label{lean:poisson}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral}:
+\begin{lstlisting}
+noncomputable def poissonDenom (p θ : ℝ) : ℝ :=
+  1 - 2 * (corrParam p) * Real.cos (2 * Real.pi * θ) + (corrParam p) ^ 2
+
+noncomputable def paritySpectralDensity (p θ : ℝ) : ℝ :=
+  (1 / 4) * ((1 - (corrParam p) ^ 2) / poissonDenom p θ)
+\end{lstlisting}
+La densità è il nucleo di Poisson $P_r(2\pi\theta)$ con $r = \mathrm{corrParam}\ p = 1-2p$, moltiplicato per $1/4$.
+\end{leanboxlong}
+
+\begin{lemma}[Minorazione del denominatore di Poisson]
+\label{lem:cap2-poisson-denom}
+Per ogni $p, \theta \in \mathbb{R}$,
+\[
+  (1 - |\mathrm{corrParam}\ p|)^2 \le \mathrm{poissonDenom}\ p\ \theta .
+\]
+In Lean: \leanid{poissonDenom_ge_sq_one_sub_abs}.
+\end{lemma}
+
+\begin{proof}
+Si pone $r = \mathrm{corrParam}\ p$ e $c = \cos(2\pi\theta)$, con $c \le 1$. Se $r \ge 0$, allora $2rc \le 2r$ e
+\[
+  \mathrm{poissonDenom}\ p\ \theta - (1-r)^2 = 2r(1-c) \ge 0.
+\]
+Se $r < 0$, allora $2rc \ge 2r$ e
+\[
+  \mathrm{poissonDenom}\ p\ \theta - (1+r)^2 = -2r(1+c) \ge 0
+\]
+perché $c \ge -1$. In entrambi i casi si conclude.
+\end{proof}
+
+\begin{leanbox}[\leanid{poissonDenom_ge_sq_one_sub_abs}]
+\label{lean:poisson-denom}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral}:
+\begin{lstlisting}
+theorem poissonDenom_ge_sq_one_sub_abs (p θ : ℝ) :
+    (1 - |corrParam p|) ^ 2 ≤ poissonDenom p θ := by
+  unfold poissonDenom corrParam
+  set r : ℝ := 1 - 2 * p
+  set c : ℝ := Real.cos (2 * Real.pi * θ)
+  have hc_le : c ≤ 1 := Real.cos_le_one (2 * Real.pi * θ)
+  have hr_abs : 0 ≤ |r| := abs_nonneg r
+  rcases le_or_gt 0 r with hr_nonneg | hr_neg
+  · have habs : |r| = r := abs_of_nonneg hr_nonneg
+    rw [habs]
+    have hprod : 2 * r * c ≤ 2 * r * 1 := by
+      exact mul_le_mul_of_nonneg_left hc_le (by linarith)
+    nlinarith [sq_nonneg (1 - r)]
+  · have habs : |r| = -r := abs_of_neg hr_neg
+    rw [habs]
+    have hprod : 2 * r * c ≥ 2 * r * 1 := by
+      have : 2 * (-r) * c ≤ 2 * (-r) * 1 :=
+        mul_le_mul_of_nonneg_left hc_le (by linarith)
+      linarith
+    have hdiff : 1 - 2 * r * c + r ^ 2 - (1 + r) ^ 2 =
+        -2 * r * (c + 1) := by ring
+    have hnonneg : 0 ≤ -2 * r * (c + 1) := by
+      nlinarith [hr_neg, Real.neg_one_le_cos (2 * Real.pi * θ)]
+    nlinarith [hdiff, hnonneg]
+\end{lstlisting}
+\end{leanbox}
+
+\begin{corollario}[Positività del denominatore e della densità]
+\label{cor:cap2-positivita}
+Per $0 < p < 1$ e ogni $\theta$,
+\[
+  0 < \mathrm{poissonDenom}\ p\ \theta, \qquad
+  0 < \mathrm{paritySpectralDensity}\ p\ \theta .
+\]
+In Lean: \leanid{poissonDenom_pos} e \leanid{paritySpectralDensity_pos}.
+\end{corollario}
+
+\begin{proof}
+Per $0<p<1$ si ha $|\mathrm{corrParam}\ p|<1$ (Lemma~\ref{lem:cap2-contrazione}), dunque $(1-|\mathrm{corrParam}\ p|)^2>0$; per il Lemma~\ref{lem:cap2-poisson-denom}, il denominatore è positivo. Il numeratore $1-(\mathrm{corrParam}\ p)^2$ è positivo perché $|\mathrm{corrParam}\ p|<1$. La densità è quindi prodotto di fattori positivi.
+\end{proof}
+
+\begin{leanbox}[\leanid{poissonDenom_pos} e \leanid{paritySpectralDensity_pos}]
+\label{lean:positivita}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral}:
+\begin{lstlisting}
+theorem poissonDenom_pos {p : ℝ} (hp_pos : 0 < p) (hp_lt_one : p < 1) (θ : ℝ) :
+    0 < poissonDenom p θ :=
+  lt_of_lt_of_le (sq_one_sub_abs_corrParam_pos hp_pos hp_lt_one)
+    (poissonDenom_ge_sq_one_sub_abs p θ)
+
+theorem paritySpectralDensity_pos {p : ℝ} (hp_pos : 0 < p) (hp_lt_one : p < 1) (θ : ℝ) :
+    0 < paritySpectralDensity p θ := by
+  unfold paritySpectralDensity
+  have habs_lt : |corrParam p| < 1 := abs_corrParam_lt_one hp_pos hp_lt_one
+  have hsq_lt : (corrParam p) ^ 2 < 1 := by
+    nlinarith [abs_nonneg (corrParam p), sq_abs (corrParam p)]
+  have hnum_pos : 0 < 1 - (corrParam p) ^ 2 := by linarith
+  have hden_pos : 0 < poissonDenom p θ := poissonDenom_pos hp_pos hp_lt_one θ
+  positivity
+\end{lstlisting}
+\end{leanbox}
+
+\subsection{La serie geometrica e l'identità del nucleo di Poisson}
+
+La formula del nucleo di Poisson si dimostra sviluppando la serie geometrica complessa. Il modulo introduce il termine complesso
+\[
+  z(p,\theta) := (\mathrm{corrParam}\ p)\, e^{i\,2\pi\theta},
+\]
+e dimostra che $\sum_{k} z^k = (1-z)^{-1}$ (serie geometrica) e che la parte reale di $(1-z)^{-1}$ ricostruisce il denominatore di Poisson.
+
+\begin{definizione}[Termine complesso di Poisson]
+\label{def:cap2-poissoncomplex}
+Si pone
+\[
+  \mathrm{poissonComplexTerm}\ p\ \theta :=
+  (\mathrm{corrParam}\ p : \mathbb{C})\cdot \exp\bigl(i\cdot (2\pi\theta)\bigr).
+\]
+\end{definizione}
+
+\begin{leanbox}[\leanid{poissonComplexTerm}]
+\label{lean:poissoncomplex}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral}:
+\begin{lstlisting}
+noncomputable def poissonComplexTerm (p θ : ℝ) : ℂ :=
+  ((corrParam p : ℝ) : ℂ) * Complex.exp (Complex.I * ((2 * Real.pi * θ : ℝ) : ℂ))
+\end{lstlisting}
+\end{leanbox}
+
+\begin{proposizione}[Modulo e somma della serie]
+\label{prop:cap2-serie}
+Per $0<p<1$ e ogni $\theta$:
+\[
+\begin{gathered}
+  \|\mathrm{poissonComplexTerm}\ p\ \theta\| < 1,\\
+  \sum_{k=0}^{\infty} \bigl(\mathrm{poissonComplexTerm}\ p\ \theta\bigr)^k
+  = \bigl(1 - \mathrm{poissonComplexTerm}\ p\ \theta\bigr)^{-1}.
+\end{gathered}
+\]
+In Lean: \leanid{norm_poissonComplexTerm_lt_one}, \leanid{tsum_poissonComplexTerm}.
+\end{proposizione}
+
+\begin{proof}
+Il modulo del termine complesso è $|\mathrm{corrParam}\ p|$ perché $|e^{i\alpha}|=1$. Per $0<p<1$ si ha $|\mathrm{corrParam}\ p|<1$. La serie geometrica $\sum_{k\ge 0} z^k$ converge a $(1-z)^{-1}$ per $|z|<1$ (\leanid{tsum_geometric_of_norm_lt_one}).
+\end{proof}
+
+\begin{leanbox}[\leanid{norm_poissonComplexTerm_lt_one} e \leanid{tsum_poissonComplexTerm}]
+\label{lean:serie}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral}:
+\begin{lstlisting}
+lemma norm_poissonComplexTerm_lt_one {p : ℝ} (hp_pos : 0 < p) (hp_lt_one : p < 1) (θ : ℝ) :
+    ‖poissonComplexTerm p θ‖ < 1 := by
+  rw [poissonComplexTerm, norm_mul]
+  rw [Complex.norm_real, Complex.norm_exp_I_mul_ofReal]
+  rw [Real.norm_eq_abs]
+  simpa [mul_one] using abs_corrParam_lt_one hp_pos hp_lt_one
+
+theorem tsum_poissonComplexTerm {p : ℝ} (hp_pos : 0 < p) (hp_lt_one : p < 1) (θ : ℝ) :
+    ∑' k : ℕ, (poissonComplexTerm p θ) ^ k = (1 - poissonComplexTerm p θ)⁻¹ :=
+  tsum_geometric_of_norm_lt_one (norm_poissonComplexTerm_lt_one hp_pos hp_lt_one θ)
+\end{lstlisting}
+\end{leanbox}
+
+\begin{teorema}[Identità del nucleo di Poisson]
+\label{thm:cap2-poisson-identita}
+Per $0<p<1$ e ogni $\theta$,
+\[
+  2\,\mathrm{Re}\bigl((1 - \mathrm{poissonComplexTerm}\ p\ \theta)^{-1}\bigr) - 1
+  = \frac{1 - (\mathrm{corrParam}\ p)^2}{\mathrm{poissonDenom}\ p\ \theta}.
+\]
+In Lean: \leanid{two_re_inv_one_sub_sub_one_eq_poisson}.
+\end{teorema}
+
+\begin{proof}
+Si scrive $z = r(\cos\alpha + i\sin\alpha)$ con $r = \mathrm{corrParam}\ p$ e $\alpha = 2\pi\theta$. Allora
+\[
+  (1-z)^{-1} = \frac{1 - r\cos\alpha + i r\sin\alpha}{(1-r\cos\alpha)^2 + r^2\sin^2\alpha},
+\]
+e il denominatore è $1 - 2r\cos\alpha + r^2 = \mathrm{poissonDenom}\ p\ \theta$. La parte reale è $\frac{1-r\cos\alpha}{\mathrm{poissonDenom}}$. Moltiplicando per $2$ e sottraendo $1$ si ottiene
+\[
+  \frac{2(1-r\cos\alpha) - (1-2r\cos\alpha + r^2)}{\mathrm{poissonDenom}}
+  = \frac{1-r^2}{\mathrm{poissonDenom}}.
+\]
+\end{proof}
+
+\begin{leanbox}[\leanid{two_re_inv_one_sub_sub_one_eq_poisson}]
+\label{lean:poisson-identita}
+In \leanfile{DeltaLog/DLSpectralALM.lean}, namespace \texttt{DeltaLogic.SpectralALM.\allowbreak MarkovSpectral}:
+\begin{lstlisting}
+theorem two_re_inv_one_sub_sub_one_eq_poisson {p : ℝ}
+    (hp_pos : 0 < p) (hp_lt_one : p < 1) (θ : ℝ) :
+    2 * ((1 - poissonComplexTerm p θ)⁻¹).re - 1 =
+      (1 - (corrParam p) ^ 2) / poissonDenom p θ := by
+  -- calcolo con parte reale, parte immaginaria e norma al quadrato di 1 - z
+  ...
+\end{lstlisting}
+La dimostrazione completa è lunga (circa 60 righe) e usa le formule di addizione di seno e coseno e l'identità $\cos^2\alpha + \sin^2\alpha = 1$; qui ne omettiamo il corpo, che il lettore trova nel sorgente.
+\end{leanbox}
+
+\medskip
+\noindent\textbf{Osservazione (Perché il nucleo di Poisson separa i regimi).}\label{oss:cap2-separazione}
+Dalla formula del nucleo, la densità spettrale di parità è
+\[
+  \mathrm{paritySpectralDensity}\ p\ \theta
+  = \frac{1}{4}\cdot \frac{1-r^2}{1 - 2r\cos(2\pi\theta) + r^2}
+  = \frac{1}{4}\left(1 + 2\sum_{n\ge 1} r^n \cos(2\pi n\theta)\right).
+\]
+Il coefficiente di Fourier $n$-esimo è $\frac{1}{2} r^n$: la memoria del processo è codificata dalla successione geometrica delle correlazioni. Per $r = 0$ (cioè $p = 1/2$) tutti i coefficienti non nulli si annullano e la densità è costante $1/4$: è il regime massimamente entropico. Per $|r| \to 1$ i coefficienti decadono lentamente e la densità si concentra: è il regime polarizzato. La formula del nucleo di Poisson è dunque il ponte analitico tra il parametro di correlazione $r$ e la struttura spettrale del processo.
+
+\subsection{La separazione tra regime polarizzato e regime massimamente entropico}
+
+Mettiamo ora a confronto i due estremi con i risultati del capitolo.
+
+\begin{teorema}[Separazione dei regimi entropici]
+\label{thm:cap2-separazione}
+Sia $P : \leanid{DynamicEntropyProfile}$.
+\begin{enumerate}
+  \item Se $P.\mathrm{freq} \in \{0,1\}$, allora $P.\mathrm{hDyn} = 0$.
+  \item Se $P.\mathrm{hDyn} > 0$, allora $P.\mathrm{freq} \notin \{0,1\}$.
+  \item Per il processo simmetrico con $p = q = 1/2$ si ha
+  \[
+    \mathrm{markovEntropyRate}\ M = \mathrm{binaryEntropy}\ (1/2) = \log 2,
+  \]
+  e la densità spettrale è costante: $\mathrm{paritySpectralDensity}\ (1/2)\ \theta = 1/4$ per ogni $\theta$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(1) è il Teorema~\ref{thm:cap2-hdyn-zero}; (2) è il Teorema~\ref{thm:cap2-freq-intermedia}; (3) è il Teorema~\ref{thm:cap2-half} e il calcolo $H_2(1/2) = \log 2$ (Esercizio~2.1).
+\end{proof}
+
+\begin{esempio}[I due estremi a confronto]
+\label{es:cap2-estremi}
+Il quadro completo è nella Tabella~\ref{tab:cap2-ch-parita}. Per $\CH$ la frequenza è $0$, l'entropia dinamica è $0$ e la parte continua dello spettro è nulla: il processo è polarizzato. Per la parità la frequenza è $1/2$, l'entropia dinamica è massima ($\log 2$ nel logaritmo naturale, $1$ bit), l'autocorrelazione decade a $1/4$ e la densità spettrale è costante $1/4$: il processo è massimamente entropico. Tra i due estremi si dispone tutta la famiglia dei processi con $0<p<1$, con entropia $H_2(p)$ e parametro di correlazione $r = 1-2p$.
+\end{esempio}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}l c c@{}}
+\hline
+\textbf{Quantità} & $\CH$ ($\ell = 0$) & parità ($\ell = 1/2$, $p=q=1/2$) \\
+\hline
+frequenza limite $\ell$ & $0$ & $1/2$ \\
+entropia binaria $H_2(\ell)$ & $0$ & $\log 2$ \\
+entropia dinamica $h_{\mathrm{Dyn}}$ & $0$ & $\log 2$ (massima) \\
+parametro di correlazione $r$ & $1$ (caso limite $p\to 0$) & $0$ \\
+autocorrelazione limite & $1/4$ & $1/4$ \\
+densità spettrale & concentrata & costante $1/4$ \\
+regime & polarizzato & massimamente entropico \\
+\hline
+\end{tabular}
+\caption{I due regimi entropici a confronto.}\label{tab:cap2-ch-parita}
+\end{table}
+
+\begin{intuizione}[Il cerchio si chiude]
+Il Capitolo~1 aveva separato i regimi con la massa della parte continua: $\ell \in \{0,1\}$ se e solo se la parte continua si annulla. Il Capitolo~2 separa gli stessi regimi con l'entropia: $\ell \in \{0,1\}$ implica $h_{\mathrm{Dyn}} = 0$, e $h_{\mathrm{Dyn}} > 0$ implica $\ell \notin \{0,1\}$. In più, il nucleo di Poisson mostra che la densità spettrale di parità è costante $1/4$ proprio quando $p = 1/2$, cioè quando l'entropia è massima. Spettro, entropia e correlazione dicono la stessa cosa in tre linguaggi diversi.
+\end{intuizione}
+
+% ------------------------------------------------------------
+\section{Bilancio della formalizzazione}
+\label{sec:cap2-bilancio}
+
+Il capitolo ha attraversato tre livelli: l'entropia binaria di Shannon con il suo profilo dinamico, la non-ricostruibilità esatta, e la catena di Markov a due stati con il nucleo di Poisson. È utile fare il punto su che cosa il progetto Lean~4 dimostra e che cosa assume.
+
+\subsection{Che cosa è formalizzato}
+
+Le dichiarazioni del modulo \leanfile{DeltaLog/DLSpectralALM.lean} che questo capitolo ha usato sono:
+\begin{itemize}
+  \item \textbf{entropia}: \leanidb{binaryShannonEntropy}, \leanidb{binaryShannonEntropy_zero},\newline \leanidb{binaryShannonEntropy_one}, \leanidb{binaryShannonEntropy_nonneg},\newline \leanidb{DynamicEntropyProfile}, \leanidb{hDyn_le_logTwo},\newline \leanidb{hDyn_eq_zero_of_freq_in_zero_one}, \leanidb{freq_not_in_zero_one_of_pos_hDyn};
+  \item \textbf{non-ricostruibilità}: \leanidb{MeanObservable}, \leanidb{PolarizedMean},\newline \leanidb{non_reconstructible_half_mean_from_polarized},\newline \leanidb{entropy_invariance_obstruction}, \leanidb{spectral_entropic_nonreconstructibility_conj};
+  \item \textbf{catene di Markov}: \leanidb{TwoStateMarkovProcess}, \leanidb{pi0}, \leanidb{pi1}, \leanidb{transMat}, \leanidb{statVec},\newline \leanidb{pi0_add_pi1}, \leanidb{statVec_mulVec_zero}, \leanidb{statVec_mulVec_one}, \leanidb{statVec_mulVec},\newline \leanidb{corrParam}, \leanidb{parityAutocorr}, \leanidb{abs_corrParam_lt_one}, \leanidb{sq_one_sub_abs_corrParam_pos},\newline \leanidb{parityAutocorr_decay_formula}, \leanidb{parityAutocorr_tendsto_sq_half};
+  \item \textbf{nucleo di Poisson}: \leanidb{poissonDenom}, \leanidb{paritySpectralDensity},\newline \leanidb{poissonDenom_ge_sq_one_sub_abs}, \leanidb{poissonDenom_pos}, \leanidb{paritySpectralDensity_pos},\newline \leanidb{poissonComplexTerm}, \leanidb{norm_poissonComplexTerm_lt_one},\newline \leanidb{tsum_poissonComplexTerm}, \leanidb{two_re_inv_one_sub_sub_one_eq_poisson};
+  \item \textbf{entropia di Markov e ponte}: \leanidb{markovEntropyRate}, \leanidb{markovEntropyRate_symmetric}, \leanidb{half_symmetric_profile},\newline \leanidb{prefixCylinder}, \leanidb{mem_prefixCylinder_iff}, \leanidb{prefixCylinder_zero_eq_univ},\newline \leanidb{mem_prefixCylinder_sigmaStep_iff}, \leanidb{twoValuedSimpleFunc},\newline \leanidb{twoValuedSimpleFunc_apply_mem}, \leanidb{twoValuedSimpleFunc_apply_not_mem},\newline \leanidb{geom_sum_complex_sub_one}, \leanidb{geom_sum_complex_one_sub},\newline \leanidb{poissonDenom_sub_sq_one_sub_corr}, \leanidb{poissonDenom_zero}, \leanidb{cylinder_geomSum_entropy_conj}.
+\end{itemize}
+
+\subsection{Che cosa non è formalizzato}
+
+\begin{enumerate}
+  \item \textbf{L'entropia di Kolmogorov--Sinai.} Il modulo non definisce l'entropia metrica di un sistema dinamico come limite di partizioni: la struttura \leanid{DynamicEntropyProfile} registra i vincoli tra frequenza e entropia dinamica, non la definizione di entropia metrica.
+  \item \textbf{Il teorema di codifica di Shannon.} Le disuguaglianze di codifica e la nozione di capacità di canale non sono formalizzate.
+  \item \textbf{Il tasso di entropia come limite.} \leanid{markovEntropyRate} è definito dalla formula $\pi_0 H_2(p) + \pi_1 H_2(q)$; il fatto che coincida con il limite delle entropie di blocco non è dimostrato nel modulo.
+  \item \textbf{Unicità ed ergodicità della catena.} Il modulo dimostra la normalizzazione e l'invarianza di $\pi$, non l'unicità della distribuzione stazionaria né l'ergodicità della catena.
+  \item \textbf{L'ostruzione entropica.} \leanid{entropy_invariance_obstruction} è lo scheletro logico dell'invarianza: non definisce isomorfismi di sistemi dinamici né la preservazione dell'entropia.
+  \item \textbf{La serie di Poisson come analisi di Fourier.} Il modulo dimostra l'identità algebrica della parte reale di $(1-z)^{-1}$ e la somma della serie geometrica; non formalizza la convergenza della serie di Fourier né la teoria del nucleo di Poisson come approssimante dell'identità.
+  \item \textbf{Il passo $L^1$.} La Proposizione~\ref{prop:cap2-l1} (distanza $L^1$ almeno $1/2$) è dimostrata nel testo come conseguenza classica del Teorema~\ref{thm:cap2-nonreconstruct}; il modulo formalizza la separazione delle medie, non l'integrale del valore assoluto.
+  \item \textbf{Le strutture di approssimazione.}\newline \leanidb{CylinderSimpleApprox} e \leanidb{AsymptoticTruthAlgebra} (Capitolo~1) hanno le proprietà di approssimazione e chiusura come campi assunti.
+\end{enumerate}
+
+\begin{leanbox}[Stato della formalizzazione]
+\label{lean:bilancio-cap2}
+In sintesi: l'entropia binaria con le sue proprietà di bordo e non negatività è formalizzata; il profilo entropico dinamico è una struttura di vincoli; i teoremi di separazione entropica ($\ell \in \{0,1\} \Rightarrow h_{\mathrm{Dyn}}=0$ e $h_{\mathrm{Dyn}}>0 \Rightarrow \ell \notin \{0,1\}$) sono dimostrati; la non-ricostruibilità per media è dimostrata; la catena di Markov a due stati ha distribuzione stazionaria, contrazione e decadimento dell'autocorrelazione formalizzati; il nucleo di Poisson e la sua identità sono formalizzati; il profilo simmetrico $p=q=1/2$ è dimostrato. Nessun file Lean è stato modificato per scrivere questo capitolo.
+\end{leanbox}
+
+% ------------------------------------------------------------
+\section{Esercizi e riepilogo}
+\label{sec:cap2-esercizi}
+
+\subsection{Esercizi}
+
+\begin{enumerate}[label=\textbf{Esercizio 2.\arabic*.},leftmargin=2.2em]
+  \item Calcolare \leanid{binaryShannonEntropy (1/2)} e dimostrare che vale $\log 2$.
+  \item Dimostrare \leanid{binaryShannonEntropy_zero} e \leanid{binaryShannonEntropy_one} a partire dalla definizione.
+  \item Dimostrare che per $0 < p < 1$ si ha $|\mathrm{corrParam}\ p| < 1$.
+  \item Dimostrare che $\mathrm{pi0}\ M + \mathrm{pi1}\ M = 1$ per ogni $M : \leanid{TwoStateMarkovProcess}$.
+  \item Dimostrare che $\mathrm{statVec}\ M \cdot \mathrm{transMat}\ M = \mathrm{statVec}\ M$ (componente $0$).
+  \item Dimostrare la formula di decadimento \leanid{parityAutocorr_decay_formula}.
+  \item Dimostrare che $\|\mathrm{poissonComplexTerm}\ p\ \theta\| < 1$ per $0<p<1$.
+  \item Dimostrare che $\mathrm{poissonDenom}\ p\ 0 = (1 - (1-2p))^2$ (Lemma \leanid{poissonDenom_zero}).
+  \item Dimostrare che se $P : \leanid{DynamicEntropyProfile}$ ha $0 < P.\mathrm{hDyn}$, allora $P.\mathrm{freq} \ne 0$ e $P.\mathrm{freq} \ne 1$.
+  \item Dimostrare il Teorema~\ref{thm:cap2-half} (profilo simmetrico $p = q = 1/2$).
+\end{enumerate}
+
+\subsection{Soluzioni di tre esercizi scelti}
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 2.1.} Per definizione, quando $0 < p < 1$,
+\[
+  \mathrm{binaryShannonEntropy}\ p = -p\log p - (1-p)\log(1-p).
+\]
+Con $p = 1/2$ si ha $1-p = 1/2$ e $\log(1/2) = -\log 2$, dunque il valore è
+\[
+  -\frac{1}{2}(-\log 2) - \frac{1}{2}(-\log 2) = \log 2.
+\]
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 2.4.} Per definizione $\mathrm{pi0}\ M = q/(p+q)$ e $\mathrm{pi1}\ M = p/(p+q)$. Dunque
+\[
+  \mathrm{pi0}\ M + \mathrm{pi1}\ M
+  = \frac{q}{p+q} + \frac{p}{p+q}
+  = \frac{p+q}{p+q} = 1,
+\]
+dove $p+q \ne 0$ perché $p,q > 0$.
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 2.8.} Si ha
+\[
+  \mathrm{poissonDenom}\ p\ 0
+  = 1 - 2(1-2p)\cos(0) + (1-2p)^2
+  = 1 - 2(1-2p) + (1-2p)^2
+  = (1 - (1-2p))^2,
+\]
+usando $\cos 0 = 1$ e l'identità $(1-r)^2 = 1-2r+r^2$.
+
+\subsection{Riepilogo del Capitolo 2}
+
+La Tabella~\ref{tab:v3-cap2-map} raccoglie le dichiarazioni Lean usate nel capitolo. Il modulo è sempre \textbf{DLS} = \leanfile{DeltaLog/DLSpectralALM.lean}. Lo stato \texttt{[P]} segna i teoremi dimostrati a partire dalle definizioni e dalle ipotesi ordinarie, \texttt{def} le definizioni.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.40\textwidth} p{0.38\textwidth} c c@{}}
+\caption{Le dichiarazioni del Capitolo 2.}\label{tab:v3-cap2-map}\\
+\toprule
+\textbf{Dichiarazione} & \textbf{Contenuto} & \textbf{Stato} & \textbf{Mod.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Dichiarazione} & \textbf{Contenuto} & \textbf{Stato} & \textbf{Mod.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanidb{binaryShannonEntropy} & entropia binaria di Shannon & def & DLS \\
+\leanidb{binaryShannonEntropy_zero} & entropia nulla per $p \le 0$ & [P] & DLS \\
+\leanidb{binaryShannonEntropy_one} & entropia nulla per $p \ge 1$ & [P] & DLS \\
+\leanidb{binaryShannonEntropy_nonneg} & non negatività dell'entropia & [P] & DLS \\
+\leanidb{DynamicEntropyProfile} & profilo entropico dinamico & def & DLS \\
+\leanidb{hDyn_le_logTwo} & limite superiore dell'entropia dinamica & [P] & DLS \\
+\leanidb{hDyn_eq_zero_of_freq_in_zero_one} & entropia nulla per $\ell \in \{0,1\}$ & [P] & DLS \\
+\leanidb{freq_not_in_zero_one_of_pos_hDyn} & frequenza intermedia se l'entropia è positiva & [P] & DLS \\
+\leanidb{MeanObservable} & osservabile con media & def & DLS \\
+\leanidb{PolarizedMean} & media in $\{0,1\}$ & def & DLS \\
+\leanidb{non_reconstructible_half_mean_from_polarized} & non-ricostruibilità per media & [P] & DLS \\
+\leanidb{entropy_invariance_obstruction} & ostruzione per invarianza entropica & [P] & DLS \\
+\leanidb{spectral_entropic_nonreconstructibility_conj} & congiunzione spettrale ed entropica & [P] & DLS \\
+\leanidb{binaryEntropy} & abbreviazione di entropia binaria & def & DLS \\
+\leanidb{TwoStateMarkovProcess} & catena di Markov a due stati & def & DLS \\
+\leanidb{TwoStateMarkovProcess.denom_pq_pos} & $p+q>0$ & [P] & DLS \\
+\leanidb{pi0} & probabilità stazionaria dello stato $0$ & def & DLS \\
+\leanidb{pi1} & probabilità stazionaria dello stato $1$ & def & DLS \\
+\leanidb{transMat} & matrice di transizione $2\times 2$ & def & DLS \\
+\leanidb{statVec} & vettore di probabilità stazionaria & def & DLS \\
+\leanidb{pi0_add_pi1} & normalizzazione di $\pi$ & [P] & DLS \\
+\leanidb{statVec_mulVec_zero} & invarianza stazionaria, componente $0$ & [P] & DLS \\
+\leanidb{statVec_mulVec_one} & invarianza stazionaria, componente $1$ & [P] & DLS \\
+\leanidb{statVec_mulVec} & invarianza stazionaria vettoriale & [P] & DLS \\
+\leanidb{corrParam} & parametro di correlazione $1-2p$ & def & DLS \\
+\leanidb{parityAutocorr} & autocorrelazione di parità & def & DLS \\
+\leanidb{poissonDenom} & denominatore del nucleo di Poisson & def & DLS \\
+\leanidb{paritySpectralDensity} & densità spettrale di parità & def & DLS \\
+\leanidb{poissonDenom_ge_sq_one_sub_abs} & minorazione del denominatore & [P] & DLS \\
+\leanidb{abs_corrParam_lt_one} & contrazione $|r|<1$ & [P] & DLS \\
+\leanidb{sq_one_sub_abs_corrParam_pos} & positività di $(1-|r|)^2$ & [P] & DLS \\
+\leanidb{poissonDenom_pos} & positività del denominatore & [P] & DLS \\
+\leanidb{paritySpectralDensity_pos} & positività della densità & [P] & DLS \\
+\leanidb{parityAutocorr_decay_formula} & formula di decadimento & [P] & DLS \\
+\leanidb{parityAutocorr_tendsto_sq_half} & limite dell'autocorrelazione & [P] & DLS \\
+\leanidb{poissonComplexTerm} & termine complesso di Poisson & def & DLS \\
+\leanidb{norm_poissonComplexTerm_lt_one} & contrazione del termine complesso & [P] & DLS \\
+\leanidb{tsum_poissonComplexTerm} & somma della serie geometrica & [P] & DLS \\
+\leanidb{two_re_inv_one_sub_sub_one_eq_poisson} & identità del nucleo di Poisson & [P] & DLS \\
+\leanidb{markovEntropyRate} & tasso di entropia di Markov & def & DLS \\
+\leanidb{markovEntropyRate_symmetric} & simmetria del tasso di entropia & [P] & DLS \\
+\leanidb{half_symmetric_profile} & profilo simmetrico $p=q=1/2$ & [P] & DLS \\
+\leanidb{prefixCylinder} & cilindro di prefisso & def & DLS \\
+\leanidb{mem_prefixCylinder_iff} & appartenenza al cilindro & [P] & DLS \\
+\leanidb{prefixCylinder_zero_eq_univ} & cilindro vuoto & [P] & DLS \\
+\leanidb{mem_prefixCylinder_sigmaStep_iff} & cilindro spostato & [P] & DLS \\
+\leanidb{twoValuedSimpleFunc} & funzione semplice a due valori & def & DLS \\
+\leanidb{twoValuedSimpleFunc_apply_mem} & valore su $A$ & [P] & DLS \\
+\leanidb{twoValuedSimpleFunc_apply_not_mem} & valore su $A^c$ & [P] & DLS \\
+\leanidb{geom_sum_complex_sub_one} & somma geometrica complessa & [P] & DLS \\
+\leanidb{geom_sum_complex_one_sub} & forma alternata della somma & [P] & DLS \\
+\leanidb{poissonDenom_sub_sq_one_sub_corr} & differenza con $(1-r)^2$ & [P] & DLS \\
+\leanidb{poissonDenom_zero} & denominatore a $\theta=0$ & [P] & DLS \\
+\leanidb{cylinder_geomSum_entropy_conj} & sintesi del ponte & [P] & DLS \\
+\end{longtable}
+}
+
+\begin{intuizione}[Verso la complessità vettoriale]
+Il capitolo ha misurato l'informazione: l'entropia binaria, il profilo dinamico, la non-ricostruibilità esatta, le catene di Markov e il nucleo di Poisson. Il lettore che ha seguito il percorso vede ora il secondo strato del Volume~III: dopo lo strato analitico del Capitolo~1, lo strato entropico del Capitolo~2. Il Capitolo~3 compirà il salto successivo: dalla misura dell'informazione alla \emph{complessità vettoriale}, dove la frequenza non è più uno scalare ma un vettore di ordinali, e l'ordine lessicografico stabilisce l'irreversibilità dei passi di forcing. La chiralità $2\times 2$ e le matrici di Pauli apriranno poi la porta alla logica quantistica.
+\end{intuizione}

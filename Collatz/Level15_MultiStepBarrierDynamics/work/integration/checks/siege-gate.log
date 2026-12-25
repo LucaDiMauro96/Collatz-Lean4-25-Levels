@@ -1,0 +1,11 @@
+{
+  "literalObjective": "REFUTED",
+  "mainDeclarations": 418,
+  "mainAxiomReports": 418,
+  "mainIncludesFiniteC13": true,
+  "mainIncludesRevisedBlockPotentialSigns": true,
+  "finiteDeclarations": 271,
+  "finiteAxiomReports": 271,
+  "errors": [],
+  "pass": true
+}

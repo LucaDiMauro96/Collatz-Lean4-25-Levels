@@ -1,0 +1,129 @@
+{
+  "status": "pass",
+  "lean_invoked": false,
+  "correction_additive_bound_checks": 3328,
+  "coarse_affine_checks": 3328,
+  "all_true_divisibility_checks": 6643,
+  "parity_word_split_checks": 33280,
+  "canonical_suffix_checks": 1651,
+  "strong_escape_violations": 0,
+  "requested_escape_violations": 0,
+  "weakened_cutoff_m_eq_k0_plus_L_counterexamples": [
+    {
+      "k0": 0,
+      "w0": [],
+      "L": 2,
+      "m": 2,
+      "residue": 3
+    },
+    {
+      "k0": 0,
+      "w0": [],
+      "L": 3,
+      "m": 3,
+      "residue": 7
+    },
+    {
+      "k0": 0,
+      "w0": [],
+      "L": 4,
+      "m": 4,
+      "residue": 15
+    },
+    {
+      "k0": 0,
+      "w0": [],
+      "L": 5,
+      "m": 5,
+      "residue": 31
+    },
+    {
+      "k0": 0,
+      "w0": [],
+      "L": 6,
+      "m": 6,
+      "residue": 63
+    },
+    {
+      "k0": 0,
+      "w0": [],
+      "L": 7,
+      "m": 7,
+      "residue": 127
+    },
+    {
+      "k0": 0,
+      "w0": [],
+      "L": 8,
+      "m": 8,
+      "residue": 255
+    }
+  ],
+  "other_boundary_examples_count": 11,
+  "other_boundary_examples_first8": [
+    {
+      "k0": 0,
+      "w0": [],
+      "m": 2,
+      "residue": 3,
+      "size": 2
+    },
+    {
+      "k0": 0,
+      "w0": [],
+      "m": 3,
+      "residue": 7,
+      "size": 3
+    },
+    {
+      "k0": 0,
+      "w0": [],
+      "m": 4,
+      "residue": 15,
+      "size": 4
+    },
+    {
+      "k0": 0,
+      "w0": [],
+      "m": 5,
+      "residue": 31,
+      "size": 5
+    },
+    {
+      "k0": 0,
+      "w0": [],
+      "m": 6,
+      "residue": 63,
+      "size": 6
+    },
+    {
+      "k0": 0,
+      "w0": [],
+      "m": 7,
+      "residue": 127,
+      "size": 7
+    },
+    {
+      "k0": 0,
+      "w0": [],
+      "m": 8,
+      "residue": 255,
+      "size": 8
+    },
+    {
+      "k0": 0,
+      "w0": [],
+      "m": 9,
+      "residue": 511,
+      "size": 9
+    }
+  ],
+  "counterexample_to_prefix_residue_equals_final_residue": {
+    "k0": 0,
+    "w0": [],
+    "m": 2,
+    "prefix_residue": 0,
+    "final_residue": 3,
+    "size": 2
+  }
+}

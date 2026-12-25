@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 6964039680,
+  "elapsed_seconds": 2.3222454939968884,
+  "exit_code": 0,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 11500000000,
+  "sampled_peak_rss_bytes": 6962458624,
+  "source": ".scratch/level21/GaussAxioms.lean"
+}

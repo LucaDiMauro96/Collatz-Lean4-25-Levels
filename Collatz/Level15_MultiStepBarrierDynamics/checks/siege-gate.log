@@ -1,0 +1,6 @@
+REFUTED #19. The argument was checked by: lean, model.
+  lean: PASS: i quattro controesempi sono teoremi Lean gia ricompilati con 27 rapporti standard
+  compute: PASS: n=2, n=6, i sei run e i casi telescopici ricalcolati senza discrepanze
+  model: PASS: clean copy e quantificatori verificati; REFUTED riguarda solo la congiunzione letterale
+  lean: PASS: build diretta, Lake Collatz 8722, build completa 8734 e 418/418 assiomi standard sul modulo installato
+  compute: PASS: tutti i ricalcoli finiti, C, A, barriere, chunk e integrita confermano le refutazioni e i sostituti

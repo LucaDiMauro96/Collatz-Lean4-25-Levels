@@ -1,0 +1,419 @@
+{
+  "affine_and_bounded_odds": {
+    "affine_samples_including_k0": 2688,
+    "bounded_odds_samples_Smax_0_to_8": 10646,
+    "cap_exclusion_samples": 1607,
+    "cap_normalized_by_2powk": "(3/2)^S-1; proved increasing by exact cross-multiplication",
+    "cap_only_large_k_obstruction": {
+      "S": 4,
+      "k_tested": [
+        7,
+        32
+      ],
+      "n": 3,
+      "reason": "65 < 48-243/2^(k-4) < 48 is impossible; this is not a counterexample to unbounded odds"
+    },
+    "nondecent_correction_lower_bound_samples": 33,
+    "normalized_correction_increases_example": {
+      "C_over_2powk": "5/4",
+      "word_1": "1",
+      "word_2": "11"
+    },
+    "positive_first_odd_before_size_checks": 512,
+    "sound_unbounded_odds_route": "If odds are eventually constant, S and C are eventually constant. The affine numerator A=3^S*n+C is then fixed; choose k with A<2^k*n to force orbit<n. A positive orbit cannot instead be eventually all even, by the first-odd-before-size fact.",
+    "status": "PASS",
+    "strict_3powS_lt_2powk_samples": 1939
+  },
+  "gauss_and_level20": {
+    "closed_form_correction_checks": 8191,
+    "counts_L_k": {
+      "1,1": 1,
+      "1,10": 0,
+      "1,11": 0,
+      "1,12": 0,
+      "1,2": 0,
+      "1,3": 1,
+      "1,4": 0,
+      "1,5": 0,
+      "1,6": 0,
+      "1,7": 0,
+      "1,8": 0,
+      "1,9": 0,
+      "10,10": 86,
+      "10,11": 139,
+      "10,12": 98,
+      "11,11": 277,
+      "11,12": 199,
+      "12,12": 387,
+      "2,10": 0,
+      "2,11": 0,
+      "2,12": 0,
+      "2,2": 1,
+      "2,3": 1,
+      "2,4": 0,
+      "2,5": 0,
+      "2,6": 0,
+      "2,7": 0,
+      "2,8": 0,
+      "2,9": 0,
+      "3,10": 0,
+      "3,11": 0,
+      "3,12": 0,
+      "3,3": 2,
+      "3,4": 1,
+      "3,5": 1,
+      "3,6": 1,
+      "3,7": 0,
+      "3,8": 0,
+      "3,9": 0,
+      "4,10": 0,
+      "4,11": 0,
+      "4,12": 0,
+      "4,4": 4,
+      "4,5": 2,
+      "4,6": 3,
+      "4,7": 1,
+      "4,8": 0,
+      "4,9": 0,
+      "5,10": 2,
+      "5,11": 2,
+      "5,12": 2,
+      "5,5": 3,
+      "5,6": 5,
+      "5,7": 2,
+      "5,8": 2,
+      "5,9": 2,
+      "6,10": 6,
+      "6,11": 7,
+      "6,12": 6,
+      "6,6": 13,
+      "6,7": 7,
+      "6,8": 6,
+      "6,9": 6,
+      "7,10": 15,
+      "7,11": 20,
+      "7,12": 19,
+      "7,7": 19,
+      "7,8": 9,
+      "7,9": 19,
+      "8,10": 22,
+      "8,11": 46,
+      "8,12": 32,
+      "8,8": 20,
+      "8,9": 34,
+      "9,10": 45,
+      "9,11": 71,
+      "9,12": 51,
+      "9,9": 69
+    },
+    "empty_pair_list": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        4,
+        12
+      ]
+    ],
+    "empty_pairs": 30,
+    "high_bit_vanishing_checks": 16369,
+    "inverse_uniqueness_candidates_checked": 8191,
+    "level20_empty_tsv_sha256": "d4fe2ec81ba07718d8ad9031c5f91b9a3bbdf3ca9e0d39da02b02abbe717105f",
+    "level20_tsv_sha256": "c92b73905d8cdb711c652a4abd619939f6e4fb8966c516173b92d69f200399bb",
+    "pairs": 78,
+    "rebel_totals_k": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 4,
+      "4": 5,
+      "5": 6,
+      "6": 22,
+      "7": 29,
+      "8": 37,
+      "9": 130,
+      "10": 176,
+      "11": 562,
+      "12": 794
+    },
+    "sealed_level20_sha256": "59deda1383fddccaec850203da67d2149d1f7c4f0ce95e8b60fd4c99938bb7a0",
+    "status": "PASS",
+    "swapped_gcdA_first_failure": {
+      "correct_R": 1,
+      "word": "10",
+      "wrong_swapped_gcdA_R": 3
+    },
+    "words_checked_including_k0": 8191,
+    "wrong_sign_first_failure": {
+      "correct_R": 1,
+      "word": "10",
+      "wrong_plus_R": 3
+    }
+  },
+  "nontrapping": {
+    "L0": {
+      "Nat_size_0": 0,
+      "level20_shell_zero": "empty",
+      "truncated_shell": "[2^0,2^0)=empty"
+    },
+    "fixed_n_range": [
+      1,
+      1024
+    ],
+    "fixed_n_rebel_at_horizon": [],
+    "horizon_k": 192,
+    "k0": {
+      "C": 0,
+      "R": 0,
+      "S": 0,
+      "gcdA": 1,
+      "rebel": true,
+      "word": []
+    },
+    "late_rebel_first_examples": [
+      [
+        231,
+        64
+      ],
+      [
+        235,
+        64
+      ],
+      [
+        313,
+        64
+      ],
+      [
+        313,
+        66
+      ],
+      [
+        327,
+        64
+      ],
+      [
+        327,
+        65
+      ],
+      [
+        327,
+        66
+      ],
+      [
+        327,
+        67
+      ],
+      [
+        327,
+        68
+      ],
+      [
+        327,
+        69
+      ],
+      [
+        327,
+        70
+      ],
+      [
+        327,
+        71
+      ],
+      [
+        327,
+        72
+      ],
+      [
+        327,
+        74
+      ],
+      [
+        411,
+        64
+      ],
+      [
+        411,
+        66
+      ],
+      [
+        411,
+        68
+      ],
+      [
+        415,
+        64
+      ],
+      [
+        415,
+        66
+      ],
+      [
+        415,
+        68
+      ]
+    ],
+    "late_rebel_occurrences_at_k_at_least_64": 230,
+    "logical_equivalence_audited": "For fixed L>=2 and k>=L, any rebel word with R in shell L is parityWord R k. NonTrapping is therefore equivalent to uniformly finite rebel-prefix times on each finite size shell; finite shells make pointwise-finite and uniform-finite equivalent.",
+    "maximum_last_rebel_time_observed": 90,
+    "maximum_last_rebel_time_witnesses": [
+      871
+    ],
+    "nesting_recovery_checks": 16372,
+    "nontrapping_status": "OPEN: no infinite family can be inferred from this finite search; no counterexample was found or asserted",
+    "periodic_base_periods": [
+      1,
+      6
+    ],
+    "periodic_checks": 1986,
+    "periodic_late_first_examples_growing_shells_not_counterexamples": [
+      {
+        "L": 48,
+        "R": 281474976710655,
+        "base": "1",
+        "k": 48
+      },
+      {
+        "L": 49,
+        "R": 562949953421311,
+        "base": "1",
+        "k": 49
+      },
+      {
+        "L": 50,
+        "R": 1125899906842623,
+        "base": "1",
+        "k": 50
+      },
+      {
+        "L": 51,
+        "R": 2251799813685247,
+        "base": "1",
+        "k": 51
+      },
+      {
+        "L": 52,
+        "R": 4503599627370495,
+        "base": "1",
+        "k": 52
+      }
+    ],
+    "periodic_repeated_fixed_shell_late_candidates": 0,
+    "periodic_shell_rebel_hits_at_k_at_least_48": 250,
+    "status": "PASS_FINITE_AUDIT_NONTRAPPING_OPEN"
+  },
+  "python_integer_arithmetic": "exact; no floats",
+  "schema": 1
+}

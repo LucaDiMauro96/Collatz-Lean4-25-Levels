@@ -1,0 +1,532 @@
+'CollatzFiniteSupportTruncation.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.cycleCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.cycleOdds_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.cycleCorrection_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.cycleOdds_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.two_mul_acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.affine_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.correctionCap_odd' depends on axioms: [propext, Quot.sound]
+'CollatzFiniteSupportTruncation.cycleCorrection_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.affine_shell_inequality' depends on axioms: [propext]
+'CollatzFiniteSupportTruncation.quasiRebel_inequality_of_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.residue' depends on axioms: [propext]
+'CollatzFiniteSupportTruncation.residue_val_of_lt' depends on axioms: [propext]
+'CollatzFiniteSupportTruncation.FiniteSupportShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.mem_FiniteSupportShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.FiniteSupportShell_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.QuasiRebelSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.mem_QuasiRebelSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.RebelSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.mem_RebelSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.size_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.size_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.residue_mem_FiniteSupportShell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.residue_mem_shell_inter_QuasiRebelSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.residue_mem_shell_inter_RebelSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.two_pow_mul_orbit_eq_three_pow_mul_add_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.cycleCorrection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.quasiRebel_not_rebel_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedOrbit_succ_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedOrbit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedStep_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedStep_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedOrbit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedStep_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedStep_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedStep_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedOrbit_zero_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedOrbit_two_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.ReachesOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.NeverReachesOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.reachesOne_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.neverReachesOne_iff_forall_orbit_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.neverReachesOne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.reachesOne_of_orbit_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.reachesOne_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.neverReachesOne_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.neverReachesOne_of_orbit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.reachesOne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.reachesOne_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.reachesOne_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.reachesOne_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.reachesOne_tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.neverReachesOne_tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.reachesOne_of_orbit_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.reachesOne_of_orbit_eq_one_or_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.reachesOne_of_orbit_lt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.exists_pos_orbit_lt_of_reachesOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.neverReachesOne_of_forall_le_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.NonreachingFromThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.minimalNonreaching_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.minimalNonreaching_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.minimalNonreaching_neverReachesOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.not_nonreachingFromThree_of_lt_minimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.minimalNonreaching_le_of_nonreaching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.minimalNonreaching_le_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.reachesOne_of_lt_minimalNonreaching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.IsMinimalCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.minimalNonreaching_isMinimalCounterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.exists_minimalCounterexample_of_nonreaching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.two_le_size_of_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.two_le_size_minimalNonreaching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.minimalNonreaching_mem_shell_inter_QuasiRebelSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.minimalNonreaching_mem_shell_inter_RebelSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.FiniteSupportSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.canonicalProjection' depends on axioms: [propext]
+'CollatzFiniteSupportTruncation.mem_finiteSupportSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.mem_finiteSupportShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.canonicalProjection_val' depends on axioms: [propext]
+'CollatzFiniteSupportTruncation.finiteSupportSet_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.card_finiteSupportSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.mem_finiteSupportSet_iff_testBit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.mem_finiteSupportSet_iff_testBit_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.finiteSupportShell_eq_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.finiteSupportShell_subset_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.card_finiteSupportShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.finiteSupportShell_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.card_finiteSupportShell_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.mem_finiteSupportShell_iff_testBit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.size_eq_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.size_eq_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.size_eq_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.canonicalProjection_val_of_size_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.canonicalProjection_mem_finiteSupportSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.canonicalProjection_mem_finiteSupportShell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.mem_finiteSupportShell_iff_size_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.mem_finiteSupportShell_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.notMem_finiteSupportShell_of_val_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.exists_unique_finiteSupportShell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.finiteSupportShell_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.finiteSupportShells_pairwiseDisjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.biUnion_finiteSupportShell_eq_erase_of_val_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.finiteSupportSet_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.card_finiteSupportSet_eq_one_add_sum_shell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.two_pow_eq_one_add_sum_shell_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.card_filter_biUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.card_filter_univ_eq_ite_add_card_filter_erase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.card_filter_univ_eq_ite_add_sum_card_filter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.acceleratedOrbit_zero_input_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.cycleOdds_zero_input_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.zero_residue_mem_RebelSet_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.zero_residue_not_mem_RebelSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.zero_rebel_ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.RebelCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.RebelCount_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.finiteSupportShell_inter_RebelSet_eq_filter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.rebelCount_decomposition_of_shell_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.rebelCount_decomposition_of_shell_partition_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.rebelCount_decomposition_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.finiteSupportShell_pairwiseDisjoint_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.finiteSupportShell_biUnion_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.rebelCount_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.rebelCount_decomposition_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_eq_natCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_3_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_5_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_6_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_7_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_6_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_7_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_8_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_4_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_5_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_6_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_7_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_8_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_9_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_3_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_4_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_5_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_6_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_7_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_8_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_9_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_10_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_1_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_3_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_4_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_5_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_7_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_8_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_9_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_11_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_1_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_2_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_3_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_5_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_6_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_7_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_8_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_9_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_10_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_11_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebelNatCount_12_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_2_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_2_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_3_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_1_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_2_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_3_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_4_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_1_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_2_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_3_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_4_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_5_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_1_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_2_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_3_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_4_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_5_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_6_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_1_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_2_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_3_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_4_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_5_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_6_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_7_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_1_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_2_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_3_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_4_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_5_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_6_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_7_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_8_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_1_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_2_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_3_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_4_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_5_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_6_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_7_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_8_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_9_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_1_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_2_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_3_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_4_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_5_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_6_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_7_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_8_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_9_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_10_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_1_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_2_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_3_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_4_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_5_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_6_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_7_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_8_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_9_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_10_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_11_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_1_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_2_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_3_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_4_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_5_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_6_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_7_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_8_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_9_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_10_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_11_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_12_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

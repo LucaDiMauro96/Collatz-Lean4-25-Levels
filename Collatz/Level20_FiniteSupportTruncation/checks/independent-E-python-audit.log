@@ -1,0 +1,24 @@
+{
+  "decompositions": 13,
+  "empty_pairs": 30,
+  "quasi_capture_checks": 1776,
+  "quasi_formula_residue_checks": 90114,
+  "quasi_not_rebel": {
+    "C": 347,
+    "L": 3,
+    "S": 5,
+    "endpoint": 8,
+    "k": 8,
+    "n": 7,
+    "quasi_lhs": 1024,
+    "quasi_rebel": true,
+    "quasi_rhs": 2660,
+    "rebel": false,
+    "three_pow_S": 243,
+    "two_pow_k": 256
+  },
+  "shell_intersection_cards": 78,
+  "size_projection_checks": 8178,
+  "status": "all exact audits passed",
+  "support_cards": 91
+}

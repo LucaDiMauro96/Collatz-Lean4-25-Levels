@@ -1,0 +1,48 @@
+{
+  "source": "audits/SemanticsObstructions.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": [],
+  "public_declarations": 16,
+  "private_declarations": 0,
+  "apostrophe_declarations": [],
+  "attributed_declarations": [],
+  "standalone_attribute_commands": [],
+  "decide_sites": [
+    {
+      "line": 49,
+      "text": "exact Nat.div_lt_self hn (by decide)"
+    },
+    {
+      "line": 58,
+      "text": "omega) (by decide)"
+    },
+    {
+      "line": 59,
+      "text": "\u00b7 apply Nat.div_pos (by omega) (by decide)"
+    },
+    {
+      "line": 91,
+      "text": "exact no_bitIslands_drop_of_eq_one (by decide) (by decide) k h"
+    },
+    {
+      "line": 98,
+      "text": "exact no_popCount_drop_of_eq_one (by decide) (by decide) k h"
+    },
+    {
+      "line": 101,
+      "text": "theorem bitIslands_three_eq_one : bitIslands 3 = 1 := by decide"
+    },
+    {
+      "line": 102,
+      "text": "theorem bitIslands_four_eq_two : bitIslands 4 = 2 := by decide"
+    },
+    {
+      "line": 103,
+      "text": "theorem bitIslands_850_eq_eight : bitIslands 850 = 8 := by decide"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "bit_values_checked": 196610,
+  "declaration_count": 25,
+  "declarations": [
+    "FiniteSupportSet",
+    "FiniteSupportShell",
+    "canonicalProjection",
+    "finiteSupportSet_mono",
+    "card_finiteSupportSet",
+    "mem_finiteSupportSet_iff_testBit",
+    "mem_finiteSupportSet_iff_testBit_lt",
+    "finiteSupportShell_eq_sdiff",
+    "finiteSupportShell_subset_support",
+    "card_finiteSupportShell",
+    "finiteSupportShell_zero",
+    "mem_finiteSupportShell_iff_testBit",
+    "size_eq_lower_bound",
+    "size_eq_upper_bound",
+    "size_eq_bounds",
+    "canonicalProjection_val_of_size_eq",
+    "canonicalProjection_mem_finiteSupportSet",
+    "canonicalProjection_mem_finiteSupportShell",
+    "mem_finiteSupportShell_iff_size_eq",
+    "mem_finiteSupportShell_size",
+    "notMem_finiteSupportShell_of_val_eq_zero",
+    "exists_unique_finiteSupportShell",
+    "finiteSupportShell_disjoint",
+    "card_finiteSupportSet_eq_one_add_sum_shell",
+    "two_pow_eq_one_add_sum_shell_card"
+  ],
+  "decomposition_checks": 91,
+  "disjoint_pairs_checked": 572,
+  "edge_cases": {
+    "actual_shell_zero_card": 0,
+    "naive_shell_zero_formula": 1,
+    "shell_0_0": [],
+    "size_0": 0,
+    "support_0_0": [
+      0
+    ]
+  },
+  "forbidden_tokens_found": [],
+  "imports": [
+    "Mathlib"
+  ],
+  "k_max": 12,
+  "limitations": [
+    "Python audits exact mathematical computations, not Lean elaboration.",
+    "The coordinator must compile serially and inspect kernel axioms and warnings."
+  ],
+  "positive_shell_pairs": 78,
+  "projection_checks": 8191,
+  "schema": "collatz-finite-support-audit-v1",
+  "shell_values_checked": 8178,
+  "support_pairs": 91,
+  "support_values_checked": 16369
+}

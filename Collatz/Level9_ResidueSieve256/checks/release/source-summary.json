@@ -1,0 +1,115 @@
+{
+  "source": "Collatz/Level9_ResidueSieve256/CollatzResidueSieve256.lean",
+  "imports": [
+    "Mathlib"
+  ],
+  "warningAsError": true,
+  "forbidden_constructs": {},
+  "custom_axioms": [],
+  "public_declarations": 338,
+  "private_declarations": 15,
+  "apostrophe_declarations": [
+    "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_succ'",
+    "Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_succ'",
+    "CollatzResidueSieve256.acceleratedOrbit_succ'"
+  ],
+  "attributed_declarations": [
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.orbitOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.affineCorrection_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_succ",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affineState_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.residue256_to64",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.residue64_to16",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit_succ",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzResidueSieve256.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzResidueSieve256.cycleCorrection_zero",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ],
+  "standalone_attribute_commands": []
+}

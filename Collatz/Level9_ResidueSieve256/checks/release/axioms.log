@@ -1,0 +1,701 @@
+'Assembly256.Conditional.CollatzResidueSieve256.acceleratedStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.acceleratedStep_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.acceleratedStep_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.two_mul_acceleratedStep_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.two_mul_acceleratedStep_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.orbitOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.affineCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.orbitOdds_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.orbitOdds_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.affineCorrection_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.affineCorrection_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.affine_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.Survives8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.CriticalDescentAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.criticalDescentAt_iff_orbit_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.EightStepDescentCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.HighOddDensityResidue256Conjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.SurvivorValueDescent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.highOddDensity_iff_survivorValueDescent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.BoundedHighOddDensityResidue256Conjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.highOddDensity_of_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.large_value_descent_of_highOddDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.small_descent_fin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.small_value_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.CarryOverflowNonPersistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.AcceleratedCollatzConjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.carryOverflowNonPersistence_of_highOddDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.lt_of_size_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.StrictNumericalDescent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.strictNumericalDescent_of_carry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.acceleratedStep_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.acceleratedCollatz_of_carry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.acceleratedCollatz_of_highOddDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.highOddDensity_of_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Conditional.CollatzResidueSieve256.highOddDensity_iff_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.affineState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.affineCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.parityWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.affineState_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.affineState_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.affine_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.affine_numerator_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_eq_affine_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.affine_numerator_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.even_iff_even_of_modEq_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_modEq_two_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.affineState_eq_of_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.cycleOdds_eq_of_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.affineCorrection_eq_of_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_modEq_of_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_modEq_two_of_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.modEq_of_mod_eq_of_lt' depends on axioms: [propext]
+'Assembly256.Affine.Collatz.ResidueSieve256.parityWord_eq_of_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.cycleOdds_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.affineCorrection_add_two_pow_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.affineCorrection_le_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.affineCorrection_lt_three_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_lt_of_descent_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_lt_iff_descent_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_lt_iff_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_lt_of_odd_count_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_lt_eight_of_odd_count_le_five_130' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_lt_eight_of_odd_count_le_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.acceleratedStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.acceleratedOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.cycleOdds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.cycleCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.Survives8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.descent_of_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.survives_of_not_descent_130' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.baseCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.correctionRatioBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.correctionRatioBound_attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.smallCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.survives8_of_not_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.survives8_of_not_descent_505' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.counterexample_25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.exceptionCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.not_descent_of_survives8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Threshold.Collatz.Level9.ResidueSieve256.not_descent_iff_survives_or_exception' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.acceleratedStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.acceleratedOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.ResidueProfile' does not depend on any axioms
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.residueProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.cycleOdds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.affineCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.parityWordMask' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.Survives8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survives8Decidable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survives8b' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.good8b' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survives8b_eq_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.good8b_eq_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.residueTable' does not depend on any axioms
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.residueTable_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.tableProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.tableProfile_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.residueTable_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survivorResidues' does not depend on any axioms
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.goodResidues' does not depend on any axioms
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survivor_filter_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.good_filter_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survivor_count' does not depend on any axioms
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.good_count' does not depend on any axioms
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survivor_filter_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.good_filter_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.mem_survivorResidues_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.mem_goodResidues_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survives8_iff_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survives8_mod_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survivorResidues_nodup' does not depend on any axioms
+'Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.goodResidues_nodup' does not depend on any axioms
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.InSizeBand' depends on axioms: [propext, Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.NumericalDescentCage' depends on axioms: [propext, Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.CarryCage' depends on axioms: [propext, Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.CarryCage.ofNumericalDescent' depends on axioms: [propext, Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.size_eq_of_band_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.band_bounds_of_size_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.exists_size_descent_of_carryCage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.exists_size_descent_of_numericalDescentCage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.exists_iterate_below_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.BoundedNumericalDescentCage' depends on axioms: [propext, Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.BoundedCarryCage' depends on axioms: [propext, Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.BoundedCarryCage.ofNumericalDescent' depends on axioms: [propext,
+ Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.BoundedCarryCage.carryCage' depends on axioms: [propext, Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.carryCage_of_threshold' depends on axioms: [propext, Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.exists_bounded_size_descent_of_boundedCarryCage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.exists_bounded_size_descent_of_boundedNumericalDescentCage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.exists_bounded_iterate_below_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.OneStepNumericalDescentCage' depends on axioms: [propext, Quot.sound]
+'Assembly256.Cage.CollatzResidueSieve256.SizeCage.NumericalDescentCage.ofOneStep' depends on axioms: [propext,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_succ'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedStep_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedStep_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.two_mul_acceleratedStep_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.two_mul_acceleratedStep_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedStep_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_modEq_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_modEq_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_parity_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.parityWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.parityWord_eq_of_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.parityWordPrefix' does not depend on any axioms
+'Assembly256.Compatibility.CollatzResidueSieve256.parityWordPrefix_parityWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.dyadicResidue' depends on axioms: [propext]
+'Assembly256.Compatibility.CollatzResidueSieve256.dyadicResidue_restrict' depends on axioms: [propext]
+'Assembly256.Compatibility.CollatzResidueSieve256.modEq_two_pow_iff' depends on axioms: [propext]
+'Assembly256.Compatibility.CollatzResidueSieve256.eq_of_dyadicResidue_eq_and_div_eq' depends on axioms: [propext]
+'Assembly256.Compatibility.CollatzResidueSieve256.residue256_to64' depends on axioms: [propext]
+'Assembly256.Compatibility.CollatzResidueSieve256.residue64_to16' depends on axioms: [propext]
+'Assembly256.Compatibility.CollatzResidueSieve256.residue256_to64_to16' depends on axioms: [propext]
+'Assembly256.Compatibility.CollatzResidueSieve256.residue16_to1' depends on axioms: [propext]
+'Assembly256.Compatibility.CollatzResidueSieve256.parityWord4_eq_of_mod16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.parityWord6_eq_of_mod64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.parityWord8_eq_of_mod256' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.cycleOdds_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.cycleOdds_eq_of_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.SurvivesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.Survives8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.survivesAt_iff_of_modEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.ResidueStable' depends on axioms: [propext]
+'Assembly256.Compatibility.CollatzResidueSieve256.survivesAt_residueStable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.residueStable_mono' depends on axioms: [propext]
+'Assembly256.Compatibility.CollatzResidueSieve256.residueStable_iff_mod' depends on axioms: [propext]
+'Assembly256.Compatibility.CollatzResidueSieve256.survives8_iff_of_mod256' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.survives8_iff_mod256' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.mod256_orbit4_mod16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.mod256_orbit6_mod4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.mod64_orbit4_mod4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.mod16_orbit2_mod4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.mod256_orbit8_mod1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.mod64_does_not_determine_survives8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_eq_add_of_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_modEq_three_pow_of_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.eq_mod_add_two_pow_mul_div' depends on axioms: [propext]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_eq_residue_add_of_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit8_eq_residue_add_of_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.acceleratedStep' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.acceleratedOrbit' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.cycleOdds' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.cycleCorrection' depends on axioms: [propext]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.Survives8' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.survivorResidues256' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.survivor_list_certificate' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.survivor_count' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.good_count' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.survivor_list_nodup' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.universal_correction_bound_certificate' depends on axioms: [propext]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.good_power_gap_certificate' depends on axioms: [propext]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.correction_bound_by_odds_certificate' depends on axioms: [propext]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.sharp_good_correction_witness' depends on axioms: [propext]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.classCutoff' depends on axioms: [propext]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.maximum_classCutoff' depends on axioms: [propext]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.cutoff_arithmetic' depends on axioms: [propext]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.finite_nonDescent_certificate' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.sharp_cutoff_counterexample' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.lsb_shortcut_counterexample' depends on axioms: [propext]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.modulus_128_insufficient' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.survivor_growth_counterexample' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.value_descent_does_not_imply_size_descent' depends on axioms: [propext,
+ Quot.sound]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.descent_orbit_with_initial_growth' depends on axioms: [propext,
+ Quot.sound]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.nonmonotone_descent_counterexample' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.finite_affine_invariance_audit' depends on axioms: [propext]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.smallDescentWitnesses' does not depend on any axioms
+'Assembly256.Numerical.CollatzResidueSieve256Audit.smallDescentWitness' depends on axioms: [propext]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.small_descent_certificate' depends on axioms: [propext]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.exists_size_or_value_descent_of_small' depends on axioms: [propext,
+ Quot.sound]
+'Assembly256.Numerical.CollatzResidueSieve256Audit.worst_small_descent_witness' depends on axioms: [propext]
+'Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.oscillate' does not depend on any axioms
+'Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.Good' does not depend on any axioms
+'Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.local_descent_at_good' does not depend on any axioms
+'Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.bounded_good_event' does not depend on any axioms
+'Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.oscillate_iterate_four' depends on axioms: [propext,
+ Quot.sound]
+'Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.oscillate_same_size' depends on axioms: [propext,
+ Quot.sound]
+'Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.no_size_or_value_descent_from_four' depends on axioms: [propext,
+ Quot.sound]
+'Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.good_blocks_without_carry' depends on axioms: [propext,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.acceleratedStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_succ'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.acceleratedStep_eq_mod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.acceleratedStep_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.lt_of_size_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.StrictDescent' does not depend on any axioms
+'Assembly256.Integration.CollatzResidueSieve256.CarryOverflowNonPersistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.SizeDescentNonPersistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.AcceleratedCollatzConjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.strictDescent_of_carryOverflowNonPersistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.iterate_pos' depends on axioms: [propext, Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.reachesOne_of_strictDescent' depends on axioms: [propext, Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.acceleratedCollatz_of_carryOverflowNonPersistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.carryOverflowNonPersistence_of_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.carryOverflowNonPersistence_iff_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.sizeDescentNonPersistence_of_carryOverflowNonPersistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.carryOverflowNonPersistence_of_sizeDescentNonPersistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.sizeDescentNonPersistence_iff_carryOverflowNonPersistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Assembly256.Integration.CollatzResidueSieve256.acceleratedCollatz_of_sizeDescentNonPersistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.cycleOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.cycleCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.parityWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.Survives8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.CriticalDescentAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.HighOddDensityResidue256Conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.BoundedHighOddDensityResidue256Conjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256.CarryOverflowNonPersistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.SizeDescentNonPersistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.AcceleratedCollatzConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.EightStepDescentCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.acceleratedOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.acceleratedOrbit_succ'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.acceleratedOrbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.cycleOdds_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.cycleOdds_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.cycleCorrection_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.cycleCorrection_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.affine_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.affine_numerator_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.criticalDescentAt_iff_orbit_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.acceleratedOrbit_lt_of_descent_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.cycleOdds_eq_of_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.cycleCorrection_eq_of_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.parityWord_eq_of_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.acceleratedOrbit_modEq_of_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.cycleCorrection_le_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.acceleratedOrbit_lt_eight_of_odd_count_le_five_130' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256.acceleratedOrbit_lt_eight_of_odd_count_le_five_505' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256.survives8_iff_mod256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.acceleratedOrbit_eq_residue_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.acceleratedOrbit8_eq_residue_add_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.correctionRatioBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.correctionRatioBound_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.survives8_of_not_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.survives8_of_not_descent_505' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.counterexample_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.not_descent_of_survives8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.not_descent_iff_survives_or_exception' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256.eightStepDescentCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.carryOverflowNonPersistence_of_highOddDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256.acceleratedCollatz_of_highOddDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.highOddDensity_of_acceleratedCollatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.highOddDensity_iff_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256.survivorResidues' does not depend on any axioms
+'CollatzResidueSieve256.goodResidues' does not depend on any axioms
+'CollatzResidueSieve256.survives8_iff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.survivor_count' does not depend on any axioms
+'CollatzResidueSieve256.good_count' does not depend on any axioms
+'CollatzResidueSieve256.survivor_good_count' does not depend on any axioms
+'CollatzResidueSieve256.sizeDescentNonPersistence_iff_carryOverflowNonPersistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256.carryOverflowNonPersistence_iff_acceleratedCollatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256.CarryCage' depends on axioms: [propext, Quot.sound]
+'CollatzResidueSieve256.InSizeBand' depends on axioms: [propext, Quot.sound]
+'CollatzResidueSieve256.exists_size_descent_of_carryCage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.BoundedCarryCage' depends on axioms: [propext, Quot.sound]
+'CollatzResidueSieve256.exists_bounded_size_descent_of_boundedCarryCage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256.value_descent_does_not_imply_size_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256.descent_orbit_with_initial_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.mod256_orbit4_mod16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.mod256_orbit6_mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.mod256_orbit8_mod1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.modular_descent_of_small_odd_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.distance_to_lower_band_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.NumericalDescentCage' depends on axioms: [propext, Quot.sound]
+'CollatzResidueSieve256.value_descent_chain_forces_size_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.oneStep_value_descent_chain_forces_size_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256.survives8Decidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.survivor_finset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.good_finset_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzResidueSieve256.highOddVisitNonGrowth_residue256_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzResidueSieve256Audit.Countermodels.oscillate' does not depend on any axioms
+'CollatzResidueSieve256Audit.Countermodels.Good' does not depend on any axioms
+'CollatzResidueSieve256Audit.Countermodels.local_descent_at_good' does not depend on any axioms
+'CollatzResidueSieve256Audit.Countermodels.bounded_good_event' does not depend on any axioms
+'CollatzResidueSieve256Audit.Countermodels.oscillate_iterate_four' depends on axioms: [propext, Quot.sound]
+'CollatzResidueSieve256Audit.Countermodels.oscillate_same_size' depends on axioms: [propext, Quot.sound]
+'CollatzResidueSieve256Audit.Countermodels.no_size_or_value_descent_from_four' depends on axioms: [propext, Quot.sound]
+'CollatzResidueSieve256Audit.Countermodels.good_blocks_without_carry' depends on axioms: [propext, Quot.sound]

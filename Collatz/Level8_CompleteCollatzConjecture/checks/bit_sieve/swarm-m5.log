@@ -1,0 +1,73 @@
+'CollatzBitRunSieveIndependentAudit.acceleratedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.acceleratedOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.BoundedSizeDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.BoundedValueDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.acceleratedOrbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.acceleratedOrbit_succ'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.size_zero' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.size_one' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.size_two' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.size_three' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.size_four' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.size_five' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.size_six' depends on axioms: [propext, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.residue_one_orbit_at_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.residue_one_value_drop_at_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.residue_one_size_not_drop_at_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.residue_one_no_two_step_size_drop_at_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.no_two_step_size_drop_at_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.two_step_size_drop_at_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.two_step_size_drop_at_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.twentySeven_no_size_drop_sixty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.twentySeven_first_certified_drop_sixtyFive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.twentySeven_drop_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.twentySeven_reaches_one_seventy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.sevenHundredThree_no_value_drop_sixty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.sevenHundredThree_value_drop_eightyOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.sevenHundredThree_value_at_eightyOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.twentyTwoTwentyThree_no_size_drop_eightySeven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.twentyTwoTwentyThree_size_drop_eightyEight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.twentyTwoTwentyThree_drop_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.threeSevenEleven_reaches_one_oneHundredFifty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.one_reaches_one_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.two_reaches_one_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.three_reaches_one_at_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzBitRunSieveIndependentAudit.four_reaches_one_at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.five_reaches_one_at_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBitRunSieveIndependentAudit.six_reaches_one_at_six' depends on axioms: [propext, Classical.choice, Quot.sound]

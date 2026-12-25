@@ -1,0 +1,51 @@
+{
+  "source": "AffineCorrection.lean",
+  "sha256": "3c4fcdcec3da97bfdbc5471febd9aa60f3753e9483ac765ff32b3869f148c44a",
+  "lines": 389,
+  "imports": [
+    "import Mathlib"
+  ],
+  "options": [
+    "set_option warningAsError true"
+  ],
+  "forbidden_hits": {},
+  "declaration_count": 31,
+  "definitions": [
+    "acceleratedStep",
+    "acceleratedOrbit",
+    "cycleOdds",
+    "cycleCorrection",
+    "correctionSummand",
+    "OddSuffix"
+  ],
+  "theorems": [
+    "acceleratedOrbit_zero",
+    "acceleratedOrbit_succ",
+    "cycleOdds_zero",
+    "cycleCorrection_zero",
+    "cycleOdds_succ_of_even",
+    "cycleOdds_succ_of_odd",
+    "cycleCorrection_succ_of_even",
+    "cycleCorrection_succ_of_odd",
+    "two_mul_acceleratedStep_of_even",
+    "two_mul_acceleratedStep_of_odd",
+    "two_pow_mul_orbit_eq_three_pow_mul_add_correction",
+    "cycleOdds_le",
+    "cycleOdds_monotone",
+    "cycleCorrection_eq_zero_of_cycleOdds_eq_zero",
+    "cycleCorrection_pos_of_cycleOdds_pos",
+    "cycleCorrection_pos_iff_cycleOdds_pos",
+    "correctionSummand_add_one",
+    "cycleCorrection_eq_sum",
+    "cycleCorrection_scaled_bound",
+    "cycleCorrection_add_two_pow_bound",
+    "cycleCorrection_bound",
+    "cycleOdds_eq_zero_of_all_even",
+    "cycleCorrection_scaled_bound_eq_of_oddSuffix",
+    "cycleCorrection_add_two_pow_eq_of_oddSuffix",
+    "cycleCorrection_bound_eq_of_oddSuffix"
+  ],
+  "sealed_source_imports": [],
+  "lean_or_lake_invoked": false,
+  "scope": "Static audit only; elaboration, warnings, axioms and RSS require coordinator build."
+}

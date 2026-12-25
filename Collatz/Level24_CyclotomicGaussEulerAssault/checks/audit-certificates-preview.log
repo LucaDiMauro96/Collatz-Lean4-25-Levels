@@ -1,0 +1,6 @@
+'CollatzGaussEulerAssault.audit_critical_formula_k3_false' depends on axioms: [propext]
+'CollatzGaussEulerAssault.audit_full_order_factor_same_modulus_k4_false' depends on axioms: [propext]
+'CollatzGaussEulerAssault.audit_all_true_escape_weakening_k_eq_L' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzGaussEulerAssault.audit_euler_band_requires_nonDrop' depends on axioms: [propext, Classical.choice, Quot.sound]

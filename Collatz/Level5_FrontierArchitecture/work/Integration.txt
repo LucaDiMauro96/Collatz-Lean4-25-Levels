@@ -1,0 +1,144 @@
+namespace CollatzFrontierReduction
+
+/-- Binary length used throughout the frontier architecture. -/
+abbrev bitLength (n : ℕ) : ℕ := Nat.size n
+
+/- The common accelerated map and orbit are defined in the Level 6 component
+and are definitionally equal to every other component copy. -/
+
+/-- Ordinary boundedness of one orbit. -/
+abbrev OrbitBounded (n : ℕ) : Prop := CollatzLevel5Bounded.OrbitBounded n
+
+/-- Uniform strict power-of-two bound. -/
+abbrev PowerBounded (n : ℕ) : Prop := CollatzLevel5Bounded.PowerBounded n
+
+/-- Uniform bound on the binary length. -/
+abbrev SizeBounded (n : ℕ) : Prop := CollatzLevel5Bounded.SizeBounded n
+
+/-- Uniform finite support of the ordinary binary expansion. -/
+abbrev FiniteBitSupport (n : ℕ) : Prop := CollatzLevel5Bounded.FiniteBitSupport n
+
+/-- The component definitions of the accelerated map agree definitionally. -/
+theorem acceleratedStep_eq_bitLength_component (n : ℕ) :
+    acceleratedStep n = CollatzLevel5BitLength.acceleratedStep n := rfl
+
+/-- [P] Exact even-step bit-length decrease. -/
+theorem bitLength_acceleratedStep_of_even {n : ℕ} (hn : n % 2 = 0) :
+    bitLength (acceleratedStep n) = bitLength n - 1 :=
+  CollatzLevel5BitLength.size_acceleratedStep_of_even hn
+
+/-- [P] An odd step has only the outcomes `L` and `L + 1`. -/
+theorem bitLength_acceleratedStep_eq_or_eq_add_one_of_odd_pos {n : ℕ}
+    (hn : 0 < n) (hodd : n % 2 = 1) :
+    bitLength (acceleratedStep n) = bitLength n ∨
+      bitLength (acceleratedStep n) = bitLength n + 1 :=
+  CollatzLevel5BitLength.size_acceleratedStep_eq_or_eq_add_one_of_odd_pos hn hodd
+
+/-- [P] Exact overflow condition for the odd step. -/
+theorem bitLength_acceleratedStep_eq_add_one_iff_of_odd_pos {n : ℕ}
+    (hn : 0 < n) (hodd : n % 2 = 1) :
+    bitLength (acceleratedStep n) = bitLength n + 1 ↔
+      2 ^ (bitLength n + 1) ≤ 3 * n + 1 :=
+  CollatzLevel5BitLength.size_acceleratedStep_eq_add_one_iff_of_odd_pos hn hodd
+
+/-- [P] Exact non-overflow condition for the odd step. -/
+theorem bitLength_acceleratedStep_eq_iff_of_odd_pos {n : ℕ}
+    (hn : 0 < n) (hodd : n % 2 = 1) :
+    bitLength (acceleratedStep n) = bitLength n ↔
+      3 * n + 1 < 2 ^ (bitLength n + 1) :=
+  CollatzLevel5BitLength.size_acceleratedStep_eq_iff_of_odd_pos hn hodd
+
+/-- [P] The four bounded-orbit interfaces are equivalent. -/
+theorem orbitBounded_iff_powerBounded (n : ℕ) :
+    OrbitBounded n ↔ PowerBounded n :=
+  CollatzLevel5Bounded.orbitBounded_iff_powerBounded n
+
+theorem orbitBounded_iff_sizeBounded (n : ℕ) :
+    OrbitBounded n ↔ SizeBounded n :=
+  CollatzLevel5Bounded.orbitBounded_iff_sizeBounded n
+
+theorem orbitBounded_iff_finiteBitSupport (n : ℕ) :
+    OrbitBounded n ↔ FiniteBitSupport n :=
+  CollatzLevel5Bounded.orbitBounded_iff_finiteBitSupport n
+
+/-- [P] A power bound gives a positive-period point before time `2^L`. -/
+theorem exists_positive_period_of_powerBounded {n L : ℕ}
+    (h : ∀ m : ℕ, acceleratedOrbit n m < 2 ^ L) :
+    ∃ i p : ℕ, 0 < p ∧ i + p ≤ 2 ^ L ∧
+      acceleratedOrbit (acceleratedOrbit n i) p = acceleratedOrbit n i :=
+  CollatzLevel5Bounded.exists_positive_period_of_powerBounded h
+
+/-- [P] Packaged constructive finitary pigeonhole. -/
+theorem exists_positive_period_of_orbitBounded {n : ℕ} (hn : OrbitBounded n) :
+    ∃ L i p : ℕ, 0 < p ∧ i + p ≤ 2 ^ L ∧
+      acceleratedOrbit (acceleratedOrbit n i) p = acceleratedOrbit n i :=
+  CollatzLevel5Bounded.exists_positive_period_of_orbitBounded hn
+
+/-- Coherent 2-adic integers, reused for the Level 4 stabilization interface. -/
+abbrev Coherent2AdicInt := CollatzLevel5Coherent.Coherent2AdicInt
+
+/-- Diagonal natural image in the coherent inverse limit. -/
+abbrev natTo2Adic (n : ℕ) : Coherent2AdicInt := CollatzLevel5Coherent.natTo2Adic n
+
+/-- Level-4 stabilization of least nonnegative representatives. -/
+abbrev StabilizesFrom (z : Coherent2AdicInt) (L : ℕ) : Prop :=
+  CollatzLevel5Coherent.StabilizesFrom z L
+
+/-- Uniform coherent stabilization along an orbit. -/
+abbrev OrbitHighBitStabilization (n : ℕ) : Prop :=
+  CollatzLevel5Coherent.OrbitHighBitStabilization n
+
+/-- [P] Diagonal stabilization from `L` is exactly the bound `x < 2^L`. -/
+theorem stabilizesFrom_natTo2Adic_iff_lt_twoPow (x L : ℕ) :
+    StabilizesFrom (natTo2Adic x) L ↔ x < 2 ^ L :=
+  CollatzLevel5Coherent.stabilizesFrom_natTo2Adic_iff_lt_twoPow x L
+
+/-- [P] Boundedness is exactly uniform coherent high-bit stabilization. -/
+theorem orbitBounded_iff_orbitHighBitStabilization (n : ℕ) :
+    OrbitBounded n ↔ OrbitHighBitStabilization n :=
+  CollatzLevel5Coherent.orbitBounded_iff_orbitHighBitStabilization n
+
+/-- [P] Every diagonal natural is finitary; no uniform effective rank follows
+from stabilization alone. -/
+theorem isFinitaryProgram_natTo2Adic (x : ℕ) :
+    CollatzLevel5Coherent.IsFinitaryProgram (natTo2Adic x) :=
+  CollatzLevel5Coherent.isFinitaryProgram_natTo2Adic x
+
+/-- The bounded-orbit notion agrees with the generic Level 6 interface. -/
+theorem orbitBounded_iff_boundedOrbit (n : ℕ) :
+    OrbitBounded n ↔ BoundedOrbit acceleratedStep n := Iff.rfl
+
+/-- [H] Periodic part of the finitary carry obstruction. -/
+abbrev PeriodicFinitaryObstruction (T : ℕ → ℕ) : Prop :=
+  CollatzLevel5Periodic.FinitaryNaturalCycleExclusion T
+
+/-- [P] Periodic finitary obstruction is exactly positive cycle exclusion. -/
+theorem periodicFinitaryObstruction_iff_onlyTrivialPositiveCycles (T : ℕ → ℕ) :
+    PeriodicFinitaryObstruction T ↔ OnlyTrivialPositiveCycles T :=
+  CollatzLevel5Periodic.finitaryNaturalCycleExclusion_iff_onlyTrivialPositiveCycles T
+
+/-- [H] Aperiodic high-tail obstruction in the accelerated `limsup` sense.
+This is an explicit new interface, not the old ordinary-binary carry fact. -/
+abbrev AperiodicHighTailObstruction : Prop :=
+  ∀ n : ℕ, 1 < n → HasOddFrequencyLimSupBelow n thetaCrit
+
+/-- [P] Exact decomposition into periodic and aperiodic frontier inputs. -/
+theorem refinedCarry_iff_periodic_and_aperiodic :
+    RefinedFinitaryCarryObstruction ↔
+      PeriodicFinitaryObstruction acceleratedStep ∧ AperiodicHighTailObstruction := by
+  constructor
+  · intro h
+    exact ⟨(periodicFinitaryObstruction_iff_onlyTrivialPositiveCycles
+      acceleratedStep).mpr h.onlyTrivialCycles, h.below_threshold⟩
+  · rintro ⟨hp, ha⟩
+    exact { below_threshold := ha, onlyTrivialCycles :=
+      (periodicFinitaryObstruction_iff_onlyTrivialPositiveCycles acceleratedStep).mp hp }
+
+/-- [H] The penultimate package: Baker/cycle exclusion, finite-prefix rigidity
+and the separate carry-to-descent Lyapunov bridge. Every field remains open. -/
+abbrev Level6_PenultimateCarryAndBakerBridge : Prop := Level6
+
+/-- The final positive Collatz statement. It is not asserted without Level 6. -/
+abbrev Level7_CompleteCollatzConjecture : Prop := Level7
+
+end CollatzFrontierReduction

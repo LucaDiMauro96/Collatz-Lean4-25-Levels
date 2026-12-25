@@ -1,0 +1,12 @@
+{
+  "status": "all chunk digests, counts, and maxima agree",
+  "implementation": "divmod step; int.bit_length and int.bit_count features",
+  "records": 3194850,
+  "chunks": 64,
+  "maximum_orbit": 13557212,
+  "maximum_orbit_at_n_k": [
+    9663,
+    26
+  ],
+  "elapsed_seconds": 1.1701900579500943
+}

@@ -1,0 +1,89 @@
+{
+  "axioms": {
+    "allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "audit_source_exact_prefix": true,
+    "coverage_order_exact": true,
+    "declaration_inventory_exact": true,
+    "expected": 503,
+    "reports": 503
+  },
+  "key_statements": {
+    "checks": 55,
+    "exact_name_order_match": true,
+    "reports": 55,
+    "unique": 55,
+    "zero_diagnostics": true
+  },
+  "proof_audit_status": "PASS",
+  "proof_failures": [],
+  "release_metadata_gaps": [],
+  "release_metadata_status": "PASS",
+  "resources": {
+    "all_observed_under_13000000000": true,
+    "observed_max_bytes": 11357663232,
+    "observed_max_run": "integration-full",
+    "observed_peaks_bytes": {
+      "axioms-build": 11013644288,
+      "direct-build": 10875764736,
+      "integration-full": 11357663232,
+      "key-statements": 6920634368,
+      "lake-collatz": 10984914944,
+      "lake-env-direct": 11077050368,
+      "mathlib-baseline": 6908813312
+    },
+    "recorded_summary": {
+      "lake_jobs": 8731,
+      "limit_rss_bytes": 13000000000,
+      "mathlib_baseline_rss_bytes": 6908813312,
+      "max_overhead_rss_bytes": 4448849920,
+      "peak_check": "integration_full",
+      "peak_rss_bytes": 11357663232,
+      "peak_under_13000000000": true
+    }
+  },
+  "source": {
+    "bytes": 164006,
+    "components": [
+      {
+        "path": "Collatz/Level24_CyclotomicGaussEulerAssault/work/UniformEulerCore.inc.lean",
+        "sha256": "895262c0b5572ef080f4f3353fddb52bd202a0d2f38695f3a316fe2b658798e8"
+      },
+      {
+        "path": "Collatz/Level24_CyclotomicGaussEulerAssault/work/MasterAPI24.inc.lean",
+        "sha256": "f5a9e67136c260b8f9d15bbc9b6d089cd2b778b9b38ec13171d578d8fc2b1533"
+      },
+      {
+        "path": "Collatz/Level24_CyclotomicGaussEulerAssault/work/AllTrue.inc.lean",
+        "sha256": "a7a255540cc2383e50efdca499e49980a4780c039e249f495929d06e11ffe38f"
+      },
+      {
+        "path": "Collatz/Level24_CyclotomicGaussEulerAssault/work/AllTrueBound.inc.lean",
+        "sha256": "8137437d60027854782366f2ca511b901d168b2f41206b2e1f17058203941484"
+      },
+      {
+        "path": "Collatz/Level24_CyclotomicGaussEulerAssault/work/CriticalInjectivity.inc.lean",
+        "sha256": "d8aac0021212b6ebdf6a1cf27a30d8d79579e0952fb1f6e880a3cefa008f2c6c"
+      },
+      {
+        "path": "Collatz/Level24_CyclotomicGaussEulerAssault/work/GaussSnoc.inc.lean",
+        "sha256": "2809b30f993baa5a856149efa7d4cafa11fe4488d1c890791199b8665ea0d793"
+      },
+      {
+        "path": "Collatz/Level24_CyclotomicGaussEulerAssault/work/AuditCertificates.inc.lean",
+        "sha256": "4c5f507685b79637abb440bff3b28065df51eaa3f28722e7f74aed6aa82498db"
+      }
+    ],
+    "declarations": 503,
+    "doc_comments": 292,
+    "exact_deterministic_assembly": true,
+    "integration_full_byte_identical": true,
+    "lines": 3828,
+    "path": "Collatz/Level24_CyclotomicGaussEulerAssault/CollatzGaussEulerAssault.lean",
+    "sha256": "63c6b86dab81a5341ec5299915dd2ec71c573d7c384f11dc0cb9f8cc557487bf"
+  },
+  "status": "PASS_PINNED_NO_GAP"
+}

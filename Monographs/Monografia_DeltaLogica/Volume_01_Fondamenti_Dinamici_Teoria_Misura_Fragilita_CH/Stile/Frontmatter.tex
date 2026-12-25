@@ -1,0 +1,133 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  Frontespizio, nota metodologica, indice, introduzione
+% ============================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.2cm}
+
+{\color{intuizioneBlue}\rule{\textwidth}{1.4pt}}\\[0.35cm]
+{\small\scshape Collana di Logica Matematica e Sistemi Dinamici\par}
+{\color{intuizioneBlue}\rule{\textwidth}{0.5pt}}\\[1.8cm]
+
+{\Huge\bfseries Fondamenti e Sviluppi\\[0.35cm] della $\Delta$-Logica\par}
+
+\vspace{1.0cm}
+
+{\LARGE Volume I\par}
+\vspace{0.45cm}
+
+{\Large\itshape Fondamenti Dinamici, Teoria della Misura\\[0.2cm] e Fragilità dell'Ipotesi del Continuo\par}
+
+\vfill
+
+{\large Luca Di Mauro\par}
+\vspace{0.35cm}
+{\small Autore della teoria $\Delta$-Logica\par}
+
+\vspace{1.2cm}
+
+{\color{intuizioneBlue}\rule{0.55\textwidth}{0.5pt}}\\[0.35cm]
+{\small Edizione preliminare\ \textperiodcentered\ 2026\par}
+{\color{intuizioneBlue}\rule{\textwidth}{1.4pt}}\\[0.4cm]
+
+\end{titlepage}
+
+% ------------------------------------------------------------
+%  Nota metodologica e di trasparenza
+% ------------------------------------------------------------
+\chapter*{Nota Metodologica e di Trasparenza}
+\addcontentsline{toc}{chapter}{Nota Metodologica e di Trasparenza}
+\markboth{Nota Metodologica e di Trasparenza}{Nota Metodologica e di Trasparenza}
+
+Questo volume è un trattato didattico di logica matematica e teoria dei sistemi dinamici. Il suo scopo non è soltanto enunciare i risultati della $\Delta$-Logica, ma rendere trasparente ogni passaggio: che cosa si assume, che cosa si dimostra, che cosa si formalizza e che cosa resta un'ipotesi di lavoro.
+
+\medskip
+\noindent\textbf{Redazione assistita.} La stesura del testo è stata sviluppata con il supporto di \emph{Open Math OS}, un ambiente di ricerca matematica assistito da modelli linguistici. Open Math OS ha collaborato alla stesura della prosa, alla ricerca bibliografica, alla verifica della coerenza notazionale e alla preparazione dei riquadri di collegamento con il codice. Le scelte matematiche e la responsabilità editoriale restano dell'autore. Il lettore è invitato a trattare il testo come un documento scientifico da leggere criticamente, non come un oracolo.
+
+\medskip
+\noindent\textbf{Verifica formale.} Le definizioni e i teoremi richiamati nei riquadri \textsf{Lean~4} corrispondono a dichiarazioni del progetto Lean~4 \leanfile{DeltaLog}, i cui moduli principali sono \leanfile{DeltaLog/DeltaLogicBase.lean} e \leanfile{DeltaLog/DLNonTrivialModel.lean}. Il progetto è compilato con \texttt{lake build} contro \texttt{mathlib4}; le dichiarazioni sono controllate con \texttt{\#print axioms} e non contengono \texttt{sorry}, \texttt{admit} o assiomi dichiarati \emph{ad hoc}. Le uniche assunzioni sono quelle rese esplicite come campi di classe o come ipotesi di un teorema: esse sono parte della matematica che si sta studiando, non scorciatoie di verifica.
+
+\medskip
+\noindent\textbf{Dichiarazioni interne.} Nel sistema di moduli di Lean~4.33, una dichiarazione priva del modificatore \texttt{public} è interna al modulo e non viene esportata nell'interfaccia pubblica. Alcuni nomi citati nei riquadri \textsf{Lean~4} (per esempio \leanid{evalReal} o \leanid{EventuallyStable.hasFrequency}) sono dichiarazioni interne di \leanfile{DeltaLogicBase.lean}: compaiono nel sorgente e sono citate per il loro contenuto matematico, ma non sono richiamabili da un file esterno senza prima renderle \texttt{public}. Le dichiarazioni pubbliche (\leanid{MetaMultiverse}, \leanid{SymbolicMultiverse}, \leanid{ErgodicMultiverse}, \leanid{instErgodicNat}, \leanid{parity_traj_freq}, \leanid{tower_ch_fragile_ae}, ecc.) sono invece accessibili con un normale \texttt{import}. Questa distinzione è parte della trasparenza metodologica: il libro cita il codice reale, non un'API idealizzata.
+
+\medskip
+\noindent\textbf{Due livelli di lettura.} Il testo alterna due registri. Il primo è quello del matematico: definizioni, esempi, proposizioni, dimostrazioni. Il secondo è quello del verificatore: i riquadri \textsf{Lean~4} indicano il nome esatto della dichiarazione formale e il punto in cui essa vive nel codice. I due registri non si sostituiscono: una dimostrazione in prosa rende intelligibile il \emph{perché}; una dichiarazione Lean rende controllabile il \emph{che cosa}. Dove il testo usa un'analogia o un'immagine didattica, lo dichiara; dove enuncia un teorema, il lettore trova la prova completa o l'indicazione precisa di ciò che è assunto come ipotesi.
+
+\medskip
+\noindent\textbf{Onestà epistemica.} La $\Delta$-Logica non dimostra $\CH$ né $\neg\CH$ in $\ZFC$: sarebbe impossibile, per i teoremi di Gödel e Cohen. Essa propone un cambiamento di punto di vista: la verità di un enunciato viene studiata come fenomeno asintotico lungo traiettorie di modelli generici. Il volume distingue sempre tra:
+\begin{itemize}
+  \item ciò che è un teorema incondizionato del framework formale;
+  \item ciò che è condizionato a un'ipotesi strutturale (spesso un campo di classe, come \leanid{ErgodicMultiverse} o \leanid{CHMultiverse});
+  \item ciò che è un'interpretazione filosofica o un'analogia didattica.
+\end{itemize}
+Le tabelle dell'Appendice~A riassumono lo stato di ogni risultato. Il lettore che desidera vedere soltanto il codice può aprire i moduli citati; il lettore che desidera capire il senso del codice troverà qui il percorso inverso.
+
+\medskip
+\noindent\textbf{Convenzioni tipografiche.} I nomi tecnici di Lean~4 sono sempre racchiusi in \verb|\texttt{...}| o nel riquadro \textsf{Lean~4}; non compaiono mai come testo matematico grezzo. Nei riquadri \textsf{Lean~4}, per compatibilità tipografica con \texttt{pdflatex}, i simboli Unicode sono talvolta resi in sintassi ASCII (per esempio \texttt{->} per \(\to\), \texttt{forall} per \(\forall\), \texttt{<=} per \(\le\)); i nomi delle dichiarazioni e le segnature sono quelli esatti del progetto. I simboli \(\sqsubseteq\), \(\models\), \(\Delta\), \(\aleph\), \(\omega\) sono usati nel loro significato standard di teoria degli insiemi. La numerazione dei riquadri è per capitolo: \emph{Definizione 1.1}, \emph{Teorema 1.1}, ecc.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% ------------------------------------------------------------
+%  Introduzione al Volume
+% ------------------------------------------------------------
+\chapter*{Introduzione al Volume}
+\addcontentsline{toc}{chapter}{Introduzione al Volume}
+\markboth{Introduzione al Volume}{Introduzione al Volume}
+
+\section*{Il problema}
+
+La scoperta dell'indipendenza dell'Ipotesi del Continuo ($\CH$) dagli assiomi di $\ZFC$, dovuta a Kurt Gödel nel 1938 e a Paul Cohen nel 1963, è uno dei momenti che hanno cambiato il modo di intendere la matematica. Prima di allora, la domanda ``quanti punti ci sono sulla retta?'' sembrava avere una risposta oggettiva, scritta nella natura stessa dell'infinito. Dopo Gödel e Cohen sappiamo che gli assiomi usuali della teoria degli insiemi non stabiliscono se il continuo sia il primo cardinale non numerabile o se invece si trovi più in alto nella gerarchia degli alef. La domanda non è priva di senso: è semplicemente \emph{sotto-determinata} dagli assiomi.
+
+La reazione filosofica a questo fatto si è spesso divisa tra due poli. Il \emph{platonismo statico} sostiene che esista un universo dei insiemi, $V$, nel quale $\CH$ ha una verità definita, anche se non dimostrabile in $\ZFC$; il problema è che questa verità resta epistemologicamente inaccessibile e non spiega che cosa accada quando passiamo da un modello a un suo ampliamento. Il \emph{relativismo puro} sostiene che $\CH$ è vero in alcuni modelli e falso in altri, e che non c'è altro da dire; il problema è che questa posizione rischia di dissolvere la nozione stessa di verità e non offre alcuna invariante attraverso il cambiamento.
+
+La $\Delta$-Logica nasce da una domanda diversa, che potremmo formulare così: \emph{che cosa succede alla verità di un enunciato quando si cammina attraverso il multiverso?} Non si chiede più soltanto ``$\CH$ è vero?'', ma ``con che frequenza, lungo una traiettoria coerente di modelli generici, $\CH$ è vero?''. La verità puntuale $M \models \varphi$ viene sostituita da un segnale $v_T(\varphi,n) \in \{0,1\}$ che registra la verità di $\varphi$ al passo $n$ lungo una traiettoria $T = (M_n)_{n\in\N}$. La media di Cesàro di questo segnale, quando esiste, è un numero reale $\ell_T(\varphi) \in [0,1]$: è la \emph{frequenza asintotica} di $\varphi$ lungo $T$. Un enunciato può essere $\Delta$-vero ($\ell=1$), $\Delta$-falso ($\ell=0$), oppure oscillante ($0<\ell<1$, o privo di limite).
+
+\section*{Perché un trattato in tre volumi}
+
+Il progetto della $\Delta$-Logica non si esaurisce in un articolo. Esso intreccia tre tradizioni diverse:
+\begin{enumerate}
+  \item la teoria degli insiemi, con il forcing, i modelli generici, i cardinali e gli ordinali;
+  \item la teoria della misura e i sistemi dinamici, con lo shift, l'ergodicità, il mixing e il teorema di Birkhoff;
+  \item la logica e la teoria della dimostrazione, con la formalizzazione in Lean~4 e la verifica meccanica delle dimostrazioni.
+\end{enumerate}
+
+Il \textbf{Volume I} --- quello che il lettore ha tra le mani --- sviluppa i fondamenti dinamici, la teoria della misura e la fragilità dell'Ipotesi del Continuo. I capitoli~1--4 costruiscono il linguaggio: preliminari di teoria degli insiemi, architettura del multiverso, complessità ordinale, medie di Cesàro e attrattori logici. I capitoli~5--8 sviluppano la parte misuristica e i teoremi principali: l'assioma di regolarità asintotica, il teorema di Birkhoff, la tricotomia dinamica, la fragilità asintotica di $\CH$, il controesempio della parità e il modello non degenere di Bernoulli con la torre cardinale. L'Appendice~A offre la mappa completa verso il codice Lean~4.
+
+Il \textbf{Volume II} sviluppa la logica modale dinamica e i nomi di forcing: i moduli \leanfile{DLModalDynamic} e \leanfile{DLForcingNames}. Il \textbf{Volume III} sviluppa la complessità vettoriale, la spettralità e i collegamenti con la logica quantistica: i moduli \leanfile{DLSpectralALM}, \leanfile{DLHilbertian} e \leanfile{DLQuantumComplete}. I tre volumi condividono le stesse convenzioni e lo stesso nucleo formale; il lettore che ha assimilato il Volume~I può leggere i successivi senza ricominciare da capo.
+
+\section*{Come leggere questo libro}
+
+Ogni capitolo è costruito su cinque tipi di riquadri, riconoscibili dal colore:
+\begin{itemize}
+  \item \textbf{\textcolor{intuizioneBlue}{Intuizione}} (azzurro): l'idea fisica, probabilistica o dinamica prima del formalismo. Serve a dire \emph{che cosa si sta cercando} e perché vale la pena cercarlo.
+  \item \textbf{\textcolor{definizioneGreen}{Definizione}} (verde): la definizione rigorosa, con la spiegazione di ogni simbolo e di ogni ipotesi.
+  \item \textbf{\textcolor{esempioAmber}{Esempio}} (ambra): un caso concreto svolto passo dopo passo, di solito su $\N$, su $\{0,1\}^{\N}$ o su una successione esplicita.
+  \item \textbf{\textcolor{teoremaIndigo}{Teorema}} (indaco): l'enunciato completo, seguito dalla dimostrazione dettagliata. Ogni passaggio algebrico o logico è giustificato.
+  \item \textbf{\textsf{Lean~4}} (grigio): il collegamento esatto con le dichiarazioni di \leanfile{DeltaLogicBase.lean} e degli altri moduli. Non è un ornamento: è il luogo in cui la matematica del testo diventa un oggetto meccanicamente controllabile.
+\end{itemize}
+
+Al lettore che incontra per la prima volta la $\Delta$-Logica consiglio un percorso in due tempi. Al primo passaggio, legga i riquadri azzurri, verdi e ambra, e salti i riquadri tecnici e le dimostrazioni più lunghe: è il percorso che costruisce l'intuizione. Al secondo passaggio, torni sulle dimostrazioni e sui riquadri \textsf{Lean~4}: è il percorso che costruisce la competenza. Il libro è scritto perché entrambi i percorsi siano possibili senza salti logici.
+
+\section*{Notation e prerequisiti}
+
+Supponiamo che il lettore conosca la teoria elementare degli insiemi, i numeri naturali, i reali, i concetti di funzione iniettiva, suriettiva e biiettiva, e le basi dell'analisi reale (successioni, limiti, serie). Non supponiamo alcuna familiarità con il forcing, con la teoria degli ordinali o con Lean~4: questi argomenti sono introdotti nel Capitolo~1 e nel Capitolo~2 con cura didattica. Per comodità, fissiamo qui le convenzioni principali.
+
+\begin{itemize}
+  \item $\ZFC$ è la teoria degli insiemi di Zermelo--Fraenkel con l'Assioma di Scelta; $\CH$ è l'Ipotesi del Continuo, l'affermazione $2^{\aleph_0}=\aleph_1$.
+  \item Un \emph{modello} è un tipo astratto $M$ i cui elementi rappresentano universi insiemistici; la relazione $M \sqsubseteq N$ significa che $N$ è un'estensione generica di $M$ (intuitivamente, $N=M[G]$ per un filtro generico $G$).
+  \item Una \emph{traiettoria} è una successione $T=(M_n)_{n\in\N}$ con $M_n \sqsubseteq M_{n+1}$ per ogni $n$. Scriviamo $T_n$ per $M_n$.
+  \item Per un enunciato $\varphi$, $v_T(\varphi,n) = \truthValue(\varphi,T_n) \in \{0,1\}$ è il valore di verità al passo $n$, e
+  \[
+    \Freq_T(\varphi) \;=\; \lim_{N\to\infty} \frac{1}{N}\sum_{n=0}^{N-1} v_T(\varphi,n)
+  \]
+  è la frequenza di Cesàro, quando il limite esiste.
+  \item $\varphi$ è \emph{$\Delta$-vero} lungo $T$ se $\Freq_T(\varphi)=1$; è \emph{$\Delta$-falso} se $\Freq_T(\varphi)=0$; è \emph{indeterminato} se $0<\Freq_T(\varphi)<1$ o se il limite non esiste.
+\end{itemize}
+
+\noindent Il Capitolo~1 parte da zero: dalla domanda sull'indipendenza di $\CH$, dai richiami di ordinali e cardinali, dall'idea di valutazione dinamica, dalla gerarchia delle strutture di multiverso, e arriva a esempi completamente svolti, tra cui il modello giocattolo sui numeri naturali \leanid{instErgodicNat}. È il capitolo più lungo e più ``preliminare'' del volume; chi lo domina ha in mano le chiavi di tutti i capitoli successivi.
+
+\clearpage

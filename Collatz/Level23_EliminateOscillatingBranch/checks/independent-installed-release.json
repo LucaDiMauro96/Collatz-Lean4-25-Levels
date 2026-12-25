@@ -1,0 +1,405 @@
+{
+  "axioms": {
+    "allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exact_source_order_coverage": true,
+    "reports": 450,
+    "without_axioms": 6
+  },
+  "cyclotomic": {
+    "family_checked": [
+      3,
+      24
+    ],
+    "generic_odd_lifts": 213,
+    "k2_false": true,
+    "status": "PASS"
+  },
+  "even_tail_examples": {
+    "affine_numerator_scaling_counterexample": {
+      "A": 8,
+      "actual_affine_numerator_at_endpoint": 8,
+      "k": 0,
+      "m": 1,
+      "n": 8,
+      "tail_is_even": true,
+      "two_pow_m_times_A": 16
+    },
+    "conclusion": "Even steps freeze the canonical affine numerator; the requested example has an odd next step.",
+    "requested_n1_k2_m1_audit": {
+      "A": 4,
+      "C": 1,
+      "S": 1,
+      "actual_affine_numerator_at_endpoint": 16,
+      "endpoint": 2,
+      "endpoint_descends": false,
+      "k": 2,
+      "m": 1,
+      "n": 1,
+      "tail_is_even": false,
+      "two_pow_m_times_A": 8,
+      "unscaled_inequality": true
+    }
+  },
+  "failures": [],
+  "fuel": {
+    "chunks": [
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 1
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 257
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 513
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 769
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 1025
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 1281
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 1537
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 1793
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 2049
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 2305
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 2561
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 2817
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 3073
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 3329
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 3585
+      },
+      {
+        "all_true_at_150": true,
+        "length": 256,
+        "start": 3841
+      }
+    ],
+    "fuel_149_failures": [
+      3711
+    ],
+    "max_first_accelerated_time": 150,
+    "maximizers": [
+      3711
+    ],
+    "range": [
+      1,
+      4096
+    ],
+    "strict_window_checks_for_3_through_4096": 4094
+  },
+  "limitations": [
+    "No Lean/Lake process was invoked by this audit.",
+    "Python validates supplied kernel records, not their authenticity.",
+    "NO GAP FOUND is scoped to the reviewed 67 additions and exact sealed prefix, not a new independent kernel proof."
+  ],
+  "literal_even_tail": {
+    "frozen_affine_identities": 2714,
+    "note": "Finite checks test the affine and non-drop implications, not existence of a minimal counterexample.",
+    "positive_time_nondrop_implications": 690,
+    "range": "0<=n<=64, 0<=k<=20, tails contained through time 25",
+    "status": "PASS",
+    "zero_time_strict_inequality_rejections": 65
+  },
+  "manual_statement_review": "NO GAP FOUND",
+  "open_premises": {
+    "FiniteSupportNonTrapping": "OPEN",
+    "NoCompensatedDropWindow": "OPEN",
+    "OscillatingNonCompensation": "OPEN as an arithmetic frontier; derived only from NoCompensatedDropWindow",
+    "unconditional_Collatz_claimed": false
+  },
+  "orbits": {
+    "actual_unscaled_descent_equivalence_checks_on_even_tails": 5112,
+    "affine_checks": 2665,
+    "crossmultiplied_cap_checks": 2665,
+    "even_tail_freeze_checks": 5112,
+    "negative_odd_exponent_count": 0,
+    "odd_last_lower_bound_checks": 1277,
+    "range": "0 <= n <= 64, 0 <= k <= 40, tails contained in the same prefix",
+    "scaled_base_descent_equivalence_checks": 5112,
+    "scaled_base_nondrop_equivalence_checks": 5112,
+    "scaled_nondrop_checks_when_endpoint_not_below_n": 1538,
+    "truncated_cap_checks": 2665,
+    "weighted_odd_sum_checks": 2665
+  },
+  "recorded_kernel_evidence": {
+    "lake_jobs": 8730,
+    "peak_rss_bytes": 11574628352,
+    "public_checks": 50,
+    "validated_not_rerun": true
+  },
+  "review_scope": "All 67 declarations after the exact sealed prefix; literal even-tail, E membership/pair fold, A, C, D and F; supplied kernel records checked separately.",
+  "sealed_prefix": {
+    "exact_after_namespace_rename": true,
+    "lines": 2509,
+    "sha256": "f815606575a3eb1107439d7f68a328c744a862bc4dfcb3231c5b4ef4813bef32"
+  },
+  "source": {
+    "bytes": 132108,
+    "declarations": 450,
+    "lines": 3108,
+    "new_declarations_reviewed": 67,
+    "path": "Collatz/Level23_EliminateOscillatingBranch/CollatzEliminateOscillating.lean",
+    "sha256": "b6da40eb744a344f7e4c3ac5abca8ed4a8a072f19620dade9e18bb6d26900215"
+  },
+  "static_policy": {
+    "diagnostics": {
+      "axioms-build.log": 0,
+      "direct-build.log": 0,
+      "integration-full.log": 0,
+      "key-statements.log": 0,
+      "lake-collatz.log": 0,
+      "lake-env-direct.log": 0
+    },
+    "forbidden": {}
+  },
+  "status": "PASS_NO_GAP_FOUND_IN_REVIEWED_SCOPE",
+  "word_metrics": {
+    "depth_12": [
+      65888,
+      35
+    ],
+    "rejected_all_word_value_527345_absent_from_source": true,
+    "rows": [
+      {
+        "depth": 0,
+        "direct_maxima": [
+          0,
+          0
+        ],
+        "joint_fold": [
+          0,
+          0
+        ],
+        "matches_lean_certificate": true,
+        "nonrebel_words": 0,
+        "words": 1
+      },
+      {
+        "depth": 1,
+        "direct_maxima": [
+          0,
+          1
+        ],
+        "joint_fold": [
+          0,
+          1
+        ],
+        "matches_lean_certificate": true,
+        "nonrebel_words": 1,
+        "words": 2
+      },
+      {
+        "depth": 2,
+        "direct_maxima": [
+          2,
+          3
+        ],
+        "joint_fold": [
+          2,
+          3
+        ],
+        "matches_lean_certificate": true,
+        "nonrebel_words": 3,
+        "words": 4
+      },
+      {
+        "depth": 3,
+        "direct_maxima": [
+          4,
+          1
+        ],
+        "joint_fold": [
+          4,
+          1
+        ],
+        "matches_lean_certificate": true,
+        "nonrebel_words": 4,
+        "words": 8
+      },
+      {
+        "depth": 4,
+        "direct_maxima": [
+          20,
+          3
+        ],
+        "joint_fold": [
+          20,
+          3
+        ],
+        "matches_lean_certificate": true,
+        "nonrebel_words": 11,
+        "words": 16
+      },
+      {
+        "depth": 5,
+        "direct_maxima": [
+          76,
+          16
+        ],
+        "joint_fold": [
+          76,
+          16
+        ],
+        "matches_lean_certificate": true,
+        "nonrebel_words": 26,
+        "words": 32
+      },
+      {
+        "depth": 6,
+        "direct_maxima": [
+          152,
+          5
+        ],
+        "joint_fold": [
+          152,
+          5
+        ],
+        "matches_lean_certificate": true,
+        "nonrebel_words": 42,
+        "words": 64
+      },
+      {
+        "depth": 7,
+        "direct_maxima": [
+          520,
+          12
+        ],
+        "joint_fold": [
+          520,
+          12
+        ],
+        "matches_lean_certificate": true,
+        "nonrebel_words": 99,
+        "words": 128
+      },
+      {
+        "depth": 8,
+        "direct_maxima": [
+          1688,
+          130
+        ],
+        "joint_fold": [
+          1688,
+          130
+        ],
+        "matches_lean_certificate": true,
+        "nonrebel_words": 219,
+        "words": 256
+      },
+      {
+        "depth": 9,
+        "direct_maxima": [
+          3376,
+          13
+        ],
+        "joint_fold": [
+          3376,
+          13
+        ],
+        "matches_lean_certificate": true,
+        "nonrebel_words": 382,
+        "words": 512
+      },
+      {
+        "depth": 10,
+        "direct_maxima": [
+          10640,
+          37
+        ],
+        "joint_fold": [
+          10640,
+          37
+        ],
+        "matches_lean_certificate": true,
+        "nonrebel_words": 848,
+        "words": 1024
+      },
+      {
+        "depth": 11,
+        "direct_maxima": [
+          21280,
+          17
+        ],
+        "joint_fold": [
+          21280,
+          17
+        ],
+        "matches_lean_certificate": true,
+        "nonrebel_words": 1486,
+        "words": 2048
+      },
+      {
+        "depth": 12,
+        "direct_maxima": [
+          65888,
+          35
+        ],
+        "joint_fold": [
+          65888,
+          35
+        ],
+        "matches_lean_certificate": true,
+        "nonrebel_words": 3302,
+        "words": 4096
+      }
+    ],
+    "scope": "non-rebel correction AND non-rebel critical, with rebel scores discarded as (0,0)",
+    "status": "PASS",
+    "threshold_checks": 33234,
+    "weighted_word_corrections": 8191
+  }
+}

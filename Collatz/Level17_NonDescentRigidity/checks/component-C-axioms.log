@@ -1,0 +1,48 @@
+'CollatzNonDescentRigidity.affine_mul_le_of_le' does not depend on any axioms
+'CollatzNonDescentRigidity.affine_tsub_mul_le' depends on axioms: [propext]
+'CollatzNonDescentRigidity.affine_tsub_mul_le_of_le' depends on axioms: [propext]
+'CollatzNonDescentRigidity.affine_sub_mul_le_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.affine_mul_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.affine_mul_eq_iff' does not depend on any axioms
+'CollatzNonDescentRigidity.affine_endpoint_lt_of_two_mul_le_of_correction_lt' depends on axioms: [propext]
+'CollatzNonDescentRigidity.affine_le_add_div_iff' depends on axioms: [propext]
+'CollatzNonDescentRigidity.nonDescent_mul_le' depends on axioms: [propext]
+'CollatzNonDescentRigidity.nonDescent_tsub_mul_le' depends on axioms: [propext]
+'CollatzNonDescentRigidity.nonDescent_tsub_mul_le_of_gap' depends on axioms: [propext]
+'CollatzNonDescentRigidity.nonDescent_sub_mul_le_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.nonDescent_le_add_div' depends on axioms: [propext]
+'CollatzNonDescentRigidity.exists_iterate_lt_of_two_mul_le_of_correction_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzNonDescentRigidity.iterate_add_of_fixed' does not depend on any axioms
+'CollatzNonDescentRigidity.isPeriodicPt_of_fixed' does not depend on any axioms
+'CollatzNonDescentRigidity.ratio_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.ratio_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.ratio_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.ratio_le_iff_le_of_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.ratio_lt_iff_lt_of_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.ratio_eq_iff_eq_of_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.nonDescent_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.nonDescent_ratio_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.nonDescent_ratio_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.nonDescent_ratio_eq_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.NonDescentPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.nonDescent_two_pow_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.nonDescent_gap_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.nonDescent_gap_mul_le_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.nonDescent_le_correction_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.exists_descent_of_two_mul_le_of_correction_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzNonDescentRigidity.nonDescent_correction_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.correction_ratio_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.correction_ratio_lt_of_orbit_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.correction_ratio_lt_of_nonDescent_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzNonDescentRigidity.correction_ratio_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.correction_ratio_eq_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzNonDescentRigidity.isPeriodicPt_acceleratedStep_of_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzNonDescentRigidity.acceleratedOrbit_add_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

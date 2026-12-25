@@ -1,0 +1,8 @@
+results/Collatz/Level14_CarryBarrierIsolation/CollatzCarryBarrier.lean: OK
+results/integration-manifest.json: OK
+audit_release.py: OK
+audit_finite_certificate.py: OK
+assemble_release.py: OK
+siege_gate.py: OK
+verify_component.sh: OK
+verify_release.sh: OK

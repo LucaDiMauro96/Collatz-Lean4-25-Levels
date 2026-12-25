@@ -1,0 +1,9 @@
+{
+  "affine_samples": 2688,
+  "empty_pairs": 30,
+  "nontrapping": "OPEN: no infinite family can be inferred from this finite search; no counterexample was found or asserted",
+  "output": "/workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level21_MinimalCounterexampleBridge/work/audit_results.json",
+  "pairs": 78,
+  "status": "PASS",
+  "words": 8191
+}

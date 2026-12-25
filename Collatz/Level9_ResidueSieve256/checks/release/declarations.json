@@ -1,0 +1,2847 @@
+{
+  "source": "Collatz/Level9_ResidueSieve256/CollatzResidueSieve256.lean",
+  "module": "Collatz.Level9_ResidueSieve256.CollatzResidueSieve256",
+  "declarations": [
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedStep",
+      "kind": "def",
+      "line": 35,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit",
+      "kind": "def",
+      "line": 39,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 41,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 43,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_add",
+      "kind": "theorem",
+      "line": 47,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_one",
+      "kind": "theorem",
+      "line": 52,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 56,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 60,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.two_mul_acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 65,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.two_mul_acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 70,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.orbitOdds",
+      "kind": "def",
+      "line": 79,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.affineCorrection",
+      "kind": "def",
+      "line": 84,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.orbitOdds_zero",
+      "kind": "theorem",
+      "line": 91,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.orbitOdds_succ",
+      "kind": "theorem",
+      "line": 93,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.affineCorrection_zero",
+      "kind": "theorem",
+      "line": 97,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.affineCorrection_succ",
+      "kind": "theorem",
+      "line": 99,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.affine_identity",
+      "kind": "theorem",
+      "line": 106,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.Survives8",
+      "kind": "def",
+      "line": 141,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.CriticalDescentAt",
+      "kind": "def",
+      "line": 145,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.criticalDescentAt_iff_orbit_lt",
+      "kind": "theorem",
+      "line": 151,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.EightStepDescentCertificate",
+      "kind": "def",
+      "line": 184,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.HighOddDensityResidue256Conjecture",
+      "kind": "def",
+      "line": 194,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.SurvivorValueDescent",
+      "kind": "def",
+      "line": 199,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.highOddDensity_iff_survivorValueDescent",
+      "kind": "theorem",
+      "line": 204,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.BoundedHighOddDensityResidue256Conjecture",
+      "kind": "def",
+      "line": 215,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.highOddDensity_of_bounded",
+      "kind": "theorem",
+      "line": 221,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.large_value_descent_of_highOddDensity",
+      "kind": "theorem",
+      "line": 230,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.small_descent_fin",
+      "kind": "theorem",
+      "line": 243,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.small_value_descent",
+      "kind": "theorem",
+      "line": 248,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.CarryOverflowNonPersistence",
+      "kind": "def",
+      "line": 254,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.AcceleratedCollatzConjecture",
+      "kind": "def",
+      "line": 259,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.carryOverflowNonPersistence_of_highOddDensity",
+      "kind": "theorem",
+      "line": 264,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.lt_of_size_lt",
+      "kind": "theorem",
+      "line": 276,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.StrictNumericalDescent",
+      "kind": "def",
+      "line": 282,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.strictNumericalDescent_of_carry",
+      "kind": "theorem",
+      "line": 287,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedStep_pos",
+      "kind": "theorem",
+      "line": 298,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_pos",
+      "kind": "theorem",
+      "line": 308,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedCollatz_of_carry",
+      "kind": "theorem",
+      "line": 317,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedCollatz_of_highOddDensity",
+      "kind": "theorem",
+      "line": 335,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.highOddDensity_of_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 344,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.highOddDensity_iff_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 362,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedStep",
+      "kind": "def",
+      "line": 389,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit",
+      "kind": "def",
+      "line": 393,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affineState",
+      "kind": "def",
+      "line": 398,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.cycleOdds",
+      "kind": "def",
+      "line": 406,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affineCorrection",
+      "kind": "def",
+      "line": 409,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.parityWord",
+      "kind": "def",
+      "line": 412,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 415,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 418,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affineState_zero",
+      "kind": "theorem",
+      "line": 422,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affineState_succ",
+      "kind": "theorem",
+      "line": 425,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affine_identity",
+      "kind": "theorem",
+      "line": 433,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affine_numerator_dvd",
+      "kind": "theorem",
+      "line": 483,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_eq_affine_div",
+      "kind": "theorem",
+      "line": 488,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affine_numerator_modEq",
+      "kind": "theorem",
+      "line": 496,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.even_iff_even_of_modEq_two",
+      "kind": "theorem",
+      "line": 501,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_modEq_two_aux",
+      "kind": "theorem",
+      "line": 509,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affineState_eq_of_modEq",
+      "kind": "theorem",
+      "line": 524,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.cycleOdds_eq_of_modEq",
+      "kind": "theorem",
+      "line": 538,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affineCorrection_eq_of_modEq",
+      "kind": "theorem",
+      "line": 543,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_modEq_of_modEq",
+      "kind": "theorem",
+      "line": 549,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_modEq_two_of_modEq",
+      "kind": "theorem",
+      "line": 568,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.modEq_of_mod_eq_of_lt",
+      "kind": "theorem",
+      "line": 574,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.parityWord_eq_of_modEq",
+      "kind": "theorem",
+      "line": 580,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.cycleOdds_le",
+      "kind": "theorem",
+      "line": 593,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affineCorrection_add_two_pow_le",
+      "kind": "theorem",
+      "line": 609,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affineCorrection_le_sharp",
+      "kind": "theorem",
+      "line": 654,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affineCorrection_lt_three_pow",
+      "kind": "theorem",
+      "line": 666,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_lt_of_descent_test",
+      "kind": "theorem",
+      "line": 680,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_lt_iff_descent_test",
+      "kind": "theorem",
+      "line": 700,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_lt_iff_threshold",
+      "kind": "theorem",
+      "line": 719,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_lt_of_odd_count_le",
+      "kind": "theorem",
+      "line": 730,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_lt_eight_of_odd_count_le_five_130",
+      "kind": "theorem",
+      "line": 748,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_lt_eight_of_odd_count_le_five",
+      "kind": "theorem",
+      "line": 764,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.acceleratedStep",
+      "kind": "def",
+      "line": 798,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.acceleratedOrbit",
+      "kind": "def",
+      "line": 802,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.cycleOdds",
+      "kind": "def",
+      "line": 806,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.cycleCorrection",
+      "kind": "def",
+      "line": 812,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.Survives8",
+      "kind": "def",
+      "line": 820,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.descent_of_base",
+      "kind": "theorem",
+      "line": 824,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.survives_of_not_descent_130",
+      "kind": "theorem",
+      "line": 832,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.baseCertificate",
+      "kind": "theorem",
+      "line": 855,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.correctionRatioBound",
+      "kind": "theorem",
+      "line": 862,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.correctionRatioBound_attained",
+      "kind": "theorem",
+      "line": 870,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.smallCertificate",
+      "kind": "theorem",
+      "line": 876,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.survives8_of_not_descent",
+      "kind": "theorem",
+      "line": 884,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.survives8_of_not_descent_505",
+      "kind": "theorem",
+      "line": 898,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.counterexample_25",
+      "kind": "theorem",
+      "line": 907,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.exceptionCertificate",
+      "kind": "theorem",
+      "line": 914,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.not_descent_of_survives8",
+      "kind": "theorem",
+      "line": 923,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Threshold.Collatz.Level9.ResidueSieve256.not_descent_iff_survives_or_exception",
+      "kind": "theorem",
+      "line": 945,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.acceleratedStep",
+      "kind": "def",
+      "line": 986,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.acceleratedOrbit",
+      "kind": "def",
+      "line": 990,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.ResidueProfile",
+      "kind": "structure",
+      "line": 995,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.residueProfile",
+      "kind": "def",
+      "line": 1006,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.cycleOdds",
+      "kind": "def",
+      "line": 1016,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.affineCorrection",
+      "kind": "def",
+      "line": 1020,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.parityWordMask",
+      "kind": "def",
+      "line": 1024,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.Survives8",
+      "kind": "def",
+      "line": 1029,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survives8Decidable",
+      "kind": "instance",
+      "line": 1033,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survives8b",
+      "kind": "def",
+      "line": 1037,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.good8b",
+      "kind": "def",
+      "line": 1041,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survives8b_eq_true",
+      "kind": "theorem",
+      "line": 1045,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.good8b_eq_true",
+      "kind": "theorem",
+      "line": 1049,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.residueTable",
+      "kind": "def",
+      "line": 1053,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.residueTable_eq",
+      "kind": "theorem",
+      "line": 1312,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.tableProfile",
+      "kind": "def",
+      "line": 1317,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.tableProfile_eq",
+      "kind": "theorem",
+      "line": 1321,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.residueTable_length",
+      "kind": "theorem",
+      "line": 1328,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survivorResidues",
+      "kind": "def",
+      "line": 1332,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.goodResidues",
+      "kind": "def",
+      "line": 1336,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survivor_filter_eq",
+      "kind": "theorem",
+      "line": 1340,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.good_filter_eq",
+      "kind": "theorem",
+      "line": 1345,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survivor_count",
+      "kind": "theorem",
+      "line": 1350,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.good_count",
+      "kind": "theorem",
+      "line": 1354,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survivor_filter_count",
+      "kind": "theorem",
+      "line": 1358,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.good_filter_count",
+      "kind": "theorem",
+      "line": 1363,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.mem_survivorResidues_iff",
+      "kind": "theorem",
+      "line": 1368,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.mem_goodResidues_iff",
+      "kind": "theorem",
+      "line": 1374,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survives8_iff_mem",
+      "kind": "theorem",
+      "line": 1380,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survives8_mod_iff",
+      "kind": "theorem",
+      "line": 1386,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.survivorResidues_nodup",
+      "kind": "theorem",
+      "line": 1391,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Table.Collatz.Level9.ResidueSieve256.Kernel.goodResidues_nodup",
+      "kind": "theorem",
+      "line": 1394,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.InSizeBand",
+      "kind": "def",
+      "line": 1422,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.NumericalDescentCage",
+      "kind": "def",
+      "line": 1427,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.CarryCage",
+      "kind": "def",
+      "line": 1433,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.CarryCage.ofNumericalDescent",
+      "kind": "theorem",
+      "line": 1438,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.size_eq_of_band_bounds",
+      "kind": "theorem",
+      "line": 1446,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.band_bounds_of_size_eq",
+      "kind": "theorem",
+      "line": 1454,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.exists_size_descent_of_carryCage",
+      "kind": "theorem",
+      "line": 1467,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.exists_size_descent_of_numericalDescentCage",
+      "kind": "theorem",
+      "line": 1491,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.exists_iterate_below_band",
+      "kind": "theorem",
+      "line": 1498,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.BoundedNumericalDescentCage",
+      "kind": "def",
+      "line": 1507,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.BoundedCarryCage",
+      "kind": "def",
+      "line": 1513,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.BoundedCarryCage.ofNumericalDescent",
+      "kind": "theorem",
+      "line": 1519,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.BoundedCarryCage.carryCage",
+      "kind": "theorem",
+      "line": 1526,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.carryCage_of_threshold",
+      "kind": "theorem",
+      "line": 1535,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.exists_bounded_size_descent_of_boundedCarryCage",
+      "kind": "theorem",
+      "line": 1552,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.exists_bounded_size_descent_of_boundedNumericalDescentCage",
+      "kind": "theorem",
+      "line": 1589,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.exists_bounded_iterate_below_band",
+      "kind": "theorem",
+      "line": 1599,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.OneStepNumericalDescentCage",
+      "kind": "def",
+      "line": 1610,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Cage.CollatzResidueSieve256.SizeCage.NumericalDescentCage.ofOneStep",
+      "kind": "theorem",
+      "line": 1614,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedStep",
+      "kind": "def",
+      "line": 1699,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit",
+      "kind": "def",
+      "line": 1703,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 1705,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 1707,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_succ'",
+      "kind": "theorem",
+      "line": 1711,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": true
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 1715,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 1719,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.two_mul_acceleratedStep_of_even",
+      "kind": "theorem",
+      "line": 1724,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.two_mul_acceleratedStep_of_odd",
+      "kind": "theorem",
+      "line": 1729,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedStep_modEq",
+      "kind": "theorem",
+      "line": 1738,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_modEq_full",
+      "kind": "theorem",
+      "line": 1760,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_modEq_of_le",
+      "kind": "theorem",
+      "line": 1772,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_parity_eq",
+      "kind": "theorem",
+      "line": 1779,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.parityWord",
+      "kind": "def",
+      "line": 1786,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.parityWord_eq_of_modEq",
+      "kind": "theorem",
+      "line": 1790,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.parityWordPrefix",
+      "kind": "def",
+      "line": 1797,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.parityWordPrefix_parityWord",
+      "kind": "theorem",
+      "line": 1801,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.dyadicResidue",
+      "kind": "def",
+      "line": 1806,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.dyadicResidue_restrict",
+      "kind": "theorem",
+      "line": 1809,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.modEq_two_pow_iff",
+      "kind": "theorem",
+      "line": 1814,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.eq_of_dyadicResidue_eq_and_div_eq",
+      "kind": "theorem",
+      "line": 1819,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.residue256_to64",
+      "kind": "theorem",
+      "line": 1824,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.residue64_to16",
+      "kind": "theorem",
+      "line": 1827,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.residue256_to64_to16",
+      "kind": "theorem",
+      "line": 1831,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.residue16_to1",
+      "kind": "theorem",
+      "line": 1835,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.parityWord4_eq_of_mod16",
+      "kind": "theorem",
+      "line": 1839,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.parityWord6_eq_of_mod64",
+      "kind": "theorem",
+      "line": 1845,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.parityWord8_eq_of_mod256",
+      "kind": "theorem",
+      "line": 1851,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.cycleOdds",
+      "kind": "def",
+      "line": 1857,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.cycleOdds_zero",
+      "kind": "theorem",
+      "line": 1861,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.cycleOdds_eq_of_modEq",
+      "kind": "theorem",
+      "line": 1864,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.SurvivesAt",
+      "kind": "def",
+      "line": 1877,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.Survives8",
+      "kind": "def",
+      "line": 1880,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.survivesAt_iff_of_modEq",
+      "kind": "theorem",
+      "line": 1882,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.ResidueStable",
+      "kind": "def",
+      "line": 1887,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.survivesAt_residueStable",
+      "kind": "theorem",
+      "line": 1890,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.residueStable_mono",
+      "kind": "theorem",
+      "line": 1896,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.residueStable_iff_mod",
+      "kind": "theorem",
+      "line": 1902,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.survives8_iff_of_mod256",
+      "kind": "theorem",
+      "line": 1907,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.survives8_iff_mod256",
+      "kind": "theorem",
+      "line": 1913,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.mod256_orbit4_mod16",
+      "kind": "theorem",
+      "line": 1919,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.mod256_orbit6_mod4",
+      "kind": "theorem",
+      "line": 1926,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.mod64_orbit4_mod4",
+      "kind": "theorem",
+      "line": 1933,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.mod16_orbit2_mod4",
+      "kind": "theorem",
+      "line": 1940,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.mod256_orbit8_mod1",
+      "kind": "theorem",
+      "line": 1947,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.mod64_does_not_determine_survives8",
+      "kind": "theorem",
+      "line": 1952,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_eq_add_of_affine",
+      "kind": "theorem",
+      "line": 1958,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_modEq_three_pow_of_affine",
+      "kind": "theorem",
+      "line": 1972,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.eq_mod_add_two_pow_mul_div",
+      "kind": "theorem",
+      "line": 1981,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_eq_residue_add_of_affine",
+      "kind": "theorem",
+      "line": 1986,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit8_eq_residue_add_of_affine",
+      "kind": "theorem",
+      "line": 1995,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.acceleratedStep",
+      "kind": "def",
+      "line": 2028,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.acceleratedOrbit",
+      "kind": "def",
+      "line": 2032,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.cycleOdds",
+      "kind": "def",
+      "line": 2035,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.cycleCorrection",
+      "kind": "def",
+      "line": 2040,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.Survives8",
+      "kind": "abbrev",
+      "line": 2047,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.survivorResidues256",
+      "kind": "def",
+      "line": 2050,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.survivor_list_certificate",
+      "kind": "theorem",
+      "line": 2056,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.survivor_count",
+      "kind": "theorem",
+      "line": 2062,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.good_count",
+      "kind": "theorem",
+      "line": 2066,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.survivor_list_nodup",
+      "kind": "theorem",
+      "line": 2072,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.universal_correction_bound_certificate",
+      "kind": "theorem",
+      "line": 2076,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.good_power_gap_certificate",
+      "kind": "theorem",
+      "line": 2082,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.correction_bound_by_odds_certificate",
+      "kind": "theorem",
+      "line": 2088,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.sharp_good_correction_witness",
+      "kind": "theorem",
+      "line": 2096,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.classCutoff",
+      "kind": "def",
+      "line": 2102,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.maximum_classCutoff",
+      "kind": "theorem",
+      "line": 2108,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.cutoff_arithmetic",
+      "kind": "theorem",
+      "line": 2113,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.finite_nonDescent_certificate",
+      "kind": "theorem",
+      "line": 2118,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.sharp_cutoff_counterexample",
+      "kind": "theorem",
+      "line": 2125,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.lsb_shortcut_counterexample",
+      "kind": "theorem",
+      "line": 2130,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.modulus_128_insufficient",
+      "kind": "theorem",
+      "line": 2135,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.survivor_growth_counterexample",
+      "kind": "theorem",
+      "line": 2140,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.value_descent_does_not_imply_size_descent",
+      "kind": "theorem",
+      "line": 2145,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.descent_orbit_with_initial_growth",
+      "kind": "theorem",
+      "line": 2152,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.nonmonotone_descent_counterexample",
+      "kind": "theorem",
+      "line": 2158,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.finite_affine_invariance_audit",
+      "kind": "theorem",
+      "line": 2164,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.smallDescentWitnesses",
+      "kind": "def",
+      "line": 2175,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.smallDescentWitness",
+      "kind": "def",
+      "line": 2212,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.small_descent_certificate",
+      "kind": "theorem",
+      "line": 2216,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.exists_size_or_value_descent_of_small",
+      "kind": "theorem",
+      "line": 2224,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Numerical.CollatzResidueSieve256Audit.worst_small_descent_witness",
+      "kind": "theorem",
+      "line": 2238,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.oscillate",
+      "kind": "def",
+      "line": 2266,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.Good",
+      "kind": "abbrev",
+      "line": 2269,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.local_descent_at_good",
+      "kind": "theorem",
+      "line": 2273,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.bounded_good_event",
+      "kind": "theorem",
+      "line": 2280,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.oscillate_iterate_four",
+      "kind": "theorem",
+      "line": 2287,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.oscillate_same_size",
+      "kind": "theorem",
+      "line": 2301,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.no_size_or_value_descent_from_four",
+      "kind": "theorem",
+      "line": 2311,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Models.CollatzResidueSieve256Audit.Countermodels.good_blocks_without_carry",
+      "kind": "theorem",
+      "line": 2321,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.acceleratedStep",
+      "kind": "def",
+      "line": 2355,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit",
+      "kind": "def",
+      "line": 2359,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 2361,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 2364,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_succ'",
+      "kind": "theorem",
+      "line": 2369,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": true
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_add",
+      "kind": "theorem",
+      "line": 2374,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.acceleratedStep_eq_mod",
+      "kind": "theorem",
+      "line": 2380,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.acceleratedStep_pos",
+      "kind": "theorem",
+      "line": 2385,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_pos",
+      "kind": "theorem",
+      "line": 2392,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.lt_of_size_lt",
+      "kind": "theorem",
+      "line": 2401,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.StrictDescent",
+      "kind": "def",
+      "line": 2407,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.CarryOverflowNonPersistence",
+      "kind": "def",
+      "line": 2412,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.SizeDescentNonPersistence",
+      "kind": "def",
+      "line": 2419,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.AcceleratedCollatzConjecture",
+      "kind": "def",
+      "line": 2424,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.strictDescent_of_carryOverflowNonPersistence",
+      "kind": "theorem",
+      "line": 2428,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.iterate_pos",
+      "kind": "theorem",
+      "line": 2440,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.reachesOne_of_strictDescent",
+      "kind": "theorem",
+      "line": 2450,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.acceleratedCollatz_of_carryOverflowNonPersistence",
+      "kind": "theorem",
+      "line": 2468,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.carryOverflowNonPersistence_of_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 2477,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.carryOverflowNonPersistence_iff_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 2490,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.sizeDescentNonPersistence_of_carryOverflowNonPersistence",
+      "kind": "theorem",
+      "line": 2497,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.carryOverflowNonPersistence_of_sizeDescentNonPersistence",
+      "kind": "theorem",
+      "line": 2530,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.sizeDescentNonPersistence_iff_carryOverflowNonPersistence",
+      "kind": "theorem",
+      "line": 2537,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.acceleratedCollatz_of_sizeDescentNonPersistence",
+      "kind": "theorem",
+      "line": 2543,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedStep",
+      "kind": "abbrev",
+      "line": 2565,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit",
+      "kind": "abbrev",
+      "line": 2569,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.cycleOdds",
+      "kind": "abbrev",
+      "line": 2573,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.cycleCorrection",
+      "kind": "abbrev",
+      "line": 2577,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.parityWord",
+      "kind": "abbrev",
+      "line": 2581,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.Survives8",
+      "kind": "abbrev",
+      "line": 2585,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.CriticalDescentAt",
+      "kind": "abbrev",
+      "line": 2589,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.HighOddDensityResidue256Conjecture",
+      "kind": "abbrev",
+      "line": 2593,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.BoundedHighOddDensityResidue256Conjecture",
+      "kind": "abbrev",
+      "line": 2597,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.CarryOverflowNonPersistence",
+      "kind": "abbrev",
+      "line": 2601,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.SizeDescentNonPersistence",
+      "kind": "abbrev",
+      "line": 2605,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.AcceleratedCollatzConjecture",
+      "kind": "abbrev",
+      "line": 2609,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.EightStepDescentCertificate",
+      "kind": "abbrev",
+      "line": 2613,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit_zero",
+      "kind": "theorem",
+      "line": 2616,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit_succ",
+      "kind": "theorem",
+      "line": 2618,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit_succ'",
+      "kind": "theorem",
+      "line": 2622,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": true
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit_add",
+      "kind": "theorem",
+      "line": 2626,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.cycleOdds_zero",
+      "kind": "theorem",
+      "line": 2630,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.cycleOdds_succ",
+      "kind": "theorem",
+      "line": 2632,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.cycleCorrection_zero",
+      "kind": "theorem",
+      "line": 2636,
+      "protected": false,
+      "attributes": [
+        "simp"
+      ],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.cycleCorrection_succ",
+      "kind": "theorem",
+      "line": 2638,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.affine_identity",
+      "kind": "theorem",
+      "line": 2645,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.affine_numerator_modEq",
+      "kind": "theorem",
+      "line": 2650,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.criticalDescentAt_iff_orbit_lt",
+      "kind": "theorem",
+      "line": 2656,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit_lt_of_descent_test",
+      "kind": "theorem",
+      "line": 2661,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.cycleOdds_eq_of_modEq",
+      "kind": "theorem",
+      "line": 2712,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.cycleCorrection_eq_of_modEq",
+      "kind": "theorem",
+      "line": 2718,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.parityWord_eq_of_modEq",
+      "kind": "theorem",
+      "line": 2724,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit_modEq_of_modEq",
+      "kind": "theorem",
+      "line": 2729,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.cycleCorrection_le_sharp",
+      "kind": "theorem",
+      "line": 2735,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit_lt_eight_of_odd_count_le_five_130",
+      "kind": "theorem",
+      "line": 2742,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit_lt_eight_of_odd_count_le_five_505",
+      "kind": "theorem",
+      "line": 2750,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.survives8_iff_mod256",
+      "kind": "theorem",
+      "line": 2755,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit_eq_residue_add",
+      "kind": "theorem",
+      "line": 2760,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit8_eq_residue_add_256",
+      "kind": "theorem",
+      "line": 2786,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.correctionRatioBound",
+      "kind": "theorem",
+      "line": 2861,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.correctionRatioBound_attained",
+      "kind": "theorem",
+      "line": 2872,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.survives8_of_not_descent",
+      "kind": "theorem",
+      "line": 2877,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.survives8_of_not_descent_505",
+      "kind": "theorem",
+      "line": 2884,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.counterexample_25",
+      "kind": "theorem",
+      "line": 2889,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.not_descent_of_survives8",
+      "kind": "theorem",
+      "line": 2895,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.not_descent_iff_survives_or_exception",
+      "kind": "theorem",
+      "line": 2901,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.eightStepDescentCertificate",
+      "kind": "theorem",
+      "line": 2910,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.carryOverflowNonPersistence_of_highOddDensity",
+      "kind": "theorem",
+      "line": 2917,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedCollatz_of_highOddDensity",
+      "kind": "theorem",
+      "line": 2923,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.highOddDensity_of_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 2929,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.highOddDensity_iff_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 2934,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.survivorResidues",
+      "kind": "abbrev",
+      "line": 2939,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.goodResidues",
+      "kind": "abbrev",
+      "line": 2943,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.survives8_iff_mem",
+      "kind": "theorem",
+      "line": 2954,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.survivor_count",
+      "kind": "theorem",
+      "line": 2960,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.good_count",
+      "kind": "theorem",
+      "line": 2964,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.survivor_good_count",
+      "kind": "theorem",
+      "line": 2968,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.sizeDescentNonPersistence_iff_carryOverflowNonPersistence",
+      "kind": "theorem",
+      "line": 2972,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.carryOverflowNonPersistence_iff_acceleratedCollatz",
+      "kind": "theorem",
+      "line": 2977,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.CarryCage",
+      "kind": "abbrev",
+      "line": 2982,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.InSizeBand",
+      "kind": "abbrev",
+      "line": 2986,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.exists_size_descent_of_carryCage",
+      "kind": "theorem",
+      "line": 2990,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.BoundedCarryCage",
+      "kind": "abbrev",
+      "line": 2996,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.exists_bounded_size_descent_of_boundedCarryCage",
+      "kind": "theorem",
+      "line": 3001,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.value_descent_does_not_imply_size_descent",
+      "kind": "theorem",
+      "line": 3009,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.descent_orbit_with_initial_growth",
+      "kind": "theorem",
+      "line": 3015,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.mod256_orbit4_mod16",
+      "kind": "theorem",
+      "line": 3021,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.mod256_orbit6_mod4",
+      "kind": "theorem",
+      "line": 3026,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.mod256_orbit8_mod1",
+      "kind": "theorem",
+      "line": 3031,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.modular_descent_of_small_odd_count",
+      "kind": "theorem",
+      "line": 3051,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.distance_to_lower_band_decreases",
+      "kind": "theorem",
+      "line": 3070,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.NumericalDescentCage",
+      "kind": "abbrev",
+      "line": 3080,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.value_descent_chain_forces_size_drop",
+      "kind": "theorem",
+      "line": 3086,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.oneStep_value_descent_chain_forces_size_drop",
+      "kind": "theorem",
+      "line": 3094,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.survives8Decidable",
+      "kind": "instance",
+      "line": 3119,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.survivor_finset_card",
+      "kind": "theorem",
+      "line": 3124,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.good_finset_card",
+      "kind": "theorem",
+      "line": 3129,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256.highOddVisitNonGrowth_residue256_refuted",
+      "kind": "theorem",
+      "line": 3138,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256Audit.Countermodels.oscillate",
+      "kind": "def",
+      "line": 3168,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256Audit.Countermodels.Good",
+      "kind": "abbrev",
+      "line": 3171,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256Audit.Countermodels.local_descent_at_good",
+      "kind": "theorem",
+      "line": 3175,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256Audit.Countermodels.bounded_good_event",
+      "kind": "theorem",
+      "line": 3182,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256Audit.Countermodels.oscillate_iterate_four",
+      "kind": "theorem",
+      "line": 3189,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256Audit.Countermodels.oscillate_same_size",
+      "kind": "theorem",
+      "line": 3203,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256Audit.Countermodels.no_size_or_value_descent_from_four",
+      "kind": "theorem",
+      "line": 3213,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    },
+    {
+      "name": "CollatzResidueSieve256Audit.Countermodels.good_blocks_without_carry",
+      "kind": "theorem",
+      "line": 3223,
+      "protected": false,
+      "attributes": [],
+      "apostrophe": false
+    }
+  ],
+  "private_count": 15,
+  "standalone_attributes": [],
+  "apostrophe_declarations": [
+    "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_succ'",
+    "Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_succ'",
+    "CollatzResidueSieve256.acceleratedOrbit_succ'"
+  ],
+  "attributed_declarations": [
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.acceleratedOrbit_one",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.orbitOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Conditional.CollatzResidueSieve256.affineCorrection_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.acceleratedOrbit_succ",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Affine.Collatz.ResidueSieve256.affineState_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.residue256_to64",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.residue64_to16",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Compatibility.CollatzResidueSieve256.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "Assembly256.Integration.CollatzResidueSieve256.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzResidueSieve256.acceleratedOrbit_succ",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzResidueSieve256.cycleOdds_zero",
+      "attributes": [
+        "simp"
+      ]
+    },
+    {
+      "name": "CollatzResidueSieve256.cycleCorrection_zero",
+      "attributes": [
+        "simp"
+      ]
+    }
+  ]
+}

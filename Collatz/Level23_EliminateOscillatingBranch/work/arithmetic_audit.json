@@ -1,0 +1,98 @@
+{
+  "affine_identity_checks": 8385,
+  "all_even_prefix_freeze_checks": 191,
+  "critical_threshold_checks": 263343,
+  "crossmultiplied_cap_checks": 8385,
+  "cyclotomic_checks_k_3_through_24": 22,
+  "limitations": "Exact finite computations only; FSNT and NoCompensatedDropWindow remain open.",
+  "maxima": [
+    {
+      "eligible_words": 0,
+      "k": 0,
+      "max_nCrit": 0,
+      "max_wordCorrection": 0
+    },
+    {
+      "eligible_words": 1,
+      "k": 1,
+      "max_nCrit": 1,
+      "max_wordCorrection": 0
+    },
+    {
+      "eligible_words": 3,
+      "k": 2,
+      "max_nCrit": 3,
+      "max_wordCorrection": 2
+    },
+    {
+      "eligible_words": 4,
+      "k": 3,
+      "max_nCrit": 1,
+      "max_wordCorrection": 4
+    },
+    {
+      "eligible_words": 11,
+      "k": 4,
+      "max_nCrit": 3,
+      "max_wordCorrection": 20
+    },
+    {
+      "eligible_words": 26,
+      "k": 5,
+      "max_nCrit": 16,
+      "max_wordCorrection": 76
+    },
+    {
+      "eligible_words": 42,
+      "k": 6,
+      "max_nCrit": 5,
+      "max_wordCorrection": 152
+    },
+    {
+      "eligible_words": 99,
+      "k": 7,
+      "max_nCrit": 12,
+      "max_wordCorrection": 520
+    },
+    {
+      "eligible_words": 219,
+      "k": 8,
+      "max_nCrit": 130,
+      "max_wordCorrection": 1688
+    },
+    {
+      "eligible_words": 382,
+      "k": 9,
+      "max_nCrit": 13,
+      "max_wordCorrection": 3376
+    },
+    {
+      "eligible_words": 848,
+      "k": 10,
+      "max_nCrit": 37,
+      "max_wordCorrection": 10640
+    },
+    {
+      "eligible_words": 1486,
+      "k": 11,
+      "max_nCrit": 17,
+      "max_wordCorrection": 21280
+    },
+    {
+      "eligible_words": 3302,
+      "k": 12,
+      "max_nCrit": 35,
+      "max_wordCorrection": 65888
+    }
+  ],
+  "odd_last_lower_bound_checks": 4102,
+  "scaled_tail_example": {
+    "k": 2,
+    "m": 1,
+    "n": 1,
+    "strict_descent": false,
+    "unscaled_inequality_true": true
+  },
+  "status": "PASS",
+  "weighted_odd_sum_checks": 8385
+}

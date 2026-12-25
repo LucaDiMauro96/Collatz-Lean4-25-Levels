@@ -1,0 +1,14 @@
+# Read-only source hashes; each entry names the actual path that was hashed.
+315c9b088d27a286cfdbc892e6d03e347c02aa1025cb5bce3c2a1c001e2aabc2  /workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean
+833cdfa6c20249137583466cb48f244c4c3212f6bf3da7fbfa9c232fd7378bb1  /workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level4_2AdicFinitaryBridge/work/components/TwoAdicResidueAudit.lean
+113e6ab9fe9b67ba414fe27be11c9e8736d8700537313e1aa9e18a284952f43d  /workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level6_DiophantineContinuedFractions/work/components/CorrectionWords.lean
+a11e29552e7962e7b7098a68a1eba9203e97f186ccec6e6ce6f52dd320745a3d  /opt/mathlib/Mathlib/Data/Nat/Bits.lean
+237015baa16ee6a6a13a36d5fa6677ff0761fd3820abef6637fef945f86f72ce  /opt/mathlib/Mathlib/Data/Nat/Size.lean
+
+# Relevant line counts.
+  1586 /workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level3_DiophantineRigidity/CollatzDiophantineRigidity.lean
+   608 /workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level4_2AdicFinitaryBridge/work/components/TwoAdicResidueAudit.lean
+   390 /workspace/nucleus/work/projects/p-84e02ef13525445db19501ee750f137c/repo/Collatz/Level6_DiophantineContinuedFractions/work/components/CorrectionWords.lean
+   273 /opt/mathlib/Mathlib/Data/Nat/Bits.lean
+   112 /opt/mathlib/Mathlib/Data/Nat/Size.lean
+  2969 total

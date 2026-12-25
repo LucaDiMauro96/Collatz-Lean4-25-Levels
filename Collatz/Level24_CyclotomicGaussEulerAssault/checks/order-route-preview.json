@@ -1,0 +1,9 @@
+{
+  "child_max_rss_bytes": 10682679296,
+  "elapsed_seconds": 67.22789945197292,
+  "exit_code": 0,
+  "killed_for_rss": false,
+  "rss_limit_bytes": 13000000000,
+  "sampled_peak_rss_bytes": 10682257408,
+  "source": "Collatz/Level24_CyclotomicGaussEulerAssault/work/OrderRoutePreview.lean"
+}

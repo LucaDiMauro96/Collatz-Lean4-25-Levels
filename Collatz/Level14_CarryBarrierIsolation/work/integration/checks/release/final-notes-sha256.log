@@ -1,0 +1,3 @@
+results/README.md: OK
+results/SHA256SUMS: OK
+checks/release/siege-gate.json: OK

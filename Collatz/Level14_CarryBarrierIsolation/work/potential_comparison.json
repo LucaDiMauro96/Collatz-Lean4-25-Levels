@@ -1,0 +1,136 @@
+{
+  "comparison": {
+    "barrier_potential": {
+      "failure_count": 0,
+      "failures": [],
+      "maximum_first_drop_k": 105,
+      "maximum_first_drop_n": 13449,
+      "maximum_first_drop_ratio": "62/5",
+      "maximum_first_drop_ratio_n": 31,
+      "successful_inputs": 16381,
+      "tested_inputs": 16381
+    },
+    "bit_islands": {
+      "failure_count": 13,
+      "failures": [
+        3,
+        7,
+        15,
+        31,
+        63,
+        127,
+        255,
+        511,
+        1023,
+        2047,
+        4095,
+        8191,
+        16383
+      ],
+      "maximum_first_drop_k": 150,
+      "maximum_first_drop_n": 10239,
+      "maximum_first_drop_ratio": "49/4",
+      "maximum_first_drop_ratio_n": 3711,
+      "successful_inputs": 16368,
+      "tested_inputs": 16381
+    },
+    "nat_size": {
+      "failure_count": 0,
+      "failures": [],
+      "maximum_first_drop_k": 107,
+      "maximum_first_drop_n": 13449,
+      "maximum_first_drop_ratio": "13",
+      "maximum_first_drop_ratio_n": 27,
+      "successful_inputs": 16381,
+      "tested_inputs": 16381
+    },
+    "pop_count": {
+      "failure_count": 12,
+      "failures": [
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "maximum_first_drop_k": 125,
+      "maximum_first_drop_n": 9225,
+      "maximum_first_drop_ratio": "61/6",
+      "maximum_first_drop_ratio_n": 41,
+      "successful_inputs": 16369,
+      "tested_inputs": 16381
+    }
+  },
+  "cut_and_barriers": {
+    "carry_one_count": 36409,
+    "carry_two_count": 47331,
+    "carry_zero_count": 30948,
+    "double_zero_high_bit_checks": 220281,
+    "double_zero_quotient_checks": 36864,
+    "odd_positional_cut_checks": 114688
+  },
+  "islands": {
+    "xor_run_identity_checks": 262143,
+    "xor_zero_iff_zero_checks": 262144
+  },
+  "limit": 16384,
+  "mandatory": {
+    "19": {
+      "first_drop_k": 4,
+      "initial": {
+        "barrier_potential": 11,
+        "bit_islands": 3,
+        "double_zero_positions": "2;5",
+        "nat_size": 5,
+        "one_runs": 2,
+        "orbit": 19,
+        "pop_count": 3
+      },
+      "orbit_at_first_drop": 11,
+      "potential_at_first_drop": 10,
+      "time_bound": 75,
+      "trajectory_rows": 76
+    },
+    "27": {
+      "first_drop_k": 3,
+      "initial": {
+        "barrier_potential": 12,
+        "bit_islands": 3,
+        "double_zero_positions": "5",
+        "nat_size": 5,
+        "one_runs": 2,
+        "orbit": 27,
+        "pop_count": 4
+      },
+      "orbit_at_first_drop": 31,
+      "potential_at_first_drop": 11,
+      "time_bound": 75,
+      "trajectory_rows": 76
+    },
+    "850": {
+      "first_drop_k": 1,
+      "initial": {
+        "barrier_potential": 23,
+        "bit_islands": 8,
+        "double_zero_positions": "",
+        "nat_size": 10,
+        "one_runs": 4,
+        "orbit": 850,
+        "pop_count": 5
+      },
+      "orbit_at_first_drop": 425,
+      "potential_at_first_drop": 21,
+      "time_bound": 150,
+      "trajectory_rows": 151
+    }
+  },
+  "scope": "independent Python audit, not a Lean proof",
+  "time_multiplier": 15
+}

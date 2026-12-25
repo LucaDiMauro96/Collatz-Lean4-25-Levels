@@ -1,0 +1,5 @@
+added 8. PROVED #1: Architettura maestra Livello 8 verificata: equivalenze standard/master, chiusura legacy condizionata e record gerarchico con proof term, usando #2 #3 #5 #7 — checks/8-proof.md
+added 9. CHECK #8 [self]: PASS: lettura della copia pulita, clock, algebra, quantificatori, legacy, record e confini aperti; nessun gap trovato — checks/8-read.md
+added 10. CHECK #8 [compute]: PASS: 59687 assertion indipendenti su clock, coerenza, cassetto, periodi finiti, sharp e discesa — checks/8-compute.md
+added 11. CHECK #8 [lean]: PASS: build diretta zero warning, Collatz 8714 job, completa 8726 job, 1878/1878 report standard e tipi confrontati — checks/8-lean.md
+added 12. CHECK #8 [model]: PASS: otto audit finali accettati dopo riesecuzione; 1878 report pubblici, 3663 costanti e regressione TYPEHASH byte-identica — checks/8-model.md

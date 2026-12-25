@@ -1,0 +1,889 @@
+% Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
+% ============================================================
+%  CAPITOLO 6 — Il teorema principale: fragilità asintotica di CH
+% ============================================================
+\chapter{Il Teorema Principale: Fragilità Asintotica di $\CH$}
+\label{ch:ch-fragile}
+
+\begin{intuizione}[La macchina a tre ingressi]
+Immagina una macchina che produce una sola conclusione: ``$\CH$ è $\Delta$-falso quasi ovunque''. La macchina ha tre ingressi. Il primo è una \emph{soglia fragile}: un ordinale $\alpha$ tale che $\CH$ valga esattamente per le complessità $C_{\mathrm{canon}}$ strettamente minori di $\alpha$. Il secondo è una \emph{direzione di crescita}: lungo quasi ogni traiettoria, la complessità supera prima o poi ogni soglia sotto un ordinale $\kappa$. Il terzo è un \emph{confronto}: $\alpha<\kappa$. Se i tre ingressi sono presenti, la macchina produce la conclusione: la successione delle verità di $\CH$ lungo quasi ogni traiettoria tende a $0$ in media di Cesàro. Il Capitolo~6 costruisce questa macchina, ne verifica ogni ingranaggio e ne dichiara con onestà gli assiomi. Il teorema principale, \leanid{ch_fragile_ae}, non è un teorema di $\ZFC$: è un teorema condizionato a ipotesi strutturali esplicite, che il Capitolo~8 realizzerà in un modello concreto.
+\end{intuizione}
+
+\noindent
+Il Capitolo~5 ha costruito lo spazio di probabilità, la dinamica che preserva la misura, l'assioma di regolarità asintotica e il teorema di Birkhoff. Il Capitolo~6 applica questo quadro all'Ipotesi del Continuo. Le domande del capitolo sono:
+\begin{enumerate}
+  \item come si rappresenta $\CH$ in un framework in cui i modelli sono un tipo opaco, senza accesso a $\mathcal{P}(\omega)^M$; che cos'è la classe \leanid{CHMultiverse} e che cosa asserisce il ponte \leanid{CH_iff_canon} (\S\ref{sec:chmultiverse})?
+  \item che cos'è una soglia fragile per $\CH$ (\leanid{HasCHThreshold}), che ruolo gioca \leanid{chUpperThreshold}, e perché la scelta di $\alpha>\aleph_2$ è delicata (\S\ref{sec:haschthreshold})?
+  \item che cos'è la direzionalità del forcing (\leanid{ForcingDirectionMultiverseV2}), che cos'è la crescita illimitata fino a $\kappa$ (\leanid{BoundedUnboundedComplexity}), e come si dimostra \leanid{unbounded_ae_upto} nel modello della torre (\S\ref{sec:forcing-direction})?
+  \item come si dimostra passo per passo il teorema principale \leanid{ch_fragile_ae}, e che cosa significa il passaggio a misura piena $\mu=1$ (\S\ref{sec:dimostrazione-ch})?
+  \item che cosa dimostra e che cosa \emph{non} dimostra \leanid{ch_fragile_ae}; che differenza c'è tra verità puntuale e verità asintotica; che cosa cambia con la complessità dinamica $C^*$ (\S\ref{sec:cosa-non-dimostra})?
+\end{enumerate}
+
+Il capitolo è il culmine del Volume~I. I Capitoli~1--5 hanno preparato gli strumenti: modelli e forcing, cardinali e ordinali, complessità e soglie, medie di Cesàro, misura e Birkhoff. Qui questi strumenti convergono in un unico enunciato. Il lettore che vuole capire il teorema principale può leggere direttamente la Sezione~\ref{sec:dimostrazione-ch}, usando le sezioni precedenti come glossario; ma il significato profondo del teorema emerge solo tenendo insieme tutte e tre le ipotesi e sapendo che cosa esse non dicono.
+
+% ------------------------------------------------------------
+\section{Rappresentare CH su modelli opachi: \texorpdfstring{\texttt{CHMultiverse}}{CHMultiverse}}
+\label{sec:chmultiverse}
+
+\subsection{Il problema della rappresentazione}
+
+Nel framework della $\Delta$-Logica, un modello è un elemento di un tipo astratto \leanid{Model}. Non abbiamo accesso alla sua struttura interna: non possiamo scrivere $\mathcal{P}(\omega)^M$, non possiamo parlare di $(\aleph_1)^M$, non possiamo definire $\CH$ come ``non esistono cardinali strettamente tra $\aleph_0$ e $2^{\aleph_0}$''. Il tipo \leanid{Model} è opaco, e gli enunciati sono predicati $\leanid{Sentence}\ M = M\to\mathrm{Prop}$.
+
+\begin{intuizione}[Il problema dell'opacità]
+\label{int:opacita}
+Immagina di avere una scatola nera per ogni universo insiemistico. Puoi dire se una frase è vera o falsa nella scatola, ma non puoi aprirla per guardare i suoi reali o i suoi cardinali. Come puoi formulare l'Ipotesi del Continuo? La risposta del framework è: non la formuli direttamente; \emph{dichiari} un enunciato primitivo $\CH$ e lo \emph{colleghi} a una grandezza che puoi misurare, la complessità canonica $C_{\mathrm{canon}}$. Il collegamento è un assioma di classe, esplicito e verificabile. È una soluzione onesta: non finge di aver formalizzato $\ZFC$ dentro il framework, ma rende comunque possibile enunciare e dimostrare teoremi su $\CH$.
+\end{intuizione}
+
+\begin{definizione}[CHMultiverse]
+\label{def:chmultiverse}
+Un \leanid{CHMultiverse} è una struttura che estende \leanid{SymbolicMultiverse} con:
+\begin{enumerate}[label=(\roman*)]
+  \item un enunciato opaco $\leanid{CH}:\leanid{Sentence}\ M$;
+  \item una funzione di complessità canonica $\leanid{Ccanon}:\leanid{AdmissibleComplexity}\ M$;
+  \item un assioma di collegamento:
+  \[
+    \leanid{CH_iff_canon}:\quad
+    \forall M:M,\quad \leanid{CH}\ M\iff \leanid{Ccanon}\ M=(\aleph_2).\mathrm{ord}.
+  \]
+\end{enumerate}
+\end{definizione}
+
+\begin{intuizione}[Perché proprio $\aleph_2$]
+\label{int:perche-aleph2}
+La motivazione viene dalla teoria degli insiemi esterna. Per un modello $M$ di $\ZFC$, sia $C_{\mathrm{canon}}(M)$ l'ordinale di Hartogs dell'insieme $\mathcal{P}(\omega)^M$ dei reali di $M$: è il più piccolo ordinale che non si inietta in $\mathcal{P}(\omega)^M$. Se $|\mathcal{P}(\omega)^M|=\aleph_1$, allora il suo Hartogs è $\aleph_2$; viceversa, se l'Hartogs è $\aleph_2$, allora $|\mathcal{P}(\omega)^M|=\aleph_1$. Dunque, esternamente,
+\[
+  M\models\CH\quad\Longleftrightarrow\quad C_{\mathrm{canon}}(M)=(\aleph_2).\mathrm{ord}.
+\]
+Il nome \leanid{Ccanon} e il valore $(\aleph_2).\mathrm{ord}$ vengono da qui. Il punto delicato è che questa equivalenza è un teorema \emph{esterno}, che usa la struttura interna di $M$; nel framework opaco non è derivabile, ed è per questo che viene assiomatizzata come campo \leanid{CH_iff_canon}.
+\end{intuizione}
+
+\begin{leanbox}[\leanid{CHMultiverse}]
+\label{lean:chmultiverse}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic}:
+\begin{lstlisting}
+public class CHMultiverse (Model : Type u) extends SymbolicMultiverse Model where
+  CH : Sentence Model
+  Ccanon : AdmissibleComplexity Model
+  CH_iff_canon : ∀ M : Model,
+    CH M ↔ Ccanon M = (Cardinal.aleph (2 : Ordinal.{u})).ord
+\end{lstlisting}
+La classe estende \leanid{SymbolicMultiverse}: un multiverso con $\CH$ è innanzitutto un multiverso simbolico, con la sua relazione \leanid{AddsReal}, il suo spazio ammissibile e la sua codifica. I tre campi nuovi sono l'enunciato opaco, la complessità canonica e l'assioma di collegamento.
+\end{leanbox}
+
+\begin{proposizione}[Riscritture immediate]
+\label{prop:ch-rewrites}
+Sia $[ \leanid{CHMultiverse}\ M ]$. Allora per ogni $M$:
+\begin{enumerate}[label=(\alph*)]
+  \item $\neg\leanid{CH}\ M\iff \leanid{Ccanon}\ M\neq(\aleph_2).\mathrm{ord}$;
+  \item $\leanid{CH}\ M\implies \leanid{Ccanon}\ M=(\aleph_2).\mathrm{ord}$;
+  \item $\leanid{Ccanon}\ M=(\aleph_2).\mathrm{ord}\implies \leanid{CH}\ M$.
+\end{enumerate}
+\end{proposizione}
+
+\begin{proof}
+(a) È la negazione di \leanid{CH_iff_canon}. (b) e (c) sono le due direzioni di \leanid{CH_iff_canon}.
+\end{proof}
+
+\begin{leanbox}[\leanid{not_CH_iff_canon_ne} e \leanid{ch_iff_canon_apply}]
+\label{lean:ch-rewrites}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{CHMultiverse}:
+\begin{lstlisting}
+theorem not_CH_iff_canon_ne (M : Model) :
+    ¬ CH M ↔ Ccanon (Model := Model) M ≠ (Cardinal.aleph (2 : Ordinal.{u})).ord :=
+  not_congr (CH_iff_canon M)
+
+theorem ch_iff_canon_apply :
+    ∀ M : Model,
+      CH M ↔ Ccanon (Model := Model) M = (Cardinal.aleph (2 : Ordinal.{u})).ord :=
+  CH_iff_canon
+\end{lstlisting}
+Le due riscritture sono solo comodità notazionali: la prima nega l'equivalenza, la seconda applica il campo di classe con il modello come argomento esplicito.
+\end{leanbox}
+
+\subsection{Perché non basta \texorpdfstring{\texttt{CH\_from\_Hartogs}}{CH\_from\_Hartogs}}
+
+Nel Capitolo~1 abbiamo visto un primo tentativo di formalizzare $\CH$ come enunciato del framework:
+\[
+  \leanid{CH_from_Hartogs}\ C_0\ M\quad:\Longleftrightarrow\quad C_0(M)=(\aleph_2).\mathrm{ord}.
+\]
+Questo enunciato è utile, ma non è $\CH$: è un enunciato \emph{definito} come l'uguaglianza di una complessità a $(\aleph_2).\mathrm{ord}$. Potrebbe essere vero in modelli in cui $\CH$ è falso, se la funzione $C_0$ non è quella canonica; oppure falso in modelli in cui $\CH$ è vero, se $C_0$ è una complessità diversa. In altre parole, \leanid{CH_from_Hartogs} è un predicato ben definito, ma non ha alcun legame garantito con l'Ipotesi del Continuo.
+
+\begin{intuizione}[Perché il collegamento è un assioma]
+\label{int:collegamento-assioma}
+Il framework non può dimostrare che $\leanid{CH_from_Hartogs}\ C_0$ coincide con $\CH$, perché non sa che cosa sia $\CH$; e non può definire $\CH$ internamente, perché non ha accesso a $\mathcal{P}(\omega)^M$. La scelta di \leanid{CHMultiverse} è di dichiarare $\CH$ come entità primitiva e di richiedere esplicitamente il collegamento con $C_{\mathrm{canon}}$. In questo modo:
+\begin{itemize}
+  \item i teoremi su $\CH$ sono teoremi su un oggetto ben identificato all'interno del framework;
+  \item il collegamento con la teoria degli insiemi esterna è un'ipotesi visibile, non un assioma nascosto;
+  \item chi vuole applicare il teorema a un modello concreto deve esibire una struttura \leanid{CHMultiverse} per quel modello, cioè una funzione $C_{\mathrm{canon}}$ e una prova di \leanid{CH_iff_canon}.
+\end{itemize}
+È la stessa strategia di un fisico che, non potendo osservare direttamente una particella, ne postula l'esistenza e ne dichiara le proprietà osservabili: la teoria è tanto solida quanto lo sono le ipotesi che la collegano all'osservazione.
+\end{intuizione}
+
+\subsection{Un modello concreto: \texorpdfstring{\texttt{SetModel}}{SetModel}}
+
+Il framework offre almeno un modello concreto in cui \leanid{CH_iff_canon} non è un assioma, ma un teorema. È il tipo \leanid{SetModel}, che rappresenta un modello insiemistico attraverso due cardinali: il primo cardinale non numerabile e il continuo.
+
+\begin{definizione}[SetModel]
+\label{def:setmodel}
+Un \leanid{SetModel} è una struttura con:
+\begin{itemize}
+  \item un cardinale $\mathrm{aleph1}$;
+  \item un cardinale $\mathrm{continuum}$;
+  \item una prova che $\mathrm{aleph1}=\aleph_1$;
+  \item una prova che $\mathrm{aleph1}\le\mathrm{continuum}$.
+\end{itemize}
+In Lean:
+In Lean, \leanid{SetModel} ha i campi \leanid{aleph1}, \leanid{continuum}, \leanid{aleph1_eq} e \leanid{aleph1_le_continuum}: i primi due sono cardinali, gli altri due sono prove di $\mathrm{aleph1}=\aleph_1$ e di $\mathrm{aleph1}\le\mathrm{continuum}$.
+\end{definizione}
+
+\begin{definizione}[$\CH$ e complessità canonica su \leanid{SetModel}]
+\label{def:ch-setmodel}
+Si definiscono:
+\[
+  \leanid{CH_set}\ M\quad:\Longleftrightarrow\quad M.\mathrm{continuum}=M.\mathrm{aleph1},
+\]
+\[
+  \leanid{Ccanon_set}\ M\quad:\Longleftrightarrow\quad
+  (\mathrm{Order.succ}\ M.\mathrm{continuum}).\mathrm{ord}.
+\]
+La complessità canonica è l'ordinale iniziale del successore cardinale del continuo.
+\end{definizione}
+
+\begin{teorema}[Il ponte canonico su \leanid{SetModel}]
+\label{thm:ch-setmodel}
+Per ogni $M:\leanid{SetModel}$,
+\[
+  \leanid{CH_set}\ M\quad\Longleftrightarrow\quad
+  \leanid{Ccanon_set}\ M=(\aleph_2).\mathrm{ord}.
+\]
+\end{teorema}
+
+\begin{proof}
+\emph{($\Rightarrow$)} Se $\leanid{CH_set}\ M$, allora $M.\mathrm{continuum}=M.\mathrm{aleph1}=\aleph_1$. Dunque
+\[
+  \leanid{Ccanon_set}\ M=(\mathrm{Order.succ}\ \aleph_1).\mathrm{ord}=(\aleph_2).\mathrm{ord},
+\]
+perché il successore cardinale di $\aleph_1$ è $\aleph_2$.
+
+\emph{($\Leftarrow$)} Supponiamo $\leanid{Ccanon_set}\ M=(\aleph_2).\mathrm{ord}$. Applicando la funzione $\mathrm{ord}$ inversa (o l'iniettività di $\kappa\mapsto(\kappa).\mathrm{ord}$) si ottiene
+\[
+  \mathrm{Order.succ}\ M.\mathrm{continuum}=\aleph_2=\mathrm{Order.succ}\ \aleph_1.
+\]
+Poiché la mappa successore sui cardinali è iniettiva, $M.\mathrm{continuum}=\aleph_1=M.\mathrm{aleph1}$, cioè $\leanid{CH_set}\ M$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{SetModel}, \leanid{CH_set}, \leanid{ch_set_iff_canon}]
+\label{lean:setmodel-ch}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{SetModelInstantiation}:
+\begin{lstlisting}
+public structure SetModel : Type (u + 1) where
+  aleph1 : Cardinal.{u}
+  continuum : Cardinal.{u}
+  aleph1_eq : aleph1 = Cardinal.aleph 1
+  aleph1_le_continuum : aleph1 ≤ continuum
+
+public def CH_set (M : SetModel.{u}) : Prop := M.continuum = M.aleph1
+
+public noncomputable def Ccanon_set (M : SetModel.{u}) : Ordinal.{u} :=
+  (Order.succ M.continuum).ord
+
+theorem ch_set_iff_canon (M : SetModel.{u}) :
+    CH_set M ↔ Ccanon_set M = (Cardinal.aleph (2 : Ordinal.{u})).ord := by
+  ...
+\end{lstlisting}
+Il teorema \leanid{ch_set_iff_canon} è la versione concreta del ponte canonico: su \leanid{SetModel} l'equivalenza non è assiomatizzata, ma dimostrata a partire dalla definizione di $\CH$ come uguaglianza tra continuo e $\aleph_1$.
+\end{leanboxlong}
+
+\begin{intuizione}[Che cosa guadagniamo e che cosa no]
+\label{int:setmodel-limiti}
+Il modello \leanid{SetModel} mostra che la classe \leanid{CHMultiverse} è abitata e che il ponte canonico può essere dimostrato in un modello concreto. Tuttavia, \leanid{SetModel} non è un modello di $\ZFC$: è una struttura con due cardinali e alcune proprietà minime. Non contiene tutti gli assiomi di $\ZFC$, non ha una nozione interna di $\mathcal{P}(\omega)$ e non formalizza il forcing. Il suo ruolo è quello di un \emph{banco di prova}: verifica che le definizioni sono coerenti e che il ponte canonico non è contraddittorio. La formalizzazione di un modello di $\ZFC$ con $\CH$ interno è un'altra storia, affrontata parzialmente nel modulo \leanfile{ImproveModel.lean} con \leanid{CH_internal} e \leanid{TransZFModel}; anche lì, però, il framework resta esterno rispetto a $\ZFC$.
+\end{intuizione}
+
+\begin{intuizione}[Il limite strutturale]
+\label{int:limite-strutturale}
+Il commento del codice è esplicito: la garanzia che $\CH$ corrisponda all'enunciato $\ZFC$ $|\mathcal{P}(\omega)|=\aleph_1$ è un \emph{limite strutturale} del framework, non aggirabile senza accedere alla struttura interna dei modelli. Questo limite è dichiarato, non nascosto. La $\Delta$-Logica non pretende di sostituire $\ZFC$; costruisce un linguaggio dinamico che, assunto un ponte con $\ZFC$, permette di studiare la fragilità di $\CH$. La solidità del teorema principale dipende dalla solidità di quel ponte: nel Capitolo~8, il modello della torre cardinale fornirà un ponte concreto e non degenere.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{La soglia fragile di $\CH$}
+\label{sec:haschthreshold}
+
+\subsection{La definizione di soglia per $\CH$}
+
+La classe \leanid{CHMultiverse} collega $\CH$ al valore esatto $(\aleph_2).\mathrm{ord}$ della complessità canonica. Per applicare il Capitolo~3, abbiamo bisogno di una soglia: un ordinale $\alpha$ tale che $\CH$ sia vero esattamente per le complessità strettamente minori di $\alpha$.
+
+\begin{definizione}[Soglia fragile di $\CH$]
+\label{def:haschthreshold}
+Sia $[ \leanid{CHMultiverse}\ M ]$. Diciamo che $\alpha$ è una \emph{soglia fragile} per $\CH$, e scriviamo $\mathrm{HasCHThreshold}\ \alpha$, se
+\[
+  \forall M:M,\qquad \leanid{CH}\ M\iff \leanid{Ccanon}\ M<\alpha.
+\]
+In Lean, $\mathrm{HasCHThreshold}:\mathrm{Ordinal}\to\mathrm{Prop}$ è definito da $\mathrm{HasCHThreshold}\ \alpha\iff\forall M,\ \CH M\leftrightarrow C_{\mathrm{canon}} M<\alpha$.
+\end{definizione}
+
+\begin{intuizione}[Che cosa significa ``fragile'' per $\CH$]
+\label{int:fragile-ch}
+Dire che $\CH$ ha una soglia fragile $\alpha$ significa che $\CH$ è vero nei modelli di complessità bassa e falso in quelli di complessità alta; il passaggio dalla verità alla falsità avviene una volta sola, quando la complessità attraversa $\alpha$. È l'analogo, per $\CH$, della fragilità di una formula del Capitolo~3. La parola ``fragile'' non implica che $\CH$ diventi falso in ogni modello con complessità alta in senso assoluto: significa che, \emph{rispetto alla complessità canonica scelta}, la verità di $\CH$ si rompe superando $\alpha$.
+\end{intuizione}
+
+\begin{intuizione}[Perché non è automatico da \leanid{CH_iff_canon}]
+\label{int:non-automatico}
+Il campo \leanid{CH_iff_canon} dice che $\CH$ vale esattamente quando $C_{\mathrm{canon}}=(\aleph_2).\mathrm{ord}$. La definizione di soglia dice che $\CH$ vale esattamente quando $C_{\mathrm{canon}}<\alpha$. Le due condizioni sono diverse: la prima isola un singolo valore, la seconda un segmento iniziale. Per renderle compatibili, il segmento iniziale $\{x:x<\alpha\}$ deve intersecare l'immagine di $C_{\mathrm{canon}}$ esattamente nel punto $(\aleph_2).\mathrm{ord}$. Questo è un fatto sulla distribuzione dei valori di $C_{\mathrm{canon}}$, non una tautologia. La proposizione seguente lo rende preciso.
+\end{intuizione}
+
+\begin{proposizione}[Caratterizzazione dell'immagine sotto la soglia]
+\label{prop:immagine-sotto-soglia}
+Sia $[ \leanid{CHMultiverse}\ M ]$ e sia $\alpha$ un ordinale. Allora $\leanid{HasCHThreshold}\ \alpha$ se e solo se, per ogni $M$,
+\[
+  \leanid{Ccanon}\ M<\alpha\quad\Longleftrightarrow\quad \leanid{Ccanon}\ M=(\aleph_2).\mathrm{ord}.
+\]
+\end{proposizione}
+
+\begin{proof}
+Per definizione, $\leanid{HasCHThreshold}\ \alpha$ significa
+\[
+  \forall M,\quad \leanid{CH}\ M\iff \leanid{Ccanon}\ M<\alpha.
+\]
+Per il campo \leanid{CH_iff_canon},
+\[
+  \forall M,\quad \leanid{CH}\ M\iff \leanid{Ccanon}\ M=(\aleph_2).\mathrm{ord}.
+\]
+Sostituendo la seconda equivalenza nella prima si ottiene, per ogni $M$,
+\[
+  \leanid{Ccanon}\ M=(\aleph_2).\mathrm{ord}\iff \leanid{Ccanon}\ M<\alpha,
+\]
+che è la tesi (con i due membri scambiati).
+\end{proof}
+
+\begin{corollario}[Nessun modello sotto $\aleph_2$]
+\label{cor:nessun-sotto-aleph2}
+Se $\leanid{HasCHThreshold}\ \alpha$, allora non esiste alcun modello $M$ con
+\[
+  \leanid{Ccanon}\ M<(\aleph_2).\mathrm{ord}.
+\]
+\end{corollario}
+
+\begin{proof}
+Se esistesse $M$ con $C(M)<(\aleph_2).\mathrm{ord}$, allora in particolare $C(M)<\alpha$ (perché $(\aleph_2).\mathrm{ord}<\alpha$? Non lo sappiamo ancora!). Attenzione: dobbiamo prima dimostrare che $(\aleph_2).\mathrm{ord}<\alpha$ oppure procedere direttamente. Se $C(M)<(\aleph_2).\mathrm{ord}$ e $\alpha\le(\aleph_2).\mathrm{ord}$, allora $C(M)<\alpha$, dunque per la proposizione~\ref{prop:immagine-sotto-soglia} $C(M)=(\aleph_2).\mathrm{ord}$, contraddizione. Se invece $(\aleph_2).\mathrm{ord}<\alpha$, allora $C(M)<(\aleph_2).\mathrm{ord}<\alpha$, dunque ancora $C(M)<\alpha$, e per la proposizione~\ref{prop:immagine-sotto-soglia} $C(M)=(\aleph_2).\mathrm{ord}$, contraddizione. In ogni caso non può esistere un tale $M$.
+\end{proof}
+
+\begin{intuizione}[Il controllo è più semplice del previsto]
+\label{int:controllo-semplice}
+La dimostrazione del corollario~\ref{cor:nessun-sotto-aleph2} è un caso in cui la logica del primo ordine semplifica le cose: in entrambi i casi si ottiene $C(M)<\alpha$, e la proposizione~\ref{prop:immagine-sotto-soglia} dà la contraddizione. Il contenuto è che una soglia per $\CH$ non può ammettere valori di $C_{\mathrm{canon}}$ strettamente minori di $(\aleph_2).\mathrm{ord}$: quei valori sarebbero ``sotto la soglia'' e quindi dovrebbero corrispondere a modelli in cui $\CH$ è vero, ma il ponte canonico dice che $\CH$ è vero solo al valore $(\aleph_2).\mathrm{ord}$.
+\end{intuizione}
+
+\begin{proposizione}[Se $\CH$ ha un modello, la soglia sta sopra $\aleph_2$]
+\label{prop:soglia-sopra-aleph2}
+Sia $[ \leanid{CHMultiverse}\ M ]$. Se $\leanid{HasCHThreshold}\ \alpha$ e esiste un modello $M$ con $\leanid{CH}\ M$, allora
+\[
+  (\aleph_2).\mathrm{ord}<\alpha.
+\]
+\end{proposizione}
+
+\begin{proof}
+Sia $M$ un modello con $\leanid{CH}\ M$. Per il campo \leanid{CH_iff_canon}, $C(M)=(\aleph_2).\mathrm{ord}$. Per la definizione di soglia, $C(M)<\alpha$. Dunque $(\aleph_2).\mathrm{ord}<\alpha$.
+\end{proof}
+
+\begin{intuizione}[Perché $\alpha=\aleph_2$ non funziona]
+\label{int:alpha-aleph2}
+La proposizione~\ref{prop:soglia-sopra-aleph2} mostra che una soglia per $\CH$ deve essere strettamente maggiore di $(\aleph_2).\mathrm{ord}$ (se $\CH$ ha almeno un modello). In particolare, $\alpha=(\aleph_2).\mathrm{ord}$ non può essere una soglia: la condizione $\CH\leftrightarrow C<\aleph_2$ costringerebbe i modelli con $\CH$ ad avere $C<\aleph_2$, mentre il ponte canonico impone $C=\aleph_2$. Questo è il punto che il commento del codice evidenzia: \leanid{HasCHThreshold} richiede una scelta di $\alpha$ strettamente maggiore di $\aleph_2$ per essere coerente con \leanid{CH_iff_canon}.
+\end{intuizione}
+
+\subsection{Il candidato minimale: \texorpdfstring{\texttt{chUpperThreshold}}{chUpperThreshold}}
+
+\begin{definizione}[Soglia superiore di $\CH$]
+\label{def:chupper}
+Si definisce
+\[
+  \leanid{chUpperThreshold}:=\mathrm{Order.succ}\bigl((\aleph_2).\mathrm{ord}\bigr),
+\]
+il successore ordinale di $(\aleph_2).\mathrm{ord}$.
+\end{definizione}
+
+\begin{intuizione}[Perché il successore]
+\label{int:perche-successore}
+Il più piccolo ordinale strettamente maggiore di $(\aleph_2).\mathrm{ord}$ è il suo successore $(\aleph_2).\mathrm{ord}+1$. Se ci fossero modelli con complessità $(\aleph_2).\mathrm{ord}$ e nessun modello con complessità intermedia, il successore sarebbe la soglia più economica: include il valore di $\CH$ e nessun altro valore sotto di sé. Ma se la funzione $C_{\mathrm{canon}}$ assume valori minori di $(\aleph_2).\mathrm{ord}$, il successore non basta, perché quei valori finirebbero sotto la soglia e dovrebbero essere $\CH$-veri. Da qui l'analisi critica del caso $\alpha>\aleph_2$.
+\end{intuizione}
+
+\begin{proposizione}[Quando il successore è una soglia]
+\label{prop:successore-soglia}
+Sia $[ \leanid{CHMultiverse}\ M ]$. Allora
+\[
+  \leanid{HasCHThreshold}\ \leanid{chUpperThreshold}
+  \quad\Longleftrightarrow\quad
+  \forall M,\ \neg\bigl(\leanid{Ccanon}\ M<(\aleph_2).\mathrm{ord}\bigr).
+\]
+\end{proposizione}
+
+\begin{proof}
+Per definizione, $\leanid{HasCHThreshold}\ \leanid{chUpperThreshold}$ significa
+\[
+  \forall M,\quad \leanid{CH}\ M\iff \leanid{Ccanon}\ M<\mathrm{Order.succ}((\aleph_2).\mathrm{ord}).
+\]
+Ora $x<\mathrm{Order.succ}(y)$ equivale a $x\le y$. Dunque la condizione diventa
+\[
+  \forall M,\quad \leanid{CH}\ M\iff \leanid{Ccanon}\ M\le(\aleph_2).\mathrm{ord}.
+\]
+Per \leanid{CH_iff_canon}, $\leanid{CH}\ M\iff \leanid{Ccanon}\ M=(\aleph_2).\mathrm{ord}$. L'equivalenza tra le due condizioni per ogni $M$ vale se e solo se non esiste $M$ con $\leanid{Ccanon}\ M<(\aleph_2).\mathrm{ord}$: se esistesse, $\leanid{Ccanon}\ M\le(\aleph_2).\mathrm{ord}$ sarebbe vera mentre $\leanid{CH}\ M$ sarebbe falsa; viceversa, se nessun $M$ ha complessità minore, allora $\leanid{Ccanon}\ M\le(\aleph_2).\mathrm{ord}$ equivale a $\leanid{Ccanon}\ M=(\aleph_2).\mathrm{ord}$.
+\end{proof}
+
+\begin{leanbox}[\leanid{HasCHThreshold}, \leanid{chUpperThreshold}]
+\label{lean:haschthreshold}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic}:
+\begin{lstlisting}
+public def HasCHThreshold {Model : Type u} [CHMultiverse Model] (α : Ordinal.{u}) : Prop :=
+  ∀ M : Model,
+    CHMultiverse.CH (Model := Model) M ↔
+      (CHMultiverse.Ccanon (Model := Model)) M < α
+
+noncomputable def chUpperThreshold {Model : Type u} [CHMultiverse Model] : Ordinal.{u} :=
+  Order.succ (Cardinal.aleph (2 : Ordinal.{u})).ord
+\end{lstlisting}
+Il commento del codice sottolinea che \leanid{HasCHThreshold} a $\aleph_2$ non è equivalente a \leanid{CH_iff_canon}; la nostra proposizione~\ref{prop:soglia-sopra-aleph2} e la proposizione~\ref{prop:successore-soglia} precisano in che senso.
+\end{leanbox}
+
+\begin{intuizione}[Il caso $\alpha>\aleph_2$: analisi critica]
+\label{int:analisi-alpha}
+Supponiamo che $\CH$ abbia una soglia $\alpha>(\aleph_2).\mathrm{ord}$. Che cosa può succedere tra $(\aleph_2).\mathrm{ord}$ e $\alpha$? La proposizione~\ref{prop:immagine-sotto-soglia} dice che ogni modello con complessità $C<\alpha$ deve avere $C=(\aleph_2).\mathrm{ord}$. Dunque la funzione $C_{\mathrm{canon}}$ non può assumere nessun valore strettamente compreso tra $(\aleph_2).\mathrm{ord}$ e $\alpha$. In altre parole, la scelta di $\alpha$ grande è possibile solo se la complessità canonica ``salta'' da $(\aleph_2).\mathrm{ord}$ a valori $\ge\alpha$, senza valori intermedi. Questo è esattamente quello che accade nella torre cardinale: il livello $0$ ha complessità $(\aleph_2).\mathrm{ord}$, il livello $1$ ha complessità $(\aleph_3).\mathrm{ord}$, e non ci sono livelli intermedi. Per questo la torre ammette una soglia (per esempio $(\aleph_3).\mathrm{ord}$, ma anche il successore di $(\aleph_2).\mathrm{ord}$) e il teorema principale si applica.
+\end{intuizione}
+
+\begin{intuizione}[Perché non si può scegliere $\alpha$ arbitrariamente]
+\label{int:alpha-arbitrario}
+Un errore comune è pensare che, una volta che $\CH$ ha una soglia, si possa prendere qualunque $\alpha$ abbastanza grande. Non è così: aumentando $\alpha$ si allarga il segmento iniziale $\{C<\alpha\}$, e tutti i nuovi valori di $C$ che entrano nel segmento devono corrispondere a modelli in cui $\CH$ è vero. Se $C_{\mathrm{canon}}$ assume valori intermedi, una soglia più grande fallisce. La scelta di $\alpha$ è dunque un'ipotesi sulla forma dello spettro di $C_{\mathrm{canon}}$, non una libertà arbitraria. Il Capitolo~8 mostrerà che la torre cardinale ha uno spettro discreto che rende possibile la scelta di $\alpha=(\aleph_3).\mathrm{ord}$ (e anche del successore di $(\aleph_2).\mathrm{ord}$).
+\end{intuizione}
+
+\begin{intuizione}[Il teorema \leanid{exists_threshold_imp_lt} e il suo contenuto limitato]
+\label{int:exists-threshold}
+Il codice contiene anche un teorema
+\begin{gather*}
+  \leanid{exists_threshold_imp_lt}:\quad
+  \exists \alpha,\ \bigl(\forall M,\ \CH M\leftrightarrow C_{\mathrm{canon}} M<\alpha\bigr)\\
+  \to \forall M,\ \CH M\to C_{\mathrm{canon}} M<\alpha.
+\end{gather*}
+Il suo contenuto è quasi tautologico: se $\CH M$ e vale l'equivalenza, allora $C_{\mathrm{canon}} M<\alpha$; il teorema registra solo che un tale $\alpha$ esiste (per esempio \leanid{chUpperThreshold}). Il commento nel codice è onesto: \leanid{exists_threshold_imp_lt} non afferma la compatibilità di \leanid{HasCHThreshold} con \leanid{CH_iff_canon}. La compatibilità è il contenuto delle proposizioni~\ref{prop:immagine-sotto-soglia} e~\ref{prop:successore-soglia}, e nel modello della torre è dimostrata esplicitamente da \leanid{tower_hasCHThreshold}.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{La direzionalità del forcing e la crescita illimitata}
+\label{sec:forcing-direction}
+
+\subsection{La crescita fino a $\kappa$}
+
+Il Capitolo~3 ha introdotto la nozione di crescita illimitata: per ogni ordinale $\alpha$, prima o poi la complessità supera $\alpha$. Nel teorema principale non serve l'illimitatezza assoluta, ma una versione ``fino a $\kappa$'': la traiettoria supera ogni soglia strettamente minore di un ordinale fissato $\kappa$.
+
+\begin{definizione}[Crescita illimitata fino a $\kappa$]
+\label{def:bounded-unbounded-ch6}
+Sia $C$ una complessità ammissibile, $T$ una traiettoria e $\kappa$ un ordinale. Diciamo che $C$ è \emph{illimitata fino a $\kappa$} lungo $T$, e scriviamo $\mathrm{BoundedUnboundedComplexity}\ C\ T\ \kappa$, se
+\[
+  \forall \alpha<\kappa,\ \exists n\in\N,\quad \alpha\le C(T_n).
+\]
+In Lean:
+{\small\[
+  \leanid{BoundedUnboundedComplexity}\ C\ T\ \kappa
+  \quad:\Longleftrightarrow\quad
+  \forall \alpha:\mathrm{Ordinal},\ \alpha<\kappa\to\exists n:\N,\ \alpha\le C(T_n).
+\]}
+\end{definizione}
+
+\begin{intuizione}[Perché ``bounded unbounded'']
+\label{int:bounded-unbounded}
+Il nome \leanid{BoundedUnboundedComplexity} può sembrare contraddittorio: ``limitato'' e ``illimitato'' insieme. La spiegazione è che la crescita è illimitata \emph{fino a} $\kappa$, cioè limitata superiormente da $\kappa$ nel senso che non serve superare $\kappa$: tutto ciò che serve è superare ogni soglia sotto $\kappa$. In altre parole, la successione è cofinale in $\kappa$ (o almeno non limitata inferiormente a $\kappa$). Il parametro $\kappa$ è una soglia di sicurezza: nel teorema principale sarà la ``soglia di illimitatezza'' del modello ergodico, e la soglia di $\CH$ sarà un $\alpha<\kappa$.
+\end{intuizione}
+
+\begin{intuizione}[La direzionalità del forcing]
+\label{int:direzionalita}
+Perché questa nozione si chiama ``direzionalità del forcing''? Perché il forcing non è simmetrico: aggiungere reali aumenta la complessità, e il multiverso ha una direzione preferenziale verso l'alto. L'assioma dice che, lungo quasi ogni traiettoria, questa direzione è percorsa fino in fondo, almeno fino a $\kappa$: non ci sono tetti intermedi che fermano la crescita prima di $\kappa$. È un'ipotesi forte: non segue dall'ergodicità né dal mixing. Il modello della torre cardinale mostra che è compatibile con una misura di Bernoulli e con la struttura simbolica.
+\end{intuizione}
+
+\subsection{La classe \texorpdfstring{\texttt{ForcingDirectionMultiverseV2}}{ForcingDirectionMultiverseV2}}
+
+\begin{definizione}[ForcingDirectionMultiverseV2]
+\label{def:forcingdirection}
+Un \leanid{ForcingDirectionMultiverseV2} è una struttura che estende \leanid{ErgodicMultiverse} e \leanid{SymbolicMultiverseTrans}, con:
+\begin{enumerate}[label=(\roman*)]
+  \item un ordinale $\kappa$ (\leanid{κ : Ordinal.{u}});
+  \item un campo
+  \begin{gather*}
+    \leanid{unbounded_ae_upto}:\quad
+    \forall C:\leanid{AdmissibleComplexity}\ M,\\
+    \leanid{AETrajectoryProp}\bigl(\lambda T.\ \leanid{BoundedUnboundedComplexity}\ C\ T\ \kappa\bigr).
+  \end{gather*}
+\end{enumerate}
+In parole: per ogni funzione di complessità ammissibile $C$, per $\mu$-quasi ogni codice $s$ e per ogni traiettoria $T$ con codice $s$, la complessità $C$ è illimitata fino a $\kappa$ lungo $T$.
+\end{definizione}
+
+\begin{leanbox}[\leanid{ForcingDirectionMultiverseV2}]
+\label{lean:forcingdirection}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic}:
+\begin{lstlisting}
+public class ForcingDirectionMultiverseV2 (Model : Type u)
+    extends ErgodicMultiverse Model, SymbolicMultiverseTrans Model where
+  κ : Ordinal.{u}
+  unbounded_ae_upto :
+    ∀ C : AdmissibleComplexity Model,
+      ErgodicMultiverse.AETrajectoryProp (Model := Model)
+        (fun T => BoundedUnboundedComplexity C T κ)
+\end{lstlisting}
+La classe estende \leanid{ErgodicMultiverse} (per la misura, l'ergodicità e il mixing) e \leanid{SymbolicMultiverseTrans} (per la transitività di $\sqsubseteq$, che serve alla monotonia della complessità lungo traiettorie). Il campo \leanid{unbounded_ae_upto} è l'ipotesi di direzionalità: esso vale per \emph{ogni} complessità ammissibile $C$, non solo per una scelta particolare. Questa universalità è importante: nel teorema principale la complessità sarà $C_{\mathrm{canon}}$, ma l'ipotesi è più forte e permette di applicare il risultato a qualsiasi complessità canonica si scelga.
+\end{leanbox}
+
+\begin{intuizione}[Perché estendere anche \leanid{SymbolicMultiverseTrans}]
+\label{int:trans-forcing-cap6}
+La transitività di $\sqsubseteq$ serve nel lemma \leanid{mono_trajectory_of_ext}: per dedurre $C(T_N)\le C(T_n)$ da $N\le n$, si usa che $T_N\sqsubseteq T_n$ e la monotonia di $C$. Senza transitività, il lemma diretto \leanid{AdmissibleComplexity.mono_trajectory} funzionerebbe comunque, ma la versione del Capitolo~3 usata qui è quella transitiva. La classe combinata evita di dover chiedere separatamente \leanid{[MetaMultiverseTrans Model]} e \leanid{[ErgodicMultiverse Model]} in ogni teorema: un solo parametro di classe contiene tutto.
+\end{intuizione}
+
+\begin{definizione}[ErgodicCHMultiverseV2]
+\label{def:ergodicch}
+La classe \leanid{ErgodicCHMultiverseV2} estende \leanid{ForcingDirectionMultiverseV2} e \leanid{CHMultiverse}:
+\begin{gather*}
+  \leanid{ErgodicCHMultiverseV2}\ M\\
+  :\Longleftrightarrow\quad
+  \leanid{ForcingDirectionMultiverseV2}\ M\ \land\ \leanid{CHMultiverse}\ M.
+\end{gather*}
+In Lean:
+\begin{lstlisting}
+public class ErgodicCHMultiverseV2 (Model : Type u)
+    extends ForcingDirectionMultiverseV2 Model, CHMultiverse Model
+\end{lstlisting}
+\end{definizione}
+
+\begin{intuizione}[Perché una classe combinata]
+\label{int:classe-combinata-ch}
+Servono insieme: una misura ergodica e mixing (per parlare di ``quasi ovunque''), la direzionalità del forcing (per far crescere la complessità fino a $\kappa$), la transitività (per la monotonia), e il ponte tra $\CH$ e $C_{\mathrm{canon}}$ (per tradurre $\CH$ in una soglia). La classe \leanid{ErgodicCHMultiverseV2} li riunisce in un'unica ipotesi. Come nel Capitolo~2, la combinazione è progettata per evitare diamanti di istanze: estende direttamente le due classi genitrici e non ridefinisce i campi comuni.
+\end{intuizione}
+
+\subsection{Il modello della torre: \texorpdfstring{\texttt{tower\_unbounded\_ae\_upto}}{tower\_unbounded\_ae\_upto}}
+
+Nel Capitolo~8 costruiremo nel dettaglio il modello di Bernoulli sulla torre cardinale. Qui anticipiamo il risultato che realizza \leanid{unbounded_ae_upto}, perché è la verifica concreta che l'ipotesi di direzionalità non è vuota.
+
+\begin{definizione}[La torre cardinale e $\kappa$]
+\label{def:tower-kappa}
+Il modello \leanid{CardinalTowerModel} è il tipo degli ordinali $\alpha$ (i livelli della torre), con estensione $\alpha\le\beta$ e aggiunta di reali $\alpha<\beta$. La misura è la misura di Bernoulli su $\{0,1\}^\N$. L'ordinale di illimitatezza è
+\[
+  \leanid{towerKappa}=(\aleph_\omega).\mathrm{ord}=\mathrm{Ordinal.omega}\ \omega_0,
+\]
+dove $\omega_0$ è il primo ordinale infinito.
+\end{definizione}
+
+\begin{teorema}[\leanid{tower_unbounded_ae_upto}]
+\label{thm:tower-unbounded}
+Per ogni funzione di complessità ammissibile $C$ sul modello della torre,
+\[
+  \leanid{AETrajectoryProp}\bigl(\lambda T.\ \leanid{BoundedUnboundedComplexity}\ C\ T\ \leanid{towerKappa}\bigr).
+\]
+\end{teorema}
+
+\begin{proof}[Schema della dimostrazione]
+La dimostrazione si articola in quattro passi.
+
+\emph{Passo 1: quasi ogni codice ha infiniti $1$.} È il teorema~\leanid{ae_infinitely_many_ones} del Capitolo~5: per $\mu$-quasi ogni $s$, per ogni $N$ esiste $k\ge N$ con $s(k)=1$.
+
+\emph{Passo 2: due $1$ nel codice forzano un salto fino a $\kappa$.} Siano $k<l$ due indici con $s(k)=s(l)=1$, e sia $T$ una traiettoria con codice $s$. La codifica \leanid{towerEncode} registra i salti tra i livelli: $s(k)=1$ significa che il passo $k$ supera $\leanid{towerJump}(T_k)=\omega_{T_k+1}$. Applicando due volte questa proprietà e usando la monotonia di $T$, si ottiene che il livello al passo $l+1$ è almeno $\omega_\omega=\kappa$ (a meno del sollevamento tra universi). Questo è il contenuto del lemma \leanid{towerKappa_le_lift_of_two_ones}.
+
+\emph{Passo 3: ogni complessità ammissibile domina l'immersione canonica.} Per ogni $C$ ammissibile e ogni ordinale $\beta$,
+\[
+  \mathrm{lift}(\beta)\le C(\beta).
+\]
+È il teorema \leanid{lift_le_admissibleComplexity}, dimostrato per induzione ben fondata: se $C(\beta)<\mathrm{lift}(\beta)$, allora $C(\beta)=\mathrm{lift}(\gamma)$ per qualche $\gamma<\beta$, e la monotonia stretta di $C$ lungo $\gamma<\beta$ contraddice l'ipotesi induttiva.
+
+\emph{Passo 4: conclusione.} Sia $s$ un codice con infiniti $1$ e sia $T$ con codice $s$. Fissiamo $\alpha<\kappa$. Per il Passo~1, scegliamo due indici $k<l$ con $s(k)=s(l)=1$ e $l$ abbastanza grande; per il Passo~2, il livello $T_{l+1}$ è almeno $\kappa$ (a meno del lift), dunque $\mathrm{lift}(T_{l+1})\ge\kappa>\alpha$. Per il Passo~3, $C(T_{l+1})\ge\mathrm{lift}(T_{l+1})\ge\alpha$. Quindi $C$ supera $\alpha$ lungo $T$. Poiché $\alpha<\kappa$ era arbitrario, $C$ è illimitata fino a $\kappa$ lungo $T$.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{tower_unbounded_ae_upto}, \leanid{towerKappa}]
+\label{lean:tower-unbounded}
+In \leanfile{DLNonTrivialModel.lean}, namespace \leanid{DeltaLogic.NonTrivial}:
+\begin{lstlisting}
+@[expose] public noncomputable def towerKappa : Ordinal.{u + 1} :=
+  (Cardinal.aleph (Ordinal.omega0 : Ordinal.{u + 1})).ord
+
+public theorem tower_unbounded_ae_upto :
+    ∀ C : AdmissibleComplexity CardinalTowerModel.{u},
+      ErgodicMultiverse.AETrajectoryProp (Model := CardinalTowerModel.{u})
+        (fun T => BoundedUnboundedComplexity C T towerKappa) := by
+  intro C
+  rw [ErgodicMultiverse.AETrajectoryProp.eq_1]
+  filter_upwards [ae_infinitely_many_ones] with s hs T hTs
+  intro α hα
+  obtain ⟨k, _, hk⟩ := hs 0
+  obtain ⟨l, hl_ge, hl⟩ := hs (k + 1)
+  have hkl : k < l := by omega
+  ...
+  exact ⟨l + 1, le_trans hαlift hbound⟩
+\end{lstlisting}
+Il codice sceglie due $1$ consecutivi nel codice (non necessariamente adiacenti) usando due applicazioni di \leanid{hs}: la prima per $N=0$ dà $k$, la seconda per $N=k+1$ dà $l>k$. Poi applica \leanid{towerKappa_le_lift_of_two_ones} e \leanid{lift_le_admissibleComplexity}.
+\end{leanboxlong}
+
+\begin{intuizione}[Perché due $1$ bastano]
+\label{int:due-uno}
+Nella torre cardinale, ogni $1$ nel codice rappresenta un salto di livello che aggiunge almeno un cardinale. Due salti portano il livello oltre $\omega_\omega$, perché il primo salto supera $\omega_{0+1}=\omega_1$ e il secondo supera $\omega_{\omega_1}$ o almeno $\omega_{\omega_0+1}$, che è già $\ge\omega_\omega$ nel senso ordinale. Il dettaglio tecnico è nel lemma \leanid{towerKappa_le_lift_of_two_ones}; l'idea è che la torre è costruita proprio perché due salti raggiungano $\kappa$.
+\end{intuizione}
+
+\begin{intuizione}[Il ruolo della misura di Bernoulli]
+\label{int:bernoulli-role-ch6}
+Senza la misura di Bernoulli, non sapremmo che quasi ogni codice ha infiniti $1$: una successione arbitraria potrebbe avere solo finitamente molti $1$ e quindi non superare mai $\kappa$. La misura di Bernoulli dà la probabilità $1$ all'evento ``infiniti $1$'', e questo è il motore probabilistico del teorema. Il Capitolo~8 costruirà la misura e dimostrerà \leanid{ae_infinitely_many_ones}; qui ne usiamo solo il risultato.
+\end{intuizione}
+
+\begin{intuizione}[Perché $\kappa=(\aleph_\omega).\mathrm{ord}$]
+\label{int:kappa-omega}
+La scelta di $\kappa=(\aleph_\omega).\mathrm{ord}$ è legata alla struttura della torre: due salti di livello portano a $\omega_\omega$, e ogni complessità ammissibile domina l'immersione canonica. $\kappa$ è un ordinale limite di cofinalità $\omega$, abbastanza grande da contenere la soglia di $\CH$ $(\aleph_3).\mathrm{ord}$ e abbastanza piccolo da essere raggiunto in finiti passi quasi ovunque. La disuguaglianza $(\aleph_3).\mathrm{ord}<\kappa$ è dimostrata da \leanid{aleph_three_ord_lt_towerKappa}.
+\end{intuizione}
+% ------------------------------------------------------------
+\section{Il teorema principale: dimostrazione passo per passo}
+\label{sec:dimostrazione-ch}
+
+\subsection{L'enunciato}
+
+Siamo pronti a enunciare il teorema principale del Volume~I. Esso combina tutte le ipotesi costruite nei capitoli precedenti: una misura ergodica e mixing, una direzione di crescita fino a $\kappa$, un ponte tra $\CH$ e la complessità canonica, e una soglia fragile $\alpha$ sotto $\kappa$.
+
+\begin{teorema}[Fragilità asintotica di $\CH$]
+\label{thm:ch-fragile-ae}
+Sia $[ \leanid{ErgodicCHMultiverseV2}\ M ]$. Siano $\alpha:\mathrm{Ordinal}$ una soglia fragile per $\CH$ ($\mathrm{HasCHThreshold}\ \alpha$) e sia
+\[
+  \alpha<\kappa:=\mathrm{ForcingDirectionMultiverseV2}.\kappa.
+\]
+Allora
+\[
+  \leanid{ErgodicMultiverse.AETrajectoryProp}\bigl(\lambda T.\ T.\Delta\mathrm{False}\ \leanid{CH}\bigr).
+\]
+In parole: per $\mu$-quasi ogni codice $s$ e per ogni traiettoria $T$ con codice $s$, l'enunciato $\CH$ è $\Delta$-falso lungo $T$; cioè la frequenza di $\CH$ lungo $T$ è $0$.
+\end{teorema}
+
+\begin{leanboxlong}[\leanid{ch_fragile_ae}]
+\label{lean:ch-fragile-ae}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic}:
+\begin{lstlisting}
+public theorem ch_fragile_ae {Model : Type u} [ErgodicCHMultiverseV2 Model]
+    {α : Ordinal.{u}}
+    (hCH : HasCHThreshold (Model := Model) α)
+    (hακ : α < ForcingDirectionMultiverseV2.κ (Model := Model)) :
+    ErgodicMultiverse.AETrajectoryProp (Model := Model)
+      (fun T => T.DeltaFalse (CHMultiverse.CH (Model := Model))) := by
+  have hUnb :=
+    ForcingDirectionMultiverseV2.unbounded_ae_upto
+      (Model := Model) (CHMultiverse.Ccanon (Model := Model))
+  filter_upwards [hUnb] with s hs T hEnc
+  have hBound :
+      BoundedUnboundedComplexity (CHMultiverse.Ccanon (Model := Model)) T
+        (ForcingDirectionMultiverseV2.κ (Model := Model)) :=
+    hs T hEnc
+  exact deltaFalse_of_boundedUnbounded hCH hακ T hBound
+\end{lstlisting}
+La dimostrazione nel codice è sorprendentemente breve: si applica \leanid{unbounded_ae_upto} alla complessità canonica, si estrae il codice $s$ con \leanid{filter_upwards}, si ottiene \leanid{BoundedUnboundedComplexity} per la traiettoria $T$, e si conclude con \leanid{deltaFalse_of_boundedUnbounded}. Tutto il lavoro è stato fatto nei lemmi precedenti: \leanid{deltaFalse_of_boundedUnbounded} è il motore, \leanid{unbounded_ae_upto} è il carburante.
+\end{leanboxlong}
+
+\begin{intuizione}[Perché il teorema è breve ma non banale]
+\label{int:breve-non-banale}
+La prova di \leanid{ch_fragile_ae} è di poche righe, ma ogni riga nasconde un teorema dei capitoli precedenti. \leanid{unbounded_ae_upto} contiene l'ipotesi di direzionalità del forcing; \leanid{filter_upwards} è il passaggio a quasi ovunque; \leanid{deltaFalse_of_boundedUnbounded} contiene la monotonia ordinale, la soglia fragile e la conversione da stabilizzazione definitiva a frequenza $0$. La brevità è il segno che l'architettura a strati funziona: i dettagli sono stati isolati nei loro lemmi, e il teorema principale li compone.
+\end{intuizione}
+
+\subsection{Passo 1: superamento della soglia}
+
+Cominciamo dal primo passo: lungo una traiettoria $T$ che soddisfa la crescita illimitata fino a $\kappa$ per $C_{\mathrm{canon}}$, la soglia $\alpha$ viene prima o poi superata.
+
+\begin{lemma}[Superamento della soglia]
+\label{lem:superamento-soglia}
+Sia $C$ una complessità ammissibile, $T$ una traiettoria, $\kappa$ un ordinale e $\alpha<\kappa$. Se
+\[
+  \leanid{BoundedUnboundedComplexity}\ C\ T\ \kappa,
+\]
+allora esiste $N\in\N$ tale che
+\[
+  \alpha\le C(T_N).
+\]
+\end{lemma}
+
+\begin{proof}
+La definizione di \leanid{BoundedUnboundedComplexity} dice che per ogni $\beta<\kappa$ esiste $n$ con $\beta\le C(T_n)$. Prendiamo $\beta=\alpha$; poiché $\alpha<\kappa$, esiste $N$ con $\alpha\le C(T_N)$.
+\end{proof}
+
+\begin{intuizione}[Il primo passo è solo un'applicazione della definizione]
+\label{int:passo1}
+Il lemma~\ref{lem:superamento-soglia} è tautologico: è la definizione di \leanid{BoundedUnboundedComplexity} applicata alla soglia $\alpha$. Il contenuto del teorema principale, a questo livello, è che l'ipotesi \leanid{unbounded_ae_upto} ci dà \leanid{BoundedUnboundedComplexity} quasi ovunque. Il resto è conseguenza della soglia.
+\end{intuizione}
+
+\subsection{Passo 2: dalla soglia raggiunta alla stabilizzazione su falso}
+
+Il secondo passo è il cuore del Capitolo~3: una volta raggiunta la soglia, la monotonicità della complessità fa sì che non si torni indietro, e la soglia fragile fa sì che $\CH$ diventi definitivamente falso.
+
+\begin{lemma}[Stabilizzazione dopo la soglia]
+\label{lem:stabilizzazione-soglia}
+Sia $[ \SymbolicMultiverseTrans\ M ]$, sia $C$ una complessità ammissibile, sia $\varphi$ un enunciato con soglia fragile $\alpha$:
+\[
+  \forall M,\qquad \varphi(M)\iff C(M)<\alpha.
+\]
+Sia $T$ una traiettoria e sia $N\in\N$ con $\alpha\le C(T_N)$. Allora
+\[
+  \forall n\ge N,\qquad \truthValue(\varphi,T_n)=0.
+\]
+In particolare, $T.\mathrm{EventuallyStable}(\varphi,\texttt{false})$.
+\end{lemma}
+
+\begin{proof}
+Sia $n\ge N$. Per il Teorema~\ref{thm:ext-of-le-cap2} (Capitolo~2), $T_N\sqsubseteq T_n$; per la monotonia di $C$ (Capitolo~3),
+\[
+  C(T_N)\le C(T_n).
+\]
+Poiché $\alpha\le C(T_N)$, si ha $\alpha\le C(T_n)$. Per la definizione di soglia fragile, $\varphi(T_n)$ è falsa: se fosse vera, avremmo $C(T_n)<\alpha$, contro $\alpha\le C(T_n)$. Dunque $\neg\varphi(T_n)$. Per definizione di \leanid{truthValue}, $\truthValue(\varphi,T_n)=0$. Questo vale per ogni $n\ge N$, dunque $T$ è definitivamente stabile su falso.
+\end{proof}
+
+\begin{leanboxlong}[\leanid{eventuallyFalse_of_threshold_reached}]
+\label{lean:eventually-false-reached-ch6}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic}:
+\begin{lstlisting}
+theorem eventuallyFalse_of_threshold_reached
+    {Model : Type u} [SymbolicMultiverseTrans Model]
+    {C : AdmissibleComplexity Model} {φ : Sentence Model} {α : Ordinal.{u}}
+    (hTh : ∀ M : Model, φ M ↔ C M < α)
+    (T : Trajectory Model) {N : Nat} (hN : α ≤ C (T N)) :
+    Trajectory.EventuallyStable T φ false := by
+  refine ⟨N, fun n hn => ?_⟩
+  have hmono : C (T N) ≤ C (T n) := Trajectory.mono_trajectory_of_ext C T hn
+  have hα : α ≤ C (T n) := le_trans hN hmono
+  have hfalse : ¬ φ (T n) := by
+    rw [hTh (T n)]
+    exact not_lt.mpr hα
+  simp [truthValue, hfalse]
+\end{lstlisting}
+La dimostrazione nel codice è esattamente il lemma~\ref{lem:stabilizzazione-soglia}. Si noti l'uso di \leanid{Trajectory.mono_trajectory_of_ext}: è qui che entra l'ipotesi \leanid{SymbolicMultiverseTrans} contenuta in \leanid{ErgodicCHMultiverseV2}.
+\end{leanboxlong}
+
+\subsection{Passo 3: dalla stabilizzazione alla $\Delta$-falsità}
+
+Il terzo passo converte la stabilizzazione definitiva in frequenza $0$. È il Teorema~\ref{thm:eventually-stable-frequency} del Capitolo~4.
+
+\begin{lemma}[Stabilizzazione su falso $\Rightarrow$ frequenza $0$]
+\label{lem:stabilizzazione-deltafalse}
+Sia $T$ una traiettoria e $\varphi$ un enunciato. Se $T.\mathrm{EventuallyStable}(\varphi,\texttt{false})$, allora
+\[
+  T.\Delta\mathrm{False}(\varphi),
+  \qquad\text{cioè}\qquad
+  T.\mathrm{HasFrequency}\ \varphi\ 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Per definizione di stabilizzazione definitiva, esiste $N_0$ tale che $\truthValue(\varphi,T_n)=0$ per ogni $n\ge N_0$. Per $N\ge N_0$,
+\[
+  S_T(\varphi,N)=\sum_{n=0}^{N-1}\truthValue(\varphi,T_n)=\sum_{n=0}^{N_0-1}\truthValue(\varphi,T_n)+0=S_0,
+\]
+dove $S_0$ è una costante indipendente da $N$. Dunque
+\[
+  \bar v_T(\varphi,N)=\frac{S_0}{N}\xrightarrow[N\to\infty]{}0.
+\]
+Quindi $T.\mathrm{HasFrequency}\ \varphi\ 0$, cioè $T.\Delta\mathrm{False}(\varphi)$.
+\end{proof}
+
+\begin{leanbox}[\leanid{EventuallyStable.deltaFalse}]
+\label{lean:eventually-stable-deltafalse}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Trajectory}:
+\begin{lstlisting}
+theorem EventuallyStable.deltaFalse {T : Trajectory Model} {φ : Sentence Model}
+    (h : T.EventuallyStable φ false) : T.DeltaFalse φ :=
+  h.hasFrequency
+\end{lstlisting}
+Il lemma è un caso particolare di \leanid{EventuallyStable.hasFrequency}: la frequenza di una successione definitivamente nulla è $0$.
+\end{leanbox}
+
+\subsection{Composizione dei tre passi}
+
+Mettiamo insieme i tre passi. Sia $[ \leanid{ErgodicCHMultiverseV2}\ M ]$, sia $\alpha$ una soglia fragile per $\CH$ con $\alpha<\kappa$, e sia $s$ un codice che soddisfa la conclusione di \leanid{unbounded_ae_upto} per $C=C_{\mathrm{canon}}$. Sia $T$ una traiettoria con \leanid{encode T = s}. Allora:
+\begin{enumerate}
+  \item per il Passo~1 (lemma~\ref{lem:superamento-soglia}), esiste $N$ con $\alpha\le C_{\mathrm{canon}}(T_N)$;
+  \item per il Passo~2 (lemma~\ref{lem:stabilizzazione-soglia}), $\CH$ è definitivamente falsa lungo $T$ da $N$ in poi;
+  \item per il Passo~3 (lemma~\ref{lem:stabilizzazione-deltafalse}), $T.\Delta\mathrm{False}(\CH)$.
+\end{enumerate}
+Poiché l'insieme dei codici che soddisfano \leanid{unbounded_ae_upto} ha misura $1$, e per ogni codice in quell'insieme la conclusione vale per ogni $T$ con quel codice, abbiamo
+\[
+  \leanid{AETrajectoryProp}\bigl(\lambda T.\ T.\Delta\mathrm{False}(\CH)\bigr).
+\]
+Questo è esattamente il teorema~\ref{thm:ch-fragile-ae}.
+
+\begin{leanbox}[\leanid{deltaFalse_of_boundedUnbounded}]
+\label{lean:deltafalse-bounded-ch6}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic}:
+\begin{lstlisting}
+theorem deltaFalse_of_boundedUnbounded
+    {Model : Type u} [SymbolicMultiverseTrans Model]
+    {C : AdmissibleComplexity Model} {φ : Sentence Model}
+    {α κ : Ordinal.{u}} (hTh : ∀ M : Model, φ M ↔ C M < α) (hακ : α < κ)
+    (T : Trajectory Model) (hBound : BoundedUnboundedComplexity C T κ) :
+    Trajectory.DeltaFalse T φ := by
+  obtain ⟨N, hN⟩ := hBound α hακ
+  exact (eventuallyFalse_of_threshold_reached hTh T hN).deltaFalse
+\end{lstlisting}
+Questo teorema compone esattamente i tre passi: $hBound\ \alpha\ h\alpha\kappa$ dà $N$ con $\alpha\le C(T_N)$ (Passo~1), \leanid{eventuallyFalse_of_threshold_reached} dà la stabilizzazione (Passo~2), e \leanid{deltaFalse} converte in frequenza $0$ (Passo~3). La prova di \leanid{ch_fragile_ae} si riduce a questo teorema applicato quasi ovunque.
+\end{leanbox}
+
+\subsection{Il passaggio a misura piena}
+
+Il teorema è enunciato con \leanid{AETrajectoryProp}, che è una proprietà quasi ovunque rispetto a $\mu$. Che cosa significa ``misura piena''? Significa che l'insieme dei codici buoni
+\[
+  G=\{s\in\Sigma^\omega : \forall T,\ \leanid{encode}\ T=s\to T.\Delta\mathrm{False}(\CH)\}
+\]
+ha misura $1$, cioè $\mu(G)=1$, o equivalentemente $\mu(G^c)=0$. Poiché $\mu$ è una misura di probabilità, $G^c$ è un insieme nullo. In termini di ``quasi ovunque'', la conclusione del teorema è:
+\[
+  \mu\bigl(\{s : \exists T,\ \leanid{encode}\ T=s\ \land\ \neg T.\Delta\mathrm{False}(\CH)\}\bigr)=0.
+\]
+Le traiettorie patologiche, se esistono, formano un insieme di codici di misura nulla. Questo è il senso preciso di ``$\CH$ è fragile quasi ovunque''.
+
+\begin{intuizione}[Misura piena e non-vacuità]
+\label{int:misura-piena}
+Il passaggio a misura piena è garantito dalla teoria della misura del Capitolo~5: l'insieme dei codici che soddisfano \leanid{unbounded_ae_upto} ha misura $1$, e l'intersezione di insiemi di misura $1$ ha misura $1$. Tuttavia, perché la conclusione non sia vacua, serve che per quasi ogni codice $s$ esista almeno una traiettoria $T$ con \leanid{encode T = s}. Nel modello della torre questo sarà verificato tramite la struttura della codifica; nel modello $\N$ con la Dirac, il codice $\leanid{zeroSeq}$ è immagine della traiettoria costante nulla. La non-vacuità è una condizione a parte, che il teorema principale non dichiara ma che i modelli concreti soddisfano.
+\end{intuizione}
+
+\subsection{L'alias \texorpdfstring{\texttt{ch\_deltaFalse\_ae}}{ch\_deltaFalse\_ae}}
+
+Nel codice, subito dopo il teorema principale, compare un secondo nome:
+\[
+  \leanid{ch_deltaFalse_ae}:\quad
+  \text{stesso enunciato di \leanid{ch_fragile_ae}},
+\]
+dimostrato come $\mathrm{ch\_fragile\_ae}\ hCH\ h\alpha\kappa$. I due nomi convivono per compatibilità con le diverse sezioni del progetto: \leanid{ch_fragile_ae} enfatizza la fragilità (la soglia), \leanid{ch_deltaFalse_ae} enfatizza la conclusione ($\Delta$-falsità). Non sono due teoremi diversi: sono due etichette per lo stesso risultato.
+
+\begin{leanbox}[\leanid{ch_deltaFalse_ae}]
+\label{lean:ch-deltafalse-ae}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{DeltaLogic}:
+\begin{lstlisting}
+public theorem ch_deltaFalse_ae {Model : Type u} [ErgodicCHMultiverseV2 Model]
+    {α : Ordinal.{u}}
+    (hCH : HasCHThreshold (Model := Model) α)
+    (hακ : α < ForcingDirectionMultiverseV2.κ (Model := Model)) :
+    ErgodicMultiverse.AETrajectoryProp (Model := Model)
+      (fun T => T.DeltaFalse (CHMultiverse.CH (Model := Model))) :=
+  ch_fragile_ae hCH hακ
+\end{lstlisting}
+Il teorema è un alias: la prova è una sola riga, $\mathrm{ch\_fragile\_ae}\ hCH\ h\alpha\kappa$. La scelta di mantenere entrambi i nomi è una scelta di leggibilità.
+\end{leanbox}
+% ------------------------------------------------------------
+\section{Che cosa dimostra e che cosa non dimostra \texorpdfstring{\texttt{ch\_fragile\_ae}}{ch\_fragile\_ae}}
+\label{sec:cosa-non-dimostra}
+
+\subsection{Un teorema condizionato, non un teorema di $\ZFC$}
+
+Il primo punto di onestà epistemica riguarda lo statuto del teorema~\ref{thm:ch-fragile-ae}. Esso è un teorema del framework $\Delta$-Logico, condizionato alle ipotesi:
+\begin{enumerate}[label=(\roman*)]
+  \item una struttura di \leanid{ErgodicCHMultiverseV2}, che comprende una misura di probabilità ergodica e mixing, la transitività delle estensioni, la direzionalità del forcing fino a $\kappa$, e il ponte $\CH\leftrightarrow C_{\mathrm{canon}}=\aleph_2$;
+  \item una soglia fragile $\alpha$ per $\CH$ rispetto a $C_{\mathrm{canon}}$ ($\mathrm{HasCHThreshold}\ \alpha$);
+  \item la disuguaglianza $\alpha<\kappa$.
+\end{enumerate}
+Nessuna di queste ipotesi è un teorema di $\ZFC$. In particolare:
+\begin{itemize}
+  \item l'esistenza di una misura di Bernoulli ergodica e mixing sul multiverso è un'ipotesi strutturale (ARA), non un assioma di $\ZFC$;
+  \item la direzionalità del forcing fino a $\kappa$ è un'ipotesi di crescita quasi certa, non un teorema di $\ZFC$;
+  \item il ponte $\CH\leftrightarrow C_{\mathrm{canon}}=\aleph_2$ è un assioma di classe (\leanid{CHMultiverse}), non una definizione interna di $\CH$;
+  \item la soglia fragile $\alpha$ è un'ipotesi sulla forma dello spettro di $C_{\mathrm{canon}}$, non una conseguenza di $\ZFC$.
+\end{itemize}
+Il teorema non dimostra $\CH$ né $\neg\CH$ in $\ZFC$: sarebbe impossibile, per i teoremi di Gödel e Cohen. Esso dimostra che, \emph{se} il multiverso soddisfa le ipotesi, \emph{allora} $\CH$ è $\Delta$-falso quasi ovunque. È un teorema di consistenza relativa del framework, non un teorema di teoria degli insiemi classica.
+
+\begin{intuizione}[Perché chiamarlo ``teorema principale'']
+\label{int:perche-principale}
+Il teorema è principale perché è il primo enunciato non banale che combina tutte le nozioni del volume: modello, forcing, complessità, soglia, misura, ergodicità, Birkhoff, frequenza. Ed è il primo che parla di $\CH$ in modo genuinamente dinamico: non ``$\CH$ è vero'' né ``$\CH$ è falso'', ma ``$\CH$ è $\Delta$-falso quasi ovunque''. La sua forza non sta nell'essere incondizionato, ma nel rendere esplicite tutte le ipotesi e nel mostrare che esse sono sufficienti. Il Capitolo~8 mostrerà che esse sono anche consistenti, costruendo un modello concreto in cui valgono.
+\end{intuizione}
+
+\subsection{Verità puntuale e verità asintotica}
+
+Il teorema non dice che $\CH$ è falso in ogni modello. Dice che la frequenza di $\CH$ lungo quasi ogni traiettoria è $0$. Questa differenza è cruciale:
+\begin{itemize}
+  \item \emph{verità puntuale}: $M\models\CH$ oppure $M\models\neg\CH$;
+  \item \emph{verità asintotica}: $\lim_{N\to\infty}\frac1N\sum_{n<N}\mathbf{1}_{M_n\models\CH}=0$.
+\end{itemize}
+Un enunciato può essere vero in alcuni modelli (per esempio al livello $0$ della torre) e falso in altri; la sua frequenza asintotica può comunque essere $0$ se i modelli in cui è vero sono ``pochi'' rispetto al tempo. Inoltre, $\Delta$-falso non significa definitivamente falso: possono esserci infiniti passi in cui $\CH$ è vero, purché di densità nulla. Nel modello della torre, per esempio, il livello $0$ soddisfa $\CH$ e il livello $1$ lo nega; quasi ogni traiettoria visita il livello $0$ solo finitamente tante volte (o comunque in un insieme di densità nulla), e la frequenza tende a $0$.
+
+\begin{intuizione}[La sfumatura che conta]
+\label{int:sfumatura}
+La distinzione tra verità puntuale e verità asintotica è il contributo concettuale più importante della $\Delta$-Logica. Un critico potrebbe dire: ``Se $\CH$ è vero in un modello, allora è vero, e il resto è filosofia''. La risposta è che la domanda ``$\CH$ è vero?'' non ha una risposta indipendente dal modello, come sanno Gödel e Cohen; la domanda ``con che frequenza $\CH$ è vero lungo una traiettoria tipica?'' ha invece una risposta matematica precisa, che può essere $0$, $1$ o intermedia. Il teorema principale dà una risposta a questa seconda domanda, non alla prima.
+\end{intuizione}
+
+\subsection{Il limite del ponte \texorpdfstring{\texttt{CHMultiverse}}{CHMultiverse}}
+
+Un secondo punto di onestà riguarda il ponte tra $\CH$ e $C_{\mathrm{canon}}$. Il campo \leanid{CH_iff_canon} è un assioma: il framework non dimostra che l'enunciato opaco $\CH$ coincida con l'Ipotesi del Continuo di $\ZFC$. Nel Capitolo~1 abbiamo visto che $\CH$ è formalizzabile in $\ZFC$ come $2^{\aleph_0}=\aleph_1$; nel framework dei tipi opachi, tuttavia, non abbiamo accesso a $\mathcal{P}(\omega)^M$. Il modello \leanid{SetModel} dà un ponte concreto, ma \leanid{SetModel} non è un modello di $\ZFC$ (ha solo due cardinali e le loro proprietà minime). Il modulo \leanfile{ImproveModel.lean} contiene una nozione di $\CH$ interno (\leanid{CH_internal}) su modelli transitivi di $\mathrm{ZF}$, con una definizione interna di $\omega_1^M$ e di biiezione interna; ma anche questa è una rappresentazione esterna, non una dimostrazione dentro $\ZFC$.
+
+\begin{intuizione}[Che cosa sarebbe una formalizzazione completa]
+\label{int:formalizzazione-completa}
+Una formalizzazione completa di $\CH$ richiederebbe di rappresentare modelli di $\ZFC$ con la loro struttura interna, definire $\mathcal{P}(\omega)^M$, $\omega_1^M$, la cardinalità interna, e dimostrare il teorema di Cohen e Gödel dentro il framework. È un'impresa che va oltre il Volume~I e che il progetto ha affrontato solo in parte nel modulo \leanfile{DLForcingNames.lean}, con i modelli transitivi \leanid{TransZFModel} e i nomi di forcing. Il framework $\Delta$-Logico sceglie di isolare il problema: assume il ponte come ipotesi e studia le conseguenze dinamiche. Chi vuole una catena completamente formale deve sostituire l'assioma con una costruzione esplicita; il Capitolo~8 mostra che, per la torre cardinale, la costruzione esplicita esiste.
+\end{intuizione}
+
+\subsection{Il confronto con la complessità dinamica $C^*$}
+
+Nel progetto originale si parla di una ``complessità dinamica $C^*$'' e si dice che la soglia di $\CH$ è finita rispetto alla complessità di Hartogs ma infinita rispetto a $C^*$. Nel codice di base non c'è una definizione separata di $C^*$ come funzione di complessità: c'è però il modello D della roadmap dei contromodelli, \leanid{modelD_CH_ComplexitySplit}, che registra questa distinzione con il campo \leanid{finiteThreshold := false}. Vediamo che cosa significa.
+
+\begin{definizione}[I quattro modelli della roadmap]
+\label{def:quattro-modelli}
+Nel namespace \leanid{Step4_CountermodelsRoadmap} del codice sono definiti quattro testimoni:
+\begin{itemize}
+  \item \leanid{modelA_FiniteThreshold}: soglia finita, limite $0$ sotto entrambe le misure; rappresenta una formula con soglia finita e limite invariante.
+  \item \leanid{modelB_ParityOscillator}: nessuna soglia finita, limite $1/2$; rappresenta la parità.
+  \item \leanid{modelC_MeasureSensitive p q}: nessuna soglia finita, limite dipendente dalla misura; rappresenta una formula sensibile alla misura.
+  \item \leanid{modelD_CH_ComplexitySplit}: nessuna soglia finita (nel campo \leanid{finiteThreshold}), limite $0$; rappresenta il caso $\CH$ con soglia di Hartogs finita ma soglia di $C^*$ infinita.
+\end{itemize}
+\end{definizione}
+
+\begin{leanbox}[\leanid{Step4_CountermodelsRoadmap}]
+\label{lean:countermodels}
+In \leanfile{DeltaLog/DeltaLogicBase.lean}, namespace \leanid{Step4_CountermodelsRoadmap}:
+\begin{lstlisting}
+structure CountermodelWitness where
+  label : String
+  finiteThreshold : Bool
+  limitUnderMu1 : Rat
+  limitUnderMu2 : Rat
+
+def modelA_FiniteThreshold : CountermodelWitness := ...
+def modelB_ParityOscillator : CountermodelWitness := ...
+def modelC_MeasureSensitive (p q : Rat) : CountermodelWitness := ...
+def modelD_CH_ComplexitySplit : CountermodelWitness := ...
+\end{lstlisting}
+I quattro modelli sono testimoni didattici: non sono istanze complete di \leanid{ErgodicMultiverse}, ma strutture che registrano due numeri (i limiti sotto due misure) e un booleano (la finitezza della soglia). Servono a organizzare la discussione dei Capitoli~6--8 e a mostrare che ``limite $0$'' e ``soglia finita'' sono proprietà indipendenti.
+\end{leanbox}
+
+\begin{intuizione}[Che cosa significa ``soglia infinita rispetto a $C^*$'']
+\label{int:cstar}
+La complessità di Hartogs $C_{\mathrm{canon}}$ misura il successore del continuo: in un modello con $\CH$, $C_{\mathrm{canon}}=\aleph_2$; la soglia di $\CH$ rispetto a $C_{\mathrm{canon}}$ è finita (per esempio $(\aleph_3).\mathrm{ord}$ nella torre). La complessità dinamica $C^*$ è una nozione più fine, che tiene conto di tutti i passaggi di forcing e non solo del valore del continuo: rispetto a $C^*$, la soglia di $\CH$ può essere ``infinita'', cioè $\CH$ può continuare a essere vero in modelli di complessità $C^*$ arbitrariamente grande, perché $C^*$ misura anche cambiamenti che non alterano il continuo. Il modello D registra questa situazione con \leanid{finiteThreshold := false}: il limite asintotico è $0$ sotto entrambe le misure, ma la soglia non è finita. Il punto per il lettore è che ``fragilità'' e ``finitezza della soglia'' dipendono dalla scelta della complessità: il teorema~\ref{thm:ch-fragile-ae} usa $C_{\mathrm{canon}}$, e la sua conclusione è relativa a quella scelta.
+\end{intuizione}
+
+\begin{intuizione}[Perché il teorema principale non è contraddittorio con $C^*$]
+\label{int:no-contraddizione-cstar}
+Si potrebbe pensare: se $\CH$ ha soglia infinita rispetto a $C^*$, allora non è fragile, e il teorema principale è falso. Ma il teorema principale non parla di $C^*$: parla di $C_{\mathrm{canon}}$ e dell'ipotesi $\mathrm{HasCHThreshold}\ \alpha$. La conclusione $\Delta\mathrm{False}(\CH)$ è una proprietà della frequenza, non della finitezza della soglia. Anche se $\CH$ ha soglia infinita rispetto a $C^*$, la sua frequenza lungo quasi ogni traiettoria può essere $0$: il modello D ha limite $0$ sotto entrambe le misure proprio per mostrare che le due proprietà sono compatibili. La lezione è che bisogna sempre chiedersi: ``rispetto a quale complessità?'' e ``rispetto a quale misura?''.
+\end{intuizione}
+
+\begin{esempio}[La torre cardinale realizza il teorema]
+\label{es:tower-realizza}
+Nel modello \leanid{CardinalTowerModel} del Capitolo~8, con la misura di Bernoulli:
+\begin{itemize}
+  \item $C_{\mathrm{canon}}(\alpha)=(\aleph_{1+\alpha+1}).\mathrm{ord}$ (Capitolo~3);
+  \item $\CH$ vale esattamente al livello $\alpha=0$ (\leanid{towerCH_iff_level_zero});
+  \item la soglia fragile è $\alpha_0=(\aleph_3).\mathrm{ord}$ (\leanid{tower_hasCHThreshold});
+  \item $\kappa=(\aleph_\omega).\mathrm{ord}$ e $\alpha_0<\kappa$ (\leanid{aleph_three_ord_lt_towerKappa});
+  \item la crescita illimitata quasi ovunque è \leanid{tower_unbounded_ae_upto}.
+\end{itemize}
+Applicando \leanid{ch_fragile_ae} si ottiene \leanid{tower_ch_fragile_ae}, un enunciato su \leanid{CardinalTowerModel} senza ipotesi di classe residue: tutte le ipotesi sono state istanziate. Questo è il senso in cui il Capitolo~8 ``chiude'' il cerchio: il teorema principale non è solo un condizionale, ha un modello concreto.
+\end{esempio}
+
+\subsection{Esercizi}
+
+\begin{enumerate}[label=\textbf{Esercizio 6.\arabic*.},leftmargin=2.2em]
+  \item Dimostrare la Proposizione~\ref{prop:immagine-sotto-soglia}: $\leanid{HasCHThreshold}\ \alpha$ se e solo se, per ogni $M$, $C_{\mathrm{canon}} M<\alpha\iff C_{\mathrm{canon}} M=(\aleph_2).\mathrm{ord}$.
+  \item Dimostrare che se $\leanid{HasCHThreshold}\ \alpha$ e esiste un modello con $\CH$, allora $(\aleph_2).\mathrm{ord}<\alpha$.
+  \item Dimostrare la Proposizione~\ref{prop:successore-soglia}: $\leanid{HasCHThreshold}\ \leanid{chUpperThreshold}$ se e solo se nessun modello ha $C_{\mathrm{canon}}<(\aleph_2).\mathrm{ord}$.
+  \item Mostrare che nel modello $\N$ con la Dirac la classe \leanid{CHMultiverse} può essere istanziata in modo banale? Suggerimento: $\CH$ vero in alcuni modelli e falso in altri? Discutere.
+  \item Ricostruire la prova di \leanid{ch_fragile_ae} a partire da \leanid{deltaFalse_of_boundedUnbounded}, spiegando che cosa fornisce ciascuna ipotesi di \leanid{ErgodicCHMultiverseV2}.
+  \item Dimostrare che $\leanid{AETrajectoryProp}\ P$ implica che l'insieme dei codici buoni ha misura $1$, e che l'insieme dei codici cattivi ha misura $0$.
+  \item Confrontare i quattro modelli della roadmap: in che cosa differiscono i limiti sotto due misure? Quale modello ha soglia finita? Quale rappresenta la parità?
+  \item Discutere la frase: ``$\CH$ è $\Delta$-falso quasi ovunque''. In che senso è diversa da ``$\CH$ è falso''? Dare un esempio di traiettoria in cui $\CH$ è vero in un passo e falso in un altro, e calcolarne la frequenza.
+\end{enumerate}
+
+\subsection{Soluzioni di due esercizi scelti}
+
+\noindent\textbf{Soluzione dell'Esercizio 6.1.} Supponiamo $\leanid{HasCHThreshold}\ \alpha$. Per definizione, per ogni $M$, $\CH M\iff C(M)<\alpha$. Per \leanid{CH_iff_canon}, $\CH M\iff C(M)=(\aleph_2).\mathrm{ord}$. Dunque, per ogni $M$, $C(M)<\alpha\iff C(M)=(\aleph_2).\mathrm{ord}$. Viceversa, se vale questa equivalenza, allora $\CH M\iff C(M)<\alpha$ per composizione con \leanid{CH_iff_canon}. 
+
+\medskip
+\noindent\textbf{Soluzione dell'Esercizio 6.5.} Supponiamo di avere una struttura di \leanid{ErgodicCHMultiverseV2}. Essa include:
+\begin{itemize}
+  \item \leanid{unbounded_ae_upto}: per ogni $C$, quasi ovunque $\mathrm{BoundedUnboundedComplexity}\ C\ T\ \kappa$;
+  \item \leanid{CHMultiverse}: il ponte $\CH\leftrightarrow C_{\mathrm{canon}}=\aleph_2$;
+  \item \leanid{SymbolicMultiverseTrans}: la transitività, usata in \leanid{mono_trajectory_of_ext}.
+\end{itemize}
+Dati $\alpha$ con $\mathrm{HasCHThreshold}\ \alpha$ e $\alpha<\kappa$, applichiamo \leanid{unbounded_ae_upto} a $C=C_{\mathrm{canon}}$: per quasi ogni $s$ e ogni $T$ con codice $s$, vale $\mathrm{BoundedUnboundedComplexity}\ C_{\mathrm{canon}}\ T\ \kappa$. Per $\alpha<\kappa$, esiste $N$ con $\alpha\le C_{\mathrm{canon}}(T_N)$ (lemma~\ref{lem:superamento-soglia}). Per la transitività e la monotonia, $C_{\mathrm{canon}}(T_N)\le C_{\mathrm{canon}}(T_n)$ per $n\ge N$; dunque $\alpha\le C_{\mathrm{canon}}(T_n)$. Per \leanid{HasCHThreshold}, $\CH(T_n)$ è falsa per $n\ge N$; dunque $\CH$ è definitivamente falsa e la sua frequenza è $0$. Per \leanid{filter_upwards}, la conclusione vale per quasi ogni $s$ e ogni $T$ con codice $s$: è \leanid{AETrajectoryProp} della $\Delta$-falsità di $\CH$.
+
+\begin{intuizione}[Verso il Capitolo 7]
+\label{int:verso-cap7}
+Il Capitolo~6 ha dimostrato che $\CH$ è $\Delta$-falso quasi ovunque sotto le ipotesi strutturali del framework. Il Capitolo~7 mostra che il caso intermedio $0<\ell<1$ non è vuoto: la parità nel modello $\N$ ha frequenza $1/2$. Questo controesempio è essenziale: senza di esso, la tricotomia dinamica potrebbe ridursi a una dicotomia, e la $\Delta$-Logica sarebbe una teoria in cui ogni enunciato è $\Delta$-vero o $\Delta$-falso. La parità mostra che la frequenza intermedia è reale e calcolabile. Il Capitolo~8 costruirà il modello di Bernoulli sulla torre cardinale, in cui il teorema principale si applica senza ipotesi di classe residue.
+\end{intuizione}

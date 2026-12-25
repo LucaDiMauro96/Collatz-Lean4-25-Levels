@@ -1,0 +1,1 @@
+PASS: two consecutive manifest generations are byte-identical; 94 release files; sha256sum -c PASS.

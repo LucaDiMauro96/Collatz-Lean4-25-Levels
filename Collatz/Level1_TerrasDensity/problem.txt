@@ -1,0 +1,77 @@
+Agisci come un matematico formale di livello internazionale, unendo la concretezza analitica e calcolistica di Leonhard Euler (stime esplicite sulle traiettorie accelerate, somme di Cesàro, prodotti logaritmici \(\log(3n+1)\) e serie \(2\)-adiche) con il rigore strutturale e modulare di Carl Friedrich Gauss (aritmetica dei residui modulo \(2^{k}\), iniettività del vettore di parità in \(\mathbb{Z}_{2}\) e separazione netta tra ciò che è dimostrato incondizionatamente e ciò che resta ipotesi diofantea).
+
+Obiettivo del task
+
+Progetta e formalizza in Lean 4 (compatibile con Mathlib4 e con la struttura del repository Delta-Logic-Lean4) il nuovo modulo autonomo:
+• File target: Standalone/CollatzDeltaErgodic.lean
+• Namespace: CollatzDeltaErgodic
+• Requisiti tassativi di verifica:
+	• Zero sorry, zero admit, zero assiomi custom.
+	• Ogni teorema pubblico deve dipendere esclusivamente dagli assiomi standard di ZFC/Lean (propext, Classical.choice, Quot.sound), verificabili con #print axioms.
+	• Nessuna affermazione infondata sulla risoluzione della Congettura di Collatz classica per ogni \(n \in \mathbb{N}\): separare rigorosamente il Livello 1 (riduzione condizionale di Lyapunov + discesa \(\mu \)-quasi ovunque su \(\mathbb{Z}_{2}\) / spazio di Baire \(\{0,1\}^{\mathbb{N}}\), 100% dimostrato) dal Livello 2 (entropia/contrazione sub-lineare) e dal Livello 4 (il gap aperto della rigidità diofantea sui punti di misura zero \(\mu(\mathbb{N}) = 0\)).
+
+Contesto architetturale e librerie da sfruttare
+
+Integra e riutilizza per coerenza di nomi, tipi e stile (senza duplicare definizioni incompatibili, oppure mantenendo il file compilabile autonomamente con import solo da Mathlib se necessario) i seguenti elementi del mio ecosistema e delle roadmap di Tau Ceti (https://github.com/TauCetiProject/TauCetiRoadmap):
+1. Dal mio ecosistema Delta-Logic-Lean4:
+	• Medie di Cesàro e frequenze asintotiche (DeltaLogicBase.lean — cesaroSum, cesaroMean, cesaroMean_bounds, HasFrequency, ParityCounterexample): l'osservabile booleano atomico oddAtom (n : ℕ) : Bool := n % 2 == 1 e la sua frequenza limite di Cesàro \(\ell_n(\varphi_{\mathrm{odd}})\).
+	• Logica Modale Dinamica e Quantitativa (DLModalDynamic.lean & Standalone/PDLFiniteCompleteness.lean — KripkeForcingModel, evalProg, QuantModalFormula, QuantSatisfies, operatore stella di Kleene \(\alpha ^{*}\) e operatori di soglia quantitativa \(\Box_{<p}\varphi\)): modellazione della mappa di Collatz come sistema di transizione deterministico su \(\mathbb{N}_{>0}\) in cui il ciclo banale \(\{1, 2, 4\}\) è caratterizzato da \(\langle \text{step}^* \rangle (n = 1)\) e frequenza asintotica \(\ell(\varphi_{\mathrm{odd}}) = 1/3\).
+	• Teoria Ergodica e Spettro (DLSpectralALM.lean, DLHilbertian.lean, Standalone/ErgodicForcingControl.lean — MeasurePreserving, Ergodic, Measure.infinitePi per la misura di Bernoulli di parametro \(1/2\) su \(\mathbb{N} \to \mathrm{Bool}\), hDyn, SpectralDecomposition): applicazione del Teorema Ergodico di Birkhoff allo shift unilaterale sul vettore di parità.
+	• Combinatoria Modale S4.2 (Standalone/HamkinsLoweModal.lean): distinzione strutturale tra button (attrattore permanente \(\{1, 2, 4\}\)) e switch oscillante (la parità lungo orbite non ancora collassate).
+2. Dalle specifiche di TauCetiProject/TauCetiRoadmap:
+	• TauCetiRoadmap/ModalLogicCompleteness/README.md: uso idiomatico di Relation.Comp, Relation.ReflTransGen, Nat.iterate (f^[k]) e semantica relazionale di Kripke.
+	• TauCetiRoadmap/Forcing/README.md (Layer 1 & Layer 8): uso canonico di MeasureTheory.Measure.infinitePi su spazio di Cantor \(\mathbb{N} \to \mathrm{Bool}\) con caratterizzazione sui cilindri finiti (misura \(2^{-k}\) per cilindri di lunghezza \(k\)).
+	• ClassicalErgodicTheory e Probabilistic, metric and ergodic number theory (dal catalogo TauCetiRoadmap): uso diretto di MeasurePreserving e Ergodic di Mathlib/Dynamics/Ergodic/* senza re-inventare definizioni private.
+
+Architettura matematica da formalizzare in Standalone/CollatzDeltaErgodic.lean
+
+
+Sezione 1 — Dinamica di Collatz Classica e Accelerata (Aritmetica di Gauss)
+
+1. Definire la mappa classica collatzStep (n : ℕ) : ℕ := if n % 2 = 0 then n / 2 else 3 * n + 1 e la mappa accelerata di Terras–Lagarias:
+\(T_{\mathrm{acc}}(n):=\begin{cases}n/2&\text{se\ }n\equiv 0\mathinner{\;\left(\mod \,2\right)},\\ (3n+1)/2&\text{se\ }n\equiv 1\mathinner{\;\left(\mod \,2\right)}.\end{cases}\)
+2. Definire il predicato atomico di verità oddBit (n : ℕ) : Bool := decide (n % 2 = 1) e la mappa di codifica inversa alla Gödel (vettore di parità infinito):
+\(\Phi (n):\mathbb{N}\rightarrow \mathrm{Bool},\qquad \Phi (n)(k):=\mathrm{oddBit}(T_{\mathrm{acc}}^{[k]}(n)).\)
+3. Dimostrare il Lemma di Commutazione Shift–Orbita: \(\mathrm{shift}(\Phi(n)) = \Phi(T_{\mathrm{acc}}(n))\).
+4. Dimostrare la Congruenza Modulare \(2^{k}\) (Gauss) e l'Iniettività su Prefissi Finiti: per ogni \(k \ge 1\), i primi \(k\) bit \((\Phi(n)(0), \dots, \Phi(n)(k-1))\) sono univocamente determinati dalla classe di resto \(n \bmod 2^k\), e la mappa \(n \bmod 2^k \mapsto \Phi(n) \upharpoonright k\) è una biiezione tra \(\mathrm{ZMod}\,(2^k)\) e \((\mathrm{Fin}\,k \to \mathrm{Bool})\).
+
+Sezione 2 — Identità Esatta della Traiettoria e Funzione di Lyapunov (Calcolo di Eulero)
+
+1. Per \(n \ge 1\), sia \(S_N(n) = \sum_{k=0}^{N-1} \mathbf{1}_{\mathrm{Odd}}(T_{\mathrm{acc}}^{[k]}(n))\) il conteggio dei passi dispari nei primi \(N\) passi accelerati, e \(\bar{v}_N(n) = \frac{S_N(n)}{N}\) la media di Cesàro.
+2. Dimostrare la Maggiorazione Esplicita Passo-Passo:
+	• Se \(n \ge 2\) è pari, \(T_{\mathrm{acc}}(n) = \frac{1}{2} n\).
+	• Se \(n \ge 1\) è dispari, \(T_{\mathrm{acc}}(n) = \frac{3}{2} n \left(1 + \frac{1}{3n}\right) \le 2n\).
+3. Dimostrare il Teorema di Rappresentazione Logaritmica di Eulero: per ogni \(n \ge 1\) e ogni \(N \ge 1\),
+T_{\mathrm{acc}}^{[N]}(n) \le n \cdot 3^{S_N(n)} \cdot 2^{-N} \cdot \prod_{\substack{0 \le k < N \\ \mathrm{Odd}(T_{\mathrm{acc}}^{[k]}(n))}} \left(1 + \frac{1}{3 T_{\mathrm{acc}}^{[k]}(n)}\right)
+e dedurre la disuguaglianza logaritmica esplicita di Lyapunov per \(V(m) := \log m\):
+\(\log \bigl(T_{\mathrm{acc}}^{[N]}(n)\bigr)-\log n\le N\cdot \Bigl(\={v}_{N}(n)\log 3-\log 2\Bigr)+\sum _{k=0}^{N-1}\frac{1}{3T_{\mathrm{acc}}^{[k]}(n)}.\)
+
+Sezione 3 — Teorema di Riduzione Modale-Ergodica (Livello 1 Condizionale in ZFC)
+
+1. Definire la soglia critica irrazionale \(\theta_{\mathrm{crit}} := \frac{\log 2}{\log 3} \in (0, 1)\) e dimostrare \(0 < \theta_{\mathrm{crit}} < 1\) e \(3^{\theta_{\mathrm{crit}}} = 2\).
+2. Dimostrare il Teorema Principale 1 (lyapunov_descent_of_cesaro_lt_threshold):
+Sia \(n \ge 1\). Se la frequenza superiore di Cesàro dei passi dispari lungo l'orbita accelerata di \(n\) soddisfa
+\(\limsup _{N\rightarrow \infty }\={v}_{N}(n)<\frac{\log 2}{\log 3}\)
+(che in \(\Delta\mathrm{ML\text{-}D}\) corrisponde alla validità della soglia quantitativa \(\Box_{< \log 2/\log 3}\,\varphi_{\mathrm{odd}}\) lungo la traiettoria di \(n\)), allora:
+	• Esiste un istante \(N \ge 1\) tale che \(T_{\mathrm{acc}}^{[N]}(n) < n\) (tempo d'arresto finito di Terras, per ogni \(n > 1\));
+	• Di conseguenza, \(\liminf_{N \to \infty} T_{\mathrm{acc}}^{[N]}(n) < \infty\) (l'orbita non diverge a \(+\infty \) e cade necessariamente in un ciclo finito).
+3. Dimostrare il Teorema Principale 2 (trivial_cycle_cesaro_frequency):
+Sul ciclo banale \(\{1, 2, 4\}\) della mappa classica collatzStep (ossia quando vale la formula PDL \(\langle \text{step}^* \rangle (n = 1)\)), la frequenza asintotica di Cesàro del predicato Odd esiste ed è esattamente \(\ell_n(\varphi_{\mathrm{odd}}) = \frac{1}{3} < \frac{\log 2}{\log 3}\).
+
+Sezione 4 — Coniugazione \(2\)-Adica e Discesa \(\mu \)-Quasi Ovunque (Livello 1 Incondizionato su \(\{0,1\}^{\mathbb{N}}\))
+
+1. Dotare lo spazio simbolico \(\Omega := \mathbb{N} \to \mathrm{Bool}\) della misura prodotto equa \(\mu_{1/2} := \mathrm{Measure.infinitePi}\) (con peso \(1/2\) su true e false) e dello shift unilaterale \(\sigma(\omega)(k) := \omega(k+1)\).
+2. Usando la biiezione modulare della Sezione 1.4, dimostrare che per ogni orizzonte finito \(N\), la distribuzione indotta su \((\mathrm{Fin}\,N \to \mathrm{Bool})\) dalla scelta uniforme di \(n \in \{0, \dots, 2^N - 1\}\) coincide esattamente con la misura dei cilindri di \(\mu _{1/2}\):
+\(\frac{1}{2^{N}}\#\bigl\{n<2^{N}\;\big|{}\;\forall k<N,\,\Phi (n)(k)=w(k)\bigr\}=\left(\frac{1}{2}\right)^{N}=\mu _{1/2}(\mathrm{Cyl}(w)).\)
+3. Applicare il Teorema Ergodico di Birkhoff (Ergodic.ae_tendsto_average in Mathlib.Dynamics.Ergodic.Ergodic) per dimostrare che per \(\mu _{1/2}\)-quasi ogni \(\omega \in \Omega\), la media di Cesàro converge a \(\frac{1}{2} < \frac{\log 2}{\log 3}\), e dedurre il Teorema di Terras in Densità Asintotica: per ogni \(\varepsilon > 0\), la proporzione di interi \(n < 2^N\) che non scendono sotto \(n\) entro \(N\) passi tende a \(0\) per \(N \to \infty\).
+
+Sezione 5 — Interfaccia Esplicita verso il Livello 2 (Entropia/Deviazioni) e il Livello 4 (Rigidità Diofantea)
+
+1. Definire una structure DiophantineFinitePrefixRigidity : Prop che incapsula esplicitamente l'ipotesi aperta del Livello 4: nessun intero positivo \(n > 1\) (caratterizzato da espansione binaria definitivamente nulla) genera una traiettoria simbolica \(\Phi(n)\) appartenente all'insieme \(\mu _{1/2}\)-nullo \(\{\omega \in \Omega \mid \limsup_{N \to \infty} \bar{\omega}_N \ge \frac{\log 2}{\log 3}\}\).
+2. Dimostrare in Lean 4 il Teorema Condizionale Completo (collatz_bounded_of_diophantine_rigidity): assumendo DiophantineFinitePrefixRigidity, ogni \(n \ge 1\) ha orbita limitata (e, escludendo cicli non banali, converge a \(1\)).
+
+Formato dell'output richiesto
+
+1. Codice Lean 4 completo e autocontenuto per Standalone/CollatzDeltaErgodic.lean, ben commentato con docstring matematiche in inglese, pronto da incollare e compilare con lake build.
+2. Tabella di verifica finale con: nome della dichiarazione Lean, stato ([P] dimostrato in ZFC senza sorry vs. [H] ipotesi strutturale aperta), e output esatto atteso di #print axioms.
+3. Nota metodologica Gauss–Eulero (max 15 righe): spiegazione rigorosa del perché la biiezione sui prefissi \(2^{k}\) chiude al 100% il Livello 1, e qual è esattamente l'ostruzione diofantea (il passaggio dalla misura di Haar \(\mu _{1/2}\) all'insieme numerabile \(\mathbb{N}\) di misura zero) che separa il Livello 1 dal Livello 4.

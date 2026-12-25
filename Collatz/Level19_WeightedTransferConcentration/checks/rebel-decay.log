@@ -1,0 +1,9 @@
+.ultramath/smy1bzuor/m4/RebelCountDecay.lean:9:0: error: Definition `growthWitness` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+.ultramath/smy1bzuor/m4/RebelCountDecay.lean:109:5: error: Variable name `hR` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hR
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

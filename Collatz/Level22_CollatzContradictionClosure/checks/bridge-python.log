@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "component": "C/conditional-bridge-closure",
+  "source": "BridgeClosure.inc.lean",
+  "sha256": "acee9b6ff3195a4b849c1d113f35e02ce3daf77707bf102c16760af92ac54e92",
+  "namespace": "CollatzContradictionClosure",
+  "imports_added": [],
+  "propositional_abbrevs": [
+    "NonreachingFromThree",
+    "OscillatingNonCompensation"
+  ],
+  "numerical_noncomputable_defs": [
+    "minimalNonreaching"
+  ],
+  "theorems": [
+    "minimalNonreaching_spec",
+    "minimalNonreaching_three_le",
+    "minimalNonreaching_neverReachesOne",
+    "not_nonreachingFromThree_of_lt_minimal",
+    "minimalNonreaching_le_of_nonreaching",
+    "minimalNonreaching_le_orbit",
+    "reachesOne_of_lt_minimalNonreaching",
+    "minimalNonreaching_isMinimalCounterexample",
+    "exists_minimalCounterexample_of_nonreaching",
+    "no_minimal_counterexample_of_bridge",
+    "collatz_reaches_one_of_bridge"
+  ],
+  "final_statements": {
+    "no_minimal_counterexample_of_bridge": "FiniteSupportNonTrapping -> OscillatingNonCompensation -> ¬ ∃ n : ℕ, IsMinimalCounterexample n",
+    "collatz_reaches_one_of_bridge": "FiniteSupportNonTrapping -> OscillatingNonCompensation -> ∀ n : ℕ, 1 ≤ n → ReachesOne n"
+  },
+  "open_premises_asserted": [],
+  "explicit_open_premises": [
+    "FiniteSupportNonTrapping",
+    "OscillatingNonCompensation"
+  ],
+  "lean_invoked": false,
+  "kernel_check": "PENDING coordinator compilation and #print axioms"
+}

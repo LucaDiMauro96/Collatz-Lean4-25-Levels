@@ -1,0 +1,3 @@
+Direction A static audit: PASS (17 unique declarations)
+forbidden constructs, monolithic univ enumeration, lambda token: absent
+all documentation comments attached; no Prop-valued def; no import

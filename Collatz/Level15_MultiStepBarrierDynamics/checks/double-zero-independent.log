@@ -1,0 +1,5 @@
+range: 0 <= n < 4096, 0 <= p < 13, 0 <= q < 6
+successful identity/divisibility checks: 905216
+true barrier instances in the n,p rectangle: 17408
+counterexamples checked: odd shift n=9; lost barrier n=4,p=0; nonmonotone n=4,p=0; leading-zero/divisibility n=1,p=1
+all numerical cross-checks passed

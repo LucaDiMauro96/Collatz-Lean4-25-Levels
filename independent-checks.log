@@ -1,0 +1,9 @@
+PASS independent odd-run and bit-balance checks
+adaptive_even_witnesses=1025
+maximal_prefixes=1025
+shifted_maximal_runs=1677
+odd_prefix_closed_forms=512
+mersenne_exact_horizons=17 (K=0..16)
+bit_balance_checks=51712
+strict_sparse_odd_cases=30921
+zero_bit_balance_and_sparse_descent_counterexamples=verified

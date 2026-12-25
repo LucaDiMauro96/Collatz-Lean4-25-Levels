@@ -1,0 +1,5 @@
+PROVED #11. The argument was checked by: lean, model.
+  self: PASS: lettura della copia pulita, algebra, quantificatori, tutti i casi, adapter e confini aperti; nessun gap trovato
+  compute: PASS: 15299 assertion indipendenti su 129 dati affini, 10830 orbite, 2176 prefissi bit, sharp bounds, famiglia e Carry
+  lean: PASS: build diretta zero warning, Collatz 8713 job, completa 8725 job, 245/245 report standard e tipi confrontati
+  model: PASS: tre audit integrati accettati dopo riesecuzione; corretto il parsing attributi e verificati 182/182 teoremi piu' cross-level

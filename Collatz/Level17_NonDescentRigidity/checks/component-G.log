@@ -1,0 +1,5 @@
+{"checks": {"bound_checks": 18570, "bound_equality_prefixes": 10306, "closed_sum_checks": 18570, "criterion_checks": 18570, "prefixes": 18570, "rational_checks": 18557}, "inputs": 4093, "maximizers": [703, 1407], "maximum": 81, "n27": 59, "status": "PASS"}
+Python primary ru_maxrss=16616 KiB
+{"checks": {"affine_identities": 545277, "correction_bounds": 545277, "criterion_implications": 545277, "prefixes": 545277, "rational_comparisons": 545264}, "extremal_prefixes": 224, "maximizers": [703, 1407], "maximum": 81, "n27": 59, "records": 4093, "status": "PASS"}
+Python secondary ru_maxrss=26972 KiB
+PASS: m8 deterministic manifest

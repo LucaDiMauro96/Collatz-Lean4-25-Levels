@@ -1,0 +1,20 @@
+Sealed source status (empty means no working-tree differences):
+?? Collatz/Level10_SurvivorTree16/
+?? Collatz/Level11_AdaptiveSieve/
+?? Collatz/Level12_BitEntropyPotential/
+?? Collatz/Level13_CycleExclusion/
+?? Collatz/Level14_CarryBarrierIsolation/
+?? Collatz/Level1_TerrasDensity/
+?? Collatz/Level2_SublinearEntropy/
+?? Collatz/Level3_DiophantineRigidity/
+?? Collatz/Level4_2AdicFinitaryBridge/
+?? Collatz/Level5_FrontierArchitecture/
+?? Collatz/Level6_DiophantineContinuedFractions/
+?? Collatz/Level7_PenultimateBridge/
+?? Collatz/Level8_CompleteCollatzConjecture/
+?? Collatz/Level9_ResidueSieve256/
+?? lakefile.toml
+Import lines:
+Collatz/Level15_MultiStepBarrierDynamics/CollatzBarrierDynamics.lean:import Mathlib
+Collatz/Level15_MultiStepBarrierDynamics/FiniteC13.lean:import Mathlib
+Note: the pre-existing repository baseline has the sealed directories and lakefile.toml untracked, so Git status cannot establish before/after equality. No command in this member's work wrote outside .ultramath/smy04kdb7/m4; the status output is retained rather than hidden.

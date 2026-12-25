@@ -1,0 +1,15 @@
+.ultramath/smy0fiec6/m7/NonDescentCore.lean:178:6: error: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.ultramath/smy0fiec6/m7/NonDescentCore.lean:196:2: error: Type mismatch
+  mul_le_mul_iff_left₀ hp
+has type
+  ?m.60 * p ≤ ?m.61 * p ↔ ?m.60 ≤ ?m.61
+but is expected to have type
+  p * n ≤ p * x ↔ n ≤ x
+.ultramath/smy0fiec6/m7/NonDescentCore.lean:204:2: error: Type mismatch
+  mul_lt_mul_iff_left₀ hp
+has type
+  ?m.60 * p < ?m.61 * p ↔ ?m.60 < ?m.61
+but is expected to have type
+  p * n < p * x ↔ n < x

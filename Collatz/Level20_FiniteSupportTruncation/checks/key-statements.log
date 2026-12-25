@@ -1,0 +1,84 @@
+CollatzFiniteSupportTruncation.card_finiteSupportSet {L k : ℕ} (hLk : L ≤ k) :
+  (CollatzFiniteSupportTruncation.FiniteSupportSet L k).card = 2 ^ L
+CollatzFiniteSupportTruncation.card_finiteSupportShell {L k : ℕ} (hL : 1 ≤ L) (hLk : L ≤ k) :
+  (CollatzFiniteSupportTruncation.FiniteSupportShell L k).card = 2 ^ (L - 1)
+CollatzFiniteSupportTruncation.mem_finiteSupportSet_iff_testBit {L k : ℕ} {x : Fin (2 ^ k)} :
+  x ∈ CollatzFiniteSupportTruncation.FiniteSupportSet L k ↔ ∀ (i : ℕ), L ≤ i → (↑x).testBit i = false
+CollatzFiniteSupportTruncation.size_eq_bounds {n L : ℕ} (hL : 1 ≤ L) (hsize : n.size = L) : 2 ^ (L - 1) ≤ n ∧ n < 2 ^ L
+CollatzFiniteSupportTruncation.canonicalProjection_mem_finiteSupportShell {n L k : ℕ} (hL : 1 ≤ L) (hsize : n.size = L)
+  (hLk : L ≤ k) :
+  CollatzFiniteSupportTruncation.canonicalProjection k n ∈ CollatzFiniteSupportTruncation.FiniteSupportShell L k
+CollatzFiniteSupportTruncation.affine_identity (n k : ℕ) :
+  2 ^ k * CollatzFiniteSupportTruncation.acceleratedOrbit n k =
+    3 ^ CollatzFiniteSupportTruncation.cycleOdds n k * n + CollatzFiniteSupportTruncation.cycleCorrection n k
+CollatzFiniteSupportTruncation.cycleCorrection_le (n k : ℕ) :
+  CollatzFiniteSupportTruncation.cycleCorrection n k ≤
+    (3 ^ CollatzFiniteSupportTruncation.cycleOdds n k - 2 ^ CollatzFiniteSupportTruncation.cycleOdds n k) *
+      2 ^ (k - CollatzFiniteSupportTruncation.cycleOdds n k)
+CollatzFiniteSupportTruncation.quasiRebel_inequality_of_size {n L k : ℕ} (hsize : n.size = L) (hL : 2 ≤ L)
+  (hdrop : n ≤ CollatzFiniteSupportTruncation.acceleratedOrbit n k) :
+  2 ^ k * 2 ^ (L - 1) ≤
+    3 ^ CollatzFiniteSupportTruncation.cycleOdds n k * 2 ^ (L - 1) +
+      (3 ^ CollatzFiniteSupportTruncation.cycleOdds n k - 2 ^ CollatzFiniteSupportTruncation.cycleOdds n k) *
+        2 ^ (k - CollatzFiniteSupportTruncation.cycleOdds n k)
+CollatzFiniteSupportTruncation.residue_mem_shell_inter_QuasiRebelSet {n L k : ℕ} (hsize : n.size = L) (hL : 2 ≤ L)
+  (hLk : L ≤ k) (hdrop : n ≤ CollatzFiniteSupportTruncation.acceleratedOrbit n k) :
+  CollatzFiniteSupportTruncation.residue n k ∈
+    CollatzFiniteSupportTruncation.FiniteSupportShell L k ∩ CollatzFiniteSupportTruncation.QuasiRebelSet L k
+CollatzFiniteSupportTruncation.residue_mem_shell_inter_RebelSet {n L k : ℕ} (hsize : n.size = L) (hL : 1 ≤ L)
+  (hLk : L ≤ k) (hrebel : 2 ^ k ≤ 3 ^ CollatzFiniteSupportTruncation.cycleOdds n k) :
+  CollatzFiniteSupportTruncation.residue n k ∈
+    CollatzFiniteSupportTruncation.FiniteSupportShell L k ∩ CollatzFiniteSupportTruncation.RebelSet k
+CollatzFiniteSupportTruncation.quasiRebel_not_rebel_example :
+  ⟨1, ⋯⟩ ∈ CollatzFiniteSupportTruncation.QuasiRebelSet 1 2 ∧ ⟨1, ⋯⟩ ∉ CollatzFiniteSupportTruncation.RebelSet 2
+CollatzFiniteSupportTruncation.shellRebel_inter_card_eq_natCount {L k : ℕ} (hL : 1 ≤ L) (hLk : L ≤ k) :
+  (CollatzFiniteSupportTruncation.FiniteSupportShell L k ∩ CollatzFiniteSupportTruncation.RebelSet k).card =
+    CollatzFiniteSupportTruncation.shellRebelNatCount L k
+CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_1_2 :
+  (CollatzFiniteSupportTruncation.FiniteSupportShell 1 2 ∩ CollatzFiniteSupportTruncation.RebelSet 2).card = 0
+CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_5_12 :
+  (CollatzFiniteSupportTruncation.FiniteSupportShell 5 12 ∩ CollatzFiniteSupportTruncation.RebelSet 12).card = 2
+CollatzFiniteSupportTruncation.shellRebel_inter_card_cert_12_12 :
+  (CollatzFiniteSupportTruncation.FiniteSupportShell 12 12 ∩ CollatzFiniteSupportTruncation.RebelSet 12).card = 387
+CollatzFiniteSupportTruncation.rebelCount_decomposition (k : ℕ) :
+  CollatzFiniteSupportTruncation.RebelCount k =
+    (if 2 ^ k ≤ 1 then 1 else 0) +
+      ∑ L ∈ Finset.Icc 1 k,
+        (CollatzFiniteSupportTruncation.FiniteSupportShell L k ∩ CollatzFiniteSupportTruncation.RebelSet k).card
+CollatzFiniteSupportTruncation.rebelCount_decomposition_of_pos {k : ℕ} (hk : 1 ≤ k) :
+  CollatzFiniteSupportTruncation.RebelCount k =
+    ∑ L ∈ Finset.Icc 1 k,
+      (CollatzFiniteSupportTruncation.FiniteSupportShell L k ∩ CollatzFiniteSupportTruncation.RebelSet k).card
+CollatzFiniteSupportTruncation.rebelCount_decomposition_zero :
+  CollatzFiniteSupportTruncation.RebelCount 0 =
+    (if 2 ^ 0 ≤ 1 then 1 else 0) +
+      ∑ L ∈ Finset.Icc 1 0,
+        (CollatzFiniteSupportTruncation.FiniteSupportShell L 0 ∩ CollatzFiniteSupportTruncation.RebelSet 0).card
+CollatzFiniteSupportTruncation.minimalNonreaching_isMinimalCounterexample
+  (h : ∃ n, CollatzFiniteSupportTruncation.NonreachingFromThree n) :
+  CollatzFiniteSupportTruncation.IsMinimalCounterexample (CollatzFiniteSupportTruncation.minimalNonreaching h)
+CollatzFiniteSupportTruncation.exists_minimalCounterexample_of_nonreaching
+  (h : ∃ n, CollatzFiniteSupportTruncation.NonreachingFromThree n) :
+  ∃ n, CollatzFiniteSupportTruncation.IsMinimalCounterexample n ∧ CollatzFiniteSupportTruncation.NeverReachesOne n
+CollatzFiniteSupportTruncation.minimalNonreaching_le_orbit
+  (h : ∃ n, CollatzFiniteSupportTruncation.NonreachingFromThree n) (k : ℕ) :
+  CollatzFiniteSupportTruncation.minimalNonreaching h ≤
+    CollatzFiniteSupportTruncation.acceleratedOrbit (CollatzFiniteSupportTruncation.minimalNonreaching h) k
+CollatzFiniteSupportTruncation.minimalNonreaching_mem_shell_inter_QuasiRebelSet
+  (h : ∃ n, CollatzFiniteSupportTruncation.NonreachingFromThree n) {k : ℕ}
+  (hk : (CollatzFiniteSupportTruncation.minimalNonreaching h).size ≤ k) :
+  CollatzFiniteSupportTruncation.residue (CollatzFiniteSupportTruncation.minimalNonreaching h) k ∈
+    CollatzFiniteSupportTruncation.FiniteSupportShell (CollatzFiniteSupportTruncation.minimalNonreaching h).size k ∩
+      CollatzFiniteSupportTruncation.QuasiRebelSet (CollatzFiniteSupportTruncation.minimalNonreaching h).size k
+CollatzFiniteSupportTruncation.minimalNonreaching_mem_shell_inter_RebelSet
+  (h : ∃ n, CollatzFiniteSupportTruncation.NonreachingFromThree n) {k : ℕ}
+  (hk : (CollatzFiniteSupportTruncation.minimalNonreaching h).size ≤ k)
+  (hrebel :
+    2 ^ k ≤ 3 ^ CollatzFiniteSupportTruncation.cycleOdds (CollatzFiniteSupportTruncation.minimalNonreaching h) k) :
+  CollatzFiniteSupportTruncation.residue (CollatzFiniteSupportTruncation.minimalNonreaching h) k ∈
+    CollatzFiniteSupportTruncation.FiniteSupportShell (CollatzFiniteSupportTruncation.minimalNonreaching h).size k ∩
+      CollatzFiniteSupportTruncation.RebelSet k
+CollatzFiniteSupportTruncation.neverReachesOne_tail {n : ℕ} (h : CollatzFiniteSupportTruncation.NeverReachesOne n)
+  (k : ℕ) : CollatzFiniteSupportTruncation.NeverReachesOne (CollatzFiniteSupportTruncation.acceleratedOrbit n k)
+CollatzFiniteSupportTruncation.reachesOne_of_orbit_lt_three {n k : ℕ} (hn : 0 < n)
+  (h : CollatzFiniteSupportTruncation.acceleratedOrbit n k < 3) : CollatzFiniteSupportTruncation.ReachesOne n

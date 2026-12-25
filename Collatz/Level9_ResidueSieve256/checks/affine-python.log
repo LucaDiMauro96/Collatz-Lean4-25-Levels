@@ -1,0 +1,8 @@
+odd-count histogram: [1, 8, 28, 56, 70, 56, 28, 8, 1]
+survivors (37): [27, 31, 41, 47, 54, 55, 62, 63, 71, 82, 83, 91, 103, 111, 121, 126, 127, 137, 155, 159, 167, 169, 191, 206, 207, 222, 223, 225, 231, 233, 235, 239, 251, 252, 253, 254, 255]
+good classes: 219
+largest class-wise cutoff: 130 at residue 248
+positive good-class non-descent inputs: [1, 2, 7, 9, 18, 19, 25]
+least global cutoff: 26
+T^8(25) = 26 ; 130 and 505 are sufficient but non-sharp
+direct affine/descent checks passed for every n < 20000
