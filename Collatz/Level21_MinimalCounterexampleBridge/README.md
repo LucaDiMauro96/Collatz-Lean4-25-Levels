@@ -24,11 +24,11 @@ Se gli odd count sono limitati, monotonia li rende eventualmente costanti; anche
 
 Per una parola $w$, con $a=3^{\#true(w)}$ e $m=2^{|w|}$, il residuo è il rappresentante canonico di
 
-$$R(w)=-\operatorname{gcdA}(a,m)C(w)\pmod m.$$
+$$R(w)=-\mathrm{gcdA}(a,m)C(w)\pmod m.$$
 
 Sono dimostrati $aR(w)+C(w)\equiv0\pmod m$, $0\le R(w)<m$ e l'unicità del rappresentante canonico. L'identità affine dà
 
-$$R(\operatorname{parityWord}(n,k))=n\qquad(\operatorname{Nat.size}(n)\le k),$$
+$$R(\mathrm{parityWord}(n,k))=n\qquad(\mathrm{Nat.size}(n)\le k),$$
 
 con shell e bit alti nulli per il controesempio minimale.
 
@@ -36,7 +36,7 @@ con shell e bit alti nulli per il controesempio minimale.
 
 La mappa dei vettori di parità è iniettiva fra tipi finiti della stessa cardinalità, quindi suriettiva. Ne segue che **ogni** lista Booleana di lunghezza $k$ è una parity word e che
 
-$$\operatorname{parityWord}(R(w),|w|)=w.$$
+$$\mathrm{parityWord}(R(w),|w|)=w.$$
 
 I conteggi non sono quindi limitati a un sottoinsieme non caratterizzato di parole realizzate.
 

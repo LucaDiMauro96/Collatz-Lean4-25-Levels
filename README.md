@@ -51,7 +51,7 @@ Il teorema `collatz_master_theorem_25` nel namespace `CollatzGaussClosure` ha la
 $$
 \text{FiniteSupportNonTrappingDynamic}\to
 \text{NoCompensatedDropWindow}\to
-\forall n\ge 1,\ \operatorname{ReachesOne}(n).
+\forall n\ge 1,\ \mathrm{ReachesOne}(n).
 $$
 
 Anche `no_minimalCounterexample_25` utilizza le stesse due premesse esplicite.
@@ -67,6 +67,7 @@ Di conseguenza, l'implicazione e l'assenza condizionata di un controesempio mini
 
 ```text
 Collatz/
+├── Audit/
 ├── Level1_TerrasDensity/
 ├── Level2_SublinearEntropy/
 ├── ...
@@ -78,6 +79,8 @@ Collatz/
     ├── checks/
     └── work/
 ```
+
+`Collatz/Audit/` conserva copie di provenienza di audit trasversali già disponibili nei singoli livelli; il log di errore del coordinatore è escluso. Le verifiche canoniche restano quelle documentate nei `checks/` dei livelli.
 
 In generale, ogni livello conserva il modulo Lean principale, la documentazione matematica, le verifiche e i file di lavoro necessari alla riproduzione. Le cartelle `checks/` contengono, secondo il livello, log di build, enunciati chiave, rapporti `#print axioms`, audit, certificati finiti e manifest SHA-256.
 

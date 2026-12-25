@@ -7,7 +7,7 @@
 Il teorema maestro è:
 
 $$\text{FiniteSupportNonTrappingDynamic}\to\text{NoCompensatedDropWindow}\to
-\forall n\ge1,\ \operatorname{ReachesOne}(n).$$
+\forall n\ge1,\ \mathrm{ReachesOne}(n).$$
 
 Entrambe le premesse restano esplicite e aperte. `FiniteSupportNonTrappingDynamic` è dimostrato equivalente alla FSNT del Livello 24, ma questa equivalenza non dimostra nessuna delle due forme. Non viene affermata una dimostrazione incondizionata di Collatz.
 

@@ -7,7 +7,7 @@
 Il teorema maestro è:
 
 $$\text{FiniteSupportNonTrapping}\to\text{NoCompensatedDropWindow}\to
-\forall n\ge1,\ \operatorname{ReachesOne}(n).$$
+\forall n\ge1,\ \mathrm{ReachesOne}(n).$$
 
 Entrambe le premesse restano esplicite e aperte. Non è una dimostrazione incondizionata di Collatz.
 
@@ -36,7 +36,7 @@ Da ciò seguono:
 
 L'induzione fornisce $T^j(2^{j+r}-1)=3^j2^r-1$, quindi
 
-$$R(\operatorname{replicate}(k,\mathrm{true}))=2^k-1.$$
+$$R(\mathrm{replicate}(k,\mathrm{true}))=2^k-1.$$
 
 Se `Nat.size n = L` e `parityWord n k = replicate k true`, allora $n=2^k-1$. Ma $n<2^L$, mentre $k\ge L+1$ dà $2^{L+1}\le2^k$, quindi $2^L\le2^k-1$: contraddizione. Il caso $k=L$ non viene rafforzato: $n=3$, $L=k=2$ realizza `[true,true]`.
 

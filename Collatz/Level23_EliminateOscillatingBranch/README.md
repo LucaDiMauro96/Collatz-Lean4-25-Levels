@@ -7,7 +7,7 @@
 La chiusura finale è:
 
 $$\text{FiniteSupportNonTrapping}\to\text{NoCompensatedDropWindow}\to
-\forall n\ge1,\ \operatorname{ReachesOne}(n).$$
+\forall n\ge1,\ \mathrm{ReachesOne}(n).$$
 
 Entrambe le premesse restano esplicite e aperte. Non è una prova incondizionata di Collatz.
 

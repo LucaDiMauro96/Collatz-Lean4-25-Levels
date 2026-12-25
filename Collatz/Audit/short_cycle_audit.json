@@ -1,0 +1,25 @@
+{
+  "range": [
+    3,
+    32767
+  ],
+  "inputs": 32765,
+  "steps_per_input": 32,
+  "fused_step_evaluations": 1048480,
+  "returns": [],
+  "max_intermediate": 31355018,
+  "max_intermediate_at": [
+    28287,
+    20
+  ],
+  "final_state_sha256_16byte_big_endian": "d18627ed82d9c32da2adcd7376a7231e9ca33c9c8aca39e098d2872771e51138",
+  "generic_cycle_bound_max_floor": 26017,
+  "generic_cycle_bound_worst_K_S_D_B": [
+    27,
+    17,
+    5077565,
+    132239526912
+  ],
+  "strict_start_bound": 32768,
+  "elapsed_seconds": 0.06107759475708008
+}

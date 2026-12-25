@@ -29,3 +29,6 @@ __pycache__/
 /*.json
 /*.csv
 !lake-manifest.json
+
+# The coordinator log records a failed script invocation, not a certificate.
+/Collatz/Audit/certificate_audit.coordinator.log

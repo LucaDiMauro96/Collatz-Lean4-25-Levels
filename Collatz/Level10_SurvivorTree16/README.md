@@ -77,7 +77,7 @@ La riduzione del sottoalbero è certificata sulle sole $37\times256=9472$ fibre.
 
 Per $T^k(n)$, il modulo dimostra
 
-$$\operatorname{cycleOdds}(n,j+k)=\operatorname{cycleOdds}(n,j)+\operatorname{cycleOdds}(T^j n,k),$$
+$$\mathrm{cycleOdds}(n,j+k)=\mathrm{cycleOdds}(n,j)+\mathrm{cycleOdds}(T^j n,k),$$
 
 e la correzione composta
 

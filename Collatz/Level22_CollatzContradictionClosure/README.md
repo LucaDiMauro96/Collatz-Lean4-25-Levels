@@ -7,7 +7,7 @@
 Il teorema maestrale è:
 
 $$\text{FiniteSupportNonTrapping}\to\text{OscillatingNonCompensation}\to
-\forall n\ge1,\ \operatorname{ReachesOne}(n).$$
+\forall n\ge1,\ \mathrm{ReachesOne}(n).$$
 
 **Non è una dimostrazione incondizionata di Collatz.** Entrambe le premesse restano esplicite e aperte. Non vengono introdotte come assiomi, nascoste in strutture o dedotte dai dati finiti.
 
