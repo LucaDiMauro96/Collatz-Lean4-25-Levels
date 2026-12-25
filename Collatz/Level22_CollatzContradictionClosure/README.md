@@ -30,7 +30,7 @@ The function `reachesOneFuel` traverses each orbit only once. Fuel 150 inspects 
 
 Sixteen separate certificates, one for each `List.range' start 256` with `start=1,257,\dots,3841`, cover all 4,096 inputs using ordinary `decide` and `List.all_eq_true`. Hence:
 
-$$n^*\ge4097,\qquad Nat.size(n^*)\ge13.$$
+$$n^* \ge 4097,\quad Nat.size(n^*) \ge 13.$$
 
 The maximum accelerated time is **150**, uniquely for **3711**, externally confirmed by two algorithms and 24,571 boundary comparisons. The kernel also certifies that fuel 149 fails and fuel 150 succeeds on 3711. The naive scan recomputing every orbit for every time was abandoned after reaching 13 GB; the final version uses fuel and separate blocks.
 
