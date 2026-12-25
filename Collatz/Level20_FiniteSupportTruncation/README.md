@@ -10,7 +10,7 @@ Finite support and shells, quasi-rebel capture, all 78 intersections `FiniteSupp
 
 For $L\le k$:
 
-$$\#\{x\in\mathrm{Fin}(2^k):x.val<2^L\}=2^L,$$
+$$|\{x \in \mathrm{Fin}(2^k) : x.\mathrm{val} \lt 2^L\}| = 2^L,$$
 
 with equivalence between support and vanishing of bits from $L$ onward. For $L\ge1$, the shell
 
@@ -72,8 +72,7 @@ Direct evaluation of `Fin 4096` exceeded the budget. The final method uses `List
 
 The proved decomposition is
 
-$$R_k=(\text{if }2^k\le1\text{ then }1\text{ else }0)+
-\sum_{L\in[1,k]}\#(\mathrm{Shell}_{L,k}\cap\mathrm{RebelSet}_k).$$
+$$R_k = (\text{if } 2^k \le 1 \text{ then } 1 \text{ else } 0) + \sum_{L \in [1,k]} |\mathrm{Shell}_{L,k} \cap \mathrm{RebelSet}_k|.$$
 
 At $k=0$, the exceptional term is 1 and the sum is empty; for $k\ge1$, zero is not rebel.
 
