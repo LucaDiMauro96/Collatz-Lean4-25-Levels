@@ -15,8 +15,7 @@ Both premises remain explicit and open. This is not an unconditional proof of Co
 
 With $S_k=cycleOdds(n,k)$, the correction is the chronological sum
 
-$$cycleCorrection(n,k)=\sum_{j<k,\ T^j(n)\ \text{odd}}
-3^{S_k-1-S_j}2^j.$$
+$$\mathrm{cycleCorrection}(n,k) = \sum_{j \lt k,\; T^j(n)\ \mathrm{odd}} 3^{S_k - 1 - S_j} 2^j.$$
 
 If $j<k$ is odd, the step itself gives $S_j<S_k$: the exponent increase in the induction is therefore exact even with natural subtraction. A new odd step triples the old terms and adds $2^k$; an even step leaves everything unchanged.
 
