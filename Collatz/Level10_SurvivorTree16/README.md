@@ -102,7 +102,7 @@ Eight kernel chunks certify every $3\le n<573$ with descent within 64 steps; the
 
 ## The 37 parents and their children
 
-`children` denotes $\#\{q<256\mid \mathrm{Survives16}(256q+r)\}$.
+`children` denotes $|\{q \lt 256 \mid \mathrm{Survives16}(256q + r)\}|$.
 
 | # | Parent $r$ | $S_8$ | Children |
 |---:|---:|---:|---:|
