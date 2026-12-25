@@ -1,59 +1,59 @@
 # Level 15 — Multi-Step Barrier Dynamics
 
-## Stato: obiettivo letterale refutato, matematica corretta dimostrata
+## Status: literal objective refuted, corrected mathematics proved
 
-Il modulo `CollatzBarrierDynamics.lean` è autonomo con solo `import Mathlib`. L'obiettivo letterale congiunto è **REFUTED**: alcune identità richieste sono false. Le formule corrette, le refutazioni, le barriere `00`, la classificazione dei blocchi e il certificato finito sono invece dimostrati in ZFC con i soli assiomi standard `propext`, `Classical.choice`, `Quot.sound`.
+The module `CollatzBarrierDynamics.lean` is standalone with only `import Mathlib`. The joint literal objective is **REFUTED**: some requested identities are false. The corrected formulas, refutations, `00` barriers, block classification, and finite certificate are instead proved in ZFC using only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
-Non viene abitato alcun drift globale e non viene affermata la convergenza incondizionata di Collatz. La convergenza compare soltanto come conclusione condizionale da ipotesi esplicite.
+No global drift is inhabited and unconditional Collatz convergence is not asserted. Convergence appears only as a conditional conclusion from explicit hypotheses.
 
-## 1. Passi pari: la correzione di parità
+## 1. Even steps: the parity correction
 
-Le definizioni canoniche sono `Nat.popCount n := n.bits.count true`, `bitIslands n := Nat.popCount (n ^^^ (n >>> 1))` e `barrierPotential n := Nat.size n+Nat.popCount n+bitIslands n`.
+The canonical definitions are `Nat.popCount n := n.bits.count true`, `bitIslands n := Nat.popCount (n ^^^ (n >>> 1))`, and `barrierPotential n := Nat.size n+Nat.popCount n+bitIslands n`.
 
-Per `n=2m`, le leggi corrette sono
+For `n=2m`, the correct laws are
 
 $$I(n/2)+(m\bmod2)=I(n),\qquad P(n/2)+1+(m\bmod2)=P(n),$$
 
-dove la seconda richiede `m≠0`. Quindi:
+where the second requires `m≠0`. Hence:
 
-- se `n%4=0`, `I(n/2)=I n` e `P(n/2)+1=P n` (per `n≠0`);
-- se `n%4=2`, `I(n/2)+1=I n` e `P(n/2)+2=P n`.
+- if `n%4=0`, `I(n/2)=I n` and `P(n/2)+1=P n` (for `n≠0`);
+- if `n%4=2`, `I(n/2)+1=I n` and `P(n/2)+2=P n`.
 
-L'invarianza universale e il calo universale di 1 sono falsi già a `n=2`: `I2=2`, `I1=1`, `P2=5`, `P1=3`.
+Universal invariance and universal decrease by 1 are false already at `n=2`: `I2=2`, `I1=1`, `P2=5`, and `P1=3`.
 
-Per `e≥1`, `2^e∣n` e quoziente non nullo, la telescopia corretta è
+For `e≥1`, `2^e∣n`, and nonzero quotient, the correct telescoping is
 
 $$P(n/2^e)+e+(n/2^e\bmod2)=P n.$$
 
-Omettere il termine di parità è equivalente a richiedere che il quoziente finale sia pari. Se è dispari, il calo è `e+1`. Il controesempio minimale è `n=2,e=1`.
+Omitting the parity term is equivalent to requiring the final quotient to be even. If it is odd, the decrease is `e+1`. The minimal counterexample is `n=2,e=1`.
 
-## 2. Run dispari e blocchi
+## 2. Odd runs and blocks
 
-Per `r≥1` e `Odd m`, il primo bit uno aggiunto crea una transizione; i successivi estendono lo stesso run. Ne segue
+For `r≥1` and `Odd m`, the first added 1 bit creates a transition; subsequent bits extend the same run. Hence
 
 $$I(2^rm-1)=I(m-1)+1,$$
 
-non `+2`. Il modulo dimostra anche `popCount(2^rm-1)=popCount(m-1)+r`, `size(2^rm-1)=size(m-1)+r` e
+not `+2`. The module also proves `popCount(2^rm-1)=popCount(m-1)+r`, `size(2^rm-1)=size(m-1)+r`, and
 
 $$P(2^rm-1)=P(m-1)+2r+1.$$
 
-La legge richiesta `+2` è refutata per ogni coppia ammissibile; in particolare `I(2^r-1)=1`.
+The requested `+2` law is refuted for every admissible pair; in particular, `I(2^r-1)=1`.
 
-Per ogni `r,m`, anche senza `Odd m`, l'orbita soddisfa `acceleratedOrbit(2^r*m-1) r=3^r*m-1`. Se `2^e∣3^r*m-1`, il blocco successivo dà
+For every `r,m`, even without `Odd m`, the orbit satisfies `acceleratedOrbit(2^r*m-1) r=3^r*m-1`. If `2^e∣3^r*m-1`, the next block gives
 
 $$acceleratedOrbit(2^rm-1,r+e)=(3^rm-1)/2^e.$$
 
-Il potenziale del blocco usa ancora la parità del quoziente:
+Block potential again uses the parity of the quotient:
 
 $$P(N/2^e)+e+(N/2^e\bmod2)=P(N),\qquad N=3^rm-1.$$
 
-La differenza effettiva `blockPotentialChange` è in `Int`, senza sottrazione naturale troncata:
+The actual difference `blockPotentialChange` is in `Int`, without truncated natural subtraction:
 
 $$\Delta P=P(N)-P(m-1)-(2r+e+1+(N/2^e\bmod2)).$$
 
-`blockPotentialChange_sign` fornisce il test esatto di crescita/zero/calo.
+`blockPotentialChange_sign` provides the exact growth/zero/decrease test.
 
-### I sedici blocchi `1≤r,e≤4`
+### The sixteen blocks `1≤r,e≤4`
 
 | r | e=1 | e=2 | e=3 | e=4 |
 |---|---:|---:|---:|---:|
@@ -62,66 +62,66 @@ $$\Delta P=P(N)-P(m-1)-(2r+e+1+(N/2^e\bmod2)).$$
 | 3 | 1 | 3 | 3 | 3 |
 | 4 | 1 | 1 | 1 | 1 |
 
-Per `m>0`, questi sono i residui unici modulo `2^e` che danno la divisibilità necessaria. **Non determinano il segno di `ΔP`:** 48 testimoni kernel mostrano che ogni residuo ammette crescita, uguaglianza e calo. Il sostituto corretto è il test di soglia, non una partizione per residuo. Il caso `m=0` conserva esplicitamente l'anomalia da sottrazione troncata.
+For `m>0`, these are the unique residues modulo `2^e` giving the required divisibility. **They do not determine the sign of `ΔP`:** 48 kernel witnesses show that every residue admits growth, equality, and decrease. The correct replacement is the threshold test, not a partition by residue. The `m=0` case explicitly preserves the truncated-subtraction anomaly.
 
-## 3. Barriere `00`
+## 3. `00` barriers
 
-`hasDoubleZeroAt n p := (n/2^p)%4=0`. Per ogni `n`,
+`hasDoubleZeroAt n p := (n/2^p)%4=0`. For every `n`,
 
 $$hasDoubleZeroAt(n/2,p)\iff hasDoubleZeroAt(n,p+1),$$
 
-quindi il dimezzamento trasla la barriera e l'ipotesi `Even n` è ridondante. Inoltre `n%8=0` equivale ad avere barriere ai tagli 0 e 1.
+so halving shifts the barrier and the `Even n` hypothesis is redundant. Moreover, `n%8=0` is equivalent to having barriers at cuts 0 and 1.
 
-Il modulo distingue gli zeri interni dagli zeri impliciti oltre il bit più significativo: divisibilità per `2^(p+2)` è sufficiente ma non necessaria. Persistenza alla stessa posizione e monotonia sono refutate a `n=4,p=0`; solo le leggi di shift esatte sono affermate.
+The module distinguishes internal zeros from implicit zeros beyond the most significant bit: divisibility by `2^(p+2)` is sufficient but not necessary. Persistence at the same position and monotonicity are refuted at `n=4,p=0`; only exact shift laws are asserted.
 
-## 4. Certificato finito: `c=12` è falso, `c=13` è ottimo sull'intervallo
+## 4. Finite certificate: `c=12` is false, `c=13` is optimal on the interval
 
-A `n=31`, `size=5`, `P=11`: nessun `1≤k≤61` fa scendere `P`, mentre `acceleratedOrbit 31 62=10` e `P(10)=10`. Quindi `12*size 31=60` non basta.
+At `n=31`, `size=5`, and `P=11`: no `1≤k≤61` decreases `P`, while `acceleratedOrbit 31 62=10` and `P(10)=10`. Hence `12*size 31=60` is insufficient.
 
-Il main contiene direttamente:
+The main module directly contains:
 
-- `finite_c13`: per ogni `3≤n<65536`, esiste `k∈[1,13*size n]` con `P(acceleratedOrbit n k)<P n`;
-- `finite_c13_isLeast`: ogni costante naturale valida su tutto quell'intervallo è almeno 13.
+- `finite_c13`: for every `3≤n<65536`, there exists `k∈[1,13*size n]` with `P(acceleratedOrbit n k)<P n`;
+- `finite_c13_isLeast`: every natural constant valid over the entire interval is at least 13.
 
-La prova usa 256 chunk ordinari: il primo da 253 e gli altri da 256 testimoni, per 65.533 input. Ogni chunk controlla bound e calo con `decide`; il dispatch finale su `n/256` non è una valutazione monolitica globale e non usa `native_decide`.
+The proof uses 256 ordinary chunks: the first with 253 witnesses and the others with 256, for 65,533 inputs. Every chunk checks bound and decrease with `decide`; final dispatch on `n/256` is not monolithic global evaluation and does not use `native_decide`.
 
-Gli audit Python e C++ riproducono tutte le righe e stabiliscono esternamente la minimalità di ogni tempo fornito: `c=12` fallisce solo a 31, il massimo rapporto è `62/5`, il massimo primo tempo è 133 a 45127. Questi dati non implicano un bound globale `c=13` né Collatz.
+The Python and C++ audits reproduce every row and externally establish minimality of every supplied time: `c=12` fails only at 31, the maximum ratio is `62/5`, and the maximum first time is 133 at 45127. These data imply neither a global `c=13` bound nor Collatz.
 
-## 5. Drift e chiusura condizionale
+## 5. Drift and conditional closure
 
-`BoundedBarrierPotentialDrop c` quantifica su **tutti** `n≥3`. Da tale ipotesi, induzione forte su `P` dimostra la convergenza accelerata; la simulazione di ogni passo accelerato con uno o due passi standard dà quella ordinaria.
+`BoundedBarrierPotentialDrop c` quantifies over **all** `n≥3`. From that hypothesis, strong induction on `P` proves accelerated convergence; simulating every accelerated step with one or two standard steps yields ordinary convergence.
 
-Il predicato Level 12 è separato: `bitPotential α β n=α*size n+β*popCount n`, senza `bitIslands`. Anche da quel drift pesato si ottengono condizionalmente entrambe le congetture.
+The Level 12 predicate is separate: `bitPotential α β n=α*size n+β*popCount n`, without `bitIslands`. Both conjectures also follow conditionally from that weighted drift.
 
-A `27→31` in tre passi, `P` scende 12→11, ma size resta 5 e popCount cresce 4→5: ogni potenziale Level 12 con `β>0` aumenta di `β`. Questo refuta il riuso diretto dello stesso testimone, non ogni possibile implicazione globale. Nessuna implicazione non dimostrata dal drift di `P` al predicato Level 12 viene asserita.
+At `27→31` in three steps, `P` decreases 12→11, but size remains 5 and popCount increases 4→5: every Level 12 potential with `β>0` increases by `β`. This refutes direct reuse of the same witness, not every possible global implication. No unproved implication from drift of `P` to the Level 12 predicate is asserted.
 
-## Panoramica dei quindici livelli
+## Overview of the fifteen levels
 
-| Livello | Contenuto effettivo | Frontiera |
+| Level | Actual content | Frontier |
 |---|---|---|
-| 1 — Terras Density | Prefissi diadici, prodotto di Eulero, densità | [P]; nessuna convergenza globale |
-| 2 — Sublinear Entropy | Entropia binomiale e contrazione sublineare | [P]; non implica verità puntuale |
-| 3 — Diophantine Rigidity | Equazioni dei cicli, gap logaritmici | [P]/[C]/[H] distinti |
-| 4 — 2-adic Finitary Bridge | Stati 2-adici e programmi finitari | Ponti condizionati |
-| 5 — Frontier Architecture | Riduzioni costruttive e `Nat.size` | Frontiera esplicita |
-| 6 — Continued Fractions | Correzione, Legendre, piccoli periodi | Input aperti non abitati |
-| 7 — Penultimate Bridge | Bound sharp e periodi fino a 19 | Carry condizionato |
-| 8 — Master/Bit-Run Sieve | Equivalenze e certificati finiti | Nessuna prova globale |
-| 9 — Residue Sieve 256 | 37 sopravvissuti su 256 | Chiusura solo da [H] |
-| 10 — Survivor Tree 16 | 4127 genitori su 65536 | Chiusura condizionata |
-| 11 — Adaptive Sieve | 559690 classi, run adattivi | Finestra lineare non abitata |
-| 12 — Bit Entropy Potential | Hamming, run e potenziale | Finestra refutata; drift condizionato |
-| 13 — Cycle Exclusion | Equazioni dei cicli, `K≤32`, discesa | `r≤64`; caso generale aperto |
-| 14 — Carry Barrier Isolation | Barriera `00`, isole, `P` fino a 16383 | Drift globale non abitato |
-| 15 — Multi-Step Dynamics | Leggi corrette, blocchi, barriere, `c=13` fino a 65535 | Obiettivo letterale `REFUTED`; drift globale aperto |
+| 1 — Terras Density | Dyadic prefixes, Euler product, density | [P]; no global convergence |
+| 2 — Sublinear Entropy | Binomial entropy and sublinear contraction | [P]; does not imply pointwise truth |
+| 3 — Diophantine Rigidity | Cycle equations, logarithmic gaps | [P]/[C]/[H] distinguished |
+| 4 — 2-adic Finitary Bridge | 2-adic states and finitary programs | Conditional bridges |
+| 5 — Frontier Architecture | Constructive reductions and `Nat.size` | Explicit frontier |
+| 6 — Continued Fractions | Correction, Legendre, small periods | Open inputs not inhabited |
+| 7 — Penultimate Bridge | Sharp bounds and periods through 19 | Conditional Carry |
+| 8 — Master/Bit-Run Sieve | Equivalences and finite certificates | No global proof |
+| 9 — Residue Sieve 256 | 37 survivors out of 256 | Closure only from [H] |
+| 10 — Survivor Tree 16 | 4,127 parents out of 65,536 | Conditional closure |
+| 11 — Adaptive Sieve | 559690 classes, adaptive runs | Linear window not inhabited |
+| 12 — Bit Entropy Potential | Hamming, runs, and potential | Window refuted; conditional drift |
+| 13 — Cycle Exclusion | Cycle equations, `K≤32`, descent | `r≤64`; general case open |
+| 14 — Carry Barrier Isolation | `00` barrier, islands, `P` through 16383 | Global drift not inhabited |
+| 15 — Multi-Step Dynamics | Correct laws, blocks, barriers, `c=13` through 65,535 | Literal objective `REFUTED`; global drift open |
 
-## Verifica
+## Verification
 
-- Compilazione diretta: PASS in 1178.90 secondi; `lake build Collatz`: 8722 job; `lake build`: 8734 job; zero errori/warning.
-- Audit installato: **418/418** rapporti `#print axioms` con soli assiomi standard; 15 dichiarazioni con attributi, zero apostrofi, 2 private coperte dalla build.
-- `VERIFICATION.md`: 418 rapporti reali `#print axioms`, attributi e righe sorgente.
-- `proof.md`: dimostrazioni, refutazioni e stato del gate.
-- `checks/SHA256SUMS`: manifest deterministico degli artefatti.
-- `work/integration/`: componenti congelati, assembler, dati e replay standalone.
+- Direct compilation: PASS in 1178.90 seconds; `lake build Collatz`: 8,722 jobs; `lake build`: 8,734 jobs; zero errors or warnings.
+- Installed audit: **418/418** `#print axioms` reports with standard axioms only; 15 declarations with attributes, zero apostrophes, and 2 private declarations covered by the build.
+- `VERIFICATION.md`: 418 actual `#print axioms` reports, attributes, and source lines.
+- `proof.md`: proofs, refutations, and gate status.
+- `checks/SHA256SUMS`: deterministic artifact manifest.
+- `work/integration/`: frozen components, assembler, data, and standalone replay.
 
-La compilazione combinata è ad alto consumo: il replay standalone originale ha impiegato 1217.07 secondi e 14.72 GB di picco. Su questa VM da 15 GiB deve essere eseguita senza altre compilazioni concorrenti.
+The combined compilation is resource-intensive: the original standalone replay took 1217.07 seconds and peaked at 14.72 GB. On this 15 GiB VM it must be run without other concurrent compilations.

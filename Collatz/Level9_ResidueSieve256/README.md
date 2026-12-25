@@ -1,73 +1,73 @@
 # Level 9 — Residue Sieve 256
 
-Modulo autonomo Lean 4/Mathlib per il crivello affine modulo $2^8$, la classificazione completa delle classi di resto e l'accoppiamento LSB–MSB. **Non dimostra in modo incondizionato la congettura di Collatz.** I sorgenti dei Livelli 1–8 non sono stati modificati.
+Standalone Lean 4/Mathlib module for the affine sieve modulo $2^8$, complete classification of residue classes, and LSB–MSB coupling. **It does not prove the Collatz conjecture unconditionally.** The sources of Levels 1–8 were not modified.
 
-## File principali
+## Main files
 
-- `CollatzResidueSieve256.lean`: modulo completo, con il solo `import Mathlib`.
-- `proof.md`: stato Siege, enunciati, argomento e limiti.
-- `VERIFICATION.md`: build, audit e tabella reale completa dei `#print axioms`.
-- `checks/25-proof.md`: copia pulita dell'argomento verificato.
-- `work/independent_checks.py`: audit aritmetico indipendente.
-- `work/residue_table.csv`: tutti i 256 profili, non soltanto i sopravvissuti.
-- `checks/SHA256SUMS`: manifest dei file verificati.
+- `CollatzResidueSieve256.lean`: complete module, with only `import Mathlib`.
+- `proof.md`: Siege status, statements, argument, and limitations.
+- `VERIFICATION.md`: build, audits, and complete actual `#print axioms` table.
+- `checks/25-proof.md`: clean copy of the verified argument.
+- `work/independent_checks.py`: independent arithmetic audit.
+- `work/residue_table.csv`: all 256 profiles, not only survivors.
+- `checks/SHA256SUMS`: manifest of verified files.
 
-## Convenzioni di stato
+## Status conventions
 
-- **[P]**: risultato dimostrato in ZFC, senza premesse aperte non scaricate.
-- **[C]**: implicazione o equivalenza condizionata, con tutte le premesse visibili.
-- **[H]**: proposizione residua aperta; nessun abitante viene costruito.
-- **[X]**: controesempio che delimita un'inferenza non valida.
+- **[P]**: result proved in ZFC, with no undischarged open premises.
+- **[C]**: conditional implication or equivalence, with every premise visible.
+- **[H]**: open residual proposition; no inhabitant is constructed.
+- **[X]**: counterexample delimiting an invalid inference.
 
-## Panoramica dei nove livelli
+## Overview of the nine levels
 
-| Livello | Contenuto effettivo | Frontiera |
+| Level | Actual content | Frontier |
 |---|---|---|
-| **1 — Terras Density** | Dinamica accelerata, prefissi di parità modulo $2^k$, prodotto di Eulero e risultati di densità | [P]; nessuna convergenza puntuale globale |
-| **2 — Sublinear Entropy** | Entropia binomiale, contrazione di Korec e decadimento sublineare | [P]; non implica verità puntuale |
-| **3 — Diophantine Rigidity** | Formule di Böhm–Sontacchi, gap logaritmici e rigidità dei cicli | [P]/[C]/[H] distinti |
-| **4 — 2-adic Finitary Bridge** | Torre 2-adica, stati coerenti, programmi finitari e cicli razionali | [P]/[C]; chiusure subordinate a ipotesi esplicite |
-| **5 — Frontier Architecture** | Riduzioni costruttive, dinamica di `Nat.size`, contromodelli e pacchetti successivi | [P] per le riduzioni; [H] per la frontiera |
-| **6 — Diophantine Continued Fractions** | Correzione affine, Legendre e ridotte, piccoli periodi e bilancio dei riporti | [P]/[C]; input aperti non abitati |
-| **7 — Penultimate Bridge** | Bound sharp, certificati fino al periodo 19 e ponte condizionato al Livello 8 | [P]/[C]; Carry resta esplicito |
-| **8 — Master Architecture e BitRunSieve** | Equivalenze canoniche, architettura maestra e certificati finiti di discesa/arrivo | [P]/[C]; nessuna prova globale incondizionata |
-| **9 — Residue Sieve 256** | Crivello affine modulo 256, 37/219 classi, soglie 505/130/26, gabbia LSB–MSB e residui espliciti | Questo modulo; chiusura solo condizionata da [H] |
+| **1 — Terras Density** | Accelerated dynamics, parity prefixes modulo $2^k$, Euler product, and density results | [P]; no global pointwise convergence |
+| **2 — Sublinear Entropy** | Binomial entropy, Korec contraction, and sublinear decay | [P]; does not imply pointwise truth |
+| **3 — Diophantine Rigidity** | Böhm–Sontacchi formulas, logarithmic gaps, and cycle rigidity | [P]/[C]/[H] distinguished |
+| **4 — 2-adic Finitary Bridge** | 2-adic tower, coherent states, finitary programs, and rational cycles | [P]/[C]; closures subject to explicit hypotheses |
+| **5 — Frontier Architecture** | Constructive reductions, `Nat.size` dynamics, countermodels, and subsequent packages | [P] for reductions; [H] for the frontier |
+| **6 — Diophantine Continued Fractions** | Affine correction, Legendre and convergents, small periods, and carry balance | [P]/[C]; open inputs not inhabited |
+| **7 — Penultimate Bridge** | Sharp bounds, certificates through period 19, and conditional bridge to Level 8 | [P]/[C]; Carry remains explicit |
+| **8 — Master Architecture and BitRunSieve** | Canonical equivalences, master architecture, and finite descent/arrival certificates | [P]/[C]; no unconditional global proof |
+| **9 — Residue Sieve 256** | Affine sieve modulo 256, 37/219 classes, thresholds 505/130/26, LSB–MSB cage, and explicit residuals | This module; closure only conditional on [H] |
 
-Questa catena è un'architettura di riduzioni e certificati: non trasforma le ipotesi [H] dei livelli precedenti in risultati dimostrati.
+This chain is an architecture of reductions and certificates: it does not turn the [H] hypotheses of earlier levels into proved results.
 
-## Risultati principali del Livello 9
+## Main Level 9 results
 
-### Affine e invarianza
+### Affine form and invariance
 
-Per $T^k(n)$ e il numero $S$ di passi dispari, il modulo dimostra
+For $T^k(n)$ and odd-step count $S$, the module proves
 
 $$2^kT^k(n)=3^Sn+C.$$
 
-La parola di parità, $S$ e $C$ dipendono soltanto da $n\bmod 2^k$. Inoltre, per $j\le k$,
+The parity word, $S$, and $C$ depend only on $n\bmod 2^k$. Moreover, for $j\le k$,
 
 $$T^j(n)\equiv T^j(r)\pmod {2^{k-j}},$$
 
-e vale il trasporto esatto
+and exact transport holds:
 
 $$T^k(n)=T^k(n\bmod 2^k)+3^S\lfloor n/2^k\rfloor.$$
 
-Il teorema `modular_descent_of_small_odd_count` deduce $T^k(n)<n$ da $3^S<2^k$ e $C<(2^k-3^S)n$. Il bound sharp è
+The theorem `modular_descent_of_small_odd_count` deduces $T^k(n)<n$ from $3^S<2^k$ and $C<(2^k-3^S)n$. The sharp bound is
 
 $$C\le 2^{k-S}(3^S-2^S).$$
 
-### Le tre soglie
+### The three thresholds
 
-| Bound | Significato |
+| Bound | Meaning |
 |---|---|
-| **505** | Sufficiente, come richiesto, dal bound grossolano $C<3^8$ e dal gap almeno 13; non è ottimale. |
-| **130** | Bound uniforme sharp dal rapporto $C/(256-3^S)$; il massimo è $1688/13$ al residuo 248. |
-| **26** | Minima soglia globale dopo il controllo finito fra 26 e 129; a 25 si ha $T^8(25)=26$. |
+| **505** | Sufficient, as requested, from the coarse bound $C<3^8$ and gap at least 13; not optimal. |
+| **130** | Uniform sharp bound from the ratio $C/(256-3^S)$; maximum $1688/13$ at residue 248. |
+| **26** | Least global threshold after finite checking from 26 through 129; at 25, $T^8(25)=26$. |
 
-Per $n\ge26$, e quindi per $n\ge505$, la mancata discesa a otto passi implica `Survives8 (n % 256)`. La caratterizzazione completa delle non-discese usa i 37 residui oppure le otto eccezioni $\{0,1,2,7,9,18,19,25\}$.
+For $n\ge26$, and hence for $n\ge505$, failure to descend in eight steps implies `Survives8 (n % 256)`. The complete characterization of non-descent uses the 37 residues or the eight exceptions $\{0,1,2,7,9,18,19,25\}$.
 
-### I 37 residui sopravvissuti
+### The 37 surviving residues
 
-`Survives8 r` significa almeno sei passi dispari su otto. La tabella seguente riporta, per ogni residuo sopravvissuto, $S$, il correttore $C$ e $T^8(r)$. Tutti i 256 profili e le parole di parità sono in `work/residue_table.csv`.
+`Survives8 r` means at least six odd steps out of eight. The following table gives, for every surviving residue, $S$, correction $C$, and $T^8(r)$. All 256 profiles and parity words are in `work/residue_table.csv`.
 
 | # | $r$ | $S$ | $C$ | $T^8(r)$ |
 |---:|---:|---:|---:|---:|
@@ -109,30 +109,30 @@ Per $n\ge26$, e quindi per $n\ge505$, la mancata discesa a otto passi implica `S
 | 36 | 254 | 7 | 4118 | 2186 |
 | 37 | 255 | 8 | 6305 | 6560 |
 
-I conteggi sono certificati nel kernel sia sulle liste esplicite sia su `Finset.range 256`: **37 sopravvissuti e 219 classi buone**. L'istogramma per $S=0,\ldots,8$ è $1,8,28,56,70,56,28,8,1$.
+The counts are certified in the kernel both on explicit lists and on `Finset.range 256`: **37 survivors and 219 good classes**. The histogram for $S=0,\ldots,8$ is $1,8,28,56,70,56,28,8,1$.
 
-## Gabbia LSB–MSB
+## LSB–MSB cage
 
-Per $s\ge1$, $Nat.size\ x=s$ equivale a $2^{s-1}\le x<2^s$. Se $x'<x$ resta nella stessa fascia, la distanza dal bordo inferiore diminuisce strettamente. Il lemma generale richiede il certificato size-or-value a **ogni** valore della fascia: l'induzione forte riparte dal valore minore e produce un calo positivo di `Nat.size`, anche con passi intermedi che crescono di taglia.
+For $s\ge1$, $Nat.size\ x=s$ is equivalent to $2^{s-1}\le x<2^s$. If $x'<x$ remains in the same band, the distance from the lower boundary strictly decreases. The general lemma requires the size-or-value certificate at **every** value in the band: strong induction restarts from the smaller value and produces a positive drop in `Nat.size`, even with intermediate steps that increase size.
 
-`value_descent_chain_forces_size_drop` espone il caso di sola discesa numerica. La versione bounded-gap dà
+`value_descent_chain_forces_size_drop` exposes the numerical-descent-only case. The bounded-gap version gives
 
 $$k\le B\left(n-2^{s-1}+1\right);$$
 
-nel caso di discesa a un passo, `oneStep_value_descent_chain_forces_size_drop` usa $n<2^s=2\cdot2^{s-1}$ e ottiene direttamente $k\le2^{s-1}$.
+for one-step descent, `oneStep_value_descent_chain_forces_size_drop` uses $n<2^s=2\cdot2^{s-1}$ and directly obtains $k\le2^{s-1}$.
 
-Il modello $4\leftrightarrow5$ mostra che eventi buoni e sola permanenza nella fascia non bastano: serve il controllo numerico cumulativo.
+The $4\leftrightarrow5$ model shows that good events and mere persistence in the band are insufficient: cumulative numerical control is required.
 
-## Residui e chiusura condizionata
+## Residuals and conditional closure
 
-La forma minima [H] richiede discesa critica positiva da ogni input grande la cui classe sopravvive. Essa implica `CarryOverflowNonPersistence`; da Carry segue la convergenza accelerata per induzione ben fondata. La convergenza implica a sua volta la residua, che quindi è esattamente di forza Collatz.
+The minimal [H] form requires positive critical descent from every large input whose class survives. It implies `CarryOverflowNonPersistence`; accelerated convergence follows from Carry by well-founded induction. Convergence in turn implies the residual, which therefore has exactly Collatz strength.
 
-La precedente forma rafforzata good-visit/non-growth è invece **confutata** e non è più esposta come ipotesi: a `n=505`, il primo passo dà `758`, con `Nat.size 505=9` e `Nat.size 758=10`, contro il vincolo di non-crescita al tempo `1`. Il teorema `highOddVisitNonGrowth_residue256_refuted` conserva soltanto questo risultato negativo, con la formula legacy espansa; i quattro bridge vacui sono stati eliminati. `HighOddDensityResidue256Conjecture` resta l'unica frontiera residua aperta del modulo.
+The earlier strengthened good-visit/non-growth form is instead **refuted** and is no longer exposed as a hypothesis: at `n=505`, the first step gives `758`, with `Nat.size 505=9` and `Nat.size 758=10`, violating non-growth at time `1`. The theorem `highOddVisitNonGrowth_residue256_refuted` retains only this negative result, with the legacy formula expanded; the four vacuous bridges were removed. `HighOddDensityResidue256Conjecture` remains the module's only open residual frontier.
 
-## Verifica
+## Verification
 
-- Build diretta e `lake build` completo: zero errori e zero warning.
-- **338/338** rapporti pubblici `#print axioms`, più 15 dichiarazioni private coperte dalla build.
-- Solo `propext`, `Classical.choice`, `Quot.sound`; 16 attributi `simp` e 3 apostrofi inclusi.
-- Audit indipendente su tutti i 256 profili, i 502 casi piccoli e i controesempi.
-- Gate Siege: **PROVED #25**, controllato da `lean`, `model` e `compute`.
+- Direct build and complete `lake build`: zero errors and zero warnings.
+- **338/338** public `#print axioms` reports, plus 15 private declarations covered by the build.
+- Only `propext`, `Classical.choice`, and `Quot.sound`; 16 `simp` attributes and 3 apostrophes included.
+- Independent audit of all 256 profiles, 502 small cases, and counterexamples.
+- Siege gate: **PROVED #25**, checked by `lean`, `model`, and `compute`.

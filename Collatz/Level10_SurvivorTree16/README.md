@@ -1,110 +1,110 @@
 # Level 10 — Survivor Tree 16
 
-Modulo autonomo Lean 4/Mathlib per l'algebra a due blocchi, il sollevamento delle fibre e il crivello gerarchico a 16 passi. **Non dimostra in modo incondizionato la congettura di Collatz.** I sorgenti dei Livelli 1–9 non sono stati modificati.
+Standalone Lean 4/Mathlib module for two-block algebra, fiber lifting, and the 16-step hierarchical sieve. **It does not prove the Collatz conjecture unconditionally.** The sources of Levels 1–9 were not modified.
 
-## File principali
+## Main files
 
-- `CollatzSurvivorTree16.lean`: modulo completo, con il solo `import Mathlib`.
-- `proof.md`: stato Siege, enunciati, argomento e correzioni.
-- `VERIFICATION.md`: build, audit e tabella reale dei `#print axioms`.
-- `checks/26-proof.md`: copia pulita dell'argomento verificato.
-- `work/independent_checks.py`: audit aritmetico indipendente.
-- `work/full_survivor16_table.csv`: tutte le 6885 classi letterali, con i due conteggi di blocco, correttore, terminale e parola di parità.
-- `work/survivor_tree16_table.csv`: le 4127 classi del sottoalbero corretto.
-- `work/parent_fiber_counts.csv`: i 37 genitori e il numero esatto di figli per fibra.
-- `checks/SHA256SUMS`: manifest dei file verificati.
+- `CollatzSurvivorTree16.lean`: complete module, with only `import Mathlib`.
+- `proof.md`: Siege status, statements, argument, and corrections.
+- `VERIFICATION.md`: build, audits, and actual `#print axioms` table.
+- `checks/26-proof.md`: clean copy of the verified argument.
+- `work/independent_checks.py`: independent arithmetic audit.
+- `work/full_survivor16_table.csv`: all 6,885 literal classes, with two block counts, correction, terminal value, and parity word.
+- `work/survivor_tree16_table.csv`: the 4,127 classes of the correct subtree.
+- `work/parent_fiber_counts.csv`: the 37 parents and exact number of children per fiber.
+- `checks/SHA256SUMS`: manifest of verified files.
 
-## Convenzioni di stato
+## Status conventions
 
-- **[P]**: risultato dimostrato in ZFC, senza premesse aperte non scaricate.
-- **[C]**: implicazione o equivalenza condizionata, con premesse esplicite.
-- **[H]**: proposizione residua aperta, non abitata.
-- **[X]**: controesempio che delimita un'inferenza non valida.
+- **[P]**: result proved in ZFC, with no undischarged open premises.
+- **[C]**: conditional implication or equivalence, with explicit premises.
+- **[H]**: open residual proposition, not inhabited.
+- **[X]**: counterexample delimiting an invalid inference.
 
-## Panoramica dei dieci livelli
+## Overview of the ten levels
 
-| Livello | Contenuto effettivo | Frontiera |
+| Level | Actual content | Frontier |
 |---|---|---|
-| **1 — Terras Density** | Prefissi di parità modulo $2^k$, prodotto di Eulero e densità | [P]; nessuna convergenza puntuale globale |
-| **2 — Sublinear Entropy** | Entropia binomiale e contrazione sublineare di Korec | [P]; non implica verità puntuale |
-| **3 — Diophantine Rigidity** | Formule di Böhm–Sontacchi, gap logaritmici e rigidità dei cicli | [P]/[C]/[H] distinti |
-| **4 — 2-adic Finitary Bridge** | Torre 2-adica, stati coerenti, programmi finitari e cicli razionali | [P]/[C]; chiusure con ipotesi esplicite |
-| **5 — Frontier Architecture** | Riduzioni costruttive, dinamica di `Nat.size` e contromodelli | [P] per le riduzioni; [H] per la frontiera |
-| **6 — Diophantine Continued Fractions** | Correzione affine, Legendre e ridotte, piccoli periodi e riporti | [P]/[C]; input aperti non abitati |
-| **7 — Penultimate Bridge** | Bound sharp, certificati fino al periodo 19 e ponte condizionato | [P]/[C]; Carry resta esplicito |
-| **8 — Master Architecture e BitRunSieve** | Equivalenze canoniche e certificati finiti di discesa/arrivo | [P]/[C]; nessuna prova globale |
-| **9 — Residue Sieve 256** | 37/219 classi, soglie 505/130/26, gabbia LSB–MSB e residui espliciti | [P]/[C]; chiusura solo da [H] |
-| **10 — Survivor Tree 16** | Algebra a due blocchi, 6885 classi letterali, albero corretto 4127, soglie 573/3 | Questo modulo; chiusura solo da [H] |
+| **1 — Terras Density** | Parity prefixes modulo $2^k$, Euler product, and density | [P]; no global pointwise convergence |
+| **2 — Sublinear Entropy** | Binomial entropy and sublinear Korec contraction | [P]; does not imply pointwise truth |
+| **3 — Diophantine Rigidity** | Böhm–Sontacchi formulas, logarithmic gaps, and cycle rigidity | [P]/[C]/[H] distinguished |
+| **4 — 2-adic Finitary Bridge** | 2-adic tower, coherent states, finitary programs, and rational cycles | [P]/[C]; closures with explicit hypotheses |
+| **5 — Frontier Architecture** | Constructive reductions, `Nat.size` dynamics, and countermodels | [P] for reductions; [H] for the frontier |
+| **6 — Diophantine Continued Fractions** | Affine correction, Legendre and convergents, small periods, and carries | [P]/[C]; open inputs not inhabited |
+| **7 — Penultimate Bridge** | Sharp bounds, certificates through period 19, and conditional bridge | [P]/[C]; Carry remains explicit |
+| **8 — Master Architecture and BitRunSieve** | Canonical equivalences and finite descent/arrival certificates | [P]/[C]; no global proof |
+| **9 — Residue Sieve 256** | 37/219 classes, thresholds 505/130/26, LSB–MSB cage, and explicit residuals | [P]/[C]; closure only from [H] |
+| **10 — Survivor Tree 16** | Two-block algebra, 6,885 literal classes, corrected tree 4,127, thresholds 573/3 | This module; closure only from [H] |
 
-La catena è un'architettura di riduzioni e certificati, non una dimostrazione cumulativa delle ipotesi [H].
+The chain is an architecture of reductions and certificates, not a cumulative proof of the [H] hypotheses.
 
-## Due correzioni obbligatorie
+## Two mandatory corrections
 
-### La gerarchia letterale è falsa
+### The literal hierarchy is false
 
-`Survives16 x := 11 ≤ cycleOdds x 16` non implica `Survives8 (x % 256)`. Il controesempio kernel è
+`Survives16 x := 11 ≤ cycleOdds x 16` does not imply `Survives8 (x % 256)`. The kernel counterexample is
 
 $$x=73,\qquad S_8=5,\quad S_{16}=11,\quad T^8(73)=71,\quad T^{16}(73)=206.$$
 
-Vi sono **2758** classi di questo tipo. Quindi la riduzione sulle sole $37\times256$ fibre non può descrivere tutte le 6885 classi letterali.
+There are **2,758** classes of this kind. Hence reduction over only $37\times256$ fibers cannot describe all 6,885 literal classes.
 
-### Il conteggio grezzo supera il 9%
+### The raw count exceeds 9%
 
 $$N_{16}=6885,\qquad \frac{6885}{65536}=10.50567626953125\%.$$
 
-L'istogramma per $S=0,\ldots,16$ è la sequenza binomiale
+The histogram for $S=0,\ldots,16$ is the binomial sequence
 
 $$1,16,120,560,1820,4368,8008,11440,12870,11440,8008,4368,1820,560,120,16,1.$$
 
-Il predicato corretto è
+The correct predicate is
 
 $$\mathrm{TreeSurvives16}(x):=\mathrm{Survives8}(x\bmod256)\wedge\mathrm{Survives16}(x),$$
 
-con **4127** classi, pari al **6.29730224609375%**. Le 2758 differenze sono esattamente i controesempi alla gerarchia.
+with **4,127** classes, equal to **6.29730224609375%**. The 2,758 differences are exactly the counterexamples to the hierarchy.
 
-## Confronto quantitativo del crivello
+## Quantitative sieve comparison
 
-| Stadio | Numeratore/denominatore | Percentuale esatta |
+| Stage | Numerator/denominator | Exact percentage |
 |---|---:|---:|
 | Mod 4 | $1/4$ | $25\%$ |
-| Mod $2^8$, genitori del Livello 9 | $37/256$ | $14.453125\%$ |
-| Mod $2^{16}$, `Survives16` letterale | $6885/65536$ | $10.50567626953125\%$ |
-| Mod $2^{16}$, `TreeSurvives16` corretto | $4127/65536$ | $6.29730224609375\%$ |
+| Mod $2^8$, Level 9 parents | $37/256$ | $14.453125\%$ |
+| Mod $2^{16}$, literal `Survives16` | $6885/65536$ | $10.50567626953125\%$ |
+| Mod $2^{16}$, corrected `TreeSurvives16` | $4127/65536$ | $6.29730224609375\%$ |
 
-La riduzione del sottoalbero è certificata sulle sole $37\times256=9472$ fibre. Il conteggio grezzo usa invece 256 chunk da 256 residui: nessuna confusione fra i due insiemi è consentita.
+The subtree reduction is certified over only $37\times256=9472$ fibers. The raw count instead uses 256 chunks of 256 residues: the two sets must not be confused.
 
-## Algebra a due blocchi e fibre
+## Two-block algebra and fibers
 
-Per $T^k(n)$, il modulo dimostra
+For $T^k(n)$, the module proves
 
 $$\mathrm{cycleOdds}(n,j+k)=\mathrm{cycleOdds}(n,j)+\mathrm{cycleOdds}(T^j n,k),$$
 
-e la correzione composta
+and the composed correction
 
 $$C_{j+k}=3^{S_2}C_j+2^jC_2.$$
 
-Su ogni fibra $n=256q+r$ vale
+On every fiber $n=256q+r$,
 
 $$T^8(256q+r)=3^{S_r}q+T^8(r).$$
 
-Il residuo successivo dipende quindi da $r$ e da $q\bmod256$, cioè da $n\bmod65536$. In `ZMod 256`, $3^{64}=1$ e $3^{64-S}$ fornisce l'inversa esatta.
+The next residue therefore depends on $r$ and $q\bmod256$, namely on $n\bmod65536$. In `ZMod 256`, $3^{64}=1$, and $3^{64-S}$ provides the exact inverse.
 
-## Soglie e base finita
+## Thresholds and finite base
 
-- **573**: minima soglia uniforme per il certificato del rapporto $C/(65536-3^S)$, con massimo $3713600/6487$ al residuo 65472; 572 è esplicitamente insufficiente.
-- **6636**: bound grossolano da $C<3^{16}$ e gap 6487.
-- **3**: minima soglia per la non-discesa congiunta ai tempi fissi `8` e `16`. Le uniche non-discese buone a 16 passi sono $0,1,2$.
-- **2**: minima soglia per il diverso `SixteenStepDescentCertificate` esistenziale. A `n=2` basta `k=1`; i certificati a `0` e `1` sono confutati.
+- **573**: least uniform threshold for the ratio certificate $C/(65536-3^S)$, with maximum $3713600/6487$ at residue 65472; 572 is explicitly insufficient.
+- **6636**: coarse bound from $C<3^{16}$ and gap 6487.
+- **3**: least threshold for joint non-descent at fixed times `8` and `16`. The only good non-descents at 16 steps are $0,1,2$.
+- **2**: least threshold for the different existential `SixteenStepDescentCertificate`. At `n=2`, `k=1` suffices; certificates at `0` and `1` are refuted.
 
-Per $n\ge3$, se né $T^8(n)<n$ né $T^{16}(n)<n$, allora valgono sia `Survives8 (n % 256)` sia `Survives16 (n % 65536)`. Questo è il sottoalbero, non un'implicazione dalla sola `Survives16`.
+For $n\ge3$, if neither $T^8(n)<n$ nor $T^{16}(n)<n$, then both `Survives8 (n % 256)` and `Survives16 (n % 65536)` hold. This is the subtree, not an implication from `Survives16` alone.
 
-Otto chunk kernel certificano ogni $3\le n<573$ con discesa entro 64 passi; il massimo primo tempo è 59, a $n=27$.
+Eight kernel chunks certify every $3\le n<573$ with descent within 64 steps; the maximum first time is 59, at $n=27$.
 
-## I 37 genitori e i loro figli
+## The 37 parents and their children
 
-`children` indica $\#\{q<256\mid \mathrm{Survives16}(256q+r)\}$.
+`children` denotes $\#\{q<256\mid \mathrm{Survives16}(256q+r)\}$.
 
-| # | genitore $r$ | $S_8$ | children |
+| # | Parent $r$ | $S_8$ | Children |
 |---:|---:|---:|---:|
 | 1 | 27 | 7 | 163 |
 | 2 | 31 | 6 | 93 |
@@ -144,19 +144,19 @@ Otto chunk kernel certificano ogni $3\le n<573$ con discesa entro 64 passi; il m
 | 36 | 254 | 7 | 163 |
 | 37 | 255 | 8 | 219 |
 
-Il totale è $28\cdot93+8\cdot163+219=4127$. La prova transposed-grid identifica questa somma con `Nat.count TreeSurvives16 65536`, quindi con la cardinalità effettiva del sottoalbero.
+The total is $28\cdot93+8\cdot163+219=4127$. The transposed-grid proof identifies this sum with `Nat.count TreeSurvives16 65536`, and hence with the actual subtree cardinality.
 
-## Residui e chiusura condizionata
+## Residuals and conditional closure
 
-`HighOddDensityResidue16Conjecture N₀` richiede discesa critica positiva dal valore corrente sul sottoalbero. La variante letterale su `Survives16` è esposta separatamente e si restringe al sottoalbero per proiezione.
+`HighOddDensityResidue16Conjecture N₀` requires positive critical descent from the current value on the subtree. The literal variant over `Survives16` is exposed separately and restricts to the subtree by projection.
 
-Fuori dal sottoalbero, il certificato esistenziale al cutoff minimo `2` fornisce discesa entro 16 passi. Dentro, si applica [H]. Con la base finita si ottiene `CarryOverflowNonPersistence`, quindi la convergenza accelerata per induzione ben fondata. La convergenza implica a sua volta la residua **a ogni cutoff**, senza la precedente condizione `1<N₀`: la forza logica è esattamente quella di Collatz, senza abitare l'ipotesi. I risultati validi a cutoff `3` restano disponibili, ma non sono più descritti come il minimo del certificato esistenziale.
+Outside the subtree, the existential certificate at minimum cutoff `2` supplies descent within 16 steps. Inside, [H] applies. With the finite base, this yields `CarryOverflowNonPersistence`, and hence accelerated convergence by well-founded induction. Convergence in turn implies the residual **at every cutoff**, without the former condition `1<N₀`: its logical strength is exactly that of Collatz, without inhabiting the hypothesis. Results valid at cutoff `3` remain available, but are no longer described as the minimum of the existential certificate.
 
-## Verifica
+## Verification
 
-- Build diretta e `lake build` completo: zero errori e zero warning.
-- **548/548** rapporti pubblici `#print axioms`; nessuna dichiarazione privata.
-- Solo `propext`, `Classical.choice`, `Quot.sound`; 8 attributi `simp` e 2 apostrofi inclusi.
-- Audit indipendente su tutti i 65536 profili, le 9472 fibre, le soglie e 570 casi piccoli.
-- Gate Siege: **PROVED #26**, con `lean`, `model` e `compute`.
-- Sciame `smxyubnc8`: sette soluzioni accettate; integrazione completata dal coordinatore.
+- Direct build and complete `lake build`: zero errors and zero warnings.
+- **548/548** public `#print axioms` reports; no private declarations.
+- Only `propext`, `Classical.choice`, and `Quot.sound`; 8 `simp` attributes and 2 apostrophes included.
+- Independent audit of all 65,536 profiles, 9,472 fibers, thresholds, and 570 small cases.
+- Siege gate: **PROVED #26**, with `lean`, `model`, and `compute`.
+- Swarm `smxyubnc8`: seven accepted solutions; integration completed by the coordinator.

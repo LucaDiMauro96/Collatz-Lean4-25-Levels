@@ -1,163 +1,163 @@
-# Collatz — Livello 8: architettura maestra
+# Collatz — Level 8: master architecture
 
-Modulo autonomo Lean 4/Mathlib che raccoglie i proof term dei livelli precedenti e aggiunge le equivalenze canoniche,
-la chiusura condizionata diofantea/Lyapunov e un record gerarchico verificato dal kernel. **Non dimostra la congettura
-di Collatz in modo incondizionato.** I sorgenti dei Livelli 1–7 non sono modificati. Il percorso effettivo del Livello 1
-è `Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean`.
+Standalone Lean 4/Mathlib module collecting the proof terms of earlier levels and adding canonical equivalences,
+the conditional Diophantine/Lyapunov closure, and a kernel-verified hierarchical record. **It does not prove the
+Collatz conjecture unconditionally.** The sources of Levels 1–7 are unchanged. The actual Level 1
+path is `Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean`.
 
-## Convenzioni di stato
+## Status conventions
 
-- **[P]**: risultato dimostrato in ZFC, senza premesse aperte non scaricate.
-- **[C]**: implicazione o equivalenza dimostrata con tutti gli input espliciti.
-- **[H]**: problema aperto; nessun abitante viene costruito.
-- **[X]**: controesempio o controllo che delimita un'inferenza.
-- **[L]**: fonte bibliografica, distinta dalla prova Lean.
+- **[P]**: result proved in ZFC, with no undischarged open premises.
+- **[C]**: implication or equivalence proved with every input explicit.
+- **[H]**: open problem; no inhabitant is constructed.
+- **[X]**: counterexample or check delimiting an inference.
+- **[L]**: bibliographic source, distinct from the Lean proof.
 
-## Panoramica degli otto livelli
+## Overview of the eight levels
 
-| Livello | Contenuto | Stato |
+| Level | Content | Status |
 |---|---|---|
-| **1 — Terras** | Biiezione modulo `2^k`, misura di Bernoulli, `terras_density` | **[P]**, 159/159 |
-| **2 — Korec** | `binaryShannonEntropy`, decadimento sublineare e `BoxAsDyadic` | **[P]**, 156/156 |
-| **3 — Rigidità diofantea** | Böhm–Sontacchi, classificazione `S=1`, riduzione logaritmica | **[P]/[C]**, 116/116 |
-| **4 — Ponte 2-adico** | Torre `ZMod (2^k)`, `Coherent2AdicInt`, programma finitario | **[P]/[C]**, 386/386 |
-| **5 — Frontier architecture** | `Nat.size`, cassetto `i+p≤2^L`, riduzioni | **[P]/[C]/[H]**, 345/345 |
-| **6 — Frazioni continue** | Legendre, convergenti, periodi `k≤12`, bilancio dei riporti | **[P]/[C]/[H]**, 334/334 |
-| **7 — Penultimate bridge** | Periodi `k≤19`, cutoff 572, Carry ↔ Level 8, Baker + Sharp Comparison | **[P]/[C]/[H]**, 245/245 |
-| **8 — Master architecture** | Standard ↔ Accelerated, master equivalences, chiusura condizionata e record | **[P]/[C]/[H]**; non abita la congettura |
+| **1 — Terras** | Bijection modulo `2^k`, Bernoulli measure, `terras_density` | **[P]**, 159/159 |
+| **2 — Korec** | `binaryShannonEntropy`, sublinear decay, and `BoxAsDyadic` | **[P]**, 156/156 |
+| **3 — Diophantine rigidity** | Böhm–Sontacchi, `S=1` classification, logarithmic reduction | **[P]/[C]**, 116/116 |
+| **4 — 2-adic bridge** | `ZMod (2^k)` tower, `Coherent2AdicInt`, finitary programme | **[P]/[C]**, 386/386 |
+| **5 — Frontier architecture** | `Nat.size`, pigeonhole `i+p≤2^L`, reductions | **[P]/[C]/[H]**, 345/345 |
+| **6 — Continued fractions** | Legendre, convergents, periods `k≤12`, carry balance | **[P]/[C]/[H]**, 334/334 |
+| **7 — Penultimate bridge** | Periods `k≤19`, cutoff 572, Carry ↔ Level 8, Baker + Sharp Comparison | **[P]/[C]/[H]**, 245/245 |
+| **8 — Master architecture** | Standard ↔ Accelerated, master equivalences, conditional closure, and record | **[P]/[C]/[H]**; does not inhabit the conjecture |
 
-## 1. Le due formulazioni canoniche [P]
+## 1. The two canonical formulations [P]
 
-`AcceleratedCollatzConjecture` è
+`AcceleratedCollatzConjecture` is
 
 ```lean
 ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, acceleratedOrbit n m = 1
 ```
 
-e `StandardCollatzConjecture` è
+and `StandardCollatzConjecture` is
 
 ```lean
 ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, standardStep^[m] n = 1
 ```
 
-`standardStep` è la formula ordinaria chiamata `collatzStep` nel Livello 1. `acceleratedCollatz_iff_standardCollatz`
-dimostra l'equivalenza esatta in ZFC.
+`standardStep` is the ordinary formula called `collatzStep` at Level 1. `acceleratedCollatz_iff_standardCollatz`
+proves the exact equivalence in ZFC.
 
-Ogni passo accelerato pari costa un passo standard; ogni passo dispari costa la coppia `x ↦ 3x+1 ↦ (3x+1)/2`.
-La vista inversa distingue uno stato accelerato dallo stato intermedio dopo un passo dispari standard. Il secondo caso
-non può valere `1`. Ne segue che un arrivo a `1` in una formulazione produce un arrivo nell'altra.
+Every accelerated even step costs one standard step; every odd step costs the pair `x ↦ 3x+1 ↦ (3x+1)/2`.
+The reverse view distinguishes an accelerated state from the intermediate state after a standard odd step. The second case
+cannot equal `1`. Hence arrival at `1` in one formulation yields arrival in the other.
 
-Controlli kernel: `3` raggiunge `1` in 7 passi standard e 5 accelerati; il ciclo banale dura 3 passi standard e 2
-accelerati. Zero resta fisso in entrambe le mappe.
+Kernel checks: `3` reaches `1` in 7 standard steps and 5 accelerated steps; the trivial cycle lasts 3 standard steps and 2
+accelerated steps. Zero remains fixed under both maps.
 
 ## 2. Master equivalences [P]
 
-`collatz_master_equivalences` dimostra:
+`collatz_master_equivalences` proves:
 
 1. `AcceleratedCollatzConjecture ↔ CarryOverflowNonPersistence`;
 2. `AcceleratedCollatzConjecture ↔ GlobalOrbitBounded ∧ OnlyTrivialPositiveCycles acceleratedStep`;
 3. `AcceleratedCollatzConjecture ↔ BoxPointwise (fun n => ∃ m, acceleratedOrbit n m = 1)`.
 
-Per Carry, la discesa stretta positiva dà l'arrivo a `1` per induzione ben fondata; viceversa, l'arrivo a `1` fornisce
-un testimone di discesa. Quindi Carry non è un risultato parziale più debole della conclusione.
+For Carry, positive strict descent gives arrival at `1` by well-founded induction; conversely, arrival at `1` supplies
+a descent witness. Thus Carry is not a weaker partial result than the conclusion.
 
-Per boundedness + cicli banali, un'orbita limitata ha una ripetizione finita, quindi incontra un punto periodico; la
-positività e l'esclusione dei cicli lo identificano come `1` o `2`. Viceversa, l'arrivo a `1` limita il prefisso e la
-coda `1 ↔ 2`.
+For boundedness + trivial cycles, a bounded orbit has a finite repetition and therefore meets a periodic point;
+positivity and cycle exclusion identify it as `1` or `2`. Conversely, arrival at `1` bounds the prefix and the
+`1 ↔ 2` tail.
 
-`BoxPointwise P` è esattamente `∀ n, 0 < n → P n` (equivalentemente `1 ≤ n`): la quarta forma è la stessa conclusione
-accelerata, non un principio modale aggiuntivo o metateorico.
+`BoxPointwise P` is exactly `∀ n, 0 < n → P n` (equivalently `1 ≤ n`): the fourth form is the same accelerated
+conclusion, not an additional modal or metatheoretic principle.
 
-## 3. Chiusura diofantea e discesa [C]/[H]
+## 3. Diophantine closure and descent [C]/[H]
 
-Il teorema `collatz_of_diophantine_and_descent_frontier` ha due gruppi di input:
+The theorem `collatz_of_diophantine_and_descent_frontier` has two input groups:
 
 ### `cycles`
 
 - `EffectiveBakerLogLinearTail c kappa 19`;
 - `SharpCorrectionComparison c kappa ResidualLargeCycleData`.
 
-`ResidualLargeCycleData` richiede `NontrivialLargeCycleData` e `S ≠ 1`, dove `NontrivialLargeCycleData` contiene
-`n≥3`, `19<k`, ritorno effettivo e `S=cycleOdds n k`. Lower bound, upper bound e confronto condividono quindi lo stesso
-testimone effettivo:
+`ResidualLargeCycleData` requires `NontrivialLargeCycleData` and `S ≠ 1`, where `NontrivialLargeCycleData` contains
+`n≥3`, `19<k`, actual return, and `S=cycleOdds n k`. The lower bound, upper bound, and comparison therefore share the same
+actual witness:
 
 ```text
 c/k^κ ≤ Δ < SharpLinearUpper n k S ≤ c/k^κ
 ```
 
-è una contraddizione. Baker da solo non basta.
+is a contradiction. Baker alone is insufficient.
 
-I casi `k≤19` e `S=1` sono invece **[P]**: il certificato `Fin 573 × Fin 20` copre 10.830 orbite non banali, con cutoff
-affine ottimale 572, e la classificazione one-odd conserva i due rappresentanti `(1,2,0)` e `(2,2,1)`.
+The cases `k≤19` and `S=1` are instead **[P]**: the `Fin 573 × Fin 20` certificate covers 10,830 nontrivial orbits, with
+optimal affine cutoff 572, and the one-odd classification preserves both representatives `(1,2,0)` and `(2,2,1)`.
 
 ### `divergence`
 
-`LyapunovFrontier` contiene **entrambe** le proposizioni aperte:
+`LyapunovFrontier` contains **both** open propositions:
 
-- `DiophantineFinitePrefixRigidity`, che fornisce `HasOddFrequencyLimSupBelow n thetaCrit` per `n>1`;
-- `LyapunovDescentHypothesis`, che trasforma quella frequenza in `∃N≥1, acceleratedOrbit n N < n`.
+- `DiophantineFinitePrefixRigidity`, which supplies `HasOddFrequencyLimSupBelow n thetaCrit` for `n>1`;
+- `LyapunovDescentHypothesis`, which converts that frequency into `∃N≥1, acceleratedOrbit n N < n`.
 
-La premessa di frequenza non viene cancellata: rigidità alimenta Lyapunov e produce discesa stretta. La boundedness
-segue per induzione forte; boundedness + esclusione dei cicli dà l'arrivo a `1`.
+The frequency premise is not discarded: rigidity feeds Lyapunov and produces strict descent. Boundedness
+follows by strong induction; boundedness + cycle exclusion gives arrival at `1`.
 
-Infine `acceleratedCollatz_iff_standardCollatz` trasporta la conclusione alla forma standard. Nessuna assunzione
-metateorica `Δ_MK` è usata.
+Finally, `acceleratedCollatz_iff_standardCollatz` transports the conclusion to standard form. No metatheoretic
+`Δ_MK` assumption is used.
 
-### Ridondanza esplicita
+### Explicit redundancy
 
-`accelerated_of_legacy_rigidity_and_lyapunov` dimostra che rigidità + Lyapunov bastano da sole per la conclusione
-accelerata. Baker/Sharp sono quindi ridondanti nella chiusura combinata, pur avendo contenuto autonomo per
-`OnlyTrivialPositiveCycles`. Non vengono presentati come condizioni necessarie.
+`accelerated_of_legacy_rigidity_and_lyapunov` proves that rigidity + Lyapunov alone suffice for the accelerated
+conclusion. Baker/Sharp are therefore redundant in the combined closure, while retaining independent content for
+`OnlyTrivialPositiveCycles`. They are not presented as necessary conditions.
 
-## 4. Record gerarchico verificato [P]
+## 4. Verified hierarchical record [P]
 
-`DeltaZFC_Collatz_Hierarchy` non è una collezione di etichette `Prop`: è un `Type` i cui campi sono abitati da proof term già
-elaborati nel modulo:
+`DeltaZFC_Collatz_Hierarchy` is not a collection of `Prop` labels: it is a `Type` whose fields are inhabited by proof terms already
+elaborated in the module:
 
-| Campo | Contenuto effettivo |
+| Field | Actual content |
 |---|---|
 | `terras_density` | `CollatzDeltaErgodic.terras_density` |
 | `korec_density_one` | `CollatzSublinearEntropy.korec_dyadic_density_one` |
-| `boehm_sontacchi` | Identità intera del core del Livello 3 |
-| `coherent_2adic_witness` | Un testimone `Coherent2AdicInt`, `natTo2Adic 1` |
-| `constructive_pigeonhole` | `i+p≤2^L` da `CollatzLevel5Bounded` |
+| `boehm_sontacchi` | Integral identity from the Level 3 core |
+| `coherent_2adic_witness` | A `Coherent2AdicInt` witness, `natTo2Adic 1` |
+| `constructive_pigeonhole` | `i+p≤2^L` from `CollatzLevel5Bounded` |
 | `legendre_criterion` | `CollatzContinuedFractions.legendre_of_exact_hypothesis` |
 | `small_period_19` | `CollatzLevel7FiniteKernel.smallPeriod19_fin_certificate` |
 | `standard_equivalence` | `acceleratedCollatz_iff_standardCollatz` |
 | `master_equivalences` | `collatz_master_equivalences` |
-| `conditional_frontier_closure` | Chiusura universale dai due gruppi aperti |
+| `conditional_frontier_closure` | Universal closure from the two open groups |
 
-Il record non contiene un abitante di `DiophantineDescentFrontier`: solo l'implicazione condizionata. Una struttura con
-campi `terras_density : Prop` o `collatz_certificate : Prop` non dimostrerebbe nulla; qui ogni campo è una prova.
+The record contains no inhabitant of `DiophantineDescentFrontier`: only the conditional implication. A structure with
+fields `terras_density : Prop` or `collatz_certificate : Prop` would prove nothing; here every field is a proof.
 
-Il modulo include i proof term completi dei Livelli 1, 2, 4, 5, 6 e 7, più il core del Livello 3 già presente nel
-Livello 6 per evitare ridefinizioni duplicate. Non importa quei livelli: l'unico import è `Mathlib`.
+The module includes the complete proof terms of Levels 1, 2, 4, 5, 6, and 7, plus the Level 3 core already present in
+Level 6 to avoid duplicate redefinitions. It does not import those levels: its only import is `Mathlib`.
 
-## 5. Confini che non vengono nascosti
+## 5. Boundaries that are not hidden
 
-- Il certificato finito non copre `k>19` o grandi periodi con denominatore ridotto piccolo.
-- `S=1` non implica che il punto iniziale sia `1`: il secondo rappresentante è essenziale; la conclusione `n=1` richiede
-  anche l'ipotesi che il punto iniziale sia dispari.
-- Baker senza confronto non esclude i cicli. La famiglia astratta non è un ciclo effettivo.
-- La rigidità è un terzo enunciato aperto visibile dentro il ramo divergenza, non una conseguenza di Baker o Carry.
-- Rigidità + Lyapunov sono sufficienti da soli per Level 8; Baker/Sharp non sono necessari nel teorema combinato.
-- Carry è già equivalente a Level 8, quindi non è un'independente riduzione parziale.
-- Terras e Korec sono risultati di densità, non prove puntuali; il cassetto da solo non esclude cicli né produce `1`.
-- Zero non raggiunge `1`, quindi il dominio positivo è essenziale.
+- The finite certificate does not cover `k>19` or large periods with small reduced denominator.
+- `S=1` does not imply that the initial point is `1`: the second representative is essential; the conclusion `n=1` also
+  requires the initial point to be odd.
+- Baker without comparison does not exclude cycles. The abstract family is not an actual cycle.
+- Rigidity is a third open statement visible inside the divergence branch, not a consequence of Baker or Carry.
+- Rigidity + Lyapunov suffice by themselves for Level 8; Baker/Sharp are unnecessary in the combined theorem.
+- Carry is already equivalent to Level 8 and is therefore not an independent partial reduction.
+- Terras and Korec are density results, not pointwise proofs; the pigeonhole alone neither excludes cycles nor produces `1`.
+- Zero does not reach `1`, so the positive domain is essential.
 
-## 6. Verifica e riproduzione
+## 6. Verification and reproduction
 
-Misurazioni finali:
+Final measurements:
 
-- build diretta senza diagnostici;
-- `lake build Collatz`: **8.714 job**;
-- `lake build`: **8.726 job**;
-- **1.878/1.878** report pubblici con soli assiomi standard, più 10 dichiarazioni private coperte dalla build;
-- **59.687** assertion indipendenti;
-- gate Siege **`PROVED #8`**;
-- tabella completa `#print axioms`, inclusi `@[simp]` e nomi con apostrofo.
+- direct build with no diagnostics;
+- `lake build Collatz`: **8,714 jobs**;
+- `lake build`: **8,726 jobs**;
+- **1,878/1,878** public reports containing only standard axioms, plus 10 private declarations covered by the build;
+- **59,687** independent assertions;
+- Siege gate **`PROVED #8`**;
+- complete `#print axioms` table, including `@[simp]` and names with apostrophes.
 
-Dalla radice del repository:
+From the repository root:
 
 ```bash
 python3 Collatz/Level8_CompleteCollatzConjecture/work/assemble.py
@@ -171,11 +171,11 @@ python3 Collatz/Level8_CompleteCollatzConjecture/work/check_axioms.py
 python3 Collatz/Level8_CompleteCollatzConjecture/work/independent_checks.py
 ```
 
-Per gli hash, dalla directory del livello:
+For hashes, run from the level directory:
 
 ```bash
 sha256sum -c checks/SHA256SUMS
 ```
 
-`VERIFICATION.md` contiene la tabella assiomatica completa; `proof.md` riporta il gate e l'argomento pulito. L'unico
-risultato finale rivendicato è l'architettura e le equivalenze effettivamente dimostrate, non la congettura aperta.
+`VERIFICATION.md` contains the complete axiom table; `proof.md` records the gate and clean argument. The only
+final result claimed is the architecture and equivalences actually proved, not the open conjecture.

@@ -1,72 +1,72 @@
-# Collatz — Livello 4: ponte 2-adico e finitario
+# Collatz — Level 4: 2-adic and finitary bridge
 
-Modulo autonomo Lean 4/Mathlib per il ponte 2-adico, la caratterizzazione finitaria, i cicli razionali e la
-chiusura **condizionata** al Livello 5. Le fonti dei Livelli 1–3 non sono state modificate.
+Standalone Lean 4/Mathlib module for the 2-adic bridge, finitary characterization, rational cycles, and the
+**conditional** closure at Level 5. The sources of Levels 1–3 were not modified.
 
-**Non è una prova incondizionata della congettura di Collatz.** La convergenza globale richiede ancora tre
-ipotesi esplicite: `FinitaryCarryObstruction`, `DiophantineFinitePrefixRigidity` e
+**This is not an unconditional proof of the Collatz conjecture.** Global convergence still requires three
+explicit hypotheses: `FinitaryCarryObstruction`, `DiophantineFinitePrefixRigidity`, and
 `LyapunovDescentHypothesis`.
 
-## File principali
+## Main files
 
-- `Collatz2AdicFinitaryBridge.lean`: il modulo completo, con il solo `import Mathlib`.
-- `proof.md`: stato Siege, argomento e limiti del risultato.
-- `VERIFICATION.md`: comandi, esiti, assiomi, test e hash.
-- `checks/23-proof.md`: copia pulita dell'intero argomento usata per il controllo.
-- `checks/Axioms.lean`: 386 controlli `#print axioms` generati dalle dichiarazioni pubbliche nominate.
-- `checks/EdgeCases.lean`: test kernel per `S = 0,1`, `ZMod 1` e distinzione fra i due tipi di parità.
-- `work/assemble.py`, `work/Integration.txt`: sorgenti riproducibili dell'assemblaggio.
+- `Collatz2AdicFinitaryBridge.lean`: the complete module, with only `import Mathlib`.
+- `proof.md`: Siege status, argument, and limitations of the result.
+- `VERIFICATION.md`: commands, outcomes, axioms, tests, and hashes.
+- `checks/23-proof.md`: clean copy of the entire argument used for checking.
+- `checks/Axioms.lean`: 386 `#print axioms` checks generated from the named public declarations.
+- `checks/EdgeCases.lean`: kernel tests for `S = 0,1`, `ZMod 1`, and the distinction between the two parity types.
+- `work/assemble.py`, `work/Integration.txt`: reproducible assembly sources.
 
-## Risultati principali
+## Main results
 
-### Aritmetica proiettiva [P]
+### Projective arithmetic [P]
 
-`eulerLagariasResidue` è `-C(3^S)⁻¹` in `ZMod (2^k)`. Il modulo contiene la formula chiusa, l'unicità del
-prefisso, tutte le proiezioni discendenti e il caso degenere `ZMod 1`.
+`eulerLagariasResidue` is `-C(3^S)⁻¹` in `ZMod (2^k)`. The module contains the closed formula, prefix uniqueness,
+all descending projections, and the degenerate `ZMod 1` case.
 
-`Coherent2AdicInt` richiede coerenza per ogni `k ≤ l`. Sono dimostrati l'iniezione di `ℕ`, la restrizione della
-dinamica accelerata all'immagine naturale e la caratterizzazione finitaria mediante stabilizzazione dei
-rappresentanti minimi. Il candidato è `(z.residue L).val`; i livelli inferiori si recuperano con tutta la
-coerenza proiettiva.
+`Coherent2AdicInt` requires coherence for every `k ≤ l`. Injection of `ℕ`, restriction of the
+accelerated dynamics to the natural image, and finitary characterization through stabilization of
+minimal representatives are proved. The candidate is `(z.residue L).val`; lower levels are recovered using the full
+projective coherence.
 
-### Ponte periodico [P]
+### Periodic bridge [P]
 
-Per una parola finita, `periodicState` usa il residuo `Λ⁻¹C`, con `Λ = 2^k-3^S`, e soddisfa `Λz = C` a ogni
-livello. Un intero ha tutti i residui canonici se e solo se `Λ ∣ C`; il ponte usa lo stesso testimone intero e
-tutte le potenze di due.
+For a finite word, `periodicState` uses the residue `Λ⁻¹C`, with `Λ = 2^k-3^S`, and satisfies `Λz = C` at every
+level. An integer has all canonical residues if and only if `Λ ∣ C`; the bridge uses the same integer witness and
+all powers of two.
 
-Un punto fisso affine intero realizza le parità effettive: una diramazione sbagliata crea una forma con
-numeratore dispari e denominatore pari che non può più terminare in un intero. Con `0 < Λ` e `0 < S` espliciti,
-la divisibilità caratterizza sia l'appartenenza positiva all'immagine naturale sia un ciclo accelerato positivo
-con la parola prescritta.
+An integral affine fixed point realizes the actual parities: a wrong branch creates a form with an
+odd numerator and even denominator that can no longer terminate in an integer. With `0 < Λ` and `0 < S` explicit,
+divisibility characterizes both positive membership in the natural image and a positive accelerated cycle
+with the prescribed word.
 
-`parityState` e `periodicState` restano distinti: nessuna periodicità arbitraria viene inventata per identificarli.
+`parityState` and `periodicState` remain distinct: no arbitrary periodicity is invented to identify them.
 
-### Semantica finitaria [P/H]
+### Finitary semantics [P/H]
 
-`binaryBits z j = Nat.testBit (z.residue (j+1)).val j`. Non è la parità dell'orbita accelerata e non è il residuo
-modulo due. Sui programmi finitari la frequenza binaria e il suo `liminf` sono zero; la tipicità a frequenza
-`1/2` è quindi esclusa.
+`binaryBits z j = Nat.testBit (z.residue (j+1)).val j`. This is neither accelerated-orbit parity nor the residue
+modulo two. On finitary programs, binary frequency and its `liminf` are zero; typicality with frequency
+`1/2` is therefore excluded.
 
-La forte `FinitaryCarryObstruction`, definita sui finitari **positivi** e contenente anche l'esclusione dei cicli
-non banali, rimane un'ipotesi [H]. Il teorema `nontrivialPeriodic_zero` mostra perché il dominio con zero incluso
-sarebbe insoddisfabile. `BoxFinitary ↔ BoxPointwise` segue soltanto dalla caratterizzazione naturale con zero escluso;
-non è un'inversa di `BoxAsDyadic`.
+The strong `FinitaryCarryObstruction`, defined on **positive** finitary inputs and also containing exclusion of
+nontrivial cycles, remains a hypothesis [H]. The theorem `nontrivialPeriodic_zero` shows why the domain including zero
+would be unsatisfiable. `BoxFinitary ↔ BoxPointwise` follows only from the natural characterization with zero excluded;
+it is not a converse of `BoxAsDyadic`.
 
-### Chiusura al Livello 5 [C]
+### Closure at Level 5 [C]
 
-Il teorema `collatz_global_convergence_of_finitary_rigidity` combina:
+The theorem `collatz_global_convergence_of_finitary_rigidity` combines:
 
-1. esclusione dei cicli non banali da `FinitaryCarryObstruction`;
-2. rigidità dei prefissi finiti e frequenza bassa;
-3. discesa effettiva fornita separatamente da `LyapunovDescentHypothesis`;
-4. boundedness, ripetizione dell'orbita e riduzione al ciclo `1 ↔ 2`.
+1. exclusion of nontrivial cycles from `FinitaryCarryObstruction`;
+2. finite-prefix rigidity and low frequency;
+3. actual descent supplied separately by `LyapunovDescentHypothesis`;
+4. boundedness, orbit repetition, and reduction to the `1 ↔ 2` cycle.
 
-Le tre ipotesi restano visibili nel tipo del teorema e non sono dimostrate dal modulo.
+All three hypotheses remain visible in the theorem type and are not proved by the module.
 
-## Verifica rapida
+## Quick verification
 
-Dalla radice del repository:
+From the repository root:
 
 ```bash
 lake env lean Collatz/Level4_2AdicFinitaryBridge/Collatz2AdicFinitaryBridge.lean
@@ -79,11 +79,11 @@ python3 Collatz/Level4_2AdicFinitaryBridge/work/finite_tests.py
 python3 .skill/siege-workflow/scripts/ledger.py gate Collatz/Level4_2AdicFinitaryBridge
 ```
 
-Esiti registrati: build diretta senza warning, `Collatz` **8710 job**, build completa **8722 job**, assiomi
-**386/386** soltanto fra `propext`, `Classical.choice`, `Quot.sound`, test finiti tutti `PASS` e gate
+Recorded outcomes: direct build without warnings, `Collatz` **8,710 jobs**, full build **8,722 jobs**, axioms
+**386/386** containing only `propext`, `Classical.choice`, and `Quot.sound`, all finite tests `PASS`, and gate
 **PROVED #23**.
 
-Per rigenerare il modulo e l'audit:
+To regenerate the module and audit:
 
 ```bash
 python3 Collatz/Level4_2AdicFinitaryBridge/work/assemble.py

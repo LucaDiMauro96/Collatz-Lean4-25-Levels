@@ -1,0 +1,239 @@
+{
+  "scope": "All tracked .lean files under each Level directory",
+  "groups": {
+    "Levels 1-25": {
+      "files": 396,
+      "lines": 872031,
+      "theorems": 32507,
+      "lemmas": 1332,
+      "examples": 88,
+      "theorem_lemma_total": 33839
+    },
+    "Levels 1-16": {
+      "files": 175,
+      "lines": 658414,
+      "theorems": 10415,
+      "lemmas": 752,
+      "examples": 34,
+      "theorem_lemma_total": 11167
+    },
+    "Levels 17-25": {
+      "files": 221,
+      "lines": 213617,
+      "theorems": 22092,
+      "lemmas": 580,
+      "examples": 54,
+      "theorem_lemma_total": 22672
+    },
+    "Lake root modules": {
+      "files": 26,
+      "lines": 217870,
+      "theorems": 7738,
+      "lemmas": 505,
+      "examples": 12,
+      "theorem_lemma_total": 8243
+    }
+  },
+  "levels": {
+    "1": {
+      "files": 8,
+      "lines": 4675,
+      "theorems": 143,
+      "lemmas": 186,
+      "examples": 4,
+      "theorem_lemma_total": 329
+    },
+    "2": {
+      "files": 6,
+      "lines": 4420,
+      "theorems": 91,
+      "lemmas": 206,
+      "examples": 0,
+      "theorem_lemma_total": 297
+    },
+    "3": {
+      "files": 9,
+      "lines": 3755,
+      "theorems": 249,
+      "lemmas": 15,
+      "examples": 0,
+      "theorem_lemma_total": 264
+    },
+    "4": {
+      "files": 11,
+      "lines": 7529,
+      "theorems": 432,
+      "lemmas": 61,
+      "examples": 8,
+      "theorem_lemma_total": 493
+    },
+    "5": {
+      "files": 10,
+      "lines": 5593,
+      "theorems": 416,
+      "lemmas": 18,
+      "examples": 0,
+      "theorem_lemma_total": 434
+    },
+    "6": {
+      "files": 12,
+      "lines": 6772,
+      "theorems": 464,
+      "lemmas": 0,
+      "examples": 0,
+      "theorem_lemma_total": 464
+    },
+    "7": {
+      "files": 13,
+      "lines": 5757,
+      "theorems": 386,
+      "lemmas": 0,
+      "examples": 0,
+      "theorem_lemma_total": 386
+    },
+    "8": {
+      "files": 18,
+      "lines": 24569,
+      "theorems": 1463,
+      "lemmas": 206,
+      "examples": 6,
+      "theorem_lemma_total": 1669
+    },
+    "9": {
+      "files": 6,
+      "lines": 7056,
+      "theorems": 506,
+      "lemmas": 0,
+      "examples": 0,
+      "theorem_lemma_total": 506
+    },
+    "10": {
+      "files": 7,
+      "lines": 6043,
+      "theorems": 969,
+      "lemmas": 0,
+      "examples": 0,
+      "theorem_lemma_total": 969
+    },
+    "11": {
+      "files": 9,
+      "lines": 9334,
+      "theorems": 1120,
+      "lemmas": 0,
+      "examples": 0,
+      "theorem_lemma_total": 1120
+    },
+    "12": {
+      "files": 9,
+      "lines": 3860,
+      "theorems": 344,
+      "lemmas": 0,
+      "examples": 0,
+      "theorem_lemma_total": 344
+    },
+    "13": {
+      "files": 3,
+      "lines": 4310,
+      "theorems": 521,
+      "lemmas": 0,
+      "examples": 9,
+      "theorem_lemma_total": 521
+    },
+    "14": {
+      "files": 25,
+      "lines": 9848,
+      "theorems": 590,
+      "lemmas": 33,
+      "examples": 7,
+      "theorem_lemma_total": 623
+    },
+    "15": {
+      "files": 17,
+      "lines": 345339,
+      "theorems": 1647,
+      "lemmas": 15,
+      "examples": 0,
+      "theorem_lemma_total": 1662
+    },
+    "16": {
+      "files": 12,
+      "lines": 209554,
+      "theorems": 1074,
+      "lemmas": 12,
+      "examples": 0,
+      "theorem_lemma_total": 1086
+    },
+    "17": {
+      "files": 57,
+      "lines": 31921,
+      "theorems": 2598,
+      "lemmas": 0,
+      "examples": 0,
+      "theorem_lemma_total": 2598
+    },
+    "18": {
+      "files": 14,
+      "lines": 11986,
+      "theorems": 837,
+      "lemmas": 186,
+      "examples": 0,
+      "theorem_lemma_total": 1023
+    },
+    "19": {
+      "files": 24,
+      "lines": 27423,
+      "theorems": 1698,
+      "lemmas": 394,
+      "examples": 0,
+      "theorem_lemma_total": 2092
+    },
+    "20": {
+      "files": 18,
+      "lines": 15405,
+      "theorems": 2039,
+      "lemmas": 0,
+      "examples": 0,
+      "theorem_lemma_total": 2039
+    },
+    "21": {
+      "files": 16,
+      "lines": 8844,
+      "theorems": 1268,
+      "lemmas": 0,
+      "examples": 0,
+      "theorem_lemma_total": 1268
+    },
+    "22": {
+      "files": 29,
+      "lines": 21353,
+      "theorems": 2693,
+      "lemmas": 0,
+      "examples": 54,
+      "theorem_lemma_total": 2693
+    },
+    "23": {
+      "files": 23,
+      "lines": 29569,
+      "theorems": 3645,
+      "lemmas": 0,
+      "examples": 0,
+      "theorem_lemma_total": 3645
+    },
+    "24": {
+      "files": 23,
+      "lines": 42140,
+      "theorems": 4893,
+      "lemmas": 0,
+      "examples": 0,
+      "theorem_lemma_total": 4893
+    },
+    "25": {
+      "files": 17,
+      "lines": 24976,
+      "theorems": 2421,
+      "lemmas": 0,
+      "examples": 0,
+      "theorem_lemma_total": 2421
+    }
+  }
+}

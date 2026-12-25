@@ -1,166 +1,166 @@
-# Collatz — Livello 6: rigidità diofantea e frazioni continue
+# Collatz — Level 6: Diophantine rigidity and continued fractions
 
-Modulo autonomo Lean 4/Mathlib dedicato ai bound di correzione, al criterio di Legendre, alle prime ridotte di
-`log 2 / log 3`, all'esclusione dei piccoli periodi, al bilancio dei riporti e a un ponte condizionato fra i Livelli
-6, 7 e 8. **Non dimostra la congettura di Collatz in modo incondizionato.** I sorgenti dei Livelli 1–5 non sono
-modificati. Il percorso effettivo del Livello 1 è
+Standalone Lean 4/Mathlib module devoted to correction bounds, Legendre's criterion, the first convergents of
+`log 2 / log 3`, exclusion of small periods, carry balance, and a conditional bridge between Levels
+6, 7, and 8. **It does not prove the Collatz conjecture unconditionally.** The sources of Levels 1–5 are
+unchanged. The actual Level 1 path is
 `Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean`.
 
-Verifica finale: build diretta senza diagnostici, `lake build Collatz` a 8.712 job, `lake build` a 8.724 job,
-334/334 report pubblici con soli assiomi standard, 59.879 assertion indipendenti e gate Siege **`PROVED #11`**.
-Questi esiti riguardano il modulo e le riduzioni dichiarate, non la soluzione incondizionata della congettura.
+Final verification: direct build with no diagnostics, `lake build Collatz` with 8,712 jobs, `lake build` with 8,724 jobs,
+334/334 public reports containing only standard axioms, 59,879 independent assertions, and Siege gate **`PROVED #11`**.
+These outcomes concern the module and its stated reductions, not an unconditional solution of the conjecture.
 
-## Convenzioni di stato
+## Status conventions
 
-- **[P]**: risultato dimostrato nel modulo, senza ipotesi esterne non scaricate.
-- **[C]**: chiusura condizionata, con tutte le premesse visibili nell'enunciato.
-- **[H]**: interfaccia o campo ancora aperto; non ne viene costruito un abitante.
-- **[X]**: controesempio che delimita un'inferenza non valida.
-- **[L]**: riferimento bibliografico, distinto dalla verifica Lean.
+- **[P]**: result proved in the module, with no undischarged external hypotheses.
+- **[C]**: conditional closure, with every premise visible in the statement.
+- **[H]**: interface or field that remains open; no inhabitant is constructed.
+- **[X]**: counterexample delimiting an invalid inference.
+- **[L]**: bibliographic reference, distinct from Lean verification.
 
-## Catena dei livelli
+## Level chain
 
-| Livello | Contenuto effettivo | Frontiera |
+| Level | Actual content | Frontier |
 |---|---|---|
-| **1 — Terras** | Densità dei prefissi modulo `2^k` | **[P]** risultato finito/diadiaco |
-| **2 — Korec** | Entropia binaria e decadimento sublineare | **[P]** risultato asintotico su blocchi |
-| **3 — Rigidità diofantea** | Equazione di Böhm–Sontacchi e riduzione logaritmica | **[P]/[C]**; non esclude ogni ciclo |
-| **4 — Ponte 2-adico** | Stati coerenti e programmi finitari positivi | **[P]/[C]** con premesse esplicite |
-| **5 — Frontier architecture** | Dinamica di `Nat.size`, cassetto e riduzioni di frontiera | **[H]** rigidità, Lyapunov e cicli restano distinti |
-| **6 — Frazioni continue** | Bound esatti, ridotte certificate, piccoli periodi e riporti | **[P]/[C]/[H]**, contenuto di questo modulo |
-| **7 — Penultimate bridge** | Tre esclusioni complementari e due rami Lyapunov | **[H]** nessun campo è abitato |
-| **8 — Complete Collatz** | `∀ n, 1 ≤ n → ∃ m, acceleratedOrbit n m = 1` | Segue soltanto da `level6_and_level7_implies_level8` **[C]** |
+| **1 — Terras** | Density of prefixes modulo `2^k` | **[P]** finite/dyadic result |
+| **2 — Korec** | Binary entropy and sublinear decay | **[P]** asymptotic result on blocks |
+| **3 — Diophantine rigidity** | Böhm–Sontacchi equation and logarithmic reduction | **[P]/[C]**; does not exclude every cycle |
+| **4 — 2-adic bridge** | Coherent states and positive finitary programs | **[P]/[C]** with explicit premises |
+| **5 — Frontier architecture** | `Nat.size` dynamics, pigeonhole, and frontier reductions | **[H]** rigidity, Lyapunov, and cycles remain distinct |
+| **6 — Continued fractions** | Exact bounds, certified convergents, small periods, and carries | **[P]/[C]/[H]**, content of this module |
+| **7 — Penultimate bridge** | Three complementary exclusions and two Lyapunov branches | **[H]** no field is inhabited |
+| **8 — Complete Collatz** | `∀ n, 1 ≤ n → ∃ m, acceleratedOrbit n m = 1` | Follows only from `level6_and_level7_implies_level8` **[C]** |
 
-## Risultati principali
+## Main results
 
-### 1. Correzione e criterio di Legendre [P]/[C]
+### 1. Correction and Legendre's criterion [P]/[C]
 
-Con `θ = log 2 / log 3` e `Δ = k log 2 − S log 3`, l'equazione intera del ciclo dà
+With `θ = log 2 / log 3` and `Δ = k log 2 − S log 3`, the integral cycle equation gives
 
 ```text
 θ − S/k = Δ/(k log 3),
 |θ − S/k| < C/((n 3^S)(k log 3)).
 ```
 
-Il teorema installato è `Real.exists_convs_eq_rat`. Il denominatore ridotto soddisfa `q.den ≤ k`, quindi non serve
-un'ipotesi di coprimalità. La soglia generale sufficiente è
+The installed theorem is `Real.exists_convs_eq_rat`. The reduced denominator satisfies `q.den ≤ k`, so no
+coprimality hypothesis is needed. The sufficient general threshold is
 
 ```text
 2*k*C < n*3^S*log 3.
 ```
 
-Poiché la stima del gap è stretta, basta anche la variante non stretta `2*k*C ≤ n*3^S*log 3`. Il bound con numeratore
-uno e la soglia `n > 2*k/log 3` sono disponibili soltanto con un dato indipendente come `C ≤ 3^S`.
+Because the gap estimate is strict, the non-strict variant `2*k*C ≤ n*3^S*log 3` also suffices. The numerator-one
+bound and threshold `n > 2*k/log 3` are available only with independent data such as `C ≤ 3^S`.
 
-I controesempi kernel `(n,k,S,C) = (2,4,2,14)` e `(1,8,4,175)` mostrano che né il bound sharp del Livello 3 né la
-minimalità del punto iniziale implicano `C ≤ 3^S`. Il dato astratto `(12,5,3,60)` esclude anche una riparazione basata
-soltanto su una soglia di altezza. Nella letteratura classica il numeratore generale è `m/x_min`, dove `m` conta i
-minimi locali: non il periodo, non `S` e non un arbitrario punto iniziale.
+The kernel counterexamples `(n,k,S,C) = (2,4,2,14)` and `(1,8,4,175)` show that neither Level 3's sharp bound nor
+minimality of the initial point implies `C ≤ 3^S`. The abstract datum `(12,5,3,60)` also rules out a repair based
+only on a height threshold. In the classical literature, the general numerator is `m/x_min`, where `m` counts
+local minima: it is not the period, `S`, or an arbitrary initial point.
 
-Un'altra condizione sufficiente, senza `C ≤ 3^S` e senza soglia su `n`, è
+Another sufficient condition, requiring neither `C ≤ 3^S` nor a threshold on `n`, is
 
 ```text
 2*k*(2^k − 3^S) ≤ 3^S*log 3.
 ```
 
-Sull'equazione esatta `C = n*(2^k − 3^S)` l'altezza si cancella. La condizione è vera per `5/8`, `306/485` e
-`15601/24727`, ma falsa per `0/1`, `1/2` e `41/65`; questi ultimi non sono esclusi, semplicemente richiedono la
-certificazione diretta delle ridotte.
+Height cancels on the exact equation `C = n*(2^k − 3^S)`. The condition holds for `5/8`, `306/485`, and
+`15601/24727`, but fails for `0/1`, `1/2`, and `41/65`; the latter are not excluded and simply require direct
+certification of the convergents.
 
-### 2. Frazioni continue certificate [P]
+### 2. Certified continued fractions [P]
 
-Il prefisso certificato dei quozienti parziali è
+The certified prefix of partial quotients is
 
 ```text
 [0, 1, 1, 1, 2, 2, 3, 1, 5, 2, 23].
 ```
 
-Le ridotte agli indici `0,…,10` sono
+The convergents at indices `0,…,10` are
 
 ```text
 0/1, 1/1, 1/2, 2/3, 5/8, 12/19,
 41/65, 53/84, 306/485, 665/1054, 15601/24727.
 ```
 
-La prova valuta direttamente `GenContFract.of` e `convs`; i bracket interi `3^15601 < 2^24727` e
-`2^50508 < 3^31867` sono verificati con `decide` ordinario. Non si usa `native_decide` e non si applica il test
-sufficiente di Legendre nei tre casi in cui esso fallisce.
+The proof evaluates `GenContFract.of` and `convs` directly; the integer brackets `3^15601 < 2^24727` and
+`2^50508 < 3^31867` are checked with ordinary `decide`. No `native_decide` is used, and the sufficient Legendre test
+is not applied in the three cases where it fails.
 
-### 3. Piccoli periodi [P]
+### 3. Small periods [P]
 
-Il bound sharp di correzione implica `n ≤ 150` per ogni orbita positiva chiusa con `1 ≤ k ≤ 12`; il rapporto massimo è
-`1944/13` a `(k,S)=(8,5)`. Un certificato `decide` copre tutte le 1.776 coppie con `3 ≤ n ≤ 150` e `1 ≤ k ≤ 12`.
-Ne segue:
+The sharp correction bound implies `n ≤ 150` for every positive closed orbit with `1 ≤ k ≤ 12`; the maximum ratio is
+`1944/13` at `(k,S)=(8,5)`. A `decide` certificate covers all 1,776 pairs with `3 ≤ n ≤ 150` and `1 ≤ k ≤ 12`.
+Hence:
 
 ```text
 0 < n → 0 < k → k ≤ 12 → acceleratedOrbit n k = n → n = 1 ∨ n = 2.
 ```
 
-Il periodo non deve essere minimale. Nulla è rivendicato per `k ≥ 13`; piccola altezza e piccolo periodo restano
-concetti distinti.
+The period need not be minimal. Nothing is claimed for `k ≥ 13`; small height and small period remain
+distinct concepts.
 
-### 4. Bilancio dei riporti [P]
+### 4. Carry balance [P]
 
-Per `n > 0`, con `S = cycleOdds n k` e `N = oddNonoverflows n k`:
+For `n > 0`, with `S = cycleOdds n k` and `N = oddNonoverflows n k`:
 
 ```text
 size(T^k n) + k + N = size n + 2*S.
 ```
 
-Conseguenze:
+Consequences:
 
 - `size(T^k n) + k ≤ size n + 2*S`;
-- l'uguaglianza vale esattamente quando ogni passo dispari del prefisso ha overflow;
-- se nessun passo dispari ha overflow, `size(T^k n) + k = size n + S`.
+- equality holds exactly when every odd step of the prefix overflows;
+- if no odd step overflows, `size(T^k n) + k = size n + S`.
 
-Gli enunciati sono additivi e non usano sottrazione naturale troncata. Zero è un controesempio alla versione priva di
-positività. Il passo dispari a `n=3` mostra che un'ipotesi globale di non-overflow sarebbe falsa.
+The statements are additive and do not use truncated natural subtraction. Zero is a counterexample to the version without
+positivity. The odd step at `n=3` shows that a global non-overflow hypothesis would be false.
 
-### 5. Correzione ottima [P]
+### 5. Optimal correction [P]
 
-Per parole di parità finite, entrambi i bound di correzione del Livello 3 sono ottimali. L'uguaglianza è equivalente a
-`OddSuffix`, cioè a una parola con prefisso pari e suffisso dispari. `suffixFrom_eval` dà `S = r` e
-`C + 2^(d+r) = 3^r*2^d`. Un passo pari dopo una correzione positiva rende la disuguaglianza stretta.
+For finite parity words, both Level 3 correction bounds are optimal. Equality is equivalent to
+`OddSuffix`, namely a word with an even prefix and an odd suffix. `suffixFrom_eval` gives `S = r` and
+`C + 2^(d+r) = 3^r*2^d`. An even step after a positive correction makes the inequality strict.
 
-Per un'orbita chiusa positiva con `S > 0`, il termine `2^k/Λ` è conservato:
+For a positive closed orbit with `S > 0`, the term `2^k/Λ` is retained:
 
 ```text
 n + 2^k/Λ ≤ 3^S*2^(k−S)/Λ,   Λ = 2^k − 3^S.
 ```
 
-Il prefisso reale `12 → 6 → 3 → 5 → 8` ha `C = 20 > 9` e realizza l'uguaglianza di correzione, ma non è un ciclo.
+The actual prefix `12 → 6 → 3 → 5 → 8` has `C = 20 > 9` and attains correction equality, but is not a cycle.
 
-### 6. Architettura Livello 6 + Livello 7 → Livello 8 [C]/[H]
+### 6. Level 6 + Level 7 → Level 8 architecture [C]/[H]
 
-Il nuovo input del Livello 6 contiene soltanto `DiophantineFinitePrefixRigidity`, senza riusare una vecchia esclusione
-completa dei cicli. `Level7_PenultimateBakerConvergentBridge H` espone:
+The new Level 6 input contains only `DiophantineFinitePrefixRigidity`, without reusing an old complete cycle
+exclusion. `Level7_PenultimateBakerConvergentBridge H` exposes:
 
-1. esclusione dei cicli di piccola altezza;
-2. esclusione dei cicli di grande altezza con rapporto di periodo convergente;
-3. esclusione del residuo di grande altezza non convergente;
-4. discesa Lyapunov nel caso senza overflow dispari;
-5. discesa Lyapunov nel caso complementare con overflow.
+1. exclusion of small-height cycles;
+2. exclusion of large-height cycles with convergent period ratio;
+3. exclusion of the non-convergent large-height residual;
+4. Lyapunov descent in the no-odd-overflow case;
+5. Lyapunov descent in the complementary overflow case.
 
-Le tre esclusioni coprono tutti i punti periodici positivi tramite una suddivisione esplicita. I due rami Lyapunov danno
-discesa stretta; l'induzione ben fondata dà boundedness; il cassetto dà ripetizione finita; l'esclusione dei cicli e
-`T(2)=1` danno l'arrivo a `1`. Zero è escluso dal dominio perché la sua orbita è fissa.
+The three exclusions cover every positive periodic point through an explicit subdivision. The two Lyapunov branches give
+strict descent; well-founded induction gives boundedness; the pigeonhole gives finite repetition; cycle exclusion and
+`T(2)=1` give arrival at `1`. Zero is excluded from the domain because its orbit is fixed.
 
-Nessun abitante dei campi aperti è costruito. Il teorema `level6_and_level7_implies_level8` è quindi una riduzione
-condizionata, non una soluzione della congettura.
+No inhabitant of the open fields is constructed. Thus `level6_and_level7_implies_level8` is a conditional
+reduction, not a solution of the conjecture.
 
-## File
+## Files
 
-- `CollatzContinuedFractions.lean`: modulo autonomo con il solo `import Mathlib`.
-- `VERIFICATION.md`: build, controlli, limiti e tabella completa degli assiomi.
-- `proof.md`: stato Siege e copia pulita dell'argomento.
-- `work/components/`: componenti matematici verificati.
-- `work/assemble.py`, `work/Integration.txt`: generazione riproducibile del modulo.
-- `work/independent_checks.py`: ricomputazione finita indipendente.
-- `checks/`: manifest, log, controlli Siege e `SHA256SUMS`.
+- `CollatzContinuedFractions.lean`: standalone module with only `import Mathlib`.
+- `VERIFICATION.md`: build, checks, limitations, and complete axiom table.
+- `proof.md`: Siege status and clean copy of the argument.
+- `work/components/`: verified mathematical components.
+- `work/assemble.py`, `work/Integration.txt`: reproducible module generation.
+- `work/independent_checks.py`: independent finite recomputation.
+- `checks/`: manifests, logs, Siege checks, and `SHA256SUMS`.
 
-## Riproduzione
+## Reproduction
 
-Dalla radice del repository:
+From the repository root:
 
 ```bash
 python3 Collatz/Level6_DiophantineContinuedFractions/work/assemble.py
@@ -174,10 +174,10 @@ python3 Collatz/Level6_DiophantineContinuedFractions/work/check_axioms.py
 python3 Collatz/Level6_DiophantineContinuedFractions/work/independent_checks.py
 ```
 
-Per verificare gli hash, dalla directory di questo livello:
+To verify hashes, run from this level's directory:
 
 ```bash
 sha256sum -c checks/SHA256SUMS
 ```
 
-I risultati misurati e i comandi con log sono riportati in `VERIFICATION.md`.
+Measured results and logged commands are reported in `VERIFICATION.md`.

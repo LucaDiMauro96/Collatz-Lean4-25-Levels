@@ -1,84 +1,84 @@
 # Level 12 — Bit Entropy Potential
 
-Sviluppo autonomo Lean 4.33.1/Mathlib per peso di Hamming, bit zero, run binari e potenziale discreto. **Non dimostra Collatz in modo incondizionato.** I Livelli 1–11 non sono modificati; l'unico cambiamento Lake è la nuova radice `Collatz.Level12_BitEntropyPotential.CollatzBitPotential`.
+Standalone Lean 4.33.1/Mathlib development for Hamming weight, zero bits, binary runs, and discrete potential. **It does not prove Collatz unconditionally.** Levels 1–11 are unchanged; the only Lake change is the new root `Collatz.Level12_BitEntropyPotential.CollatzBitPotential`.
 
-## Correzione decisiva
+## Decisive correction
 
-Il certificato richiesto `k ≤ 12 * Nat.size n` per ogni `3 ≤ n < 16384` è **falso**. A `n = 27`, `Nat.size 27 = 5`, ma per ogni `k` vale `k ≤ 2 * cycleOdds 27 k`. Quindi non esiste alcun testimone stretto `2 * cycleOdds n k < k`.
+The requested certificate `k ≤ 12 * Nat.size n` for every `3 ≤ n < 16384` is **false**. At `n = 27`, `Nat.size 27 = 5`, but every `k` satisfies `k ≤ 2 * cycleOdds 27 k`. Hence no strict witness `2 * cycleOdds n k < k` exists.
 
-L'orbita arriva a 1 al tempo 70 con 41 stati dispari; dopo, il ciclo `1 ↔ 2` mantiene margini 12/13. Il modulo dimostra `no_goodTime_27`, `bitWindow_12_16384_false` e `not_linearBitWindowCollatzConjecture` con il solo kernel ordinario, senza `native_decide`.
+The orbit reaches 1 at time 70 with 41 odd states; afterwards, the `1 ↔ 2` cycle maintains margins 12/13. The module proves `no_goodTime_27`, `bitWindow_12_16384_false`, and `not_linearBitWindowCollatzConjecture` using only the ordinary kernel, without `native_decide`.
 
-Sei piccoli chunk certificano invece la parte valida per `3 ≤ n < 27`. Il profilo Python completo conta 14.753 successi e 1.628 assenze su 16.381 input; il massimo rapporto finito è `65/14`. È un audit numerico separato, non una certificazione Lean delle singole righe.
+Six small chunks instead certify the valid part for `3 ≤ n < 27`. The complete Python profile counts 14,753 successes and 1,628 absences over 16,381 inputs; the maximum finite ratio is `65/14`. This is a separate numerical audit, not a Lean certification of the individual rows.
 
-## Convenzioni
+## Conventions
 
-- **[P]**: teorema incondizionato in ZFC.
-- **[C]**: conseguenza con premessa esplicita.
-- **[H]**: proposizione aperta non abitata, qui `BitPotentialDriftHypothesis`.
-- **[X]**: controesempio o formulazione refutata.
+- **[P]**: unconditional theorem in ZFC.
+- **[C]**: consequence with an explicit premise.
+- **[H]**: open proposition not inhabited here, namely `BitPotentialDriftHypothesis`.
+- **[X]**: counterexample or refuted formulation.
 
-## Panoramica dei dodici livelli
+## Overview of the twelve levels
 
-| Livello | Contenuto effettivo | Frontiera |
+| Level | Actual content | Frontier |
 |---|---|---|
-| 1 — Terras Density | Prefissi diadici, prodotto di Eulero, densità | [P]; nessuna convergenza puntuale globale |
-| 2 — Sublinear Entropy | Entropia binomiale e contrazione sublineare di Korec | [P]; non implica verità puntuale |
-| 3 — Diophantine Rigidity | Formule dei cicli, gap logaritmici e rigidità | [P]/[C]/[H] distinti |
-| 4 — 2-adic Finitary Bridge | Stati 2-adici coerenti e programmi finitari | Ponti condizionati |
-| 5 — Frontier Architecture | Riduzioni costruttive e dinamica di `Nat.size` | Frontiera esplicita |
-| 6 — Diophantine Continued Fractions | Correzione affine, frazioni continue, piccoli periodi, riporti | Input aperti non abitati |
-| 7 — Penultimate Bridge | Bound sharp e certificati fino al periodo 19 | Carry condizionato |
-| 8 — Master/Bit-Run Sieve | Equivalenze canoniche e certificati finiti | Nessuna prova globale |
-| 9 — Residue Sieve 256 | 37 sopravvissuti su 256; soglie 130 e 26 | Chiusura solo da [H] |
-| 10 — Survivor Tree 16 | 4127 genitori su 65536; soglie 573 e 3 | Chiusura condizionata |
-| 11 — Adaptive Sieve | Albero a tre stadi, conteggio 559690, run adattivi | Finestra lineare confutata |
-| 12 — Bit Entropy Potential | Hamming, zeroBits, run binari, potenziale e drift | Finestra lineare refutata; drift solo condizionato |
+| 1 — Terras Density | Dyadic prefixes, Euler product, density | [P]; no global pointwise convergence |
+| 2 — Sublinear Entropy | Binomial entropy and sublinear Korec contraction | [P]; does not imply pointwise truth |
+| 3 — Diophantine Rigidity | Cycle formulas, logarithmic gaps, and rigidity | [P]/[C]/[H] distinguished |
+| 4 — 2-adic Finitary Bridge | Coherent 2-adic states and finitary programs | Conditional bridges |
+| 5 — Frontier Architecture | Constructive reductions and `Nat.size` dynamics | Explicit frontier |
+| 6 — Diophantine Continued Fractions | Affine correction, continued fractions, small periods, and carries | Open inputs not inhabited |
+| 7 — Penultimate Bridge | Sharp bounds and certificates through period 19 | Conditional Carry |
+| 8 — Master/Bit-Run Sieve | Canonical equivalences and finite certificates | No global proof |
+| 9 — Residue Sieve 256 | 37 survivors out of 256; thresholds 130 and 26 | Closure only from [H] |
+| 10 — Survivor Tree 16 | 4,127 parents out of 65,536; thresholds 573 and 3 | Conditional closure |
+| 11 — Adaptive Sieve | Three-stage tree, count 559690, adaptive runs | Linear window refuted |
+| 12 — Bit Entropy Potential | Hamming, zeroBits, binary runs, potential, and drift | Linear window refuted; drift only conditional |
 
-La catena formalizza riduzioni e certificati; non trasforma le ipotesi residue in una dimostrazione cumulativa di Collatz.
+The chain formalizes reductions and certificates; it does not turn residual hypotheses into a cumulative proof of Collatz.
 
-## `Nat.popCount` e `zeroBits`
+## `Nat.popCount` and `zeroBits`
 
-La toolchain installata non ha `Nat.popCount`; il modulo lo definisce come `n.bits.count true`. I teoremi `[P]` principali sono:
+The installed toolchain does not provide `Nat.popCount`; the module defines it as `n.bits.count true`. The main `[P]` theorems are:
 
-- invarianza del peso nei passi pari;
+- weight invariance under even steps;
 - `Nat.popCount n ≤ Nat.size n`;
-- decremento esatto di `zeroBits` di uno per `2 ≤ n` pari;
-- run pari iniziale uguale a `padicValNat 2 n` per `n > 0`;
+- exact decrease of `zeroBits` by one for even `2 ≤ n`;
+- initial even run equal to `padicValNat 2 n` for `n > 0`;
 - `padicValNat 2 n ≤ zeroBits n < Nat.size n`;
-- bilancio positivo `zeroBits(out)+popCount(out)+k ≤ zeroBits n+popCount n+2*S_k`, esattamente equivalente a `size_orbit_add_k_le` tramite il nuovo teorema `zeroBits_orbit_block_le_iff_size_orbit_add_k_le`; non è una stima indipendente sui bit nulli.
+- positive balance `zeroBits(out)+popCount(out)+k ≤ zeroBits n+popCount n+2*S_k`, exactly equivalent to `size_orbit_add_k_le` through the new theorem `zeroBits_orbit_block_le_iff_size_orbit_add_k_le`; it is not an independent estimate on zero bits.
 
-A zero sono presenti controesempi espliciti: le ipotesi di positività non vengono rimosse.
+Explicit counterexamples are present at zero: positivity hypotheses are not removed.
 
-## Run di bit 1 e potenziale
+## Runs of 1 bits and potential
 
-Per `Odd m`, `1 ≤ r`, `n+1 = 2^r m`, il modulo dimostra tutti gli stati dispari prima di `r`, l'endpoint pari `3^r*m-1`, e
+For `Odd m`, `1 ≤ r`, and `n+1 = 2^r m`, the module proves every odd state before `r`, the even endpoint `3^r*m-1`, and
 
 $$Nat.popCount(n)=Nat.popCount(m-1)+r.$$
 
-Dimostra anche `size n = size(m-1)+r`, `zeroBits n = zeroBits(m-1)` e `bitPotential α β n = bitPotential α β (m-1)+(α+β)r`.
+It also proves `size n = size(m-1)+r`, `zeroBits n = zeroBits(m-1)`, and `bitPotential α β n = bitPotential α β (m-1)+(α+β)r`.
 
-Le righe `r = 1,2,3,4` certificano endpoint e valori di Hamming concreti `(85→128)`, `(683→1538)`, `(759→2564)`, `(9711→49166)`. Il peso globale può aumentare o diminuire per i riporti: non esiste una variazione uniforme `zeroBits` endpoint–input con costante `d`.
+Rows `r = 1,2,3,4` certify endpoints and concrete Hamming values `(85→128)`, `(683→1538)`, `(759→2564)`, and `(9711→49166)`. Global weight can increase or decrease because of carries: there is no uniform `zeroBits` endpoint–input variation with constant `d`.
 
-## Drift e chiusure condizionate
+## Drift and conditional closures
 
-Il lemma vacuo `bitPotentialDriftHypothesis_of_linearBitWindow` è stato eliminato: dalla finestra falsa non viene più esportata alcuna implicazione. `BitPotentialDriftHypothesis` resta invece una frontiera condizionale **aperta**, non abitata nel modulo, e implica con prova non vacua:
+The vacuous lemma `bitPotentialDriftHypothesis_of_linearBitWindow` has been removed: no implication is now exported from the false window. `BitPotentialDriftHypothesis` remains an **open** conditional frontier, not inhabited in the module, and implies with a non-vacuous proof:
 
-- `AcceleratedCollatzConjecture`, per induzione ben fondata sul potenziale;
-- `StandardCollatzConjecture`, per simulazione ordinaria a passi 1/2;
-- `CarryOverflowNonPersistence`, per arrivo a 1 dopo la convergenza, non dal testimone originario di drift.
+- `AcceleratedCollatzConjecture`, by well-founded induction on potential;
+- `StandardCollatzConjecture`, by ordinary 1/2-step simulation;
+- `CarryOverflowNonPersistence`, through arrival at 1 after convergence, not from the original drift witness.
 
-Il drift non viene abitato. A `850` si vede che sparsità e calo di size non bastano a far calare il potenziale; a `19` e `35` il potenziale cala senza calo di size o valore allo stesso tempo.
+The drift is not inhabited. At `850`, sparsity and size decrease are insufficient to decrease potential; at `19` and `35`, potential decreases without a simultaneous decrease in size or value.
 
-## Verifica
+## Verification
 
-- `lake env lean Collatz/Level12_BitEntropyPotential/CollatzBitPotential.lean`: zero errori/warning.
-- `lake build Collatz` e `lake build` completo: zero errori e zero warning.
-- **187/187** rapporti pubblici `#print axioms`, solo `propext`, `Classical.choice`, `Quot.sound`.
-- 19 attributi `simp`, zero apostrofi, 5 helper privati coperti dalla build.
-- Quattro test fail-closed e ricalcolo indipendente completo.
-- Gate Siege **PROVED #33**, con `lean`, `model` e anche `compute`; tabella completa in `VERIFICATION.md`; argomento in `proof.md`; checksum riproducibili in `checks/SHA256SUMS`.
+- `lake env lean Collatz/Level12_BitEntropyPotential/CollatzBitPotential.lean`: zero errors or warnings.
+- `lake build Collatz` and complete `lake build`: zero errors and zero warnings.
+- **187/187** public `#print axioms` reports, only `propext`, `Classical.choice`, and `Quot.sound`.
+- 19 `simp` attributes, zero apostrophes, and 5 private helpers covered by the build.
+- Four fail-closed tests and complete independent recomputation.
+- Siege gate **PROVED #33**, with `lean`, `model`, and also `compute`; complete table in `VERIFICATION.md`; argument in `proof.md`; reproducible checksums in `checks/SHA256SUMS`.
 
-## Riproduzione dalla radice del progetto
+## Reproduction from the project root
 
 ```bash
 lake env lean -o Collatz/Level12_BitEntropyPotential/CollatzBitPotential.olean \

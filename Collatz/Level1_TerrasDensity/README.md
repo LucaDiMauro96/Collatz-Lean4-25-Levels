@@ -1,89 +1,89 @@
-# Collatz — Livello 1 in ZFC, con i limiti espliciti
+# Collatz — Level 1 in ZFC, with explicit limitations
 
-Il modulo [`Standalone/CollatzDeltaErgodic.lean`](Standalone/CollatzDeltaErgodic.lean)
-è autonomo (`import Mathlib`) e usa il namespace `CollatzDeltaErgodic`.
-Non dimostra né assume la congettura di Collatz.
+The module [`Standalone/CollatzDeltaErgodic.lean`](Standalone/CollatzDeltaErgodic.lean)
+is standalone (`import Mathlib`) and uses the namespace `CollatzDeltaErgodic`.
+It neither proves nor assumes the Collatz conjecture.
 
-## Risultati effettivamente dimostrati [P]
+## Results actually proved [P]
 
-- dinamica classica `collatzStep` e accelerata `acceleratedStep`, orbite,
-  parità e lemma `shift_parityVector`;
-- biiezioni `parityPrefixFinEquiv` e `parityPrefixZModEquiv` fra residui
-  modulo `2^k` e parole binarie di lunghezza `k`, con fibre di cardinalità 1;
-- identità esatta `acceleratedOrbit_eq_eulerProduct` e stima logaritmica
+- Classical dynamics `collatzStep` and accelerated dynamics `acceleratedStep`, orbits,
+  parity, and the `shift_parityVector` lemma;
+- Bijections `parityPrefixFinEquiv` and `parityPrefixZModEquiv` between residues
+  modulo `2^k` and binary words of length $k$, with fibers of cardinality 1;
+- Exact identity `acceleratedOrbit_eq_eulerProduct` and logarithmic estimate
   `log_acceleratedOrbit_sub_log_le_cesaro`;
-- soglia `thetaCrit = log 2 / log 3`, con `thetaCrit_mem_Ioo`,
-  `three_rpow_thetaCrit` e `half_lt_thetaCrit`;
-- frequenza `1/3` del ciclo classico (`trivial_cycle_cesaro_frequency`) e
-  frequenza `1/2` del ciclo accelerato;
-- misura equa di Bernoulli, misura dei cilindri, shift measure-preserving e
-  frequenza quasi ovunque `1/2` (`ae_tendsto_birkhoffAverage`), ottenuta
-  tramite la legge forte dei grandi numeri di Mathlib;
-- **`terras_density`**: la proporzione reale degli `n ∈ [2,2^N)` tali che
-  `∀ k ≤ N, n ≤ acceleratedOrbit n k` tende a zero;
-- limitatezza per induzione ben fondata sotto l'ipotesi esplicita che ogni
-  `n>1` abbia un iterato strettamente minore (`collatz_bounded_of_descent`).
+- Threshold `thetaCrit = log 2 / log 3`, with `thetaCrit_mem_Ioo`,
+  `three_rpow_thetaCrit`, and `half_lt_thetaCrit`;
+- Frequency $1/3$ of the classical cycle (`trivial_cycle_cesaro_frequency`) and
+  frequency $1/2$ of the accelerated cycle;
+- Fair Bernoulli measure, cylinder measure, measure-preserving shift, and
+  almost-everywhere frequency $1/2$ (`ae_tendsto_birkhoffAverage`), obtained
+  through Mathlib's strong law of large numbers;
+- **`terras_density`**: the real proportion of $n \in [2,2^N)$ such that
+  `∀ k ≤ N, n ≤ acceleratedOrbit n k` tends to zero;
+- Boundedness by well-founded induction under the explicit hypothesis that every
+  $n>1$ has a strictly smaller iterate (`collatz_bounded_of_descent`).
 
-La densità è provata senza usare il teorema puntuale aperto: ai passi dispari
-`x ≥ 2` si usa `T(x) ≤ 7x/4`. Un prefisso senza discesa ha dunque frequenza
-dispari `> 11/20`; la legge forte, convertita in convergenza in misura, assegna
-a questi eventi misura tendente a zero. La biiezione dei prefissi trasforma la
-misura nella proporzione dei residui.
+The density result is proved without using the open pointwise theorem: at odd steps,
+`x ≥ 2` gives `T(x) ≤ 7x/4`. A prefix without descent therefore has odd-step
+frequency `> 11/20`; the strong law, converted to convergence in measure, assigns
+these events measure tending to zero. The prefix bijection transfers this
+measure to the proportion of residues.
 
-## Cosa resta aperto [H]
+## What remains open [H]
 
-1. **`lyapunov_descent_of_cesaro_lt_threshold` non viene asserito.** La stima
-   logaritmica con `correctionSum ≤ N/3` controlla il coefficiente `3^S/2^N`,
-   non basta a dimostrare la discesa effettiva alla soglia `log 2/log 3`.
-   Il *coefficient stopping time* e lo stopping time classico non vanno
-   identificati: la loro uguaglianza generale è la congettura di Terras.
-2. Una sola discesa non implica che l'orbita entri in un ciclo: servono discese
-   iterate su tutte le code oppure limitatezza dell'intera orbita.
-3. `DiophantineFinitePrefixRigidity` è una struttura-ipotesi del Livello 4.
-   I teoremi `collatz_bounded_of_diophantine_rigidity_and_descent` e
-   `collatz_reachesOne_of_diophantine_rigidity_and_descent` richiedono
-   **anche** `LyapunovDescentHypothesis`; la versione dalla sola rigidità non
-   è presentata come dimostrata.
-4. L'immagine degli interi nello spazio simbolico è numerabile, quindi ha
-   misura zero: il risultato quasi ovunque non si trasferisce a ogni intero.
+1. **`lyapunov_descent_of_cesaro_lt_threshold` is not asserted.** The logarithmic
+   estimate with `correctionSum ≤ N/3` controls the coefficient `3^S/2^N`,
+   but is insufficient to prove actual descent at the threshold `log 2/log 3`.
+   *Coefficient stopping time* and classical stopping time must not be
+   identified: their general equality is Terras's conjecture.
+2. A single descent does not imply that the orbit enters a cycle: iterated
+   descents on every tail, or boundedness of the entire orbit, are required.
+3. `DiophantineFinitePrefixRigidity` is a hypothesis structure introduced at Level 4.
+   The theorems `collatz_bounded_of_diophantine_rigidity_and_descent` and
+   `collatz_reachesOne_of_diophantine_rigidity_and_descent` also require
+   **both** `LyapunovDescentHypothesis`; the rigidity-only version is not
+   presented as proved.
+4. The image of the integers in symbolic space is countable and therefore has
+   measure zero: the almost-everywhere result does not transfer to every integer.
 
-Correzione: `1/2 < log 2/log 3` è **vera** (vale `log 3 < log 4 = 2 log 2`).
-Il valore `1/3` riguarda il ciclo classico, non quello accelerato.
+Correction: `1/2 < log 2/log 3` is **true** (since `log 3 < log 4 = 2 log 2`).
+The value $1/3$ concerns the classical cycle, not the accelerated one.
 
-## Verifica riproducibile
+## Reproducible verification
 
-Dalla radice del progetto:
+From the project root:
 
 ```bash
 lake build Collatz
 python3 Collatz/Level1_TerrasDensity/verify.py
 ```
 
-Esito misurato: **0 errori, 0 warning, 159/159 report `#print axioms`**.
-Ogni dichiarazione verificata dipende soltanto da `propext`,
-`Classical.choice`, `Quot.sound`, o da un loro sottoinsieme. Non compaiono
-`sorry`, `admit`, `native_decide` o assiomi custom.
+Measured result: **0 errors, 0 warnings, 159/159 `#print axioms` reports**.
+Every verified declaration depends only on `propext`,
+`Classical.choice`, `Quot.sound`, or a subset thereof. No
+`sorry`, `admit`, `native_decide`, or custom axioms appear.
 
-- [Tabella integrale delle 159 dichiarazioni](VERIFICATION.md)
-- [Log Lean](checks/build.log)
-- [Log Lake](checks/lake-build.log)
-- [Nota metodologica Gauss–Eulero](METODO_GAUSS_EULERO.md)
-- [Resoconto matematico e gap](proof.md)
+- [Complete table of the 159 declarations](VERIFICATION.md)
+- [Lean log](checks/build.log)
+- [Lake log](checks/lake-build.log)
+- [Gauss–Euler methodological note](METODO_GAUSS_EULERO.md)
+- [Mathematical account and gaps](proof.md)
 
-Per rigenerare il modulo dai componenti verificati e ripetere il controllo:
+To regenerate the module from the verified components and repeat the check:
 
 ```bash
 python3 Collatz/Level1_TerrasDensity/work/assemble.py
 python3 Collatz/Level1_TerrasDensity/verify.py
 ```
 
-## Riferimenti
+## References
 
 - R. Terras, *A stopping time problem on the positive integers*, Acta
   Arithmetica 30 (1976), 241–252, [DOI](https://doi.org/10.4064/aa-30-3-241-252).
-- A. V. Kontorovich e J. C. Lagarias, *Stochastic Models for the 3x+1 and
+- A. V. Kontorovich and J. C. Lagarias, *Stochastic Models for the 3x+1 and
   5x+1 Problems*, [arXiv:0910.1944](https://arxiv.org/abs/0910.1944),
-  Theorems 2.1 e 2.2 (codifica dei prefissi e densità degli stopping time).
+  Theorems 2.1 and 2.2 (prefix encoding and stopping-time density).
 - M. Winkler, *Deterministic Structures in the Stopping Time Dynamics of the
   3x+1 Problem*, [arXiv:1709.03385](https://arxiv.org/abs/1709.03385), §2:
-  la condizione sul coefficiente non implica da sola la discesa effettiva.
+  the coefficient condition alone does not imply actual descent.

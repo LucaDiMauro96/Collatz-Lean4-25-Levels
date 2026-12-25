@@ -1,48 +1,48 @@
-# Collatz — Livello 7: ponte penultimo, con audit dei limiti
+# Collatz — Level 7: penultimate bridge, with an audit of limitations
 
-Modulo autonomo Lean 4/Mathlib per bound diofantei sharp, certificazione kernel fino al periodo 19, bilancio dei
-riporti e chiusura condizionata verso Level 8. **Non dimostra la congettura di Collatz in modo incondizionato.** I
-sorgenti dei Livelli 1–6 non sono modificati. Il percorso effettivo del Livello 1 è
+Standalone Lean 4/Mathlib module for sharp Diophantine bounds, kernel certification through period 19, carry balance,
+and conditional closure toward Level 8. **It does not prove the Collatz conjecture unconditionally.** The
+sources of Levels 1–6 are unchanged. The actual Level 1 path is
 `Collatz/Level1_TerrasDensity/Standalone/CollatzDeltaErgodic.lean`.
 
-## Due risultati di audit che delimitano il programma
+## Two audit results delimiting the programme
 
-1. **Il lower bound di Baker non basta.** Il bound di correzione fornisce un upper bound sharp, ma questo può crescere
-   esponenzialmente. Una famiglia infinita di dati affini soddisfa tutte le ipotesi scalari e ogni fissata minorazione
-   polinomiale su una coda. Per escludere i cicli serve `SharpCorrectionComparison` sullo **stesso ciclo effettivo**,
-   oppure un'altra esclusione residua esplicita. I dati astratti non sono cicli di Collatz.
-2. **Carry è equivalente a Level 8.** La discesa stretta dimostra l'arrivo a `1` per induzione ben fondata; viceversa,
-   l'arrivo a `1` fornisce il testimone Carry. Quindi i due campi del ponte non sono principi minimali indipendenti e il
-   campo Baker è ridondante nel teorema centrale. Il modulo dimostra questa equivalenza invece di nasconderla.
+1. **The Baker lower bound is insufficient.** The correction bound supplies a sharp upper bound, but this can grow
+   exponentially. An infinite family of affine data satisfies all scalar hypotheses and every fixed polynomial
+   lower bound on a tail. Excluding cycles requires `SharpCorrectionComparison` on the **same actual cycle**,
+   or another explicit residual exclusion. The abstract data are not Collatz cycles.
+2. **Carry is equivalent to Level 8.** Strict descent proves arrival at `1` by well-founded induction; conversely,
+   arrival at `1` supplies the Carry witness. Thus the two bridge fields are not independent minimal principles, and
+   the Baker field is redundant in the central theorem. The module proves this equivalence rather than hiding it.
 
-Di conseguenza `level7_penultimate_implies_level8` è una riduzione condizionata corretta, ma non una compressione
-epistemica della congettura in due principi più deboli.
+Consequently, `level7_penultimate_implies_level8` is a correct conditional reduction, but not an epistemic
+compression of the conjecture into two weaker principles.
 
-## Mappa dei livelli
+## Level map
 
-| Livello | Contenuto effettivo | Stato e frontiera |
+| Level | Actual content | Status and frontier |
 |---|---|---|
-| **1 — Terras** | Prefissi modulo `2^k`, misura di Bernoulli, `terras_density` | **[P]**, 159/159 report |
-| **2 — Korec** | Entropia binaria e decadimento sublineare | **[P]**, 156/156 report |
-| **3 — Rigidità diofantea** | Identità di Böhm–Sontacchi, `S=1`, riduzione logaritmica | **[P]/[C]**, 116/116 report |
-| **4 — Ponte 2-adico** | Stati coerenti e programma finitario positivo | **[P]/[C]**, 386/386 report |
-| **5 — Frontier architecture** | `Nat.size`, cassetto e riduzioni | **[P]/[C]/[H]**, 345/345 report |
-| **6 — Frazioni continue** | Legendre, ridotte, periodi `k≤12`, bilancio dei riporti | **[P]/[C]/[H]**, 334/334 report, Siege `PROVED #11` |
-| **7 — Penultimate bridge** | Sharp delta, periodi `k≤19`, Carry e ponte a due campi | **[P]/[C]/[H]**; i limiti sopra restano espliciti |
-| **8 — Complete Collatz** | `∀ n, 1 ≤ n → ∃ m, acceleratedOrbit n m = 1` | Solo conclusione condizionata, mai abitata |
+| **1 — Terras** | Prefixes modulo `2^k`, Bernoulli measure, `terras_density` | **[P]**, 159/159 reports |
+| **2 — Korec** | Binary entropy and sublinear decay | **[P]**, 156/156 reports |
+| **3 — Diophantine rigidity** | Böhm–Sontacchi identity, `S=1`, logarithmic reduction | **[P]/[C]**, 116/116 reports |
+| **4 — 2-adic bridge** | Coherent states and positive finitary programme | **[P]/[C]**, 386/386 reports |
+| **5 — Frontier architecture** | `Nat.size`, pigeonhole, and reductions | **[P]/[C]/[H]**, 345/345 reports |
+| **6 — Continued fractions** | Legendre, convergents, periods `k≤12`, carry balance | **[P]/[C]/[H]**, 334/334 reports, Siege `PROVED #11` |
+| **7 — Penultimate bridge** | Sharp delta, periods `k≤19`, Carry and two-field bridge | **[P]/[C]/[H]**; the limitations above remain explicit |
+| **8 — Complete Collatz** | `∀ n, 1 ≤ n → ∃ m, acceleratedOrbit n m = 1` | Conditional conclusion only, never inhabited |
 
-## Convenzioni
+## Conventions
 
-- **[P]**: enunciato o costruzione dimostrata in ZFC, senza premesse esterne non scaricate.
-- **[C]**: implicazione dimostrata con tutti gli input espliciti.
-- **[H]**: principio aperto o interfaccia; nessun abitante viene costruito.
-- **[X]**: controesempio a un'inferenza, non necessariamente a Collatz.
-- **[L]**: fonte esterna; non è una formalizzazione Lean.
+- **[P]**: statement or construction proved in ZFC, with no undischarged external premises.
+- **[C]**: implication proved with every input explicit.
+- **[H]**: open principle or interface; no inhabitant is constructed.
+- **[X]**: counterexample to an inference, not necessarily to Collatz.
+- **[L]**: external source; not a Lean formalization.
 
-## 1. Forma logaritmica e bound sharp [P]
+## 1. Logarithmic form and sharp bound [P]
 
-`cycleLogForm k S` è `k*log 2 − S*log 3`. Per `n≥3`, `3^S<2^k`, `n(2^k−3^S)=C` e
-`C+2^k≤3^S2^(k−S)`, il modulo dimostra
+`cycleLogForm k S` is `k*log 2 − S*log 3`. For `n≥3`, `3^S<2^k`, `n(2^k−3^S)=C`, and
+`C+2^k≤3^S2^(k−S)`, the module proves
 
 ```text
 Δ ≤ log(1 + (2^(k−S)−1)/(n+1))
@@ -51,146 +51,146 @@ epistemica della congettura in due principi più deboli.
 Δ < (2^(k−S)−1)/(n+1) ≤ (2^(k−S)−1)/4.
 ```
 
-La stima retaining-`n` è equivalente al bound di correzione, con il caso di uguaglianza certificato. La versione con
-solo `k,S` non richiede il minimo del ciclo, ma non è piccola in senso polinomiale.
+The estimate retaining `n` is equivalent to the correction bound, with the equality case certified. The version with
+only `k,S` does not require cycle minimality, but is not small in the polynomial sense.
 
-Per `(n,k,S,C)=(3,2t,t,3(4^t−3^t))`, `t≥3`, tutte le ipotesi aritmetiche valgono e `Δ=t log(4/3)>t/5`. Per ogni
-`c>0`, `κ : ℕ` e `K0`, una coda soddisfa `c/(2t)^κ<Δ`. Finite exclusion e Baker non producono quindi una contraddizione
-su questi dati. Il caso esplicito `c=κ=1` è anche un'istanza del formato reale del brief e basta a bloccare l'inferenza
-generica. Non è un ciclo effettivo né un controesempio a Collatz.
+For `(n,k,S,C)=(3,2t,t,3(4^t−3^t))`, `t≥3`, every arithmetic hypothesis holds and `Δ=t log(4/3)>t/5`. For every
+`c>0`, `κ : ℕ`, and `K0`, a tail satisfies `c/(2t)^κ<Δ`. Finite exclusion and Baker therefore produce no contradiction
+on these data. The explicit case `c=κ=1` is also an instance of the real brief format and suffices to block the
+generic inference. It is neither an actual cycle nor a counterexample to Collatz.
 
-`SharpCorrectionComparison` enuncia il confronto aggiuntivo `U(k,S)≤c/k^κ` per dati ammissibili effettivi.
-`no_gap_of_sameWitnessComparison` dimostra la contraddizione solo quando lower bound, upper bound e confronto condividono
-il testimone.
+`SharpCorrectionComparison` states the additional comparison `U(k,S)≤c/k^κ` for admissible actual data.
+`no_gap_of_sameWitnessComparison` proves the contradiction only when the lower bound, upper bound, and comparison share
+the witness.
 
-## 2. Baker–Rhin, condizionato [C]/[H]/[L]
+## 2. Baker–Rhin, conditional [C]/[H]/[L]
 
-- `exp_neg_mul_one_add_log`: `exp(−A(1+log B))=exp(−A)/B^A` per `B>0`.
-- `effectiveTail_of_exponential`: da un input di forma Matveev al lower bound polinomiale, senza esclusione finita.
-- `effectiveTail_of_oddCount`: normalizza un lower bound in `S` a uno in `k` sotto l'ipotesi `r*S≤k`.
-- `rhin_normalizing_constant`: identità esponenziale esatta; non identifica la costante normalizzata con `1`.
+- `exp_neg_mul_one_add_log`: `exp(−A(1+log B))=exp(−A)/B^A` for `B>0`.
+- `effectiveTail_of_exponential`: from a Matveev-form input to the polynomial lower bound, without finite exclusion.
+- `effectiveTail_of_oddCount`: normalizes a lower bound in `S` to one in `k` under `r*S≤k`.
+- `rhin_normalizing_constant`: exact exponential identity; does not identify the normalized constant with `1`.
 
-`EffectiveBakerLogLinearBound K0 c kappa` contiene `K0≥12`, `c>0`, `kappa>0`, il lower bound richiesto e
-`FinitePositiveCycleExclusion K0` sull'orbita effettiva. Non contiene `OnlyTrivialPositiveCycles` e non gli viene
-attribuita quella conclusione.
+`EffectiveBakerLogLinearBound K0 c kappa` contains `K0≥12`, `c>0`, `kappa>0`, the required lower bound, and
+`FinitePositiveCycleExclusion K0` on the actual orbit. It does not contain `OnlyTrivialPositiveCycles` and is not
+assigned that conclusion.
 
-Matveev e Simons–de Weger sono documentati in `work/BakerRhinSources.md`. Rhin e Baker originali non sono dichiarati
-letti integralmente; nessuna costante non verificata viene loro attribuita. Le fonti non sono importate né asserite
-come teoremi Lean.
+Matveev and Simons–de Weger are documented in `work/BakerRhinSources.md`. The original Rhin and Baker sources are not
+claimed to have been read in full; no unverified constant is attributed to them. The sources are neither imported nor
+asserted as Lean theorems.
 
-## 3. Certificato kernel fino a 19 [P]
+## 3. Kernel certificate through 19 [P]
 
-Il bound affine subtraction-free dà il cutoff ottimale `n≤572` per `1≤k≤19`. Il caso estremo è `(k,S)=(16,10)` con
-`3713600/6487`; il testimone `572` soddisfa i dati, mentre il candidato forzato `573` fallisce.
+The subtraction-free affine bound gives the optimal cutoff `n≤572` for `1≤k≤19`. The extremal case is `(k,S)=(16,10)` with
+`3713600/6487`; witness `572` satisfies the data, while forced candidate `573` fails.
 
-`smallPeriod19_fin_certificate` usa `decide` ordinario su `Fin 573 × Fin 20`, coprendo **10.830 casi** con `3≤n≤572`
-e `1≤k≤19`. Ogni ritorno positivo in quel range conclude `n=1∨n=2`; il periodo non deve essere minimale. Nulla è
-rivendicato per `k≥20` o per grandi periodi il cui rapporto ridotto abbia denominatore piccolo.
+`smallPeriod19_fin_certificate` uses ordinary `decide` on `Fin 573 × Fin 20`, covering **10,830 cases** with `3≤n≤572`
+and `1≤k≤19`. Every positive return in that range concludes `n=1∨n=2`; the period need not be minimal. Nothing is
+claimed for `k≥20` or for large periods whose reduced ratio has small denominator.
 
-Il controllo `2^19<3^12` dà il segno opposto per `12/19`. Il modello `(3,5,3,15)` separa dati affini validi da
-parametri dell'orbita effettiva: l'orbita vale `1`, con due passi dispari e correzione `5`.
+The check `2^19<3^12` gives the opposite sign for `12/19`. The model `(3,5,3,15)` separates valid affine data from
+actual-orbit parameters: the orbit is `1`, with two odd steps and correction `5`.
 
-`finitePositiveCycleExclusion_19` trasferisce il certificato all'interfaccia del ponte, senza costruire il lower bound
-numerico di Baker.
+`finitePositiveCycleExclusion_19` transfers the certificate to the bridge interface without constructing the numerical
+Baker lower bound.
 
-## 4. Cancellazione e overflow [P]
+## 4. Cancellation and overflow [P]
 
-Il modulo riprova autonomamente
+The module independently reproves
 
 ```text
 size(orbit n k) + k + N = size n + 2*S,
 size(orbit n k) + k ≤ size n + 2*S.
 ```
 
-Quindi:
+Therefore:
 
 - `2*S<k → size(orbit n k)<size n`;
-- se nessun prefisso positivo diminuisce la taglia, `k≤2*S_k`;
-- con il conteggio `N` dei nonoverflow, `k+N≤2*S_k`;
-- scrivendo `k=E+S` e `S=O+N`, si ottiene `E≤O`: i passi pari sono al più gli overflow dispari.
+- if no positive prefix decreases size, `k≤2*S_k`;
+- with non-overflow count `N`, `k+N≤2*S_k`;
+- writing `k=E+S` and `S=O+N` gives `E≤O`: even steps are at most the odd overflow steps.
 
-L'ultima è una condizione di compensazione sul prefisso, non un teorema di densità asintotica o di discesa. Un modello
-astratto crescente soddisfa tutte le disuguaglianze di densità senza mai scendere.
+The last is a compensation condition on the prefix, not an asymptotic-density or descent theorem. An increasing
+abstract model satisfies every density inequality without ever descending.
 
-## 5. Carry e boundedness [C]/[H]
+## 5. Carry and boundedness [C]/[H]
 
-`CarryOverflowNonPersistence` richiede, per ogni `n≥3`, un tempo `1≤k` con una diminuzione di `Nat.size` oppure del
-valore. La prima alternativa implica la seconda per monotonia di `Nat.size`.
+`CarryOverflowNonPersistence` requires, for every `n≥3`, a time `1≤k` with a decrease in `Nat.size` or in
+value. The first alternative implies the second by monotonicity of `Nat.size`.
 
-Seguono:
+It yields:
 
-- `strictDescent_of_carryOverflowNonPersistence`, con `2↦1` calcolato;
-- `carryOverflowNonPersistence_bounded`, boundedness di ogni orbita positiva per induzione forte;
-- `carryOverflowNonPersistence_implies_level8`, arrivo diretto a `1` per induzione forte;
-- `carryOverflowNonPersistence_iff_level8`, l'equivalenza completa.
+- `strictDescent_of_carryOverflowNonPersistence`, with `2↦1` computed;
+- `carryOverflowNonPersistence_bounded`, boundedness of every positive orbit by strong induction;
+- `carryOverflowNonPersistence_implies_level8`, direct arrival at `1` by strong induction;
+- `carryOverflowNonPersistence_iff_level8`, the complete equivalence.
 
-L'induzione concatena il tempo di discesa con il tempo fornito dall'ipotesi sul valore più piccolo. Boundedness e
-cassetto sono quindi disponibili ma non necessari per Level 8.
+The induction concatenates the descent time with the time supplied by the hypothesis on the smaller value. Boundedness and
+the pigeonhole are therefore available but unnecessary for Level 8.
 
-## 6. Ponte a due campi [C]/[H]
+## 6. Two-field bridge [C]/[H]
 
-`PenultimateCollatzBridge K0 c kappa` ha esattamente:
+`PenultimateCollatzBridge K0 c kappa` has exactly:
 
 ```lean
 baker_cycle_exclusion : EffectiveBakerLogLinearBound K0 c kappa
 carry_descent : CarryOverflowNonPersistence
 ```
 
-Il teorema centrale è
+The central theorem is
 
 ```lean
 level7_penultimate_implies_level8 :
   PenultimateCollatzBridge K0 c kappa → Level8_CompleteCollatzConjecture
 ```
 
-La prova usa `carry_descent`. `penultimateCollatzBridge_iff` dimostra inoltre
+The proof uses `carry_descent`. `penultimateCollatzBridge_iff` also proves
 
 ```text
 PenultimateCollatzBridge ↔ EffectiveBakerLogLinearBound ∧ Level8.
 ```
 
-Quindi il teorema è corretto ma il secondo campo è già la conclusione in forma equivalente. Il modulo non afferma che i
-due campi siano indipendenti o che il primo elimini i cicli senza un confronto aggiuntivo.
+Thus the theorem is correct, but the second field is already the conclusion in equivalent form. The module does not claim
+that the fields are independent or that the first eliminates cycles without an additional comparison.
 
-## 7. Assorbimento dei cinque obblighi legacy [C]
+## 7. Absorption of the five legacy obligations [C]
 
-I cinque obblighi non sono cinque campi del `Level6_DiophantineContinuedFractionInput`, che contiene solo la rigidità
-dei prefissi. Sono i tre campi ciclo del vecchio Level 7 più i due campi dentro `NonoverflowLyapunovInput`.
+The five obligations are not five fields of `Level6_DiophantineContinuedFractionInput`, which contains only prefix
+rigidity. They are the three cycle fields of the old Level 7 plus the two fields inside `NonoverflowLyapunovInput`.
 
-`legacyObligations_of_penultimate` costruisce:
+`legacyObligations_of_penultimate` constructs:
 
-1. esclusione small-height;
-2. esclusione large-height convergente;
-3. esclusione large-height non-convergente;
-4. discesa senza overflow;
-5. discesa nel caso overflow.
+1. small-height exclusion;
+2. convergent large-height exclusion;
+3. non-convergent large-height exclusion;
+4. descent without overflow;
+5. descent in the overflow case.
 
-Le esclusioni seguono da Carry → Level 8 → `OnlyTrivialPositiveCycles`; le discese seguono direttamente da Carry e
-ignorano le premesse di frequenza/overflow. La rigidità dei prefissi non è dimostrata: diventa superflua su questa
-strada. Small-height non viene identificato con small-period.
+The exclusions follow from Carry → Level 8 → `OnlyTrivialPositiveCycles`; the descents follow directly from Carry and
+ignore the frequency/overflow premises. Prefix rigidity is not proved: it becomes superfluous on this
+route. Small height is not identified with small period.
 
-## Tabella delle interfacce principali
+## Main interface table
 
-| Nome | Tipo | Stato |
+| Name | Type | Status |
 |---|---|---|
-| `cycleLogForm` | `def`/`abbrev` | definizione |
-| `cycleLogForm_le_sharp_upper` | bound height-free | **[P]** |
-| `SharpCorrectionComparison` | confronto sullo stesso testimone | **[H]**, non abitato |
-| `smallPeriod19_fin_certificate` | `Fin 573 × Fin 20` | **[P]**, nessun assioma |
-| `CarryOverflowNonPersistence` | principio di discesa | **[H]**, equivalente a Level 8 |
-| `carryOverflowNonPersistence_bounded` | boundedness positiva | **[C]** |
-| `carryOverflowNonPersistence_iff_level8` | equivalenza | **[P]** |
-| `PenultimateCollatzBridge` | due campi aperti | **[H]** |
-| `level7_penultimate_implies_level8` | chiusura condizionata | **[C]** |
-| `penultimateCollatzBridge_iff` | dipendenza esatta | **[P]** |
-| `legacyObligations_of_penultimate` | cinque obblighi legacy | **[C]** |
+| `cycleLogForm` | `def`/`abbrev` | definition |
+| `cycleLogForm_le_sharp_upper` | height-free bound | **[P]** |
+| `SharpCorrectionComparison` | same-witness comparison | **[H]**, not inhabited |
+| `smallPeriod19_fin_certificate` | `Fin 573 × Fin 20` | **[P]**, no axioms |
+| `CarryOverflowNonPersistence` | descent principle | **[H]**, equivalent to Level 8 |
+| `carryOverflowNonPersistence_bounded` | positive boundedness | **[C]** |
+| `carryOverflowNonPersistence_iff_level8` | equivalence | **[P]** |
+| `PenultimateCollatzBridge` | two open fields | **[H]** |
+| `level7_penultimate_implies_level8` | conditional closure | **[C]** |
+| `penultimateCollatzBridge_iff` | exact dependency | **[P]** |
+| `legacyObligations_of_penultimate` | five legacy obligations | **[C]** |
 
-## Verifica e riproduzione
+## Verification and reproduction
 
-Misurazioni: build diretta senza diagnostici, `lake build Collatz` a **8.713 job**, `lake build` a **8.725 job**,
-**245/245** report pubblici con soli assiomi standard, **15.299** assertion indipendenti e gate Siege **`PROVED #11`**.
+Measurements: direct build with no diagnostics, `lake build Collatz` with **8,713 jobs**, `lake build` with **8,725 jobs**,
+**245/245** public reports containing only standard axioms, **15,299** independent assertions, and Siege gate **`PROVED #11`**.
 
-Dalla radice del repository:
+From the repository root:
 
 ```bash
 python3 Collatz/Level7_PenultimateBridge/work/assemble.py
@@ -204,11 +204,11 @@ python3 Collatz/Level7_PenultimateBridge/work/check_axioms.py
 python3 Collatz/Level7_PenultimateBridge/work/independent_checks.py
 ```
 
-Per gli hash, dalla directory del livello:
+For hashes, run from the level directory:
 
 ```bash
 sha256sum -c checks/SHA256SUMS
 ```
 
-`VERIFICATION.md` contiene la tabella assiomatica completa; `proof.md` riporta il gate e l'argomento pulito. I risultati
-finiti non vengono estesi a periodi arbitrari e nessun input aperto viene presentato come dimostrato.
+`VERIFICATION.md` contains the complete axiom table; `proof.md` records the gate and clean argument. Finite
+results are not extended to arbitrary periods, and no open input is presented as proved.

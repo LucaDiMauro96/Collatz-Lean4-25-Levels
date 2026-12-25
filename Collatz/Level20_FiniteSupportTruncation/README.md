@@ -1,47 +1,47 @@
 # Level 20 — Finite Support Truncation
 
-## Stato: `PROVED #10`
+## Status: `PROVED #10`
 
-`CollatzFiniteSupportTruncation.lean` è installato e verificato con solo `import Mathlib`, zero errori/warning e i soli assiomi standard `propext`, `Classical.choice`, `Quot.sound` su **286/286 dichiarazioni**.
+`CollatzFiniteSupportTruncation.lean` is installed and verified with only `import Mathlib`, zero errors or warnings, and only the standard axioms `propext`, `Classical.choice`, and `Quot.sound` across **286/286 declarations**.
 
-Sono dimostrati supporto finito e anelli, cattura quasi-ribelle, tutte le 78 intersezioni `FiniteSupportShell L k ∩ RebelSet k` per $1\le L\le k\le12$, la decomposizione per anelli e il controesempio minimale condizionato. Nessuna ipotesi residua nascosta e nessuna affermazione globale di Collatz.
+Finite support and shells, quasi-rebel capture, all 78 intersections `FiniteSupportShell L k ∩ RebelSet k` for $1\le L\le k\le12$, shell decomposition, and the conditional minimal counterexample are proved. No hidden residual hypotheses and no global Collatz claim.
 
-## Supporto finito e anelli
+## Finite support and shells
 
-Per $L\le k$:
+For $L\le k$:
 
 $$\#\{x\in\mathrm{Fin}(2^k):x.val<2^L\}=2^L,$$
 
-con equivalenza tra supporto e annullamento dei bit da $L$ in poi. Per $L\ge1$, l'anello
+with equivalence between support and vanishing of bits from $L$ onward. For $L\ge1$, the shell
 
 $$2^{L-1}\le x.val<2^L$$
 
-ha cardinalità $2^{L-1}$. Se `Nat.size n = L`, allora $2^{L-1}\le n<2^L$ e la proiezione canonica appartiene all'anello. Il caso $L=0$ è separato: l'anello è vuoto, non ha cardinalità 1.
+has cardinality $2^{L-1}$. If `Nat.size n = L`, then $2^{L-1}\le n<2^L$, and the canonical projection belongs to the shell. The case $L=0$ is separate: the shell is empty and does not have cardinality 1.
 
-Gli anelli positivi e il residuo zero partizionano `Fin (2^k)`. Questo fornisce la decomposizione usata per `RebelCount`.
+Positive shells and the zero residue partition `Fin (2^k)`. This provides the decomposition used for `RebelCount`.
 
-## Cattura quasi-ribelle
+## Quasi-rebel capture
 
-Sia $S=cycleOdds(n,k)$ e $C=cycleCorrection(n,k)$. L'identità è
+Let $S=cycleOdds(n,k)$ and $C=cycleCorrection(n,k)$. The identity is
 
 $$2^kT^k(n)=3^S n+C,\qquad C\le(3^S-2^S)2^{k-S}.$$
 
-Se `Nat.size n = L`, $L\ge2$, e $n\le T^k(n)$:
+If `Nat.size n = L`, $L\ge2$, and $n\le T^k(n)$:
 
-- per $3^S\le2^k$, si ottiene $(2^k-3^S)n\le C$ e si usa $2^{L-1}\le n$;
-- per $2^k<3^S$, la disuguaglianza segue dalla nonnegatività.
+- for $3^S\le2^k$, we obtain $(2^k-3^S)n\le C$ and use $2^{L-1}\le n$;
+- for $2^k<3^S$, the inequality follows from nonnegativity.
 
-Quindi
+Therefore
 
 $$2^k2^{L-1}\le3^S2^{L-1}+(3^S-2^S)2^{k-S}.$$
 
-`QuasiRebelSet L k` è definito esattamente da questa disuguaglianza. Per $k\ge L$, il residuo di $n$ appartiene a `FiniteSupportShell L k ∩ QuasiRebelSet L k`.
+`QuasiRebelSet L k` is defined by exactly this inequality. For $k\ge L$, the residue of $n$ belongs to `FiniteSupportShell L k ∩ QuasiRebelSet L k`.
 
-Non è lo stesso di `RebelSet`: il modulo contiene anche un esempio esplicito `quasiRebel_not_rebel_example`. La disuguaglianza non fornisce da sola decadimento o esclusione di cicli.
+This is not the same as `RebelSet`: the module also contains the explicit example `quasiRebel_not_rebel_example`. The inequality alone provides neither decay nor cycle exclusion.
 
-## Le 78 intersezioni e la decomposizione
+## The 78 intersections and decomposition
 
-Le 78 coppie sono certificate individualmente dal kernel. I totali esterni sono:
+All 78 pairs are certified individually by the kernel. The external totals are:
 
 | $k$ | RebelCount | $k$ | RebelCount |
 |---:|---:|---:|---:|
@@ -53,7 +53,7 @@ Le 78 coppie sono certificate individualmente dal kernel. I totali esterni sono:
 | 5 | 6 | 12 | 794 |
 | 6 | 22 | | |
 
-Le 30 intersezioni vuote sono:
+The 30 empty intersections are:
 
 ```text
 (1,2)
@@ -68,63 +68,63 @@ Le 30 intersezioni vuote sono:
 (1,12), (2,12), (3,12), (4,12)
 ```
 
-La valutazione diretta di `Fin 4096` superava il budget. Il metodo finale usa `List.range'` e `List.countP` sui valori naturali. Il teorema `shellRebel_inter_card_eq_natCount` dimostra una sola equivalenza generale tra quel calcolo e il cardinale dell'intersezione, tramite `List.Nodup.card_eq_countP` e `Finset.card_bij`. Tutte le 78 coppie sono poi trasferite alle finset senza `native_decide`.
+Direct evaluation of `Fin 4096` exceeded the budget. The final method uses `List.range'` and `List.countP` on natural values. The theorem `shellRebel_inter_card_eq_natCount` proves one general equivalence between that computation and the intersection cardinality, via `List.Nodup.card_eq_countP` and `Finset.card_bij`. All 78 pairs are then transferred to finsets without `native_decide`.
 
-La decomposizione dimostrata è
+The proved decomposition is
 
 $$R_k=(\text{if }2^k\le1\text{ then }1\text{ else }0)+
 \sum_{L\in[1,k]}\#(\mathrm{Shell}_{L,k}\cap\mathrm{RebelSet}_k).$$
 
-A $k=0$ il termine eccezionale è 1 e la somma è vuota; per $k\ge1$, lo zero non è ribelle.
+At $k=0$, the exceptional term is 1 and the sum is empty; for $k\ge1$, zero is not rebel.
 
-## Controesempio minimale
+## Minimal counterexample
 
-`IsMinimalCounterexample n` richiede $n\ge3$, nessuna discesa positiva e una discesa positiva per ogni $m\ge3$ minore di $n$.
+`IsMinimalCounterexample n` requires $n\ge3$, no positive descent, and positive descent for every smaller $m\ge3$.
 
-Dato un iniziale `NeverReachesOne n` con $n\ge3$, `Nat.find` produce il minimo `n*`:
+Given an initial `NeverReachesOne n` with $n\ge3$, `Nat.find` produces a minimum `n*`:
 
-- se un endpoint è almeno 3, la coda è un testimone non raggiungente più piccolo, contro la minimalità;
-- se l'endpoint è 1 o 2, il valore iniziale raggiunge 1, contraddizione.
+- if an endpoint is at least 3, the tail is a smaller non-reaching witness, contradicting minimality;
+- if the endpoint is 1 or 2, the initial value reaches 1, a contradiction.
 
-Quindi `n*` non scende mai. Per $k\ge Nat.size(n*)$ appartiene a `Shell ∩ QuasiRebelSet`; se inoltre $2^k\le3^S$, appartiene a `Shell ∩ RebelSet`. L'esistenza del minimo è condizionata al testimone iniziale: non viene affermata incondizionatamente.
+Thus `n*` never descends. For $k\ge Nat.size(n*)$ it belongs to `Shell ∩ QuasiRebelSet`; if moreover $2^k\le3^S$, it belongs to `Shell ∩ RebelSet`. Existence of the minimum is conditional on the initial witness and is not asserted unconditionally.
 
-## Panoramica dei venti livelli
+## Overview of the twenty levels
 
-| Livello | Contenuto effettivo |
+| Level | Actual content |
 |---|---|
-| 1 — Terras Density | Prefissi diadici e riduzioni di densità |
-| 2 — Sublinear Entropy | Entropia binomiale e stime sublineari |
-| 3 — Diophantine Rigidity | Equazioni dei cicli e rigidità diofantea |
-| 4 — 2-adic Finitary Bridge | Stati 2-adici e ponti finitari |
-| 5 — Frontier Architecture | Riduzioni costruttive sulla frontiera |
-| 6 — Continued Fractions | Correzione, frazioni continue e piccoli periodi |
-| 7 — Penultimate Bridge | Bound di periodo e ponte penultimo |
-| 8 — Master/Bit-Run Sieve | Architettura e setacci finiti |
-| 9 — Residue Sieve 256 | Classi eccezionali su 256 stati |
-| 10 — Survivor Tree 16 | Albero dei sopravvissuti e discesa |
-| 11 — Adaptive Sieve | Setacci adattivi e finestra lineare refutata |
-| 12 — Bit Entropy Potential | Potenziale binario e drift condizionato |
-| 13 — Cycle Exclusion | Equazioni di ciclo e casi finiti |
-| 14 — Carry Barrier Isolation | Barriere di riporto e isole |
-| 15 — Multi-Step Dynamics | Dinamiche multi-passo e barriere |
-| 16 — Island/Zero Compensation | Compensazione di isole e zeri |
-| 17 — Non-Descent Rigidity | Identità affine, parole modulo $2^k$, prima discesa |
-| 18 — Transfer Operator | Preimmagini, dualità e mixing per $K=4,6$ |
-| 19 — Weighted Transfer | Generatrice, Chernoff, rango uno e contrazione |
-| 20 — Finite Support | Troncamento, anelli, quasi-ribelli e minimale |
+| 1 — Terras Density | Dyadic prefixes and density reductions |
+| 2 — Sublinear Entropy | Binomial entropy and sublinear estimates |
+| 3 — Diophantine Rigidity | Cycle equations and Diophantine rigidity |
+| 4 — 2-adic Finitary Bridge | 2-adic states and finitary bridges |
+| 5 — Frontier Architecture | Constructive reductions at the frontier |
+| 6 — Continued Fractions | Correction, continued fractions, and small periods |
+| 7 — Penultimate Bridge | Period bounds and the penultimate bridge |
+| 8 — Master/Bit-Run Sieve | Architecture and finite sieves |
+| 9 — Residue Sieve 256 | Exceptional classes over 256 states |
+| 10 — Survivor Tree 16 | Survivor tree and descent |
+| 11 — Adaptive Sieve | Adaptive sieves and the refuted linear window |
+| 12 — Bit Entropy Potential | Binary potential and conditional drift |
+| 13 — Cycle Exclusion | Cycle equations and finite cases |
+| 14 — Carry Barrier Isolation | Carry barriers and islands |
+| 15 — Multi-Step Dynamics | Multi-step dynamics and barriers |
+| 16 — Island/Zero Compensation | Island and zero compensation |
+| 17 — Non-Descent Rigidity | Affine identity, words modulo $2^k$, and first descent |
+| 18 — Transfer Operator | Preimages, duality, and mixing for $K=4,6$ |
+| 19 — Weighted Transfer | Generating function, Chernoff bounds, rank one, and contraction |
+| 20 — Finite Support | Truncation, shells, quasi-rebels, and the minimal counterexample |
 
-Nessuna riga va letta come dimostrazione della congettura di Collatz.
+No row should be read as a proof of the Collatz conjecture.
 
-## Verifica
+## Verification
 
-- Build diretta: PASS, 23,77 s.
-- `lake build Collatz`: PASS, **8727 job**, 27,41 s.
-- Assiomi: **286/286** rapporti standard.
-- Controlli pubblici: **25/25** in `checks/KeyStatements.lean`.
-- Intersezioni certificate: **78/78**; intersezioni vuote: **30/30**.
-- Picco massimo: **8.641.265.664 byte**, sotto 12 GB.
-- Overhead massimo sulla baseline: **1.728.864.256 byte**.
-- Audit statico: `checks/static-audit.json` = PASS.
-- Dettagli e tabella completa: `VERIFICATION.md`.
-- Stato matematico e gate: `proof.md` e `checks/siege-gate.log`.
-- Manifest deterministico: `checks/SHA256SUMS`.
+- Direct build: PASS, 23.77 s.
+- `lake build Collatz`: PASS, **8,727 jobs**, 27.41 s.
+- Axioms: **286/286** standard reports.
+- Public checks: **25/25** in `checks/KeyStatements.lean`.
+- Certified intersections: **78/78**; empty intersections: **30/30**.
+- Maximum peak: **8,641,265,664 bytes**, below 12 GB.
+- Maximum baseline overhead: **1,728,864,256 bytes**.
+- Static audit: `checks/static-audit.json` = PASS.
+- Details and complete table: `VERIFICATION.md`.
+- Mathematical status and gate: `proof.md` and `checks/siege-gate.log`.
+- Deterministic manifest: `checks/SHA256SUMS`.
