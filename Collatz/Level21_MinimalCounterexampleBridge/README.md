@@ -22,7 +22,7 @@ If odd counts are bounded, monotonicity makes them eventually constant; the corr
 
 ### Gauss residue and parity words
 
-For a word $w$, with $a=3^{\#true(w)}$ and $m=2^{|w|}$, the residue is the canonical representative of
+For a word $w$, with $a = 3^{|w|_{\mathrm{true}}}$, the residue is the canonical representative of
 
 $$R(w)=-\mathrm{gcdA}(a,m)C(w)\pmod m.$$
 
