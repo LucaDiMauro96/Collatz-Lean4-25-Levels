@@ -1,5 +1,7 @@
 # Collatz-Lean4-25-Levels
 
+[![DOI](https://zenodo.org/badge/github/1511285050.svg)](https://doi.org/10.5281/zenodo.25632923)
+
 - **Author:** Luca Di Mauro
 - **Language:** Lean 4 / Mathlib
 - **Scope:** a machine-checked formalization, within the project's ZFC discipline, of a 25-level tower of reductions of the Collatz conjecture.
